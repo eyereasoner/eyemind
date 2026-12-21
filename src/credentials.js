@@ -1,4 +1,4 @@
-// Veil is an LS profile. Use the ordinary solver on clear claims only
+// Use the ordinary solver on clear claims only
 // in the holder. A verifier replays the selected clauses on disclosed
 // terms, without calling the solver or receiving the private search tree.
 import { PRIMITIVE_KEYS } from './builtins.js';
@@ -8,10 +8,11 @@ import { CONTROL_KEYS, Program, RESERVED_KEYS, Source, isGroundFact } from './pr
 import { readTerm } from './reader.js';
 import { Env, EyemindError, Struct, Var, copyResolved, isCallable, isGround, isTerm, key, unify } from './terms.js';
 import { Lettering, write } from './writer.js';
-import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, proveComparison, scalarHex, sign, verify, verifyComparison } from './veil-crypto.js';
+import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, proveComparison, scalarHex, sign, verify, verifyComparison } from './credential-crypto.js';
 
 const st = (name, ...args) => new Struct(name, args);
-const COMMITMENT = 'veil:commitment';
+// The signed format fixes the type names, commitment functor and hash labels.
+const COMMITMENT = 'ls:commitment';
 const COMPARISONS = new Set(['lt', 'le', 'gt', 'ge']);
 const comparison = (t) => t instanceof Struct && t.args.length === 2 && COMPARISONS.has(t.name);
 const SYMBOLS = { lt: '<', le: '=<', gt: '>', ge: '>=' };
@@ -23,7 +24,7 @@ const isCommitment = (term) => isTerm(term, COMMITMENT, 1);
 const hasCommitment = (t) => isCommitment(t) || (t instanceof Struct && t.args.some(hasCommitment));
 
 function check(condition, message) {
-  if (!condition) throw new EyemindError(`Veil: ${message}`);
+  if (!condition) throw new EyemindError(`LS credential: ${message}`);
 }
 
 // A term as an observer sees it: committed integers as variables V1, V2, ...
@@ -39,16 +40,16 @@ function shown(term, names) {
 // clauses is significant because a presentation cites both by position.
 function ruleHash(rules) {
   const canonical = rules.map(({ head, body }) => write(st('clause', head, ...body), null, new Lettering()));
-  return hashHex('veil/ls/rules', canonical.join('\n'));
+  return hashHex('ls/credential/rules', canonical.join('\n'));
 }
 
 // ------------------------------------------------------------ Issuing
 
 // The key of an issuer, derived from its document's seed, so that a demo
 // issues the same credential every time; a real issuer keeps its seed secret.
-const keyOf = (seed) => generateKey(hashScalar('veil/key', seed));
+const keyOf = (seed) => generateKey(hashScalar('ls/credential/key', seed));
 // RFC 8785 fixes the signed bytes independently of object member order.
-const signed = ({ issuer, key, holder, digests }) => canonicalJson({ '@type': 'VeilCredential', issuer, key, holder, digests });
+const signed = ({ issuer, key, holder, digests }) => canonicalJson({ '@type': 'Credential', issuer, key, holder, digests });
 
 // The holder's copy of a credential: the signed digests, and for each claim
 // its text, its committed form, its salt and the openings of its commitments.
@@ -66,14 +67,14 @@ function issue(sources, { issuer, seed }) {
     const claim = text(term), openings = [];
     const form = new Struct(term.name, term.args.map((arg, position) => {
       if (typeof arg !== 'bigint') return arg;
-      const blinding = hashScalar('veil/blinding', key.secret, claim, position, i);
+      const blinding = hashScalar('ls/credential/blinding', key.secret, claim, position, i);
       openings.push({ position, value: String(arg), blinding: scalarHex(blinding) });
       return st(COMMITMENT, commit(arg, blinding).encode());
     }));
-    const salt = hashHex('veil/salt', key.secret, claim, i).slice(0, 32);
+    const salt = hashHex('ls/credential/salt', key.secret, claim, i).slice(0, 32);
     return { claim, form: text(form), salt, openings, digest: claimDigest(salt, text(form)) };
   });
-  const credential = { '@type': 'VeilCredential', issuer, key: key.public, holder, digests: claims.map((c) => c.digest) };
+  const credential = { '@type': 'Credential', issuer, key: key.public, holder, digests: claims.map((c) => c.digest) };
   return { ...credential, signature: sign(key.secret, signed(credential)), claims: claims.map(({ digest, ...rest }) => rest) };
 }
 
@@ -139,12 +140,12 @@ function leakage(conclusion, statements, issuers, needs) {
   return lines;
 }
 
-const context = (nonce, rulesHash, commitment) => hashHex('veil/context', nonce, rulesHash, commitment);
+const context = (nonce, rulesHash, commitment) => hashHex('ls/credential/context', nonce, rulesHash, commitment);
 
 // ------------------------------------------------------------ Presenting
 
 function checkCredential(credential) {
-  check(credential?.['@type'] === 'VeilCredential' && typeof credential.issuer === 'string' &&
+  check(credential?.['@type'] === 'Credential' && typeof credential.issuer === 'string' &&
     /^[a-z][a-z0-9_-]*$/.test(credential.issuer) && typeof credential.key === 'string' &&
     (typeof credential.holder === 'string' && credential.holder.isWellFormed() || credential.holder === null) &&
     Array.isArray(credential.digests) && credential.digests.every((d) => typeof d === 'string' && /^[0-9a-f]{64}$/.test(d)),
@@ -184,7 +185,7 @@ function holderFacts(credentials) {
   });
 }
 
-// Keep the bounded search of the disclosure profile. A branch beyond
+// Bound the search for a presentation. A branch beyond
 // its depth contributes no candidate, even if other clauses can succeed.
 class HolderSolver extends Solver {
   attempt(frame, env, choices, force) {
@@ -252,13 +253,13 @@ function present({ rules, hash, goal, nonce }, credentials, policy, options) {
     return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(nonce, hash, commitment));
   });
   return {
-    '@type': 'VeilPresentation',
+    '@type': 'Presentation',
     conclusion: text(best.derived.conclusion),
     rules: hash,
     nonce,
     credentials: used.map((c) => {
       const { issuer, key, holder, digests, signature: { r, s } } = credentials[c];
-      return { '@type': 'VeilCredential', issuer, key, holder, digests, signature: { r, s } };
+      return { '@type': 'Credential', issuer, key, holder, digests, signature: { r, s } };
     }),
     claims: best.plan.claims.map((fact, i) => ({
       credential: used.indexOf(fact.credential), index: fact.index, salt: fact.claim.salt, form: fact.claim.form,
@@ -277,7 +278,7 @@ function verifyPresentation({ rules, hash, nonce, goal }, trust, document) {
   try {
     let p;
     try { p = JSON.parse(document); } catch { throw new EyemindError('the presentation is not JSON'); }
-    if (p?.['@type'] !== 'VeilPresentation') throw new EyemindError('the document is not a Veil presentation');
+    if (p?.['@type'] !== 'Presentation') throw new EyemindError('the document is not an LS presentation');
     if (p.rules !== hash) throw new EyemindError('the presentation was made under other rules');
     if (p.nonce !== nonce) throw new EyemindError(`the presentation answers the nonce "${p.nonce}", not "${nonce}"`);
     check([p.credentials, p.claims, p.steps, p.comparisons].every(Array.isArray), 'malformed presentation arrays');
@@ -310,12 +311,12 @@ function verifyPresentation({ rules, hash, nonce, goal }, trust, document) {
       }
     });
     const resting = [...new Set(issuers)].map((issuer) => `${issuer} (${[...new Set(views.filter((_, i) => issuers[i] === issuer).map(predicate))].join(', ')})`);
-    lines.push('% Veil presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`, '% a verifier learns:',
+    lines.push('% LS presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`, '% a verifier learns:',
       ...leakage(conclusion, views, issuers, needs).map((line) => `%   ${line}`));
     return { valid: true, lines };
   } catch (error) {
-    if (!(error instanceof EyemindError)) return { valid: false, lines: ['% Veil presentation: not checked: malformed evidence'] };
-    return { valid: false, lines: [`% Veil presentation: not checked: ${error.message.replace(/^.*?Veil: /, '')}`] };
+    if (!(error instanceof EyemindError)) return { valid: false, lines: ['% LS presentation: not checked: malformed evidence'] };
+    return { valid: false, lines: [`% LS presentation: not checked: ${error.message.replace(/^.*?LS credential: /, '')}`] };
   }
 }
 
@@ -340,12 +341,12 @@ function trustEntries(entries) {
 }
 
 // A verifier must check the actual LS question. A projected query would
-// introduce private compiler clauses, which are outside this profile.
+// introduce private compiler clauses, which these requests do not support.
 function question(program, nonce) {
   check(typeof nonce === 'string', 'nonce must be a string');
   const queries = program.clauses.filter((clause) => clause.forward);
   check(queries.length === 1 && queries[0].head === 'true' && queries[0].body.length === 1 &&
-    isGroundFact(queries[0].body[0]), 'use one Query with the same ground call in "and" and "then"');
+    isGroundFact(queries[0].body[0]), 'use one ground call in "and"');
   const goal = queries[0].body[0];
   const rules = program.clauses.filter((clause) => !clause.forward)
     .map(({ head, body, line }) => new Source(body.length ? 'backward' : 'fact', head, body, line));
@@ -362,30 +363,30 @@ function question(program, nonce) {
 }
 
 const FIELDS = {
-  issuer: ['issuer', 'seed'],
-  holder: ['nonce', 'neverUse', 'neverReveal'],
-  verifier: ['nonce', 'trust'],
+  Issue: ['issuer', 'seed'],
+  Present: ['nonce', 'neverUse', 'neverReveal'],
+  Verify: ['nonce', 'trust'],
 };
 
-export function loadVeil(program, config, inputs = [], file = '<program>') {
+export function credentialRequest(program, config, inputs = [], file = '<program>') {
   check(program instanceof Program && program.sources.every(({ kind }) => ['fact', 'backward', 'query'].includes(kind)),
     'use only facts, backward rules and a query');
-  const role = config?.role;
-  check(typeof role === 'string' && Object.hasOwn(FIELDS, role), `${file}: veil.role must be issuer, holder or verifier`);
+  const kind = config?.['@type'];
+  check(typeof kind === 'string' && Object.hasOwn(FIELDS, kind), `${file}: expected Issue, Present or Verify`);
   for (const field of Object.keys(config)) {
-    check(field === 'role' || FIELDS[role].includes(field), `${file}: unknown ${role} field ${field}`);
+    check(field === '@type' || FIELDS[kind].includes(field), `${file}: unknown ${kind} field ${field}`);
   }
-  check(role === 'holder' || !inputs.length, 'only a holder takes credential inputs');
-  const request = role === 'issuer' ? null : question(program, config.nonce === undefined ? '' : config.nonce);
-  const trust = role === 'verifier' ? trustEntries(config.trust) : null;
+  check(kind === 'Present' || !inputs.length, 'only a holder takes credential inputs');
+  const request = kind === 'Issue' ? null : question(program, config.nonce === undefined ? '' : config.nonce);
+  const trust = kind === 'Verify' ? trustEntries(config.trust) : null;
   return {
     output(options = {}) {
-      check(role !== 'verifier', 'a verifier needs --check-proof PRESENTATION');
-      if (role === 'issuer') return JSON.stringify(issue(program.sources, config), null, 2) + '\n';
+      check(kind !== 'Verify', 'Verify needs --check-proof PRESENTATION');
+      if (kind === 'Issue') return JSON.stringify(issue(program.sources, config), null, 2) + '\n';
       const policy = { avoid: names(config.neverUse === undefined ? [] : config.neverUse, 'neverUse'),
         hide: names(config.neverReveal === undefined ? [] : config.neverReveal, 'neverReveal') };
       const credentials = inputs.map(([source, name]) => {
-        try { return JSON.parse(source); } catch { throw new EyemindError(`Veil: invalid JSON credential ${name}`); }
+        try { return JSON.parse(source); } catch { throw new EyemindError(`LS credential: invalid JSON credential ${name}`); }
       });
       const presentation = present(request, credentials, policy, options);
       const output = JSON.stringify(presentation, null, 2) + '\n';
@@ -397,7 +398,7 @@ export function loadVeil(program, config, inputs = [], file = '<program>') {
       return output;
     },
     verify(document) {
-      check(role === 'verifier', '--check-proof requires a verifier program');
+      check(kind === 'Verify', '--check-proof requires Verify');
       const { valid, lines } = verifyPresentation(request, trust, document);
       return { valid, text: lines.join('\n') + '\n' };
     },

@@ -100,9 +100,9 @@
     "topic": "Proofs and check reports: JSON-LD proof documents, reading them back as LS proofs, and check reports"
   },
   {
-    "file": "24-veil.js",
+    "file": "24-selective-disclosure.js",
     "spec": "LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.8",
-    "topic": "Veil: roles, claims, disclosure policy, public evidence and verification"
+    "topic": "Selective disclosure: roles, claims, disclosure policy, public evidence and verification"
   },
   {
     "file": "98-javascript-notation.js",

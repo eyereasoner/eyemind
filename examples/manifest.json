@@ -2149,13 +2149,13 @@
     "description": "Sorted letters as a key and setof group the words that are anagrams of one another"
   },
   {
-    "name": "eligibility-veil",
+    "name": "private-eligibility",
     "output": "json",
     "files": [
-      "eligibility-veil.jsonld",
-      "data/eligibility-veil.json"
+      "private-eligibility.jsonld",
+      "data/private-eligibility.json"
     ],
-    "description": "Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address"
+    "description": "Ana proves eligibility under public rules without revealing her income or using her address"
   },
   {
     "name": "registration-badges-en-le",

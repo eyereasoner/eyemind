@@ -1154,12 +1154,12 @@ query(or(q(X), r(X)))`));
     }
   }],
 
-  ['LS Veil presents a hidden comparison without sending rejected evidence', async (page, base) => {
+  ['LS presents a hidden comparison without sending rejected evidence', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=eligibility-veil`);
+    await p.open(`${base}#example=private-eligibility`);
     await p.run();
     const output = await p.output();
-    assert.equal(output, readFileSync(new URL('../examples/output/eligibility-veil.json', import.meta.url), 'utf8'));
+    assert.equal(output, readFileSync(new URL('../examples/output/private-eligibility.json', import.meta.url), 'utf8'));
     assert.doesNotMatch(output, /Kerkstraat|18000|address/);
   }],
 

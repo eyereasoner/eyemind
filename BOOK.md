@@ -655,28 +655,28 @@ component.
 ### Proofs that keep secrets
 
 A city needs to know whether Ana’s income falls below a threshold.
-Does it need to know the amount? With the [Veil profile of Logic
-Script](https://eyereasoner.github.io/eyemind/LS-SPEC#24-veil), Ana can
+Does it need to know the amount? With [selective disclosure in Logic
+Script](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure), Ana can
 show that she qualifies without sending the amount.
 
 Three LS programs take part. Each is a `.jsonld` document of type
-`Program`. Its `veil` object gives its role.
+`Program`. Each makes one request.
 
-1. The **issuer** signs ground `Fact` statements about Ana. The private
+1. The **issuer** uses `Issue` to sign ground `Fact` statements about Ana. The private
    credential includes her income and the opening of its commitment.
-2. The **holder** asks a ground `Query` under public `BackwardRule`
+2. The **holder** uses `Present` to prove a ground goal under public `BackwardRule`
    statements. Ana sets `"neverReveal": ["income"]` and
    `"neverUse": ["address"]`. The LS solver considers up to 64 proofs
    to depth 32. Among those allowed, it minimizes the number of cited
    claims plus hidden comparisons.
-3. The **verifier** checks the same query against its own public rules,
+3. The **verifier** uses `Verify` to check the same goal against its own public rules,
    trusted issuer keys and nonce. It checks each signature, claim,
    inference and range proof without searching.
 
-Try the [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/eligibility-veil).
+Try the [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility).
 
 ```sh
-eyemind examples/eligibility-veil.jsonld examples/data/eligibility-veil.json
+eyemind examples/private-eligibility.jsonld examples/data/private-eligibility.json
 ```
 
 The presentation includes a zero-knowledge proof of the comparison
@@ -729,10 +729,10 @@ provenance of each conclusion, in a form anyone can verify.
 
 In 1985 Shafi Goldwasser, Silvio Micali and Charles Rackoff conceived
 zero-knowledge proofs, which convey nothing beyond the truth of what they
-prove. Veil's range proofs are of that kind, over Pedersen commitments,
+prove. LS range proofs are of that kind, over Pedersen commitments,
 which hide a value information-theoretically. The W3C Verifiable
 Credentials Data Model v2.0, a Recommendation since May 2025, names the
-issuer, holder and verifier that LS programs play in Veil, and calls a
+issuer, holder and verifier roles in this example, and calls a
 holder's fine-grained choice of what to share selective disclosure.
 [Zero-knowledge proof, History](https://en.wikipedia.org/wiki/Zero-knowledge_proof#History) ·
 [Commitment scheme](https://en.wikipedia.org/wiki/Commitment_scheme) ·
@@ -1373,9 +1373,9 @@ decision about who may use it.
 
 ## 9. Data with names
 
-![Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and the Veil profile of LS, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
+![Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
 
-<p aria-hidden="true"><em>Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and the Veil profile of LS, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
+<p aria-hidden="true"><em>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
 
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property
@@ -1979,7 +1979,7 @@ Logic Script statements, including when read from standard input.
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
-| `.json` | Supply private credentials alongside an LS holder program using [Veil](#proofs-that-keep-secrets). |
+| `.json` | Supply private credentials alongside an LS program with [`Present`](#proofs-that-keep-secrets). |
 
 An `http:` or `https:` URL is read once, before reasoning starts, within
 ten seconds and 16 MiB, like a document that `log:semantics` reads. The
@@ -2001,7 +2001,7 @@ a local file, so give only URLs you trust.
 Choose only one of `--proof`, `--prove-and-check`, `--check-proof` and
 `--unused`. When checking a proof of explicit goals, repeat the same
 `--goal` options. With an LS verifier program, `--check-proof`
-checks a Veil presentation. A failed check exits with code 2.
+checks an LS presentation. A failed check exits with code 2.
 
 With `--prove-and-check`, the reasoning limits and `--stats` apply to
 making the proof, and when the proof checks, the command exits with the
@@ -2341,13 +2341,14 @@ Exceeding a limit throws an `EyemindError`.
 
 ### Loading a program
 
-For [Veil](#proofs-that-keep-secrets), `loadInputs` returns the LS program
-and a `veil` object. Use `loaded.veil.output()` for an issuer or holder
-and `loaded.veil.verify(presentationText)` for a verifier. The latter
-returns `{ valid, text }`. For an LS program built in JavaScript,
-`loadVeil(program, config, credentials)` from `eyemind` supplies the same
-operations. Pass the `veil` object as `config` and any credentials as
-`[text, filename]` pairs.
+For [selective disclosure](#proofs-that-keep-secrets), `loadInputs` returns
+the LS program and its compiled request. Use `loaded.request.output()` for
+`Issue` or `Present` and `loaded.request.verify(presentationText)` for
+`Verify`. The latter returns `{ valid, text }`. For a program built in
+JavaScript, `credentialRequest(program, fields, credentials)` from
+`eyemind` supplies the same operations. Pass the statement’s `@type` and
+options in `fields`. Supply the goal as a single `query` in the program
+and any credentials as `[text, filename]` pairs.
 
 Use `loadInputs` from `eyemind/formats` for Logic Script files. For trusted
 JavaScript sources, use `loadSources([[text, filename], ...], io)`. Pass

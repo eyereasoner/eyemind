@@ -121,7 +121,7 @@ provides executable tests for a selection of those requirements.
   - [23.1 Proof documents](#231-proof-documents)
   - [23.2 Reading a proof](#232-reading-a-proof)
   - [23.3 Check reports](#233-check-reports)
-- [24. Veil](#24-veil)
+- [24. Selective disclosure](#24-selective-disclosure)
   - [24.1 Programs and roles](#241-programs-and-roles)
   - [24.2 Common encodings](#242-common-encodings)
   - [24.3 Issuing credentials](#243-issuing-credentials)
@@ -2270,7 +2270,7 @@ This includes the clause and template rules of Sections
 The checker cannot invoke a reasoner to complete the certificate.
 
 **Optional features.** [JSON-LD export](#21-export-to-json-ld) and
-[Veil](#24-veil) are OPTIONAL. A Veil implementation MUST identify its
+[selective disclosure](#24-selective-disclosure) are OPTIONAL. Implementations MUST identify their
 supported roles and implement the requirements for those roles.
 Implementations choose their own interfaces and test runners.
 
@@ -2366,7 +2366,7 @@ names the context, work offline.
 | --- | --- | --- |
 | `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled`, `FactsFrom` | `ls:` + the term | |
 | `statements` | `ls:statements` | `@list` |
-| `veil` | `ls:veil`, a [Veil](#24-veil) configuration of type `@json` | |
+| `Issue`, `Present`, `Verify` | `ls:` + the term, with scoped fields for [selective disclosure](#24-selective-disclosure) | |
 | `if`, `then`, `graph`, `quote` | `ls:if`, `ls:then`, `ls:graph`, `ls:quote` | `@graph` |
 | `and`, `args`, `list` | `ls:and`, `ls:args`, `ls:list` | `@list` |
 | `call`, `tail`, `arity` | `ls:call`, `ls:tail`, `ls:arity` | |
@@ -2418,7 +2418,7 @@ parent is a child.
 }
 ```
 
-A statement has one of eight types, and the fields of that type. `if` and
+A statement has one of the following types, and the fields of that type. `if` and
 `then` are graph patterns ([Section 17.1](#171-graph-patterns)); `and` is
 an ordered list of goals ([Section 17.4](#174-goals)).
 
@@ -2432,6 +2432,11 @@ an ordered list of goals ([Section 17.4](#174-goals)).
 | `Contradiction` | `if`, `and` | Halt with the conclusion `'false'` when the premises succeed |
 | `Tabled` | `call`, `arity` | Table backward calls with that name and nonnegative integer arity |
 | `FactsFrom` | `document` | Read a saved term document as facts |
+| `Issue` | `issuer`, `seed` | Sign the facts about one subject |
+| `Present` | `and`, `nonce`, `neverUse`, `neverReveal` | Prove a ground call under a disclosure policy |
+| `Verify` | `and`, `nonce`, `trust` | Check a presentation against a ground call and trusted keys |
+
+[Section 24](#24-selective-disclosure) defines the last three statements and their optional fields.
 
 The precise rules:
 
@@ -2442,7 +2447,7 @@ The precise rules:
   program.
 - Each statement has exactly one `rdf:type`, and the fields of its type.
   Other properties, such as `comment`, annotate it.
-- Every statement other than a `Fact`, `Tabled` declaration or `FactsFrom`
+- Every statement except `Fact`, `Tabled`, `Issue` and `FactsFrom`
   MUST have a premise: a triple in `if` or a goal in `and`.
 - A `BackwardRule` has exactly one head.
 - Every cell of an RDF list MUST have exactly one `rdf:first` and exactly
@@ -3569,51 +3574,54 @@ the result defined in [Section 12](#12-check-reports).
 The outcome is a term of the W3C Evaluation and Report Language, as in
 other test reports.
 
-## 24. Veil
+## 24. Selective disclosure
 
-Veil is an OPTIONAL profile of Logic Script for proving a ground query
+The OPTIONAL `Issue`, `Present` and `Verify` statements let a user prove a ground query
 from public rules and signed claims. A claim is an LS fact about one
 subject. A credential contains claims and their private openings. A
 presentation supplies evidence for the selected derivation. It makes
 no claim about the full set of possible answers.
 
 The issuer, holder and verifier use the same LS terms, facts, backward
-rules, queries and unification as ordinary programs. This profile
+rules, queries and unification as ordinary programs. This section
 defines how a holder can omit private premises from the evidence that
 a verifier checks. A presentation has its own verification procedure.
 It MUST NOT be accepted as an ordinary [LS proof](#10-proof-documents).
 
 **Status.** The cryptography is unaudited and uses variable-time
 arithmetic. Use demonstration data only. The
-[eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/eligibility-veil)
+[eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility)
 gives complete programs for all three roles.
 
 ### 24.1 Programs and roles
 
-A file uses the published LS context, type `Program`, a `statements`
-array and an additional `veil` object. The context maps `veil` to
-`ls:veil` with type `@json` using [JSON-LD 1.1 JSON literals](https://www.w3.org/TR/json-ld11/#json-literals).
-This profile specifies the compact notation with logical calls. A run
-takes one program and, for the holder, zero or more JSON credentials
-in input order. Without `veil`, ordinary LS evaluation applies.
+Use one compact LS `Program` with the published context. Include one
+of the following statements alongside the facts and rules. Only
+`Present` takes additional inputs, zero or more JSON credentials in
+input order.
 
-| `veil.role` | Other required members | Optional members | LS statements |
+| Statement | Required fields | Optional fields | Other statements |
 | --- | --- | --- | --- |
-| `issuer` | `issuer`, `seed` | None | Ground `Fact` statements |
-| `holder` | None | `nonce`, `neverUse`, `neverReveal` | Public facts and backward rules, one ground query |
-| `verifier` | `trust` | `nonce` | Public facts and backward rules, one ground query |
+| `Issue` | `issuer`, `seed` | None | Ground facts about one subject |
+| `Present` | `and` | `nonce`, `neverUse`, `neverReveal` | Public facts and backward rules |
+| `Verify` | `and`, `trust` | `nonce` | Public facts and backward rules |
 
-Unknown role and configuration fields are errors. An issuer name matches
+The context scopes the fields to their statement type. The two policy
+lists use JSON-LD lists. The trust list is a
+[JSON-LD 1.1 JSON literal](https://www.w3.org/TR/json-ld11/#json-literals).
+A statement may also have a `comment`.
+
+Unknown request fields are errors. An issuer name matches
 `[a-z][a-z0-9_-]*`. A seed is a nonempty private string. A nonce is a
 string agreed with the verifier and defaults to the empty string.
 
 Each issuer fact MUST be a compound whose first argument is the same
 subject atom throughout the program. Public facts MUST be ground.
 A `BackwardRule` uses logical calls and the integer comparisons `lt`,
-`le`, `gt` and `ge` in its body. The `Query` MUST have one ground logical
-call as both its sole `and` item and its `then` head. Other primitives,
+`le`, `gt` and `ge` in its body. `Present` and `Verify` MUST each have one ground
+logical call as the sole item in `and`. It compiles to an LS query. Other primitives,
 controls, projections, graph patterns, forward rules and tabling are
-outside the profile. The unary functor `veil:commitment` is reserved for
+outside these statements. The unary functor `ls:commitment` is reserved for
 evidence.
 
 The following holder asks for evidence of eligibility. It takes its
@@ -3623,7 +3631,6 @@ signed credentials separately.
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "veil": { "role": "holder", "nonce": "demo", "neverReveal": ["income"] },
   "statements": [
     {
       "@type": "BackwardRule",
@@ -3634,9 +3641,10 @@ signed credentials separately.
       "then": { "call": "eligible", "args": [{ "@id": "var:P" }] }
     },
     {
-      "@type": "Query",
+      "@type": "Present",
       "and": [{ "call": "eligible", "args": ["ana"] }],
-      "then": { "call": "eligible", "args": ["ana"] }
+      "nonce": "demo",
+      "neverReveal": ["income"]
     }
   ]
 }
@@ -3648,7 +3656,7 @@ public clause in order, construct `clause(Head, Goal1, ..., GoalN)`.
 A fact has only the head argument. Write each term separately, naming
 variables in first-occurrence order starting at `A`. Join the strings
 with LF and no final LF. Omit the query. The rules identifier is
-`D("veil/ls/rules", joined)`. The verifier checks the query separately.
+`D("ls/credential/rules", joined)`. The verifier checks the query separately.
 
 ### 24.2 Common encodings
 
@@ -3674,7 +3682,7 @@ check that multiplying the point by `q` gives the identity. Scalar decoders
 MUST require the exact hex format and a value below `q`.
 
 The base point `G` has even `x` and `y = 4/5`. For `H`, start a counter at
-zero. Interpret `D("veil/generator/H", counter)` as a big-endian integer
+zero. Interpret `D("ls/credential/generator/H", counter)` as a big-endian integer
 modulo `p` for `y`. Recover the even `x` if possible and multiply the point
 by eight. Take the first nonidentity result, incrementing the counter
 after each unsuccessful attempt.
@@ -3689,25 +3697,25 @@ scalars is modulo `q`. When a hash takes a point, supply its encoded text.
 
 ### 24.3 Issuing credentials
 
-Derive the secret scalar `x = S("veil/key", seed)` and the public key
+Derive the secret scalar `x = S("ls/credential/key", seed)` and the public key
 `X = E(xG)`. Process claims in document order. For claim index `i`, let
 `claim = T(term)`. For each **direct integer argument** at position `j`,
 in order, perform the following steps.
 
-1. Compute `r = S("veil/blinding", s(x), claim, j, i)`.
+1. Compute `r = S("ls/credential/blinding", s(x), claim, j, i)`.
 2. Replace the integer `v` in the committed form with the unary term
-   `struct('veil:commitment', Point)`, where `Point` is the atom `E(C(v,r))`.
+   `struct('ls:commitment', Point)`, where `Point` is the atom `E(C(v,r))`.
 3. Record an opening with numeric `position` equal to `j`, decimal string
    `value` equal to `v` and `blinding` equal to `s(r)`.
 
 Preserve every other argument, including nested integers. Let `form` be
 the resulting term text. The salt is the first 32 hex digits of
-`D("veil/salt", s(x), claim, i)`. Append `D("veil/claim", salt, form)`
+`D("ls/credential/salt", s(x), claim, i)`. Append `D("ls/credential/claim", salt, form)`
 to the ordered digest array.
 
 | Credential member | Content |
 | --- | --- |
-| `@type` | `VeilCredential` |
+| `@type` | `Credential` |
 | `issuer`, `key`, `holder` | Issuer name, public key `X`, holder atom as a string or null for no claims |
 | `digests` | One digest per claim |
 | `signature` | Object with encoded point `r` and scalar `s` |
@@ -3719,9 +3727,9 @@ canonical JSON serialization of the object containing exactly `@type`,
 uses these Schnorr equations.
 
 ```text
-k = S("veil/signature/nonce", s(x), m)
+k = S("ls/credential/signature/nonce", s(x), m)
 R = E(kG)
-e = S("veil/signature", R, X, m)
+e = S("ls/credential/signature", R, X, m)
 signature = { r: R, s: s(k + e x) }
 ```
 
@@ -3768,7 +3776,7 @@ use [canonical LS notation](#9-document-syntax-and-canonical-text).
 
 | Member | Content |
 | --- | --- |
-| `@type` | `VeilPresentation` |
+| `@type` | `Presentation` |
 | `conclusion` | Text of the ground term established at the root |
 | `rules` | Rules identifier |
 | `nonce` | Public challenge string |
@@ -3821,7 +3829,7 @@ For `lt` and `le`, the bit width is the number of binary digits in
 fit the unsigned width. The verifier accepts widths from 1 through 128.
 The issuer does not enforce these ranges when reading claims.
 
-Compute `ctx = D("veil/context", nonce, rules, E(C))`. Append the literal
+Compute `ctx = D("ls/credential/context", nonce, rules, E(C))`. Append the literal
 suffix `/value` or `/distance` to this hex string for the corresponding
 range proof. The holder also writes the encoded distance commitment in
 `distance.expected`. The verifier computes it independently from the
@@ -3837,8 +3845,8 @@ Require `0 <= w < 2^n`.
 The following procedure specifies the deterministic output of the
 eyemind holder. All scalar calculations use the order `q`.
 
-1. Set `seed = D("veil/range/seed", s(r), w, t, n)`. Each draw returns
-   `S("veil/range/random", seed, counter)`, incrementing the counter
+1. Set `seed = D("ls/credential/range/seed", s(r), w, t, n)`. Each draw returns
+   `S("ls/credential/range/random", seed, counter)`, incrementing the counter
    after each draw, starting at zero for each range proof.
 2. Draw the first `n − 1` bit blindings in order. Choose the last
    blinding so the sum of `2^i r_i` over the `n` positions equals `r`.
@@ -3847,7 +3855,7 @@ eyemind holder. All scalar calculations use the order `q`.
 4. Draw `a`, `c_k` and `z_k` in that order. Compute `A_k = z_k H − c_k P_k`
    and `A_j = aH`.
 5. Compute the challenge
-   `e = S("veil/range/bit", t, E(B), n, i, E(B_i), E(A_0), E(A_1))`.
+   `e = S("ls/credential/range/bit", t, E(B), n, i, E(B_i), E(A_0), E(A_1))`.
    Set `c_j = e − c_k` and `z_j = a + c_j r_i`.
 6. Append a bit proof with `commitment = E(B_i)` and the four scalar
    strings `c0`, `c1`, `z0` and `z1`, encoded with `s`.
@@ -3867,7 +3875,7 @@ are errors. Obtain the keys independently of the presentation.
 
 A verifier MUST perform these checks without running a search.
 
-1. Require a `VeilPresentation` with the verifier’s rules identifier and
+1. Require a `Presentation` with the verifier’s rules identifier and
    nonce. Check every included credential signature under the key
    configured for that issuer.
 2. Check the digest of each supplied claim form at its cited index.
@@ -3909,13 +3917,13 @@ These proof formats are not interchangeable.
 all four integer comparisons on hidden attributes. Its issuer keys,
 credentials, presentation requests and proof verification form a
 different protocol. A verifier for that protocol would need to associate
-each authenticated predicate with the corresponding LS premise. This
-profile accepts only the evidence defined above.
+each authenticated predicate with the corresponding LS premise. `Verify`
+accepts only the evidence defined above.
 
 A presentation exposes subject and issuer names, digests, the selected
 rules, bounds and visible arguments. Repeated evidence can be linked.
 The nonce appears in the contexts of hidden comparisons. Checking it
-does not authenticate the presenter or track prior use. This profile
+does not authenticate the presenter or track prior use. LS
 provides no revocation or expiry check.
 
 ## Appendix A. Document Grammar

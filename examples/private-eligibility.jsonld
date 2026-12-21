@@ -2,19 +2,9 @@
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
   "comment": "Ana proves eligibility for a housing allowance. The first rule uses a hidden income and public residence. The second uses an address that her policy excludes.",
-  "veil": {
-    "role": "holder",
-    "nonce": "city-hall-2026-12-21",
-    "neverReveal": [
-      "income"
-    ],
-    "neverUse": [
-      "address"
-    ]
-  },
   "statements": [
     {"@type": "BackwardRule", "and": [{"call": "resident", "args": [{"@id": "var:P"}, "belgium"]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 35000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
     {"@type": "BackwardRule", "and": [{"call": "address", "args": [{"@id": "var:P"}, {"@id": "var:_"}]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 20000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
-    {"@type": "Query", "and": [{"call": "eligible", "args": ["ana"]}], "then": {"call": "eligible", "args": ["ana"]}}
+    {"@type": "Present", "and": [{"call": "eligible", "args": ["ana"]}], "nonce": "city-hall-2026-12-21", "neverReveal": ["income"], "neverUse": ["address"]}
   ]
 }

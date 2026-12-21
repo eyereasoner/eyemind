@@ -1,4 +1,4 @@
-// The cryptography of Veil: a prime-order group, Schnorr signatures, Pedersen
+// LS credentials: a prime-order group, Schnorr signatures, Pedersen
 // commitments, salted-hash disclosures and zero-knowledge range proofs, all
 // over the prime-order subgroup of edwards25519 and synchronous, without
 // Node, so the command line and the playground's worker run them alike.
@@ -97,20 +97,20 @@ function recoverX(y, odd) {
 
 // A point from its encoding, which must be canonical and in the prime subgroup.
 export function decodePoint(hex) {
-  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`Veil: "${hex}" is not an encoded point`);
+  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: "${hex}" is not an encoded point`);
   let n = 0n;
   for (let i = 31; i >= 0; i--) n = (n << 8n) | BigInt(parseInt(hex.slice(2 * i, 2 * i + 2), 16));
   const odd = Number(n >> 255n), y = n & ((1n << 255n) - 1n);
   const x = y < P ? recoverX(y, odd) : null;
-  if (x === null) throw new EyemindError(`Veil: ${hex} is not a point of the curve`);
+  if (x === null) throw new EyemindError(`LS credential: ${hex} is not a point of the curve`);
   const point = Point.affine(x, y);
-  if (!point.times(ORDER).equals(IDENTITY)) throw new EyemindError(`Veil: ${hex} is not in the prime-order group`);
+  if (!point.times(ORDER).equals(IDENTITY)) throw new EyemindError(`LS credential: ${hex} is not in the prime-order group`);
   return point;
 }
 
 // The base point, y = 4/5 with even x; checked at load, as every constant is.
 export const G = Point.affine(recoverX(mod(4n * invert(5n)), 0), mod(4n * invert(5n)));
-if (!G.times(ORDER).equals(IDENTITY) || G.equals(IDENTITY)) throw new Error('Veil: the edwards25519 constants are wrong');
+if (!G.times(ORDER).equals(IDENTITY) || G.equals(IDENTITY)) throw new Error('LS credential: the edwards25519 constants are wrong');
 G.precompute();
 
 // Hashes, domain-separated: each part is prefixed with its length.
@@ -122,7 +122,7 @@ export const hashScalar = (domain, ...parts) => mod(BigInt(`0x${sha512(utf8(fram
 // that decodes to a curve point, times the cofactor 8.
 export const H = (() => {
   for (let counter = 0; ; counter++) {
-    const y = mod(BigInt(`0x${hashHex('veil/generator/H', counter)}`));
+    const y = mod(BigInt(`0x${hashHex('ls/credential/generator/H', counter)}`));
     const x = recoverX(y, 0);
     if (x === null) continue;
     const point = Point.affine(x, y).times(8n);
@@ -137,9 +137,9 @@ export function randomScalar() {
 }
 export const scalarHex = (s) => mod(s, ORDER).toString(16).padStart(64, '0');
 export function decodeScalar(hex) {
-  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`Veil: "${hex}" is not an encoded scalar`);
+  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: "${hex}" is not an encoded scalar`);
   const s = BigInt(`0x${hex}`);
-  if (s >= ORDER) throw new EyemindError(`Veil: ${hex} is not a reduced scalar`);
+  if (s >= ORDER) throw new EyemindError(`LS credential: ${hex} is not a reduced scalar`);
   return s;
 }
 
@@ -154,16 +154,16 @@ export function generateKey(secret = randomScalar()) {
 // and the message, so that it never repeats for different messages.
 export function sign(secretHex, message) {
   const x = decodeScalar(secretHex), X = G.multiply(x).encode();
-  const k = hashScalar('veil/signature/nonce', secretHex, message);
+  const k = hashScalar('ls/credential/signature/nonce', secretHex, message);
   const R = G.multiply(k).encode();
-  const e = hashScalar('veil/signature', R, X, message);
+  const e = hashScalar('ls/credential/signature', R, X, message);
   return { r: R, s: scalarHex(k + e * x) };
 }
 
 export function verify(publicHex, message, signature) {
   try {
     const X = decodePoint(publicHex), R = decodePoint(signature?.r), s = decodeScalar(signature?.s);
-    const e = hashScalar('veil/signature', signature.r, publicHex, message);
+    const e = hashScalar('ls/credential/signature', signature.r, publicHex, message);
     return G.multiply(s).equals(R.add(X.multiply(e)));
   } catch {
     return false;
@@ -175,7 +175,7 @@ export function verify(publicHex, message, signature) {
 // A claim's digest under its salt: what an issuer signs, so that a holder can
 // disclose some claims and keep the others hidden.
 export const randomSalt = () => scalarHex(randomScalar()).slice(0, 32);
-export const claimDigest = (salt, claim) => hashHex('veil/claim', salt, claim);
+export const claimDigest = (salt, claim) => hashHex('ls/credential/claim', salt, claim);
 
 // ------------------------------------------------------------ Commitments
 
@@ -192,11 +192,11 @@ export const commit = (value, blinding) => G.multiply(value).add(H.multiply(blin
 // as deterministic signature nonces are, so a proof is the same every time
 // and no two contexts share randomness.
 export function proveRange(value, blinding, bits, context) {
-  if (value < 0n || value >= 1n << BigInt(bits)) throw new EyemindError(`Veil: ${value} is not in [0, 2^${bits})`);
+  if (value < 0n || value >= 1n << BigInt(bits)) throw new EyemindError(`LS credential: ${value} is not in [0, 2^${bits})`);
   const C = commit(value, blinding).encode();
-  const seed = hashHex('veil/range/seed', scalarHex(blinding), value, context, bits);
+  const seed = hashHex('ls/credential/range/seed', scalarHex(blinding), value, context, bits);
   let counter = 0;
-  const randomScalar = () => hashScalar('veil/range/random', seed, counter++);
+  const randomScalar = () => hashScalar('ls/credential/range/random', seed, counter++);
   const blindings = Array.from({ length: bits - 1 }, () => randomScalar());
   const sum = blindings.reduce((acc, r, i) => acc + (r << BigInt(i)), 0n);
   blindings.push(mod((blinding - sum) * invert(1n << BigInt(bits - 1), ORDER), ORDER));
@@ -209,7 +209,7 @@ export function proveRange(value, blinding, bits, context) {
     z[other] = randomScalar();
     A[other] = H.multiply(z[other]).subtract(statements[other].multiply(c[other]));
     A[bit] = H.multiply(a);
-    const challenge = hashScalar('veil/range/bit', context, C, bits, i, Ci.encode(), A[0].encode(), A[1].encode());
+    const challenge = hashScalar('ls/credential/range/bit', context, C, bits, i, Ci.encode(), A[0].encode(), A[1].encode());
     c[bit] = mod(challenge - c[other], ORDER);
     z[bit] = mod(a + c[bit] * r, ORDER);
     return { commitment: Ci.encode(), c0: scalarHex(c[0]), c1: scalarHex(c[1]), z0: scalarHex(z[0]), z1: scalarHex(z[1]) };
@@ -228,7 +228,7 @@ export function verifyRange(proof, context) {
       const c = [decodeScalar(p.c0), decodeScalar(p.c1)], z = [decodeScalar(p.z0), decodeScalar(p.z1)];
       const statements = [Ci, Ci.subtract(G)];
       const A = [0, 1].map((j) => H.multiply(z[j]).subtract(statements[j].multiply(c[j])));
-      const challenge = hashScalar('veil/range/bit', context, commitment, bits, i, p.commitment, A[0].encode(), A[1].encode());
+      const challenge = hashScalar('ls/credential/range/bit', context, commitment, bits, i, p.commitment, A[0].encode(), A[1].encode());
       if (mod(c[0] + c[1], ORDER) !== challenge) return false;
       total = total.add(Ci.multiply(1n << BigInt(i)));
     }
@@ -250,7 +250,7 @@ const bitsFor = (n) => Math.max(1, n.toString(2).length);
 export function proveComparison(op, value, blinding, bound, context) {
   const C = commit(value, blinding);
   const { distance, distanceBlinding, distanceCommitment, bits } = comparisonParts(op, C, bound, value, blinding);
-  if (value < 0n || distance < 0n) throw new EyemindError(`Veil: ${value} is not ${op} ${bound}`);
+  if (value < 0n || distance < 0n) throw new EyemindError(`LS credential: ${value} is not ${op} ${bound}`);
   return {
     op, bound: String(bound), commitment: C.encode(),
     value: proveRange(value, blinding, bits, `${context}/value`),
@@ -274,9 +274,9 @@ export function verifyComparison(proof, context) {
 // computed from C alone: bound - 1 - v for lt, bound - v for le, v - bound - 1
 // for gt and v - bound for ge.
 function comparisonParts(op, C, bound, value = 0n, blinding = 0n) {
-  if (typeof bound !== 'bigint' || bound < 0n) throw new EyemindError(`Veil: a comparison bound is a non-negative integer, not ${bound}`);
+  if (typeof bound !== 'bigint' || bound < 0n) throw new EyemindError(`LS credential: a comparison bound is a non-negative integer, not ${bound}`);
   const shift = { lt: bound - 1n, le: bound, gt: -bound - 1n, ge: -bound }[op];
-  if (shift === undefined) throw new EyemindError(`Veil: ${op} is not a comparison; use lt, le, gt or ge`);
+  if (shift === undefined) throw new EyemindError(`LS credential: ${op} is not a comparison; use lt, le, gt or ge`);
   const below = op === 'lt' || op === 'le';
   const distance = below ? shift - value : value + shift;
   const distanceCommitment = below ? G.multiply(shift).subtract(C) : C.add(G.multiply(shift));

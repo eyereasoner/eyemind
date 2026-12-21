@@ -1,0 +1,41 @@
+{
+  "@type": "Credential",
+  "issuer": "social-services",
+  "key": "4a8deb644ff2d047f8fc5675eb8194a59dd6d3a60ccc7425c519bea2b5bf5019",
+  "holder": "ana",
+  "digests": [
+    "c5a5f14ffbb719a2e0401a950ed1250fb5ac86bad8e4fdbc75c9b0dffebb0c4d",
+    "54f166a5032aaf989d9c3f121b217e2c1ef73445946193444a84fb155c9b98ac",
+    "e32bfdb6507a585dcfdf6396b56c58dd5fc34da61e8d12ec3f061e8f200cf2c0"
+  ],
+  "signature": {
+    "r": "b570bae527af8ee929512d30ef21a189f26bb0191376a45a23b08dd48411b351",
+    "s": "0af42de1a52019e21a7c4ab04e5d1230ab48d8d2c9c09835e4dea2fdefd85894"
+  },
+  "claims": [
+    {
+      "claim": "income('ana', 18000)",
+      "form": "income('ana', struct('ls:commitment', '7da152f2c2043016700436b44bb40e453683c82e0192e7e2f1924fdb3a48dad6'))",
+      "salt": "71d1f9ea3a9c73c78acfe3d21b553e09",
+      "openings": [
+        {
+          "position": 1,
+          "value": "18000",
+          "blinding": "0f35d63e669256c210fab2caff862ae475fddc5177f2269419179fd8f4e58f0f"
+        }
+      ]
+    },
+    {
+      "claim": "resident('ana', 'belgium')",
+      "form": "resident('ana', 'belgium')",
+      "salt": "45d6d9e5ecfc4515f76b8b58ed7475dc",
+      "openings": []
+    },
+    {
+      "claim": "address('ana', 'Kerkstraat 1, Gent')",
+      "form": "address('ana', 'Kerkstraat 1, Gent')",
+      "salt": "4812343063a6aee634d2652c30c2ce6e",
+      "openings": []
+    }
+  ]
+}

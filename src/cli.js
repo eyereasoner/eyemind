@@ -29,7 +29,7 @@ Input formats
   Logic Script (LS) files use JSON-LD with type Program.
   Files and URLs use the extension. URLs without one use the media type.
 
-  .jsonld                 Logic Script (including Veil) or RDF
+  .jsonld                 Logic Script or RDF
   .yamlld                 YAML-LD (multiple documents form a message log)
   .cborld, .cbor          CBOR-LD
   .ttl, .trig, .nt, .nq   Turtle, TriG, N-Triples, N-Quads
@@ -46,7 +46,7 @@ Proofs and checks
       --check-proof FILE  Check a proof and print answers and verdict
                           Accepts text, JSON-LD and CBOR-LD proofs
                           Use - to read the proof from stdin
-                          Check a Veil presentation with an LS verifier
+                          Check an LS presentation with Verify
       --json              Write the check report as JSON
 
 Questions and explanations
@@ -447,18 +447,18 @@ export function main(argv, io, { load = loadInputs } = {}) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
       return 0;
     }
-    // An LS program with Veil writes a credential or a presentation, or with
+    // An LS credential request writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
-    if (loaded.veil) {
+    if (loaded.request) {
       if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || format !== null) {
-        throw new UsageError('an LS program with Veil writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
+        throw new UsageError('an LS credential request writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
       }
       if (proofFile !== null) {
-        const checked = loaded.veil.verify(document);
+        const checked = loaded.request.verify(document);
         stdout(checked.text);
         return checked.valid ? 0 : 2;
       }
-      stdout(loaded.veil.output(options));
+      stdout(loaded.request.output(options));
       return 0;
     }
     if (loaded.kind === 'sparql-update') {

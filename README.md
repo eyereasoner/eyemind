@@ -10,8 +10,8 @@ YAML-LD, CBOR-LD and Jelly.
 
 Give it facts, rules and a question. It finds answers and can produce a
 proof that someone else can check against the same inputs.
-The [Veil profile of LS](https://eyereasoner.github.io/eyemind/LS-SPEC#24-veil)
-supports selective disclosure of signed facts. Its cryptography is unaudited.
+LS can [prove a conclusion from signed facts](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure)
+while keeping an integer private. The cryptography is unaudited.
 
 ## Try it
 

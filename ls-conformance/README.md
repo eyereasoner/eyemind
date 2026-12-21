@@ -25,7 +25,7 @@ Add `w3c` to include the upstream suites and refresh the W3C reports.
 | Files | What the implementation runs |
 | --- | --- |
 | `01`–`23` | Logic Script programs in JSON-LD, as required by [Section 13](https://eyereasoner.github.io/eyemind/LS-SPEC#13-conformance). |
-| `24-veil.js` | Optional [Veil profile](https://eyereasoner.github.io/eyemind/LS-SPEC#24-veil) for selective disclosure. |
+| `24-selective-disclosure.js` | Optional [LS statements](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure) for selective disclosure. |
 | `98-javascript-notation.js` | Optional JavaScript notation through the library. Omit this file if the implementation lacks that notation. |
 | `99-command-line.js` | The eyemind command-line interface. Cases tagged `README.` cover interface features. |
 
@@ -57,7 +57,7 @@ and [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) have separat
 | [20-compilation-and-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/20-compilation-and-proofs.js) | LS-SPEC.3.5, LS-SPEC.8.2, LS-SPEC.20, README.command-line | 7 | Compilation: the order of goals and of rule documents |
 | [22-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/22-conclusions.js) | LS-SPEC.22 | 5 | Conclusions: set semantics and what a run reports |
 | [23-proofs-and-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/23-proofs-and-check-reports.js) | LS-SPEC.23.1, LS-SPEC.23.2, LS-SPEC.23.3 | 6 | Proofs and check reports: JSON-LD proof documents, reading them back as LS proofs, and check reports |
-| [24-veil.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/24-veil.js) | LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.8 | 7 | Veil: roles, claims, disclosure policy, public evidence and verification |
+| [24-selective-disclosure.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/24-selective-disclosure.js) | LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.8 | 7 | Selective disclosure: roles, claims, disclosure policy, public evidence and verification |
 | [98-javascript-notation.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/98-javascript-notation.js) | LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.7.2, LS-SPEC.8.2, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, README.command-line, README.unused-clauses | 114 | The optional JavaScript notation: scripts, names, term construction, and the forms of statements and controls only a script has |
 | [99-command-line.js](https://github.com/eyereasoner/eyemind/blob/main/ls-conformance/99-command-line.js) | README.command-line, README.json-check-reports, README.unused-clauses | 52 | Options, standard input, errors, exit codes, unused clauses and JSON check reports |
 

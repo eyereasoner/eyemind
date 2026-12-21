@@ -14,7 +14,7 @@ Where available, it also links to the saved proof and check report in JSON-LD.
 
 **Find another example.** Browse by topic or search the online catalog
 by title, topic or format. Try `SPARQL` for queries, updates and rules,
-`SHACL` for validation or `Veil` for conclusions drawn from private facts.
+`SHACL` for validation, or LS selective disclosure for conclusions drawn from private facts.
 
 **Choose a language.** [Logical English in ten languages](#logical-english-in-ten-languages)
 links to every translation. Each topic lists a translated example once,
@@ -157,7 +157,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Deontic logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic) (Logic Script) — Blank-node violations and a negation over compensation leave Alice's missed consent uncompensated, so her case requires review
 - [Dog license](https://eyereasoner.github.io/eyemind/examples/deck/dog-license) (Logic Script) — A licensing threshold based on collected dog counts
 - [Drought relief for a farm](https://eyereasoner.github.io/eyemind/examples/deck/agri-drought-relief-pl) (Prolog) — Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status
-- [Eligibility without revealing income](https://eyereasoner.github.io/eyemind/examples/deck/eligibility-veil) (Logic Script) — Veil presents Ana's eligibility under public rules without revealing her income, refusing the proof that uses her address
+- [Eligibility without revealing income](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility) (Logic Script) — Ana proves eligibility under public rules without revealing her income or using her address
 - [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le) (Logisch Nederlands) — Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten
 - [Grant policy](https://eyereasoner.github.io/eyemind/examples/deck/grant-policy) (Logic Script) — An energy grant policy grants, tops up and refuses applications, and its proof becomes the input of an audit
 - [Handicap card](https://eyereasoner.github.io/eyemind/examples/deck/handicap-card) (RDF) — One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's

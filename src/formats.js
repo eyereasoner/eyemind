@@ -46,7 +46,7 @@ import { compileLe } from './le.js';
 import { writeLe } from './le-answers.js';
 import { isLeModel } from './le-model.js';
 import { compilePl, writePl } from './pl.js';
-import { loadVeil } from './veil.js';
+import { credentialRequest } from './credentials.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
@@ -215,22 +215,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const kinds = inputs.map(([text, name], k) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
     : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || ldPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : cborData.has(k) ? 'rdf' : inputKind(name));
-  // Veil uses ordinary LS statements. Keep the private credential inputs
-  // out of the public RDF dataset and the ordinary proof writer.
-  const owner = kinds.findIndex((kind, k) => kind === 'ls-jsonld' && Object.hasOwn(programJson(inputs[k][0]), 'veil'));
-  if (owner >= 0) {
-    const [text, name] = inputs[owner];
-    const { veil, ...document } = programJson(text);
-    const credentials = inputs.filter((_, k) => k !== owner);
-    if (odrl || profiles.length || credentials.some(([, path]) => !/\.json$/i.test(path))) {
-      throw new EyemindError('Veil takes one Logic Script program and its JSON credentials without RDF profiles');
-    }
-    const compiled = compileJsonLdRules(JSON.stringify(document), { filename: name, base: baseOf(name), loadDocument });
-    if (!compiled.direct || compiled.library.size || compiled.statements.some(({ kind }) => !['Fact', 'BackwardRule', 'Query'].includes(kind))) {
-      throw new EyemindError(`${name}: Veil supports compact Logic Script Fact, BackwardRule and Query statements with logical terms`);
-    }
-    const program = loadSources([[null, name, compiled.stated]], io);
-    return { kind: 'ls-jsonld', program, compiled, veil: loadVeil(program, veil, credentials, name) };
+  // Keep credentials out of the RDF dataset. Only Present accepts them.
+  if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
+    inputs.forEach(([, name], k) => {
+      if (kinds[k] === null && /\.json$/i.test(name)) kinds[k] = 'credential';
+    });
   }
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
@@ -311,18 +300,32 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   // With an RDF profile a Logic Script file is an output contract, and --odrl
   // reads RDF snapshots only.
   if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
-    if (kinds.some((kind) => kind !== 'ls-jsonld' && kind !== 'rdf')) {
+    if (kinds.some((kind) => kind !== 'ls-jsonld' && kind !== 'rdf' && kind !== 'credential')) {
       throw new EyemindError('a Logic Script file cannot be combined with a different rule language in one run');
     }
-    const data = graphs();
-    const ordered = orderedLsJsonDataset(data.quads);
-    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
     const files = [];
     for (const [k, [text, name]] of inputs.entries()) {
       if (kinds[k] !== 'ls-jsonld') continue;
       const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, patterns: files.at(-1)?.patterns ?? 0 });
       files.push(Object.assign(compiled, { name }));
     }
+    const compiled = files.find((file) => file.request);
+    const credentials = inputs.filter((_, k) => kinds[k] === 'credential');
+    if (compiled) {
+      if (files.length !== 1 || kinds.includes('rdf') || tabling) {
+        throw new EyemindError('use one LS program with optional JSON credentials and no tabling for signed facts');
+      }
+      const { name, stated, statements, library } = compiled;
+      if (library.size || statements.some(({ kind }) => !['Fact', 'BackwardRule', 'Issue', 'Present', 'Verify'].includes(kind))) {
+        throw new EyemindError(`${name}: use Fact and BackwardRule with one Issue, Present or Verify statement`);
+      }
+      const program = loadSources([[null, name, stated]], io);
+      return { kind: 'ls-jsonld', program, compiled, request: credentialRequest(program, compiled.request, credentials, name) };
+    }
+    if (credentials.length) throw notAProgram(credentials[0][1]);
+    const data = graphs();
+    const ordered = orderedLsJsonDataset(data.quads);
+    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
     const library = new Set(files.flatMap((file) => [...file.library]));
     const generalized = files.some((file) => file.generalized);
     if (library.size) {

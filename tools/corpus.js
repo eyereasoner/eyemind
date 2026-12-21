@@ -13,7 +13,7 @@ import { leLanguages } from '../src/le-languages.js';
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
 export const KINDS = ['output', 'proof', 'check'];
 const LE_LANGUAGES = new Set(['en', 'nl', ...Object.keys(leLanguages)]);
-// Streams, updates and Veil presentations save only the command output.
+// Streams, updates and LS presentations save only the command output.
 export const artifactKinds = (entry) => entry.stream_messages || entry.output === 'json' || /\.ru$/.test(nativeSource(entry) ?? '') ? ['output'] : KINDS;
 
 export function readManifest() {

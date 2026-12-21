@@ -4,7 +4,7 @@ eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
 SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
-The Veil profile of LS presents conclusions of public rules over signed, private
+Logic Script presents conclusions of public rules over signed, private
 facts, with zero-knowledge range proofs a verifier checks.
 Logic Script files use JSON-LD with type `Program` and the `.jsonld`
 extension. Loading them supplies statements to the reasoner. The JavaScript library also states programs from scripts.
@@ -88,11 +88,11 @@ instead.
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
-  - `veil.js`: the Veil profile of LS-SPEC Section 24. An issuer program
-    signs claims about a holder, their integers as Pedersen commitments; a holder's document searches
-    every proof of a disclosed goal, refuses those its policy forbids, and presents the one a verifier
-    learns least from; a verifier's document checks a presentation with `--check-proof`, without
-    searching. `veil-crypto.js` is its cryptography over edwards25519: Schnorr signatures, salted
+  - `credentials.js`: `Issue`, `Present` and `Verify` in LS-SPEC Section 24. An issuer program
+    signs claims about a holder, their integers as Pedersen commitments; a holder's program considers
+    up to 64 proofs to depth 32, refuses those its policy forbids, and presents the one with
+    the fewest cited claims plus hidden comparisons; a verifier's document checks a presentation with `--check-proof`, without
+    searching. `credential-crypto.js` is its cryptography over edwards25519: Schnorr signatures, salted
     claim digests, commitments and zero-knowledge range proofs, deterministic and unaudited.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
@@ -185,8 +185,8 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  A Veil example is an LS holder program `name-veil.jsonld` with its credential in `data/name-veil.json`; it
-  saves only its presentation, `output/name-veil.json`.
+  A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`; it
+  saves only its presentation, `output/private-eligibility.json`.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in

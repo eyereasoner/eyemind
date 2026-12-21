@@ -25,7 +25,16 @@ export const LS_JSONLD_CONTEXT = {
     rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
     xsd: XSD,
     Program: 'ls:Program',
-    veil: { '@id': 'ls:veil', '@type': '@json' },
+    Issue: { '@id': 'ls:Issue', '@context': { issuer: 'ls:issuer', seed: 'ls:seed' } },
+    Present: { '@id': 'ls:Present', '@context': {
+      nonce: 'ls:nonce',
+      neverUse: { '@id': 'ls:neverUse', '@container': '@list' },
+      neverReveal: { '@id': 'ls:neverReveal', '@container': '@list' },
+    } },
+    Verify: { '@id': 'ls:Verify', '@context': {
+      nonce: 'ls:nonce',
+      trust: { '@id': 'ls:trust', '@type': '@json' },
+    } },
     Fact: 'ls:Fact',
     Rule: 'ls:Rule',
     RestrictedRule: 'ls:RestrictedRule',
@@ -446,7 +455,7 @@ function directProgram(text, { base, patterns }) {
   // the file; their text is written on demand.
   const stated = [];
   const say = (name, args) => stated.push({ name, args, line: statements.at(-1).index });
-  let generalized = false, rdfQueries = false, termQueries = false;
+  let generalized = false, rdfQueries = false, termQueries = false, request = null;
   try {
     only(document, ['@context', '@type', 'statements', 'comment']);
     if (document['@context'] !== LS_JSONLD_CONTEXT_URL || document['@type'] !== 'Program' || !comment(document.comment)) indirect();
@@ -514,10 +523,25 @@ function directProgram(text, { base, patterns }) {
     };
     for (const [i, node] of document.statements.entries()) {
       const kind = object(node) ? node['@type'] : null;
-      if (typeof kind !== 'string' || !Object.hasOwn(FIELDS, kind)) indirect();
-      only(node, ['@type', 'comment', ...FIELDS[kind]]);
+      const credential = ['Issue', 'Present', 'Verify'].includes(kind);
+      if (typeof kind !== 'string' || (!credential && !Object.hasOwn(FIELDS, kind))) indirect();
       if (!comment(node.comment)) indirect();
       statements.push({ node: new Struct('bnode', ['<JSON-LD program>', `s${i + 1}`]), type: new Struct('iri', [LS_JSONLD + kind]), kind, index: i + 1, start: stated.length });
+      if (credential) {
+        if (request) throw new EyemindError('use only one Issue, Present or Verify statement');
+        const { and, comment: note, ...fields } = node;
+        request = fields;
+        if (kind === 'Issue') {
+          if (and !== undefined) throw new EyemindError('Issue takes facts from the program, without "and"');
+        } else {
+          if (!Array.isArray(and) || and.length !== 1 || typeof and[0]?.call !== 'string') {
+            throw new EyemindError(`${kind} needs one ground call in "and"`);
+          }
+          say('query', premisesOf(and));
+        }
+        continue;
+      }
+      only(node, ['@type', 'comment', ...FIELDS[kind]]);
       if (kind === 'FactsFrom') {
         const location = node.document;
         if (typeof location !== 'string' || PREFIXES.test(location) || location.startsWith('_:') || /[\s<>"{}|\\^`%#?]/.test(location)) indirect();
@@ -591,7 +615,7 @@ function directProgram(text, { base, patterns }) {
     for (let j = info.start; j < end; j++) origins.push(info);
   }
   return { render, generalized, facts, library, named, patterns, program: new Struct('bnode', ['<JSON-LD program>', 'program']), requires: [],
-    inspection: new Set(), statements, origins, rdfChecks: false, graphTerms: false, rdfQueries, termQueries, direct: true, stated };
+    inspection: new Set(), statements, origins, rdfChecks: false, graphTerms: false, rdfQueries, termQueries, direct: true, stated, request };
 }
 
 // Heads in the order of their canonical texts: a then is a set of graphs,
@@ -699,7 +723,9 @@ function indexDataset(quads, error) {
 }
 
 export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
-  const inexact = inexactInteger(programJson(text) ?? null);
+  const document = programJson(text);
+  if (document?.veil !== undefined) throw new EyemindError(`${filename}: use an Issue, Present or Verify statement for signed facts`);
+  const inexact = inexactInteger(document ?? null);
   if (inexact !== null) {
     throw new EyemindError(`${filename}: the JSON number ${BigInt(inexact)} is an integer beyond 2^53, where JSON numbers are not exact; ` +
       `write it as {"@value": "...", "@type": "xsd:integer"}`);
@@ -709,7 +735,12 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     // The source relations read a program's dataset: it is made on demand.
     if (compiled) {
       return Object.defineProperty(compiled, 'quads', {
-        get: () => compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first, direct: false }).quads,
+        get: () => {
+          if (compiled.request) {
+            return parseRdf(text, { format: 'json-ld', base, scope, loadDocument: () => ({ document: LS_JSONLD_CONTEXT }) }).quads;
+          }
+          return compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first, direct: false }).quads;
+        },
       });
     }
   }
@@ -1053,7 +1084,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     ? heads.sort(byText) : heads;
 
   const [program] = programs, statements = [];
-  if (values(program, `${LS_JSONLD}veil`).length) error('use the compact LS Program with a veil object for selective disclosure');
+  if (values(program, `${LS_JSONLD}veil`).length) error('use an Issue, Present or Verify statement for signed facts');
   const requires = values(program, `${LS_JSONLD}requires`);
   if (!requires.every(isIri)) error('ls:requires needs a program IRI');
   for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {

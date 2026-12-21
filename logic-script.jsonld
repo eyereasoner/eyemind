@@ -8,9 +8,36 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "Program": "ls:Program",
-    "veil": {
-      "@id": "ls:veil",
-      "@type": "@json"
+    "Issue": {
+      "@id": "ls:Issue",
+      "@context": {
+        "issuer": "ls:issuer",
+        "seed": "ls:seed"
+      }
+    },
+    "Present": {
+      "@id": "ls:Present",
+      "@context": {
+        "nonce": "ls:nonce",
+        "neverUse": {
+          "@id": "ls:neverUse",
+          "@container": "@list"
+        },
+        "neverReveal": {
+          "@id": "ls:neverReveal",
+          "@container": "@list"
+        }
+      }
+    },
+    "Verify": {
+      "@id": "ls:Verify",
+      "@context": {
+        "nonce": "ls:nonce",
+        "trust": {
+          "@id": "ls:trust",
+          "@type": "@json"
+        }
+      }
     },
     "Fact": "ls:Fact",
     "Rule": "ls:Rule",
