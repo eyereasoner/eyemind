@@ -5,11 +5,27 @@ import { DEFAULT_GRAPH, jsonLdCompact, jsonLdExpand, jsonLdFlatten, jsonLdFrame,
 import { assert, isomorphic } from './helpers.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { htmlJsonLd } from '../src/html.js';
 import { manifestCases, MIRROR, RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 
 const terms = (text, format = 'turtle') => parseRdf(text, { format, scope: 'd' }).quads.map((q) => q.map((t) => (t === DEFAULT_GRAPH ? t : write(t))));
 
 export const tests = {
+  'HTML reads JSON-LD scripts and ignores other script types'() {
+    const page = '<base href="http://example.org/">\n' +
+      '<script type="application/ld+json" id="first">{"@id":"ann","http://example.org/parent":{"@id":"bob"}}</script>\n' +
+      '<script type="text/javascript">not data</script>\n' +
+      '<SCRIPT TYPE="application/ld+json; profile=x" id="second">{"@id":"bob","http://example.org/parent":{"@id":"cid"}}</SCRIPT>';
+    assert.deepEqual(htmlJsonLd(page).document, { '@id': 'ann', 'http://example.org/parent': { '@id': 'bob' } });
+    assert.deepEqual(htmlJsonLd(page, { fragment: 'second' }).document, { '@id': 'bob', 'http://example.org/parent': { '@id': 'cid' } });
+    assert.equal(htmlJsonLd(page, { extractAllScripts: true }).document.length, 2);
+    assert.deepEqual(terms(page, 'html').map((quad) => quad.slice(0, 3).join(' ')).sort(), [
+      "iri('http://example.org/ann') iri('http://example.org/parent') iri('http://example.org/bob')",
+      "iri('http://example.org/bob') iri('http://example.org/parent') iri('http://example.org/cid')"]);
+    assert.throws(() => htmlJsonLd('<p>no data</p>'), /no JSON-LD script/);
+    assert.throws(() => htmlJsonLd(page, { fragment: 'third' }), /no JSON-LD script with the id third/);
+  },
+
   'the tests compare datasets up to one renaming of blank nodes, inside triple terms too'() {
     const same = (a, b) => isomorphic(parseRdf(a).quads, parseRdf(b).quads);
     assert.ok(same('_:a <http://e/p> _:b .', '_:x <http://e/p> _:y .'));
@@ -183,16 +199,14 @@ export const tests = {
     assert.ok(!quads.some((q) => write(q[2]).includes('hello')));
   },
 
-  'JSON-LD 1.2 keeps native RDF base directions through JSON-LD, YAML-LD and CBOR-LD'() {
+  'JSON-LD 1.2 keeps native RDF base directions through JSON-LD'() {
     const input = JSON.stringify({ '@context': { '@vocab': 'http://e/', '@language': 'AR', '@direction': 'rtl' },
       '@id': 'http://e/s', p: 'مرحبا', q: { '@value': 'Hello', '@direction': 'ltr' } });
     const parse = (options = {}) => parseRdf(input, { format: 'json-ld', ...options }).quads;
     const expected = '<http://e/s> <http://e/p> "مرحبا"@ar--rtl .\n<http://e/s> <http://e/q> "Hello"@und--ltr .\n';
     assert.equal(writeRdf(parse(), { format: 'n-quads' }), expected);
     const quads = parseRdf(expected, { format: 'n-quads' }).quads;
-    for (const format of ['json-ld', 'yaml-ld', 'cbor-ld']) {
-      assert.ok(isomorphic(quads, parseRdf(writeRdf(quads, { format }), { format }).quads), format);
-    }
+    assert.ok(isomorphic(quads, parseRdf(writeRdf(quads, { format: 'json-ld' }), { format: 'json-ld' }).quads));
     assert.equal(writeRdf(parse({ processingMode: 'json-ld-1.1' }), { format: 'n-quads' }), expected.replace('@ar--rtl', '@ar').replace('@und--ltr', ''));
     assert.ok(isomorphic(parse({ rdfDirection: null }), parse({ processingMode: 'json-ld-1.1' })));
     assert.ok(isomorphic(parse({ processingMode: 'json-ld-1.1', rdfDirection: 'rdf-1.2' }), quads));

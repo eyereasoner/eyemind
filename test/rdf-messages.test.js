@@ -626,7 +626,7 @@ export const tests = {
     assert.equal(jelly.stdout, readFileSync(join(ROOT, `examples/output/${name}.jelly`), 'latin1'));
     const { messages } = parseRdfMessages(jelly.stdout, { format: 'jelly' });
     assert.deepEqual(messages.map((m) => m.quads.length), [4, 4, 3, 3, 4, 4]);
-    assert.match(cli(['--to', 'json-ld', ...args]).stderr, /writes turtle, trig, n-triples, n-quads, jelly, yaml-ld, not json-ld/);
+    assert.match(cli(['--to', 'json-ld', ...args]).stderr, /writes turtle, trig, n-triples, n-quads, jelly, not json-ld/);
   },
 
   'QUDT streaming omits the normalized quantities of the background'() {

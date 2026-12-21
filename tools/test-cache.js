@@ -19,7 +19,6 @@ export const cachePaths = (root = ROOT) => ({
   srltests: join(root, '.cache/srltests'),
   cdts: join(root, '.cache/sparql-cdts'),
   canon: join(root, '.cache/w3c/rdf-canon'),
-  yamlld: join(root, '.cache/w3c/yaml-ld'),
 });
 
 export function cacheFiles(directory) {

@@ -32,7 +32,7 @@ export const tests = {
     assert.equal(encoded.length, full.length + 12);
     assert.deepEqual(basicEncode(encoded), encoded);
     assert.ok(isomorphic(basicDecode(encoded.slice().reverse()), full));
-    for (const format of ['json-ld', 'yaml-ld', 'cbor-ld', 'trig', 'n-quads', 'jelly']) {
+    for (const format of ['json-ld', 'trig', 'n-quads', 'jelly']) {
       const basic = parseRdf(writeRdf(encoded, { format }), { format }).quads;
       assert.ok(isomorphic(basic, encoded), format);
       assert.ok(isomorphic(basicDecode(basic), full), format);
@@ -63,22 +63,15 @@ export const tests = {
     assert.doesNotThrow(() => basicDecode(separated));
   },
 
-  'RDF 1.2 interoperability command converts complete datasets to JSON-LD, YAML-LD and CBOR-LD and back'() {
+  'RDF 1.2 interoperability command converts complete datasets to JSON-LD and back'() {
     const text = prefixes + ':r rdf:reifies <<( :s :p :o )>> .';
     const full = parseRdf(text, { format: 'trig' }).quads;
-    for (const [format, extension] of [['json-ld', 'jsonld'], ['yaml-ld', 'yamlld']]) {
-      const encoded = cli(['--basic-encode', '--to', format], text);
-      assert.equal(encoded.code, 0, encoded.stderr);
-      assert.ok(encoded.stdout.includes('PropositionForm'));
-      const [code, output, error] = executeMemory({ files: { [`data.${extension}`]: encoded.stdout }, args: `--basic-decode data.${extension}` });
-      assert.equal(code, 0, error);
-      assert.ok(isomorphic(parseRdf(output, { format: 'trig' }).quads, full));
-    }
-    const binary = cli(['--basic-encode', '--to', 'cbor-ld'], text);
-    assert.equal(binary.code, 0, binary.stderr);
-    const decoded = cli(['--basic-decode', '--to', 'n-quads'], binary.stdout);
-    assert.equal(decoded.code, 0, decoded.stderr);
-    assert.ok(isomorphic(parseRdf(decoded.stdout, { format: 'n-quads' }).quads, full));
+    const encoded = cli(['--basic-encode', '--to', 'json-ld'], text);
+    assert.equal(encoded.code, 0, encoded.stderr);
+    assert.ok(encoded.stdout.includes('PropositionForm'));
+    const [code, output, error] = executeMemory({ files: { 'data.jsonld': encoded.stdout }, args: '--basic-decode data.jsonld' });
+    assert.equal(code, 0, error);
+    assert.ok(isomorphic(parseRdf(output, { format: 'trig' }).quads, full));
     const empty = cli(['--basic-encode'], prefixes + ':empty {}');
     assert.equal(empty.code, 0, empty.stderr);
     assert.match(empty.stdout, /:empty \{/);

@@ -5,11 +5,10 @@ import { join, resolve, sep } from 'node:path';
 import { main } from '../src/cli.js';
 import { nodeIO } from '../src/node.js';
 import { streamMessages } from '../src/node-messages.js';
-import { isCborLd } from '../src/cbor-ld.js';
 
 function write(fd, text) {
   // Written synchronously, so a large proof is complete before the exit.
-  // Jelly and CBOR-LD output is bytes, other output text.
+  // Jelly output is bytes, other output text.
   const buffer = typeof text === 'string' ? Buffer.from(text, 'utf8') : Buffer.from(text);
   let offset = 0;
   while (offset < buffer.length) {
@@ -29,10 +28,7 @@ const io = {
   streamMessages,
   stdout: (text) => write(1, text),
   stderr: (text) => write(2, text),
-  stdin: () => {
-    const bytes = readFileSync(0);
-    return bytes.toString(isCborLd(bytes) ? 'latin1' : 'utf8');
-  },
+  stdin: () => readFileSync(0, 'utf8'),
 };
 
 // The independent runner supplies only a rule file for static manifest cases.

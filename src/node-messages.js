@@ -7,7 +7,6 @@ import { rdfMessageFormat } from './formats.js';
 import { rdfFormat, servedAs } from './rdf.js';
 import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';
-import { decodeYamlLd, YamlLogProbe } from './yaml.js';
 
 const remote = (name) => /^https?:/.test(name);
 
@@ -15,12 +14,9 @@ async function messageFile(name) {
   if (name === '-') return true;
   if (/\.js$/i.test(name)) return false;
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
-  if (rdfMessageFormat(name) === 'cbor-ld') return false;
   if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
-  // A YAML-LD stream is a log once a second document opens.
-  const yaml = rdfMessageFormat(name) === 'yaml-ld';
-  const probe = yaml ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
-  const body = yaml ? decodeChunks(createReadStream(name), 'yaml-ld') : createReadStream(name, { encoding: 'utf8' });
+  const probe = new RdfMessageReader({ probe: true });
+  const body = createReadStream(name, { encoding: 'utf8' });
   for await (const text of body) {
     probe.write(text);
     if (probe.isLog) return true;
@@ -30,11 +26,11 @@ async function messageFile(name) {
   return probe.isLog;
 }
 
-// Text decodes across chunk boundaries; YAML-LD requires valid UTF-8.
+// Text decodes across chunk boundaries.
 // Jelly is binary, one character for each byte.
 async function* decodeChunks(body, format) {
-  const decoder = ['jelly', 'cbor-ld'].includes(format) ? null : new TextDecoder('utf-8', { fatal: format === 'yaml-ld' });
-  const decode = (bytes, stream) => format === 'yaml-ld' ? decodeYamlLd(bytes, { decoder, stream }) : decoder.decode(bytes, { stream });
+  const decoder = format === 'jelly' ? null : new TextDecoder('utf-8');
+  const decode = (bytes, stream) => decoder.decode(bytes, { stream });
   if (body) for await (const bytes of body) yield decoder ? decode(bytes, true) : Buffer.from(bytes).toString('latin1');
   const tail = decoder ? decode(undefined, false) : '';
   if (tail) yield tail;
@@ -47,8 +43,7 @@ async function openSource(name) {
   }
   if (!remote(name)) {
     const format = rdfMessageFormat(name);
-    const body = format === 'yaml-ld' ? decodeChunks(createReadStream(name), format)
-      : createReadStream(name, { encoding: format === 'jelly' ? 'latin1' : 'utf8' });
+    const body = createReadStream(name, { encoding: format === 'jelly' ? 'latin1' : 'utf8' });
     return { body, base: pathToFileURL(resolve(name)).href, format };
   }
   const controller = new AbortController();
@@ -76,8 +71,8 @@ async function remoteInput(name) {
   const source = await openSource(name);
   const chunks = source.body[Symbol.asyncIterator]();
   const seen = [];
-  let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : source.format === 'cbor-ld' ? false : /\.js$/i.test(new URL(name).pathname) ? false : null;
-  const probe = source.format === 'yaml-ld' || rdfFormat(name) === 'yaml-ld' ? new YamlLogProbe() : new RdfMessageReader({ probe: true });
+  let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : /\.js$/i.test(new URL(name).pathname) ? false : null;
+  const probe = new RdfMessageReader({ probe: true });
   while (isLog === null) {
     const { value, done } = await chunks.next();
     if (done) {
@@ -112,7 +107,7 @@ export async function streamMessages(request, io) {
       } else if (await messageFile(name)) logs.push({ name, index });
       else inputs.push([name, io.readFile(name)]);
     }
-    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), Jelly messages, or several YAML-LD documents (.yamlld)');
+    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
     for (const { name, index, source: opened } of logs) {
       const source = opened ?? await openSource(name);
       const scope = request.scope(name, index);
