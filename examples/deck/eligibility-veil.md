@@ -119,8 +119,9 @@ and the range proof, without searching, and prints what it learned:
 % resting on: social-services (resident, income)
 ```
 
-Veil is experimental, and its cryptography is unaudited: it shows what such
-reasoning can do, not a system to trust with real secrets.
+Veil's cryptography is written out in eyemind, unaudited and not
+constant-time: it shows what such reasoning can do, not a system to trust with
+real secrets.
 
 ## Try it
 

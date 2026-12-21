@@ -592,9 +592,8 @@ consults `q('b')`, is listed only if removing it changes no conclusion.
 
 ### Proofs that keep secrets
 
-A proof usually shows everything: rules, facts, every step. Veil, an
-experimental part of eyemind, keeps the rules public and lets facts stay
-private. An issuer signs claims about a holder in a `.veil` document, and
+A proof usually shows everything: rules, facts, every step. Veil keeps
+the rules public and lets facts stay private. An issuer signs claims about a holder in a `.veil` document, and
 each integer of a claim becomes a commitment that hides it. The holder's
 `.veil` document gives the public rules, the credentials, a policy such as
 `never reveal income.` and the goal to disclose. Veil finds every proof of

@@ -3,9 +3,9 @@
 // over the prime-order subgroup of edwards25519 and synchronous, without
 // Node, so the command line and the playground's worker run them alike.
 //
-// This is an experimental, unaudited implementation for research: BigInt
-// arithmetic is not constant-time, so it must not guard secrets against an
-// attacker who can time it.
+// This implementation is unaudited, and its BigInt arithmetic is not
+// constant-time, so it must not guard secrets against an attacker who can
+// time it.
 import { DIGESTS, utf8 } from './digest.js';
 import { EyemindError } from './terms.js';
 

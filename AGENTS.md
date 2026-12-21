@@ -4,8 +4,8 @@ eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
 It reads and writes RDF in every common syntax, and reads Notation3 (N3),
 SPARQL queries and updates, SPARQL RL (SRL), Logic Script in JSON-LD and SHACL.
-Veil (`.veil`), experimental, presents conclusions of public rules over signed,
-private facts, with zero-knowledge range proofs a verifier checks.
+Veil (`.veil`) presents conclusions of public rules over signed, private
+facts, with zero-knowledge range proofs a verifier checks.
 Logic Script files use JSON-LD with type `Program` and the `.jsonld`
 extension. Loading them supplies statements to the reasoner. The JavaScript library also states programs from scripts.
 LS text conclusions, proofs and check reports are JavaScript expressions that a
@@ -19,7 +19,10 @@ to LS too and writes its answers as a Prolog document.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
-goals, and keep error messages specific and user-facing text direct.
+goals, and keep error messages specific and user-facing text direct. Never
+call a capability experimental: eyemind is research, which can fail, and
+development alike. Say what a capability does and state its concrete limits
+instead.
 
 ## Repository map
 
@@ -84,7 +87,7 @@ goals, and keep error messages specific and user-facing text direct.
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
-  - `veil.js`: Veil (`.veil`), experimental: public rules over private facts. An issuer's document
+  - `veil.js`: Veil (`.veil`): public rules over private facts. An issuer's document
     signs claims about a holder, their integers as Pedersen commitments; a holder's document searches
     every proof of a disclosed goal, refuses those its policy forbids, and presents the one a verifier
     learns least from; a verifier's document checks a presentation with `--check-proof`, without
