@@ -593,6 +593,36 @@ A clause that is consulted only by a negation, the way `not(s('a'))`
 consults `q('b')`, is listed only if removing it changes no conclusion.
 [Unused clauses](#unused-clauses)
 
+### A checker for AI
+
+![Quill compares a regulation with the rules a model proposed from it and asks: is this rule what the law says? Below the rules, the proof is marked checked, and Checker says: yours to review; I check the proof.](assets/book/proofs/04-review.svg)
+
+<p aria-hidden="true"><em>Quill compares a regulation with the rules a model proposed from it and asks: is this rule what the law says? Below the rules, the proof is marked checked, and Checker says: yours to review; I check the proof.</em></p>
+
+A language model reads a regulation well and answers fluently, but it
+cannot show that its answer follows from the regulation. eyemind can, and
+the two fit together. A model proposes facts and rules from the documents,
+eyemind derives the answers, Checker verifies the proof against those facts
+and rules, and the model explains the checked answer in plain words, or
+`--explain` does. Retrieval can find the right documents; it does not by
+itself establish that a conclusion follows from them.
+
+The division also says what each part can be trusted with. Checker trusts
+the program, not the reasoner and not the model. A checked proof
+establishes that the answers follow from the facts and rules; it does not
+establish that the facts are true, or that a rule says what the document
+says. A wrong rule that a model proposes yields a wrong answer with a valid
+proof. So people review the rules, as they review the text of a law, and
+Logical English keeps the rules readable for them. Absence needs the same
+care: `not` holds when the program does not derive something
+([What is not there](#2-what-is-not-there)), so whether a missing record
+counts as a no is a decision for whoever writes the rules.
+
+eyemind supplies the reasoning, the checked proof and the explanation.
+Connecting a model and a retrieval system to it is left to the application
+that uses it: intelligence and reliability need not come from the same
+component.
+
 ### Proofs that keep secrets
 
 A proof usually shows everything: rules, facts, every step. Veil keeps
@@ -645,6 +675,16 @@ recorded calls one level at a time and replays the recorded firings
 against the source program. That evidence lets it check the claims
 without calling the reasoner to reconstruct the search.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+
+In 2020 Patrick Lewis and his colleagues combined a language model with
+retrieval from documents, and named providing provenance for its decisions
+as an open problem. The same year Artur d'Avila Garcez and Luis Lamb argued
+that trust and accountability in AI call for reasoning and sound
+explanation to be integrated with learning, which they called the third
+wave of neurosymbolic AI. A checked proof is one answer to both: the
+provenance of each conclusion, in a form anyone can verify.
+[Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401) ·
+[Garcez and Lamb, *Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876)
 
 In 1985 Shafi Goldwasser, Silvio Micali and Charles Rackoff conceived
 zero-knowledge proofs, which convey nothing beyond the truth of what they

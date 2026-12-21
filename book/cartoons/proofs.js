@@ -52,3 +52,20 @@ writeFrame(OUT, '03-unused.svg', {
     bubble({ x: 20, y: 14, w: 230, h: 56, tx: 90, lines: ['Which rules', 'do nothing?'] }) +
     bubble({ x: 380, y: 14, w: 250, h: 56, tx: 540, lines: ['These three change', 'no conclusion.'] }),
 });
+
+// A model proposes the rules; people review them, Checker the proof.
+writeFrame(OUT, '04-review.svg', {
+  title: 'Quill compares a regulation with the rules a model proposed from it and asks: is this rule what the law says? Below the rules, the proof is marked checked, and Checker says: yours to review; I check the proof.',
+  cast: ['quill', 'checker'],
+  body: GROUND + character('quill', 10, 70) +
+    '        <g transform="translate(160 100) rotate(-4)"><rect class="paperf" width="104" height="96" rx="5"/>\n' +
+    '          <text class="hand" x="52" y="24" font-size="15" text-anchor="middle">regulation</text>\n' +
+    '          <path class="ln thin" d="M12 40 H92 M12 54 H84 M12 68 H90 M12 82 H70"/></g>\n' +
+    '        <path class="ln" d="M272 148 L292 148 M284 140 L292 148 L284 156"/>\n' +
+    card(298, 100, 150, ['eligible(P) :-', '  income(P, I),', '  lt(I, 35000).'], { cls: 'peachf' }) +
+    '        <text class="hand" x="373" y="186" font-size="14" text-anchor="middle">a model proposed</text>\n' +
+    '        <text class="handok" x="373" y="214" font-size="18" text-anchor="middle">proof checked</text>\n' +
+    character('checker', 470, 70) +
+    bubble({ x: 20, y: 14, w: 250, h: 56, tx: 90, size: 16, lines: ['Is this rule what', 'the law says?'] }) +
+    bubble({ x: 370, y: 14, w: 260, h: 56, tx: 540, size: 16, cls: 'handok', lines: ['Yours to review.', 'I check the proof.'] }),
+});
