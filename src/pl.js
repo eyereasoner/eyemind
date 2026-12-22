@@ -9,7 +9,7 @@
 // does, unless they are recursive; then they run forward too, each gated by
 // the demand facts its callers derive, so that every call is answered once
 // (the magic-set transformation), as a table would answer it.
-import { EMPTY, EyemindError, Struct, Var, conjunction, isGround, listFromItems } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, isGround, listFromItems, properListItems } from './terms.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { loadText } from './lang.js';
@@ -1384,7 +1384,7 @@ function js(term) {
 
 // A term in Prolog's canonical text: atoms bare when they can be, strings
 // double-quoted, compounds in functional notation and lists in brackets.
-export function writePlTerm(term) {
+function writePlTerm(term) {
   if (term instanceof Var) return isAnonymous(term) ? '_' : term.name.replace(/'$/, '');
   if (typeof term === 'bigint') return String(term);
   if (typeof term === 'number') return realText(term);
@@ -1416,8 +1416,8 @@ function layout(term, indent = 0, broken = false) {
   const inline = writePlTerm(term);
   if ((!broken || term === EMPTY) && indent + [...inline].length <= 88) return inline;
   if (!(term instanceof Struct) || term.name === STRING) return inline;
-  const padding = ' '.repeat(indent + 4), items = listItems(term);
-  if (items !== null) {
+  const padding = ' '.repeat(indent + 4), items = term === EMPTY ? null : properListItems(term);
+  if (items) {
     if (items.every((item) => !(item instanceof Struct) || (item.name === STRING && item.args.length === 1))) {
       const lines = [padding];
       items.forEach((item, at) => {
@@ -1433,15 +1433,6 @@ function layout(term, indent = 0, broken = false) {
   const name = atomText(unescape(term.name, term.args.length));
   if (term.args.length === 1) return `${name}(${layout(term.args[0], indent)})`;
   return `${name}(\n${term.args.map((arg) => padding + layout(arg, indent + 4)).join(',\n')}\n${' '.repeat(indent)})`;
-}
-
-function listItems(term) {
-  const items = [];
-  while (term instanceof Struct && term.name === '.' && term.args.length === 2) {
-    items.push(term.args[0]);
-    term = term.args[1];
-  }
-  return term === EMPTY && items.length ? items : null;
 }
 
 const atomText = (name) => /^[a-z][A-Za-z0-9_]*$/.test(name) ? name : quoteText(name, "'");

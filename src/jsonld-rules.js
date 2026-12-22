@@ -290,7 +290,7 @@ export function orderedLsJsonDataset(quads) {
 // put in canonical order on its own, and the parts are numbered by the place
 // of the statement they hold. A long program is thus no long chain of blank
 // nodes for canonicalization to follow.
-export function orderedProgramDataset(quads) {
+function orderedProgramDataset(quads) {
   const write = blankWriter();
   const STATEMENTS_LIST = `${LS_JSONLD}statements`, FIRST = `${RDF}first`, REST = `${RDF}rest`;
   const blanksOf = (term, out = []) => {

@@ -15,7 +15,7 @@ import { text, variant } from './common.js';
 import { checkAnswers } from './fidelity.js';
 import { Program } from './program.js';
 import {
-  Env, EyemindError, Struct, Var, flattenConjunction, isCallable, isGround, isTerm, key, keyArity, keyName, listFromItems,
+  EyemindError, Struct, Var, flattenConjunction, isCallable, isGround, isTerm, key, keyArity, keyName, listFromItems,
   properListItems, variables,
 } from './terms.js';
 import { readTerms } from './reader.js';
@@ -268,7 +268,6 @@ function readDocument(document, fail, spellings) {
   const claims = [];
   const steps = new Map();
   const certificate = { calls: new Map(), callTerms: new Map(), listings: new Map() };
-  const empty = new Env();
   try {
     for (const [term] of readTerms(document)) {
       // A writer names a proof's variables itself; the checker's own names,
@@ -278,7 +277,7 @@ function readDocument(document, fail, spellings) {
         continue;
       }
       if (isTerm(term, 'derived', 2) || isTerm(term, 'called', 2)) {
-        readCertificate(term, certificate, fail, empty);
+        readCertificate(term, certificate, fail);
         continue;
       }
       if (!isTerm(term, 'step', 4)) {
@@ -286,8 +285,8 @@ function readDocument(document, fail, spellings) {
         continue;
       }
       const [goal, by, bindingList, useList] = term.args;
-      const bindings = properListItems(bindingList, empty);
-      const uses = properListItems(useList, empty);
+      const bindings = properListItems(bindingList);
+      const uses = properListItems(useList);
       if (bindings === null || uses === null || !bindings.every((pair) => isTerm(pair, '=', 2))) {
         fail.add('step bindings must be an object and uses an array', goal);
         continue;
@@ -309,9 +308,9 @@ function readDocument(document, fail, spellings) {
 // A certificate statement: called/2, listing every answer of its call, or
 // derived/2, listing every fact forward rules derived for the relation of
 // its pattern.
-function readCertificate(term, certificate, fail, empty) {
+function readCertificate(term, certificate, fail) {
   const [subject, list] = term.args;
-  const items = properListItems(list, empty);
+  const items = properListItems(list);
   const table = term.name === 'called';
   // A listing names its relation by the name applied to distinct variables.
   const pattern = table || typeof subject === 'string' || (subject instanceof Struct &&

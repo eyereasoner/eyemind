@@ -29,8 +29,8 @@ const check = (presentation, v = verifier()) => v.verify(JSON.stringify(presenta
 export const tests = {
   'LS uses the prime-order subgroup of edwards25519, signs and commits'() {
     // The base point encodes as Ed25519's, y = 4/5 with even x.
-    assert.equal(G.encode(), '5866666666666666666666666666666666666666666666666666666666666666');
-    assert.ok(!decodePoint(H.encode()).equals(G));
+    assert.equal(G().encode(), '5866666666666666666666666666666666666666666666666666666666666666');
+    assert.ok(!decodePoint(H().encode()).equals(G()));
     const key = generateKey(42n), signature = sign(key.secret, 'claim');
     assert.equal(verify(key.public, 'claim', signature), true);
     assert.equal(verify(key.public, 'other claim', signature), false);

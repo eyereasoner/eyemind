@@ -78,7 +78,22 @@ export function driver(page) {
     },
     status: () => evaluate("document.getElementById('status').textContent"),
     output: () => evaluate("document.getElementById('output').value"),
+    // The colored input: its text, and each token with its class.
+    highlighted: () => evaluate(`(() => {
+      const layer = document.querySelector('.input-card .highlight');
+      return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
+    })()`),
     messages: () => evaluate("document.getElementById('messages').textContent"),
+    // Prove the program, then enter the proof as the one to check.
+    async enterProof(pattern = /^step\(/m) {
+      await this.select('mode', '--proof');
+      await this.run();
+      const proof = await this.output();
+      assert.match(proof, pattern);
+      await this.select('mode', '--check-proof');
+      await this.type('proof-input', proof);
+      return proof;
+    },
     async run() {
       await evaluate("document.getElementById('run').click()");
       await until("!document.getElementById('run').disabled && document.getElementById('status').textContent !== 'Running…'", 'the run');
@@ -316,12 +331,7 @@ export const tests = [
     assert.equal(await p.output(), "// Answers: each instance of a goal that holds.\n" +
       "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'), 'default_graph')\n");
     await p.select('goal', '');
-    await p.select('mode', '--proof');
-    await p.run();
-    const proof = await p.output();
-    assert.match(proof, /^step\(/m);
-    await p.select('mode', '--check-proof');
-    await p.type('proof-input', proof);
+    const proof = await p.enterProof();
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --check-proof proof\.js examples\/socrates\.jsonld examples\/data\/socrates\.jsonld$/);
@@ -351,12 +361,7 @@ export const tests = [
     await p.open(withoutOdrl, 390, true);
     assert.equal(await page.evaluate("document.getElementById('odrl').checked"), false);
     await page.evaluate("document.getElementById('odrl').click()");
-    await p.select('mode', '--proof');
-    await p.run();
-    const proof = await p.output();
-    assert.match(proof, /^step\(/m);
-    await p.select('mode', '--check-proof');
-    await p.type('proof-input', proof);
+    await p.enterProof();
     await page.evaluate("document.getElementById('share-link').click()");
     await p.until("document.getElementById('share-url').value.includes('#state=')", 'the enabled ODRL switch and proof');
     const withOdrl = await page.evaluate("document.getElementById('share-url').value");
@@ -410,12 +415,7 @@ export const tests = [
       document.getElementById('save-output').click();
     })()`);
     assert.equal(await page.evaluate('window.savedFilename'), 'output.ttl');
-    await p.select('mode', '--proof');
-    await p.run();
-    const proof = await p.output();
-    assert.match(proof, /^step\(/m);
-    await p.select('mode', '--check-proof');
-    await p.type('proof-input', proof);
+    await p.enterProof();
     await page.evaluate("document.getElementById('share-link').click()");
     await p.until("document.getElementById('share-url').value.includes('#state=')", 'the entailment switch and proof');
     await p.open(await page.evaluate("document.getElementById('share-url').value"), 390, true);
@@ -454,12 +454,7 @@ export const tests = [
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/);
       assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.ttl`, import.meta.url), 'utf8'));
-      await p.select('mode', '--proof');
-      await p.run();
-      const proof = await p.output();
-      assert.match(proof, /^step\(/m);
-      await p.select('mode', '--check-proof');
-      await p.type('proof-input', proof);
+      const proof = await p.enterProof();
       if (name === 'measurement-shacl') continue; // check the proof after restoring the shared session
       await p.run();
       assert.match(await p.output(), /verdict\('checked'\)/);
@@ -549,10 +544,7 @@ mortal(Person) :- human(Person), \+ immortal(Person).
 ?- Value is 6 // 2, _Result = -1.5e+2.
 `;
     await p.type('input', source);
-    const tokens = await page.evaluate(`(() => {
-      const layer = document.querySelector('.input-card .highlight');
-      return [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]);
-    })()`);
+    const { tokens } = await p.highlighted();
     for (const token of [
       ['t-comment', '% comment with :- and uppercase Name'], ['t-comment', '/* comment with ?- */'],
       ['t-iri', 'fact'], ['t-string', "'it''s 50%'"], ['t-string', String.raw`"a""b\"c"`],
@@ -587,10 +579,7 @@ query names is:
     for (const [width, mobile] of [[1280, false], [390, true]]) {
       await p.open(`${base}#example=socrates-en-le`, width, mobile);
       await p.type('input', source);
-      const { text, tokens } = await page.evaluate(`(() => {
-        const layer = document.querySelector('.input-card .highlight');
-        return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
-      })()`);
+      const { text, tokens } = await p.highlighted();
       assert.equal(text, source + ' ');
       for (const token of [
         ['t-comment', '% comment with if and *a person*'], ['t-comment', '# another comment'], ['t-comment', '/* comment across\n   two lines */'],
@@ -631,10 +620,7 @@ vraag scores is:
     for (const [width, mobile] of [[1280, false], [390, true]]) {
       await p.open(`${base}#example=mobility-dossiers-nl-le`, width, mobile);
       await p.type('input', source);
-      const { text, tokens } = await page.evaluate(`(() => {
-        const layer = document.querySelector('.input-card .highlight');
-        return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
-      })()`);
+      const { text, tokens } = await p.highlighted();
       assert.equal(text, source + ' ');
       for (const token of [
         ['t-comment', '% commentaar met als en *een zaak*'], ['t-comment', '# toelichting'],
@@ -750,12 +736,7 @@ vraag scores is:
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.output(), /^3 is reachable\n    because 2 is reachable\n/m);
-    await p.select('mode', '--proof');
-    await p.run();
-    const proof = await p.output();
-    assert.match(proof, /^called\(is_reachable\(3\), \[is_reachable\(3\)\]\)$/m);
-    await p.select('mode', '--check-proof');
-    await p.type('proof-input', proof);
+    await p.enterProof(/^called\(is_reachable\(3\), \[is_reachable\(3\)\]\)$/m);
     await page.evaluate("document.getElementById('share-link').click()");
     await p.until("document.getElementById('share-url').value.includes('#state=')", 'the tabling switch and proof');
     await p.open(await page.evaluate("document.getElementById('share-url').value"), 390, true);
@@ -988,12 +969,8 @@ vraag scores is:
       await p.open(`${base}#example=${name}`);
       await p.run();
       assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.jsonld`, import.meta.url), 'utf8'));
-      await p.select('mode', '--proof');
-      await p.run();
-      const proof = await p.output();
+      const proof = await p.enterProof();
       assert.doesNotMatch(proof, /activated\(/);
-      await p.select('mode', '--check-proof');
-      await p.type('proof-input', proof);
       await p.run();
       assert.match(await p.output(), /verdict\('checked'\)/);
     }

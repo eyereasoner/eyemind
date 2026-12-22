@@ -24,7 +24,7 @@ import { resolveIriRef } from '../src/rdf-prelude.js';
 import { literalOf, parseRdf, writeRdf } from '../src/rdf.js';
 import { Struct } from '../src/terms.js';
 import { cachePaths } from '../tools/test-cache.js';
-import { isomorphic } from './helpers.js';
+import { canonicalJsonLd, isomorphic } from './helpers.js';
 
 export const JSONLD_SOURCE = 'https://github.com/w3c/json-ld-api';
 export const JSONLD_PATHS = ['tests/toRdf', 'tests/expand', 'tests/fromRdf', 'tests/compact', 'tests/flatten', 'tests/html'];
@@ -62,16 +62,6 @@ export function jsonLdCases({ mirror = cachePaths().jsonld } = {}) {
   });
 }
 
-// Expanded JSON-LD in a form that compares arrays in any order, but lists in theirs.
-function canonical(value, list = false) {
-  if (Array.isArray(value)) {
-    const items = value.map((item) => canonical(item));
-    return JSON.stringify(list ? items : items.sort());
-  }
-  if (value && typeof value === 'object') return JSON.stringify(Object.keys(value).sort().map((k) => [k, canonical(value[k], k === '@list')]));
-  return JSON.stringify(value);
-}
-
 function scoreFromRdf(c, option) {
   const negative = c.types.includes('jld:NegativeEvaluationTest');
   const quads = parseRdf(readFileSync(join(c.mirror, 'tests', c.input), 'utf8'), { format: 'n-quads', scope: 'input' }).quads;
@@ -84,7 +74,7 @@ function scoreFromRdf(c, option) {
   }
   if (negative) return { status: 'failed', message: `accepted, expected ${c.expectErrorCode}` };
   const expected = JSON.parse(readFileSync(join(c.mirror, 'tests', c.expect), 'utf8'));
-  return canonical(output) === canonical(expected) ? { status: 'passed' } : { status: 'failed', message: 'the document differs from the expected one' };
+  return canonicalJsonLd(output) === canonicalJsonLd(expected) ? { status: 'passed' } : { status: 'failed', message: 'the document differs from the expected one' };
 }
 
 // Generalized N-Quads, for the cases that produce them: one quad a line.
@@ -158,7 +148,7 @@ export function scoreJsonLdCase(c) {
     }
     if (negative) return { status: 'failed', message: `accepted, expected ${c.expectErrorCode}` };
     const expected = JSON.parse(readFileSync(file(c.expect), 'utf8'));
-    return canonical(output) === canonical(expected) ? { status: 'passed' } : { status: 'failed', message: 'the document differs from the expected one' };
+    return canonicalJsonLd(output) === canonicalJsonLd(expected) ? { status: 'passed' } : { status: 'failed', message: 'the document differs from the expected one' };
   }
   const text = typeof input === 'string' ? input : JSON.stringify(input);
   let actual;

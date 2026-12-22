@@ -137,7 +137,27 @@ const tokenizePhrase = (phrase, elision) => normalize(phrase).split(' ').flatMap
   return part ? [part, word.slice(part.length)] : [word];
 });
 
-export const leLanguages = Object.fromEntries(Object.entries(names).map(([code, name], i) => {
+// An object whose values are made when first read: make(key) for each key.
+// A run reads at most one language, so the others cost nothing.
+export function lazyTable(keys, make) {
+  const table = {};
+  for (const key of keys) {
+    Object.defineProperty(table, key, {
+      enumerable: true,
+      configurable: true,
+      get() {
+        const value = make(key);
+        Object.defineProperty(table, key, { value, enumerable: true });
+        return value;
+      },
+    });
+  }
+  return table;
+}
+
+const codes = Object.keys(names);
+export const leLanguages = lazyTable(codes, (code) => {
+  const name = names[code], i = codes.indexOf(code);
   const phrases = Object.fromEntries(Object.entries(vocabulary).map(([key, row]) => [key, row[i].split('|')]));
   const elision = elisions[code], words = Object.fromEntries(Object.entries(phrases).map(([key, forms]) =>
     [key, forms.map((form) => tokenizePhrase(form, elision))]));
@@ -148,9 +168,11 @@ export const leLanguages = Object.fromEntries(Object.entries(names).map(([code, 
   const builtins = templates.flatMap(([op, ...forms]) => forms[i].split('|').map((form) => [op, form.replace(/\{[1-4]\}/g, '*x*')]));
   const groups = [['all', 'and'], ['atLeastOne', 'or'], ['any', 'or'], ['either', 'or']]
     .flatMap(([key, op]) => words[key].map((form) => [form, op]));
-  return [code, { code, name, phrases, words, definite, articles, introducing, questions, builtins, groups, elision,
-    contractions: contractions[code] ?? {} }];
-}));
+  return { code, name, phrases, words, definite, articles, introducing, questions, builtins, groups, elision,
+    contractions: contractions[code] ?? {} };
+});
+// The words that open a document, which select its language.
+const openers = new Map(codes.map((code, i) => [tokenizePhrase(vocabulary.opener[i].split('|')[0], elisions[code]).join(' '), code]));
 
 // The opener follows any leading comments. Its spelling selects the language,
 // even though each of these documents uses .le as its extension.
@@ -160,5 +182,5 @@ export function leLanguage(text) {
   const opener = normalize(start).replace(/\s+/g, ' ');
   if (opener === dutchOpener) return 'nl';
   if (opener === 'the target language is') return 'en';
-  return Object.values(leLanguages).find((locale) => locale.words.opener[0].join(' ') === opener)?.code ?? null;
+  return openers.get(opener) ?? null;
 }

@@ -81,7 +81,8 @@ export function listFromItems(items, tail = EMPTY) {
   return result;
 }
 
-export function properListItems(term, env) {
+// The items of a proper list, or null for any other term.
+export function properListItems(term, env = UNBOUND) {
   const items = [];
   let cursor = deref(term, env);
   while (cursor instanceof Struct && cursor.name === '.' && cursor.args.length === 2) {
@@ -189,6 +190,9 @@ export class Env {
     }
   }
 }
+
+// No bindings, for reading terms as they stand.
+const UNBOUND = new Env();
 
 export function deref(term, env) {
   if (!(term instanceof Var)) return term;

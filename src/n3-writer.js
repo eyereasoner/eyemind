@@ -5,7 +5,7 @@
 // Skolem term skolem(Rule, Variable, Arguments) is a blank node, the same one
 // for the same rule firing.
 import { readTerms } from './reader.js';
-import { Struct, Var, identity } from './terms.js';
+import { Struct, Var, identity, properListItems } from './terms.js';
 import { write } from './writer.js';
 import { LOG, RDF, XSD } from './n3-parser.js';
 
@@ -182,12 +182,8 @@ class Writer {
 }
 
 function listItems(t) {
-  const items = [];
-  while (t instanceof Struct && t.name === '.' && t.args.length === 2) {
-    items.push(t.args[0]);
-    t = t.args[1];
-  }
-  if (t !== '[]') throw new N3WriteError('an open list is not an N3 term');
+  const items = properListItems(t);
+  if (!items) throw new N3WriteError('an open list is not an N3 term');
   return items;
 }
 

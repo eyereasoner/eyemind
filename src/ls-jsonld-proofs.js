@@ -11,11 +11,10 @@
 import { LS_JSONLD, LS_JSONLD_CONTEXT_URL } from './jsonld-rules.js';
 import { checkReport } from './proof.js';
 import { readTerm, readTerms } from './reader.js';
-import { Env, EyemindError, isTerm, properListItems } from './terms.js';
+import { EyemindError, isTerm, properListItems } from './terms.js';
 import { quote, write } from './writer.js';
 
 const PLAIN_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
-const EMPTY = new Env();
 
 // The keys each kind of statement has, besides @type.
 const FIELDS = {
@@ -35,8 +34,8 @@ export function proofToLsJson(document) {
 function statementOf(term) {
   if (isTerm(term, 'step', 4)) {
     const [goal, by, bindingList, useList] = term.args;
-    const bindings = properListItems(bindingList, EMPTY);
-    const uses = properListItems(useList, EMPTY);
+    const bindings = properListItems(bindingList);
+    const uses = properListItems(useList);
     if (bindings !== null && uses !== null && bindings.every((pair) => isTerm(pair, '=', 2) && typeof pair.args[0] === 'string')) {
       return {
         '@type': 'Step', fact: write(goal), by: write(by),
@@ -45,7 +44,7 @@ function statementOf(term) {
       };
     }
   } else if (isTerm(term, 'derived', 2) || isTerm(term, 'called', 2)) {
-    const items = properListItems(term.args[1], EMPTY);
+    const items = properListItems(term.args[1]);
     if (items !== null) {
       return term.name === 'derived'
         ? { '@type': 'Listing', pattern: write(term.args[0]), facts: items.map((item) => write(item)) }

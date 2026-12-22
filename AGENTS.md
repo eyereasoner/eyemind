@@ -72,11 +72,16 @@ instead.
     `shacl-ui.js` computes SHACL 1.2 UI orderings.
     `qudt-catalog.js` is QUDT's unit catalog, generated; never edit it.
   - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL contradiction rules that halt on `'false'`, compiled to standalone LS.
-  - `le.js`: Logical English (`.le`) compiled to LS, reading documents with the tokens and templates
-    of `le-words.js`; `le-answers.js` writes its answers as `.le` sentences. `LE-SPEC.md`
+  - `le.js`: Logical English (`.le`) compiled to LS: it reads the declarations of a document, its
+    clauses in turn, and states them with the helper relations of `le-helpers.js`.
+    `le-words.js` has the tokens and templates, `le-documents.js` splits a document into sections
+    and sentences, `le-compiler.js` turns sentences into goals, and `le-data.js` RDF data into facts.
+    `le-passes.js` (recursion, flip queries, source-scoped proofs, levels of negation) and
+    `le-abduction.js` rewrite the clauses, on the goals of `le-goals.js`; `le-review.js` warns of
+    doubtful wording. `le-answers.js` writes the answers as `.le` sentences. `LE-SPEC.md`
     says what it reads of the core that LE 1.0 and Logical English 2 share, and how
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
-    `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
+    `le-languages.js`: the vocabularies of the localized `.le` languages, each made when first read, selected by a document's
     first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
     Portuguese, Spanish, French, Italian, German, Swedish, Danish and Polish.
     `LE-SPEC.md` describes them; `le-words.js` matches a Scandinavian definite suffix and Polish cases by stem, when a phrase refers back to a variable.

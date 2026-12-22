@@ -27,6 +27,28 @@ export function proven(source, options = {}) {
   return result;
 }
 
+// The answers of a program whose proof the certificate format establishes or
+// not: a proof, when made, checks, and otherwise the reasoner refuses it.
+export function reasoned(source, options = {}) {
+  const prog = typeof source === 'string' ? program(source) : source;
+  try {
+    return proven(prog, options);
+  } catch (error) {
+    assert.match(error.message, /cannot certify/);
+    return run(prog, options);
+  }
+}
+
+// Expanded JSON-LD in a form that compares arrays in any order, but lists in theirs.
+export function canonicalJsonLd(value, list = false) {
+  if (Array.isArray(value)) {
+    const items = value.map((item) => canonicalJsonLd(item));
+    return JSON.stringify(list ? items : items.sort());
+  }
+  if (value && typeof value === 'object') return JSON.stringify(Object.keys(value).sort().map((k) => [k, canonicalJsonLd(value[k], k === '@list')]));
+  return JSON.stringify(value);
+}
+
 // A Logic Script program in the JavaScript notation, as a Logic Script file.
 export const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
 
@@ -124,7 +146,6 @@ export function command(args, stdin = '') {
   return { code: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
-// The message of the error fn throws, failing when it throws none.
 // The result of a row of REPORT.md. A known difference is listed with its
 // reason, and a disputed case has an expectation that contradicts its
 // specification upstream: neither is a failure, and only the rest is open.
@@ -135,6 +156,7 @@ export function reportResult({ cases, passed, known = 0, disputed = 0, coverage 
   return known ? `✅ ok, ${known} known difference${known === 1 ? '' : 's'}` : '✅ ok';
 }
 
+// The message of the error fn throws, failing when it throws none.
 export function errorOf(fn) {
   try {
     fn();

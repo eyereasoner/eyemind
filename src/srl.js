@@ -43,7 +43,7 @@ import { loadText, statementSources } from './lang.js';
 import { Program, Source } from './program.js';
 import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerms } from './reader.js';
-import { Env, Struct, Var, conjunction, identity, isGround, properListItems } from './terms.js';
+import { Struct, Var, conjunction, identity, isGround, properListItems } from './terms.js';
 import { write } from './writer.js';
 import { CDT, cdtCall, mentionsCdt } from './cdt.js';
 import { XSD } from './namespaces.js';
@@ -226,7 +226,7 @@ export function srlContextFromProof(document) {
     const contexts = readTerms(document).map(([term]) => term)
       .filter((t) => t instanceof Struct && t.name === 'called' && t.args.length === 2 &&
         t.args[0] instanceof Struct && t.args[0].name === 'srl_execution' && t.args[0].args.length === 2)
-      .flatMap((t) => properListItems(t.args[1], new Env()) ?? [])
+      .flatMap((t) => properListItems(t.args[1]) ?? [])
       .filter((t) => t instanceof Struct && t.name === 'srl_execution' && t.args.length === 2);
     if (new Set(contexts.map((t) => identity(t))).size !== 1) return null;
     return executionContext({ now: contexts[0].args[0], seed: contexts[0].args[1] });

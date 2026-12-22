@@ -2,6 +2,7 @@ import { assert, errorOf } from './helpers.js';
 import { main } from '../src/cli.js';
 import { checkProof, compileLe, explainLe, run, writeLe } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { lazyTable } from '../src/le-languages.js';
 
 export const localizedCases = [
   {
@@ -146,6 +147,16 @@ de kennisbank demo bevat:
 vraag goed is: welke persoon is goedgekeurd.`;
 
 export const tests = {
+  'a language table makes each value once, when it is first read'() {
+    const made = [];
+    const table = lazyTable(['de', 'pl'], (code) => { made.push(code); return { code }; });
+    assert.deepEqual(Object.keys(table), ['de', 'pl']);
+    assert.ok('de' in table && !('fr' in table));
+    assert.deepEqual(made, []);
+    assert.equal(table.pl, table.pl);
+    assert.deepEqual(made, ['pl']);
+    assert.equal(table.fr, undefined);
+  },
   ...Object.fromEntries(localizedCases.map(({ name, source, expected, because }) => [
     `${name} runs localized rules, checks a proof and writes the expected answers`,
     () => {

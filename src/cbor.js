@@ -11,7 +11,7 @@ export class CborTag {
   constructor(tag, value) { this.tag = tag; this.value = value; }
 }
 
-export function cborBytes(input) {
+function cborBytes(input) {
   if (input instanceof Uint8Array) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
   if (typeof input !== 'string') fail('expected binary input');
   const bytes = new Uint8Array(input.length);

@@ -42,7 +42,7 @@ import { parseQuery } from './sparql-parser.js';
 import { loadText, statementSources } from './lang.js';
 import { Program, Source } from './program.js';
 import { DEFAULT_GRAPH, neutralTerms, termOfNeutral, writeRdf } from './rdf.js';
-import { Env, EyemindError, Struct, TermIds, isGround, properListItems } from './terms.js';
+import { EyemindError, Struct, TermIds, isGround, properListItems } from './terms.js';
 import { readTerms } from './reader.js';
 import { COMPILED_LIMITS, run } from './engine.js';
 import { write } from './writer.js';
@@ -640,13 +640,15 @@ class QueryCompiler extends RuleCompiler {
     return name;
   }
 
+  // The text of a term of a triple pattern, its variables bound in local.
+  patternTerm(x, local, ctx, post) {
+    if (x.type === 'var') return this.bindVar(x.value, local, ctx, post);
+    if (x.type === 'triple') return `triple(${[x.s, x.p, x.o].map((part) => this.patternTerm(part, local, ctx, post)).join(', ')})`;
+    return this.terms.term(x);
+  }
+
   triple(t, local, ctx, goals) {
-    const post = [];
-    const term = (x) => {
-      if (x.type === 'var') return this.bindVar(x.value, local, ctx, post);
-      if (x.type === 'triple') return `triple(${term(x.s)}, ${term(x.p)}, ${term(x.o)})`;
-      return this.terms.term(x);
-    };
+    const post = [], term = (x) => this.patternTerm(x, local, ctx, post);
     goals.push(`rdf(${term(t.s)}, ${term(t.p)}, ${term(t.o)}, ${ctx.graph.text})`, ...post);
   }
 
@@ -674,12 +676,7 @@ class QueryCompiler extends RuleCompiler {
   // path takes a term as its own other end only where the query names it.
   pathPattern(t, local, ctx, goals) {
     const [sBound, oBound] = [t.s.type !== 'var', t.o.type !== 'var'];
-    const post = [];
-    const term = (x) => {
-      if (x.type === 'var') return this.bindVar(x.value, local, ctx, post);
-      if (x.type === 'triple') return `triple(${term(x.s)}, ${term(x.p)}, ${term(x.o)})`;
-      return this.terms.term(x);
-    };
+    const post = [], term = (x) => this.patternTerm(x, local, ctx, post);
     const s = term(t.s), o = term(t.o);
     goals.push(...this.pathGoals(t.p, s, o, ctx.graph.text, sBound, oBound), ...post);
   }
@@ -763,6 +760,15 @@ class QueryCompiler extends RuleCompiler {
     local.set(variable, { ...entry(name, 'maybe', false), assigned: true });
   }
 
+  // Bind v to a column of inline rows, joined with the value it has already.
+  joinColumn(v, column, state, local, goals) {
+    const known = local.get(v);
+    if (!known) return void local.set(v, entry(column, state, false));
+    const name = this.fresh(v);
+    goals.push(`sparql_join(${known.name}, ${column}, ${name})`);
+    local.set(v, entry(name, known.state === 'certain' || state === 'certain' ? 'certain' : 'maybe', known.joined));
+  }
+
   values(element, local, goals) {
     this.need('srl_member');
     const names = element.variables.map((v) => this.fresh(v));
@@ -770,13 +776,7 @@ class QueryCompiler extends RuleCompiler {
     goals.push(`srl_member([${names.join(', ')}], [${rows.join(', ')}])`);
     element.variables.forEach((v, k) => {
       const state = element.rows.every((row) => row[k] !== null) ? 'certain' : 'maybe';
-      const known = local.get(v);
-      if (!known) local.set(v, entry(names[k], state, false));
-      else {
-        const name = this.fresh(v);
-        goals.push(`sparql_join(${known.name}, ${names[k]}, ${name})`);
-        local.set(v, entry(name, known.state === 'certain' || state === 'certain' ? 'certain' : 'maybe', known.joined));
-      }
+      this.joinColumn(v, names[k], state, local, goals);
     });
   }
 
@@ -827,13 +827,7 @@ class QueryCompiler extends RuleCompiler {
     goals.push(...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`);
     select.names.forEach((v, k) => {
       const state = select.bindings.get(v)?.state ?? 'maybe';
-      const known = local.get(v);
-      if (!known) local.set(v, entry(names[k], state, false));
-      else {
-        const name = this.fresh(v);
-        goals.push(`sparql_join(${known.name}, ${names[k]}, ${name})`);
-        local.set(v, entry(name, known.state === 'certain' || state === 'certain' ? 'certain' : 'maybe', known.joined));
-      }
+      this.joinColumn(v, names[k], state, local, goals);
     });
   }
 
@@ -1073,7 +1067,7 @@ function collectBlanks(t, blank) {
 export function sparqlResult(query, result) {
   const terms = (result.conclusions?.every((t) => isGround(t)) ? result.conclusions : result.answers.map((a) => readTerms(a)[0][0]))
     .filter((t) => t instanceof Struct);
-  const list = (t) => properListItems(t, new Env()) ?? [];
+  const list = (t) => properListItems(t) ?? [];
   if (query.form === 'ask') {
     const answer = terms.find((t) => t.name === 'sparql_ask');
     return { form: 'ask', boolean: answer?.args[0] === 'true' };

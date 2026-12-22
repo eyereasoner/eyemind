@@ -173,15 +173,7 @@ export class RdfMessageReader {
       return;
     }
     const document = keys.length === 0 ? null : this.context === undefined ? object : { '@context': this.context, '@graph': object };
-    const number = this.index + 1;
-    let quads = [];
-    try {
-      if (document) quads = parseRdf(JSON.stringify(document), { format: 'json-ld', base: this.base, scope: `${this.scope}#message${number}`, loadDocument: this.loadDocument }).quads;
-    } catch (error) {
-      throw new EyemindError(`RDF Message Log message ${number}: ${error.message}`);
-    }
-    this.isLog = true;
-    this.stopped = this.onMessage({ quads, prefixes: {}, base: this.base, index: ++this.index }) === false;
+    this.jsonLdMessage(() => document && JSON.stringify(document));
   }
 
   // A document of a YAML-LD log: one message, as the JSON-LD document it
@@ -189,11 +181,19 @@ export class RdfMessageReader {
   // https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld
   yamlDocument(text) {
     if (this.stopped) return;
+    this.jsonLdMessage(() => {
+      const json = yamlLdJson(text);
+      return json === 'null' ? null : json;
+    });
+  }
+
+  // One message, from the JSON-LD text read() gives, or null for none.
+  jsonLdMessage(read) {
     const number = this.index + 1;
     let quads = [];
     try {
-      const json = yamlLdJson(text);
-      if (json !== 'null') quads = parseRdf(json, { format: 'json-ld', base: this.base, scope: `${this.scope}#message${number}`, loadDocument: this.loadDocument }).quads;
+      const json = read();
+      if (json) quads = parseRdf(json, { format: 'json-ld', base: this.base, scope: `${this.scope}#message${number}`, loadDocument: this.loadDocument }).quads;
     } catch (error) {
       throw new EyemindError(`RDF Message Log message ${number}: ${error.message}`);
     }

@@ -38,7 +38,7 @@ const MAP = `datatype(${q(CDT_MAP)})`;
 const IRIREF = '<[^<>"{}|^\\u0060\\\\\\x00-\\x20]*>';
 const STRING = String.raw`"""(?:(?:"|"")?(?:[^"\\]|\\.))*"""|'''(?:(?:'|'')?(?:[^'\\]|\\.))*'''|"(?:[^"\\\n\r]|\\.)*"|'(?:[^'\\\n\r]|\\.)*'`;
 const NAME = String.raw`[\p{L}\p{N}_]`;
-export const TOKEN = String.raw`^(?:([\[\]{},:])|(${IRIREF})|_:(${NAME}(?:[\p{L}\p{N}_.\-]*[\p{L}\p{N}_\-])?)|(${STRING})` +
+const TOKEN = String.raw`^(?:([\[\]{},:])|(${IRIREF})|_:(${NAME}(?:[\p{L}\p{N}_.\-]*[\p{L}\p{N}_\-])?)|(${STRING})` +
   String.raw`(?:@([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)|\^\^(${IRIREF}))?|([+-]?(?:[0-9]+\.[0-9]*[eE][+-]?[0-9]+|\.[0-9]+[eE][+-]?[0-9]+|[0-9]+[eE][+-]?[0-9]+))` +
   String.raw`|([+-]?[0-9]*\.[0-9]+)|([+-]?[0-9]+)|(true|false|null)(?!${NAME}))`;
 const TOKEN_RE = new RegExp(TOKEN, 'u');
@@ -47,10 +47,10 @@ const WS = /^[ \t\r\n]*/;
 // A label as six hexadecimal digits per code point.
 const hex6 = (text) => [...text].map((c) => c.codePointAt(0).toString(16).padStart(6, '0')).join('');
 
-// The lexical form of a list or map read in a document, its blank node
-// labels made those of the document's blank nodes of scope, so that they
-// name the same nodes; null if it is not well-formed, which keeps it as it is.
-export function importCdtLexical(lexical, scope) {
+// The lexical form of a list or map with each blank node label, nested ones
+// included, replaced by relabel(label); a text that is not well-formed is
+// kept as it is.
+function relabelled(lexical, relabel) {
   if (!lexical.includes('_:')) return lexical;
   let out = '', rest = lexical;
   for (;;) {
@@ -60,18 +60,25 @@ export function importCdtLexical(lexical, scope) {
     if (!rest) return out;
     const m = TOKEN_RE.exec(rest);
     if (!m) return lexical;
-    out += m[3] ? `_:x${hex6(String(scope))}x${hex6(m[3])}` : m[4] && nested(m[6]) ? nestedImport(m, scope) : m[0];
+    if (m[3]) out += relabel(m[3]);
+    else if (m[4] && nested(m[6])) {
+      const text = stringText(m[4]), inner = relabelled(text, relabel);
+      out += inner === text ? m[0] : `"${escape(inner)}"^^${m[6]}`;
+    } else out += m[0];
     rest = rest.slice(m[0].length);
   }
 }
 
+// The lexical form of a list or map read in a document, its blank node
+// labels made those of the document's blank nodes of scope, so that they
+// name the same nodes.
+export function importCdtLexical(lexical, scope) {
+  const prefix = `_:x${hex6(String(scope))}x`;
+  return relabelled(lexical, (label) => prefix + hex6(label));
+}
+
 // A list or map written as a string with its datatype, inside another.
 const nested = (datatype) => datatype === `<${CDT_LIST}>` || datatype === `<${CDT_MAP}>`;
-function nestedImport(m, scope) {
-  const text = stringText(m[4]);
-  const imported = importCdtLexical(text, scope);
-  return imported === text ? m[0] : `"${escape(imported)}"^^${m[6]}`;
-}
 const stringText = (s) => {
   const quote = /^("""|''')/.test(s) ? 3 : 1;
   return unescape(s.slice(quote, -quote));
@@ -469,22 +476,7 @@ export function cdtCall(compiler, local, expr, scope, Failure) {
 // labelled by label(node), the label the document gives it elsewhere, so
 // that one node keeps one label inside and outside literals (Section 5.3).
 export function exportCdtLexical(lexical, label) {
-  if (!lexical.includes('_:')) return lexical;
-  let out = '', rest = lexical;
-  for (;;) {
-    const ws = WS.exec(rest)[0];
-    out += ws;
-    rest = rest.slice(ws.length);
-    if (!rest) return out;
-    const m = TOKEN_RE.exec(rest);
-    if (!m) return lexical;
-    if (m[3]) out += label(blankNode(m[3]));
-    else if (m[4] && nested(m[6])) {
-      const text = stringText(m[4]), exported = exportCdtLexical(text, label);
-      out += exported === text ? m[0] : `"${escape(exported)}"^^${m[6]}`;
-    } else out += m[0];
-    rest = rest.slice(m[0].length);
-  }
+  return relabelled(lexical, (name) => label(blankNode(name)));
 }
 
 // The blank node a label of a lexical form names, as cdt_blank_node reads it.

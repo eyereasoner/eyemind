@@ -1101,7 +1101,7 @@ function shortName(iri) {
 // prefixes }. base resolves relative IRIs; blank-node labels are local to
 // each source. RDF sources, given as { quads, prefixes }, join as triples;
 // named graphs become graph:content formulas, keeping their contents quoted.
-export function readSources(sources, { base = '', baseOf = () => '' } = {}) {
+function readSources(sources, { base = '', baseOf = () => '' } = {}) {
   if (typeof sources === 'string') sources = [[sources, 'input']];
   const docs = sources.map((source) => (Array.isArray(source)
     ? parseN3(source[0], { base: base || baseOf(source[1]) })

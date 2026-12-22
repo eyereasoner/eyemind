@@ -1,6 +1,6 @@
 import { Program, build, checkProof, run, write } from '../src/index.js';
 import { clauseDisplay } from '../src/proof.js';
-import { assert, program, proven, rejected, throwsMatching } from './helpers.js';
+import { assert, program, proven, reasoned, rejected, throwsMatching } from './helpers.js';
 
 // The answers of a program whose proof the certificate format cannot
 // establish: a generator that consults derived facts or tables, a witness
@@ -10,18 +10,6 @@ function refused(source, options = {}) {
   const prog = typeof source === 'string' ? program(source) : source;
   throwsMatching(() => run(prog, { ...options, proof: true }), /cannot certify/);
   return run(prog, options);
-}
-
-// The answers of a program whose variants the format establishes or not:
-// a proof, when made, checks, and otherwise the reasoner refuses it.
-function reasoned(source, options = {}) {
-  const prog = typeof source === 'string' ? program(source) : source;
-  try {
-    return proven(prog, options);
-  } catch (error) {
-    assert.match(error.message, /cannot certify/);
-    return run(prog, options);
-  }
 }
 
 export const tests = {

@@ -49,7 +49,7 @@ export function usesDecimals(term) {
 
 const comparisons = new Set(['eq', 'ne', 'lt', 'le', 'gt', 'ge']);
 
-export function decimalGoal(goal) {
+function decimalGoal(goal) {
   if (!(goal instanceof Struct)) return goal;
   const { name, args } = goal;
   if (name === 'is' && args.length === 2) return st('le:is', ...args);

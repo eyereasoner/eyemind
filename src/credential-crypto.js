@@ -108,10 +108,18 @@ export function decodePoint(hex) {
   return point;
 }
 
-// The base point, y = 4/5 with even x; checked at load, as every constant is.
-export const G = Point.affine(recoverX(mod(4n * invert(5n)), 0), mod(4n * invert(5n)));
-if (!G.times(ORDER).equals(IDENTITY) || G.equals(IDENTITY)) throw new Error('LS credential: the edwards25519 constants are wrong');
-G.precompute();
+// A generator is made on its first use, since most runs hold no credential.
+const once = (make) => {
+  let value;
+  return () => value ??= make();
+};
+
+// The base point, y = 4/5 with even x; checked when made, with the constants.
+export const G = once(() => {
+  const y = mod(4n * invert(5n)), point = Point.affine(recoverX(y, 0), y);
+  if (!point.times(ORDER).equals(IDENTITY) || point.equals(IDENTITY)) throw new Error('LS credential: the edwards25519 constants are wrong');
+  return point.precompute();
+});
 
 // Hashes, domain-separated: each part is prefixed with its length.
 const framed = (parts) => parts.map((part) => { const text = String(part); return `${utf8(text).length}:${text}`; }).join('');
@@ -120,7 +128,7 @@ export const hashScalar = (domain, ...parts) => mod(BigInt(`0x${sha512(utf8(fram
 
 // A second generator whose discrete log to G nobody knows: the first hash
 // that decodes to a curve point, times the cofactor 8.
-export const H = (() => {
+export const H = once(() => {
   for (let counter = 0; ; counter++) {
     const y = mod(BigInt(`0x${hashHex('ls/credential/generator/H', counter)}`));
     const x = recoverX(y, 0);
@@ -128,10 +136,10 @@ export const H = (() => {
     const point = Point.affine(x, y).times(8n);
     if (!point.equals(IDENTITY)) return point.precompute();
   }
-})();
+});
 
 // A uniformly random scalar, from 64 random bytes.
-export function randomScalar() {
+function randomScalar() {
   const bytes = crypto.getRandomValues(new Uint8Array(64));
   return mod(BigInt(`0x${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`), ORDER);
 }
@@ -147,15 +155,15 @@ export function decodeScalar(hex) {
 
 // A key pair: the secret scalar and the public point, both as hex.
 export function generateKey(secret = randomScalar()) {
-  return { secret: scalarHex(secret), public: G.multiply(secret).encode() };
+  return { secret: scalarHex(secret), public: G().multiply(secret).encode() };
 }
 
 // A Schnorr signature over a message, with a nonce derived from the secret
 // and the message, so that it never repeats for different messages.
 export function sign(secretHex, message) {
-  const x = decodeScalar(secretHex), X = G.multiply(x).encode();
+  const x = decodeScalar(secretHex), X = G().multiply(x).encode();
   const k = hashScalar('ls/credential/signature/nonce', secretHex, message);
-  const R = G.multiply(k).encode();
+  const R = G().multiply(k).encode();
   const e = hashScalar('ls/credential/signature', R, X, message);
   return { r: R, s: scalarHex(k + e * x) };
 }
@@ -164,7 +172,7 @@ export function verify(publicHex, message, signature) {
   try {
     const X = decodePoint(publicHex), R = decodePoint(signature?.r), s = decodeScalar(signature?.s);
     const e = hashScalar('ls/credential/signature', signature.r, publicHex, message);
-    return G.multiply(s).equals(R.add(X.multiply(e)));
+    return G().multiply(s).equals(R.add(X.multiply(e)));
   } catch {
     return false;
   }
@@ -174,13 +182,12 @@ export function verify(publicHex, message, signature) {
 
 // A claim's digest under its salt: what an issuer signs, so that a holder can
 // disclose some claims and keep the others hidden.
-export const randomSalt = () => scalarHex(randomScalar()).slice(0, 32);
 export const claimDigest = (salt, claim) => hashHex('ls/credential/claim', salt, claim);
 
 // ------------------------------------------------------------ Commitments
 
 // A Pedersen commitment v G + r H to an integer value, hiding it perfectly.
-export const commit = (value, blinding) => G.multiply(value).add(H.multiply(blinding));
+export const commit = (value, blinding) => G().multiply(value).add(H().multiply(blinding));
 
 // ------------------------------------------------------------ Range proofs
 
@@ -202,13 +209,13 @@ export function proveRange(value, blinding, bits, context) {
   blindings.push(mod((blinding - sum) * invert(1n << BigInt(bits - 1), ORDER), ORDER));
   const proofs = blindings.map((r, i) => {
     const bit = Number((value >> BigInt(i)) & 1n), Ci = commit(BigInt(bit), r);
-    const statements = [Ci, Ci.subtract(G)];
+    const statements = [Ci, Ci.subtract(G())];
     const other = 1 - bit, a = randomScalar();
     const c = [0n, 0n], z = [0n, 0n], A = [null, null];
     c[other] = randomScalar();
     z[other] = randomScalar();
-    A[other] = H.multiply(z[other]).subtract(statements[other].multiply(c[other]));
-    A[bit] = H.multiply(a);
+    A[other] = H().multiply(z[other]).subtract(statements[other].multiply(c[other]));
+    A[bit] = H().multiply(a);
     const challenge = hashScalar('ls/credential/range/bit', context, C, bits, i, Ci.encode(), A[0].encode(), A[1].encode());
     c[bit] = mod(challenge - c[other], ORDER);
     z[bit] = mod(a + c[bit] * r, ORDER);
@@ -226,8 +233,8 @@ export function verifyRange(proof, context) {
     for (let i = 0; i < bits; i++) {
       const p = proofs[i], Ci = decodePoint(p.commitment);
       const c = [decodeScalar(p.c0), decodeScalar(p.c1)], z = [decodeScalar(p.z0), decodeScalar(p.z1)];
-      const statements = [Ci, Ci.subtract(G)];
-      const A = [0, 1].map((j) => H.multiply(z[j]).subtract(statements[j].multiply(c[j])));
+      const statements = [Ci, Ci.subtract(G())];
+      const A = [0, 1].map((j) => H().multiply(z[j]).subtract(statements[j].multiply(c[j])));
       const challenge = hashScalar('ls/credential/range/bit', context, commitment, bits, i, p.commitment, A[0].encode(), A[1].encode());
       if (mod(c[0] + c[1], ORDER) !== challenge) return false;
       total = total.add(Ci.multiply(1n << BigInt(i)));
@@ -279,7 +286,7 @@ function comparisonParts(op, C, bound, value = 0n, blinding = 0n) {
   if (shift === undefined) throw new EyemindError(`LS credential: ${op} is not a comparison; use lt, le, gt or ge`);
   const below = op === 'lt' || op === 'le';
   const distance = below ? shift - value : value + shift;
-  const distanceCommitment = below ? G.multiply(shift).subtract(C) : C.add(G.multiply(shift));
+  const distanceCommitment = below ? G().multiply(shift).subtract(C) : C.add(G().multiply(shift));
   // A value above a bound has no bound of its own: it gets 64 bits.
   const bits = below ? bitsFor(bound + 1n) : 64;
   return { distance, distanceBlinding: below ? mod(-blinding, ORDER) : blinding, distanceCommitment, bits };

@@ -62,7 +62,7 @@ export class Reliance {
 // The answers a tabled call's expansion found as its table holds them: once
 // each, in the standard order, and among answers equal in it, such as 0.0
 // and -0.0, by their canonical text; or a message when one is not ground.
-export function tabledAnswers(found) {
+function tabledAnswers(found) {
   const seen = new Map();
   for (const answer of found) {
     if (!isGround(answer)) return `a tabled call has an answer that is not ground: ${shown(answer)}`;

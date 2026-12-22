@@ -18,7 +18,7 @@ import { neutralToTerms, parseRdf } from '../src/rdf.js';
 import { htmlJsonLd } from '../src/html.js';
 import { decodeYamlLd, yamlLdJson } from '../src/yaml.js';
 import { cachePaths } from '../tools/test-cache.js';
-import { isomorphic } from './helpers.js';
+import { canonicalJsonLd, isomorphic } from './helpers.js';
 
 export const YAMLLD_SOURCE = 'https://github.com/w3c/yaml-ld';
 export const YAMLLD_PATH = 'tests';
@@ -47,16 +47,6 @@ export function yamlLdCases({ mirror = cachePaths().yamlld } = {}) {
     ids.add(id);
     return { ...entry, id, types, mirror };
   });
-}
-
-// Expanded JSON-LD in a form that compares arrays in any order, but lists in theirs.
-function canonical(value, list = false) {
-  if (Array.isArray(value)) {
-    const items = value.map((item) => canonical(item));
-    return JSON.stringify(list ? items : items.sort());
-  }
-  if (value && typeof value === 'object') return JSON.stringify(Object.keys(value).sort().map((k) => [k, canonical(value[k], k === '@list')]));
-  return JSON.stringify(value);
 }
 
 // 'passed', 'failed', 'unsupported' or 'disputed', with a message.
@@ -128,9 +118,9 @@ export function scoreYamlLdCase(c) {
   const expected = read(c.expect);
   // An expected expansion may itself be written compactly.
   if (expand) {
-    return canonical(actual) === canonical(jsonLdExpand(expected, options)) ? { status: 'passed' }
+    return canonicalJsonLd(actual) === canonicalJsonLd(jsonLdExpand(expected, options)) ? { status: 'passed' }
       : { status: 'failed', message: `the expansion differs from the expected one: ${JSON.stringify(actual)}` };
   }
-  return canonical(actual) === canonical(expected) ? { status: 'passed' }
+  return canonicalJsonLd(actual) === canonicalJsonLd(expected) ? { status: 'passed' }
     : { status: 'failed', message: `the document differs from the expected one: ${JSON.stringify(actual)}` };
 }

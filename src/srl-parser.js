@@ -404,12 +404,7 @@ class Parser {
         const body = this.parseBodyBasicAlreadyOpen();
         clauses.push({ type: 'not', body, groundData });
       } else {
-        this.enterBlock();
-        for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
-          if (triple.p && triple.p.type === 'path') clauses.push({ type: 'path', triple });
-          else clauses.push({ type: 'triple', triple });
-        }
-        this.consumeOptionalDot();
+        this.parseBodyTriples(clauses);
         continue;
       }
       this.inBlock = false;
@@ -417,6 +412,15 @@ class Parser {
     }
     this.inBlock = false;
     return clauses;
+  }
+
+  // Add the clauses of one triple statement of a body to clauses.
+  parseBodyTriples(clauses) {
+    this.enterBlock();
+    for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
+      clauses.push({ type: triple.p?.type === 'path' ? 'path' : 'triple', triple });
+    }
+    this.consumeOptionalDot();
   }
 
   parseGroupClause() {
@@ -462,12 +466,7 @@ class Parser {
       } else if (this.matchWord('GROUP')) {
         throw this.error(`GROUP is not allowed inside ${context} blocks by the SRL grammar`);
       } else {
-        this.enterBlock();
-        for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
-          if (triple.p && triple.p.type === 'path') clauses.push({ type: 'path', triple });
-          else clauses.push({ type: 'triple', triple });
-        }
-        this.consumeOptionalDot();
+        this.parseBodyTriples(clauses);
         continue;
       }
       this.inBlock = false;

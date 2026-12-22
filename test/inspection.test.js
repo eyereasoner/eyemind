@@ -1,21 +1,8 @@
 import { Program, checkProof, run, unusedClauses, verdictText } from '../src/index.js';
-import { assert, program, proven, throwsMatching } from './helpers.js';
+import { assert, program, proven, reasoned, throwsMatching } from './helpers.js';
 
 function reject(source, document) {
   assert.ok(!checkProof(source, document).valid, document);
-}
-
-// The answers of a program whose proof, when made, checks; a pattern the
-// certificate cannot establish, as in a search that needs a table of a
-// call with a pattern, makes the reasoner refuse it instead.
-function reasoned(source, options = {}) {
-  const prog = typeof source === 'string' ? program(source) : source;
-  try {
-    return proven(prog, options);
-  } catch (error) {
-    assert.match(error.message, /cannot certify/);
-    return run(prog, options);
-  }
 }
 
 const SOURCE = `fact(a('b'))

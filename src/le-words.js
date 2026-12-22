@@ -7,7 +7,7 @@ import { PRIMITIVE_KEYS } from './builtins.js';
 import { CONTROL_KEYS, RESERVED_KEYS } from './program.js';
 import { decimalTerm } from './le-decimal.js';
 import { literalOf } from './rdf.js';
-import { leLanguages } from './le-languages.js';
+import { lazyTable, leLanguages } from './le-languages.js';
 import { EyemindError, Struct, Var } from './terms.js';
 import { XSD } from './namespaces.js';
 
@@ -312,8 +312,6 @@ function standardTemplates(dutch) {
   const parts = builtinParts(dutch ? '*een bron* is toelaatbaar onder *een kader*' : '*a source* is admissible under *a scope*', dutch);
   return [...typeTemplates(dutch), { parts, name: ADMISSIBLE, arity: 2, words: 3 }];
 }
-const BUILTINS = builtins(false), LN_BUILTINS = builtins(true);
-const TYPE_TEMPLATES = standardTemplates(false), LN_TYPE_TEMPLATES = standardTemplates(true);
 
 // Localized spellings reuse the same operations and relation names as LE.
 const LOCAL_OPERATIONS = new Map(BUILTIN_FORMS.flatMap(([, , compile, expr, op]) => op ? [[op, [compile, expr]]] : []));
@@ -339,7 +337,9 @@ function localizedTemplates(locale) {
   }
   return { standard, builtins };
 }
-const LOCAL_TEMPLATES = Object.fromEntries(Object.values(leLanguages).map((locale) => [locale.code, localizedTemplates(locale)]));
+// The built-in and the standard templates of each language, by its code.
+const LANGUAGE_TEMPLATES = lazyTable(['en', 'nl', ...Object.keys(leLanguages)], (code) => code in leLanguages ? localizedTemplates(leLanguages[code])
+  : { standard: standardTemplates(code === 'nl'), builtins: builtins(code === 'nl') });
 
 // Every way a template's words meet the tokens, as the slices of its places:
 // each place takes at least one token, and its brackets balance.
@@ -368,14 +368,15 @@ const VERB_FINAL = {
   de: {
     prefixes: new Set(['ab', 'an', 'auf', 'aus', 'bei', 'ein', 'fest', 'fort', 'her', 'hin', 'los', 'mit',
       'nach', 'vor', 'weg', 'weiter', 'zu', 'zurück', 'zusammen']),
-    articles: new Set([...leLanguages.de.definite, ...leLanguages.de.articles]),
+    articles: () => [...leLanguages.de.definite, ...leLanguages.de.articles],
   },
   nl: {
     prefixes: new Set(['aan', 'af', 'bij', 'door', 'in', 'mee', 'na', 'om', 'op', 'terug', 'toe', 'uit', 'vast', 'weg', 'samen']),
-    articles: new Set(['de', 'het', 'een', 'enig', 'enige', 'elk', 'elke', 'welk', 'welke']),
+    articles: () => ['de', 'het', 'een', 'enig', 'enige', 'elk', 'elke', 'welk', 'welke'],
   },
 };
-function verbFinalMatches({ prefixes, articles }) {
+function verbFinalMatches(words) {
+  const { prefixes } = words, articles = new Set(words.articles());
   return function* (parts, tokens) {
     yield* matches(parts, tokens);
     if (!parts[0]?.place || !parts[1]?.word || parts.length < 3) return;
@@ -392,7 +393,7 @@ function verbFinalMatches({ prefixes, articles }) {
     }
   };
 }
-const VERB_FINAL_MATCHES = Object.fromEntries(Object.entries(VERB_FINAL).map(([code, words]) => [code, verbFinalMatches(words)]));
+const VERB_FINAL_MATCHES = lazyTable(Object.keys(VERB_FINAL), (code) => verbFinalMatches(VERB_FINAL[code]));
 
 // The words that negate a condition in place, as in "the contrary is not
 // shown" or "het dossier is niet verzekerd"; a second word may follow, as
@@ -428,11 +429,10 @@ function sameWord(token, part) {
 }
 
 export {
-  ADDRESS, ADMISSIBLE, AGGREGATES, ANSWER, BOOLEAN_DATATYPE, BOOLEAN_VALUES, BOOLEAN_WORDS, BUILTINS, COMPARISONS,
-  DATE, DEFINITE, FUNCTION_ALIASES, GROUPS, INFLECTED, INLINE_NEGATION, INTRODUCING, LN_AGGREGATES, LN_BUILTINS,
-  LN_DEFINITE, LN_GROUPS, LN_INTRODUCING, LN_NEGATION, LN_PREFIXES_SECTION, LN_PRONOUNS, LN_TYPE_TEMPLATES, LOCAL_NAME,
-  LOCAL_TEMPLATES, NEGATION, OPERATORS, PAYLOAD_TRIPLE, PREFIXES_SECTION, PRONOUNS, RESERVED, SCENARIO, TYPE_TEMPLATES,
-  VERB_FINAL_MATCHES, balanced, bracketedName, builtins, depths, findWords, indexOfWords, isWord, joined,
-  languageError, lower, matches, phrase, quoteBooleanWord, readTemplate, st, startsWith, templateName, tokenize,
-  wordsAt,
+  ADDRESS, ADMISSIBLE, AGGREGATES, ANSWER, BOOLEAN_DATATYPE, BOOLEAN_VALUES, BOOLEAN_WORDS, COMPARISONS, DATE,
+  DEFINITE, FUNCTION_ALIASES, GROUPS, INFLECTED, INLINE_NEGATION, INTRODUCING, LANGUAGE_TEMPLATES, LN_AGGREGATES,
+  LN_DEFINITE, LN_GROUPS, LN_INTRODUCING, LN_NEGATION, LN_PREFIXES_SECTION, LN_PRONOUNS, LOCAL_NAME, NEGATION,
+  OPERATORS, PAYLOAD_TRIPLE, PREFIXES_SECTION, PRONOUNS, RESERVED, SCENARIO, VERB_FINAL_MATCHES, balanced,
+  bracketedName, depths, findWords, indexOfWords, isWord, joined, languageError, lower, matches, phrase,
+  quoteBooleanWord, readTemplate, st, startsWith, templateName, tokenize, wordsAt,
 };

@@ -4,10 +4,8 @@
 // is and(p(X), q(X)). A goal position is a statement's goal, an argument of
 // and, or, not, call or once, the goal of when_ground, either part of a rule
 // template, or the goal of findall. Anywhere else an array is a list.
-import { EMPTY, Env, EyemindError, Struct, Var, conjunction, properListItems } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, properListItems } from './terms.js';
 import { readTerm } from './reader.js';
-
-const EMPTY_ENV = new Env();
 
 // The calls that state or construct a rule; both their arguments are goal
 // positions.
@@ -32,7 +30,7 @@ function isList(term) {
 
 export function normalizeGoal(term) {
   if (isList(term)) {
-    const items = properListItems(term, EMPTY_ENV);
+    const items = properListItems(term);
     if (items === null) {
       let tail = term;
       while (isList(tail) && tail !== EMPTY) tail = tail.args[1];
