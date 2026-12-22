@@ -1161,7 +1161,7 @@ query(or(q(X), r(X)))`));
   ['the navigation opens conformance and a sample from each suite passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'];
+    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Paper', 'Repository ↗'];
     const topLabels = "[...document.querySelectorAll('nav > a, nav > details > summary')].map(item => item.textContent)";
     assert.deepEqual(await page.evaluate(topLabels), labels);
 
@@ -1182,6 +1182,7 @@ query(or(q(X), r(X)))`));
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
       ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
+    assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Paper').getAttribute('href')"), '../PAPER');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
     const count = loadCases().length;

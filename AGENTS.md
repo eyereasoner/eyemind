@@ -162,7 +162,7 @@ instead.
   `playground/conformance.html` and `ls-conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,
-  Examples, Specification, Conformance, Book, Repository; the logo links home), the same nav the playground shows.
+  Examples, Specification, Conformance, Book, Paper, Repository; the logo links home), the same nav the playground shows.
   Specification and Conformance are menus for the language references and suites,
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with

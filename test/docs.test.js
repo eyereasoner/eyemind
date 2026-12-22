@@ -63,7 +63,7 @@ export const tests = {
       const nav = document(path).match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
       const top = nav.replace(/<div>[\s\S]*?<\/div>/g, '');
       assert.deepEqual([...top.matchAll(/<(?:a\b[^>]*|summary)>([^<]+)<\/(?:a|summary)>/g)].map((m) => m[1]),
-        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'], path);
+        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Paper', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
       // The language references and suites share the same navigation.
