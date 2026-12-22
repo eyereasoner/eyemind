@@ -12,9 +12,11 @@ import { ROOT, assert, cli, slug } from './helpers.js';
 const document = (path) => readFileSync(join(ROOT, path), 'utf8');
 const book = 'BOOK.md';
 
-// The code blocks of one section, by language.
+// The code blocks of one section, by language. A heading of the book is given
+// without its number, which changes when sections move.
 function blocks(path, heading, language = 'js') {
-  const section = document(path).split(`${heading}\n`)[1].split(/\n#{2,6} /)[0];
+  const text = path === book ? document(path).replace(/^(#{2,3}) \d+\.(?:\d+)? /gm, '$1 ') : document(path);
+  const section = text.split(`${heading}\n`)[1].split(/\n#{2,6} /)[0];
   return [...section.matchAll(new RegExp(`^\`\`\`${language}\\n([\\s\\S]*?)^\`\`\``, 'gm'))].map((match) => match[1]);
 }
 
@@ -50,7 +52,7 @@ export const tests = {
   },
 
   'the book and command help list the same options and aliases'() {
-    const guide = document(book).split('## Command line\n')[1].split('### Resource limits\n')[0];
+    const guide = document(book).split(/^## \d+\. Command line\n/m)[1].split(/^### [\d.]+ Resource limits\n/m)[0];
     const options = guide.split('\n').filter((line) => line.startsWith('| `')).map((line) => line.split('|')[1]).join('\n');
     const flags = (text) => [...new Set(text.match(/--[a-z0-9-]+|(?<![\w-])-[a-z]\b/g))].sort();
     assert.deepEqual(flags(options), flags(cli(['--help']).stdout));
@@ -243,7 +245,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.ok(!headings.some((heading) => /Command.Line|JSON form|Unused clauses|Conformance test suite/.test(heading)));
     assert.doesNotMatch(spec, /`--[a-z]|halt code \d|50,000|8,388,608|2\^26|srl_execution|urn:eyemind:proof/);
     for (const heading of ['JSON check reports', 'Resource limits', 'Unused clauses']) {
-      assert.ok(document(book).includes(`### ${heading}\n`), heading);
+      assert.match(document(book), new RegExp(`^### [\\d.]+ ${heading}$`, 'm'), heading);
     }
   },
 
@@ -278,8 +280,9 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   'the README links the book for each implementation interface'() {
     const readme = document('README.md');
     for (const heading of ['Command line', 'JavaScript library', 'Testing and releasing']) {
-      assert.ok(document(book).includes(`\n## ${heading}\n`), heading);
-      assert.ok(readme.includes(`https://eyereasoner.github.io/eyemind/BOOK#${slug(heading)}`), heading);
+      const [, numbered] = new RegExp(`^## (\\d+\\. ${heading})$`, 'm').exec(document(book)) ?? [];
+      assert.ok(numbered, heading);
+      assert.ok(readme.includes(`https://eyereasoner.github.io/eyemind/BOOK#${slug(numbered)}`), heading);
     }
   },
 

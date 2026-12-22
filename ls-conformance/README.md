@@ -29,7 +29,7 @@ Add `w3c` to include the upstream suites and refresh the W3C reports.
 | `98-javascript-notation.js` | Optional JavaScript notation through the library. Omit this file if the implementation lacks that notation. |
 | `99-command-line.js` | The eyemind command-line interface. Cases tagged `README.` cover interface features. |
 
-An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#command-line)
+An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#14-command-line)
 for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/)
 and [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) have separate runners and manifests.
 
@@ -76,7 +76,7 @@ Case files are data documents in [LS-SPEC Section 9.1](https://eyereasoner.githu
 A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
 the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.` and `PL-SPEC.` refer
 to the Logical English and Prolog specifications. Tags beginning `README.` retain their original prefix and
-refer to headings of the command-line reference in the book, such as `README.command-line`,
+refer to headings of the command-line reference in the book, without their numbers, such as `README.command-line`,
 `README.json-check-reports` and `README.unused-clauses`. These tags
 distinguish the implementation interface from the language and proof
 requirements.

@@ -71,4 +71,4 @@ Add this query to see what the grammar leaves unread.
 
 The two complete trees give `Rest = []`. The partial tree
 `scene(ranger, spots(child))` leaves `[with, the, binoculars]`.
-[Words into trees](https://eyereasoner.github.io/eyemind/BOOK#words-into-trees)
+[Words into trees](https://eyereasoner.github.io/eyemind/BOOK#64-words-into-trees)

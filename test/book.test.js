@@ -1,6 +1,6 @@
 // The book is the stake in the ground: it names every statement, input,
 // output format, profile and entry point eyemind has, and the public
-// descriptions agree with it. It opens with a title box; each scene script
+// descriptions agree with it. It opens with a title box and the contents; each scene script
 // draws cartoons the book shows, with alt text that is their SVG title and a
 // visible caption; every chapter ends with its historical background; and
 // every link to an example, a deck, the playground or a document of the site
@@ -93,19 +93,29 @@ export const tests = {
 
   'every chapter ends with its historical background and the contents list the chapters'() {
     const text = book();
-    const chapters = text.split(/^(?=## \d+\. )/m).slice(1).map((chapter) => chapter.split(/^# /m)[0]);
+    const chapters = text.split('\n# Part V ')[0].split(/^(?=## \d+\. )/m).slice(1).map((chapter) => chapter.split(/^# /m)[0]);
     assert.ok(chapters.length > 0);
     for (const chapter of chapters) {
       const title = /^## (.+)$/m.exec(chapter)[1];
       const sections = [...chapter.matchAll(/^### (.+)$/gm)].map(([, heading]) => heading);
-      assert.equal(sections.at(-1), 'Historical background', `${title} ends with its historical background`);
-      assert.match(chapter.split('### Historical background\n')[1], /\]\(https:\/\//, `${title}: the background cites its sources`);
+      assert.match(sections.at(-1), /^[\d.]+ Historical background$/, `${title} ends with its historical background`);
+      assert.match(chapter.split(' Historical background\n')[1], /\]\(https:\/\//, `${title}: the background cites its sources`);
     }
-    const contents = text.split('## Contents\n')[1].split(/\n# /)[0];
-    const listed = [...contents.matchAll(/^ *- \[(.+)\]\(#([^)]+)\)$/gm)];
-    const headings = [...text.matchAll(/^#{1,2} (Part .+|\d+\. .+)$/gm)].map(([, title]) => title);
-    assert.deepEqual(listed.map(([, title]) => title).filter((title) => /^(Part |\d+\. )/.test(title)), headings);
+    // The contents open the book, and list every part, chapter and section in
+    // order; chapters count on through the parts and sections within a chapter.
+    const outline = text.replace(/^```[\s\S]*?^```/gm, '');
+    assert.match(outline, /^# .+\s+## Contents\n/, 'the contents come first');
+    const listed = [...outline.split('## Contents\n')[1].split(/^#/m)[0].matchAll(/^ *- \[(.+)\]\(#([^)]+)\)$/gm)];
+    const headings = [...outline.matchAll(/^(#{1,3}) (.+)$/gm)].slice(2);
+    assert.deepEqual(listed.map(([, title]) => title), headings.map(([, , title]) => title));
     for (const [, title, anchor] of listed) assert.equal(anchor, slug(title), title);
+    let chapter = 0, section = 0;
+    for (const [, level, title] of headings) {
+      if (level === '##' && (chapter || /^\d/.test(title))) {
+        [chapter, section] = [chapter + 1, 0];
+        assert.ok(title.startsWith(`${chapter}. `), title);
+      } else if (level === '###' && chapter) assert.ok(title.startsWith(`${chapter}.${++section} `), title);
+    }
   },
 
   'every link of the book to the site, an example or itself resolves'() {

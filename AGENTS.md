@@ -304,8 +304,10 @@ instead.
   syncs its version, and a change that makes its text wrong updates the text with it.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book
   and the stake in the ground for what eyemind does now: every capability
-  has its place in it. Parts I–IV are short chapters, each ending with a
-  `### Historical background` that tells the history with checked sources,
+  has its place in it. It opens with its contents, which list every part, chapter and
+  section; sections are numbered `### 3.2` within their chapter, and a new or moved one renumbers
+  those after it, the contents and the links to them. Parts I–IV are short chapters, each ending with a
+  section `Historical background` that tells the history with checked sources,
   and Part V is the reference (command line, library, RDF formats, profiles
   and ODRL in detail, troubleshooting, testing and releasing). A change that
   adds or alters a capability updates the book with it. The chapters explain how the

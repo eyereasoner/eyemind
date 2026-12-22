@@ -28,7 +28,8 @@ export const tests = {
   'every behavioral specification subsection has an explicitly tagged case'() {
     const specification = readFileSync(join(ROOT, 'LS-SPEC.md'), 'utf8');
     const headings = [...specification.matchAll(/^#{2,3} (\d+(?:\.\d+)?)\.? /gm)].map((m) => m[1]);
-    const bookHeadings = headingSlugs('BOOK.md');
+    // A tag names a heading of the book without its number.
+    const bookHeadings = new Set([...headingSlugs('BOOK.md')].map((heading) => heading.replace(/^\d+-/, '')));
     const tagged = tagsOf(loadCases());
     for (const tag of tagged) {
       if (tag.startsWith('README.')) assert.ok(bookHeadings.has(tag.slice(7)), `unknown heading of the book ${tag}`);

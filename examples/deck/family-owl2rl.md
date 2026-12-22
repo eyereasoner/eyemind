@@ -28,7 +28,7 @@ relationship. `--owl2rl` adds the inference and contradiction rules as LS.
 
 The rules follow the [W3C OWL 2 RL/RDF rule tables](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs).
 The implemented coverage and datatype limits are described in
-[RDF profiles in detail](https://eyereasoner.github.io/eyemind/BOOK#rdf-profiles-in-detail).
+[RDF profiles in detail](https://eyereasoner.github.io/eyemind/BOOK#18-rdf-profiles-in-detail).
 
 ## What eyemind concludes
 

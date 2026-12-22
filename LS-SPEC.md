@@ -3470,7 +3470,7 @@ graph term is written as a Logic Script file writes it: a blank node whose
 `ls:quote` is a named graph holding its triples, with its own blank nodes
 as blank nodes of that graph. The RDF format's own limits still apply, for
 example to triple terms in JSON-LD. The
-[command-line reference](https://eyereasoner.github.io/eyemind/BOOK#command-line)
+[command-line reference](https://eyereasoner.github.io/eyemind/BOOK#14-command-line)
 describes output selection and how to include the input facts.
 
 ## 23. JSON-LD Proofs and Check Reports

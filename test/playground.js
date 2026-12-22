@@ -1198,7 +1198,7 @@ query(or(q(X), r(X)))`));
     assert.equal(await page.evaluate('location.pathname'), '/playground/conformance');
     assert.deepEqual(await page.evaluate(topLabels), labels);
     assert.equal(await page.evaluate("[...document.querySelectorAll('header a')].find(a => a.textContent === 'command-line reference').getAttribute('href')"),
-      '../BOOK#command-line');
+      '../BOOK#14-command-line');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').closest('details').querySelector('summary').textContent"), 'Conformance');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script (LS) conformance');
