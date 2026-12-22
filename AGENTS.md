@@ -295,6 +295,8 @@ instead.
   the rest of the guidance lives in `BOOK.md`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
+- `PAPER.md`: a white paper on eyemind for a wide audience, mostly prose and under
+  15 pages, describing the release its title box names.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book for a wide audience
   and the stake in the ground for what eyemind does now: every capability
   has its place in it. Parts I–IV are short chapters, each ending with a

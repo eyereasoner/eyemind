@@ -1,0 +1,476 @@
+# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Answers that can be checked
+
+```text
+Title:      Answers That Can Be Checked: A White Paper on eyemind
+Describes:  eyemind 1.0.42, December 2026
+Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
+```
+
+**Abstract**
+
+Computers increasingly give answers that affect people: whether someone
+qualifies for a benefit, whether a contract may still be cancelled, whether
+data may be shared. Often the person affected, and even the organization
+giving the answer, cannot see how it was reached. eyemind is an open-source
+reasoner that takes a different route. It is given facts, rules and a
+question, and it returns answers together with a proof. A separate checker
+can compare that proof with the original facts and rules, without trusting
+the program that produced it. Rules can be written in everyday sentences, in
+ten European languages, or in established languages for logic and Web data.
+This paper explains the idea without assuming a background in logic, follows
+one legal example from the law to the checked answer, and says plainly what
+a proof does and does not guarantee.
+
+## 1. The trouble with a bare answer
+
+Imagine that you apply for a parking permit and receive a letter that says
+no. You would want to know why. Which rule was applied? Which fact about you
+decided the matter? Was something missing from your file? And if you
+disagree, could somebody else go through the same steps and see whether they
+hold?
+
+A good civil servant can answer these questions, because the reasoning
+exists somewhere: in a regulation, a file and a chain of steps between them.
+When software makes the decision, that chain is often lost. The regulation
+has been translated into program code that few people can read. The file has
+become rows in a database. The result is a yes or a no, and the best
+available explanation is that the system says so.
+
+Systems based on machine learning sharpen the problem. A language model can
+read a regulation and give a fluent, plausible answer, and often a correct
+one. Yet its explanation is more text of the same kind as the answer. It is
+not a record of steps that somebody else could replay.
+
+There is an old remedy for this in mathematics. A mathematician who claims a
+theorem is not asked to be trustworthy. The mathematician is asked for a
+proof, and others check it. Finding a proof may take years of insight, while
+checking one asks only for patience and care. That asymmetry is valuable. It
+means that the finder may use any method at all, however complicated,
+because confidence in the result comes from the check.
+
+eyemind applies this arrangement to everyday reasoning over facts and rules.
+One part of the software searches for answers. Another part, which never
+calls the first, checks them.
+
+## 2. Facts, rules and questions
+
+The oldest example in logic is still the clearest. Socrates is human. Every
+human is mortal. Is Socrates mortal? The first sentence is a **fact**, the
+second a **rule**, the third a **question**. A program for eyemind consists
+of statements of these three kinds, and very little else.
+
+This style of programming differs from the usual one. Most programs are
+recipes: do this, then that, and if the oven is hot, do something else. The
+reader has to run the recipe mentally to discover what it means. A rule, by
+contrast, can be read by itself as a statement that is either right or
+wrong. "Everyone who is human is mortal" does not depend on what the
+computer did a moment ago. This makes it possible for a lawyer, a doctor or
+an auditor to look at a single rule and say: yes, that is what our
+regulation says.
+
+The idea goes back to the early 1970s, when Alain Colmerauer and Philippe
+Roussel in Marseille, working with Robert Kowalski, created the language
+Prolog [1, 2]. Kowalski later summarized the point in the title of a paper:
+*Algorithm = Logic + Control* [3]. The logic says what is true. The control
+says how to look for it. If the two are kept apart, the same knowledge can
+be used in different ways.
+
+eyemind offers two ways of looking. A rule can run **forward**: whenever its
+conditions hold, its conclusion is added to what is known, round after
+round, until nothing new appears. This suits questions such as which cities
+can be reached by train, where a loop in the network must not send the
+search in circles. A rule can also run **backward**, starting from a
+question and working toward the facts that would settle it. This suits
+questions that need only a small part of what could be concluded. One
+program can use both, and each conclusion is recorded in the same kind of
+proof.
+
+Just as important is what these rules cannot do. A rule cannot quietly
+change a fact while the program runs, read a file halfway through, or
+contact a website in the middle of a step. What follows from a program
+depends only on the program and its inputs. Without that property, a proof
+made today could not be checked tomorrow.
+
+## 3. An example: who is a British citizen?
+
+In 1986 Marek Sergot, Robert Kowalski and their colleagues published *The
+British Nationality Act as a Logic Program* [4]. They showed that a real
+statute, with its definitions, conditions and exceptions, could be written
+as rules that a computer can apply. The paper became a landmark in the
+study of computers and law, and one of eyemind's examples follows its
+treatment of the first section of the 1981 Act.
+
+The rules are written in Logical English, a controlled form of English
+designed by Kowalski [5]. It looks like ordinary prose, but a fixed grammar
+gives every sentence one reading. Here is the rule for a child born in the
+United Kingdom, exactly as eyemind reads it:
+
+```text
+a person is a British citizen
+    if the person is born in the UK on a date
+    and the date is after commencement
+    and another person is a qualifying parent of the person.
+```
+
+The words "a person" introduce somebody, and "the person" refers back to
+that same somebody. The author chooses the sentences, such as "is a
+qualifying parent of", and declares them once at the top of the document.
+The connecting words, such as "if", "and" and "it is not the case that",
+belong to the language.
+
+The example describes a small invented family. Anna was born in the UK in
+1990, and her father Farid had been settled there since 1975. Ben is Anna's
+son, born in 2015. When asked who is a citizen, and why, eyemind gives this
+explanation for Ben, shortened here:
+
+```text
+Ben is a British citizen
+    because Ben is born in the UK on 2015-08-20
+    and 2015-08-20 is after commencement
+        because 2015-08-20 is after 1983-01-01
+    and Anna is a qualifying parent of Ben
+        because Anna is a parent of Ben
+        and Anna is a British citizen
+            because Anna is born in the UK on 1990-05-12
+            ...
+```
+
+Each "because" leads to a fact in the file or to another rule. A reader who
+doubts the outcome can find the exact line with which to disagree. The
+explanation is assembled from the checked proof, using the sentences that
+the author of the rules declared. It is not composed afterwards by a system
+trying to sound convincing.
+
+The Act also contains a presumption. A newborn found abandoned in the UK is
+treated as a citizen "unless the contrary is shown". In the example this
+becomes a rule with a negative condition. Eve, a foundling, is a citizen,
+and the explanation ends with "it is not the case that the contrary is shown
+for Eve". For another foundling, Finn, the contrary has been shown, and the
+rule no longer applies. Law is full of such defaults and exceptions, and
+handling them carefully is the subject of Section 5.
+
+The same approach works far from citizenship. Another example applies parts
+of the European Consumer Rights Directive to a web shop. It works out the
+last day on which a customer may withdraw from a purchase, sets aside an
+engraved ring because personalized goods are excluded, and adds up the
+refund. Its author can also state the answers that are expected for a set
+of test cases. If a rule is later amended, eyemind points out which of those
+answers changed.
+
+## 4. What a proof contains, and who checks it
+
+<figure>
+<img src="assets/diagrams/eyemind-workflow.svg" alt="How eyemind produces answers and checks proofs" width="560">
+<figcaption aria-hidden="true">How eyemind produces answers and checks proofs</figcaption>
+</figure>
+
+An explanation in sentences is meant for people. Behind it stands a more
+detailed document meant for a machine: the proof. It has three parts.
+
+The first part lists the **claims**, which are the answers. The second lists
+the **steps**. Each step names a conclusion, the rule that justifies it, the
+particular people, dates or things the rule was applied to, and the earlier
+conclusions it used. For Socrates, a step looks like this:
+
+```text
+step(type('socrates', 'mortal'), clause(3),
+     {S: 'socrates', A: 'human', B: 'mortal'},
+     [type('socrates', 'human'), subclass_of('human', 'mortal')])
+```
+
+In words: Socrates is mortal, by the third statement of the program, because
+Socrates is human and humans are mortal.
+
+The third part, the **certificate**, deals with a subtler matter. Steps can
+show that each answer is right, but they cannot show that no answer is
+missing. For many decisions this matters just as much. A refund is wrong if
+one charge was left out of the sum. A clearance is wrong if one exception was
+overlooked. The certificate therefore records every answer to each smaller
+question that the search had to ask, so that the checker can confirm that
+the lists are complete.
+
+The checker reads the proof next to the original program. It works through
+the questions again, one level at a time, comparing each recorded list of
+answers with what the rules allow. It replays the recorded steps from the
+beginning. It rejects a proof that claims something unsupported, omits an
+answer, cites the wrong rule, or contains a step that serves no purpose.
+Above all, it never asks the reasoner to fill a gap. If somebody slips the
+line "Plato is mortal" into the proof about Socrates, the check fails and
+says that the question does not return this answer.
+
+This separation has a distinguished history. In the late 1960s Nicolaas de
+Bruijn began the Automath project in Eindhoven, so that mathematical texts
+could be verified by a computer [6]. In the 1990s George Necula and Peter
+Lee developed *proof-carrying code*, in which a program arrives with a proof
+that it is safe to run, and the computer receiving it checks the proof first
+[7]. In both cases the burden of proof lies with whoever makes the claim.
+
+Three practical consequences follow.
+
+A proof can be **kept**. Stored with the program and the data, it allows a
+decision to be re-examined years later by somebody who was not present when
+it was made.
+
+A proof can be **exchanged**. It is a document in a published format, and
+reading it never executes anything inside it. The language and the proof
+format have a public specification with a set of conformance tests, so
+another team can write a checker of its own. Independent checkers would
+strengthen trust further, because a mistake would have to occur in both to
+go unnoticed.
+
+A proof can be **refused**. There are results whose completeness the proof
+format cannot establish. In those cases eyemind can still print the
+conclusions, but it declines to issue a proof. It also checks every proof it
+generates before handing it over.
+
+## 5. Knowing what is not known
+
+Many mistakes in automated decisions come from treating silence as an
+answer. A form has an empty field for income. Does that mean the income is
+zero, that the person declined to say, or that nobody asked?
+
+In eyemind, "not" has a precise meaning: something does not follow from the
+facts and rules at hand. That is the right reading for a train timetable. If
+no train is listed at noon, there is no train at noon. Computer scientists
+have studied this reading since the late 1970s under the names *closed-world
+assumption* and *negation as failure* [8]. It is the wrong reading for an
+incomplete medical record.
+
+eyemind cannot know which kind of record it has been given. It does make the
+distinction expressible. One of its examples keeps three situations apart: a
+decision that the register confirms has not been made, a value that is
+known, and a value about which the register is silent. Some questions can be
+settled despite the gap. If an applicant must meet two conditions and is
+known to fail one, the outcome does not depend on the other. For the
+remaining questions, the example lists which missing fields are needed.
+"We cannot decide yet, because the partner's rent is unknown" is more useful,
+and more honest, than a guess.
+
+Order matters here too. It would be unsafe to conclude that no objection
+exists while other rules may still produce one. eyemind therefore finishes
+everything that could lead to an objection before it relies on the absence
+of one. Some programs make this impossible because they are circular: the
+absence of a thing would bring about that very thing. When eyemind cannot
+establish that a program has a single clear meaning, it reports the problem
+and does not pick an interpretation silently.
+
+The same care applies to numbers. Computers usually represent decimal
+fractions approximately, so that 0.1 plus 0.2 comes out slightly different
+from 0.3. Logical English in eyemind calculates such decimals exactly, and
+whole numbers are exact at any size. An amount of money in a proof is the
+amount one would find on paper.
+
+## 6. One reasoner, many languages
+
+Rules are written by people with different backgrounds, and one notation
+does not suit them all. eyemind reads several languages and translates each
+into a common core called **Logic Script**. Reasoning, proofs and checking
+are defined once, for that core.
+
+**Logical English** serves people who work with regulations, policies and
+contracts. A single opening sentence selects the language of the document,
+so the same style of rules can be written in Dutch, French, German, Spanish,
+Portuguese, Italian, Swedish, Danish and Polish as well as in English. The
+explanations come back in the language of the rules. This matters in a
+continent where laws have equal force in many languages and where citizens
+have a right to understand decisions about them.
+
+**Prolog** serves programmers who already know the classic language of the
+field. eyemind reads a subset of it without the features that change facts
+or depend on side effects.
+
+The **languages of the Web of data** serve organizations that publish and
+combine information. The World Wide Web Consortium (W3C) has developed RDF,
+a standard way to express facts so that data from different sources can be
+joined, together with languages for querying, checking and enriching such
+data. In 2001 Tim Berners-Lee and colleagues called this vision the Semantic
+Web. eyemind reads and writes RDF in its common formats, answers queries in
+SPARQL, checks data against descriptions written in SHACL, and applies rules
+in Notation3 and other notations. It can also draw the conclusions implied
+by widely used vocabularies, for example that every researcher is an
+employee, or that 36 kilometres per hour is 10 metres per second.
+
+The translation is hidden from the author but open to inspection. Anyone can
+ask eyemind to show the Logic Script that a document became.
+
+eyemind itself is a compact piece of software written in JavaScript, with no
+dependencies on other packages. It runs as a command, as a library inside
+other applications, and in an ordinary web browser. The
+[playground](https://eyereasoner.github.io/eyemind/playground/) does its
+reasoning on the visitor's own computer, with nothing to install.
+
+## 7. Where checkable reasoning helps
+
+### Regulations and public services
+
+The examples above show the pattern: rules that a domain expert can read,
+decisions that carry their reasons, and test cases that reveal the effect of
+an amendment. A Dutch example assesses invented files for a disability
+parking space and a European disability card. One person's file is
+sufficient for the first and incomplete for the second, because one score
+has not been recorded. The explanation, in Dutch, names the missing score.
+The applicant learns what to supply, and the administration can see that
+the file was not rejected.
+
+### Data sharing and permissions
+
+Organizations that share data attach conditions: for research only, not for
+marketing, credit the source. The Open Digital Rights Language, a W3C
+standard, expresses such policies [9]. eyemind can evaluate requests against
+them and reports whether each one is allowed, prohibited, not covered by any
+policy, or undetermined. The last category is worth having. A request that
+still lacks evidence of a required duty has not been refused, and the report
+says what it is waiting for.
+
+### Streams of measurements
+
+Sensors and services send a continuous flow of messages. eyemind can apply
+rules to each message as it arrives, so an alarm raised by one reading does
+not leak into the next. It can also replay a complete log afterwards, with a
+proof, when somebody wants to know why an alarm went off, or why it did not.
+
+### A partner for artificial intelligence
+
+Language models are good at reading documents, and they are weak at showing
+that a conclusion follows. Reasoners have the opposite profile: they follow
+rules exactly, but somebody has to supply the rules. The two can be combined.
+A model proposes facts and rules drawn from a document. People review them.
+eyemind derives the answers, and the checker verifies the proof. The model,
+or eyemind itself, then explains the checked result in plain words.
+Researchers have argued for joining learning and reasoning in this spirit
+under the name *neurosymbolic AI* [10].
+
+The human review cannot be skipped. If a model misreads the regulation and
+proposes a wrong rule, eyemind will faithfully prove a wrong answer. The
+gain is that the review becomes possible. A page of readable rules can be
+compared with a page of law, whereas the inner workings of a model cannot.
+eyemind supplies the reasoning, the checking and the explanation. Connecting
+it to a particular model is left to the application.
+
+### Proving something without telling everything
+
+Sometimes a proof reveals too much. A city may need to know that Ana's
+income is below a threshold, but it does not need to know her income.
+eyemind includes a way to handle such cases. An issuer, such as a social
+service, digitally signs facts about Ana. Ana's own program shows that she
+qualifies and sends along a mathematical proof that the hidden amount is
+below the limit. The city checks the signature, the rule and the comparison
+without ever seeing the number. The underlying technique, the
+*zero-knowledge proof*, dates from the 1980s, and the roles of issuer, holder
+and verifier match those of the W3C standard for verifiable credentials
+[11].
+
+This part of eyemind is for demonstration only. An independent expert has
+not audited the cryptography, and it should not be used with real personal
+data.
+
+## 8. Why believe the checker?
+
+A sceptical reader will ask the obvious question: who checks the checker?
+No single answer is enough, so eyemind relies on several.
+
+The first is **specification before software**. Published documents say what
+the languages mean and what a valid proof is. The project's own conformance
+tests are written from those documents and never copied from eyemind's
+output. When the software and the specification disagree, the specification
+decides which one is wrong.
+
+The second is **tests written by others**. For Web standards, the W3C and
+other communities publish large collections of test cases. The recorded test
+run for version 1.0.42 covers more than 18,000 cases, including the project's
+own. It has no failures, and 20 cases are marked as disputed because the
+project considers the expected result to contradict the standard it tests.
+The [test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
+is public.
+
+The third is **attempted forgery**. The tests take valid proofs, alter them,
+and require the checker to reject the result. A checker that has only ever
+seen honest proofs has not been tested.
+
+The fourth is **openness**. The source code, examples, saved proofs and
+tests are available under the permissive MIT licence. The conformance tests
+can be run in a browser.
+
+Openness includes how the software is made. eyemind is designed and
+maintained by its author, who uses AI coding tools for much of the reading,
+writing and testing. The project's answer to the risks of that way of working
+is the same as its answer to the risks of automated reasoning in general:
+let the tool propose, and rely on independent checks.
+
+None of this amounts to a mathematical guarantee that the checker has no
+errors. The checker is itself a program, and it has not been formally
+verified. What the approach offers is a smaller and better-defined thing to
+trust, open to scrutiny and to replacement by an independent implementation.
+
+## 9. What a proof does not say
+
+A tool for trustworthy reasoning should be clear about its own boundaries.
+
+**A proof does not make the facts true.** If the file says that Farid settled
+in 1975 and he did not, the conclusion rests on a falsehood. The proof
+does show exactly which facts were used, which tells an investigator where
+to look.
+
+**A proof does not make the rules right.** It shows that the answers follow
+from the rules as written. Whether those rules say what the law says is a
+matter for human judgment. Readable rules, expected answers for known cases,
+and a report of rules that affect no conclusion all help with that judgment.
+They do not replace it.
+
+**Not everything should be a rule.** Laws deliberately use words such as
+"reasonable" and "good faith". A program can record that an authorized
+person judged a delay to be reasonable, and reason onward from there. It
+should not pretend to make that judgment. Statistical questions, such as
+recognizing a tumour in an image, also call for other methods.
+
+**Not everything will finish quickly.** Some questions need more work than
+is practical, and some rules describe searches without an end. eyemind has
+limits on the effort it spends. When it reaches one it stops with an error,
+so that a partial answer is never mistaken for a complete one. Certain large
+problems also take considerably longer than they would in software built for
+that one purpose, and detailed proofs of large runs can become very large
+documents themselves.
+
+**Not every result comes with a proof.** As Section 4 explained, eyemind
+declines to certify what the format cannot establish. Operations that change
+data, as opposed to drawing conclusions from it, have no proof either.
+
+## 10. Conclusion
+
+We are used to judging an automated answer by the reputation of the system
+that gave it. That habit is fragile. Systems change, and reputations say
+little about the case at hand. The alternative is to ask each answer for its
+evidence.
+
+eyemind shows that this is workable for a broad class of questions: those in
+which facts and rules can be written down. Its rules can be read by the
+people responsible for them. Its answers come with reasons in the language
+of those rules. Its proofs can be stored, exchanged and checked by a program
+that does not trust the one that produced them. It leaves to people what
+belongs to people: deciding whether the facts are true, whether the rules are
+right, and what ought to be done.
+
+The quickest way to form an opinion is to try it. The
+[Socrates example](https://eyereasoner.github.io/eyemind/playground/#example=socrates)
+opens in a browser, and so does the
+[citizenship example](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le).
+Change a fact, run it again, and see which conclusions survive. Readers who
+want to go further will find an illustrated introduction in
+[*The Art of eyemind*](https://eyereasoner.github.io/eyemind/BOOK), the exact
+definitions in the
+[Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC),
+and the source code [on GitHub](https://github.com/eyereasoner/eyemind).
+
+## References
+
+1. A. Colmerauer and P. Roussel. [*The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf). 1992.
+2. R. Kowalski. [*Predicate Logic as Programming Language*](https://www.doc.ic.ac.uk/~rak/papers/IFIP74.pdf). 1974.
+3. R. Kowalski. [*Algorithm = Logic + Control*](https://www.doc.ic.ac.uk/~rak/papers/algorithm%20%3D%20logic%20%2B%20control.pdf). 1979.
+4. M. Sergot, F. Sadri, R. Kowalski, F. Kriwaczek, P. Hammond and T. Cory. [*The British Nationality Act as a Logic Program*](https://logic.stanford.edu/logicprogramming/readings/british_nationality.pdf). 1986.
+5. R. Kowalski. [*Logical English*](https://www.doc.ic.ac.uk/~rak/papers/LPOP.pdf). 2020.
+6. N. G. de Bruijn. [*The AUTOMATH Mathematics Checking Project*](https://pure.tue.nl/ws/portalfiles/portal/4304253/696505.pdf).
+7. G. Necula and P. Lee. [*Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking). 1996.
+8. K. Clark. [*Negation as Failure*](https://www.krichardson.me/files/naf.pdf). 1978.
+9. W3C. [*ODRL Information Model 2.2*](https://www.w3.org/TR/odrl-model/). 2018.
+10. A. d'Avila Garcez and L. Lamb. [*Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876). 2020.
+11. W3C. [*Verifiable Credentials Data Model v2.0*](https://www.w3.org/TR/vc-data-model-2.0/). 2025.

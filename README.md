@@ -32,6 +32,7 @@ Look for `verdict('checked')` at the end of the report.
 
 | I want to… | Start here |
 | --- | --- |
+| Read a short introduction | [Answers that can be checked](https://eyereasoner.github.io/eyemind/PAPER), a white paper for a wide audience |
 | Learn how rules work | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
 | Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#javascript-library) |
 | Understand an answer | [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check) · [Trace a missing answer with `--why-not`](https://eyereasoner.github.io/eyemind/BOOK#questions-and-explanations) · [What must change?](https://eyereasoner.github.io/eyemind/BOOK#what-must-change) |
