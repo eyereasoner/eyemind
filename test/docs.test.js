@@ -86,6 +86,12 @@ export const tests = {
   'every logo links the README at the site root'() {
     assert.ok(!existsSync(join(ROOT, 'GUIDE.md')));
     assert.match(document('_layouts/default.html'), /<a class="brand" href="\{\{ '\/' \| relative_url \}\}"><img /);
+
+    // The navigation is at the very top of a page, and the title follows it.
+    for (const path of ['_layouts/default.html', 'playground/index.html', 'playground/conformance.html']) {
+      const page = document(path);
+      assert.ok(page.indexOf('<nav') < page.indexOf('<h1'), path);
+    }
     for (const path of ['playground/index.html', 'playground/conformance.html']) {
       assert.match(document(path), /<a class="home" href="\.\.\/" aria-label="eyemind home"><img /, path);
     }

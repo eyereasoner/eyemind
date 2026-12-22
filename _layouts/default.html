@@ -14,7 +14,6 @@
 <body>
   <main class="documentation">
     <header class="masthead">
-      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/eye.png' | relative_url }}" width="64" height="64" alt=""><h1>{{ heading | escape }}</h1></a>
       <nav class="site-nav" aria-label="Project">
         <a href="{{ '/playground/' | relative_url }}">Playground</a>
         <a href="{{ '/examples/' | relative_url }}"{% if page.path == 'examples/README.md' %} aria-current="page"{% endif %}>Examples</a>
@@ -32,6 +31,7 @@
         <a href="{{ '/PAPER' | relative_url }}"{% if page.path == 'PAPER.md' %} aria-current="page"{% endif %}>Paper</a>
         <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>
       </nav>
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/eye.png' | relative_url }}" width="64" height="64" alt=""><h1>{{ heading | escape }}</h1></a>
     </header>
     {% comment %}
       Pages serves source files raw (a .js file as a script) and has no
