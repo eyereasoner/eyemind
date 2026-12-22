@@ -8,6 +8,8 @@ import { loadCases } from '../ls-conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
+import { encodeCborLd } from '../src/cbor-ld.js';
+import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
 import { jsonProgram } from './helpers.js';
@@ -98,38 +100,39 @@ export function driver(page) {
 }
 
 export const tests = [
-  ['JSON-LD programs and proofs load from URLs in the playground', async (page, base) => {
+  ['CBOR-LD programs and proofs load from binary URLs in the playground', async (page, base) => {
     const p = driver(page);
     await p.open(base);
-    const program = jsonProgram("fact(p('a'))\nquery(p(X))");
-    const inputUrl = new URL('test.jsonld', base).href;
-    const proofUrl = new URL('proof.jsonld', base).href;
+    const loadDocument = (url) => ({ document: LS_JSONLD_CONTEXT, documentUrl: url });
+    const program = encodeCborLd(jsonProgram("fact(p('a'))\nquery(p(X))"), { loadDocument });
+    const inputUrl = new URL('test.cborld', base).href;
+    const proofUrl = new URL('proof.cborld', base).href;
     await page.evaluate(`(() => {
       const fetchSource = window.fetch;
-      window.documents = new Map([[${JSON.stringify(inputUrl)}, ${JSON.stringify(program)}]]);
+      window.binaryDocuments = new Map([[${JSON.stringify(inputUrl)}, ${JSON.stringify([...program])}]]);
       window.fetch = (url, options) => {
-        const text = window.documents.get(String(url));
-        if (!text) return fetchSource(url, options);
-        const response = new Response(text, { headers: { 'content-type': 'application/ld+json' } });
+        const bytes = window.binaryDocuments.get(String(url));
+        if (!bytes) return fetchSource(url, options);
+        const response = new Response(Uint8Array.from(bytes), { headers: { 'content-type': 'application/cbor' } });
         Object.defineProperty(response, 'url', { value: String(url) });
         return Promise.resolve(response);
       };
     })()`);
     await p.type('input-url', inputUrl);
     await page.evaluate("document.getElementById('input-url-form').requestSubmit()");
-    await p.until("document.getElementById('status').textContent === 'Inputs ready.'", 'the JSON-LD program');
+    await p.until("document.getElementById('status').textContent === 'Inputs ready.'", 'the binary program');
     await p.select('goal', 'p(X)');
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/, await p.messages());
     assert.match(await p.output(), /p\('a'\)/);
     await p.select('mode', '--proof');
     await p.run();
-    const proof = JSON.stringify(proofToLsJson(await p.output()));
-    await page.evaluate(`window.documents.set(${JSON.stringify(proofUrl)}, ${JSON.stringify(proof)})`);
+    const proof = encodeCborLd(proofToLsJson(await p.output()), { loadDocument });
+    await page.evaluate(`window.binaryDocuments.set(${JSON.stringify(proofUrl)}, ${JSON.stringify([...proof])})`);
     await p.select('mode', '--check-proof');
     await p.type('proof-url', proofUrl);
     await page.evaluate("document.getElementById('proof-url-form').requestSubmit()");
-    await p.until("document.getElementById('status').textContent === 'Inputs ready.'", 'the JSON-LD proof');
+    await p.until("document.getElementById('status').textContent === 'Inputs ready.'", 'the binary proof');
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/, await p.messages());
     assert.match(await p.output(), /verdict\('checked'\)/);

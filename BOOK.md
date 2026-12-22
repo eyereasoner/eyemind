@@ -1373,14 +1373,14 @@ decision about who may use it.
 
 ## 9. Data with names
 
-![Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.](assets/book/standards/01-formats.svg)
+![Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
 
-<p aria-hidden="true"><em>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.</em></p>
+<p aria-hidden="true"><em>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
 
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property
 and an object. eyemind reads RDF in all of its formats (Turtle, TriG,
-N-Triples, N-Quads, RDF/XML, JSON-LD and the binary Jelly) as plain
+N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and the binary Jelly) as plain
 `rdf(S, P, O, G)` facts, where `G` names the graph, and writes its
 conclusions back in any of them. Data is only ever read, never run.
 [Linked data examples](https://eyereasoner.github.io/eyemind/examples/#linked-data-and-evidence)
@@ -1791,7 +1791,7 @@ triples the consumer asked for or establish a contradiction. SHACL input
 shapes, given with `--shacl-in`, describe the messages in advance, so the
 rules are ready before the first message arrives. Logs can come from files, from standard
 input or over HTTP(S), in Turtle, TriG, N-Triples, N-Quads, RDF/XML,
-NDJSON-LD or Jelly. All RDF Messages test cases in the
+NDJSON-LD, Jelly or YAML-LD. All RDF Messages test cases in the
 repository's recorded run pass.
 [Sensor observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) ·
 [Shape planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) ·
@@ -1969,10 +1969,12 @@ Logic Script statements, including when read from standard input.
 | Extension | Input |
 | --- | --- |
 | `.jsonld` | Logic Script or RDF data. |
+| `.yamlld` | YAML-LD representing Logic Script or RDF. Several documents form a message log. |
+| `.cborld`, `.cbor` | CBOR-LD representing Logic Script or RDF. |
 | `.ttl`, `.trig`, `.nt`, `.nq` | Turtle, TriG, N-Triples and N-Quads. |
 | `.rdf`, `.jelly` | RDF/XML and Jelly. |
 | `.ndjson` | An NDJSON-LD message log. |
-| `.html` | RDF from embedded JSON-LD scripts. |
+| `.html` | RDF from embedded JSON-LD and YAML-LD scripts. |
 | `.n3`, `.srl` | Notation3 and SPARQL RL. |
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
@@ -1993,7 +1995,7 @@ a local file, so give only URLs you trust.
 | --- | --- |
 | `-p`, `--proof` | Print a proof of the conclusions. |
 | `-c`, `--prove-and-check` | Generate a proof, check it and print the answers and check report. |
-| `--check-proof FILE` | Check a saved text or JSON-LD proof against the program. Use `-` to read the proof from standard input. |
+| `--check-proof FILE` | Check a saved text, JSON-LD or CBOR-LD proof against the program. Use `-` to read the proof from standard input. |
 | `--json` | Print a [JSON check report](#json-check-reports) with either checking mode. |
 
 Choose only one of `--proof`, `--prove-and-check`, `--check-proof` and
@@ -2138,7 +2140,7 @@ output, even if it already found some answers.
 Both Basic RDF conversions default to `trig`. Choose another RDF
 serialization with `--to`.
 
-Use `--program --to ls-jsonld` to export the
+Use `--program --to ls-jsonld` or `--program --to cbor-ld` to export the
 supported clauses as a runnable Logic Script file. For a `.srl` rule set,
 `--program --to rq` produces one SPARQL `CONSTRUCT` query per rule.
 
@@ -2152,11 +2154,11 @@ clauses of the exported program.
 
 | Result | Values for `--to` |
 | --- | --- |
-| RDF | `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly` |
+| RDF | `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly` |
 | Logic Script terms | `eyemind` |
 | Answers in the input language | `n3`, `le`, `pl`, each for the matching input. Logical English keeps the document’s language. |
 | SELECT and ASK | `sparql-json`, `sparql-xml`. SELECT also accepts `csv` and `tsv`. |
-| Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary. |
+| Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. |
 
 #### Default output
 
@@ -2393,7 +2395,7 @@ profiles:
 
 | Import | Gives |
 | --- | --- |
-| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms; `basicEncode(quads)` and `basicDecode(quads)`, RDF 1.2 Full and Basic interoperability; `jsonLdExpand`, `jsonLdCompact`, `jsonLdFlatten` and `jsonLdFrame`, the forms of a JSON-LD document |
+| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF to and from eyemind terms; `basicEncode(quads)` and `basicDecode(quads)`, RDF 1.2 Full and Basic interoperability; `jsonLdExpand`, `jsonLdCompact`, `jsonLdFlatten` and `jsonLdFrame`, the forms of a JSON-LD document; `encodeCborLd(document, options)` and `decodeCborLd(bytes, options)` convert between JSON-LD and CBOR-LD |
 | `eyemind/messages` | `parseRdfMessages(text)`, `RdfMessageReader` and `writeRdfMessages(messages)`, for RDF Message logs |
 | `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
@@ -2429,6 +2431,8 @@ Choose the input by its extension and the output with `--to`.
 | N-Quads | `.nq` | `n-quads` |
 | RDF/XML | `.rdf` | `rdf-xml` |
 | [JSON-LD](#json-ld) | `.jsonld` | `json-ld` |
+| [YAML-LD](#yaml-ld) | `.yamlld` | `yaml-ld` |
+| [CBOR-LD](#cbor-ld) | `.cborld`, `.cbor` | `cbor-ld` |
 | [Jelly](#jelly) | `.jelly` | `jelly` |
 
 **Named graphs** need a dataset format such as TriG or N-Quads.
@@ -2467,14 +2471,9 @@ options)`, which follow the JSON-LD 1.1 API and
 `npm test` runs the W3C JSON-LD API and framing tests against them, and a
 wrong result fails it.
 
-An `.html` page or a URL served as `text/html` supplies RDF from its
-`application/ld+json` script elements. Each script is read against the
-page's base IRI, including the first HTML `base` element, as JSON-LD 1.1
-specifies. The library's HTML extraction can select a script by its id.
-
 ### RDF 1.2 Full and Basic
 
-Triple terms can travel through JSON-LD using the
+Triple terms can travel through JSON-LD, YAML-LD and CBOR-LD using the
 reversible transformation of the [RDF 1.2 Interoperability draft](https://www.w3.org/TR/rdf12-interop/).
 `--basic-encode` converts each graph of a dataset to Basic RDF. Each distinct
 triple term receives a fresh blank node of type `rdf:PropositionForm`, with
@@ -2488,7 +2487,8 @@ eyemind --basic-encode --to json-ld graph.trig > graph.jsonld
 eyemind --basic-decode --to trig graph.jsonld > restored.trig
 ```
 
-Both operations convert the entire RDF dataset, with TriG on
+Use `yaml-ld` or `cbor-ld` in the same way, with `.yamlld` or `.cborld`
+files. Both operations convert the entire RDF dataset, with TriG on
 standard input, and can write any of the RDF output formats that represent
 the result. The library functions `basicEncode(quads)` and `basicDecode(quads)`
 perform the same transformations over quads. The encoding is reversible
@@ -2510,10 +2510,59 @@ Inside eyemind, RDF terms look like this:
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
 
+### YAML-LD
+
+eyemind reads `.yamlld` files, served as `application/ld+yaml` from a URL,
+following the
+[YAML-LD 1.0 Working Draft](https://www.w3.org/TR/yaml-ld-10/). Each
+UTF-8 YAML 1.2 document becomes the JSON-LD document it represents, so a `.yamlld`
+file is RDF data or, with type `Program`, a Logic Script file, and it can
+carry `#` comments. Plain scalars take the types of the YAML Core Schema,
+integer digits are preserved in the intermediate JSON text. The reader rejects a
+tag outside the Core Schema, an infinite or NaN number, a mapping key that
+is not a string, an alias that would make a cycle, or aliases that expand
+past a million nodes per document. A stream of several documents is read as an RDF
+Message Log, one message per document, as the RDF Messages Community
+Group's [YAML-LD serialization](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
+defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
+refuses such a stream, and the two drafts have yet to agree. `--to yaml-ld`
+writes the JSON-LD that `--to json-ld` writes as one YAML document, opened
+by `---`, and with `--stream-messages` one document per message, which
+together form such a log. An `.html` page, or a URL served as `text/html`,
+is RDF data too: the JSON-LD and YAML-LD of all its `<script>` elements of
+type `application/ld+json` or `application/ld+yaml`, each read as written,
+whitespace included, against the base its `<base>` element sets, as JSON-LD
+1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
+A full `npm test` scores YAML-LD against the W3C suite. The recorded run
+passes 74 of its 94 cases and counts 20 as disputed, neither passed nor
+failed: their expectations contradict YAML-LD 1.0, and
+[YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267)
+corrects them.
+
+
+### CBOR-LD
+
+CBOR-LD is the binary serialization of JSON-LD defined by the
+[CBOR-LD 1.0 Working Draft of 27 July 2026](https://www.w3.org/TR/2026/WD-cbor-ld-10-20260727/).
+eyemind reads `.cborld` and `.cbor` files and URLs served as `application/cbor`
+with CBOR tag 51997, and writes them with `--to cbor-ld`. It supports registry
+entries 0 (uncompressed) and 1 (the default semantic compression), including
+context term IDs and the URL, date, datetime and multibase codecs. The
+writer uses entry 1. The library's `encodeCborLd(document, { registryEntryId: 0 })`
+selects entry 0. `decodeCborLd(bytes, { loadDocument })` reads either entry;
+external contexts use a caller-supplied loader, as JSON-LD does. Other registry
+entries require their own compression tables. CBOR-LD encodes both RDF data
+and Logic Script files. A compiled program, proof or check report can also
+be written with `--to cbor-ld` in the corresponding command mode. For example,
+`eyemind --program --to cbor-ld examples/socrates.jsonld > socrates.cborld`
+writes a program as CBOR-LD.
+`npm test` checks the binary codec, interchange vectors from the reference
+implementation and the reasoning and proof workflows.
+
 ### RDF message logs
 
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
-RDF/XML, NDJSON-LD or Jelly. With `--stream-messages`, eyemind
+RDF/XML, NDJSON-LD, Jelly or YAML-LD. With `--stream-messages`, eyemind
 reasons over each message as it arrives, together with the background graph.
 Notation3 rules run over the same data.
 [RDF Messages and streaming](#12-messages-that-keep-coming) ·

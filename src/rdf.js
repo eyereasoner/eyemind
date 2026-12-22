@@ -22,30 +22,33 @@ import { Parser } from './rdf-parser.js';
 import { parseRdfXml, parseRdfXmlMessages, writeRdfXml } from './rdf-xml.js';
 import { JsonLdError, jsonLdToRdf, rdfToJsonLd } from './jsonld.js';
 import { readJelly, writeJelly } from './jelly.js';
+import { decodeCborLd, encodeCborLd } from './cbor-ld.js';
 import { Blank, GraphTerm, Iri, ListTerm, Literal, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
 import { XSD } from './namespaces.js';
+import { yamlLdJson, yamlText } from './yaml.js';
 import { htmlJsonLd } from './html.js';
 
 // The JSON-LD forms of a document, for the library.
 export { jsonLdExpand } from './jsonld.js';
 export { jsonLdCompact, jsonLdFlatten, jsonLdFrame } from './jsonld-forms.js';
+export { decodeCborLd, encodeCborLd } from './cbor-ld.js';
 export { basicEncode, basicDecode } from './rdf-interop.js';
 
 const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 
 const FORMATS = { ttl: 'turtle', turtle: 'turtle', trig: 'trig', nt: 'n-triples', ntriples: 'n-triples', nq: 'n-quads', nquads: 'n-quads',
-  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly', html: 'html' };
+  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly', yamlld: 'yaml-ld', cborld: 'cbor-ld', cbor: 'cbor-ld', html: 'html' };
 
 // The media types a server can give for a URL whose path has no extension,
 // and the extension each stands for.
 const MEDIA_TYPES = { 'text/turtle': 'ttl', 'application/trig': 'trig', 'application/n-triples': 'nt', 'application/n-quads': 'nq',
   'application/rdf+xml': 'rdf', 'application/ld+json': 'jsonld', 'application/x-ndjson': 'ndjson', 'application/x-jelly-rdf': 'jelly',
   'text/n3': 'n3', 'application/sparql-query': 'rq', 'application/sparql-update': 'ru',
-  'text/html': 'html' };
+  'application/ld+yaml': 'yamlld', 'application/cbor': 'cborld', 'application/rdfm+yaml': 'yamlld', 'text/html': 'html' };
 const served = new Map();
 
 // Record the media type a URL was served as, for a URL whose path names no
@@ -74,7 +77,7 @@ const st = (name, ...args) => new Struct(name, args);
 const iri = (v) => st('iri', v);
 
 // Read an RDF document. Options: format ('turtle', 'trig', 'n-triples',
-// 'n-quads', 'rdf-xml', 'json-ld', 'jelly' or 'html'),
+// 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly' or 'html'),
 // base (IRI) and scope (for blank
 // nodes); a Jelly stream is bytes, or a string of one character per byte;
 // JSON-LD also takes loadDocument(url), for remote contexts, and the
@@ -107,17 +110,19 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
       if (read.messages) throw new SyntaxError('a Jelly stream of RDF Messages is read with parseRdfMessages, which keeps its messages apart');
       return { quads: neutralToTerms(read.statements, scope), prefixes: read.namespaces, base: null };
     }
+    if (format === 'cbor-ld') return { quads: neutralToTerms(jsonLdToRdf(decodeCborLd(text, { ...jsonld, base }), { ...jsonld, base }), scope), prefixes: {}, base };
     text = String(text);
     if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: (...args) => cdtScoped(xmlLiteralTerm(...args), scope) });
     if (format === 'ndjson-ld') throw new SyntaxError('an NDJSON-LD log is read with parseRdfMessages, which keeps its messages apart');
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
-    // An HTML page: the JSON-LD of all its scripts, as one document.
+    // YAML-LD is the JSON-LD document its YAML represents.
+    if (format === 'yaml-ld') return { quads: neutralToTerms(jsonLdToRdf(yamlLdJson(text), { ...jsonld, base }), scope), prefixes: {}, base };
+    // An HTML page: the JSON-LD and YAML-LD of all its scripts, as one document.
     if (format === 'html') {
       const page = htmlJsonLd(text, { extractAllScripts: true });
       const pageBase = page.base === null ? base : new URL(page.base, base ?? undefined).href;
       return { quads: neutralToTerms(jsonLdToRdf(page.document, { ...jsonld, base: pageBase }), scope), prefixes: {}, base: pageBase };
     }
-    if (!['turtle', 'trig', 'n-triples', 'n-quads'].includes(format)) throw new SyntaxError(`unsupported RDF input format ${format}`);
     checkRdfSyntax(text, format);
     assertRdf12SurfaceSyntax(text, format);
     // TriG graph blocks reach the parser as triples of a predicate no document
@@ -524,10 +529,12 @@ function assertLineSyntax(text) {
 export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], blankLabel = null, ...jsonld } = {}) {
   if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
   if (format === 'json-ld') return neutralWrite(() => `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`);
+  // YAML-LD: the same JSON-LD, as one YAML document.
+  if (format === 'yaml-ld') return neutralWrite(() => yamlText(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld)));
+  if (format === 'cbor-ld') return neutralWrite(() => encodeCborLd(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), jsonld));
   // Jelly is bytes.
   if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));
   if (format === 'rdf-xml') return neutralWrite(() => writeRdfXml(neutralQuads(quads, blankNodePrefix), prefixes));
-  if (!['turtle', 'trig', 'n-triples', 'n-quads'].includes(format)) throw new EyemindError(`unsupported RDF output format ${format}`);
   if ((format === 'turtle' || format === 'n-triples') && quads.some((q) => q[3] !== DEFAULT_GRAPH)) {
     throw new EyemindError(`${format} has no named graphs; write trig, n-quads or json-ld`);
   }

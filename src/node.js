@@ -7,13 +7,14 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { EyemindError } from './terms.js';
 import { rdfFormat, servedAs } from './rdf.js';
+import { YamlLdError, decodeYamlLd } from './yaml.js';
 
 const isUrl = (name) => /^https?:\/\//i.test(name);
 
 // The media types an input URL without an extension is asked for, most
 // preferred first.
 const ACCEPT = 'text/turtle, application/trig;q=0.9, application/n-triples;q=0.9, application/n-quads;q=0.9, ' +
-  'application/ld+json;q=0.8, application/rdf+xml;q=0.8, text/n3;q=0.7, */*;q=0.1';
+  'application/ld+json;q=0.8, application/rdf+xml;q=0.8, text/n3;q=0.7, application/ld+yaml;q=0.6, application/cbor;q=0.5, */*;q=0.1';
 
 // The inputs read from URLs in this run, each fetched once: its text and the
 // URL it was finally served from, the base of its relative IRIs.
@@ -36,7 +37,7 @@ function readUrl(url) {
   }
   servedAs(url, document.type);
   const format = rdfFormat(url);
-  const text = document.body.toString(format === 'jelly' ? 'latin1' : 'utf8');
+  const text = format === 'yaml-ld' ? decodeYamlLd(document.body) : document.body.toString(['jelly', 'cbor-ld'].includes(format) ? 'latin1' : 'utf8');
   const result = { text, url: document.url };
   fetched.set(url, result);
   return result;
@@ -53,12 +54,23 @@ function savedDocument(iri) {
   return document;
 }
 
+// A YAML-LD file's text, which must be UTF-8.
+function yamlFile(path) {
+  try {
+    return decodeYamlLd(readFileSync(path));
+  } catch (error) {
+    if (error instanceof YamlLdError) throw new YamlLdError(`${path}: ${error.message}`, error.code);
+    throw error;
+  }
+}
+
 export const nodeIO = {
   // A Jelly file is binary: read as one character per byte, which jelly.js
   // takes back as bytes.
   // An HTTP(S) URL is read too, as a file is.
+  // YAML-LD is UTF-8 only; other text is read as UTF-8, Jelly as bytes.
   readFile: (path) => isUrl(path) ? readUrl(path).text
-    : readFileSync(path, rdfFormat(path) === 'jelly' ? 'latin1' : 'utf8'),
+    : /\.yamlld$/i.test(path) ? yamlFile(path) : readFileSync(path, ['jelly', 'cbor-ld'].includes(rdfFormat(path)) ? 'latin1' : 'utf8'),
   // The loader is synchronous. Fetch in a child before compilation, with
   // bounds on its time and output; no I/O happens during proof checking.
   readDocument(iri) {
@@ -70,7 +82,8 @@ export const nodeIO = {
     }
     const document = fetchDocument(iri);
     servedAs(iri, document.type);
-    return document.body.toString('utf8');
+    const format = rdfFormat(iri);
+    return format === 'yaml-ld' ? decodeYamlLd(document.body) : document.body.toString(format === 'cbor-ld' ? 'latin1' : 'utf8');
   },
   // SERVICE: the SPARQL JSON results an endpoint gives for a query, asked
   // for by the SPARQL protocol's GET request.

@@ -26,7 +26,7 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.</title>
+        <title>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
         <circle cx="42" cy="157" r="33" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
@@ -43,20 +43,24 @@
         <text class="hand" font-size="11" text-anchor="middle"><tspan x="565" y="114">SPARQL</tspan></text>
         <circle cx="599" cy="161" r="28" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="13" text-anchor="middle"><tspan x="599" y="166">SHACL</tspan></text>
-        <rect class="paperf" x="10" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="53" y="257" font-size="12" text-anchor="middle">Turtle</text>
-        <rect class="paperf" x="99" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="142" y="257" font-size="12" text-anchor="middle">TriG</text>
-        <rect class="paperf" x="188" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="231" y="257" font-size="12" text-anchor="middle">N-Triples</text>
-        <rect class="paperf" x="277" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="320" y="257" font-size="12" text-anchor="middle">N-Quads</text>
-        <rect class="paperf" x="366" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="409" y="257" font-size="12" text-anchor="middle">RDF/XML</text>
-        <rect class="paperf" x="455" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="498" y="257" font-size="12" text-anchor="middle">JSON-LD</text>
-        <rect class="paperf" x="544" y="240" width="86" height="24" rx="5"/>
-        <text class="hand" x="587" y="257" font-size="12" text-anchor="middle">Jelly</text>
+        <rect class="paperf" x="10" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="43" y="257" font-size="12" text-anchor="middle">Turtle</text>
+        <rect class="paperf" x="79" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="112" y="257" font-size="12" text-anchor="middle">TriG</text>
+        <rect class="paperf" x="148" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="181" y="257" font-size="12" text-anchor="middle">N-Triples</text>
+        <rect class="paperf" x="217" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="250" y="257" font-size="12" text-anchor="middle">N-Quads</text>
+        <rect class="paperf" x="286" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="319" y="257" font-size="12" text-anchor="middle">RDF/XML</text>
+        <rect class="paperf" x="355" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="388" y="257" font-size="12" text-anchor="middle">JSON-LD</text>
+        <rect class="paperf" x="424" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="457" y="257" font-size="12" text-anchor="middle">YAML-LD</text>
+        <rect class="paperf" x="493" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="526" y="257" font-size="12" text-anchor="middle">CBOR-LD</text>
+        <rect class="paperf" x="562" y="240" width="66" height="24" rx="5"/>
+        <text class="hand" x="595" y="257" font-size="12" text-anchor="middle">Jelly</text>
         <path class="paperf" d="M266 4 L374 4 Q386 4 386 16 L386 40 Q386 52 374 52 L330 52 L320 69 L314 52 L266 52 Q254 52 254 40 L254 16 Q254 4 266 4 Z"/>
         <text class="hand" x="320" y="24" font-size="14" text-anchor="middle">Rules, queries</text>
         <text class="hand" x="320" y="42" font-size="14" text-anchor="middle">and shapes.</text>

@@ -113,8 +113,14 @@ instead.
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
     graphs, with recognized datatypes. `rdf-interop.js` converts RDF 1.2 Full
     datasets to Basic RDF and back, for `--basic-encode` and `--basic-decode`,
-    by the RDF 1.2 Interoperability draft. `html.js` reads the JSON-LD
-    script elements of an HTML page (`.html`) as JSON-LD 1.1 embeds them.
+    by the RDF 1.2 Interoperability draft. `yaml.js` reads
+    YAML-LD (`.yamlld`) as the JSON text of the JSON-LD documents its YAML 1.2
+    represents, by the YAML-LD 1.0 Working Draft, and splits a stream of several
+    documents into the messages of an RDF Message Log. `cbor.js` reads and writes
+    CBOR data items, and `cbor-ld.js` converts CBOR-LD (`.cborld`, `.cbor`) and
+    JSON-LD with registry entries 0 and 1 of the CBOR-LD 1.0 Working Draft.
+    `html.js` reads the JSON-LD
+    and YAML-LD script elements of an HTML page (`.html`) as JSON-LD 1.1 embeds them.
     `n3.js`, `n3-parser.js`, `n3-builtins.js`,
     `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,
@@ -248,7 +254,8 @@ instead.
   `sparql-update.js` scores the W3C SPARQL Update tests of the same cache as
   coverage, comparing whole datasets.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
-  in `.cache/sparql-cdts/`, the same way.
+  in `.cache/sparql-cdts/`, the same way, and `yaml-ld.js` the W3C YAML-LD tests,
+  cached in `.cache/w3c/yaml-ld/`, for YAML-LD input.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -265,7 +272,7 @@ instead.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all thirteen upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all fourteen upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

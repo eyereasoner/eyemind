@@ -1,6 +1,6 @@
 # Upstream test suites
 
-The thirteen upstream suites live in `.cache/`, which Git ignores.
+The fourteen upstream suites live in `.cache/`, which Git ignores.
 Building the cache needs Git and network access. Later runs reuse the cached
 inputs until you refresh them or the cache becomes incomplete.
 
@@ -35,11 +35,12 @@ playground-only run skips cache preparation.
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl`, and `sparql12-rl/example-translations` as `translations/` once published |
 | `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
+| `.cache/w3c/yaml-ld/` | [w3c/yaml-ld](https://github.com/w3c/yaml-ld), `tests/` without the script that indexes it |
 
 ## Refreshing the cache
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all thirteen suites before importing
+missing or incomplete, the runner downloads all fourteen suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
@@ -94,6 +95,7 @@ npm run sync -- \
   --jelly /path/to/jelly-protobuf \
   --sparql-cdts /path/to/SPARQL-CDTs \
   --w3c-rdf-canon /path/to/rdf-canon \
+  --w3c-yaml-ld /path/to/yaml-ld \
   --qudt /path/to/qudt-public-repo
 ```
 
@@ -250,6 +252,24 @@ The runner runs the W3C RDF Dataset Canonicalization tests with
 N-Quads as text, map cases the identifiers issued for the input's blank node
 labels, and the negative case, a poison graph, must stop at the work limit.
 A wrong result fails the run.
+
+### YAML-LD
+
+The runner scores the W3C YAML-LD tests as coverage. An expand
+case reads its input as eyemind reads a `.yamlld` file, strict UTF-8, then
+YAML, then JSON-LD expansion, and compares
+the result with the expected document, arrays in any order except lists; a
+toRdf case compares the dataset; a compact, flatten or frame case compares
+that form of its input; a negative case expects its error code. YAML-LD in
+HTML is read from its script elements, and the cases of the informative
+Extended Profile with its tags. A case whose expected result reads a remote
+context document without `@context`, which JSON-LD 1.1 makes an invalid remote
+context, or needs a float that YAML 1.2 reads otherwise, is counted as
+disputed: neither passed nor failed, and unchecked against the published
+suite. `REPORT.md` shows them apart, as `✅ 74 passed, 20 disputed`. The
+corrections to those 20 cases are in
+[w3c/yaml-ld#267](https://github.com/w3c/yaml-ld/pull/267). With the two
+proposed fixture changes, all 94 cases pass. A wrong result fails the run.
 
 ### Jelly
 

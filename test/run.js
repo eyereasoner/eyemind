@@ -51,6 +51,7 @@ import { jellyCases, scoreJellyCase } from './jelly.js';
 import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
 import { cdtsCases, scoreCdtsCase } from './sparql-cdts.js';
+import { scoreYamlLdCase, yamlLdCases } from './yaml-ld.js';
 import { reportResult } from './helpers.js';
 import { srltestsCases, scoreSrltestsCase } from './srltests.js';
 import { canonCases, scoreCanonCase } from './rdf-canon.js';
@@ -466,6 +467,7 @@ async function upstreamSuites(reporter, full, code) {
   const sparql = coverageRows('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase);
   const updates = coverageRows('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase);
   const cdts = coverageRows('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase);
+  const yamlld = coverageRows('W3C YAML-LD tests', yamlLdCases(), scoreYamlLdCase);
   const srltests = srltestsRows();
   const reports = join(ROOT, 'reports');
   writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]);
@@ -482,11 +484,11 @@ async function upstreamSuites(reporter, full, code) {
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, srltests.row, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
+    printReport([...reporter.rows, ...w3c.rows, srltests.row, canon.row, jsonld.row, yamlld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed) return 1;
+  if (brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed || yamlld.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -575,8 +577,9 @@ function canonRows() {
 function coverageRows(suite, cases, score) {
   console.log(`\n${paint('33', `== ${suite} (coverage)`)}`);
   const started = performance.now();
-  const counts = { passed: 0, unsupported: 0, failed: 0 };
-  // Each case's outcome for the EARL report: an unsupported one is untested.
+  const counts = { passed: 0, unsupported: 0, disputed: 0, failed: 0 };
+  // Each case's outcome for the EARL report: an unsupported or disputed one
+  // is untested.
   const results = cases.map((c) => {
     const { status, message } = score(c);
     counts[status]++;
@@ -584,8 +587,9 @@ function coverageRows(suite, cases, score) {
     return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
   });
   const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
-  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  const disputed = counts.disputed ? `; ${counts.disputed} disputed` : '';
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported${disputed}; ${counts.failed} failed`);
+  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, disputed: counts.disputed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.

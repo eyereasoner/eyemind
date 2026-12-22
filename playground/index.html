@@ -871,7 +871,7 @@
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
-        const answerFormat = defaultOutput ? (/\.jsonld$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
+        const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
@@ -914,8 +914,8 @@
         if (!['http:', 'https:'].includes(value.protocol)) throw new Error('Use an HTTP or HTTPS input URL.');
         const response = await fetch(value, { signal, referrerPolicy: 'no-referrer' });
         if (!response.ok) throw new Error(`Could not load ${value.href}: HTTP ${response.status}.`);
-        // Jelly is binary: one character per byte, as the command reads them.
-        const text = /\.jelly$/i.test(value.pathname) ? Array.from(new Uint8Array(await response.arrayBuffer()), (byte) => String.fromCharCode(byte)).join('')
+        // Jelly and CBOR-LD are binary: one character per byte, as the command reads them.
+        const text = /\.(?:jelly|cborld|cbor)$/i.test(value.pathname) ? Array.from(new Uint8Array(await response.arrayBuffer()), (byte) => String.fromCharCode(byte)).join('')
           : await response.text();
         return { name: name || response.url, text };
       }
@@ -1089,8 +1089,17 @@
         event.preventDefault();
         loadInputs(async (signal) => {
           const loaded = await fetchSource(byId('proof-url').value, '', signal);
-          proof.setValue(loaded.text);
-          proofName = loaded.name;
+          // A proof editor contains text. Decode the binary serialization to
+          // its JSON-LD proof before displaying it, preserving every term.
+          if (/\.(?:cborld|cbor)$/i.test(new URL(loaded.name, location.href).pathname)) {
+            const { decodeCborLd } = await import('../src/cbor-ld.js');
+            const { documentLoader } = await import('../src/formats.js');
+            proof.setValue(JSON.stringify(decodeCborLd(loaded.text, { loadDocument: documentLoader() }), null, 2));
+            proofName = 'proof.jsonld';
+          } else {
+            proof.setValue(loaded.text);
+            proofName = loaded.name;
+          }
           byId('proof-url').value = '';
         });
       });
