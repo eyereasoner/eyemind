@@ -364,6 +364,16 @@ ${body}
     }
   },
 
+  'an input nested beyond the host stack is named in a plain error'() {
+    const deep = (open, close) => open.repeat(50000) + close.repeat(50000);
+    for (const [file, text] of [['deep.ttl', `<urn:a> <urn:b> ${deep('(', ')')} .`], ['deep.pl', `p(${deep('f(', ')')}).`],
+      ['deep.rq', `SELECT * WHERE { BIND(${deep('(', ')')} AS ?x) }`]]) {
+      const [code, , stderr] = executeMemory({ files: { [file]: text }, args: file });
+      assert.equal(code, 1);
+      assert.match(stderr, new RegExp(`^eyemind: .*${file}: the input nests too deeply to read\\n$`));
+    }
+  },
+
   'prints the version'() {
     for (const [flag, ran] of [['-v', command], ['--version', cli]]) {
       const result = ran([flag, 'test/programs/socrates.jsonld']);

@@ -3,7 +3,7 @@
 // engine.js makes it from a finished run's solver.
 
 import { Reliance, Settler, Unsettled, markUsed } from './closure.js';
-import { text, variant } from './common.js';
+import { Spellings, text, variant } from './common.js';
 import { replayTables, replayer } from './fidelity.js';
 import { Env, EyemindError, copyResolved, freshTerm, key } from './terms.js';
 
@@ -144,24 +144,26 @@ function certify(solver, questions, firings) {
   // premises, for the replay of its firing; followed keeps the goals whose
   // steps a replay followed, the steps the proof holds.
   const followed = new Set();
+  const spellings = new Spellings();
   const stepOf = (goal) => {
     if (recorded === null) {
       recorded = new Map();
       const pending = [...[...listed.values()].flat(), ...firings, ...tabled];
       while (pending.length) {
         const node = pending.pop();
-        const goalText = text(node.goal);
+        const goalText = spellings.spell(node.goal);
         if (recorded.has(goalText)) continue;
         recorded.set(goalText, { by: node.by, bindings: node.bindings, uses: node.children.map((child) => child.goal) });
         pending.push(...node.children);
       }
     }
-    const step = recorded.get(text(goal));
-    if (step) followed.add(text(goal));
+    const goalText = spellings.spell(goal);
+    const step = recorded.get(goalText);
+    if (step) followed.add(goalText);
     return step;
   };
   const used = { tables: new Set(), listings: new Set() };
-  const replays = replayer(program, settler, stepOf, used);
+  const replays = replayer(program, settler, stepOf, used, spellings);
   for (const question of questions) {
     budget = 0;
     volume = 0;
@@ -177,7 +179,7 @@ function certify(solver, questions, firings) {
     }
   }
   for (const node of firings) attempt(() => replays(node.goal));
-  replayTables(program, settler, used, (answer) => attempt(() => replays.answer(answer)));
+  replayTables(program, settler, used, spellings, (answer) => attempt(() => replays.answer(answer)));
   return {
     // Tables in the order their calls were first met.
     tables: [...settler.tables].filter(([callKey]) => used.tables.has(callKey))
@@ -185,6 +187,7 @@ function certify(solver, questions, firings) {
     listings: [...settler.listings.keys()].filter((goalKey) => used.listings.has(goalKey)).map((goalKey) => [goalKey, listed.get(goalKey)]),
     tabled,
     followed,
+    spellings,
   };
 }
 

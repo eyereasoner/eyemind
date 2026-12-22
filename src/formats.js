@@ -33,7 +33,7 @@
 import { EyemindError, Struct, identity, isGround } from './terms.js';
 import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
-import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
+import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfFactTerms, rdfFacts, rdfFormat, writeRdf } from './rdf.js';
 import { isYamlMessageLog, yamlLdJson } from './yaml.js';
 import { decodeCborLd, isCborLd } from './cbor-ld.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
@@ -99,6 +99,10 @@ export function loadInputs(inputs, io = null, options = {}) {
   try {
     return load(inputs, io, options);
   } catch (error) {
+    // The readers are recursive, so nesting beyond the host stack ends here.
+    if (/Maximum call stack size exceeded|too much recursion/.test(error?.message)) {
+      throw new EyemindError(`${inputs.map(([, name]) => name).join(', ')}: the input nests too deeply to read`);
+    }
     // The N3 and SPARQL 1.2 RL readers report errors of their own kinds.
     if (error instanceof EyemindError || !(error instanceof Error) || error instanceof TypeError || error instanceof ReferenceError) throw error;
     throw new EyemindError(error.message);
@@ -329,7 +333,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (credentials.length) throw notAProgram(credentials[0][1]);
     const data = graphs();
     const ordered = orderedLsJsonDataset(data.quads);
-    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
+    const sources = [[null, '<RDF data>', [rdfFactTerms(ordered)], () => rdfFacts(ordered)]];
     const library = new Set(files.flatMap((file) => [...file.library]));
     const generalized = files.some((file) => file.generalized);
     if (library.size) {
@@ -463,16 +467,18 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return { kind: 'n3', program: compiled.nativeProgram ?? loadSources([[compiled.program, inputs[kinds.indexOf('n3')][1]]], io),
       get text() { return compiled.program; }, prefixes: compiled.doc.prefixes, compiled };
   }
-  // RDF data alone runs as rdf/4 facts, read without running anything; a
-  // replayed log as the dataset the other rule languages read.
+  // RDF data alone runs as rdf/4 facts, stated as terms, and written as text
+  // only when asked for; a replayed log as the dataset the other rule
+  // languages read.
   const prefixes = {};
   const sources = inputs.map(([t, n], k) => {
     const parsed = dataset(t, n, k);
     Object.assign(prefixes, parsed.prefixes);
-    return [`facts_from({ text: ${JSON.stringify(rdfDocument(parsed.quads))} })\n`, n];
+    return [parsed.quads, n];
   });
-  const text = sources.map(([t]) => t).join('\n');
-  return { kind: 'rdf', program: loadSources(sources, io), text, prefixes, compiled: null };
+  const program = loadSources(sources.map(([quads, n]) => [null, n, [rdfFactTerms(quads)]]), io);
+  return { kind: 'rdf', program, prefixes, compiled: null,
+    get text() { return sources.map(([quads]) => rdfFacts(quads)).join('\n'); } };
 }
 
 // A blank-node scope per data file: its name, numbered when names repeat.

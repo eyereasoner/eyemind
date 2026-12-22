@@ -744,4 +744,17 @@ fact(p(float(0), 'positive_zero'), p(9007199254740993n, 'large'), p(f(1), 'struc
     assert.ok(prog instanceof Program);
     assert.deepEqual(run(new Program(prog.sources), { goal: 'p(X)' }).answers, ["p('a')"]);
   },
+
+  'atom_concat splits off a known operand between characters only'() {
+    const answers = (goal) => run(program(''), { goal }).answers;
+    assert.deepEqual(answers("atom_concat('ab', X, 'abc')"), ["atom_concat('ab', 'c', 'abc')"]);
+    assert.deepEqual(answers("atom_concat(X, 'bc', 'abc')"), ["atom_concat('a', 'bc', 'abc')"]);
+    assert.deepEqual(answers("atom_concat('', X, 'a')"), ["atom_concat('', 'a', 'a')"]);
+    assert.deepEqual(answers("atom_concat(X, '', 'a')"), ["atom_concat('a', '', 'a')"]);
+    assert.deepEqual(answers("atom_concat('abc', X, 'ab')"), []);
+    assert.deepEqual(answers("atom_concat(X, X, 'abab')"), ["atom_concat('ab', 'ab', 'abab')"]);
+    // Half of a character outside the basic plane is no prefix or suffix.
+    assert.deepEqual(answers("atom_concat('\\ud83d', X, '\\ud83d\\ude00')"), []);
+    assert.deepEqual(answers("atom_concat(X, '\\ude00', '\\ud83d\\ude00')"), []);
+  },
 };

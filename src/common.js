@@ -1,10 +1,43 @@
 // Helpers shared by the engine and the proof checker.
 import { Env, Struct, Var, deref, freshTerm, isAnonymous, unify } from './terms.js';
-import { write } from './writer.js';
+import { write, writeNotingVariables } from './writer.js';
 
 // The canonical spelling of a term, which also serves as its identity.
 export function text(term, env = null) {
   return write(term, env);
+}
+
+// The canonical text of terms, written once per term object. A proof names
+// most goals several times, as a step and as a use, and certifying, writing and
+// checking it look each up more than once. A term never changes, so its text
+// is the same every time.
+export class Spellings {
+  constructor() {
+    this.memo = new Map();
+  }
+
+  entry(term) {
+    if (!(term instanceof Struct)) {
+      const [spelling, hasVariables] = writeNotingVariables(term);
+      return [term, spelling, hasVariables];
+    }
+    let entry = this.memo.get(term);
+    if (entry === undefined) {
+      entry = [term, ...writeNotingVariables(term)];
+      this.memo.set(term, entry);
+    }
+    return entry;
+  }
+
+  spell(term) {
+    return this.entry(term)[1];
+  }
+
+  // The text of a term with its variables named by the lettering.
+  lettered(term, lettering) {
+    const [, spelling, hasVariables] = this.entry(term);
+    return hasVariables ? write(term, null, lettering) : spelling;
+  }
 }
 
 // Rename a clause apart: head and body share one set of fresh variables,

@@ -5,11 +5,11 @@
 // Skolem term skolem(Rule, Variable, Arguments) is a blank node, the same one
 // for the same rule firing.
 import { readTerms } from './reader.js';
-import { Struct, Var, identity, properListItems } from './terms.js';
+import { EyemindError, Struct, Var, identity, properListItems } from './terms.js';
 import { write } from './writer.js';
 import { LOG, RDF, XSD } from './n3-parser.js';
 
-class N3WriteError extends Error {}
+class N3WriteError extends EyemindError {}
 
 // The triples of an eyemind conclusions document, in order and without
 // duplicates. Also reports whether a contradiction halted the run.

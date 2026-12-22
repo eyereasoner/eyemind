@@ -355,6 +355,11 @@ export function rdfDocument(quads, name = 'rdf') {
   return quads.map(([s, p, o, g]) => write(st(name, s, p, o, g))).join('\n');
 }
 
+// The statement of a program that states the quads as facts, and the same
+// statement as terms, which loadSources() takes without reading its text.
+export const rdfFacts = (quads, name = 'rdf') => `facts_from({ text: ${JSON.stringify(rdfDocument(quads, name))} })\n`;
+export const rdfFactTerms = (quads, name = 'rdf') => ({ name: 'fact', args: quads.map((quad) => new Struct(name, quad)), line: 1 });
+
 // RDF 1.2 surface checks, which the parser leaves to a separate
 // pass: escaped surrogates, triple terms as subjects, and the stricter line
 // syntax of N-Triples and N-Quads.

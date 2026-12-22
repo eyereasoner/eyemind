@@ -310,6 +310,10 @@ export const TESTS = new Map([
   ['regex_replace/4', regexReplace],
 ]);
 
+// Whether position at falls inside a character of two UTF-16 units.
+const splitsCharacter = (value, at) => at > 0 && at < value.length &&
+  /[\uD800-\uDBFF]/.test(value[at - 1]) && /[\uDC00-\uDFFF]/.test(value[at]);
+
 function* atomConcat(args, resolved, env, mark) {
   const [left, right, whole] = resolved;
   if (typeof left === 'string' && typeof right === 'string') {
@@ -318,6 +322,14 @@ function* atomConcat(args, resolved, env, mark) {
     return;
   }
   if (typeof whole !== 'string') throw new EyemindError('atom_concat/3 needs the result or both operands bound');
+  // One known operand leaves at most one split, between two characters.
+  if (typeof left === 'string' || typeof right === 'string') {
+    const at = typeof left === 'string' ? left.length : whole.length - right.length;
+    const fits = typeof left === 'string' ? whole.startsWith(left) : whole.endsWith(right);
+    if (fits && !splitsCharacter(whole, at) && unify(args[0], whole.slice(0, at), env) && unify(args[1], whole.slice(at), env)) yield env;
+    env.undo(mark);
+    return;
+  }
   const chars = Array.from(whole);
   for (let i = 0; i <= chars.length; i++) {
     if (unify(args[0], chars.slice(0, i).join(''), env) && unify(args[1], chars.slice(i).join(''), env)) yield env;

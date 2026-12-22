@@ -1,5 +1,6 @@
 // RDF 1.2 read into eyemind terms and written back. The test runner evaluates
 // the complete W3C manifests separately when it writes the EARL reports.
+import { checkRdfSyntax } from '../src/rdf-syntax.js';
 import { Struct, write } from '../src/index.js';
 import { DEFAULT_GRAPH, jsonLdCompact, jsonLdExpand, jsonLdFlatten, jsonLdFrame, parseRdf, rdfDocument, rdfFormat, writeRdf } from '../src/rdf.js';
 import { assert, isomorphic } from './helpers.js';
@@ -10,6 +11,15 @@ import { manifestCases, MIRROR, RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 const terms = (text, format = 'turtle') => parseRdf(text, { format, scope: 'd' }).quads.map((q) => q.map((t) => (t === DEFAULT_GRAPH ? t : write(t))));
 
 export const tests = {
+  'the syntax check of nested brackets stays linear, and a reified triple still holds no list'() {
+    const nested = (n) => `<urn:a> <urn:b> ${'( '.repeat(n)}1${' )'.repeat(n)} .`;
+    const start = performance.now();
+    checkRdfSyntax(nested(100000), 'turtle');
+    assert.ok(performance.now() - start < 5000);
+    checkRdfSyntax('<urn:a> <urn:b> << <urn:a> <urn:b> 1 >> , ( 1 ) .', 'turtle');
+    assert.throws(() => checkRdfSyntax('<urn:a> <urn:b> ( << <urn:a> <urn:b> ( 1 ) >> ) .', 'turtle'), /holds no lists/);
+  },
+
   'a VERSION label takes no language tag, so any directive may follow it'() {
     const prefix = '@prefix : <http://e/>.', triple = ':a :b :c.';
     for (const format of ['turtle', 'trig']) {

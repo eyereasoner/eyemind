@@ -11,7 +11,7 @@
 // answers rest on from its recorded firing (fidelity.js). It never asks the
 // solver to find a missing derivation, and every step, table and listing must
 // be used by the check.
-import { text, variant } from './common.js';
+import { Spellings, sameVariant, text, variant } from './common.js';
 import { checkAnswers } from './fidelity.js';
 import { Program } from './program.js';
 import {
@@ -19,7 +19,7 @@ import {
   properListItems, variables,
 } from './terms.js';
 import { readTerms } from './reader.js';
-import { Lettering, quote, write, writeNotingVariables } from './writer.js';
+import { Lettering, quote, write } from './writer.js';
 
 // Several goals or conclusions are displayed as an array, as a program
 // states them; a single one as itself.
@@ -45,38 +45,6 @@ export function clauseDisplay(clause) {
   }
   if (clause.body.length) return new Struct('implied_by', [clause.head, goalsDisplay(clause.body)]);
   return new Struct('fact', [clause.head]);
-}
-
-// The canonical text of terms, written once per term object. A proof names
-// most goals several times, as a step and as a use, and the checks look each
-// up more than once; the text is the same every time.
-class Spellings {
-  constructor() {
-    this.memo = new Map();
-  }
-
-  entry(term) {
-    if (!(term instanceof Struct)) {
-      const [spelling, hasVariables] = writeNotingVariables(term);
-      return [term, spelling, hasVariables];
-    }
-    let entry = this.memo.get(term);
-    if (entry === undefined) {
-      entry = [term, ...writeNotingVariables(term)];
-      this.memo.set(term, entry);
-    }
-    return entry;
-  }
-
-  spell(term) {
-    return this.entry(term)[1];
-  }
-
-  // The text of a term with its variables named by the lettering.
-  lettered(term, lettering) {
-    const [, spelling, hasVariables] = this.entry(term);
-    return hasVariables ? write(term, null, lettering) : spelling;
-  }
 }
 
 const PLAIN_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -107,7 +75,7 @@ function relationPattern(goalKey) {
 // without reading the document back: the document and that, as a pair.
 // Comments are ignored when it is read.
 export function renderProof(program, claims, certificate, firings = [], checkable = false, heading = null) {
-  const spellings = new Spellings();
+  const spellings = certificate.spellings ?? new Spellings();
   const steps = new Map();
   const seen = new Set();
   const pending = [...certificate.listings.flatMap(([, nodes]) => nodes), ...firings, ...(certificate.tabled || [])].reverse();
@@ -117,11 +85,11 @@ export function renderProof(program, claims, certificate, firings = [], checkabl
     if (steps.has(nodeId) || seen.has(node)) continue;
     seen.add(node);
     for (let i = node.children.length - 1; i >= 0; i--) pending.push(node.children[i]);
-    if (!certificate.followed.has(text(node.goal))) continue;
+    if (!certificate.followed.has(nodeId)) continue;
     // A derived pattern another step already shows, up to the renaming of its
     // variables, needs no second step.
     if (!isGround(node.goal) &&
-        [...steps.values()].some((step) => !isGround(step.goal) && variant(step.goal) === variant(node.goal))) continue;
+        [...steps.values()].some((step) => !isGround(step.goal) && sameVariant(step.goal, node.goal))) continue;
     steps.set(nodeId, node);
   }
   // Variables are named A, B, ... in the order the document first shows
@@ -238,7 +206,7 @@ function check(program, claims, steps, certificate, goals, fail, spellings, name
     if (step) usedSteps.add(stepId);
     return step;
   };
-  const used = checkAnswers(program, claims, goals, certificate, stepOf, fail);
+  const used = checkAnswers(program, claims, goals, certificate, stepOf, fail, spellings);
   // Nothing in a proof goes unchecked.
   for (const [stepId, step] of steps) {
     if (!usedSteps.has(stepId)) fail.add(`the check does not use the step of ${stepId}`, step.goal);

@@ -145,6 +145,7 @@ export function checkRdfSyntax(text, format) {
   const allowed = line ? new Set(['iri', 'bnode', 'string', 'langtag', '^^', '.', '<<(', ')>>', 'VERSION']) : null;
   const declared = new Set();
   const nesting = [];  // open brackets, parentheses, reified triples and annotation blocks
+  let reified = 0;     // how many of them are reified triples or triple terms
   let graph = false;   // inside a TriG graph's braces
   let items = 0;       // top-level items of the statement so far
   let first = null;    // the statement's first item: 'term', 'list', '[]', '[...]' or '<<'
@@ -174,7 +175,6 @@ export function checkRdfSyntax(text, format) {
       directive -= 1;
       continue;
     }
-    const inReified = nesting.some((n) => n === '<<' || n === '<<(');
     const between = () => {
       if (graph || nesting.length || items) fail(`${t.v} is only allowed between statements`);
     };
@@ -233,7 +233,7 @@ export function checkRdfSyntax(text, format) {
       default:
     }
     if (OPENS[t.k]) {
-      if (inReified && (t.k === '(' || (t.k === '[' && next?.k !== ']'))) {
+      if (reified && (t.k === '(' || (t.k === '[' && next?.k !== ']'))) {
         fail('a reified triple or triple term holds no lists or blank node property lists');
       }
       if (nesting.length === 0) {
@@ -241,9 +241,11 @@ export function checkRdfSyntax(text, format) {
         items += 1;
       }
       nesting.push(t.k);
+      if (t.k === '<<' || t.k === '<<(') reified += 1;
     } else if (CLOSES.has(t.k)) {
       const open = nesting.pop();
       if (OPENS[open] !== t.k) fail(`${t.v} closes nothing`);
+      if (open === '<<' || open === '<<(') reified -= 1;
     } else if (nesting.length === 0) {
       if (items === 0) first = 'term';
       items += 1;

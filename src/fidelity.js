@@ -51,14 +51,14 @@ export function callQuestions(program, goals, claims) {
 // justification and uses of a goal, or nothing; used collects the tables and
 // listings the replays consult. The function returned replays a listed fact;
 // its answer property, an answer of a tabled call.
-export function replayer(program, settler, stepOf, used) {
+export function replayer(program, settler, stepOf, used, spellings) {
   const confirmed = new Map();
   const active = new Set();
   const settledCalls = new Map();
   // The steps a firing's replay followed, each as [replayed, recorded]: once
   // the whole firing has replayed, each must be its step up to renaming.
   let followed = [];
-  const exactly = ([replayed, recorded], env) => variant(copyResolved(replayed, env)) === variant(recorded);
+  const exactly = ([replayed, recorded], env) => sameVariant(copyResolved(replayed, env), recorded);
   let serial = 0;
   const fresh = (term) => freshTerm(term, `replay${++serial}`);
   // An answer's variables are pattern variables only when its search read
@@ -132,12 +132,11 @@ export function replayer(program, settler, stepOf, used) {
     if (outcome === null) return null;
     // The answer that is the use, up to renaming, is the one the firing
     // took; failing that, the first that can still become it.
-    const target = variant(use);
     for (const exact of [true, false]) {
       for (const item of outcome.answers) {
         const mark = env.mark();
         if (unify(goal, answer(outcome, item), env) && compatible(goal, use, env) &&
-            (!exact || variant(copyResolved(goal, env)) === target)) return true;
+            (!exact || sameVariant(copyResolved(goal, env), use))) return true;
         env.undo(mark);
       }
     }
@@ -202,7 +201,7 @@ export function replayer(program, settler, stepOf, used) {
     if (goalKey === 'call/1' || goalKey === 'when_ground/2' || goalKey === 'or/2') {
       const step = stepOf(use);
       if (!step || step.by !== 'control' || step.bindings.length) return false;
-      const used = step.uses.map((item) => text(item));
+      const used = step.uses.map((item) => spellings.spell(item));
       const sides = goalKey === 'call/1' ? [0] : goalKey === 'when_ground/2' ? [1] : [0, 1];
       const side = sides.find((i) => {
         const parts = flattenConjunction(use.args[i]);
@@ -220,7 +219,7 @@ export function replayer(program, settler, stepOf, used) {
     if (clause.forward) return (yield fact(use)) && unify(goal, freshTerm(use, `pattern${++serial}`), env);
     const [head, body, names] = freshClause(clause, `replay${++serial}`);
     if (!body.length) return unify(goal, head, env) && bound(step, names, env) && compatible(goal, use, env);
-    const id = text(use);
+    const id = spellings.spell(use);
     if (active.has(id)) return false;
     active.add(id);
     // A generator ran before any caller: its premises replay before the head
@@ -235,7 +234,7 @@ export function replayer(program, settler, stepOf, used) {
   }
   // A listed fact: a firing of the forward rule its step cites.
   function* fact(goal) {
-    const id = text(goal);
+    const id = spellings.spell(goal);
     if (confirmed.has(id)) return confirmed.get(id);
     if (active.has(id)) return false;
     const step = stepOf(goal);
@@ -286,7 +285,7 @@ export function replayer(program, settler, stepOf, used) {
   // An answer of a tabled call: the backward rule, source fact or forward
   // firing its step records, replayed from the answer itself.
   function* tabledAnswer(goal) {
-    const id = `answer ${text(goal)}`;
+    const id = `answer ${spellings.spell(goal)}`;
     if (confirmed.has(id)) return confirmed.get(id);
     const outer = followed;
     followed = [];
@@ -304,7 +303,7 @@ export function replayer(program, settler, stepOf, used) {
 // Replay every answer of every table of a tabled call that the check
 // consulted, until the replays consult no further table; failed(answer) is
 // told of each answer that does not replay.
-export function replayTables(program, settler, used, replay, failed = () => {}) {
+export function replayTables(program, settler, used, spellings, replay, failed = () => {}) {
   const done = new Set();
   const replayed = new Set();
   for (let more = true; more;) {
@@ -317,7 +316,7 @@ export function replayTables(program, settler, used, replay, failed = () => {}) 
       if (!entry || !program.tabled.has(key(entry.call))) continue;
       for (const answer of entry.answers) {
         // An answer of several tables replays once.
-        const answerId = text(answer);
+        const answerId = spellings.spell(answer);
         if (replayed.has(answerId)) continue;
         replayed.add(answerId);
         if (!replay(answer)) failed(answer);
@@ -333,13 +332,13 @@ export function replayTables(program, settler, used, replay, failed = () => {}) 
 // A halted run stopped before its fixpoint, so its claims are each replayed
 // instead, which shows that they follow but not that they are every answer.
 // Returns the tables and listings the check consulted.
-export function checkAnswers(program, claims, goals, certificate, stepOf, fail) {
+export function checkAnswers(program, claims, goals, certificate, stepOf, fail, spellings) {
   const settler = new Settler(program, {
     answers: (call) => certificate.calls.get(variant(call, true)) ?? null,
     facts: (goalKey) => certificate.listings.get(goalKey) ?? null,
   });
   const used = { tables: new Set(), listings: new Set() };
-  const replays = replayer(program, settler, stepOf, used);
+  const replays = replayer(program, settler, stepOf, used, spellings);
   if (claims.includes('false')) {
     for (const claim of claims) {
       if (!replays(claim)) fail.add(`the claim does not replay a recorded firing: ${text(claim)}`, claim);
@@ -364,7 +363,7 @@ export function checkAnswers(program, claims, goals, certificate, stepOf, fail) 
     }
     return { question, ...outcome };
   });
-  replayTables(program, settler, used, replays.answer,
+  replayTables(program, settler, used, spellings, replays.answer,
     (answer) => fail.add(`the answer of a tabled call does not replay a recorded step: ${text(answer)}`, answer));
   for (const claim of claims) {
     const matching = outcomes.filter(({ question }) => instance(claim, question));

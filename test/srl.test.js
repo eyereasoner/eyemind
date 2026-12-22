@@ -50,6 +50,15 @@ test('the inference graph holds no triple of the base graph, whether a rule or a
   assert.deepEqual(r.result.answers, ["inf(iri('http://example/b'), iri('http://example/q'), iri('http://example/a'))"]);
 });
 
+test('a rule set or query cut off in the middle is an error at its end, not an endless read', () => {
+  for (const source of ['DATA { :a :b :c', 'DATA { :a :b', 'DATA { :a', 'DATA {', 'RULE { :a :b ?x } WHERE { :a :b ?x', 'DATA { :a :b ( :c', 'DATA { :a :b <<( :c :d']) {
+    assert.throws(() => parseRuleSet(P + source), /got the end of the input/, source);
+  }
+  for (const source of ['SELECT * WHERE { ?s ?p', 'SELECT * WHERE { VALUES ?x { :a', 'SELECT * WHERE { VALUES (?x) { (:a', 'CONSTRUCT { ?s ?p ?o']) {
+    assert.throws(() => loadInputs([[P + source, 'q.rq']]), /got the end of the input/, source);
+  }
+});
+
 test('parser: collection nodes never capture explicit blank-node labels, even later ones', () => {
   const rs = parseRuleSet(`${P}DATA { :s :items (_:b1 _:b2) . _:b1 :p :first . _:b2 :p :second . }`);
   const head = rs.data.find((t) => t.p.value === 'http://example/items').o;

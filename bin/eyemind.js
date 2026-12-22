@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 // The eyemind command: run rule programs and check their proofs.
 import { existsSync, readFileSync, writeSync } from 'node:fs';
+import { enableCompileCache } from 'node:module';
 import { join, resolve, sep } from 'node:path';
-import { main } from '../src/cli.js';
-import { nodeIO } from '../src/node.js';
-import { streamMessages } from '../src/node-messages.js';
-import { isCborLd } from '../src/cbor-ld.js';
+
+// Node keeps the compiled modules between runs, in its own cache folder, and
+// goes on without when it cannot. The modules are imported after this call.
+enableCompileCache();
+const { main } = await import('../src/cli.js');
+const { nodeIO } = await import('../src/node.js');
+const { streamMessages } = await import('../src/node-messages.js');
+const { isCborLd } = await import('../src/cbor-ld.js');
 
 function write(fd, text) {
   // Written synchronously, so a large proof is complete before the exit.

@@ -24,16 +24,21 @@
 // - Every term reads back from its canonical text as itself.
 // - The document reader returns terms or raises an EyemindError on any text,
 //   and never runs any of it.
+// - A damaged or cut-off input of any language loads or is refused with an
+//   EyemindError, and never hangs its reader or ends in an internal error.
 //
 // Each property runs a fixed number of seeded cases, so a run is repeatable
 // and a failure names the seed that reproduces it. EYEMIND_PROPERTY_SCALE
 // multiplies the number of cases for a deeper search.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { EyemindError, Program, Struct, Var, checkProof, lsJsonToProof, proofToLsJson, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { apply } from '../src/arith.js';
+import { loadInputs } from '../src/formats.js';
+import { SrlError } from '../src/srl.js';
 import { compareText, identity } from '../src/terms.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
-import { assert, program, throwsMatching } from './helpers.js';
+import { ROOT, assert, program, throwsMatching } from './helpers.js';
 
 const SCALE = Math.max(1, Number(process.env.EYEMIND_PROPERTY_SCALE) || 1);
 
@@ -1344,6 +1349,26 @@ implies(implied_by(H, B), backward_rule(H, B))`);
     // A call of a plain name is data, whatever the name means in JavaScript.
     assert.equal(write(readTerm('eval("globalThis.__eyemindRan = 1")')), "eval('globalThis.__eyemindRan = 1')");
     assert.equal(globalThis.__eyemindRan, undefined);
+  },
+
+  'a damaged or cut-off input of any language loads or raises an EyemindError'() {
+    // One small example of each reader; a loop that misses the end of its
+    // input shows as a run that never ends.
+    const files = ['family-srl.srl', 'provenance-srl.srl', 'public-catalog-rq.rq', 'socrates-n3.n3', 'socrates-en.le', 'beetle-nl.le',
+      'socrates-pl.pl', 'socrates.jsonld', 'people-shacl.ttl', 'data/annotation-n3.ttl'];
+    const texts = files.map((file) => [readFileSync(join(ROOT, 'examples', file), 'utf8'), file]);
+    const io = { stderr() {}, readFile() { throw new EyemindError('no other file'); } };
+    const load = (text, file) => {
+      try {
+        loadInputs([[text, file]], io);
+      } catch (error) {
+        assert.ok(error instanceof EyemindError || error instanceof SrlError, `${file}: ${JSON.stringify(text)}: ${error.stack}`);
+      }
+    };
+    forSeeds(300, (r) => {
+      const [text, file] = r.pick(texts);
+      load(r.chance(0.4) ? text.slice(0, r.below(text.length)) : mutateText(r, text), file);
+    });
   },
 };
 

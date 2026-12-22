@@ -1114,8 +1114,15 @@ export class Solver {
     const start = previous === null ? 0 : previous[0];
     const found = [];
     const env = new Env();
+    // A firing whose facts are all known concludes nothing new, which shows
+    // in the numbers of its heads before they are copied, as in scan().
+    const heads = clause.heads.some((item) => item === 'true' || item === 'false') ? null : clause.heads;
+    const redundant = () => heads !== null && heads.every((item) => {
+      const number = this.termIds.find(item, env);
+      return number >= 0 && this.factKeys.has(number);
+    });
     const add = (fact) => {
-      if (match(goal, fact, env)) {
+      if (match(goal, fact, env) && !redundant()) {
         const conclusions = flattenConjunction(copyResolved(clause.head, env));
         const claim = conclusions.includes('true') ? copyResolved(goal, env) : null;
         found.push([conclusions, NO_NODES, NO_NODES, claim, null]);

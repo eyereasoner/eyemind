@@ -3262,6 +3262,12 @@ message together with the other inputs.
 | `-v`, `--version` | Print the version. |
 | `-h`, `--help` | Print the usage summary. |
 
+The command starts faster from its second run on, because Node.js keeps the
+compiled modules of eyemind in a cache in the temporary folder of the
+system. The cache holds none of your inputs or answers. Set
+`NODE_COMPILE_CACHE` to a folder to keep it elsewhere, or
+`NODE_DISABLE_COMPILE_CACHE=1` to do without.
+
 ### 14.9 Exit codes
 
 | Exit code | Meaning |
@@ -3325,6 +3331,11 @@ integer `B > 0` and `abs(A) > 1`, raises an error when `B` times the bit
 length of `A` exceeds 2^26, and the left shift `shl(A, B)` raises an error
 when `B` exceeds 2^26. These limits keep the process from allocating huge
 amounts of memory.
+
+Brackets, lists and other parts of an input can nest thousands of levels
+deep. An input that nests deeper than the stack of Node.js or the browser
+allows is refused with an error that names it; YAML-LD collections nest at
+most 1,000 deep.
 
 Building a proof's call tables is limited too. For each question, it may
 use at most the smaller of the run's inference limit and 500,000 calls

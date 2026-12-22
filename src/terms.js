@@ -92,9 +92,22 @@ export function properListItems(term, env = UNBOUND) {
   return cursor === EMPTY ? items : null;
 }
 
+// The keys made so far, by arity and name. One string per relation keeps its
+// hash, so the maps keyed by it need not hash a new string at every lookup.
+const KEYS = [];
+const MAX_KEYS = 10000;
+
 // The name/arity of a callable term, as a string usable as a map key.
 export function key(term) {
-  return typeof term === 'string' ? `${term}/0` : `${term.name}/${term.args.length}`;
+  if (typeof term === 'string') return `${term}/0`;
+  const arity = term.args.length;
+  const names = KEYS[arity] ??= new Map();
+  let known = names.get(term.name);
+  if (known === undefined) {
+    known = `${term.name}/${arity}`;
+    if (names.size < MAX_KEYS) names.set(term.name, known);
+  }
+  return known;
 }
 
 export function keyName(goalKey) {

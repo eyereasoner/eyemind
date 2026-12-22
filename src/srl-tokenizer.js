@@ -281,7 +281,7 @@ function tokenize(source, filenameOrOptions = '<input>') {
     else token('word', value, startLine, startColumn);
   }
 
-  tokens.push({ type: 'eof', value: '<eof>', line, column, filename });
+  tokens.push({ type: 'eof', value: 'the end of the input', line, column, filename });
   return tokens;
 }
 

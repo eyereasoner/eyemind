@@ -1,5 +1,6 @@
 // Notation3 compiled to Logic Script: the parser, the compiler and its built-ins,
 // the writer, and the N3 documents in examples/.
+import { executeMemory } from '../ls-conformance/memory.js';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { cpus, tmpdir } from 'node:os';
@@ -591,6 +592,11 @@ test('a derived rule is applied and reported', () => {
   assert.match(out, /\{ \?x a :M \} => \{ \?x :ok true \} \./);
   assert.match(out, /:a :ok true \./);
 });
+test('a log:outputString object that is no literal is an error of the run, not an internal one', () => {
+  const [code, , stderr] = executeMemory({ files: { 'a.n3': `${P}{ } => { :a log:outputString [] } .` }, args: 'a.n3' });
+  assert.deepEqual([code, stderr], [1, 'eyemind: a log:outputString object must be a literal\n']);
+});
+
 test('log:outputString writes strings in subject order', () => {
   assert.equal(reason(`${P}:b log:outputString "2\\n". { } => { :a log:outputString "1\\n" }.`), '1\n2\n');
 });

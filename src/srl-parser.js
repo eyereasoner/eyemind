@@ -720,7 +720,13 @@ class Parser {
     throw this.error(`Expected ${type}, got ${this.peek().value}`);
   }
 
-  advance() { if (!this.is('eof')) this.pos += 1; return this.previous(); }
+  // eyemind: at the end of the source this is the eof token, never the last
+  // word again, so a loop that reads terms stops at a cut-off file.
+  advance() {
+    const token = this.peek();
+    if (token.type !== 'eof') this.pos += 1;
+    return token;
+  }
   peek() { return this.tokens[this.pos]; }
   peekN(n) { return this.tokens[this.pos + n] || this.tokens[this.tokens.length - 1]; }
   previous() { return this.tokens[this.pos - 1]; }
