@@ -1089,8 +1089,9 @@ uses variable-time arithmetic. Use only demonstration data.
 
 ### 3.11 Historical background
 
-Nicolaas Govert de Bruijn began Automath in 1967 so mathematical texts
-could be written in a language a computer could check. In Edinburgh LCF,
+Nicolaas Govert de Bruijn conceived Automath in 1966, and from 1967 a
+group in Eindhoven worked on it. Mathematical texts were to be written in
+a language that a computer could check. In Edinburgh LCF,
 which grew out of Robin Milner's Stanford LCF, only trusted inference
 operations could construct values of the abstract theorem type. A proof
 search could use those operations in any order it liked, and each theorem
