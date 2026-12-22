@@ -496,8 +496,11 @@ commits, pull requests, releases or contributor lists. Describe AI assistance
 as tool use when relevant. Preserve credits to external human authors and
 sources.
 
-Commit directly to `main`. Do not use closing keywords such as `Fixes #N` in
-commit messages; issues are closed by hand. Follow the user's instructions
+Commit directly to `main`. When a commit is about an issue, mention
+its number in the message, as in `Warn about unread OWL terms (#7)`. Never put
+a closing keyword (`close`, `fix` or `resolve`, in any form) before the number,
+as in `Fixes #7`: GitHub would then close the issue, and issues are closed by
+hand. The same holds for release messages. Follow the user's instructions
 about committing, pushing, and releasing.
 
 When the user asks for a release, run `./release` without asking for a
