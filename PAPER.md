@@ -637,7 +637,7 @@ source code [on GitHub](https://github.com/eyereasoner/eyemind).
 7. G. Necula and P. Lee. [*Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking). 1996.
 8. K. Clark. [*Negation as Failure*](https://www.krichardson.me/files/naf.pdf). 1978.
 9. W3C. [*RDF 1.1 Concepts and Abstract Syntax*](https://www.w3.org/TR/rdf11-concepts/). 2014.
-10. W3C Notation3 Community Group. [*Notation3 Language*](https://w3c-cg.github.io/N3/spec/).
+10. W3C Notation3 Community Group. [*Notation3 Language*](https://w3c-cg.github.io/N3/spec/). 2023.
 11. W3C. [*SPARQL 1.1 Overview*](https://www.w3.org/TR/sparql11-overview/). 2013.
 12. W3C. [*SPARQL 1.2 RL*](https://www.w3.org/TR/sparql12-rl/). Working Draft.
 13. W3C. [*Shapes Constraint Language (SHACL)*](https://www.w3.org/TR/shacl/). 2017.
