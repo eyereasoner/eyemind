@@ -76,7 +76,9 @@ function tokens(text, line) {
       out.push({ k: 'string', v: text.slice(i, j) });
       i = j;
       // A language tag is a token of its own: white space or a comment may
-      // come before it, as in "Alice" @en.
+      // come before it, as in "Alice" @en. The label of VERSION has none: an
+      // @prefix after it starts the next directive.
+      if (out.at(-2)?.k === 'VERSION') continue;
       const gap = /^(?:[ \t\r\n]|#[^\r\n]*)*/.exec(text.slice(i))[0].length;
       const tag = LANGTAG.exec(text.slice(i + gap));
       if (text[i + gap] === '@') {

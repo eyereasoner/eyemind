@@ -47,6 +47,7 @@ export const tests = {
     }
     assert.deepEqual(counts('@version "1.2-messages" .\n' + A + '@message # boundary\n.\n' + A), [1, 1]);
     assert.deepEqual(counts('version "1.2-messages"\n' + A + 'message\n' + A), [1, 1]);
+    assert.deepEqual(counts(V + '@prefix e: <http://e/>.\ne:a e:b e:c.\nMESSAGE\ne:a e:b e:d.'), [1, 1]);
   },
 
   'an RDF/XML log is an rdfm:MessageLog whose rdf:RDF children are the messages'() {

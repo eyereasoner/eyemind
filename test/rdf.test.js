@@ -10,6 +10,21 @@ import { manifestCases, MIRROR, RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 const terms = (text, format = 'turtle') => parseRdf(text, { format, scope: 'd' }).quads.map((q) => q.map((t) => (t === DEFAULT_GRAPH ? t : write(t))));
 
 export const tests = {
+  'a VERSION label takes no language tag, so any directive may follow it'() {
+    const prefix = '@prefix : <http://e/>.', triple = ':a :b :c.';
+    for (const format of ['turtle', 'trig']) {
+      const expected = parseRdf(`${prefix} ${triple}`, { format }).quads;
+      for (const text of [`VERSION "1.2"\n${prefix}\n${triple}`, `version '1.1'\n${prefix}\n${triple}`, `VERSION "1.2" # label\n${prefix}\n${triple}`,
+        `VERSION "1.2" ${prefix} ${triple}`, `VERSION "1.2"${prefix}\n${triple}`, `VERSION "1.2" PREFIX : <http://e/>\n${triple}`,
+        `@version "1.2". ${prefix} ${triple}`, 'VERSION "1.2"\n@base <http://e/>.\n<a> <b> <c>.']) {
+        assert.deepEqual(parseRdf(text, { format }).quads, expected, `${format}: ${text}`);
+      }
+      assert.throws(() => parseRdf(`VERSION "1.2"@en\n${prefix}\n${triple}`, { format }), /unknown directive @en/);
+      // A literal keeps its tag, whatever its name and the space before it.
+      for (const tag of ['@prefix', ' @en', '\n@base']) assert.equal(parseRdf(`${prefix} :a :b "x"${tag}.`, { format }).quads[0][2].args[1].args[0], tag.trim().slice(1));
+    }
+  },
+
   'the tests compare datasets up to one renaming of blank nodes, inside triple terms too'() {
     const same = (a, b) => isomorphic(parseRdf(a).quads, parseRdf(b).quads);
     assert.ok(same('_:a <http://e/p> _:b .', '_:x <http://e/p> _:y .'));
