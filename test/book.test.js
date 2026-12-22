@@ -2,7 +2,7 @@
 // output format, profile and entry point eyemind has, and the public
 // descriptions agree with it. It opens with a title box; each scene script
 // draws cartoons the book shows, with alt text that is their SVG title and a
-// visible caption; every chapter ends with its technical and historical background; and
+// visible caption; every chapter ends with its historical background; and
 // every link to an example, a deck, the playground or a document of the site
 // resolves, so the book notices when what it names goes.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -91,14 +91,14 @@ export const tests = {
     assert.ok(!existsSync(join(ROOT, 'guides')) && !existsSync(join(ROOT, 'assets', 'guides')), 'the book replaces the guides');
   },
 
-  'every chapter ends with its technical and historical background and the contents list the chapters'() {
+  'every chapter ends with its historical background and the contents list the chapters'() {
     const text = book();
     const chapters = text.split(/^(?=## \d+\. )/m).slice(1).map((chapter) => chapter.split(/^# /m)[0]);
     assert.ok(chapters.length > 0);
     for (const chapter of chapters) {
       const title = /^## (.+)$/m.exec(chapter)[1];
       const sections = [...chapter.matchAll(/^### (.+)$/gm)].map(([, heading]) => heading);
-      assert.deepEqual(sections.slice(-2), ['Technical background', 'Historical background'], `${title} ends with its backgrounds`);
+      assert.equal(sections.at(-1), 'Historical background', `${title} ends with its historical background`);
       assert.match(chapter.split('### Historical background\n')[1], /\]\(https:\/\//, `${title}: the background cites its sources`);
     }
     const contents = text.split('## Contents\n')[1].split(/\n# /)[0];

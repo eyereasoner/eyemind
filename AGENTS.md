@@ -305,12 +305,12 @@ instead.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book
   and the stake in the ground for what eyemind does now: every capability
   has its place in it. Parts I–IV are short chapters, each ending with a
-  `### Technical background` that explains in plain prose how the technology works
-  inside, and a `### Historical background` that tells the history with checked sources,
+  `### Historical background` that tells the history with checked sources,
   and Part V is the reference (command line, library, RDF formats, profiles
   and ODRL in detail, troubleshooting, testing and releasing). A change that
-  adds or alters a capability updates the book with it. Keep it concise and a pleasure to
-  read. A scene script in `book/cartoons/` draws cartoons into
+  adds or alters a capability updates the book with it. The chapters explain how the
+  technology works in the running text, mostly in prose with everyday comparisons and
+  few formulas, as `PAPER.md` does. Keep it a pleasure to read. A scene script in `book/cartoons/` draws cartoons into
   `assets/book/TOPIC/` with `tools/cartoon.js` and its characters, Mind,
   Checker and Quill; use the SVG title as alt text and as a visible caption
   below the image. When a change makes the book wrong, update it with the
