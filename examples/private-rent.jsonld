@@ -1,0 +1,10 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "A tenant proves that a wage, less the repayments on loans, is at least three times the rent of a flat. Both amounts stay hidden, and the presentation uses the first key of a batch.",
+  "statements": [
+    {"@type": "Fact", "then": {"call": "rent", "args": ["flat 12", 650]}},
+    {"@type": "BackwardRule", "and": [{"call": "wage", "args": [{"@id": "var:P"}, {"@id": "var:W"}]}, {"call": "repayments", "args": [{"@id": "var:P"}, {"@id": "var:L"}]}, {"call": "rent", "args": [{"@id": "var:F"}, {"@id": "var:R"}]}, {"call": "ge", "args": [{"call": "sub", "args": [{"@id": "var:W"}, {"@id": "var:L"}]}, {"call": "mul", "args": [3, {"@id": "var:R"}]}]}], "then": {"call": "can_rent", "args": [{"@id": "var:P"}, {"@id": "var:F"}]}},
+    {"@type": "Present", "and": [{"call": "can_rent", "args": ["holder", "flat 12"]}], "audience": "housing-agency", "nonce": "5d2c90e17ab3468f", "at": "2026-12-22T12:00:00Z", "neverReveal": ["wage", "repayments"]}
+  ]
+}

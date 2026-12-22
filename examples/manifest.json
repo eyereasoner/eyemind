@@ -2158,6 +2158,17 @@
     "description": "Ana proves eligibility under public rules without revealing her income or using her address"
   },
   {
+    "name": "private-rent",
+    "output": "json",
+    "files": [
+      "private-rent.jsonld",
+      "data/private-rent-keys.json",
+      "data/private-rent-employer.json",
+      "data/private-rent-register.json"
+    ],
+    "description": "A tenant proves that a flat is affordable from a hidden wage and hidden repayments, with single-use credentials"
+  },
+  {
     "name": "registration-badges-en-le",
     "files": [
       "registration-badges-en.le"

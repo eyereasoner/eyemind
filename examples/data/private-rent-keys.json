@@ -1,0 +1,13 @@
+{
+  "@type": "KeyBatch",
+  "public": [
+    "1e6d7056d727203780bcdf94cc82c165cad7ddf25d5aa3ed8815b22a3fce025d",
+    "8c67677ef9afe97aa7e14d79d8c54c31e6ae3f67b6601fb2a5a15213a3dfea96",
+    "840432447ea546ef194d9d32d7e5697199fc8248cb4683409650379b6ecff6e9"
+  ],
+  "secret": [
+    "c608f551390819526c5bc500b5d20eb58f4ba1e26a344c3adaa8ab08b8f5e1a8",
+    "b60b3faefc4a21cabfbcef191e2be5c7bcc71bbcfd3c03c548372dde7ccba885",
+    "f1ea334761aeeda961b969880d0427955d7641b2f927e52707e99e51ecf5e71e"
+  ]
+}

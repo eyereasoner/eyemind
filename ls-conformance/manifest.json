@@ -101,8 +101,8 @@
   },
   {
     "file": "24-selective-disclosure.js",
-    "spec": "LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.8, LS-SPEC.24.9",
-    "topic": "Selective disclosure: roles, keys, claims, disclosure policy, signed evidence, verification and revocation"
+    "spec": "LS-SPEC.24.1, LS-SPEC.24.2, LS-SPEC.24.3, LS-SPEC.24.4, LS-SPEC.24.5, LS-SPEC.24.6, LS-SPEC.24.7, LS-SPEC.24.8, LS-SPEC.24.9, LS-SPEC.24.11",
+    "topic": "Selective disclosure: roles, keys, claims, disclosure policy, signed evidence, sums of hidden integers, verification, revocation and single-use credentials"
   },
   {
     "file": "98-javascript-notation.js",

@@ -11,7 +11,7 @@ import { CONTROL_KEYS, Program, RESERVED_KEYS, Source, isGroundFact } from './pr
 import { readTerm } from './reader.js';
 import { Env, EyemindError, Struct, Var, copyResolved, isCallable, isGround, isTerm, key, unify } from './terms.js';
 import { Lettering, write } from './writer.js';
-import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, isPublicKey, proveComparison, randomHex, randomScalar, scalarHex, sign, verify, verifyComparison } from './credential-crypto.js';
+import { MAX_INTEGER, claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, isPublicKey, proveRange, randomHex, randomScalar, scalarHex, sign, sumCommitment, verify, verifyRange } from './credential-crypto.js';
 
 const st = (name, ...args) => new Struct(name, args);
 // The signed format fixes the type names, commitment functor and hash labels.
@@ -20,8 +20,14 @@ const COMPARISONS = new Set(['lt', 'le', 'gt', 'ge']);
 const comparison = (t) => t instanceof Struct && t.args.length === 2 && COMPARISONS.has(t.name);
 const SYMBOLS = { lt: '<', le: '=<', gt: '>', ge: '>=' };
 const FLIP = { lt: 'gt', le: 'ge', gt: 'lt', ge: 'le' };
-const MAX_PROOFS = 64, MAX_DEPTH = 32;
+// The arithmetic a comparison may contain: what a sum of commitments can follow.
+const LINEAR = { add: 2, sub: 2, mul: 2, neg: 1 };
+const linear = (t) => t instanceof Struct && LINEAR[t.name] === t.args.length;
+const MAX_PROOFS = 64, MAX_DEPTH = 32, MAX_BATCH = 100;
+// Whom the credentials of a batch are about, whoever holds them.
+const ANYONE = 'holder';
 const text = (term) => write(term);
+const inRange = (n) => -MAX_INTEGER <= n && n <= MAX_INTEGER;
 const predicate = (t) => t instanceof Struct ? t.name : String(t);
 const isCommitment = (term) => isTerm(term, COMMITMENT, 1);
 const hasCommitment = (t) => isCommitment(t) || (t instanceof Struct && t.args.some(hasCommitment));
@@ -37,6 +43,52 @@ function shown(term, names) {
     return new Var(names.get(term.args[0]));
   }
   return term instanceof Struct ? new Struct(term.name, term.args.map((a) => shown(a, names))) : term;
+}
+
+// ------------------------------------------------------------ Comparisons
+
+// An operand as a sum of hidden integers with public coefficients and a
+// public constant: a Map from each commitment to its coefficient.
+function sumOf(t) {
+  if (typeof t === 'bigint') return { terms: new Map(), constant: t };
+  if (isCommitment(t)) return { terms: new Map([[t.args[0], 1n]]), constant: 0n };
+  check(linear(t), 'a comparison needs integers, hidden integers and add, sub, mul or neg of them');
+  const [a, b] = t.args.map(sumOf);
+  if (t.name === 'neg') return combine(a, 0n, a, -1n);
+  if (t.name === 'add') return combine(a, 1n, b, 1n);
+  if (t.name === 'sub') return combine(a, 1n, b, -1n);
+  check(!a.terms.size || !b.terms.size, 'a comparison cannot multiply two hidden integers');
+  return a.terms.size ? combine(a, b.constant, b, 0n) : combine(b, a.constant, a, 0n);
+}
+
+// j a + k b, without the terms that cancel out.
+function combine(a, j, b, k) {
+  const terms = new Map();
+  for (const [sum, factor] of [[a, j], [b, k]]) {
+    for (const [commitment, coefficient] of sum.terms) terms.set(commitment, (terms.get(commitment) ?? 0n) + factor * coefficient);
+  }
+  for (const [commitment, coefficient] of terms) if (coefficient === 0n) terms.delete(commitment);
+  return { terms, constant: j * a.constant + k * b.constant };
+}
+
+// What a comparison leaves to prove: null when it holds on public integers,
+// and otherwise the sum of hidden integers that must not be negative.
+function obligation(op, left, right) {
+  const difference = combine(sumOf(left), 1n, sumOf(right), -1n), strict = op === 'lt' || op === 'gt' ? 1n : 0n;
+  const { terms, constant } = combine(difference, op === 'lt' || op === 'le' ? -1n : 1n, { terms: new Map(), constant: strict }, -1n);
+  if (terms.size) return { op, difference, terms: [...terms], constant };
+  check(constant >= 0n, `${text(st(op, left, right))} does not hold`);
+  return null;
+}
+
+// The comparison as an observer reads it, such as V1 + V2 - 3*V3 >= 100.
+function comparisonText({ op, difference }, names) {
+  const flip = difference.terms.values().next().value < 0n, sign = flip ? -1n : 1n;
+  const sum = [...difference.terms].map(([commitment, coefficient], i) => {
+    const k = sign * coefficient, size = k < 0n ? -k : k;
+    return `${i ? (k < 0n ? ' - ' : ' + ') : ''}${size === 1n ? '' : `${size}*`}${text(shown(st(COMMITMENT, commitment), names))}`;
+  }).join('');
+  return `${sum} ${SYMBOLS[flip ? FLIP[op] : op]} ${-sign * difference.constant}`;
 }
 
 // Letter variables afresh for each clause. The order of premises and
@@ -56,9 +108,48 @@ function signer(seed, pairs, role) {
     check(typeof seed === 'string' && seed.length && seed.isWellFormed(), 'a seed is a nonempty string');
     return { ...generateKey(hashHex('ls/credential/key', seed)), seeded: true };
   }
-  const key = generateKey(pairs[0].secret);
-  check(pairs[0].public === key.public, 'the public key of the KeyPair document does not belong to its secret key');
+  return ownKey(pairs[0]);
+}
+
+function ownKey(pair) {
+  const key = generateKey(pair.secret);
+  check(pair.public === key.public, 'the public key of the KeyPair document does not belong to its secret key');
   return key;
+}
+
+// Key pairs for credentials that each serve once, as two lists in one order:
+// the public one goes to the issuers.
+function keyBatch(count, seed) {
+  check(typeof count === 'number' && Number.isInteger(count) && count >= 1 && count <= MAX_BATCH, `count must be an integer from 1 to ${MAX_BATCH}`);
+  check(seed === undefined || (typeof seed === 'string' && seed.length && seed.isWellFormed()), 'a seed is a nonempty string');
+  const keys = Array.from({ length: count }, (_, i) => (seed === undefined ? generateKey() : generateKey(hashHex('ls/credential/key', seed, i))));
+  return { '@type': 'KeyBatch', public: keys.map((key) => key.public), secret: keys.map((key) => key.secret) };
+}
+function pairsOf(batch) {
+  check(Array.isArray(batch.public) && Array.isArray(batch.secret) && batch.public.length === batch.secret.length && batch.public.length,
+    'a KeyBatch needs as many public keys as secret keys');
+  return batch.public.map((publicKey, i) => ({ public: publicKey, secret: batch.secret[i] }));
+}
+
+// The key a holder signs with. Out of a batch it is the first that no earlier
+// presentation shows and that a current credential is bound to, or else the
+// first unused one.
+function holderKeyOf(seed, pairs, batches, credentials, sent, at) {
+  check(batches.length + pairs.length <= 1, 'a holder needs one key: a KeyPair or KeyBatch document, or a seed for a demonstration');
+  const used = new Set(sent.flatMap((presentation) => {
+    check(Array.isArray(presentation.credentials), 'an earlier presentation has no credentials array');
+    return presentation.credentials.map((credential) => credential?.holderKey);
+  }));
+  if (!batches.length) {
+    const key = signer(seed, pairs, 'a holder');
+    check(!used.has(key.public), 'an earlier presentation already used this key');
+    return { key, own: new Set([key.public]) };
+  }
+  check(seed === undefined, 'a holder needs one key: a KeyBatch document or a seed, not both');
+  const all = pairsOf(batches[0]), unused = all.filter((pair) => !used.has(pair.public));
+  check(unused.length, `earlier presentations used all ${all.length} keys of the batch; ask the issuers for credentials on new keys`);
+  const ready = new Set(credentials.filter((credential) => currentAt(credential, at)).map((credential) => credential.holderKey));
+  return { key: ownKey(unused.find((pair) => ready.has(pair.public)) ?? unused[0]), own: new Set(all.map((pair) => pair.public)) };
 }
 
 // An instant in UTC to the second, so that instants compare as text.
@@ -92,11 +183,10 @@ const signedPresentation = ({ signature, ...rest }) => canonicalJson(rest);
 
 // The holder's copy of a credential: the signed digests, and for each claim
 // its text, its committed form, its salt and the openings of its commitments.
-function issue(sources, { issuer, seed, holderKey, validFrom, validUntil }, pairs) {
+function issue(sources, { issuer, holderKey, holderKeys, validFrom, validUntil }, key) {
   issuerName(issuer);
-  check(isPublicKey(holderKey), 'holderKey must be the public key of the holder');
+  check(isPublicKey(holderKey), `${holderKeys ? 'each of holderKeys' : 'holderKey'} must be ${holderKeys ? 'a' : 'the'} public key of the holder`);
   period({ validFrom, validUntil });
-  const key = signer(seed, pairs, 'an issuer');
   let holder = null;
   const facts = sources.map(({ head: term, line, kind }) => {
     check(kind === 'fact' && term instanceof Struct && isGroundFact(term) && !hasCommitment(term),
@@ -116,6 +206,7 @@ function issue(sources, { issuer, seed, holderKey, validFrom, validUntil }, pair
     const openings = [];
     const form = new Struct(term.name, term.args.map((arg, position) => {
       if (typeof arg !== 'bigint') return arg;
+      check(inRange(arg), `an issuer signs integers from -${MAX_INTEGER} to ${MAX_INTEGER}, not ${arg}`);
       const blinding = blindingOf(i, position);
       openings.push({ position, value: String(arg), blinding: scalarHex(blinding) });
       return st(COMMITMENT, commit(arg, blinding).encode());
@@ -125,6 +216,21 @@ function issue(sources, { issuer, seed, holderKey, validFrom, validUntil }, pair
   });
   const credential = { '@type': 'Credential', issuer, key: key.public, id, holder, holderKey, validFrom, validUntil, digests: claims.map((c) => c.digest) };
   return { ...credential, signature: sign(key.secret, signedCredential(credential)), claims: claims.map(({ digest, ...rest }) => rest) };
+}
+
+// One credential for each key, alike in all that the claims and the period
+// say, so that only the issuer can tell which ones belong together. A name or
+// an odd instant would tell everybody.
+function issueBatch(sources, config, key) {
+  const { holderKeys, validFrom, validUntil } = config;
+  check(Array.isArray(holderKeys) && holderKeys.length >= 1 && holderKeys.length <= MAX_BATCH && new Set(holderKeys).size === holderKeys.length,
+    `holderKeys must be an array of 1 to ${MAX_BATCH} different public keys`);
+  period({ validFrom, validUntil });
+  check(validFrom.endsWith('T00:00:00Z') && validUntil.endsWith('T23:59:59Z'), 'a batch is valid for whole days, from T00:00:00Z until T23:59:59Z');
+  for (const { head, line } of sources) {
+    check(!(head instanceof Struct) || head.args[0] === ANYONE, `statement ${line} must call its subject '${ANYONE}', as a name links the credentials of a batch`);
+  }
+  return { '@type': 'CredentialBatch', credentials: holderKeys.map((holderKey) => issue(sources, { ...config, holderKey }, key)) };
 }
 
 // The signed list of an issuer's revoked credentials, current for a period.
@@ -166,12 +272,8 @@ function derive(rules, steps, root, statements) {
       if (!unify(literal, statement, env)) throw new EyemindError(`${where}: condition ${i + 1} does not match what it cites`);
     });
     for (const literal of deferred) {
-      const op = literal.name, [a, b] = literal.args.map((x) => copyResolved(x, env));
-      if (typeof a === 'bigint' && typeof b === 'bigint') {
-        if (!{ lt: a < b, le: a <= b, gt: a > b, ge: a >= b }[op]) throw new EyemindError(`${where}: ${a} ${SYMBOLS[op]} ${b} does not hold`);
-      } else if (isCommitment(a) && typeof b === 'bigint') needs.push({ op, commitment: a.args[0], bound: b });
-      else if (typeof a === 'bigint' && isCommitment(b)) needs.push({ op: FLIP[op], commitment: b.args[0], bound: a });
-      else throw new EyemindError(`${where}: a comparison needs an integer on one side and an integer or a hidden integer on the other`);
+      const need = obligation(literal.name, ...literal.args.map((x) => copyResolved(x, env)));
+      if (need) needs.push(need);
     }
     const conclusion = copyResolved(head, env);
     if (!isGround(conclusion)) throw new EyemindError(`${where}: its conclusion ${text(conclusion)} is not ground`);
@@ -192,11 +294,9 @@ function derive(rules, steps, root, statements) {
 // What an observer learns from a presentation: its conclusion, each revealed
 // claim, each hidden claim's shape and the comparisons proved about it.
 function leakage(conclusion, statements, issuers, needs) {
-  const names = new Map();
-  const lines = [text(conclusion)];
+  const names = new Map(), lines = [text(conclusion)];
   statements.forEach((statement, i) => lines.push(`${text(shown(statement, names))}, from ${issuers[i]}`));
-  for (const { op, commitment, bound } of needs) lines.push(`${text(shown(st(COMMITMENT, commitment), names))} ${SYMBOLS[op]} ${bound}`);
-  return lines;
+  return [...lines, ...needs.map((need) => comparisonText(need, names))];
 }
 
 // What a range proof is bound to, so that it serves in no other presentation.
@@ -227,7 +327,7 @@ function openClaim(credential, claim, index, where) {
   for (const opening of claim.openings) {
     const { position, value, blinding } = opening ?? {};
     check(Number.isInteger(position) && isCommitment(args[position]) && typeof value === 'string' &&
-      /^-?(0|[1-9][0-9]*)$/.test(value) && commit(BigInt(value), decodeScalar(blinding)).encode() === args[position].args[0],
+      /^(?:0|-?[1-9][0-9]{0,15})$/.test(value) && inRange(BigInt(value)) && commit(BigInt(value), decodeScalar(blinding)).encode() === args[position].args[0],
       `${where} does not open its commitment`);
     args[position] = BigInt(value);
   }
@@ -235,10 +335,9 @@ function openClaim(credential, claim, index, where) {
   return new Struct(form.name, args);
 }
 
-function holderFacts(credentials, key, at) {
+function holderFacts(credentials, at) {
   return credentials.flatMap((credential, c) => {
     checkCredential(credential);
-    check(credential.holderKey === key.public, `the credential of ${credential.issuer} is bound to another holder key`);
     if (!currentAt(credential, at)) return [];
     check(Array.isArray(credential.claims) && credential.digests.length === credential.claims.length, 'expected a complete credential');
     return credential.claims.map((claim, index) => {
@@ -287,7 +386,7 @@ function* proofTrees(solver, goal) {
 
 function present(request, credentials, key, at, policy, options) {
   const { rules, hash, goal, nonce, audience } = request;
-  const facts = holderFacts(credentials, key, at);
+  const facts = holderFacts(credentials, at);
   const program = new Program([...facts.map((f) => new Source('fact', f.clear, [])), ...rules]);
   const solver = new HolderSolver(program, { ...options, proof: true });
   let best;
@@ -313,10 +412,12 @@ function present(request, credentials, key, at, policy, options) {
   // The used credentials, without the holder's secrets, and the claims as a
   // verifier sees them: hidden ones as committed forms, revealed ones opened.
   const used = [...new Set(best.plan.claims.map((fact) => fact.credential))];
-  const comparisons = best.derived.needs.map(({ op, commitment, bound }) => {
-    const owner = best.plan.claims.find((fact) => fact.claim.openings.some((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment));
-    const opening = owner.claim.openings.find((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment);
-    return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(request, key.public, commitment));
+  const openings = new Map(best.plan.claims.flatMap(({ form, claim }) => claim.openings.map((o) =>
+    [form.args[o.position].args[0], { value: BigInt(o.value), blinding: decodeScalar(o.blinding) }])));
+  const comparisons = best.derived.needs.map(({ terms, constant }) => {
+    const { commitment, bits } = sumCommitment(terms, constant);
+    const total = (member) => terms.reduce((sum, [of, coefficient]) => sum + coefficient * openings.get(of)[member], 0n);
+    return proveRange(total('value') + constant, total('blinding'), bits, context(request, key.public, commitment));
   });
   const presentation = {
     '@type': 'Presentation',
@@ -395,17 +496,17 @@ function verifyPresentation(request, trust, lists, at, document) {
     check(text(goal) === p.conclusion, `expected the query ${text(goal)}`);
     const proofs = p.comparisons;
     if (proofs.length !== needs.length) throw new EyemindError(`the steps need ${needs.length} range proofs, and the presentation has ${proofs.length}`);
-    needs.forEach(({ op, commitment, bound }, i) => {
-      const proof = proofs[i];
-      if (proof.op !== op || proof.commitment !== commitment || proof.bound !== String(bound) || !verifyComparison(proof, context(request, holderKey, commitment))) {
-        throw new EyemindError(`range proof ${i + 1} does not show that a hidden value is ${SYMBOLS[op]} ${bound}`);
-      }
+    const learned = leakage(conclusion, views, issuers, needs);
+    needs.forEach(({ terms, constant }, i) => {
+      const { commitment, bits } = sumCommitment(terms, constant), proof = proofs[i];
+      check(proof?.commitment === commitment && proof.bits === bits && verifyRange(proof, context(request, holderKey, commitment)),
+        `range proof ${i + 1} does not show that ${learned.at(i - needs.length)}`);
     });
     const resting = [...new Set(issuers)].map((issuer) => `${issuer} (${[...new Set(views.filter((_, i) => issuers[i] === issuer).map(predicate))].join(', ')})`);
     const evidence = [...new Set(issuers)].map((issuer) => `${revoked.has(issuer) ? 'checked' : 'not checked'} for ${issuer}`);
     lines.push('% LS presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`,
       ...(credentials.length ? [`% signed by the holder of: ${holderKey}`, `% valid at: ${at}`, `% revocation: ${evidence.join(', ')}`] : []), '% a verifier learns:',
-      ...leakage(conclusion, views, issuers, needs).map((line) => `%   ${line}`));
+      ...learned.map((line) => `%   ${line}`));
     return { valid: true, lines };
   } catch (error) {
     // A message may quote the presentation, which must not add lines to the report.
@@ -436,6 +537,10 @@ function trustEntries(entries) {
   return trust;
 }
 
+// An operand with nothing but variables, integers and sums. What a variable
+// stands for is known only when a rule is applied.
+const comparable = (t) => (linear(t) ? t.args.every(comparable) : typeof t === 'bigint' || t instanceof Var);
+
 // A verifier must check the actual LS question. A projected query would
 // introduce private compiler clauses, which these requests do not support.
 function question(program, { nonce, audience }) {
@@ -452,6 +557,7 @@ function question(program, { nonce, audience }) {
   for (const { head, body, line } of rules) {
     check(!hasCommitment(head) && (body.length || isGround(head)), `statement ${line} needs a public rule or a ground Fact`);
     for (const literal of body) {
+      check(!comparison(literal) || literal.args.every(comparable), `statement ${line} supports only add, sub, mul and neg in comparisons`);
       check(isCallable(literal) && !hasCommitment(literal) && (comparison(literal) ||
         ![PRIMITIVE_KEYS, CONTROL_KEYS, RESERVED_KEYS].some((set) => set.has(key(literal)))),
       `statement ${line} supports only logical calls and lt, le, gt or ge comparisons`);
@@ -461,15 +567,17 @@ function question(program, { nonce, audience }) {
 }
 
 const FIELDS = {
-  GenerateKey: ['seed'],
-  Issue: ['issuer', 'seed', 'holderKey', 'validFrom', 'validUntil'],
+  GenerateKey: ['seed', 'count'],
+  Issue: ['issuer', 'seed', 'holderKey', 'holderKeys', 'validFrom', 'validUntil'],
   Present: ['audience', 'nonce', 'seed', 'at', 'neverUse', 'neverReveal'],
   Verify: ['audience', 'nonce', 'at', 'trust'],
   Revoke: ['issuer', 'seed', 'validFrom', 'validUntil', 'credentials'],
 };
 // The JSON documents a statement takes, by their @type.
 const INPUTS = {
-  GenerateKey: [], Issue: ['KeyPair'], Present: ['KeyPair', 'Credential'], Verify: ['RevocationList'], Revoke: ['KeyPair'],
+  GenerateKey: [], Issue: ['KeyPair'],
+  Present: ['KeyPair', 'KeyBatch', 'Credential', 'CredentialBatch', 'Presentation'],
+  Verify: ['RevocationList'], Revoke: ['KeyPair'],
 };
 
 export function credentialRequest(program, config, inputs = [], file = '<program>') {
@@ -497,15 +605,26 @@ export function credentialRequest(program, config, inputs = [], file = '<program
       check(kind !== 'Verify', 'Verify needs --check-proof PRESENTATION');
       const pairs = typed('KeyPair'), json = (document) => JSON.stringify(document, null, 2) + '\n';
       if (kind === 'GenerateKey') {
+        if (config.count !== undefined) return json(keyBatch(config.count, config.seed));
         const { public: publicKey, secret } = config.seed === undefined ? generateKey() : signer(config.seed, [], 'a key pair');
         return json({ '@type': 'KeyPair', public: publicKey, secret });
       }
-      if (kind === 'Issue') return json(issue(program.sources, config, pairs));
+      if (kind === 'Issue') {
+        check((config.holderKey === undefined) !== (config.holderKeys === undefined), 'Issue needs either holderKey or holderKeys');
+        const key = signer(config.seed, pairs, 'an issuer');
+        return json(config.holderKeys ? issueBatch(program.sources, config, key) : issue(program.sources, config, key));
+      }
       if (kind === 'Revoke') return json(revoke(config, pairs));
       const policy = { avoid: names(config.neverUse === undefined ? [] : config.neverUse, 'neverUse'),
         hide: names(config.neverReveal === undefined ? [] : config.neverReveal, 'neverReveal') };
-      const credentials = typed('Credential'), now = at ?? clock();
-      const key = credentials.length || pairs.length || config.seed !== undefined ? signer(config.seed, pairs, 'a holder') : null;
+      const now = at ?? clock(), batches = typed('KeyBatch'), held = [...typed('Credential'), ...typed('CredentialBatch').flatMap(({ credentials }) => {
+        check(Array.isArray(credentials), 'a CredentialBatch needs an array of credentials');
+        return credentials;
+      })];
+      const { key, own } = held.length || pairs.length || batches.length || config.seed !== undefined
+        ? holderKeyOf(config.seed, pairs, batches, held, typed('Presentation'), now) : { key: null };
+      for (const credential of held) check(own.has(credential?.holderKey), `the credential of ${credential?.issuer} is bound to another holder key`);
+      const credentials = held.filter((credential) => credential.holderKey === key.public);
       const presentation = present(request, credentials, key, now, policy, options);
       const output = json(presentation);
       // Check the serialized evidence before returning it. The recipient

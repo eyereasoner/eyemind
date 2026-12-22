@@ -27,9 +27,10 @@ export const LS_JSONLD_CONTEXT = {
     rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
     xsd: XSD,
     Program: 'ls:Program',
-    GenerateKey: { '@id': 'ls:GenerateKey', '@context': { seed: 'ls:seed' } },
+    GenerateKey: { '@id': 'ls:GenerateKey', '@context': { seed: 'ls:seed', count: 'ls:count' } },
     Issue: { '@id': 'ls:Issue', '@context': {
       issuer: 'ls:issuer', seed: 'ls:seed', holderKey: 'ls:holderKey', validFrom: 'ls:validFrom', validUntil: 'ls:validUntil',
+      holderKeys: { '@id': 'ls:holderKeys', '@container': '@list' },
     } },
     Present: { '@id': 'ls:Present', '@context': {
       audience: 'ls:audience',

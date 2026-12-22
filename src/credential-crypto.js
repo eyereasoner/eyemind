@@ -216,7 +216,7 @@ export function verify(publicKey, message, signature) {
 
 // A claim's digest under its salt: what an issuer signs, so that a holder can
 // disclose some claims and keep the others hidden.
-export const claimDigest = (salt, claim) => hashHex('ls/credential/claim', salt, claim);
+export const claimDigest = (salt, claim) => hashHex('ls/credential/claim/int54', salt, claim);
 
 // ------------------------------------------------------------ Commitments
 
@@ -279,49 +279,27 @@ export function verifyRange(proof, context) {
   }
 }
 
-// ------------------------------------------------------------ Comparisons
+// ------------------------------------------------------------ Sums
 
-// The bits that hold every integer from 0 up to n.
-const bitsFor = (n) => Math.max(1, n.toString(2).length);
+// An issuer signs integers from -MAX_INTEGER to MAX_INTEGER only, those that
+// JSON carries exactly. Knowing this, a verifier can bound every sum of them.
+export const MAX_INTEGER = (1n << 53n) - 1n;
 
-// A proof that the value of a commitment compares to a public bound: lt, le,
-// gt or ge. Each comparison is two range proofs, on the value itself and on
-// its distance to the bound, both short enough that no wrap-around modulo the
-// group order can fake them.
-export function proveComparison(op, value, blinding, bound, context) {
-  const C = commit(value, blinding);
-  const { distance, distanceBlinding, distanceCommitment, bits } = comparisonParts(op, C, bound, value, blinding);
-  if (value < 0n || distance < 0n) throw new EyemindError(`LS credential: ${value} is not ${op} ${bound}`);
-  return {
-    op, bound: String(bound), commitment: C.encode(),
-    value: proveRange(value, blinding, bits, `${context}/value`),
-    distance: { ...proveRange(distance, distanceBlinding, bits, `${context}/distance`), expected: distanceCommitment.encode() },
-  };
-}
-
-export function verifyComparison(proof, context) {
-  try {
-    const bound = BigInt(proof.bound), C = decodePoint(proof.commitment);
-    const { distanceCommitment, bits } = comparisonParts(proof.op, C, bound);
-    return proof.value.commitment === proof.commitment && proof.value.bits === bits && verifyRange(proof.value, `${context}/value`) &&
-      proof.distance.bits === bits && decodePoint(proof.distance.commitment).equals(distanceCommitment) &&
-      verifyRange(proof.distance, `${context}/distance`);
-  } catch {
-    return false;
+// The commitment to a sum k1 v1 + k2 v2 + ... + constant of committed
+// integers, computed from their commitments alone, and the bits that hold
+// every value it can take from zero up. Terms are pairs of an encoded
+// commitment and a coefficient. All these sums, and all integers of those bits, are
+// far smaller than the group order, so that a range proof on the commitment
+// shows that the sum itself, and not a residue of it, is not negative.
+export function sumCommitment(terms, constant) {
+  let point = G().multiply(mod(constant, ORDER)), most = constant, size = constant < 0n ? -constant : constant;
+  for (const [commitment, coefficient] of terms) {
+    const reach = (coefficient < 0n ? -coefficient : coefficient) * MAX_INTEGER;
+    point = point.add(decodePoint(commitment).multiply(mod(coefficient, ORDER)));
+    most += reach;
+    size += reach;
   }
-}
-
-// The distance whose being non-negative is the comparison, and its commitment
-// computed from C alone: bound - 1 - v for lt, bound - v for le, v - bound - 1
-// for gt and v - bound for ge.
-function comparisonParts(op, C, bound, value = 0n, blinding = 0n) {
-  if (typeof bound !== 'bigint' || bound < 0n) throw new EyemindError(`LS credential: a comparison bound is a non-negative integer, not ${bound}`);
-  const shift = { lt: bound - 1n, le: bound, gt: -bound - 1n, ge: -bound }[op];
-  if (shift === undefined) throw new EyemindError(`LS credential: ${op} is not a comparison; use lt, le, gt or ge`);
-  const below = op === 'lt' || op === 'le';
-  const distance = below ? shift - value : value + shift;
-  const distanceCommitment = below ? G().multiply(shift).subtract(C) : C.add(G().multiply(shift));
-  // A value above a bound has no bound of its own: it gets 64 bits.
-  const bits = below ? bitsFor(bound + 1n) : 64;
-  return { distance, distanceBlinding: below ? mod(-blinding, ORDER) : blinding, distanceCommitment, bits };
+  if (size >= 1n << 128n) throw new EyemindError('LS credential: a comparison on hidden integers needs numbers below 2^128');
+  if (most < 0n) throw new EyemindError('LS credential: no hidden integers satisfy the comparison');
+  return { commitment: point.encode(), bits: Math.max(1, most.toString(2).length) };
 }

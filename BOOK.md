@@ -696,9 +696,41 @@ The presentation includes a zero-knowledge proof of the comparison
 The policy hides direct integer arguments. Other arguments, the holder’s
 name and the issuer remain visible. Credentials and key pairs are private.
 A copied credential is useless without Ana's key, and a presentation
-serves one verifier, once. Verifiers can still recognize Ana by her key.
+serves one verifier, once.
+
+**Rules can calculate with hidden numbers.** A comparison may add, subtract and
+negate them, multiply them by public numbers, and set one against
+another. In the [tenancy example](https://eyereasoner.github.io/eyemind/examples/deck/private-rent),
+an agency asks for a wage, less the repayments on loans, of at least three times
+the rent: `ge(sub(W, L), mul(3, R))`. The employer signs the wage and the
+credit register the repayments. The agency learns
+
+```text
+%   wage('holder', V1), from bakery
+%   repayments('holder', V2), from credit-register
+%   V1 - V2 >= 1950
+```
+
+Products of two hidden numbers and other arithmetic are refused. An issuer
+signs integers from -(2^53 - 1) to 2^53 - 1 only, so that no sum can go
+round the end of the number range and pass for another. A comparison takes a
+few tenths of a second to prove and to check, and about 20 kB.
+
+**A credential can serve once.** Verifiers who compare notes recognize a
+credential they have both seen. `GenerateKey` with `"count": 10` makes a
+batch of ten key pairs. The holder sends the public ones to each issuer, whose
+`Issue` with `holderKeys` signs the same facts once for each key. The
+facts call their subject `holder`, and the period covers whole days, because a
+name or an odd second would link the credentials again. `Present` takes the
+batches and every earlier presentation, and uses a key that none of them shows.
+
+```sh
+eyemind present.jsonld keys.json wage.json debts.json earlier-1.json earlier-2.json
+```
+
+An issuer can still recognize the credentials it signed.
 The [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
-lists what is protected and what is not. The cryptography is unaudited and
+lists what else is protected and what is not. The cryptography is unaudited and
 uses variable-time arithmetic. Use only demonstration data.
 
 ### Historical background
@@ -741,6 +773,10 @@ which hide a value information-theoretically. The W3C Verifiable
 Credentials Data Model v2.0, a Recommendation since May 2025, names the
 issuer, holder and verifier roles in this example, and calls a
 holder's fine-grained choice of what to share selective disclosure.
+Also in 1985, David Chaum proposed in *Security without Identification* that
+people be known by a different pseudonym to each organization, even one
+used a single time.
+[Chaum, *Security without Identification*](https://www.cs.ru.nl/~jhh/pub/secsem/chaum1985bigbrother.pdf) ·
 [Zero-knowledge proof, History](https://en.wikipedia.org/wiki/Zero-knowledge_proof#History) ·
 [Commitment scheme](https://en.wikipedia.org/wiki/Commitment_scheme) ·
 [Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
@@ -1986,7 +2022,7 @@ Logic Script statements, including when read from standard input.
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
-| `.json` | Supply credentials, key pairs and revocation lists alongside an LS program with [`Present`](#proofs-that-keep-secrets). |
+| `.json` | Supply credentials, keys, earlier presentations and revocation lists alongside an LS program with [`Present`](#proofs-that-keep-secrets). |
 
 An `http:` or `https:` URL is read once, before reasoning starts, within
 ten seconds and 16 MiB, like a document that `log:semantics` reads. The

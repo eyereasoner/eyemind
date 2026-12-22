@@ -455,15 +455,24 @@ program shows that she qualifies and adds a mathematical proof that the
 hidden amount is below the limit. She signs the result with her own key, for
 this city and this request only, so a copy is of no use to anybody else. The
 city checks the signatures, the rule and the comparison without ever seeing
-the number, and the issuer can withdraw what it signed. The underlying technique, the
+the number, and the issuer can withdraw what it signed.
+
+A rule can also calculate with hidden numbers. A housing agency may ask that a
+tenant's wage, less the repayments on loans, is at least three times the
+rent. The employer signs one amount and a credit register the other, and the
+agency learns only that the condition holds. To keep two agencies
+from recognizing the same tenant, the tenant can ask for a batch of credentials
+without a name, and show each of them once.
+
+The underlying technique, the
 *zero-knowledge proof*, dates from the 1980s, and the roles of issuer, holder
 and verifier match those of the W3C standard for verifiable credentials
 [15].
 
 This part of eyemind is for demonstration only. An independent expert has
 not audited the cryptography, and it should not be used with real personal
-data. The city can also still recognize Ana from one request to the next. A
-published [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
+data. An issuer that compares notes with a verifier can still recognize the
+credentials it signed. A published [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
 states what is protected and what is not.
 
 ## 9. Why believe the checker?

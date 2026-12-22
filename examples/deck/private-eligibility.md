@@ -70,16 +70,16 @@ names the city as its audience and repeats the nonce that the city sent her.
 
 Both rules establish eligibility. The second uses the address, so the
 holder selects the first. The presentation includes the conclusion and
-a proof of the income comparison. These lines come from different
+a range proof for the income comparison. These lines come from different
 parts of the JSON.
 
 ```json
   "conclusion": "eligible('ana')",
-      "op": "lt",
-      "bound": "35000",
+      "bits": 54,
 ```
 
-Neither the amount nor the address appears in the presentation.
+The proof has 54 bits because an issuer signs only integers that fit in them,
+whatever Ana earns. Neither the amount nor the address appears in the presentation.
 The private credential contains both.
 
 ## What a verifier checks
@@ -129,6 +129,9 @@ demand a current revocation list from the issuer.
 The cryptography is unaudited and uses variable-time arithmetic.
 Use demonstration data only. The [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
 says what the protocol protects and what it leaves open.
+Verifiers can recognize Ana by her name and key. The
+[tenancy example](https://eyereasoner.github.io/eyemind/examples/deck/private-rent)
+shows credentials that do not link one request to the next.
 
 ## Try it
 

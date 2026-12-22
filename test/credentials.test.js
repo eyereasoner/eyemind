@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPrivateKey, createPublicKey, sign as nodeSign, verify as nodeVerify } from 'node:crypto';
 import { assert, cli } from './helpers.js';
-import { G, H, ORDER, commit, decodePoint, generateKey, isPublicKey, proveComparison, proveRange, sign, verify, verifyComparison, verifyRange } from '../src/credential-crypto.js';
+import { G, H, ORDER, commit, decodePoint, generateKey, isPublicKey, MAX_INTEGER, proveRange, sign, sumCommitment, verify, verifyRange } from '../src/credential-crypto.js';
 import { loadText, credentialRequest } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { canonicalJson } from '../src/jsonld.js';
@@ -76,20 +76,30 @@ export const tests = {
     assert.equal(isPublicKey(identity), false);
   },
 
-  'LS range and comparison proofs are sound for their statement and context only'() {
+  'LS range proofs are sound for their statement and context only'() {
     const range = proveRange(13n, 99n, 4, 'ctx');
     assert.equal(verifyRange(range, 'ctx'), true);
     assert.equal(verifyRange(range, 'other'), false);
     assert.equal(verifyRange({ ...range, commitment: commit(13n, 98n).encode() }, 'ctx'), false);
     assert.throws(() => proveRange(16n, 99n, 4, 'ctx'), /not in \[0, 2\^4\)/);
-    for (const [op, value] of [['lt', 18000n], ['le', 35000n], ['gt', 50000n], ['ge', 35000n]]) {
-      const proof = proveComparison(op, value, 5n, 35000n, 'ctx');
-      assert.equal(verifyComparison(proof, 'ctx'), true, op);
-      assert.equal(verifyComparison({ ...proof, bound: '20000' }, 'ctx'), false, op);
-    }
-    assert.throws(() => proveComparison('lt', 40000n, 5n, 35000n, 'ctx'), /40000 is not lt 35000/);
+    assert.throws(() => proveRange(-1n, 99n, 4, 'ctx'), /not in \[0, 2\^4\)/);
     // A proof is the same every time: its randomness comes from its secrets.
-    assert.deepEqual(proveComparison('lt', 18000n, 5n, 35000n, 'ctx'), proveComparison('lt', 18000n, 5n, 35000n, 'ctx'));
+    assert.deepEqual(proveRange(13n, 99n, 4, 'ctx'), range);
+  },
+
+  'LS commits to a sum from the commitments to its terms, wide enough for every value and never for a residue'() {
+    const a = commit(100n, 5n).encode(), b = commit(-40n, 7n).encode();
+    for (const [terms, constant, value, blinding] of [[[[a, 1n], [b, 2n]], -20n, 0n, 19n], [[[a, -3n]], 400n, 100n, -15n], [[[b, -1n], [a, 1n]], 0n, 140n, -2n]]) {
+      const { commitment, bits } = sumCommitment(terms, constant);
+      assert.equal(commitment, commit(value, ((blinding % ORDER) + ORDER) % ORDER).encode());
+      const most = terms.reduce((sum, [, k]) => sum + (k < 0n ? -k : k) * MAX_INTEGER, constant);
+      assert.ok(most < 1n << BigInt(bits) && most >= 1n << BigInt(bits - 1));
+      // The least value, seen modulo the order, is no number of these bits.
+      assert.ok(ORDER - most - 2n * (constant < 0n ? -constant : constant) >= 1n << BigInt(bits));
+    }
+    assert.throws(() => sumCommitment([[a, 1n]], -MAX_INTEGER - 1n), /no hidden integers satisfy/);
+    assert.throws(() => sumCommitment([[a, 1n << 80n]], 0n), /below 2\^128/);
+    assert.throws(() => sumCommitment([[a, 1n]], -(1n << 128n)), /below 2\^128/);
   },
 
   'LS signs the RFC 8785 credential payload and ignores input member order'() {
@@ -125,8 +135,8 @@ export const tests = {
       [{ ...presentation, conclusion: "eligible('bob')" }, /conclude eligible\('ana'\), not eligible\('bob'\)/],
       [{ ...presentation, rules: '0'.repeat(64) }, /made under other rules/],
       [{ ...presentation, comparisons: [] }, /need 1 range proofs, and the presentation has 0/],
-      [change((p) => { p.comparisons[0].bound = '99999'; }), /does not show that a hidden value is < 35000/],
-      [change((p) => { p.comparisons[0].value.proofs[0].z0 = p.comparisons[0].value.proofs[1].z0; }), /does not show/],
+      [change((p) => { p.comparisons[0].bits = 60; }), /does not show that V1 < 35000/],
+      [change((p) => { p.comparisons[0].proofs[0].z0 = p.comparisons[0].proofs[1].z0; }), /does not show/],
       [change((p) => { p.claims[1].form = 'resident(ana, netherlands)'; }), /claim 2 is not one its credential signs/],
       [change((p) => { p.credentials[0].signature = p.credentials[0].signature.replace(/^./, (c) => c === '0' ? '1' : '0'); }), /no valid signature/],
       [change((p) => { p.claims.push(p.claims[0]); }), /a claim of the presentation is not used by its steps/],
@@ -184,6 +194,71 @@ export const tests = {
     own.credentials[i] = pub;
     Object.assign(own.claims.find((c) => c.credential === i), { salt: claims[0].salt, form: claims[0].form });
     assert.match(check(resigned(own), city).text, /bound to different holder keys/);
+  },
+
+  'LS proves comparisons on sums of hidden integers, and only true ones'() {
+    const program = (comparison) => loadText(`implied_by(ok(P), [a(P, X), b(P, Y), c(P, Z), ${comparison}])\nquery(ok('ana'))`);
+    const issued = [['one', "fact(a('ana', 100))\nfact(c('ana', 7))"], ['two', "fact(b('ana', -40))"]].map(([name, facts]) =>
+      [credentialRequest(loadText(facts), { ...issuer, issuer: name, seed: name }).output(), `${name}.json`]);
+    const trust = issued.map(([text]) => { const { issuer: name, key } = JSON.parse(text); return { issuer: name, key }; });
+    const run = (comparison, neverReveal = ['a', 'b', 'c']) => {
+      const document = credentialRequest(program(comparison), { ...holder, neverUse: [], neverReveal }, issued).output();
+      const checked = credentialRequest(program(comparison), { '@type': 'Verify', audience: 'desk', nonce: holder.nonce, at, trust }).verify(document);
+      assert.equal(checked.valid, true, checked.text);
+      assert.doesNotMatch(document, neverReveal.length === 3 ? /"value"/ : /^$/);
+      return checked.text.trimEnd().split('\n%   ').slice(5).join();
+    };
+    for (const [comparison, learned] of [
+      ['ge(add(X, Y), 60)', 'V1 + V2 >= 60'], ['gt(X, Y)', 'V1 - V2 > 0'], ['lt(Y, 0)', 'V2 < 0'], ['ge(Y, -40)', 'V2 >= -40'],
+      ['le(neg(X), Y)', 'V1 + V2 >= 0'], ['lt(sub(Y, mul(X, 3)), -339)', 'V1*3'], ['lt(10, sub(X, mul(2, Z)))', 'V1 - 2*V3 > 10'],
+      ['le(add(X, 5), add(mul(sub(4, 2), 50), 5))', 'V1 =< 100'], ['ge(sub(X, X), 0)', ''],
+    ]) assert.equal(run(comparison), learned === 'V1*3' ? 'V2 - 3*V1 < -339' : learned, comparison);
+    assert.equal(run('ge(add(X, Y), 60)', ['b']), 'V1 >= -40');
+    // Each false by one, or not a sum.
+    for (const comparison of ['ge(add(X, Y), 61)', 'gt(add(X, Y), 60)', 'lt(add(X, Y), 60)', 'le(add(X, Y), 59)', 'lt(sub(Y, mul(X, 3)), -340)', 'lt(mul(X, Y), 0)', 'lt(sub(X, X), 0)']) {
+      assert.throws(() => run(comparison), /no proof of ok\('ana'\)/, comparison);
+    }
+    for (const comparison of ['lt(floordiv(X, 2), 90)', "lt(X, 'b')", 'lt(X, 1.5)']) assert.throws(() => run(comparison), /supports only add, sub, mul and neg/, comparison);
+    for (const value of [2n ** 53n, -(2n ** 53n)]) assert.throws(() => credentialRequest(loadText(`fact(a('ana', ${value}))`), issuer).output(), /an issuer signs integers from/);
+  },
+
+  'single-use LS credentials share nothing that links two presentations'() {
+    const make = (count, seed) => credentialRequest(loadText(''), { '@type': 'GenerateKey', count, ...(seed && { seed }) }).output();
+    const keys = JSON.parse(make(3)), { holderKey, ...batch } = { ...issuer, holderKeys: keys.public };
+    const issue = (facts, more = {}) => credentialRequest(loadText(facts), { ...batch, ...more }).output();
+    const offices = [issue("fact(income('holder', 18000))\nfact(phone('holder', '09'))"), issue("fact(resident('holder', 'belgium'))", { issuer: 'city', seed: 'city' })];
+    const program = loadText("implied_by(eligible(P), [income(P, I), lt(I, 35000), resident(P, 'belgium')])\nquery(eligible('holder'))");
+    const { seed, ...unseeded } = holder, sent = [], trust = offices.map((text) => { const { issuer: name, key } = JSON.parse(text).credentials[0]; return { issuer: name, key }; });
+    const show = (nonce, documents = [JSON.stringify(keys), ...offices, ...sent], more = {}) =>
+      credentialRequest(program, { ...unseeded, nonce, neverReveal: ['income'], ...more }, documents.map((text) => [text, 'input.json'])).output();
+    for (const nonce of ['n1', 'n2', 'n3']) {
+      sent.push(show(nonce));
+      assert.equal(credentialRequest(program, { '@type': 'Verify', audience: 'desk', nonce, at, trust }).verify(sent.at(-1)).valid, true);
+    }
+    assert.deepEqual(sent.map((text) => JSON.parse(text).credentials.map((c) => c.holderKey)), keys.public.map((key) => [key, key]));
+    // Every string of 32 hexadecimal digits or more in two presentations: only the issuers' keys and the rules recur.
+    const marks = sent.map((text) => new Set(text.match(/[0-9a-f]{32,}/g))), known = new Set([...trust.map(({ key }) => key), JSON.parse(sent[0]).rules]);
+    for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) assert.deepEqual(new Set([...marks[i]].filter((mark) => marks[j].has(mark))), new Set([...marks[i]].filter((mark) => known.has(mark))));
+    assert.throws(() => show('n4'), /used all 3 keys of the batch/);
+    // A key without a current credential is passed over, and a single key serves once as well.
+    const late = JSON.parse(offices[0]);
+    late.credentials.shift();
+    assert.equal(JSON.parse(show('n5', [JSON.stringify(keys), JSON.stringify(late), JSON.stringify({ ...JSON.parse(offices[1]), credentials: JSON.parse(offices[1]).credentials.slice(1) })])).credentials[0].holderKey, keys.public[1]);
+    assert.throws(() => credentialRequest(rules, holder, [...credentials, [JSON.stringify(present()), 'sent.json']]).output(), /already used this key/);
+    // What would set a batch, or one of its credentials, apart.
+    assert.throws(() => issue("fact(income('ana', 1))"), /must call its subject 'holder'/);
+    assert.throws(() => issue("fact(income('holder', 1))", { validUntil: '2027-11-30T12:00:00Z' }), /valid for whole days/);
+    assert.throws(() => issue("fact(income('holder', 1))", { holderKeys: [keys.public[0], keys.public[0]] }), /different public keys/);
+    assert.throws(() => issue("fact(income('holder', 1))", { holderKeys: [] }), /1 to 100/);
+    assert.throws(() => issue("fact(income('holder', 1))", { holderKey: keys.public[0] }), /either holderKey or holderKeys/);
+    for (const count of [0, 101, 1.5, '2']) assert.throws(() => make(count), /count must be an integer from 1 to 100/);
+    const other = JSON.parse(make(1));
+    assert.throws(() => show('n6', [JSON.stringify(other), ...offices]), /bound to another holder key/);
+    assert.throws(() => show('n6', [JSON.stringify(keys), JSON.stringify(other), ...offices]), /needs one key/);
+    assert.throws(() => show('n6', [JSON.stringify({ ...keys, secret: keys.secret.toReversed() }), ...offices]), /does not belong to its secret key/);
+    assert.throws(() => show('n6', undefined, { seed: 'x' }), /a KeyBatch document or a seed, not both/);
+    // A seed makes the same batch every time.
+    assert.equal(make(2, 'demo'), make(2, 'demo'));
   },
 
   'LS issuers revoke credentials with signed lists that expire'() {

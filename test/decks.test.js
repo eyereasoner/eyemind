@@ -492,20 +492,26 @@ for (const entry of MANIFEST) {
   const jsonld = sourceFiles(entry).filter((file) => file.endsWith('.jsonld'));
   if (sourceFiles(entry).some((file) => /^[^/]+\.jsonld$/.test(file))) tests[`${name} deck quotes its program as written`] = () => {
     if (entry.output === 'json') {
-      // A disclosure deck also quotes the issuer and verifier programs.
-      const [issuer, holder, verifier] = blocks(deck(name), 'json').filter((block) => block.trim().startsWith('{'));
+      // A disclosure deck also quotes the programs that make its data, in the
+      // order of its files, and after the holder's program the verifier's.
+      const programs = blocks(deck(name), 'json').filter((block) => block.trim().startsWith('{')), data = sourceFiles(entry).slice(1);
+      const verifier = programs.pop(), holder = programs.pop();
       assert.deepEqual(JSON.parse(holder), JSON.parse(read(jsonld[0])));
-      const files = { 'issuer.jsonld': issuer, 'holder.jsonld': holder, 'city.jsonld': verifier };
+      assert.equal(programs.length, data.length);
+      const files = { 'holder.jsonld': holder, 'verifier.jsonld': verifier };
       const run = (args) => {
         const [code, output, error] = executeMemory({ files, args });
         assert.equal(code, 0, error || output);
         return output;
       };
-      files['credential.json'] = run('issuer.jsonld');
-      assert.equal(files['credential.json'], read(`data/${name}.json`));
-      files['presentation.json'] = run('holder.jsonld credential.json');
+      programs.forEach((program, i) => {
+        files['maker.jsonld'] = program;
+        files[`input-${i}.json`] = run('maker.jsonld');
+        assert.equal(files[`input-${i}.json`], read(data[i]));
+      });
+      files['presentation.json'] = run(`holder.jsonld ${data.map((_, i) => `input-${i}.json`).join(' ')}`);
       assert.equal(files['presentation.json'], read(`output/${name}.json`));
-      assert.equal(run('--check-proof presentation.json city.jsonld').trim(), blocks(deck(name), 'text')[0].trim());
+      assert.equal(run('--check-proof presentation.json verifier.jsonld').trim(), blocks(deck(name), 'text')[0].trim());
       return;
     }
     checkQuotes(name, deck(name), jsonld.map((file) => read(file)).join('\n'));

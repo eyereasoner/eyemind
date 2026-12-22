@@ -31,7 +31,9 @@ export function readManifest() {
     const stem = le ? entry.name.slice(0, -3) : entry.name;
     for (const file of sourceFiles(entry)) {
       const expected = `${stem}${extname(file)}`;
-      if (basename(file) !== expected && !(entry.stream_messages && shapeOption(entry, file))) {
+      // Selective disclosure takes a document from each party: NAME-ROLE.json.
+      const role = entry.output === 'json' && basename(file).startsWith(`${stem}-`) && /^data\/[a-z-]+\.json$/.test(file);
+      if (basename(file) !== expected && !role && !(entry.stream_messages && shapeOption(entry, file))) {
         throw new Error(`example ${entry.name}: ${file} must be named ${expected}`);
       }
     }

@@ -11,7 +11,8 @@
     "GenerateKey": {
       "@id": "ls:GenerateKey",
       "@context": {
-        "seed": "ls:seed"
+        "seed": "ls:seed",
+        "count": "ls:count"
       }
     },
     "Issue": {
@@ -21,7 +22,11 @@
         "seed": "ls:seed",
         "holderKey": "ls:holderKey",
         "validFrom": "ls:validFrom",
-        "validUntil": "ls:validUntil"
+        "validUntil": "ls:validUntil",
+        "holderKeys": {
+          "@id": "ls:holderKeys",
+          "@container": "@list"
+        }
       }
     },
     "Present": {

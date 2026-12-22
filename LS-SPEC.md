@@ -132,6 +132,7 @@ provides executable tests for a selection of those requirements.
   - [24.8 Verification](#248-verification)
   - [24.9 Revocation](#249-revocation)
   - [24.10 Threat model](#2410-threat-model)
+  - [24.11 Single-use credentials](#2411-single-use-credentials)
 - [Appendix A. Document Grammar](#appendix-a-document-grammar)
 - [Appendix B. Example](#appendix-b-example)
 - [Appendix C. JSON-LD Examples](#appendix-c-json-ld-examples)
@@ -3596,7 +3597,8 @@ It MUST NOT be accepted as an ordinary [LS proof](#10-proof-documents).
 arithmetic. Use demonstration data only. [Section 24.10](#2410-threat-model)
 states what the protocol protects and what it does not. The
 [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility)
-gives complete programs for all three roles.
+and the [tenancy example](https://eyereasoner.github.io/eyemind/examples/deck/private-rent)
+give complete programs for all roles.
 
 ### 24.1 Programs and roles
 
@@ -3606,14 +3608,14 @@ documents as additional inputs, identified by their `@type`.
 
 | Statement | Required fields | Optional fields | Other statements | JSON inputs | Result |
 | --- | --- | --- | --- | --- | --- |
-| `GenerateKey` | None | `seed` | None | None | `KeyPair` |
-| `Issue` | `issuer`, `holderKey`, `validFrom`, `validUntil` | `seed` | Ground facts about one subject | `KeyPair` | `Credential` |
-| `Present` | `and`, `audience`, `nonce` | `seed`, `at`, `neverUse`, `neverReveal` | Public facts and backward rules | `KeyPair`, any number of `Credential` | `Presentation` |
+| `GenerateKey` | None | `seed`, `count` | None | None | `KeyPair`, or with `count` a `KeyBatch` |
+| `Issue` | `issuer`, `holderKey` or `holderKeys`, `validFrom`, `validUntil` | `seed` | Ground facts about one subject | `KeyPair` | `Credential`, or with `holderKeys` a `CredentialBatch` |
+| `Present` | `and`, `audience`, `nonce` | `seed`, `at`, `neverUse`, `neverReveal` | Public facts and backward rules | `KeyPair` or `KeyBatch`, any number of `Credential`, `CredentialBatch` and earlier `Presentation` | `Presentation` |
 | `Verify` | `and`, `audience`, `nonce`, `trust` | `at` | Public facts and backward rules | Any number of `RevocationList` | Report on a `Presentation` |
 | `Revoke` | `issuer`, `validFrom`, `validUntil`, `credentials` | `seed` | None | `KeyPair` | `RevocationList` |
 
 The context scopes the fields to their statement type. The two policy
-lists use JSON-LD lists. The trust list is a
+lists and `holderKeys` use JSON-LD lists. The trust list is a
 [JSON-LD 1.1 JSON literal](https://www.w3.org/TR/json-ld11/#json-literals).
 A statement may also have a `comment`.
 
@@ -3630,14 +3632,17 @@ The optional `at` replaces the current time, to reproduce a presentation or
 to examine a kept one again. A verifier that decides now omits it.
 
 `Issue`, `Revoke` and a `Present` with credentials sign with one secret key.
-It comes from exactly one source, a `KeyPair` input or a `seed`. A seed is a
+It comes from exactly one source, a `KeyPair` input or a `seed`, or for
+`Present` a [`KeyBatch`](#2411-single-use-credentials) input. A seed is a
 nonempty string in the program, from which every key, salt and blinding
 follows. It makes a demonstration reproducible and MUST NOT protect real data.
 
 Each issuer fact MUST be a compound whose first argument is the same
 subject atom throughout the program. Public facts MUST be ground.
 A `BackwardRule` uses logical calls and the integer comparisons `lt`,
-`le`, `gt` and `ge` in its body. `Present` and `Verify` MUST each have one ground
+`le`, `gt` and `ge` in its body. An operand of a comparison is an integer, a
+variable, or a term `add(X, Y)`, `sub(X, Y)`, `mul(X, Y)` or `neg(X)` of
+operands. `Present` and `Verify` MUST each have one ground
 logical call as the sole item in `and`. It compiles to an LS query. Other primitives,
 controls, projections, graph patterns, forward rules and tabling are
 outside these statements. The unary functor `ls:commitment` is reserved for
@@ -3728,7 +3733,8 @@ reject the identity as a public key, and require a response scalar below `q`.
 A `KeyPair` document has the members `@type`, `public` and `secret`.
 `GenerateKey` draws the secret key from a cryptographic random generator.
 With a seed, the secret key is `D("ls/credential/key", seed)`. A reader MUST
-check that the public key belongs to the secret key.
+check that the public key belongs to the secret key. With `count`, the result
+is a [`KeyBatch`](#2411-single-use-credentials).
 
 ### 24.3 Issuing credentials
 
@@ -3737,7 +3743,10 @@ The issuer SHOULD first have the holder prove possession of its secret key, for
 example by a signature on a challenge. Draw a random `id` of 16 bytes, written
 as 32 lowercase hexadecimal digits. Process claims in document order. For claim
 index `i`, let `claim = T(term)`. For each **direct integer argument** at
-position `j`, in order, perform the following steps.
+position `j`, in order, perform the following steps. An issuer MUST refuse an
+integer below `-(2^53 - 1)` or above `2^53 - 1`. Verifiers rely on this range
+([Section 24.6](#246-integer-comparisons)), which holds the integers that JSON
+carries exactly.
 
 1. Draw a uniformly random scalar `r`.
 2. Replace the integer `v` in the committed form with the unary term
@@ -3747,8 +3756,9 @@ position `j`, in order, perform the following steps.
 
 Preserve every other argument, including nested integers. Let `form` be
 the resulting term text. The salt is 16 random bytes as 32 lowercase
-hexadecimal digits. Append `D("ls/credential/claim", salt, form)`
-to the ordered digest array.
+hexadecimal digits. Append `D("ls/credential/claim/int54", salt, form)`
+to the ordered digest array. The label states the range: every committed
+integer of the claim is a signed integer of 54 bits.
 
 With a seed, let `k` be the secret key and derive these values as follows,
 keeping the first 32 digits of each `D`.
@@ -3823,7 +3833,7 @@ use [canonical LS notation](#9-document-syntax-and-canonical-text).
 | `claims` | Views of the cited claims in first-use order |
 | `steps` | Rule applications in children-first order |
 | `root` | Reference to the final step or a single claim |
-| `comparisons` | One proof for each hidden comparison in derivation order |
+| `comparisons` | One [range proof](#247-range-proofs) for each hidden comparison in derivation order |
 | `signature` | Holder's signature, exactly when the presentation has credentials |
 
 The holder signs `J` of the whole presentation without its `signature`
@@ -3856,29 +3866,60 @@ For example, the eligibility presentation uses two claims and one step.
 
 ### 24.6 Integer comparisons
 
-A comparison object contains `op`, decimal string `bound`, encoded
-`commitment`, and two range proofs, `value` and `distance`. Normalize
-the hidden operand to the left, reversing the operator if needed. Let
-`v` be the hidden integer, `r` its blinding, `C = C(v,r)` and `b` the
-nonnegative public bound.
+A comparison may contain hidden integers, one or several, from one credential
+or several. It reduces to a sum of hidden integers with public coefficients,
+of which one range proof shows that it is not negative.
 
-| Condition | `op` | Distance | Blinding | Required distance commitment |
-| --- | --- | --- | --- | --- |
-| `v < b` | `lt` | `b − 1 − v` | `−r` | `(b − 1)G − C` |
-| `v ≤ b` | `le` | `b − v` | `−r` | `bG − C` |
-| `v > b` | `gt` | `v − b − 1` | `r` | `C − (b + 1)G` |
-| `v >= b` | `ge` | `v − b` | `r` | `C − bG` |
+Resolve the operands after matching the conditions of the rule. Reduce each to
+`k1 v1 + ... + km vm + c`, where the `v` are different committed integers and
+the coefficients `k` and the constant `c` are public integers:
 
-For `lt` and `le`, the bit width is the number of binary digits in
-`b + 1`. For `gt` and `ge`, it is 64. Both the value and distance MUST
-fit the unsigned width. The verifier accepts widths from 1 through 128.
-The issuer does not enforce these ranges when reading claims.
+- a clear integer is a constant, and a committed one has coefficient 1;
+- `add`, `sub` and `neg` add, subtract and negate these sums;
+- `mul` multiplies a sum by a constant. A product of two operands
+  that both contain hidden integers is an error, as is any other operand.
 
-Compute `ctx = D("ls/credential/context", audience, nonce, rules, holderKey, E(C))`. Append the literal
-suffix `/value` or `/distance` to this hex string for the corresponding
-range proof. The holder also writes the encoded distance commitment in
-`distance.expected`. The verifier computes it independently from the
-table and ignores this extra field.
+Two arguments are the same committed integer when their commitments are equal.
+Let `L` and `R` be the reduced operands, and drop terms with coefficient zero
+from the distance `d`.
+
+| Condition | Distance `d` |
+| --- | --- |
+| `lt`, `L < R` | `R − L − 1` |
+| `le`, `L ≤ R` | `R − L` |
+| `gt`, `L > R` | `L − R − 1` |
+| `ge`, `L >= R` | `L − R` |
+
+If no hidden integer remains in `d`, check that `d >= 0`. Otherwise it is an
+obligation. With `d = k1 v1 + ... + km vm + c` and `C_i` the commitment to
+`v_i`, compute
+
+```text
+B = k1 C_1 + ... + km C_m + cG          the commitment to d
+A = (2^53 − 1)(|k1| + ... + |km|)       the most the hidden integers can add
+```
+
+The comparison is an error when `A + |c| >= 2^128`, or when `A + c < 0`, as no
+hidden integers then satisfy it. The width `n` is the number of binary digits
+of `A + c`, and at least 1.
+
+The presentation has the range proof of [Section 24.7](#247-range-proofs) for
+`B`, width `n` and the context
+`D("ls/credential/context", audience, nonce, rules, holderKey, E(B))`. The
+holder computes the integer `d` and its blinding `k1 r1 + ... + km rm` modulo
+`q` from its openings. The verifier computes `B`, `n` and the context from the
+claims and its own rules, and MUST NOT take them from the proof.
+
+**Why this suffices (informative).** A range proof shows that `d` is a number
+from 0 up to `2^n − 1` modulo `q`. By the range every issuer guarantees, `d`
+lies between `−2^128` and `2^128`, and `2^n − 1` is below `2^128`. The order `q`
+exceeds `2^252`, so a negative `d` is never equal modulo `q` to a number the
+proof allows.
+
+A sum can count one claim twice. A rule that adds two wages with the
+conditions `wage(P, W1)` and `wage(P, W2)` holds for a holder who cites the same
+wage for both. Use a different predicate for each amount, or conditions that
+only different claims can match.
 
 ### 24.7 Range proofs
 
@@ -3930,22 +3971,23 @@ A verifier MUST perform these checks without running a search.
    Parse the form as a ground LS fact. Match its first argument to the
    credential subject. Check the predicate against the trust entry. If
    openings are present, recompute each commitment, replace it with its
-   opened integer and require that no commitment remains.
+   opened integer, which MUST lie in the range of
+   [Section 24.3](#243-issuing-credentials), and require that no commitment
+   remains.
 3. For each step, start with empty bindings for the indexed public
    clause. Require one reference per condition, in order. Match ordinary
    conditions by LS unification against cited claims or strictly earlier
    conclusions. Each comparison requires a `"compare"` reference.
-4. After the ordinary matches, resolve comparisons in body order. Check
-   clear integers directly. Record one proof obligation for a committed
-   integer and a clear bound. Reject any other operand combination.
+4. After the ordinary matches, reduce the comparisons in body order as in
+   [Section 24.6](#246-integer-comparisons). Check those without hidden
+   integers directly and record an obligation for each of the others.
    Require a ground head containing no commitment.
 5. The root MUST cite the last step, or a claim if there are no steps.
    Every claim must be used. Every nonfinal step must be cited by a later
    one. The root must contain no commitment and its canonical text MUST
    equal both the supplied conclusion and the verifier’s ground query.
-6. Match comparison proofs one for one in obligation order. Check the
-   operator, commitment, decimal bound, both widths and both commitments.
-   Verify both range proofs in their respective contexts.
+6. Match comparison proofs one for one in obligation order. Require the
+   computed commitment and width, and verify each range proof in its context.
 
 Any failed check precludes a checked verdict. The verifier establishes
 the cited derivation. It does not evaluate the holder’s policy or search
@@ -3959,7 +4001,7 @@ Verifiable Credential or Verifiable Presentation. Selective disclosure
 in [SD-JWT](https://www.rfc-editor.org/rfc/rfc9901.html) or
 [Data Integrity BBS](https://www.w3.org/TR/vc-di-bbs/) can convey an
 issuer’s signed assertion that a threshold is met. LS additionally
-checks a comparison chosen by a rule against a committed integer.
+checks comparisons that a rule makes on sums of committed integers.
 These proof formats are not interchangeable.
 
 [AnonCreds](https://anoncreds.github.io/anoncreds-spec/) also supports
@@ -4011,9 +4053,10 @@ revocation lists by an authentic route.
 | Threat | Protection |
 | --- | --- |
 | The holder invents or alters a claim | The issuer's signature covers a digest of each claim's committed form |
-| The holder proves a false comparison | Commitments are binding, and the range proofs bound the value and its distance to the bound |
+| The holder proves a false comparison | Commitments are binding, the issuer bounds each integer, and a range proof shows that the distance is not negative |
 | The holder misapplies or invents a rule | The verifier replays each step against its own rules |
 | Somebody presents a stolen credential | Only the secret key of `holderKey` can sign the presentation |
+| Verifiers compare presentations to follow a holder | With [single-use credentials](#2411-single-use-credentials), no key, identifier, digest, commitment or signature recurs |
 | Two holders pool their credentials | All credentials of a presentation carry one `holderKey` |
 | A presentation is replayed, to the same verifier or another | The holder signs the audience and the nonce, which the verifier accepts once |
 | Evidence is moved into another presentation | The holder signs the whole presentation, and range proofs are bound to its audience, nonce, rules and holder key |
@@ -4028,8 +4071,12 @@ revocation lists by an authentic route.
 - **Side channels.** Arithmetic takes time that depends on secret values.
   An attacker who can measure it closely may learn keys or hidden integers.
 - **Linkability.** The credential's `id`, signature and digests and the
-  `holderKey` are the same in every presentation. Verifiers and issuers can
-  recognize a holder by them.
+  `holderKey` are the same in every presentation of one credential. Verifiers
+  can recognize a holder by them. [Single-use credentials](#2411-single-use-credentials)
+  prevent this among verifiers. An issuer that compares notes with a verifier
+  still recognizes its own credentials.
+- **Left-out claims.** A holder chooses which claims to cite. The absence of
+  a claim proves nothing, so a rule about a maximum needs a claim that states a total.
 - **What is shown.** A presentation shows the issuer, the subject's name,
   the number of claims in each credential, the rules used, their bounds and every
   argument that is not a direct integer. Repeated questions with different
@@ -4039,7 +4086,8 @@ revocation lists by an authentic route.
   their behalf. The protocol proves possession of a key, not who is present.
 - **Forwarding.** A verifier can show a signed presentation to others, who
   can check it too.
-- **Dishonest issuers.** An issuer can sign false claims, bind them to the wrong
+- **Dishonest issuers.** An issuer can sign false claims, commit to integers
+  outside the range, bind claims to the wrong
   key or leave a credential off its list. It knows every value it signs.
 - **Endpoints.** Lost keys, stolen devices and unencrypted transport are for
   the application. Send credentials and key pairs over confidential channels
@@ -4049,6 +4097,50 @@ revocation lists by an authentic route.
 
 An implementation MUST NOT describe a checked presentation as establishing
 more than this section claims.
+
+### 24.11 Single-use credentials
+
+A credential shown twice is recognized by its key, identifier, digests and
+signature. A holder who does not want verifiers to link presentations asks each
+issuer for a batch of credentials that say the same, each for another key, and
+shows each key once.
+
+`GenerateKey` with `count`, an integer from 1 to 100, makes a `KeyBatch`. Its
+members are `@type` and the arrays `public` and `secret`, which hold the public
+and the secret keys in the same order. With a seed, the secret key at index
+`i` is `D("ls/credential/key", seed, i)`. The holder sends the `public` array to
+each issuer and keeps the document.
+
+`Issue` takes either `holderKey` or `holderKeys`, an array of 1 to 100
+different public keys. The latter gives a `CredentialBatch` with the members
+`@type` and `credentials`. It holds one credential for each key in the given order, each
+issued as in [Section 24.3](#243-issuing-credentials) with its own identifier,
+salts and blindings. The credentials of a batch MUST NOT tell more
+than the claims do:
+
+- the subject of every fact MUST be the atom `holder`;
+- `validFrom` MUST be at `T00:00:00Z` and `validUntil` at `T23:59:59Z`.
+
+An issuer SHOULD give the same period to everybody it issues to in the same week
+or month, and the same predicates in the same order, since an unusual period
+or number of claims also sets a holder apart.
+
+`Present` takes a `KeyBatch` in place of a `KeyPair`, credentials for its
+keys, and the presentations that the holder made before. It MUST NOT use a key
+that is the `holderKey` of a credential in one of those presentations. It
+uses the first other key, in the order of the batch, for which a supplied
+credential is current. The credentials bound to that key take part, from every issuer.
+If no key is left, report an error. A holder MUST supply every
+earlier presentation made with the batch, including those it is not sure
+that a verifier received. A new attempt with the same key links the two.
+
+A verifier treats these credentials as any others. The question names the
+subject `holder`, and the signature shows that whoever asks holds the key.
+
+**What still links presentations.** The issuer knows which keys it signed
+together. Revoking a batch puts its identifiers on a list at the same
+time, which tells verifiers that saw them that they may belong together. The
+values a holder reveals, its network address, and the time of its requests can also give it away.
 
 ## Appendix A. Document Grammar
 

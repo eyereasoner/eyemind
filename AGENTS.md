@@ -97,7 +97,8 @@ instead.
     whose threat model says what they protect. An issuer program signs claims about a holder, bound to the
     holder's key and a period, their integers as Pedersen commitments; a holder's program considers
     up to 64 proofs to depth 32, refuses those its policy forbids, and presents the one with
-    the fewest cited claims plus hidden comparisons, signed for one audience and nonce; a verifier's document checks a presentation with `--check-proof`, without
+    the fewest cited claims plus hidden comparisons, signed for one audience and nonce; a hidden comparison is on a sum of hidden integers with public
+    coefficients, and shows with one range proof that it is not negative; batches of keys and credentials that serve once keep verifiers from linking presentations; a verifier's document checks a presentation with `--check-proof`, without
     searching. `credential-crypto.js` is its cryptography over edwards25519: Ed25519 signatures, salted
     claim digests, commitments and zero-knowledge range proofs, unaudited; a `seed` makes it deterministic for demonstrations.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
@@ -191,8 +192,10 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`; it
-  saves only its presentation, `output/private-eligibility.json`.
+  A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
+  several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it
+  saves only its presentation, `output/private-eligibility.json`. Its deck quotes the programs that make the documents, in the
+  order of the manifest, then the holder's program and the verifier's.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
