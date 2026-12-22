@@ -280,15 +280,8 @@ field. eyemind reads a subset of it without the features that change facts
 or depend on side effects.
 
 The **languages of the Web of data** serve organizations that publish and
-combine information. The World Wide Web Consortium (W3C) has developed RDF,
-a standard way to express facts so that data from different sources can be
-joined, together with languages for querying, checking and enriching such
-data. In 2001 Tim Berners-Lee and colleagues called this vision the Semantic
-Web. eyemind reads and writes RDF in its common formats, answers queries in
-SPARQL, checks data against descriptions written in SHACL, and applies rules
-in Notation3 and other notations. It can also draw the conclusions implied
-by widely used vocabularies, for example that every researcher is an
-employee, or that 36 kilometres per hour is 10 metres per second.
+combine information. They are many, and each has its own purpose, so the
+next section is devoted to them.
 
 The translation is hidden from the author but open to inspection. Anyone can
 ask eyemind to show the Logic Script that a document became.
@@ -299,7 +292,112 @@ other applications, and in an ordinary web browser. The
 [playground](https://eyereasoner.github.io/eyemind/playground/) does its
 reasoning on the visitor's own computer, with nothing to install.
 
-## 7. Where checkable reasoning helps
+## 7. Reasoning on the Web of data
+
+### Facts with global names
+
+The Web connects documents. Its inventor, Tim Berners-Lee, also wanted it to
+connect facts, and in 2001 he and his colleagues described this vision as
+the Semantic Web. Its foundation is RDF, a standard of the World Wide Web
+Consortium (W3C) [9]. In RDF every fact is a short sentence with a subject,
+a property and an object, such as "Ada is a member of the library". The
+things in the sentence are named by Web addresses. Two organizations that
+use the same address for Ada are talking about the same Ada, so their data
+can be joined without first redesigning their databases.
+
+RDF is an abstract model and can be written down in several ways. Some
+formats are pleasant for people to read (Turtle, TriG). Others are simple
+for machines to process line by line (N-Triples, N-Quads), fit in with
+common Web and office technology (JSON-LD, YAML-LD, RDF/XML), or are compact
+for transmission (CBOR-LD, Jelly). eyemind reads and writes all of these.
+An organization can keep the format it has, and a file in one format can be
+converted to another. Facts can also be grouped into named collections, so
+that a rule can take into account which source said what.
+
+Around RDF the W3C community has developed languages for different tasks:
+stating rules, asking questions, describing vocabularies and checking data.
+They are usually supported by separate tools. eyemind translates them to the
+same core as its other languages, so they share one reasoner and one kind
+of proof.
+
+### Rules: Notation3 and SPARQL RL
+
+Notation3, often called N3, extends the readable Turtle format with rules
+[10]. This complete document states a fact and a rule:
+
+```text
+@prefix : <https://example.org/> .
+
+:ada :memberOf :library .
+{ ?person :memberOf :library } => { ?person :mayBorrow :books } .
+```
+
+The braces enclose patterns, the words with question marks stand for anyone
+or anything, and the arrow means "implies". eyemind concludes that Ada may
+borrow books, and can prove it. N3 can also talk *about* statements without
+endorsing them. "The report claims that the bridge is safe" is then a fact
+about the report, and it does not make the bridge safe. This distinction is
+essential when information from many sources is combined.
+
+SPARQL RL, a newer W3C draft, writes rules in the style of the SPARQL query
+language. It will feel familiar to people who already query RDF data.
+
+### Questions: SPARQL
+
+SPARQL is to RDF what SQL is to databases [11]. A query describes a pattern,
+such as "people who know Rust, with their manager if one is recorded, but
+not those on leave", and the answer is a table. With eyemind that table can
+come with a checked proof. A figure in a report can then be traced back to the
+records behind it, and the absence of a row can be examined as well as its
+presence. eyemind also carries out SPARQL updates, which change a dataset.
+Those have no proof, because they alter data and draw no conclusions.
+
+### Shared vocabularies: OWL, SKOS and QUDT
+
+Data often comes with a vocabulary that says more than the data itself. If
+the vocabulary states that every researcher is an employee, then a list of
+researchers is also a list of employees, although no record says so. eyemind
+can draw such conclusions for three families of vocabulary.
+
+- **OWL 2 RL** describes classes and properties and how they relate. It can
+  also expose contradictions, for example when one individual belongs to two
+  classes that are declared to have no members in common.
+- **SKOS** describes thesauri and classification schemes, as used in
+  libraries and statistics. Someone who searches for "active travel" can
+  also find what was filed under the narrower term "cycling".
+- **QUDT** describes quantities and units, so that 36 kilometres per hour and
+  10 metres per second are recognized as the same speed. A unit without a
+  usable conversion is reported and never guessed.
+
+These conclusions are drawn only when the user asks for them. Loading a
+vocabulary does not by itself change the outcome.
+
+### Quality: SHACL
+
+SHACL describes what good data looks like [12]. Every person has exactly one
+name; an end date does not precede a start date. eyemind compares data with
+such descriptions, called shapes, and writes a standard report that names
+each record with a problem and the requirement it violates. Vocabulary
+reasoning can run first. In that way a requirement for employees is also
+applied to somebody who was only listed as a researcher.
+
+### Working together, and keeping to the standards
+
+Because everything meets in one core, the languages can be combined. A
+SPARQL query can be asked of the conclusions of an OWL vocabulary. Logical
+English rules can read RDF data, by linking a sentence such as "a loan is due
+on a date" to a property on the Web. Someone who has never seen RDF can then
+write and review rules about data published in it.
+
+Support for a standard is only useful if it means the same as everybody
+else's. For these languages the public test collections decide what is
+correct, as Section 9 explains. In the recorded run for version 1.0.42,
+eyemind passed every applicable case for RDF, SPARQL queries and updates,
+SPARQL RL, SHACL and Notation3. Several of the standards involved,
+among them SPARQL 1.2 and SHACL 1.2, are still being developed at the W3C,
+so details may change and eyemind will have to follow.
+
+## 8. Where checkable reasoning helps
 
 ### Regulations and public services
 
@@ -316,7 +414,7 @@ the file was not rejected.
 
 Organizations that share data attach conditions: for research only, not for
 marketing, credit the source. The Open Digital Rights Language, a W3C
-standard, expresses such policies [9]. eyemind can evaluate requests against
+standard, expresses such policies [13]. eyemind can evaluate requests against
 them and reports whether each one is allowed, prohibited, not covered by any
 policy, or undetermined. The last category is worth having. A request that
 still lacks evidence of a required duty has not been refused, and the report
@@ -338,7 +436,7 @@ A model proposes facts and rules drawn from a document. People review them.
 eyemind derives the answers, and the checker verifies the proof. The model,
 or eyemind itself, then explains the checked result in plain words.
 Researchers have argued for joining learning and reasoning in this spirit
-under the name *neurosymbolic AI* [10].
+under the name *neurosymbolic AI* [14].
 
 The human review cannot be skipped. If a model misreads the regulation and
 proposes a wrong rule, eyemind will faithfully prove a wrong answer. The
@@ -358,13 +456,13 @@ below the limit. The city checks the signature, the rule and the comparison
 without ever seeing the number. The underlying technique, the
 *zero-knowledge proof*, dates from the 1980s, and the roles of issuer, holder
 and verifier match those of the W3C standard for verifiable credentials
-[11].
+[15].
 
 This part of eyemind is for demonstration only. An independent expert has
 not audited the cryptography, and it should not be used with real personal
 data.
 
-## 8. Why believe the checker?
+## 9. Why believe the checker?
 
 A sceptical reader will ask the obvious question: who checks the checker?
 No single answer is enough, so eyemind relies on several.
@@ -402,7 +500,7 @@ errors. The checker is itself a program, and it has not been formally
 verified. What the approach offers is a smaller and better-defined thing to
 trust, open to scrutiny and to replacement by an independent implementation.
 
-## 9. What a proof does not say
+## 10. What a proof does not say
 
 A tool for trustworthy reasoning should be clear about its own boundaries.
 
@@ -435,7 +533,7 @@ documents themselves.
 declines to certify what the format cannot establish. Operations that change
 data, as opposed to drawing conclusions from it, have no proof either.
 
-## 10. Conclusion
+## 11. Conclusion
 
 We are used to judging an automated answer by the reputation of the system
 that gave it. That habit is fragile. Systems change, and reputations say
@@ -471,6 +569,10 @@ and the source code [on GitHub](https://github.com/eyereasoner/eyemind).
 6. N. G. de Bruijn. [*The AUTOMATH Mathematics Checking Project*](https://pure.tue.nl/ws/portalfiles/portal/4304253/696505.pdf).
 7. G. Necula and P. Lee. [*Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking). 1996.
 8. K. Clark. [*Negation as Failure*](https://www.krichardson.me/files/naf.pdf). 1978.
-9. W3C. [*ODRL Information Model 2.2*](https://www.w3.org/TR/odrl-model/). 2018.
-10. A. d'Avila Garcez and L. Lamb. [*Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876). 2020.
-11. W3C. [*Verifiable Credentials Data Model v2.0*](https://www.w3.org/TR/vc-data-model-2.0/). 2025.
+9. W3C. [*RDF 1.1 Concepts and Abstract Syntax*](https://www.w3.org/TR/rdf11-concepts/). 2014.
+10. W3C Notation3 Community Group. [*Notation3 Language*](https://w3c-cg.github.io/N3/spec/).
+11. W3C. [*SPARQL 1.1 Overview*](https://www.w3.org/TR/sparql11-overview/). 2013.
+12. W3C. [*Shapes Constraint Language (SHACL)*](https://www.w3.org/TR/shacl/). 2017.
+13. W3C. [*ODRL Information Model 2.2*](https://www.w3.org/TR/odrl-model/). 2018.
+14. A. d'Avila Garcez and L. Lamb. [*Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876). 2020.
+15. W3C. [*Verifiable Credentials Data Model v2.0*](https://www.w3.org/TR/vc-data-model-2.0/). 2025.
