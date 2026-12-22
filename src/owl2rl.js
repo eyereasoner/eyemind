@@ -2,6 +2,9 @@
 // Rule names follow W3C OWL 2 RL/RDF tables 4–9:
 // https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs
 // The common graph and output clauses are supplied by rdf-logic.js.
+import { Struct } from './terms.js';
+import { OWL as OWL_NS, XSD } from './namespaces.js';
+import { write } from './writer.js';
 
 const COMMON = String.raw`
 const r = (name) => iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#' + name);
@@ -182,3 +185,33 @@ implies([t(C, o('maxQualifiedCardinality'), N), ent_cardinality(N, K), t(C, o('o
 `;
 
 export const owl2rlRules = COMMON + RDFS + OWL + ADDITIONS;
+
+// The OWL terms that constrain or define something and that no rule above
+// reads, since the profile leaves them out: properties, and the empty
+// properties, which also matter as the object of a triple.
+const UNREAD = new Set(['cardinality', 'minCardinality', 'qualifiedCardinality', 'minQualifiedCardinality', 'hasSelf', 'disjointUnionOf',
+  'onProperties', 'onDatatype', 'withRestrictions', 'datatypeComplementOf']);
+const EMPTY_PROPERTIES = new Set(['bottomObjectProperty', 'bottomDataProperty']);
+const MAXIMA = new Set(['maxCardinality', 'maxQualifiedCardinality']);
+const owlName = (term) => (term instanceof Struct && term.name === 'iri' && term.args[0].startsWith(OWL_NS) ? term.args[0].slice(OWL_NS.length) : null);
+
+// Whether ent_cardinality reads this value as 0 or 1.
+const zeroOrOne = (term) => term === 0n || term === 1n || (term instanceof Struct && term.name === 'literal' &&
+  term.args[1]?.name === 'datatype' && term.args[1].args[0] === `${XSD}nonNegativeInteger` && /^[ \t\r\n]*(?:[+-]?0+|\+?0*1)[ \t\r\n]*$/.test(term.args[0]));
+
+// A warning for each of these terms the data uses, so that nobody takes a
+// constraint to be in force that is not.
+export function owl2rlWarnings(quads) {
+  const found = new Set();
+  for (const [, predicate, object] of quads) {
+    const name = owlName(predicate), value = owlName(object);
+    if (UNREAD.has(name) || EMPTY_PROPERTIES.has(name)) found.add(`owl:${name}`);
+    else if (MAXIMA.has(name) && !zeroOrOne(object)) {
+      const literal = object instanceof Struct && object.name === 'literal' ? JSON.stringify(object.args[0]) : write(object);
+      const datatype = object instanceof Struct && object.name === 'literal' && object.args[1]?.name === 'datatype' ? `^^${object.args[1].args[0].replace(XSD, 'xsd:')}` : '';
+      found.add(`owl:${name} with the value ${literal}${datatype}`);
+    }
+    if (EMPTY_PROPERTIES.has(value)) found.add(`owl:${value}`);
+  }
+  return [...found].map((term) => `--owl2rl has no rule for ${term}, so its meaning is not applied`);
+}

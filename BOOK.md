@@ -2599,6 +2599,21 @@ ending in `'false'`, and `--proof` writes their proof. In a message stream
 a contradiction stops processing at that message. Output contracts
 retain the rules needed to detect contradictions.
 
+The profile leaves out some OWL terms, so no rule reads them. When the
+data uses one, a warning on standard error names it, and the run goes on
+without its meaning:
+
+- `owl:cardinality`, `owl:minCardinality`, `owl:qualifiedCardinality` and
+  `owl:minQualifiedCardinality`;
+- `owl:maxCardinality` and `owl:maxQualifiedCardinality` with a value other
+  than 0 or 1;
+- `owl:hasSelf`, `owl:disjointUnionOf`, `owl:onProperties`,
+  `owl:onDatatype`, `owl:withRestrictions` and `owl:datatypeComplementOf`;
+- `owl:bottomObjectProperty` and `owl:bottomDataProperty`.
+
+To check such constraints on the data as given, state them in SHACL.
+`owl:imports` loads nothing: give the imported ontologies as inputs too.
+
 eyemind passes all 273 cases of the
 [MobiBench](https://github.com/william-vw/mobibench) OWL 2
 RL suite.

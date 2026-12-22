@@ -264,8 +264,20 @@ function runMessageStream(parsed, argv, shapes, io) {
   // The logic profiles close the other inputs once and reason over each
   // message with rules specialized to its shape (rdf-logic.js).
   let reasoner = null;
+  // Each warning is given once, for the background or the first message it is about.
+  const warned = new Set();
+  const warn = (quads) => {
+    for (const warning of reasoner.warningsOf(quads)) {
+      if (!warned.has(warning)) stderr(`eyemind: warning: ${warning}\n`);
+      warned.add(warning);
+    }
+  };
   const infer = (inputs, message) => {
-    reasoner ??= loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, tabling, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
+    if (!reasoner) {
+      reasoner = loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, tabling, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
+      warn(reasoner.background);
+    }
+    warn(message.quads);
     const result = reasoner.infer(message.quads, { ...COMPILED_LIMITS, ...options });
     messageNumber++;
     if (printProgram) {

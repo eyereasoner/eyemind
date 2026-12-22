@@ -1,5 +1,9 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { checkProof, loadText, run } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
+import { owl2rlRules, owl2rlWarnings } from '../src/owl2rl.js';
 import { parseRdf } from '../src/rdf.js';
 import { write } from '../src/writer.js';
 import { assert, cli } from './helpers.js';
@@ -148,6 +152,69 @@ export const tests = {
     assert.match(cli(['--owl2rl', 'test/programs/socrates.jsonld']).stderr, /an output contract states only queries/);
     assert.match(cli(['--owl2rl', 'examples/socrates-n3.n3']).stderr, /takes RDF inputs/);
     assert.match(cli(['--owl2rl', '--stream-messages'], data).stderr, /needs an RDF Message Log/);
+  },
+
+  'OWL 2 RL: a term without a rule is named in a warning, and changes no result'() {
+    const n = (value) => `"${value}"^^xsd:nonNegativeInteger`;
+    const about = (data) => cli(['--owl2rl'], `${PREFIX}${data}`);
+    const warning = (term) => `eyemind: warning: --owl2rl has no rule for ${term}, so its meaning is not applied\n`;
+    // Issue 7: the exact cardinality is not applied, the maximum is.
+    const exact = about(`:C owl:onProperty :p; owl:cardinality ${n(0)}. :x a :C; :p :y.`);
+    assert.equal(exact.code, 0);
+    assert.equal(exact.stderr, warning('owl:cardinality'));
+    const max = about(`:C owl:onProperty :p; owl:maxCardinality ${n(0)}. :x a :C; :p :y.`);
+    assert.equal(max.code, 65);
+    assert.doesNotMatch(max.stderr, /warning/);
+    for (const name of ['minCardinality', 'qualifiedCardinality', 'minQualifiedCardinality', 'hasSelf', 'disjointUnionOf',
+      'onProperties', 'onDatatype', 'withRestrictions', 'datatypeComplementOf']) assert.equal(about(`:C owl:${name} :D. :E owl:${name} :D.`).stderr, warning(`owl:${name}`));
+    assert.equal(about(':p rdfs:subPropertyOf owl:bottomObjectProperty.').stderr, warning('owl:bottomObjectProperty'));
+    for (const name of ['maxCardinality', 'maxQualifiedCardinality']) {
+      assert.equal(about(`:C owl:${name} ${n(2)}. :D owl:${name} ${n(2)}.`).stderr, warning(`owl:${name} with the value "2"^^xsd:nonNegativeInteger`));
+      // The values the rules read as 0 and 1, and one they do not.
+      for (const value of [n(0), n(1), n('+01'), n('-0'), '0', '1']) {
+        assert.equal(about(`:C owl:${name} ${value}.`).stderr, '', value);
+        const read = conclusions(`:C owl:maxCardinality ${value}; owl:onProperty :p. :x a :C.${/1/.test(value) ? ' :x :p :y, :z.' : ''}`);
+        if (/1/.test(value)) assert.ok(read.some(([s, p, o]) => s.args?.[0]?.endsWith('/y') && p.args[0].endsWith('#sameAs') && o.args?.[0]?.endsWith('/z')), value);
+        else contradiction(`:C owl:maxCardinality ${value}; owl:onProperty :p. :x a :C; :p :y.`);
+      }
+      assert.match(about(`:C owl:${name} "1"^^xsd:int.`).stderr, /with the value "1"\^\^xsd:int/);
+    }
+    // Describing a term is not using it, and the switch decides.
+    assert.equal(about('owl:cardinality rdfs:label "cardinality".').stderr, '');
+    assert.equal(cli(['--skos'], `${PREFIX}:C owl:cardinality ${n(0)}.`).stderr, '');
+  },
+
+  'OWL 2 RL: every OWL property that states something has a rule or a warning'() {
+    // The properties of the OWL 2 RDF-Based Semantics, Tables 3.3 and 3.4.
+    const properties = `allValuesFrom annotatedProperty annotatedSource annotatedTarget assertionProperty backwardCompatibleWith bottomDataProperty
+      bottomObjectProperty cardinality complementOf datatypeComplementOf deprecated differentFrom disjointUnionOf disjointWith distinctMembers
+      equivalentClass equivalentProperty hasKey hasSelf hasValue imports incompatibleWith intersectionOf inverseOf maxCardinality
+      maxQualifiedCardinality members minCardinality minQualifiedCardinality onClass onDataRange onDatatype oneOf onProperties onProperty
+      priorVersion propertyChainAxiom propertyDisjointWith qualifiedCardinality sameAs someValuesFrom sourceIndividual targetIndividual
+      targetValue topDataProperty topObjectProperty unionOf versionInfo versionIRI withRestrictions`.split(/\s+/);
+    // Annotations, headers and the properties that relate everything constrain nothing.
+    const silent = ['annotatedProperty', 'annotatedSource', 'annotatedTarget', 'imports', 'versionIRI', 'topDataProperty', 'topObjectProperty'];
+    const [x] = parseRdf(`${PREFIX}:x :y :z.`).quads[0];
+    for (const name of properties) {
+      const [[, predicate]] = parseRdf(`${PREFIX}:x owl:${name} :z.`).quads;
+      const warned = !/^max/.test(name) && owl2rlWarnings([[x, predicate, x]]).length === 1;
+      assert.equal(owl2rlRules.includes(`'${name}'`), !warned && !silent.includes(name), name);
+    }
+  },
+
+  'OWL 2 RL: a query and a message stream warn too, a stream once for each term'() {
+    const directory = mkdtempSync(join(tmpdir(), 'eyemind-owl-'));
+    const write = (name, text) => { writeFileSync(join(directory, name), text); return join(directory, name); };
+    try {
+      const schema = write('schema.ttl', `${PREFIX}:C owl:hasSelf true.`), query = write('query.rq', 'ASK { ?s ?p ?o }');
+      assert.match(cli(['--owl2rl', query, schema]).stderr, /^eyemind: warning: --owl2rl has no rule for owl:hasSelf,[^\n]*\n$/);
+      const log = write('log.ttl', `${PREFIX}VERSION "1.2-messages"\n:a owl:cardinality 1; owl:hasSelf true.\nMESSAGE\n:b owl:cardinality 1.\n`);
+      const streamed = cli(['--owl2rl', '--stream-messages', schema, log]);
+      assert.equal(streamed.code, 0, streamed.stderr);
+      assert.deepEqual(streamed.stderr.match(/owl:\w+/g), ['owl:hasSelf', 'owl:cardinality']);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   },
 
   'OWL 2 RL: compiled JavaScript is standalone, --all includes input and proofs reject missing claims'() {

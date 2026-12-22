@@ -43,6 +43,7 @@ import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
+import { owl2rlWarnings } from './owl2rl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe } from './le.js';
 import { writeLe } from './le-answers.js';
@@ -193,6 +194,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   }
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
   const switches = profiles.map((p) => '--' + p).join(' ');
+  const warnOwl = (quads) => { if (owl2rl) for (const warning of owl2rlWarnings(quads)) io?.stderr?.(`eyemind: warning: ${warning}\n`); };
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const loadDocument = documentLoader(io);
   // Read alternate serializations of a Logic Script program as JSON-LD.
@@ -387,6 +389,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       // included, with the function library stated once.
       const compiled = compileSparql(text, { base: baseOf(name), filename: name, context: srlContext, facts: false, service: endpointOf(io) });
       if (compiled.query.dataset.length) throw new EyemindError(`FROM and FROM NAMED name the dataset of a query; ${switches} reason over the RDF inputs`);
+      warnOwl(data);
       const logic = compileRdfLogic({ quads: data, prefixes }, { profiles, source: inputs.map(([, n]) => n).join(', '), context: compiled.context ?? srlContext, stream: true, library: compiled.library });
       const rules = logic.text.includes('implied_by(srl_execution(') ? compiled.rules.split('\n').filter((line) => !line.startsWith('implied_by(srl_execution(')).join('\n') : compiled.rules;
       const program = `${logic.text}\n// The SPARQL query ${name}.\n${rules}\n`;
@@ -422,7 +425,9 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       const closed = read.every((r) => r.allowed);
       graph.expected = { patterns: read.flatMap((r) => r.patterns), allowed: closed ? new Set(read.flatMap((r) => [...r.allowed])) : null };
     }
-    if (messages) return messageReasoner(graph, { profiles, source, limits });
+    // The command line warns about the background and each message in turn.
+    if (messages) return Object.assign(messageReasoner(graph, { profiles, source, limits }), { warningsOf: owl2rl ? owl2rlWarnings : () => [], background: graph.quads });
+    warnOwl(graph.quads);
     return compileRdfLogic(graph, { profiles, source, context: srlContext, odrl });
   }
   if (odrl) {
