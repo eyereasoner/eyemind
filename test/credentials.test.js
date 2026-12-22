@@ -131,8 +131,6 @@ query(ok('ana'))`;
     assert.ok(quads.some(([, p]) => p.args[0].endsWith('#neverReveal')));
     assert.ok(quads.some(([, , o]) => o.args?.[0]?.endsWith?.('#Present')));
     assert.ok(!quads.some(([, , o]) => o.args?.[0] === 'Kerkstraat 1'));
-    const legacy = { ...JSON.parse(text), veil: { role: 'holder' } };
-    assert.throws(() => loadInputs([[JSON.stringify(legacy), 'old.jsonld']]), /use an Issue, Present or Verify/);
   },
 
   'LS accepts credential requests in files and via standard input'() {

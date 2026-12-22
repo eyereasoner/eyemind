@@ -723,9 +723,7 @@ function indexDataset(quads, error) {
 }
 
 export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
-  const document = programJson(text);
-  if (document?.veil !== undefined) throw new EyemindError(`${filename}: use an Issue, Present or Verify statement for signed facts`);
-  const inexact = inexactInteger(document ?? null);
+  const inexact = inexactInteger(programJson(text) ?? null);
   if (inexact !== null) {
     throw new EyemindError(`${filename}: the JSON number ${BigInt(inexact)} is an integer beyond 2^53, where JSON numbers are not exact; ` +
       `write it as {"@value": "...", "@type": "xsd:integer"}`);
@@ -1084,7 +1082,6 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     ? heads.sort(byText) : heads;
 
   const [program] = programs, statements = [];
-  if (values(program, `${LS_JSONLD}veil`).length) error('use an Issue, Present or Verify statement for signed facts');
   const requires = values(program, `${LS_JSONLD}requires`);
   if (!requires.every(isIri)) error('ls:requires needs a program IRI');
   for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {
