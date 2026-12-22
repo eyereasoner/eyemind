@@ -305,7 +305,8 @@ instead.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book
   and the stake in the ground for what eyemind does now: every capability
   has its place in it. Parts I–IV are short chapters, each ending with a
-  `### Historical background` that tells the history with checked sources,
+  `### Technical background` that explains in plain prose how the technology works
+  inside, and a `### Historical background` that tells the history with checked sources,
   and Part V is the reference (command line, library, RDF formats, profiles
   and ODRL in detail, troubleshooting, testing and releasing). A change that
   adds or alters a capability updates the book with it. Keep it concise and a pleasure to
