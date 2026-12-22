@@ -1391,7 +1391,7 @@ conclusions back in any of them. Data is only ever read, never run.
 
 <p aria-hidden="true"><em>Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.</em></p>
 
-[Notation3](https://w3c.github.io/N3/spec/) (N3) extends Turtle with
+[Notation3](https://w3c-cg.github.io/N3/spec/) (N3) extends Turtle with
 rules. A graph between braces is a *formula*, and `=>` says that the
 second formula follows from the first:
 
