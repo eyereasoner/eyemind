@@ -7,19 +7,19 @@ de doeltaal is: prolog.
 de sjablonen zijn:
     *een voorwerp* is een auto.
     *een voorwerp* heeft de eigenschap *een eigenschap*.
-    *een voorwerp* heeft de eigenschap *een eigenschap* undefined *een eigenschap*.
+    *een voorwerp* heeft de eigenschap *een eigenschap* of *een eigenschap*.
     *een eigenschap* impliceert *een eigenschap*.
-    *een eigenschap* impliceert *een eigenschap* undefined *een eigenschap*.
+    *een eigenschap* impliceert *een eigenschap* of *een eigenschap*.
     *een voorwerp* sluit de eigenschap *een eigenschap* uit.
     *een voorwerp* is leuk.
 
 de kennisbank bevat:
     de Kever is een auto.
-    groen impliceert leuk undefined aardig.
+    groen impliceert leuk of aardig.
     aardig impliceert mooi.
     blauw impliceert mooi.
 
-    een voorwerp X heeft de eigenschap groen undefined blauw
+    een voorwerp X heeft de eigenschap groen of blauw
         als X een auto is.
 
     een voorwerp X sluit de eigenschap mooi uit
@@ -30,16 +30,16 @@ de kennisbank bevat:
         en X de eigenschap Z uit sluit.
 
     een voorwerp X heeft de eigenschap een eigenschap Y
-        als X de eigenschap Y undefined een eigenschap Z heeft
+        als X de eigenschap Y of een eigenschap Z heeft
         en X de eigenschap Z uit sluit.
 
     een voorwerp X heeft de eigenschap een eigenschap Y
-        als X de eigenschap een eigenschap Z undefined Y heeft
+        als X de eigenschap een eigenschap Z of Y heeft
         en X de eigenschap Z uit sluit.
 
-    een voorwerp X heeft de eigenschap een eigenschap Y undefined een eigenschap Z
+    een voorwerp X heeft de eigenschap een eigenschap Y of een eigenschap Z
         als X de eigenschap een eigenschap W heeft
-        en W Y undefined Z impliceert.
+        en W Y of Z impliceert.
 
     een voorwerp X is leuk
         als X de eigenschap leuk heeft.

@@ -151,7 +151,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('aardig1', 'aardig11', 'aardig12')",
+        "impliceert_of('aardig1', 'aardig11', 'aardig12')",
         "garandeert_dat_iets_mooi_is('aardig11')",
         "garandeert_dat_iets_mooi_is('aardig12')"
       ]
@@ -175,7 +175,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('aardig2', 'aardig21', 'aardig22')",
+        "impliceert_of('aardig2', 'aardig21', 'aardig22')",
         "garandeert_dat_iets_mooi_is('aardig21')",
         "garandeert_dat_iets_mooi_is('aardig22')"
       ]
@@ -199,7 +199,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('leuk1', 'leuk11', 'leuk12')",
+        "impliceert_of('leuk1', 'leuk11', 'leuk12')",
         "garandeert_dat_iets_mooi_is('leuk11')",
         "garandeert_dat_iets_mooi_is('leuk12')"
       ]
@@ -223,7 +223,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('leuk2', 'leuk21', 'leuk22')",
+        "impliceert_of('leuk2', 'leuk21', 'leuk22')",
         "garandeert_dat_iets_mooi_is('leuk21')",
         "garandeert_dat_iets_mooi_is('leuk22')"
       ]
@@ -247,7 +247,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('aardig', 'aardig1', 'aardig2')",
+        "impliceert_of('aardig', 'aardig1', 'aardig2')",
         "garandeert_dat_iets_mooi_is('aardig1')",
         "garandeert_dat_iets_mooi_is('aardig2')"
       ]
@@ -271,7 +271,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('leuk', 'leuk1', 'leuk2')",
+        "impliceert_of('leuk', 'leuk1', 'leuk2')",
         "garandeert_dat_iets_mooi_is('leuk1')",
         "garandeert_dat_iets_mooi_is('leuk2')"
       ]
@@ -295,7 +295,7 @@
         }
       ],
       "uses": [
-        "impliceert_undefined('groen', 'leuk', 'aardig')",
+        "impliceert_of('groen', 'leuk', 'aardig')",
         "garandeert_dat_iets_mooi_is('leuk')",
         "garandeert_dat_iets_mooi_is('aardig')"
       ]
@@ -338,9 +338,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "heeft_de_eigenschap_undefined('de Kever', A, B)",
+      "goal": "heeft_de_eigenschap_of('de Kever', A, B)",
       "answers": [
-        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')"
+        "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')"
       ]
     },
     {

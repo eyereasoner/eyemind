@@ -33,13 +33,13 @@
         }
       ],
       "uses": [
-        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+        "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')",
         "sluit_de_eigenschap_uit('de Kever', 'blauw')"
       ]
     },
     {
       "@type": "Step",
-      "fact": "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
+      "fact": "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')",
       "by": "clause(5)",
       "bindings": [
         {
@@ -107,13 +107,13 @@
         }
       ],
       "uses": [
-        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')",
+        "heeft_de_eigenschap_of('de Kever', 'leuk', 'aardig')",
         "sluit_de_eigenschap_uit('de Kever', 'aardig')"
       ]
     },
     {
       "@type": "Step",
-      "fact": "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')",
+      "fact": "heeft_de_eigenschap_of('de Kever', 'leuk', 'aardig')",
       "by": "clause(10)",
       "bindings": [
         {
@@ -135,7 +135,7 @@
       ],
       "uses": [
         "heeft_de_eigenschap('de Kever', 'groen')",
-        "impliceert_undefined('groen', 'leuk', 'aardig')"
+        "impliceert_of('groen', 'leuk', 'aardig')"
       ]
     },
     {
@@ -171,10 +171,10 @@
     },
     {
       "@type": "Listing",
-      "pattern": "heeft_de_eigenschap_undefined(A, B, C)",
+      "pattern": "heeft_de_eigenschap_of(A, B, C)",
       "facts": [
-        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
-        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')"
+        "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')",
+        "heeft_de_eigenschap_of('de Kever', 'leuk', 'aardig')"
       ]
     },
     {
@@ -209,10 +209,10 @@
     },
     {
       "@type": "CallTable",
-      "goal": "heeft_de_eigenschap_undefined(A, B, C)",
+      "goal": "heeft_de_eigenschap_of(A, B, C)",
       "answers": [
-        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')",
-        "heeft_de_eigenschap_undefined('de Kever', 'leuk', 'aardig')"
+        "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')",
+        "heeft_de_eigenschap_of('de Kever', 'leuk', 'aardig')"
       ]
     },
     {

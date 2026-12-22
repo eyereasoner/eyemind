@@ -22,9 +22,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "heeft_de_eigenschap_undefined('de Kever', A, B)",
+      "goal": "heeft_de_eigenschap_of('de Kever', A, B)",
       "answers": [
-        "heeft_de_eigenschap_undefined('de Kever', 'groen', 'blauw')"
+        "heeft_de_eigenschap_of('de Kever', 'groen', 'blauw')"
       ]
     }
   ]
