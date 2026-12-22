@@ -93,9 +93,10 @@ for each loan, a tenant could leave one out, and nobody would notice.
 
 ## What eyemind concludes
 
-The wage is 2400 and the repayments are 300, which leaves 2100. Three times the
-rent is 1950, so the tenant can rent the flat. The presentation holds this
-conclusion and one range proof for the whole comparison.
+The wage is 2,400 euros a month and the repayments are 300 euros, which
+leaves 2,100 euros. Three times the rent is 1,950 euros, so the tenant can
+rent the flat. The presentation holds this conclusion and one range proof
+for the whole comparison.
 
 ```json
   "conclusion": "can_rent('holder', 'flat 12')",
@@ -140,10 +141,10 @@ the range proof against the result.
 %   V1 - V2 >= 1950
 ```
 
-The agency learns that the difference is at least 1950, and neither amount. Two
-presentations of this tenant have no key, identifier, digest, commitment or
-signature in common, apart from the keys of the issuers. The employer and the
-register can still recognize the credentials they signed.
+The agency learns that the difference is at least 1,950 euros, and neither
+amount. Two presentations of this tenant have no key, identifier, digest,
+commitment or signature in common, apart from the keys of the issuers. The
+employer and the register can still recognize the credentials they signed.
 
 The cryptography is unaudited and uses variable-time arithmetic.
 Use demonstration data only. The [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)

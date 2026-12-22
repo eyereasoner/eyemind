@@ -315,30 +315,68 @@ on the program and its input, and that is what makes a proof meaningful.
 
 ### Technical background
 
-To apply a rule, eyemind compares terms by *unification*. Matching
-`human(X)` with `human('socrates')` binds `X` to `'socrates'`, and that
-value then holds everywhere in the rule. Two compound terms unify when their
-names and number of arguments agree and their arguments unify one by one. A
-variable never unifies with a term that contains it. This *occurs check*
-rules out infinite terms such as an `X` that equals `f(X)`.
+Unification makes two terms equal by giving values to their variables, and
+it chooses the most general values that work. Take the pattern `edge(X, Y)`
+and the fact `edge('a', 'b')`. They become equal under the substitution `{X:
+'a', Y: 'b'}`. Two compound terms unify when their names and number of
+arguments agree and their arguments unify one by one, each under the
+substitution found so far. So `p(X, X)` does not unify with `p('a', 'b')`:
+the first argument gives `X` the value `'a'`, and the second then compares
+`'a'` with `'b'`. A variable also never unifies with a term that contains
+it. Without this *occurs check*, `X` could equal `f(X)`, which has only an
+infinite solution.
 
-Backward rules drive a search. eyemind takes the first goal, tries the facts
-and rules that could answer it, and goes on with the next goal. When a goal
-has no more candidates, it returns to the latest choice, undoes the bindings
-made since then and tries the next one.
+This small program finds what can be reached in a network:
 
-Forward rules work in rounds. Take the rule that a path followed by an edge
-is a path again. Joining all paths with all edges in every round would find
-the same results over and over. eyemind evaluates *semi-naively*: a rule
-fires again only for combinations with at least one fact that is new since
-its last turn. Indexes on the arguments of facts find the matching ones
-without reading them all.
+```js
+fact(edge('a', 'b'), edge('b', 'c'), edge('c', 'd'))
+implies(edge(X, Y), path(X, Y))
+implies([path(X, Y), edge(Y, Z)], path(X, Z))
+query(path(X, Y))
+```
 
-When does this end? With a finite number of facts and rules that only pass
-on known values, there are finitely many possible facts, so the rounds run
-dry. A rule that computes new numbers or creates new individuals can go on
-for ever. No method can tell in advance for every program, which is why
-there are [resource limits](#resource-limits).
+Think of the rules as a function `T` that takes a set of facts and returns
+that set together with everything one rule application can add. Forward
+reasoning starts from the given facts and applies `T` until nothing changes,
+so it computes a *fixpoint*, a set `S` with `T(S) = S`. Here is what eyemind
+derives, round by round. Within a round, a rule sees what the rules before
+it derived.
+
+| Round | New facts |
+| --- | --- |
+| 1 | `path(a, b)`, `path(b, c)`, `path(c, d)` from the first rule, then `path(a, c)`, `path(b, d)` from the second |
+| 2 | `path(a, d)` |
+| 3 | none, so the work is done |
+
+Without negation, more facts never make a rule stop working: `T` is
+*monotone*. That guarantees a smallest fixpoint, the *least model*, and
+every order of applying the rules reaches it. It contains exactly the facts
+that have a derivation, which is what "follows from the program" means.
+
+Done naively, each round would join all paths with all edges and find the
+old results again. eyemind evaluates *semi-naively*. After a rule's first
+turn, a combination counts only when at least one of its facts is new since
+the last turn, because all other combinations were tried before. In round 2
+only the two paths found by the second rule are new to it, so only those are
+joined with the edges. The edges that start at a given place come from an
+index on the first argument, not from a scan of all edges.
+
+Backward rules work from the other end. To answer a goal, eyemind unifies it
+with the facts and with the conclusions of rules, and replaces it by the
+premises of the rule it picked. The possible choices form a tree. eyemind
+walks through that tree depth first, and when a branch fails it undoes the
+bindings made since the last choice and tries the next one. This does only
+work that the question asks for, but it can compute the same subgoal many
+times or descend for ever in a rule that calls itself. [Chapter
+6](#6-prolog-with-sets) shows what helps against that.
+
+Does the work always end? Suppose the program has `n` different constants,
+and its rules only pass values on. A relation with `k` arguments then has at
+most `n^k` facts. Each round but the last adds at least one, so the rounds
+end. For `path`, four places allow at most 16 facts. A rule that computes
+`add(N, 1)` or creates new individuals has no such limit. Whether an
+arbitrary program of that kind stops is undecidable, like the halting
+problem, which is why eyemind has [resource limits](#resource-limits).
 [Goal search and forward evaluation](https://eyereasoner.github.io/eyemind/LS-SPEC#8-evaluation-and-conclusions)
 
 ### Historical background
@@ -447,33 +485,85 @@ still needs the partner's rent.
 
 ### Technical background
 
-Without negation, more facts can only lead to more conclusions, so the order
-of the work does not matter. Negation changes that. An order without a hold
-ships, and one new fact about a hold withdraws the conclusion.
+Without negation the rules are monotone: a new fact can add conclusions but
+never remove one. Negation breaks this. Consider the warehouse:
 
-So eyemind first determines who depends on whom and gives each rule a
-*rank*. A rule ranks at least as high as the rules that supply its ordinary
-premises, and strictly higher than the rules behind a goal it negates or
-collects. Lower ranks finish first. In the warehouse, everything about holds
-ranks below the rule for shipping, so `not(hold(Order))` is asked only when
-no further hold can appear.
+```js
+fact(order('o1'), order('o2'), hold('o2'))
+implies([order(X), not(hold(X))], ships(X))
+```
 
-The rejected pair from this chapter shows when no ranks exist. The rule from
-`not(q)` to `p` puts `p` above `q`. The rule from `p` to `q` puts `q` at
-least as high as `p`. Both cannot be true. The dependencies are compared on
-whole goals, not only on names: a rule about `status(X, 'open')` need not
-wait for one about `status(X, 'closed')`.
+Here `ships('o1')` follows, but add the fact `hold('o1')` and it no longer
+does. The order of the work now matters. If the rule for shipping ran before
+a rule that derives holds, it would draw a conclusion that later turns out
+to be wrong.
 
-Chain stratification looks closer when ranks fail. It asks which sequences
-of rule applications could really start from a negation and end by
-overturning it. If there are none, the rules can still be put in an order.
-The test is cautious: it may refuse a program that has a clear meaning, but
-does not accept one that lacks it.
+eyemind prevents this with numbers. It gives every clause a *rank*, a whole
+number from 0 up, under two constraints:
 
-Absence also needs evidence in a proof. For a goal that rules could answer,
-the proof lists all its answers, here none. Checker goes through the rules
-for that goal and confirms that the list is complete.
-[Dependencies and stratification](https://eyereasoner.github.io/eyemind/LS-SPEC#61-dependencies-and-stratification)
+| When clause A has a goal that clause B can answer | Constraint |
+| --- | --- |
+| as an ordinary premise | rank(A) ≥ rank(B) |
+| inside a negation or a collection | rank(A) ≥ rank(B) + 1 |
+
+The rules then run from low rank to high. When a negation is evaluated, all
+rules that could answer its goal have a lower rank and have finished. This
+is called *stratification*, after the layers in rock. In the warehouse, the
+facts about holds have rank 0 and the rule for shipping has rank 1.
+
+The rejected program of this chapter is a system of constraints without a
+solution:
+
+```text
+implies(not(q), p)        rank(first rule)  ≥ rank(second rule) + 1
+implies(p, q)             rank(second rule) ≥ rank(first rule)
+```
+
+Adding them gives 0 ≥ 1. The meaning is as impossible as the arithmetic: if
+`q` is absent then `p` holds, and then `q` is present. In general there are
+no ranks exactly when a cycle of dependencies passes through a negation. The
+dependencies are compared on whole goals and not only on names. A rule that
+concludes `status(X, 'open')` can therefore test the absence of `status(X,
+'closed')`, since the two never unify.
+
+Ranks alone are too strict for rules about RDF, where the relation itself
+can be a variable:
+
+```js
+implies([t(P, 'sub', Q), t(X, P, Y)], t(X, Q, Y))
+implies([t(X, 'memberOf', Y), not(t(X, 'status', 'suspended'))], t(X, 'mayEnter', Y))
+```
+
+The first rule passes a statement on from a property to a more general one.
+Its conclusion can be anything, including a status, and it can use what the
+second rule concludes. That closes a cycle through the negation, so there
+are no ranks. The danger is real: if someone states that `mayEnter` is a
+subproperty of `status`, entering a club named `suspended` would give the
+very status whose absence allowed the entry.
+
+eyemind then looks for such *chains*. It starts from each rule with a
+negation and follows, step by step, which rules could use its conclusion, to
+see whether a negated goal can become true at the end. In this program it
+can, and eyemind rejects it. Add one line that forbids the dangerous
+statement, and every such chain runs into a contradiction:
+
+```js
+contradiction(t('mayEnter', 'sub', _))
+```
+
+Now eyemind accepts the program. The test looks at the rules and not at the
+data. It is cautious: it may reject a program that would have been fine, but
+a program it accepts has exactly one *stable model*, one set of conclusions
+in which every fact is supported and every negation agrees with the result.
+
+One question remains: how can a proof show that something is absent? For a
+goal that rules could answer, the proof records the complete list of its answers, which is empty when
+there are none. Checker confirms it by trying each fact and
+rule that could give an answer. For `hold('o1')` there are only facts to
+look at, and none of them matches. [Chapter 3](#3-proofs-you-can-check)
+explains why such a check can be trusted.
+[Dependencies and stratification](https://eyereasoner.github.io/eyemind/LS-SPEC#61-dependencies-and-stratification) ·
+[Chain stratification](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)
 
 ### Historical background
 
@@ -795,50 +885,143 @@ uses variable-time arithmetic. Use only demonstration data.
 
 ### Technical background
 
-Finding a proof and checking one are different kinds of work. Mind has to
-discover which rules lead somewhere. Checker receives lists that are said to
-be complete, and only has to confirm that one more step adds nothing. If
-every rule applied to the listed facts gives a fact that is already listed,
-none is missing. The recorded firings show the other half: each listed fact
-was really derived, and none of them rests on itself.
+Finding a proof and checking one are different kinds of work. It is like
+factoring: finding the two primes behind a large number is hard, and
+multiplying them to check the answer is easy. Mind has to discover which
+rules lead somewhere. Checker gets the result and only has to verify it.
 
-A proof that keeps a secret needs more. Before signing, the issuer replaces
-Ana's income by a *commitment*, computed from the number `v` and a large
-random number `r`:
+Take the network of [chapter 1](#1-a-program-is-a-little-theory), with edges
+from a to b, b to c and c to d. Its proof claims six paths and lists them.
+Checker has to establish two things:
+
+- *Every listed fact is true.* For each one, the proof records the rule, the
+  values of its variables and the premises, such as `path(a, c)` from
+  `path(a, b)` and `edge(b, c)`. Checker repeats that single step. It also
+  checks that the premises were established earlier, so that no fact can
+  support itself in a circle.
+- *No fact is missing.* Checker applies each rule to the listed facts. If
+  that gives a fact that is not on the list, the proof is rejected. Leave
+  out `path(a, d)`, and the listed `path(a, c)` with `edge(c, d)` exposes
+  the gap.
+
+The second test is a small induction. The list contains what the first rule
+applications give, and applying a rule to listed facts leads only to listed
+facts. So however many steps a derivation has, its result is on the list.
+This is why a finite check can justify "there are no others", and with it a
+negation or a sum. Backward calls are treated in the same way: the proof has
+a table with all answers of each call, and Checker expands each call by one
+level, reading the answers of the inner calls from their own tables.
+
+The rest of this section is about the [proofs that keep
+secrets](#proofs-that-keep-secrets). Ana earns 18,000 euros a year and has
+to show the city that this is below 35,000 euros, without telling the
+amount. The mathematics takes place in a *group* of prime order `q`, a
+number of 76 decimal digits. Its elements are points on an elliptic curve.
+You can add two of them, and `nG` means `G` added to itself `n` times.
+Computing `nG` from `n` is fast. Finding `n` from `nG` is the *discrete
+logarithm problem*, for which no practical method is known on this curve.
+
+The issuer does not sign the number `v` itself but a *commitment* to it,
+made with a random number `r`:
 
 ```text
 C = vG + rH
 ```
 
-`G` and `H` are fixed points on an elliptic curve. The commitment works like
-a sealed envelope. It tells nothing about `v`, because every other number
-would fit with some other `r`. And nobody can later open it to a different
-number, unless they can solve the discrete logarithm problem on this curve.
-The issuer signs a list of hashes, one for each fact with its envelopes, so
-Ana can show one fact and keep the others to herself.
+`G` and `H` are two fixed points, and nobody knows a number that turns one
+into the other. This works like a sealed envelope, in two respects. It is
+*hiding*: for every possible value `v'` there is exactly one `r'` that gives
+the same `C`, so `C` alone says nothing about `v`, not even to somebody with
+unlimited computing power. And it is *binding*: if Ana could open `C` both
+as `(v, r)` and as `(v', r')`, then
 
-Envelopes can be added without opening them. From the one around Ana's
-income, anyone can compute an envelope around `34999 - income`. That number
-is zero or more exactly when the income is below 35,000. The arithmetic goes
-round like a clock with an enormous number of hours, on which a negative
-number looks like a gigantic positive one. So Ana shows that the number fits
-in 54 binary digits, which such a gigantic number would not. The 54 follows
-from the range of numbers that issuers sign, and says nothing about her
-income.
+```text
+(v − v')G = (r' − r)H
+```
 
-She seals each binary digit in an envelope of its own. The city multiplies
-each by its power of two, adds them up, and checks that the total is the
-envelope it computed itself. Ana then proves that each small envelope holds
-a 0 or a 1, without saying which. For either value she could answer a random
-challenge about the envelope. She answers one honestly and makes up the
-other, which works only if she picks that challenge in advance. The two
-challenges must add up to a hash of what she has already fixed, so she can
-make up one but not both, and the city cannot tell which.
+and dividing would give the discrete logarithm between `G` and `H`. Not
+being able to compute that means not being able to change your mind.
 
-Only the comparison is proved in *zero knowledge*. The facts that Ana
-chooses to show are readable, and a city that asks about ever lower limits
-can narrow her income down. The city trusts the issuer, its own rules,
-Checker and the mathematics, but not Ana or her software.
+The issuer hashes each fact, with its commitments and a random *salt*, and
+signs the list of hashes. Ana can show one fact with its salt, and the city
+sees that its hash is on the signed list. The other hashes tell nothing. The
+salt matters, because without it the city could hash every address in Ghent
+until one matched.
+
+Commitments can be added without opening them, since `(v1G + r1H) + (v2G +
+r2H) = (v1 + v2)G + (r1 + r2)H`. The city can therefore turn the commitment
+to Ana's income into one to the distance `d` from the limit. The credential
+states the income in whole euros, so below 35,000 means at most 34,999:
+
+```text
+income < 35000   means   d = 34999 − income ≥ 0
+B = 34999G − C   is a commitment to d, with blinding −r
+```
+
+Only Ana knows that `d` is 16,999. She now has to prove that the number in
+`B` is not negative. In a group of order `q`, numbers are counted modulo
+`q`, as hours are counted modulo 12. If Ana earned 40,000 euros, then `d`
+would be −5,001, which is the same as `q` − 5,001, a number of 253 binary
+digits. So it is enough to prove that `d` fits in a few binary digits.
+Issuers sign only integers between −(2^53 − 1) and 2^53 − 1, so an honest
+`d` is at most 2^53 − 1 + 34,999 and always fits in 54 digits. The number 54
+follows from that range and the limit, and not from Ana's income.
+
+She writes `d` in binary and commits to each digit:
+
+```text
+16999 = 100001001100111 in binary, with zeros in front up to 54 digits
+B_i = b_i G + r_i H                      a commitment to digit b_i
+B = B_0 + 2 B_1 + 4 B_2 + ... + 2^53 B_53
+```
+
+She chooses the `r_i` so that the last line holds, and the city checks that
+line. If each `b_i` is 0 or 1, then `d` lies between 0 and 2^54 − 1. What
+remains is to prove "this digit is 0 or 1" without saying which. If the
+digit is 0, then `B_i = r_i H`. If it is 1, then `B_i − G = r_i H`. In both
+cases Ana knows the number `r_i` that takes `H` to one of two known points,
+call it `S`. There is a classic way to prove such knowledge, due to Schnorr:
+
+```text
+1. Ana picks a random a and sends     A = aH
+2. The city sends a random            c
+3. Ana answers                        z = a + c·r
+4. The city checks                    zH = A + cS
+```
+
+Why does this convince? If Ana could answer two different challenges for the
+same `A`, then `r = (z − z') / (c − c')`, so she would know `r`. Without
+knowing it she can prepare for at most one challenge. And why does it reveal
+nothing? Because anyone can produce a conversation that looks just the same
+by working backward: choose `c` and `z` first, and then compute `A = zH −
+cS`. What you could have written yourself teaches you nothing. That is the
+meaning of *zero knowledge*.
+
+This trick also gives the "or". Ana holds two conversations, one about `B_i`
+and one about `B_i − G`. For the true one she follows the steps. The other
+one she makes up backward. The city sends one challenge `c`, and Ana may
+split it as she likes, as long as `c0 + c1 = c`. The challenge of the
+made-up conversation was fixed beforehand, so the other one is forced, and
+there she really needs to know `r_i`. The city sees two valid conversations
+and cannot tell which one is real. If the digit were 2, both would have to
+be made up, and their challenges would add up to `c` only with a chance of about one in
+`q`.
+
+Finally, the city does not have to be present. Ana takes for `c` the hash of
+all she has fixed so far, which she cannot predict or steer. This is the
+*Fiat-Shamir* method. The hash also covers the city's name, a number that
+the city chose for this occasion, the rules and Ana's public key, so the
+proof is useless anywhere else.
+
+The same method handles any sum with public coefficients, such as a wage
+less repayments less three times the rent. Multiplying two hidden numbers
+does not work this way, as commitments can only be added. Only the
+comparison is proved in zero knowledge. The facts that Ana chooses to show
+are readable, and a city that asks about ever lower limits can narrow her
+income down. The city trusts the issuer, its own rules, Checker and the
+assumptions about hashes and discrete logarithms, but not Ana or her
+software.
+[Proof checking](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking) ·
 [Selective disclosure in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure)
 
 ### Historical background
@@ -1092,37 +1275,90 @@ conformance suite also runs in the browser.
 
 ### Technical background
 
-Logical English is read by structure and not by guesswork: no language model
-is involved, and the same text always gives the same program. Each template
-becomes a predicate, named after its fixed words, with an argument for each
-place between asterisks. The Socrates rule compiles to this, with the
-notation simplified:
+Logical English is a formal language that happens to read like English. No
+language model is involved, and the same text always gives the same program.
+The work resembles that of any compiler: recognize the parts, build a
+structure, and write it in another language.
+
+The key is the template. `*a thing* is a type of *a class*` declares a
+predicate with two arguments. Its name is made of the fixed words, and the
+places between asterisks are the arguments. This is the rule
+about Socrates:
+
+```text
+a thing is a type of another class
+    if the thing is a type of a class
+    and the class is a subclass of the other class.
+```
+
+eyemind reads its phrases like this, and `Socrates` in the facts as well:
+
+| Text | Reading |
+| --- | --- |
+| `the thing is a type of a class` | The words `is a type of` select the template. |
+| `a thing` | The first mention introduces a variable, `Thing`. |
+| `the thing` | Refers back to the same variable. |
+| `a class`, `another class` | Two different variables. |
+| `the class`, `the other class` | Refer back to the first and the second of these. |
+| `Socrates` | No article and no known variable, so a constant. |
+
+The result is an ordinary rule:
 
 ```js
 implies([is_a_type_of(Thing, Class), is_a_subclass_of(Class, OtherClass)],
   is_a_type_of(Thing, OtherClass))
 ```
 
-To read a sentence, eyemind looks for the template whose fixed words occur
-in it in the right order. What stands between them fills the places. A
-phrase such as `a class` introduces a variable, `the class` refers back to
-it, and `the other class` belongs to `another class`. Any other phrase, such
-as `Socrates`, is a name. This is why a misspelled `the custmoer` can pass
-for a name, and why `--review-le` looks for it. The layout has meaning too:
-the indentation of `and` and `or` decides which conditions belong together.
+In the notation of logic it says that for all `x`, `c` and `d`, if `x` is a
+`c` and `c` is a subclass of `d`, then `x` is a `d`. The words "for all" are
+nowhere in the text. A variable in a rule is universally quantified, and its
+scope is one rule: `the thing` in the next rule is a new variable.
 
-The ten languages share this compiler. What differs is the vocabulary, the
-word order and the way numbers and dates are written. That is why a faithful
-translation can be recognized by its compiled program.
+When several templates fit a sentence, the fixed words decide, not the
+meaning of what stands between them. Logical English does not know what a
+class is. This is its strength, since there is nothing to misinterpret, and
+also its weakness. A misspelled `the custmoer` is not recognized as a
+variable and may pass for a name. The rule is then valid but never applies.
+`--review-le` looks for wordings like this.
 
-Decimals stay exact because each is kept as a whole number with a scale:
-2.35 is 235 with two decimal places. The rules for calculating with them are
-part of the program, so a proof covers the arithmetic as well.
+"And" and "or" are ambiguous in ordinary English: does "A and B or C" mean
+`(A and B) or C`, or `A and (B or C)`? Logical English uses indentation
+where programming languages use parentheses. A deeper line belongs to the
+line above it:
 
-`--explain` goes the other way. It takes a checked proof, looks up the
-template of each fact in it, and puts the recorded values back into the
-sentence. Nothing is searched again and nothing is composed freely, so the
-explanation says what the proof says.
+```text
+a state is safe
+    if the state = [F, W, G, C]
+    and F = G
+        or W is different from G
+            and G is different from C.
+```
+
+This means that the state has the form `[F, W, G, C]`, and `F = G or (W ≠ G
+and G ≠ C)`.
+
+Decimals need care as well. A binary floating-point number cannot represent
+0.1 exactly, just as a decimal number cannot represent 1/3 exactly.
+Therefore eyemind keeps a decimal as a pair of whole numbers, a coefficient
+and a scale:
+
+```text
+2.35 = 235 / 10^2                          the pair (235, 2)
+2.35 × 3.1 = (235 × 31) / 10^(2 + 1)       = 7285 / 10^3 = 7.285
+2.35 + 3.1 = (235 + 310) / 10^2            = 545 / 10^2  = 5.45
+```
+
+Multiplying adds the scales, and adding first brings both numbers to the
+same scale. These are whole-number calculations, so nothing is rounded. They
+are written as rules in the compiled program, which means that a proof
+covers the arithmetic too.
+
+The ten languages share this compiler and differ in vocabulary, word order
+and notation of numbers and dates. `--explain` goes in the opposite
+direction. It takes a checked proof, looks up the template of each fact and
+fills the recorded values into its places. Nothing is searched again and
+nothing is composed freely, so an explanation says exactly what the proof
+says.
 [How Logical English is read](https://eyereasoner.github.io/eyemind/LE-SPEC)
 
 ### Historical background
@@ -1220,30 +1456,67 @@ changes, they tell you.
 
 ### Technical background
 
-The words "unless the contrary is shown" become a negated goal. As [chapter
-2](#2-what-is-not-there) explains, everything that could show the contrary
-is worked out before the rule is applied. This gives an exception its usual
-place in law: the rule states the normal case, and adding a fact is enough
-to set it aside. The burden of proof becomes visible as well. What must be
-shown is an ordinary condition. What is presumed is a negated one.
+A legal rule with an exception has the form "A, unless B". In logic this
+becomes "A holds if its conditions hold and B is not shown":
 
-A date is a term with a year, a month and a day. To count days, eyemind
-converts it to a day number on one continuous calendar, does the sum with
-whole numbers and converts the result back. So `is 14 days after` takes the
-length of months and leap years into account. The same relation works in
-three directions: it finds the last day, the first day or the number of
-days, depending on which two are known.
+```text
+citizen(P)  if  found_as_newborn(P, D)  and  after_commencement(D)
+            and  not contrary_shown(P)
+```
 
-The refund rule adds up every charge. That is a collection, and like a
-negation it is safe only when nothing can be added. eyemind finishes the
-rules about charges first, and the proof lists all of them. Leave one out of
-a proof, and Checker finds it.
+The two kinds of condition divide the burden of proof. A positive condition
+has to be established by whoever relies on it. A negated condition holds by
+default, and has to be overturned by whoever disputes it. Note the
+difference between "it is not shown that B" and "it is shown that not B". A
+register that is silent about Finn satisfies the first and not the second,
+and the presumption in the Act asks for the first.
 
-Scenarios need no separate runs. When a document has any, each relation gets
-the name of a scenario as an extra first argument. The rules hold in every
-scenario, but the facts of one never mix with those of another. One program
-can then answer the same question for all of them, and compare the answers
-with those the author expected.
+Such reasoning is *nonmonotonic*: a new fact can withdraw a conclusion, as
+in a court that receives new evidence. In mathematics a theorem never
+disappears when you add an axiom. The ranks of [chapter
+2](#2-what-is-not-there) keep this under control, because all rules that
+could show the contrary run before the rule that asks for its absence.
+
+Deadlines need arithmetic on dates, and months of different lengths make
+that awkward. The solution is the one astronomers use: number all days
+consecutively. eyemind takes 1 January 1970 as day 0.
+
+```text
+4 March 2026          →  day 20516        delivery
+20516 + 14 = 20530    →  18 March 2026    the last day to withdraw
+20 March 2026         →  day 20532        Ben withdraws, 16 days after delivery
+```
+
+The conversion uses that the Gregorian calendar repeats after 400 years, or
+146,097 days. Within such a period, a year is counted from 1 March, so that
+the leap day comes last and does not disturb the months before it. If March
+is month 0, then month `m` begins on day `⌊(153m + 2) / 5⌋` of that year.
+That gives 0 for March, 31 for April, 61 for May and 92 for June, precisely
+the lengths of the months in a formula. Everything is whole-number
+arithmetic, and each step is in the proof. Because the conversion works in
+both directions, one relation answers three questions: which day is 14 days
+after this one, which day was 14 days before it, and how many days lie
+between two dates.
+
+The refund adds up all charges. A sum is a statement about a complete set:
+"the total is 120" means that these are the charges *and that there are no
+others*. It is a hidden negation. eyemind therefore gives a rule with a sum
+a higher rank than the rules that produce the charges, and the proof
+contains the full collection. Whoever leaves a charge out of a proof must
+explain to Checker why the search for charges finds one more.
+
+Scenarios are a simple device with a large effect. When a document has
+scenarios, every relation gets an extra first argument:
+
+```text
+contrary_shown(P)     becomes     contrary_shown(S, P)
+```
+
+All conditions of a rule share the same `S`, so facts from different
+scenarios never combine. The rules are written once and hold for each
+scenario, like a function that is evaluated for several inputs. One run then
+answers the questions for all of them and compares the answers with those
+the author expected.
 [Negation and collection](https://eyereasoner.github.io/eyemind/LS-SPEC#74-negation-and-collection)
 
 ### Historical background
@@ -1368,7 +1641,8 @@ rule was meant to do exposes the bug.
 
 ### Technical background
 
-This small program measures the length of a list:
+A Prolog program says what is true, and an engine decides how to compute it.
+The difference is visible in a program for the length of a list:
 
 ```prolog
 len([], 0).
@@ -1377,31 +1651,67 @@ len([_|T], N) :- len(T, M), N is M + 1.
 ?- len([a, b, c], N).
 ```
 
-Read forward, it would never end, as there is a longer list for every list.
-Only the question makes the work finite. eyemind therefore adds *demand*
-facts. The question demands the length of `[a, b, c]`, that needs the length
-of `[b, c]`, and so on down to `[]`. The rules then run forward, each
-waiting for a demand: `[]` has length 0, `[c]` has 1, and `[a, b, c]` has 3.
-This is the *magic sets* transformation. It combines the focus of a backward
-search with the bookkeeping of a forward one, in which each fact is kept
-once.
+Read forward, from facts to conclusions, this never ends, because there is
+no longest list. Read backward from the question, only four calls are
+needed. But backward reasoning has a weakness of its own. It has no memory,
+and may compute the same thing again and again, or for ever.
 
-The rewriting happens in the program and not in the engine, and the proof is
-about the rewritten program. You can see it with `--program`, where the
-demand facts have names that begin with `$pl:call:`.
+eyemind can combine the two by rewriting the program. It adds *demand* facts
+that record which calls are needed, and rules that derive them:
 
-A *table* solves the same problem from the other side. The search stays
-backward, but the first call to a relation keeps its answers, and later
-calls that are the same read them. When a call needs its own answer, it does
-not start again. It waits for the answers found so far and continues
-whenever there are new ones, until none are added. For F(300), computing
-each call anew would take a number of calls that has 63 digits. With a table
-it takes some three hundred.
+```text
+demand([a, b, c])                                  from the question
+demand(T)       if  demand([H|T])                  a list needs its tail
+len([], 0)      if  demand([])
+len([H|T], N)   if  demand([H|T]) and len(T, M) and N = M + 1
+```
 
-A grammar rule is ordinary Prolog with two extra arguments: the words before
-it reads its part of the sentence, and the words left over. Reading a
-sentence means finding a derivation in which nothing is left, and two
-derivations give two trees.
+Now forward reasoning is safe. First the demands go down, for `[a, b, c]`,
+`[b, c]`, `[c]` and `[]`. Then the answers come up: 0, 1, 2 and 3. This
+rewriting is known as *magic sets*. It keeps the focus of the backward
+search, while the forward rounds bring what [chapter
+1](#1-a-program-is-a-little-theory) described: each fact is stored once, and
+a cycle in the data does no harm. With `--program` you see the real demand
+facts, whose names begin with `$pl:call:`. A rule whose body already gives a
+value to all its variables does not need this treatment and simply runs
+forward.
+
+A *table* is a different way to the same goal. The search stays backward,
+but the answers to a call are stored and reused. The Fibonacci numbers show
+the gain. To compute F(n) from F(n − 1) and F(n − 2), a search without a
+table makes
+
+```text
+calls(n) = 1 + calls(n − 1) + calls(n − 2)
+```
+
+calls. This number grows as fast as the Fibonacci numbers themselves, by a
+factor of about 1.618 for each step. For F(30) it is 2,692,537, and for
+F(300) it is a number of 63 digits. With a table each value is computed
+once, so the work grows in proportion to `n`.
+
+Tables also deal with recursion that has no bottom. Take a rule that finds a
+route from X to Z by first finding a route from X to Y. Its first goal is
+the same call again. With a table, that inner call does not start over. It
+reads the answers found so far and waits. Each new answer wakes it up, and
+when no call has anything left to do, the table is complete. That is a
+fixpoint computation again, this time started by a question. In a network
+with the edges a → b, b → c and c → a, the call for all places reachable
+from a ends with three answers.
+
+A grammar is an example of how much a small language can do. The rule
+`sentence --> noun, action.` is translated by adding two arguments to each
+symbol, the words before and the words after:
+
+```prolog
+sentence(S0, S) :- noun(S0, S1), action(S1, S).
+```
+
+`noun(S0, S1)` says that `S0` begins with a noun and that `S1` is what
+follows it. A text is a sentence when the call `sentence(Words, [])`
+succeeds, with nothing left over. Extra arguments build the tree of the
+sentence during the reading. An ambiguous sentence has two derivations, so
+it gives two trees.
 [Evaluation](https://eyereasoner.github.io/eyemind/PL-SPEC#52-evaluation) ·
 [Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#12-compilation-to-ls)
 
@@ -1505,32 +1815,68 @@ default: its travel time hasn't changed, but the question has.
 
 ### Technical background
 
-The river puzzle is small once you count it. Four travellers on two banks
-give 2 × 2 × 2 × 2 = 16 states, and 10 of those are safe. Planning means
-finding a path from one state to another over the moves that stay within the
-safe ones.
+Many puzzles and planning problems have the same mathematical form: a graph
+whose nodes are the states and whose edges are the moves. A plan is a path
+from the start to a goal. In the river crossing a state says for each of the
+four travellers on which bank they are, so there are 2^4 = 16 states. In 10
+of them nobody gets eaten. This is the whole graph, with F for the farmer, W
+for the wolf, G for the goat and C for the cabbage. Each state shows who is
+still on the right bank.
 
-The recursive rule reads: a plan of at most N crossings is empty if everyone
-has arrived, and otherwise it is one safe move followed by a plan of at most
-N − 1. The bound does more than limit the length. Without it, the farmer
-could row back and forth for ever, and a depth-first search would follow.
-With it, each step has fewer crossings left, so every branch ends.
+```text
+crossings   still on the right bank
+    0       FWGC
+    1       WC                 the goat goes over
+    2       FWC                the farmer comes back alone
+    3       C        or  W     the wolf or the cabbage goes over
+    4       FGC      or  FWG   the goat comes back
+    5       G                  the cabbage or the wolf goes over
+    6       FG                 the farmer comes back alone
+    7       nobody             the goat goes over
+```
 
-How can a proof show that there is *no* plan of six crossings? It holds a
-table for each question that came up on the way, such as "which plans lead
-from this state in at most four crossings?". An empty table is checked like
-any other: Checker tries each possible move and sees that every one leads to
-a question whose table is also empty. So there is no need to list all failed
-attempts. Two attempts that reach the same state with the same number of
-crossings left share one table, and the proof for seven crossings has some
-two dozen of them.
+The fork in the middle explains why there are two plans, and the first
+column why seven is the minimum. The rules do not contain this picture. They
+define what a plan is, by recursion on the number `n` of crossings that may
+still be used:
 
-The shortest route is found in two steps. The rules first collect all routes
-within the bound, with their minutes, and then keep the lowest total. The
-minimum is over a complete collection, so "there is no faster route" is part
-of what is checked. Dijkstra's algorithm would visit fewer routes on a large
-map. Here the rules say what a shortest route *is*, which makes them easy to
-read, and the price is that they list every candidate.
+```text
+plans(state, n) = { [] }                                    if everyone has arrived
+plans(state, n) = { move + rest : move leads to a safe state s',
+                    rest is in plans(s', n − 1) }           if n > 0
+plans(state, 0) = { }                                       otherwise
+```
+
+The number `n` is essential for termination. The farmer can row back and
+forth, so the graph has cycles, and a depth-first search without a bound
+would follow one for ever. As `n` becomes smaller with each move and never
+goes below 0, every branch has a finite length.
+
+The bound also makes the proof of absence possible. To show that there is no
+plan of six crossings, one could list all ways to row six times and show
+that each fails. The proof is shorter. It has a table for each question
+`plans(s, n)` that comes up. An empty table is justified by one level of
+expansion: for every safe move, the table for the next state with `n − 1` is
+empty too. Different routes to the same state with the same number of
+crossings left share a table. That is the idea of *dynamic programming*, and
+it pays off: for seven crossings there are 86 different ways to row safely,
+but only 25 tables.
+
+In general the number of paths can grow exponentially with their length,
+while the number of tables is at most the number of states times the number
+of steps. For a puzzle with a million states even that is a lot, and the
+exponential growth comes back whenever the answer itself is a list of all
+paths.
+
+This is what happens in the shortest-route example, which collects every
+route of at most four roads with its travel time, and takes the minimum.
+"Shortest" contains a hidden negation: the route takes 10 minutes *and no
+other route takes less*. The minimum may be taken only over a complete
+collection, and the proof contains it, so Checker can confirm both parts.
+Dijkstra's algorithm would be faster on a large map, as it discards most
+routes early. The rules choose the definition over the algorithm. The gain
+is that you can see from the text what is computed, and the price is that
+all candidates are considered.
 [Answering calls from tables](https://eyereasoner.github.io/eyemind/LS-SPEC#113-answering-calls)
 
 ### Historical background
@@ -1622,33 +1968,79 @@ harm.
 
 ### Technical background
 
-The number of walks through a city grows explosively with the number of
-bridges. The two conditions avoid them altogether. Counting bridges visits
-each bridge twice, once from either side. Finding what is connected starts
-at one place and adds neighbours until nothing changes, which again visits
-each bridge at most twice. This is the profit of a theorem: Euler and
-Hierholzer proved once and for all that the conditions are enough, and the
-program only has to check them. The proof that eyemind gives covers the
-conditions as the rules state them. The theorem behind the rules is for the
-author to justify.
+A walk that uses every bridge once and returns to its start is an *Eulerian
+circuit*. Trying all walks is hopeless on a large map, because each place
+offers a new choice and the choices multiply. A theorem replaces the search
+by two conditions.
 
-Reasoning by cases needs some care in a rule language. A rule concludes
-facts, and "green or blue" is not a fact about one of them. The Beetle
-example therefore makes the whole choice into one relation with two places,
-`has property green or blue`. A second rule says that what follows from both
-places follows from the choice. This gives the either-way argument without
-ever guessing a colour. A different approach would build every possible
-world and see what holds in all of them, but the number of worlds doubles
-with each choice.
+The first is that every place touches an even number of bridges. It is easy
+to see why this is necessary: each time the walk visits a place, it arrives
+over one bridge and leaves over another, so the bridges are used up in
+pairs. The second is that all places with bridges are connected, since
+otherwise some bridge cannot be reached at all.
 
-The Markov chain stays exact through a common denominator. Each percentage
-is a whole number out of 100, so multiplying a row of weights by the table
-gives whole numbers again, over a total that is 100 times larger. The
-numbers gain two digits at each step. After a thousand steps they have some
-two thousand digits, which is no problem for whole numbers of any size.
-Floating-point numbers would stay short but round at each step, and the row
-would then no longer have to add up exactly. In these rules it does, and a
-proof can show it.
+That these two are also *sufficient* takes a little more thought. Start
+somewhere and keep walking over unused bridges. You can only get stuck at
+the starting place, because at any other place an even number of bridges
+means that there is always one left to leave by. If some bridges are still
+unused, connectedness says that one of them touches your walk. Make a detour
+from there, which returns to the same place for the same reason, and insert
+it. Repeat until no bridge is left.
+
+The program checks the two conditions. Counting looks at each bridge twice,
+once from either end, and connectedness is a fixpoint like the paths of
+[chapter 1](#1-a-program-is-a-little-theory). The proof covers the
+conditions as the rules state them. The theorem behind the rules is not part
+of it. That distinction matters for every program: a proof shows that the
+conclusions follow from the rules, and not that the rules are right.
+
+The Beetle example raises a different point. From "green or blue", "green is
+beautiful" and "blue is beautiful", logic concludes "beautiful":
+
+```text
+P or Q,   P implies R,   Q implies R
+------------------------------------
+                 R
+```
+
+Rules such as those of eyemind derive single facts, and "green or blue" is
+not one: neither `green` nor `blue` follows from it. The example solves this
+by making the choice itself a fact about two colours:
+
+```js
+implied_by(green_or_blue(X, 'green', 'blue'), car(X))
+implied_by(beautiful(X), [green_or_blue(X, P, Q), entails_beauty(P), entails_beauty(Q)])
+```
+
+The second rule is the inference above, written out for this problem. Nobody
+has to guess a colour. The alternative is to go through all possible worlds
+and see what holds in every one of them. With `n` independent choices of two
+that is 2^n worlds, so 20 cars already give more than a million.
+
+The Markov chain is a matrix multiplication. The row vector `p` holds the
+probabilities of the three states, and each step replaces it by `pM`.
+Written with whole percentages, the first step is
+
+```text
+                    | 80  15   5 |
+[60  30  10]   ×    | 10  70  20 |   =   [5350  3250  1400]
+                    | 25  25  50 |
+
+60·80 + 30·10 + 10·25 = 5350,   out of 100 · 100 = 10000
+```
+
+so the probability of the first state is now exactly 0.535. Because the rows
+of `M` add up to 100, the new numbers add up to 100 times the old total. By
+induction the total after `n` steps is exactly 100^(n + 1), and no
+probability gets lost.
+
+The price is the size of the numbers, which grow by two digits per step:
+after a thousand steps the denominator has 2,003 digits. Whole numbers in
+eyemind have no size limit, so that works. Floating-point numbers keep about
+16 significant digits and round after every operation. This is faster and
+usually good enough, but the sum may then differ from 1 in the last places,
+and "the probabilities add up to 1" is no longer something you can prove by
+calculating it.
 [Arithmetic](https://eyereasoner.github.io/eyemind/LS-SPEC#5-arithmetic)
 
 ### Historical background
@@ -1852,34 +2244,73 @@ of a single rule.
 
 ### Technical background
 
-Whatever the format, a triple arrives as the same kind of fact:
+RDF describes the world as a labelled, directed graph. Every edge is a
+triple of subject, property and object, and the names are Web addresses, so
+that two sources can speak about the same thing without having agreed on a
+table layout. To a reasoner, a triple is a fact of a relation with a fourth
+argument for the named graph it belongs to:
 
 ```js
 rdf(iri('https://example.org/socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'),
   iri('https://example.org/Human'), 'default_graph')
 ```
 
-A Web address is wrapped in `iri`, a literal keeps its datatype or language,
-and the fourth argument names the graph. So `"5"` as text and `5` as a
-number stay different, and an address never equals a text that happens to
-look like it. A graph pattern in a rule is a list of such goals, joined by
-the variables they share. In the Socrates rule, `var:class` occurs in two
-triples, and only pairs that agree on it lead to a conclusion.
+The wrappers keep different things apart. An address inside `iri` never
+equals a text with the same characters, and the text `"5"` differs from the
+number 5 because a literal carries its datatype. A pattern of several
+triples is a join: the variables they share must get the same value in each.
+The rule about Socrates, "if X has type C and C is a subclass of D, then X
+has type D", joins two triples on `C`. That is the same operation as a join
+of two tables in a database.
 
-A blank node in data says that something exists without naming it. In a
-premise it acts as a variable. In a conclusion it stands for a new
-individual, and eyemind names that after the rule and the values it was
-applied to. The same rule with the same values gives the same name, so
-running the rule again adds nothing.
+A *blank node* means "something, without a name". In logic it is an
+existential quantifier, and what it does depends on where it stands. In the
+premise of a rule it is simply a variable: "if somebody is a parent of X"
+asks for any value that fits. In a conclusion it says that something exists.
+Consider
 
-Comparing graphs is harder than it looks, because the labels of blank nodes
-carry no meaning. The canonical form starts by describing each blank node by
-the triples around it, with every other blank node written as the same
-letter, and hashing that description. A node with a unique hash can be
-numbered at once. Nodes that still look alike are told apart by following
-their links further and further, in every possible order. For most data that
-takes little work. In a carefully built symmetric graph the number of orders
-explodes, which is what the work limit is for.
+```text
+{ ?X a :Child } => { ?X :parent _:p. _:p a :Person }.
+```
+
+or, for every child `x` there is a person `y` who is a parent of `x`. A
+derived fact needs a term to stand for `y`. The usual solution is
+*Skolemization*, in which `y` becomes a function of the values it depends
+on, `y = f(x)`. eyemind makes such a term from the rule and the values of
+its variables. Ann and Bob each get a parent, and these two are different
+terms, though nothing says that they are different people. Before a rule
+creates a new individual, eyemind also looks whether the conclusion is
+already satisfied. If Ann's parent is known, no second one is invented.
+
+The labels of blank nodes have no meaning. `_:x` in one file and `_:b7` in
+another may describe the same thing. So when are two graphs equal? When the
+labels of one can be replaced so that it becomes the other. That is *graph
+isomorphism*, for which no efficient method is known that handles every
+case. To sign a graph or compare it with a hash, one needs a *canonical*
+labelling that comes out the same whatever labels were used. The idea is to
+describe each blank node by its surroundings. Take this graph:
+
+```text
+_:x  :p  :a .
+_:x  :q  _:y .
+_:y  :p  :b .
+```
+
+For each blank node, write down the triples in which it occurs, with `_:a`
+for the node itself and `_:z` for every other blank node. For `_:x` that
+gives `_:a :p :a` and `_:a :q _:z`, and for `_:y` it gives `_:a :p :b` and
+`_:z :q _:a`. These descriptions do not depend on the original labels. They
+are different, so their hashes are too, and sorting the hashes gives a fixed
+order in which the nodes are named `_:c14n0` and `_:c14n1`.
+
+Now take two people who know each other and of whom nothing else is said.
+Their descriptions are identical. The algorithm then looks further, at the
+neighbours, the neighbours of the neighbours and so on, and where nodes
+still look alike it tries the possible orders and keeps the one with the
+smallest result. With `k` nodes that look alike there are up to `k!` orders
+to try. Real data has names, dates and values that quickly tell nodes apart.
+Somebody could however send a very symmetric graph on purpose to keep a
+computer busy, and eyemind stops such a calculation at a work limit.
 [Graph patterns](https://eyereasoner.github.io/eyemind/LS-SPEC#171-graph-patterns) ·
 [Statements as sentences](https://eyereasoner.github.io/eyemind/LS-SPEC#194-statements-as-sentences)
 
@@ -1988,37 +2419,68 @@ Working Group's note on translating SPARQL RL to SPARQL.
 
 ### Technical background
 
-A query compiles to one rule that collects all solutions of its pattern. A
-triple pattern becomes a goal, `.` becomes "and", and `UNION` becomes "or".
-The other parts of the staffing query are built from the same material:
+A SPARQL query describes a pattern, and its answers are the ways to fill in
+the variables. Such a way is called a *solution*: a mapping from variables
+to values, for instance `{?person: ada, ?level: 3}`. The parts of a query
+are operations on collections of solutions, just as in the relational
+algebra behind SQL. A small query on four people shows the main ones:
+
+```sparql
+SELECT ?p ?m WHERE {
+  ?p :knows :rust ; :level ?l .
+  FILTER(?l >= 2)
+  OPTIONAL { ?p :boss ?m }
+  MINUS { ?p :away true }
+}
+```
+
+| Person | Data | Result |
+| --- | --- | --- |
+| Ada | level 3, has boss Grace | A row with `?m` = Grace |
+| Linus | level 2, no boss known | A row in which `?m` has no value |
+| Bob | level `"high"` | No row, as the text `"high"` cannot be compared with 2 |
+| Eve | level 4, away | No row, removed by `MINUS` |
+
+eyemind turns the query into goals. Two triple patterns with a common
+variable become a join, as in the rules of the previous chapter. `UNION`
+becomes "or". The other parts are defined with the logic you have already
+seen:
 
 | SPARQL | In Logic Script |
 | --- | --- |
-| `OPTIONAL` | Either the extra pattern has a solution, or it has none and its variables are marked as unbound. |
-| `MINUS` | A negation: no solution of the other pattern agrees on the shared variables. |
-| `FILTER` | A test at the end of its group. |
-| `:knows+` | Two forward rules that extend a path by one link until nothing is added. |
+| `OPTIONAL { P }` | `P` has a solution, or `not(P)` holds and the variables of `P` are marked as unbound. |
+| `MINUS { P }` | There is no solution of `P` that shares a variable with this one and agrees on all shared variables. |
+| `FILTER(E)` | A test at the end of its group. An error counts as "does not hold". |
+| `:knows+` | A relation of its own, defined by two rules: one link, or a path extended with one more link. |
 
-The last line explains why a path through a cycle ends: the rules derive
-pairs of places, and there are only so many pairs.
+The first two contain a negation, so they need the ranks of [chapter
+2](#2-what-is-not-there). The last is the program for paths of [chapter
+1](#1-a-program-is-a-little-theory). It therefore ends on data with cycles,
+because among `n` people there are at most `n^2` pairs.
 
-SPARQL and rules count differently. A rule derives a fact once, however many
-ways lead to it. A SPARQL query without `DISTINCT` returns a row for each
-solution, also when two rows are the same. eyemind therefore collects the
-solutions in a list, which keeps duplicates, and sorts, groups or cuts that
-list afterwards.
+One difference between rules and queries runs deeper. Rules work with
+*sets*: a fact is true or not, and deriving it twice changes nothing. SPARQL
+works with *multisets*, in which it matters how often a row occurs. Ask for
+the cities of all employees, and Ghent appears as often as people work
+there, unless you write `DISTINCT`. A count or an average would be wrong
+otherwise. eyemind bridges the two with a collection. The query becomes one
+rule that gathers *all* solutions in a list, duplicates included, and
+`DISTINCT`, `GROUP BY`, `ORDER BY` and `LIMIT` are operations on that list.
 
-Errors have a place in SPARQL too. Comparing a number with a date does not
-stop the query. The filter does not hold, or the variable stays unbound. The
-compiled rules follow these outcomes explicitly, as separate cases. An
-unbound value is an ordinary marker in the program, and joining two
-solutions means that each shared variable agrees or is unbound on one side.
+The special value for "unbound" is one more point where rules need care. In
+a join, an unbound variable agrees with every value. A plain comparison
+would say that the marker and a value differ, so the compiled rules test for
+each shared variable whether both sides are equal or one of them is unbound.
+Errors are likewise treated as a third outcome besides true and false.
+`error or true` is true, since the other side already decides, while `error
+and true` remains an error.
 
-Since all of this is written in rules, there is no separate query engine to
-trust. The proof of a table of answers shows that each row belongs there and
-that no row is missing. That the compiled program means what SPARQL
-prescribes is not part of the proof. For that eyemind relies on the W3C test
-suites. `--program` prints the program, so you can also read it yourself.
+The result is that a query needs no engine of its own. The proof shows that
+every row in the answer belongs there and, because the collection is
+complete, that no row is missing. What the proof does not show is that the
+compiled program means what the SPARQL standard says. For that eyemind
+relies on the test suites of W3C, and with `--program` you can read the
+compiled program yourself.
 
 ### Historical background
 
@@ -2105,38 +2567,75 @@ process streams of RDF Messages.
 
 ### Technical background
 
-A profile is a fixed set of rules. The interesting ones treat the vocabulary
-itself as data. A single rule covers every subclass link in every ontology:
+An ontology is data about the vocabulary, such as "every cat is an animal"
+or "a person has one mother". A profile is a fixed set of rules that gives
+those statements their effect. The trick is that a class or property can be
+a value of a variable, so a single rule serves every ontology:
 
 ```js
 implies([type(X, A), subclass_of(A, B)], type(X, B))
+implies([type(P, 'FunctionalProperty'), triple(X, P, Y), triple(X, P, Z)], same_as(Y, Z))
 ```
 
-This is why an ontology can be given as just another input. It also explains
-the boundary of OWL 2 RL. The profile contains what rules of this kind can
-express. A statement such as "every parent has at least two children" would
-require inventing and counting individuals, and has no rule there. The
-option `--owl2rl` then warns that the term is not applied.
+The second rule is about properties that have at most one value. Suppose
+`mother` is such a property, and the data says that Ann's mother is `mary`
+and that Ann's mother is `m_jones`. The rule does not report an error. It
+concludes that `mary` and `m_jones` are two names for one person. That is
+sound reasoning under the assumptions of OWL. Two names may denote the same
+thing, and what is not stated is not false but unknown. This is the
+*open-world assumption*.
 
-Inference and validation look at missing data in opposite ways. OWL assumes
-that the data may be incomplete. If a person can have only one mother and
-the data names two, it concludes that the two names stand for the same
-woman, unless something says they differ. SHACL looks at the graph as it is:
-two values where one is allowed is a violation. Both are useful, but the
-order matters. Validation uses negation and counting, so it has to wait
-until the inference is complete. The ranks of [chapter
-2](#2-what-is-not-there) take care of that, as both are parts of one
-program.
+SHACL starts from the opposite position. It checks whether this graph, as it
+is, has the required form. "A person must have a mother" becomes a rule with
+a negation:
 
-Unit conversion uses two numbers per unit, an offset and a multiplier. For
-Fahrenheit they are 459.67 and 5/9, so 68 °F becomes (68 + 459.67) × 5/9 =
-293.15 kelvin. Each unit also has a *dimension vector* that says how it is
-made of length, mass, time and so on. Two units can be converted only when
-those agree, which keeps a speed from turning into a weight.
+```js
+implies([type(X, 'Person'), not(triple(X, 'mother', _))], violation(X, 'mother'))
+```
 
-An output contract works backward from the triples you ask for. Rules that
-cannot contribute to one of them, or to a contradiction, are left out before
-the run starts.
+| The data says | OWL concludes | SHACL reports |
+| --- | --- | --- |
+| Every person has a mother, and Bob is a person, without a mother in the data | Bob has a mother whom we do not know | Bob's mother is missing |
+| At most one mother is allowed, and Ann has two in the data | The two are the same person | Ann has too many values |
+
+Neither is wrong. They answer different questions: what may I conclude, and
+is this record complete? Used together, the order is important. Validation
+contains negation and counting, so it must see the final result of the
+inference. A person whose type or mother is only derived has to count as
+well. Both sets of rules become one program, in which the ranks of [chapter
+2](#2-what-is-not-there) put inference first.
+
+The first row of the table also shows a boundary. OWL as a whole can say
+things that rules cannot process in a simple way, because one has to reason
+about unknown individuals and about cases. OWL 2 RL is the part that rules
+can handle. It keeps the rounds finite and efficient, since the rules
+introduce no endless series of new individuals. The price is that some valid
+OWL conclusions are not drawn. `--owl2rl` warns about terms in your ontology
+that no rule uses.
+
+Units are a matter of linear functions. Each unit has a multiplier `m` and
+an offset `b` that convert a value to the SI unit:
+
+```text
+SI value = (value + b) × m
+
+36 km/h:   (36 + 0) × 1/3.6         = 10 m/s
+68 °F:     (68 + 459.67) × 5/9      = 293.15 K
+```
+
+Whether two units may be compared follows from their *dimension*, the
+exponents of the base quantities. A speed is length^1 · time^−1, and an
+energy is mass^1 · length^2 · time^−2. Units with the same exponents can be
+converted into each other, and units with different ones cannot. This is a
+necessary test, not a sufficient one: a torque and an energy have the same
+exponents and are still different things, which is why QUDT also records the
+*kind* of quantity.
+
+An output contract applies the idea of demand to a whole program. eyemind
+starts from the triples you ask for, marks the rules that can conclude them,
+then the rules that can supply the premises of those, and so on. Whatever is
+not marked cannot influence the answer, and is left out. Rules that can
+reveal a contradiction are always kept.
 [RDF profiles in detail](#rdf-profiles-in-detail)
 
 ### Historical background
@@ -2226,40 +2725,70 @@ picked at random.
 
 ### Technical background
 
-A message boundary does two things. It ends a scope for names, so that
-`_:reading` in one message has nothing to do with `_:reading` in the next.
-And it says that the message is complete. That second point matters for
-negation. In an endless stream one can never be sure that something will not
-arrive. Within a finished message, "there is no location" is a question with
-an answer.
+Reasoning over a stream has two problems that a single graph does not have.
+The data never ends, so when can you conclude that something is absent? And
+each message is small while the background knowledge can be large, so how do
+you avoid doing the same work for every message?
 
-Streaming is fast because most of the work is the same for each message.
-Suppose the background says that every `TemperatureReading` is a `Reading`,
-and every `Reading` is an `Observation`. A general rule would look up these
-links for every message. eyemind works out the background once, and then
-fills in what is already known, a technique called *specialization* or
-partial evaluation. For messages about temperature it leaves rules such as
-these:
+The message boundary solves the first problem. A message is a complete
+graph. Within it, "there is no location" has a definite answer, whereas in
+an unbounded stream the location might still come. The boundary also limits
+names: `_:reading` in one message has nothing to do with `_:reading` in the
+next.
+
+For the second problem, compare the sizes. Let the background say, among
+thousands of other things, that a temperature reading is a reading and a
+reading is an observation. A message says that `x` is a temperature reading.
+The general rule is
+
+```js
+implies([type(X, A), subclass_of(A, B)], type(X, B))
+```
+
+For each message the engine would look up the same links again. But the
+links are known beforehand, and only `X` differs per message. So eyemind
+first computes everything that follows from the background alone. It then
+fills in the known part of the rules, which leaves short rules for this kind
+of message:
 
 ```js
 implies(type(X, 'TemperatureReading'), type(X, 'Reading'))
 implies(type(X, 'TemperatureReading'), type(X, 'Observation'))
 ```
 
-Such a program belongs to a *shape* of message: which properties and classes
-it uses, whatever the values. The next message with the same shape uses the
-same program with its own values.
+This technique is called *partial evaluation*. If a function `f(b, m)` is
+called many times with the same `b`, you can prepare a function `f_b(m)`
+once, in which all work that depends only on `b` has been done. Here `b` is
+the background and `m` the message.
 
-This is allowed only when new facts cannot undo old conclusions. If a rule
-negates or counts something that a message can add to, what was worked out
-for the background may no longer be true. eyemind recognizes such programs
-and runs them in full for each message, so specialization changes the speed
-but not the answers.
+Which short rules are needed depends on the *shape* of a message: the
+properties and classes that occur in it, without the values. A sensor sends
+thousands of messages but only a few shapes. eyemind makes a program for a
+shape when it first appears and reuses it from then on.
 
-Replay makes the opposite choice. It turns each message into data: an
-envelope with a position, whose payload lists the triples without asserting
-them. A rule can then compare the third message with the second, which
-streaming cannot do. The price is that the whole log has to be read first.
+Why is this correct? Call the facts of the background `B` and those of the
+message `M`. Everything that follows from `B` alone has been computed. A new
+conclusion must therefore use at least one fact that depends on `M`. This is
+the argument of semi-naive evaluation in [chapter
+1](#1-a-program-is-a-little-theory), with the background in the role of the
+old facts. So only rule applications with at least one new premise matter,
+and those are what the short rules contain.
+
+The argument needs monotonicity: what followed from `B` must still follow
+from `B` and `M` together. Negation can break that. If the background
+concludes "no alarm is known, so all is well", a message with an alarm
+undoes it. eyemind recognizes programs that negate or count something a
+message can add to, and runs those in full for each message. The answers are
+the same in both cases. Only the speed differs.
+
+Replay takes a different view and makes the log itself the data. Each
+message becomes a node with a position, and its triples are described rather
+than asserted. "Message 2 says that the temperature is 29" can be true
+without the temperature being 29. A rule can then compare messages, count
+them, or decide which of two contradicting messages to believe. The set is
+complete once the log has been read, so negation over all messages is safe
+as well, and there is a proof. Streaming gives up these comparisons and
+gains an answer after every message, without keeping the earlier ones.
 [RDF message logs](#rdf-message-logs)
 
 ### Historical background
@@ -2357,33 +2886,85 @@ independent support restores nothing, and the rules say so.
 
 ### Technical background
 
-A decision has more than two possible outcomes because its conditions do.
-Each constraint or duty of a policy rule is met, not met or not known. A
-rule applies when nothing in it fails and nothing is unknown. It drops out
-as soon as one part fails, even when others are unknown. Otherwise the
-request is `Undetermined`. If all is known and no rule applies, the answer
-is `NotApplicable`: the policies say nothing about it, and what that means
-in practice is for the application to decide.
+A policy decision has to work with incomplete information, so two truth
+values are not enough. eyemind gives each constraint and duty one of three:
+*met*, *unmet* or *unknown*. This is the logic of Kleene, in which an
+unknown part makes the whole unknown only if it could still change the
+result.
 
-When a permission and a prohibition both apply, a *conflict strategy*
-decides. ODRL has three: the permission wins, the prohibition wins, or the
-policy is void and nothing can be decided. The evaluation names the
-strategy, and the report shows the conflict even when a strategy resolves
-it. The decision and its reason are thus two separate results.
+Combined constraints show how this is computed. Count the members that are
+certainly met, `L`, and those that are met or unknown, `H`. The true number
+lies between the two. Each operator says how many members must be met:
 
-Each of these outcomes is an ordinary rule, and most contain a negation:
-allowed *unless* a prohibition remains, prohibited *unless* permission wins.
-The ranks of [chapter 2](#2-what-is-not-there) settle constraints before
-rules, rules before conflicts and conflicts before decisions.
+| Operator, for `N` members | Allowed number |
+| --- | --- |
+| `odrl:and` | exactly `N` |
+| `odrl:or` | 1 to `N` |
+| `odrl:xone` | exactly 1 |
 
-The outage example rests on how recursion works. Its rules derive that a
-service is up only from services already known to be up, starting from the
-machines that run. If payment waits for the risk check and the risk check
-for payment, neither is ever derived. Nothing needs to detect the loop,
-because in the least set of conclusions nothing holds without a reason from
-outside. The cheapest plan is then a plan for which no cheaper one works.
-This takes a negation over the complete list of working plans, so the proof
-covers the claim that there is nothing better.
+If the whole interval from `L` to `H` lies inside the allowed range, the
+constraint is met, whatever the unknown members turn out to be. If the two
+do not overlap, it is unmet. Otherwise it is unknown. Take two members, one
+met and one unknown, so that `L` = 1 and `H` = 2. For `odrl:or` that is met.
+For `odrl:and` and `odrl:xone` it is unknown, because the second member will
+decide.
+
+A rule of a policy fails as soon as one of its parts is unmet, even if
+others are unknown. It applies when all parts are met. If neither is the
+case, the request is `Undetermined`. When everything is known, the rules
+that apply give the decision:
+
+| Rules that apply | Decision |
+| --- | --- |
+| Only permissions | `Allowed` |
+| Only prohibitions | `Prohibited` |
+| Both | The conflict strategy decides |
+| None | `NotApplicable` |
+
+ODRL has three strategies for a conflict: the permission wins, the
+prohibition wins, or the policy is void, and then the decision is
+`Undetermined`. The report always names the conflict, even when the strategy
+resolves it. `NotApplicable` is not a refusal. It says that the policies are
+silent, and the application must know what to do in that case. All these
+tables are ordinary rules with negations, such as "allowed if a permission
+remains and no prohibition does", and the ranks of [chapter
+2](#2-what-is-not-there) make sure that constraints are settled before
+rules, and rules before decisions.
+
+The outage example uses recursion, and a loop in it could be a trap. A
+service is up when all it needs is up. In this small version, payment needs
+the risk check and the risk check needs payment:
+
+```js
+fact(needs('payment', 'risk'), needs('risk', 'payment'), running('bank'))
+implies(running(X), up(X))
+implies([needs(X, Y), up(Y)], up(X))
+```
+
+Two sets of facts agree with these rules. In one, only the bank is up. In
+the other, payment and the risk check are up as well, each because of the
+other. The second is consistent but circular: nothing outside the loop
+started it. eyemind computes the *least* model of [chapter
+1](#1-a-program-is-a-little-theory), which begins with the machines that run
+and adds only what has a reason. So it finds the first set, and it does not
+need a special test for loops. In the real example, another source supplies
+the risk signal, and the loop is no obstacle.
+
+Finding the cheapest repair is an optimization. Four machines are down, so
+there are 2^4 = 16 sets of repairs. For each of them the rules work out
+which services would run. A plan is the best when it restores the critical
+services and no plan that does so costs less:
+
+```text
+best(P, c)   if   feasible(P, c)   and   not (feasible(P', c') and c' < c)
+```
+
+The negation runs over the complete list of feasible plans, and that is why
+the proof covers optimality and not only that the plan works. Repairing the
+catalog replica for 2 and the bank backup for 1 costs 3, and Checker
+confirms that none of the other plans is both cheaper and sufficient. With
+`n` broken machines there are 2^n sets, so this complete method is meant for
+small numbers of candidates.
 [Positive least model](https://eyereasoner.github.io/eyemind/LS-SPEC#73-positive-least-model) ·
 [ODRL in detail](#odrl-in-detail)
 

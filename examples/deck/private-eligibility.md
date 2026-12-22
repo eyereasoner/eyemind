@@ -7,11 +7,11 @@
 ## The question
 
 Ana's city grants a housing allowance by public rules: a resident of Belgium
-with an income below 35000 is eligible, and so is anyone with an address and an
-income below 20000. Ana holds a credential in which the social services sign her
-income, her residence and her address. Can she show the city that she is
-eligible, under those rules, without revealing what she earns or where she
-lives?
+with an income below 35,000 euros is eligible, and so is anyone with an
+address and an income below 20,000 euros. Ana holds a credential in which the
+social services sign her income, her residence and her address. Can she show
+the city that she is eligible, under those rules, without revealing what she
+earns or where she lives?
 
 ## Historical background
 
