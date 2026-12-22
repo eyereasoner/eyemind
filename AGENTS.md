@@ -297,7 +297,8 @@ instead.
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
 - `PAPER.md`: a white paper on eyemind, mostly prose and under 15 pages,
-  describing the release its title box names.
+  with a title box like the book's. A release updates it as it does the book: `tools/version.js`
+  syncs its version, and a change that makes its text wrong updates the text with it.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book
   and the stake in the ground for what eyemind does now: every capability
   has its place in it. Parts I–IV are short chapters, each ending with a
@@ -520,7 +521,7 @@ release. The script rejects empty and version-only messages before doing work.
 
 The script requires a clean working tree, switches to `main`, pulls with
 `--ff-only`, runs `npm test` under a memory cap, bumps the version with
-`npm version`, writes it into `src/version.js`, the specifications and the book with
+`npm version`, writes it into `src/version.js`, the specifications, the book and the paper with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and

@@ -2,7 +2,7 @@
 
 ```text
 Title:      Answers That Can Be Checked: A White Paper on eyemind
-Describes:  eyemind 1.0.42, December 2026
+Version:    eyemind 1.0.43
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
@@ -391,7 +391,7 @@ write and review rules about data published in it.
 
 Support for a standard is only useful if it means the same as everybody
 else's. For these languages the public test collections decide what is
-correct, as Section 9 explains. In the recorded run for version 1.0.42,
+correct, as Section 9 explains. In the recorded run for this release,
 eyemind passed every applicable case for RDF, SPARQL queries and updates,
 SPARQL RL, SHACL and Notation3. Several of the standards involved,
 among them SPARQL 1.2 and SHACL 1.2, are still being developed at the W3C,
@@ -450,17 +450,21 @@ it to a particular model is left to the application.
 Sometimes a proof reveals too much. A city may need to know that Ana's
 income is below a threshold, but it does not need to know her income.
 eyemind includes a way to handle such cases. An issuer, such as a social
-service, digitally signs facts about Ana. Ana's own program shows that she
-qualifies and sends along a mathematical proof that the hidden amount is
-below the limit. The city checks the signature, the rule and the comparison
-without ever seeing the number. The underlying technique, the
+service, digitally signs facts about Ana, for a limited period. Ana's own
+program shows that she qualifies and adds a mathematical proof that the
+hidden amount is below the limit. She signs the result with her own key, for
+this city and this request only, so a copy is of no use to anybody else. The
+city checks the signatures, the rule and the comparison without ever seeing
+the number, and the issuer can withdraw what it signed. The underlying technique, the
 *zero-knowledge proof*, dates from the 1980s, and the roles of issuer, holder
 and verifier match those of the W3C standard for verifiable credentials
 [15].
 
 This part of eyemind is for demonstration only. An independent expert has
 not audited the cryptography, and it should not be used with real personal
-data.
+data. The city can also still recognize Ana from one request to the next. A
+published [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
+states what is protected and what is not.
 
 ## 9. Why believe the checker?
 
@@ -475,7 +479,7 @@ decides which one is wrong.
 
 The second is **tests written by others**. For Web standards, the W3C and
 other communities publish large collections of test cases. The recorded test
-run for version 1.0.42 covers more than 18,000 cases, including the project's
+run for this release covers more than 18,000 cases, including the project's
 own. It has no failures, and 20 cases are marked as disputed because the
 project considers the expected result to contradict the standard it tests.
 The [test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)

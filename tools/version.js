@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Write the version of package.json everywhere else it appears: the
-// library's VERSION and the version the specifications and the book describe.
+// library's VERSION and the version the specifications, the book and the paper describe.
 //
 //     node tools/version.js            sync from package.json
 //     node tools/version.js --check    exit 1 when a file disagrees
@@ -16,6 +16,7 @@ const PLACES = [
   ['LE-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['PL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['BOOK.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
+  ['PAPER.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
 ];
 
 const stale = [];

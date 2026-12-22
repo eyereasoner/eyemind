@@ -55,13 +55,15 @@ export const tests = {
     for (const path of pages) assert.doesNotMatch(read(path), /(?:eyemind|\.\.)\/guides\//, `${path} links the guides`);
   },
 
-  'the book opens with a title box like the specifications, at the package version'() {
+  'the book and the paper open with a title box like the specifications, at the package version'() {
     const { version } = JSON.parse(read('package.json'));
-    const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(book())?.[1] ?? '';
-    assert.match(box, /^Title: {6}The Art of eyemind\b/m);
-    assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));
-    assert.match(box, /^Author: {5}Jos De Roo /m);
-    assert.equal(box.split('\n')[2], /^Author: .+$/m.exec(read('LS-SPEC.md'))[0], 'the author line of the specifications');
+    for (const [text, title] of [[book(), /^Title: {6}The Art of eyemind\b/m], [read('PAPER.md'), /^Title: {6}Answers That Can Be Checked\b/m]]) {
+      const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(text)?.[1] ?? '';
+      assert.match(box, title);
+      assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));
+      assert.match(box, /^Author: {5}Jos De Roo /m);
+      assert.equal(box.split('\n')[2], /^Author: .+$/m.exec(read('LS-SPEC.md'))[0], 'the author line of the specifications');
+    }
   },
 
   'the book shows every cartoon of its scene scripts, with alt text and a visible caption'() {
@@ -136,7 +138,7 @@ export const tests = {
   },
 
   'links to the book from other documents name its headings'() {
-    const documents = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'ls-conformance/README.md',
+    const documents = ['README.md', 'PAPER.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'ls-conformance/README.md',
       ...readdirSync(join(ROOT, 'examples', 'deck')).map((name) => `examples/deck/${name}`)];
     const headings = anchors('BOOK.md');
     for (const path of documents) {

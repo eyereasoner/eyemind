@@ -109,7 +109,7 @@ export const tests = {
   },
 
   'links to GitHub Pages sites leave out the .html extension'() {
-    const files = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md', '_layouts/default.html',
+    const files = ['README.md', 'BOOK.md', 'PAPER.md', ...specifications, 'AGENTS.md', '_layouts/default.html',
       ...['src', 'bin', 'tools', 'test', 'ls-conformance', 'le-conformance', 'pl-conformance', 'bench', 'playground', 'reports', 'examples', 'examples/deck']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))];
     for (const path of files) {
@@ -119,7 +119,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md',
+    const sources = ['README.md', 'BOOK.md', 'PAPER.md', ...specifications, 'AGENTS.md',
       ...['src', 'bin', 'tools', 'test', 'ls-conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'book/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
