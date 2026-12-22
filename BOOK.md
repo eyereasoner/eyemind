@@ -1047,7 +1047,7 @@ a Logic Program*. They translated provisions of the 1981 Act into
 clauses that could answer questions about cases. The paper received the
 inaugural CodeX Prize in 2021. The citizenship example follows its
 treatment of section 1.
-[Sergot et al., *The British Nationality Act as a Logic Program*](https://logic.stanford.edu/logicprogramming/readings/british_nationality.pdf) ·
+[Sergot et al., *The British Nationality Act as a Logic Program*](https://www.doc.ic.ac.uk/~rak/papers/British%20Nationality%20Act.pdf) ·
 [Imperial College London on the CodeX Prize](https://www.imperial.ac.uk/news/219293/doc-researchers-awarded-2021-inaugural-codex/)
 
 The consumer example draws from Directive 2011/83/EU. It uses the
