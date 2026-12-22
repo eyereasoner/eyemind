@@ -12,6 +12,8 @@ import { RDF, XSD } from './namespaces.js';
 export const LS_JSONLD = 'https://eyereasoner.github.io/eyemind/logic-script#';
 export const LS_JSONLD_CONTEXT_URL = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
 const VARIABLE = `${LS_JSONLD}var/`;
+// The selective disclosure statements, one of which makes a program a request.
+export const CREDENTIAL_STATEMENTS = ['GenerateKey', 'Issue', 'Present', 'Verify', 'Revoke'];
 
 // The published context, also served at LS_JSONLD_CONTEXT_URL. A run never
 // fetches it: the processor supplies this copy for that URL.
@@ -25,15 +27,27 @@ export const LS_JSONLD_CONTEXT = {
     rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
     xsd: XSD,
     Program: 'ls:Program',
-    Issue: { '@id': 'ls:Issue', '@context': { issuer: 'ls:issuer', seed: 'ls:seed' } },
+    GenerateKey: { '@id': 'ls:GenerateKey', '@context': { seed: 'ls:seed' } },
+    Issue: { '@id': 'ls:Issue', '@context': {
+      issuer: 'ls:issuer', seed: 'ls:seed', holderKey: 'ls:holderKey', validFrom: 'ls:validFrom', validUntil: 'ls:validUntil',
+    } },
     Present: { '@id': 'ls:Present', '@context': {
+      audience: 'ls:audience',
       nonce: 'ls:nonce',
+      seed: 'ls:seed',
+      at: 'ls:at',
       neverUse: { '@id': 'ls:neverUse', '@container': '@list' },
       neverReveal: { '@id': 'ls:neverReveal', '@container': '@list' },
     } },
     Verify: { '@id': 'ls:Verify', '@context': {
+      audience: 'ls:audience',
       nonce: 'ls:nonce',
+      at: 'ls:at',
       trust: { '@id': 'ls:trust', '@type': '@json' },
+    } },
+    Revoke: { '@id': 'ls:Revoke', '@context': {
+      issuer: 'ls:issuer', seed: 'ls:seed', validFrom: 'ls:validFrom', validUntil: 'ls:validUntil',
+      credentials: { '@id': 'ls:credentials', '@container': '@list' },
     } },
     Fact: 'ls:Fact',
     Rule: 'ls:Rule',
@@ -523,16 +537,16 @@ function directProgram(text, { base, patterns }) {
     };
     for (const [i, node] of document.statements.entries()) {
       const kind = object(node) ? node['@type'] : null;
-      const credential = ['Issue', 'Present', 'Verify'].includes(kind);
+      const credential = CREDENTIAL_STATEMENTS.includes(kind);
       if (typeof kind !== 'string' || (!credential && !Object.hasOwn(FIELDS, kind))) indirect();
       if (!comment(node.comment)) indirect();
       statements.push({ node: new Struct('bnode', ['<JSON-LD program>', `s${i + 1}`]), type: new Struct('iri', [LS_JSONLD + kind]), kind, index: i + 1, start: stated.length });
       if (credential) {
-        if (request) throw new EyemindError('use only one Issue, Present or Verify statement');
+        if (request) throw new EyemindError('use only one GenerateKey, Issue, Present, Verify or Revoke statement');
         const { and, comment: note, ...fields } = node;
         request = fields;
-        if (kind === 'Issue') {
-          if (and !== undefined) throw new EyemindError('Issue takes facts from the program, without "and"');
+        if (kind !== 'Present' && kind !== 'Verify') {
+          if (and !== undefined) throw new EyemindError(`${kind} asks no question, so it takes no "and"`);
         } else {
           if (!Array.isArray(and) || and.length !== 1 || typeof and[0]?.call !== 'string') {
             throw new EyemindError(`${kind} needs one ground call in "and"`);

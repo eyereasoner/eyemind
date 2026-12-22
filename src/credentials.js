@@ -1,15 +1,17 @@
-// The Issue, Present and Verify statements of LS-SPEC Section 24. An issuer
-// signs claims; a holder runs the ordinary solver on their clear claims only;
+// The GenerateKey, Issue, Present, Verify and Revoke statements of LS-SPEC
+// Section 24. An issuer signs claims bound to a holder's key; a holder runs the
+// ordinary solver on their clear claims only and signs the presentation;
 // a verifier replays the selected clauses on disclosed terms, without
 // calling the solver or receiving the private search tree.
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { canonicalJson } from './jsonld.js';
+import { CREDENTIAL_STATEMENTS } from './jsonld-rules.js';
 import { Solver } from './engine.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source, isGroundFact } from './program.js';
 import { readTerm } from './reader.js';
 import { Env, EyemindError, Struct, Var, copyResolved, isCallable, isGround, isTerm, key, unify } from './terms.js';
 import { Lettering, write } from './writer.js';
-import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, proveComparison, scalarHex, sign, verify, verifyComparison } from './credential-crypto.js';
+import { claimDigest, commit, decodeScalar, generateKey, hashHex, hashScalar, isPublicKey, proveComparison, randomHex, randomScalar, scalarHex, sign, verify, verifyComparison } from './credential-crypto.js';
 
 const st = (name, ...args) => new Struct(name, args);
 // The signed format fixes the type names, commitment functor and hash labels.
@@ -44,39 +46,95 @@ function ruleHash(rules) {
   return hashHex('ls/credential/rules', canonical.join('\n'));
 }
 
-// ------------------------------------------------------------ Issuing
+// ------------------------------------------------------------ Keys and time
 
-// The key of an issuer, derived from its document's seed, so that a demo
-// issues the same credential every time; a real issuer keeps its seed secret.
-const keyOf = (seed) => generateKey(hashScalar('ls/credential/key', seed));
-// RFC 8785 fixes the signed bytes independently of object member order.
-const signed = ({ issuer, key, holder, digests }) => canonicalJson({ '@type': 'Credential', issuer, key, holder, digests });
+// A secret key comes from a KeyPair document, or for a demonstration that is
+// the same every time from the seed its program states.
+function signer(seed, pairs, role) {
+  check((seed === undefined ? 0 : 1) + pairs.length === 1, `${role} needs one key: a KeyPair document, or a seed for a demonstration`);
+  if (seed !== undefined) {
+    check(typeof seed === 'string' && seed.length && seed.isWellFormed(), 'a seed is a nonempty string');
+    return { ...generateKey(hashHex('ls/credential/key', seed)), seeded: true };
+  }
+  const key = generateKey(pairs[0].secret);
+  check(pairs[0].public === key.public, 'the public key of the KeyPair document does not belong to its secret key');
+  return key;
+}
+
+// An instant in UTC to the second, so that instants compare as text.
+function instant(value, field) {
+  const ok = typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value);
+  const date = ok ? new Date(value) : null;
+  check(ok && !Number.isNaN(date.getTime()) && date.toISOString() === value.replace('Z', '.000Z'),
+    `${field} must be a UTC instant such as "2026-12-31T23:59:59Z"`);
+  return value;
+}
+const clock = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+const currentAt = ({ validFrom, validUntil }, at) => validFrom <= at && at <= validUntil;
+function period({ validFrom, validUntil }) {
+  check(instant(validFrom, 'validFrom') <= instant(validUntil, 'validUntil'), 'validUntil lies before validFrom');
+}
+
+const ISSUER = /^[a-z][a-z0-9_-]*$/, ID = /^[0-9a-f]{32}$/;
+const issuerName = (name) => check(typeof name === 'string' && ISSUER.test(name), 'issuer must be a lowercase issuer name');
+const ids = (list) => Array.isArray(list) && list.every((id) => typeof id === 'string' && ID.test(id));
+
+// RFC 8785 fixes the signed bytes independently of object member order. The
+// @type inside them keeps a signature on one kind of document from serving as
+// a signature on another.
+const signedCredential = ({ issuer, key, id, holder, holderKey, validFrom, validUntil, digests }) =>
+  canonicalJson({ '@type': 'Credential', issuer, key, id, holder, holderKey, validFrom, validUntil, digests });
+const signedList = ({ issuer, key, validFrom, validUntil, revoked }) =>
+  canonicalJson({ '@type': 'RevocationList', issuer, key, validFrom, validUntil, revoked });
+const signedPresentation = ({ signature, ...rest }) => canonicalJson(rest);
+
+// ------------------------------------------------------------ Issuing
 
 // The holder's copy of a credential: the signed digests, and for each claim
 // its text, its committed form, its salt and the openings of its commitments.
-function issue(sources, { issuer, seed }) {
-  check(typeof issuer === 'string' && /^[a-z][a-z0-9_-]*$/.test(issuer), 'issuer must be a lowercase issuer name');
-  check(typeof seed === 'string' && seed.length, 'an issuer needs a nonempty seed');
-  const key = keyOf(seed);
+function issue(sources, { issuer, seed, holderKey, validFrom, validUntil }, pairs) {
+  issuerName(issuer);
+  check(isPublicKey(holderKey), 'holderKey must be the public key of the holder');
+  period({ validFrom, validUntil });
+  const key = signer(seed, pairs, 'an issuer');
   let holder = null;
-  const claims = sources.map(({ head: term, line, kind }, i) => {
+  const facts = sources.map(({ head: term, line, kind }) => {
     check(kind === 'fact' && term instanceof Struct && isGroundFact(term) && !hasCommitment(term),
       `statement ${line} must be a ground Fact`);
     check(typeof term.args[0] === 'string' && term.args[0].isWellFormed(), `statement ${line} must name its holder first`);
     check(holder === null || holder === term.args[0], `statement ${line} names a different holder`);
     holder = term.args[0];
-    const claim = text(term), openings = [];
+    return { term, claim: text(term) };
+  });
+  // Salts and blindings are random, so that the issuer's key, if it ever
+  // leaks, does not open what a holder kept hidden. A seed derives them, for
+  // a demonstration only.
+  const id = key.seeded ? hashHex('ls/credential/id', key.secret, issuer, holderKey, validFrom, validUntil, ...facts.map(({ claim }) => claim)).slice(0, 32) : randomHex(16);
+  const blindingOf = (i, position) => (key.seeded ? hashScalar('ls/credential/blinding', key.secret, id, i, position) : randomScalar());
+  const saltOf = (i) => (key.seeded ? hashHex('ls/credential/salt', key.secret, id, i).slice(0, 32) : randomHex(16));
+  const claims = facts.map(({ term, claim }, i) => {
+    const openings = [];
     const form = new Struct(term.name, term.args.map((arg, position) => {
       if (typeof arg !== 'bigint') return arg;
-      const blinding = hashScalar('ls/credential/blinding', key.secret, claim, position, i);
+      const blinding = blindingOf(i, position);
       openings.push({ position, value: String(arg), blinding: scalarHex(blinding) });
       return st(COMMITMENT, commit(arg, blinding).encode());
     }));
-    const salt = hashHex('ls/credential/salt', key.secret, claim, i).slice(0, 32);
+    const salt = saltOf(i);
     return { claim, form: text(form), salt, openings, digest: claimDigest(salt, text(form)) };
   });
-  const credential = { '@type': 'Credential', issuer, key: key.public, holder, digests: claims.map((c) => c.digest) };
-  return { ...credential, signature: sign(key.secret, signed(credential)), claims: claims.map(({ digest, ...rest }) => rest) };
+  const credential = { '@type': 'Credential', issuer, key: key.public, id, holder, holderKey, validFrom, validUntil, digests: claims.map((c) => c.digest) };
+  return { ...credential, signature: sign(key.secret, signedCredential(credential)), claims: claims.map(({ digest, ...rest }) => rest) };
+}
+
+// The signed list of an issuer's revoked credentials, current for a period.
+function revoke({ issuer, seed, validFrom, validUntil, credentials }, pairs) {
+  issuerName(issuer);
+  period({ validFrom, validUntil });
+  check(ids(credentials), 'credentials must be an array of credential ids');
+  const key = signer(seed, pairs, 'an issuer');
+  const list = { '@type': 'RevocationList', issuer, key: key.public, validFrom, validUntil, revoked: [...new Set(credentials)].sort() };
+  return { ...list, signature: sign(key.secret, signedList(list)) };
 }
 
 // ------------------------------------------------------------ Deriving
@@ -141,17 +199,20 @@ function leakage(conclusion, statements, issuers, needs) {
   return lines;
 }
 
-const context = (nonce, rulesHash, commitment) => hashHex('ls/credential/context', nonce, rulesHash, commitment);
+// What a range proof is bound to, so that it serves in no other presentation.
+const context = ({ audience, nonce, hash }, holderKey, commitment) => hashHex('ls/credential/context', audience, nonce, hash, holderKey, commitment);
 
 // ------------------------------------------------------------ Presenting
 
 function checkCredential(credential) {
   check(credential?.['@type'] === 'Credential' && typeof credential.issuer === 'string' &&
-    /^[a-z][a-z0-9_-]*$/.test(credential.issuer) && typeof credential.key === 'string' &&
+    ISSUER.test(credential.issuer) && typeof credential.key === 'string' &&
+    typeof credential.id === 'string' && ID.test(credential.id) && isPublicKey(credential.holderKey) &&
     (typeof credential.holder === 'string' && credential.holder.isWellFormed() || credential.holder === null) &&
     Array.isArray(credential.digests) && credential.digests.every((d) => typeof d === 'string' && /^[0-9a-f]{64}$/.test(d)),
     'expected a credential with signed digests');
-  check(verify(credential.key, signed(credential), credential.signature), `the credential of ${credential.issuer} has no valid signature`);
+  period(credential);
+  check(verify(credential.key, signedCredential(credential), credential.signature), `the credential of ${credential.issuer} has no valid signature`);
 }
 
 function openClaim(credential, claim, index, where) {
@@ -174,9 +235,11 @@ function openClaim(credential, claim, index, where) {
   return new Struct(form.name, args);
 }
 
-function holderFacts(credentials) {
+function holderFacts(credentials, key, at) {
   return credentials.flatMap((credential, c) => {
     checkCredential(credential);
+    check(credential.holderKey === key.public, `the credential of ${credential.issuer} is bound to another holder key`);
+    if (!currentAt(credential, at)) return [];
     check(Array.isArray(credential.claims) && credential.digests.length === credential.claims.length, 'expected a complete credential');
     return credential.claims.map((claim, index) => {
       const clear = openClaim(credential, claim, index, `claim ${index + 1}`);
@@ -222,8 +285,9 @@ function* proofTrees(solver, goal) {
   }
 }
 
-function present({ rules, hash, goal, nonce }, credentials, policy, options) {
-  const facts = holderFacts(credentials);
+function present(request, credentials, key, at, policy, options) {
+  const { rules, hash, goal, nonce, audience } = request;
+  const facts = holderFacts(credentials, key, at);
   const program = new Program([...facts.map((f) => new Source('fact', f.clear, [])), ...rules]);
   const solver = new HolderSolver(program, { ...options, proof: true });
   let best;
@@ -244,23 +308,25 @@ function present({ rules, hash, goal, nonce }, credentials, policy, options) {
     const score = views.length + derived.needs.length;
     if (!best || score < best.score) best = { plan, hidden, derived, score };
   }
-  check(best, `no proof of ${text(goal)} is allowed by the policy`);
+  const lapsed = credentials.filter((credential) => !currentAt(credential, at)).length;
+  check(best, `no proof of ${text(goal)} is allowed by the policy${lapsed ? `; ${lapsed} of the credentials ${lapsed === 1 ? 'is' : 'are'} not valid at ${at}` : ''}`);
   // The used credentials, without the holder's secrets, and the claims as a
   // verifier sees them: hidden ones as committed forms, revealed ones opened.
   const used = [...new Set(best.plan.claims.map((fact) => fact.credential))];
   const comparisons = best.derived.needs.map(({ op, commitment, bound }) => {
     const owner = best.plan.claims.find((fact) => fact.claim.openings.some((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment));
     const opening = owner.claim.openings.find((o) => commit(BigInt(o.value), decodeScalar(o.blinding)).encode() === commitment);
-    return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(nonce, hash, commitment));
+    return proveComparison(op, BigInt(opening.value), decodeScalar(opening.blinding), bound, context(request, key.public, commitment));
   });
-  return {
+  const presentation = {
     '@type': 'Presentation',
     conclusion: text(best.derived.conclusion),
     rules: hash,
+    audience,
     nonce,
     credentials: used.map((c) => {
-      const { issuer, key, holder, digests, signature: { r, s } } = credentials[c];
-      return { '@type': 'Credential', issuer, key, holder, digests, signature: { r, s } };
+      const { issuer, key: issuerKey, id, holder, holderKey, validFrom, validUntil, digests, signature } = credentials[c];
+      return { '@type': 'Credential', issuer, key: issuerKey, id, holder, holderKey, validFrom, validUntil, digests, signature };
     }),
     claims: best.plan.claims.map((fact, i) => ({
       credential: used.indexOf(fact.credential), index: fact.index, salt: fact.claim.salt, form: fact.claim.form,
@@ -270,26 +336,50 @@ function present({ rules, hash, goal, nonce }, credentials, policy, options) {
     root: best.plan.root,
     comparisons,
   };
+  // The holder signs all of it, the nonce and the audience included. Without
+  // credentials the steps rest on public facts, and nobody vouches for them.
+  return used.length ? { ...presentation, signature: sign(key.secret, signedPresentation(presentation)) } : presentation;
 }
 
 // ------------------------------------------------------------ Verifying
 
-function verifyPresentation({ rules, hash, nonce, goal }, trust, document) {
+// The ids each trusted issuer revoked, from its signed and current lists.
+function revocations(lists, trust, at) {
+  const revoked = new Map();
+  for (const list of lists) {
+    check(typeof list.issuer === 'string' && ISSUER.test(list.issuer) && ids(list.revoked), 'malformed revocation list');
+    period(list);
+    check(trust.get(list.issuer)?.key === list.key && verify(list.key, signedList(list), list.signature), `the revocation list of ${list.issuer} is not signed by a trusted issuer`);
+    check(currentAt(list, at), `the revocation list of ${list.issuer} is not valid at ${at}`);
+    revoked.set(list.issuer, new Set([...revoked.get(list.issuer) ?? [], ...list.revoked]));
+  }
+  return revoked;
+}
+
+function verifyPresentation(request, trust, lists, at, document) {
+  const { rules, hash, nonce, audience, goal } = request;
   const lines = [];
   try {
     let p;
     try { p = JSON.parse(document); } catch { throw new EyemindError('the presentation is not JSON'); }
     if (p?.['@type'] !== 'Presentation') throw new EyemindError('the document is not an LS presentation');
     if (p.rules !== hash) throw new EyemindError('the presentation was made under other rules');
+    if (p.audience !== audience) throw new EyemindError(`the presentation is for "${p.audience}", not "${audience}"`);
     if (p.nonce !== nonce) throw new EyemindError(`the presentation answers the nonce "${p.nonce}", not "${nonce}"`);
     check([p.credentials, p.claims, p.steps, p.comparisons].every(Array.isArray), 'malformed presentation arrays');
-    const credentials = p.credentials;
+    const credentials = p.credentials, revoked = revocations(lists, trust, at), holderKey = credentials[0]?.holderKey;
     credentials.forEach((credential) => {
       const trusted = trust.get(credential.issuer);
       if (!trusted) throw new EyemindError(`the issuer ${credential.issuer} is not trusted`);
       if (trusted.key !== credential.key) throw new EyemindError(`the credential of ${credential.issuer} is signed with another key than the trusted one`);
       checkCredential(credential);
+      check(currentAt(credential, at), `the credential of ${credential.issuer} is not valid at ${at}`);
+      check(credential.holderKey === holderKey, 'the credentials are bound to different holder keys');
+      check(!trusted.revocation || revoked.has(credential.issuer), `a current revocation list of ${credential.issuer} is needed`);
+      check(!revoked.get(credential.issuer)?.has(credential.id), `${credential.issuer} revoked the credential ${credential.id}`);
     });
+    if (credentials.length) check(verify(holderKey, signedPresentation(p), p.signature), 'the holder of the credentials did not sign this presentation');
+    else check(p.signature === undefined, 'a presentation without credentials has no holder to sign it');
     const issuers = [];
     const views = p.claims.map((claim, i) => {
       const credential = credentials[claim.credential];
@@ -307,17 +397,20 @@ function verifyPresentation({ rules, hash, nonce, goal }, trust, document) {
     if (proofs.length !== needs.length) throw new EyemindError(`the steps need ${needs.length} range proofs, and the presentation has ${proofs.length}`);
     needs.forEach(({ op, commitment, bound }, i) => {
       const proof = proofs[i];
-      if (proof.op !== op || proof.commitment !== commitment || proof.bound !== String(bound) || !verifyComparison(proof, context(nonce, hash, commitment))) {
+      if (proof.op !== op || proof.commitment !== commitment || proof.bound !== String(bound) || !verifyComparison(proof, context(request, holderKey, commitment))) {
         throw new EyemindError(`range proof ${i + 1} does not show that a hidden value is ${SYMBOLS[op]} ${bound}`);
       }
     });
     const resting = [...new Set(issuers)].map((issuer) => `${issuer} (${[...new Set(views.filter((_, i) => issuers[i] === issuer).map(predicate))].join(', ')})`);
-    lines.push('% LS presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`, '% a verifier learns:',
+    const evidence = [...new Set(issuers)].map((issuer) => `${revoked.has(issuer) ? 'checked' : 'not checked'} for ${issuer}`);
+    lines.push('% LS presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`,
+      ...(credentials.length ? [`% signed by the holder of: ${holderKey}`, `% valid at: ${at}`, `% revocation: ${evidence.join(', ')}`] : []), '% a verifier learns:',
       ...leakage(conclusion, views, issuers, needs).map((line) => `%   ${line}`));
     return { valid: true, lines };
   } catch (error) {
+    // A message may quote the presentation, which must not add lines to the report.
     if (!(error instanceof EyemindError)) return { valid: false, lines: ['% LS presentation: not checked: malformed evidence'] };
-    return { valid: false, lines: [`% LS presentation: not checked: ${error.message.replace(/^.*?LS credential: /, '')}`] };
+    return { valid: false, lines: [`% LS presentation: not checked: ${error.message.replace(/^.*?LS credential: /, '').replace(/[\p{Cc}\u2028\u2029]/gu, ' ')}`] };
   }
 }
 
@@ -333,18 +426,22 @@ function trustEntries(entries) {
   for (const entry of entries) {
     check(typeof entry?.issuer === 'string' && typeof entry.key === 'string' && /^[0-9a-f]{64}$/.test(entry.key),
       'each trust entry needs an issuer and a public key');
-    check(Object.keys(entry).every((field) => ['issuer', 'key', 'predicates'].includes(field)), 'unknown trust field');
+    check(Object.keys(entry).every((field) => ['issuer', 'key', 'predicates', 'revocation'].includes(field)), 'unknown trust field');
+    check(isPublicKey(entry.key), `the key of ${entry.issuer} is not a public key`);
+    check(entry.revocation === undefined || typeof entry.revocation === 'boolean', 'revocation must be true or false');
     check(!trust.has(entry.issuer), `duplicate trust entry for ${entry.issuer}`);
     const predicates = entry.predicates === undefined ? null : names(entry.predicates, 'predicates');
-    trust.set(entry.issuer, { key: entry.key, predicates });
+    trust.set(entry.issuer, { key: entry.key, predicates, revocation: entry.revocation === true });
   }
   return trust;
 }
 
 // A verifier must check the actual LS question. A projected query would
 // introduce private compiler clauses, which these requests do not support.
-function question(program, nonce) {
-  check(typeof nonce === 'string', 'nonce must be a string');
+function question(program, { nonce, audience }) {
+  for (const [field, value] of Object.entries({ nonce, audience })) {
+    check(typeof value === 'string' && value.length && value.isWellFormed(), `${field} must be a nonempty string`);
+  }
   const queries = program.clauses.filter((clause) => clause.forward);
   check(queries.length === 1 && queries[0].head === 'true' && queries[0].body.length === 1 &&
     isGroundFact(queries[0].body[0]), 'use one ground call in "and"');
@@ -360,47 +457,67 @@ function question(program, nonce) {
       `statement ${line} supports only logical calls and lt, le, gt or ge comparisons`);
     }
   }
-  return { goal, rules, hash: ruleHash(rules), nonce };
+  return { goal, rules, hash: ruleHash(rules), nonce, audience };
 }
 
 const FIELDS = {
-  Issue: ['issuer', 'seed'],
-  Present: ['nonce', 'neverUse', 'neverReveal'],
-  Verify: ['nonce', 'trust'],
+  GenerateKey: ['seed'],
+  Issue: ['issuer', 'seed', 'holderKey', 'validFrom', 'validUntil'],
+  Present: ['audience', 'nonce', 'seed', 'at', 'neverUse', 'neverReveal'],
+  Verify: ['audience', 'nonce', 'at', 'trust'],
+  Revoke: ['issuer', 'seed', 'validFrom', 'validUntil', 'credentials'],
+};
+// The JSON documents a statement takes, by their @type.
+const INPUTS = {
+  GenerateKey: [], Issue: ['KeyPair'], Present: ['KeyPair', 'Credential'], Verify: ['RevocationList'], Revoke: ['KeyPair'],
 };
 
 export function credentialRequest(program, config, inputs = [], file = '<program>') {
   check(program instanceof Program && program.sources.every(({ kind }) => ['fact', 'backward', 'query'].includes(kind)),
     'use only facts, backward rules and a query');
   const kind = config?.['@type'];
-  check(typeof kind === 'string' && Object.hasOwn(FIELDS, kind), `${file}: expected Issue, Present or Verify`);
+  check(typeof kind === 'string' && Object.hasOwn(FIELDS, kind), `${file}: expected ${CREDENTIAL_STATEMENTS.slice(0, -1).join(', ')} or ${CREDENTIAL_STATEMENTS.at(-1)}`);
   for (const field of Object.keys(config)) {
     check(field === '@type' || FIELDS[kind].includes(field), `${file}: unknown ${kind} field ${field}`);
   }
-  check(kind === 'Present' || !inputs.length, 'only a holder takes credential inputs');
-  const request = kind === 'Issue' ? null : question(program, config.nonce === undefined ? '' : config.nonce);
+  const documents = inputs.map(([source, name]) => {
+    let document;
+    try { document = JSON.parse(source); } catch { throw new EyemindError(`LS credential: ${name} is not JSON`); }
+    check(INPUTS[kind].includes(document?.['@type']), `${kind} takes ${INPUTS[kind].length ? `only ${INPUTS[kind].join(' and ')} documents` : 'no documents'}, and ${name} is not one`);
+    return document;
+  });
+  const typed = (type) => documents.filter((document) => document['@type'] === type);
+  const asks = kind === 'Present' || kind === 'Verify';
+  check(asks || kind === 'Issue' || !program.sources.length, `${kind} takes no other statements`);
+  const request = asks ? question(program, config) : null;
   const trust = kind === 'Verify' ? trustEntries(config.trust) : null;
+  const at = asks && config.at !== undefined ? instant(config.at, 'at') : null;
   return {
     output(options = {}) {
       check(kind !== 'Verify', 'Verify needs --check-proof PRESENTATION');
-      if (kind === 'Issue') return JSON.stringify(issue(program.sources, config), null, 2) + '\n';
+      const pairs = typed('KeyPair'), json = (document) => JSON.stringify(document, null, 2) + '\n';
+      if (kind === 'GenerateKey') {
+        const { public: publicKey, secret } = config.seed === undefined ? generateKey() : signer(config.seed, [], 'a key pair');
+        return json({ '@type': 'KeyPair', public: publicKey, secret });
+      }
+      if (kind === 'Issue') return json(issue(program.sources, config, pairs));
+      if (kind === 'Revoke') return json(revoke(config, pairs));
       const policy = { avoid: names(config.neverUse === undefined ? [] : config.neverUse, 'neverUse'),
         hide: names(config.neverReveal === undefined ? [] : config.neverReveal, 'neverReveal') };
-      const credentials = inputs.map(([source, name]) => {
-        try { return JSON.parse(source); } catch { throw new EyemindError(`LS credential: invalid JSON credential ${name}`); }
-      });
-      const presentation = present(request, credentials, policy, options);
-      const output = JSON.stringify(presentation, null, 2) + '\n';
+      const credentials = typed('Credential'), now = at ?? clock();
+      const key = credentials.length || pairs.length || config.seed !== undefined ? signer(config.seed, pairs, 'a holder') : null;
+      const presentation = present(request, credentials, key, now, policy, options);
+      const output = json(presentation);
       // Check the serialized evidence before returning it. The recipient
       // still has to establish trust in the keys independently.
-      const keys = new Map(presentation.credentials.map(({ issuer, key }) => [issuer, { key }]));
-      const checked = verifyPresentation(request, keys, output);
+      const keys = new Map(presentation.credentials.map(({ issuer, key: publicKey }) => [issuer, { key: publicKey }]));
+      const checked = verifyPresentation(request, keys, [], now, output);
       check(checked.valid, checked.lines[0]);
       return output;
     },
     verify(document) {
       check(kind === 'Verify', '--check-proof requires Verify');
-      const { valid, lines } = verifyPresentation(request, trust, document);
+      const { valid, lines } = verifyPresentation(request, trust, typed('RevocationList'), at ?? clock(), document);
       return { valid, text: lines.join('\n') + '\n' };
     },
   };

@@ -36,18 +36,22 @@ uses a public demonstration seed. Save it as `issuer.jsonld`.
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "Issue three signed claims about Ana using a public demonstration seed.",
+  "comment": "Issue three signed claims about Ana, bound to her key, using a public demonstration seed.",
   "statements": [
     {"@type": "Fact", "then": {"call": "income", "args": ["ana", 18000]}},
     {"@type": "Fact", "then": {"call": "resident", "args": ["ana", "belgium"]}},
     {"@type": "Fact", "then": {"call": "address", "args": ["ana", "Kerkstraat 1, Gent"]}},
-    {"@type": "Issue", "issuer": "social-services", "seed": "social services demo seed"}
+    {"@type": "Issue", "issuer": "social-services", "seed": "social services demo seed", "holderKey": "5e73674edf8a28adca093a769e75f0957660988fc82e63e86c30c40a97dd3fd5", "validFrom": "2026-12-01T00:00:00Z", "validUntil": "2027-11-30T23:59:59Z"}
   ]
 }
 ```
 
+The credential is bound to the public key of Ana's own key pair, so a copy of
+it is of no use to anybody else, and it is valid for a year.
+
 Ana’s holder program uses ordinary LS backward rules. Her `Present` statement forbids
-using the address claim and requires the income amount to stay hidden.
+using the address claim and requires the income amount to stay hidden. It
+names the city as its audience and repeats the nonce that the city sent her.
 
 ```json
 {
@@ -57,7 +61,7 @@ using the address claim and requires the income amount to stay hidden.
   "statements": [
     {"@type": "BackwardRule", "and": [{"call": "resident", "args": [{"@id": "var:P"}, "belgium"]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 35000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
     {"@type": "BackwardRule", "and": [{"call": "address", "args": [{"@id": "var:P"}, {"@id": "var:_"}]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 20000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
-    {"@type": "Present", "and": [{"call": "eligible", "args": ["ana"]}], "nonce": "city-hall-2026-12-21", "neverReveal": ["income"], "neverUse": ["address"]}
+    {"@type": "Present", "and": [{"call": "eligible", "args": ["ana"]}], "audience": "city-hall", "nonce": "0b1f6c1ad8e94f27", "seed": "ana demo seed", "at": "2026-12-21T12:00:00Z", "neverReveal": ["income"], "neverUse": ["address"]}
   ]
 }
 ```
@@ -80,8 +84,8 @@ The private credential contains both.
 
 ## What a verifier checks
 
-The city uses `Verify` with the same rules and goal and supplies its own trusted
-issuer key and nonce. Save this program as `city.jsonld`.
+The city uses `Verify` with the same rules and goal and supplies its own name,
+nonce and trusted issuer key. Save this program as `city.jsonld`.
 
 ```json
 {
@@ -91,7 +95,7 @@ issuer key and nonce. Save this program as `city.jsonld`.
   "statements": [
     {"@type": "BackwardRule", "and": [{"call": "resident", "args": [{"@id": "var:P"}, "belgium"]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 35000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
     {"@type": "BackwardRule", "and": [{"call": "address", "args": [{"@id": "var:P"}, {"@id": "var:_"}]}, {"call": "income", "args": [{"@id": "var:P"}, {"@id": "var:I"}]}, {"call": "lt", "args": [{"@id": "var:I"}, 20000]}], "then": {"call": "eligible", "args": [{"@id": "var:P"}]}},
-    {"@type": "Verify", "and": [{"call": "eligible", "args": ["ana"]}], "nonce": "city-hall-2026-12-21", "trust": [{"issuer": "social-services", "key": "4a8deb644ff2d047f8fc5675eb8194a59dd6d3a60ccc7425c519bea2b5bf5019", "predicates": ["resident", "income", "address"]}]}
+    {"@type": "Verify", "and": [{"call": "eligible", "args": ["ana"]}], "audience": "city-hall", "nonce": "0b1f6c1ad8e94f27", "at": "2026-12-21T12:00:00Z", "trust": [{"issuer": "social-services", "key": "890cf95c4cb0344aea4127a4ee2568a171fe1de3b6cb1a8e9df4ba280fd6f654", "predicates": ["resident", "income", "address"]}]}
   ]
 }
 ```
@@ -99,13 +103,17 @@ issuer key and nonce. Save this program as `city.jsonld`.
 Run `eyemind issuer.jsonld > credential.json`, then
 `eyemind examples/private-eligibility.jsonld credential.json > presentation.json`.
 Check it with `eyemind --check-proof presentation.json city.jsonld`.
-The checker verifies the issuer signature, the two cited claims, the
-rule application and the range proof without repeating the search.
+The checker verifies the issuer's and Ana's signatures, the period of the
+credential, the two cited claims, the rule application and the range proof
+without repeating the search.
 
 ```text
 % LS presentation: checked.
 % conclusion: eligible('ana')
 % resting on: social-services (resident, income)
+% signed by the holder of: 5e73674edf8a28adca093a769e75f0957660988fc82e63e86c30c40a97dd3fd5
+% valid at: 2026-12-21T12:00:00Z
+% revocation: not checked for social-services
 % a verifier learns:
 %   eligible('ana')
 %   resident('ana', 'belgium'), from social-services
@@ -113,8 +121,14 @@ rule application and the range proof without repeating the search.
 %   V1 < 35000
 ```
 
+The seeds stand in the programs so that everybody gets the same files, and `at`
+fixes the time for the same reason. Without them, `GenerateKey` makes a random
+key pair, kept in a file of its own, and the clock decides. The city could also
+demand a current revocation list from the issuer.
+
 The cryptography is unaudited and uses variable-time arithmetic.
-Use demonstration data only.
+Use demonstration data only. The [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
+says what the protocol protects and what it leaves open.
 
 ## Try it
 

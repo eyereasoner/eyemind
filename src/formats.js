@@ -13,7 +13,7 @@
 //                            with an N3 document, default triples and
 //                            graph:content formulas for named graphs; with a
 //                            rule set, its base graph
-//   .json                    an LS credential, beside a Present program
+//   .json                    a credential, key pair or revocation list, beside an LS program that takes it
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
@@ -38,7 +38,7 @@ import { isYamlMessageLog, yamlLdJson } from './yaml.js';
 import { decodeCborLd, isCborLd } from './cbor-ld.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
+import { CREDENTIAL_STATEMENTS, compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -217,7 +217,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const kinds = inputs.map(([text, name], k) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
     : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || ldPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : cborData.has(k) ? 'rdf' : inputKind(name));
-  // Keep credentials out of the RDF dataset. Only Present accepts them.
+  // Keep credentials and keys out of the RDF dataset.
   if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
     inputs.forEach(([, name], k) => {
       if (kinds[k] === null && /\.json$/i.test(name)) kinds[k] = 'credential';
@@ -315,11 +315,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const credentials = inputs.filter((_, k) => kinds[k] === 'credential');
     if (compiled) {
       if (files.length !== 1 || kinds.includes('rdf') || tabling) {
-        throw new EyemindError('use one LS program with optional JSON credentials and no tabling for signed facts');
+        throw new EyemindError('use one LS program with optional JSON documents and no tabling for signed facts');
       }
       const { name, stated, statements, library } = compiled;
-      if (library.size || statements.some(({ kind }) => !['Fact', 'BackwardRule', 'Issue', 'Present', 'Verify'].includes(kind))) {
-        throw new EyemindError(`${name}: use Fact and BackwardRule with one Issue, Present or Verify statement`);
+      if (library.size || statements.some(({ kind }) => !['Fact', 'BackwardRule', ...CREDENTIAL_STATEMENTS].includes(kind))) {
+        throw new EyemindError(`${name}: use Fact and BackwardRule with one GenerateKey, Issue, Present, Verify or Revoke statement`);
       }
       const program = loadSources([[null, name, stated]], io);
       return { kind: 'ls-jsonld', program, compiled, request: credentialRequest(program, compiled.request, credentials, name) };

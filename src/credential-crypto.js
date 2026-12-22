@@ -1,4 +1,4 @@
-// LS credentials: a prime-order group, Schnorr signatures, Pedersen
+// LS credentials: a prime-order group, Ed25519 signatures (RFC 8032), Pedersen
 // commitments, salted-hash disclosures and zero-knowledge range proofs, all
 // over the prime-order subgroup of edwards25519 and synchronous, without
 // Node, so the command line and the playground's worker run them alike.
@@ -138,11 +138,10 @@ export const H = once(() => {
   }
 });
 
-// A uniformly random scalar, from 64 random bytes.
-function randomScalar() {
-  const bytes = crypto.getRandomValues(new Uint8Array(64));
-  return mod(BigInt(`0x${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`), ORDER);
-}
+// Random bytes from the host's cryptographic generator, as hex, and a
+// uniformly random scalar from 64 of them.
+export const randomHex = (length) => [...crypto.getRandomValues(new Uint8Array(length))].map((b) => b.toString(16).padStart(2, '0')).join('');
+export const randomScalar = () => mod(BigInt(`0x${randomHex(64)}`), ORDER);
 export const scalarHex = (s) => mod(s, ORDER).toString(16).padStart(64, '0');
 export function decodeScalar(hex) {
   if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: "${hex}" is not an encoded scalar`);
@@ -153,26 +152,61 @@ export function decodeScalar(hex) {
 
 // ------------------------------------------------------------ Signatures
 
-// A key pair: the secret scalar and the public point, both as hex.
-export function generateKey(secret = randomScalar()) {
-  return { secret: scalarHex(secret), public: G().multiply(secret).encode() };
+// Ed25519 as RFC 8032 defines it, over text, with keys and signatures as hex.
+const HEX = /^[0-9a-f]*$/;
+const isHex = (text, length) => typeof text === 'string' && text.length === 2 * length && HEX.test(text);
+const bytesOf = (hex) => Uint8Array.from({ length: hex.length / 2 }, (_, i) => parseInt(hex.slice(2 * i, 2 * i + 2), 16));
+const littleEndian = (hex) => BigInt(`0x${hex.match(/../g).reverse().join('')}`);
+const littleEndianHex = (n) => n.toString(16).padStart(64, '0').match(/../g).reverse().join('');
+function sha512Of(...parts) {
+  const joined = new Uint8Array(parts.reduce((length, part) => length + part.length, 0));
+  let offset = 0;
+  for (const part of parts) { joined.set(part, offset); offset += part.length; }
+  return sha512(joined);
 }
 
-// A Schnorr signature over a message, with a nonce derived from the secret
-// and the message, so that it never repeats for different messages.
-export function sign(secretHex, message) {
-  const x = decodeScalar(secretHex), X = G().multiply(x).encode();
-  const k = hashScalar('ls/credential/signature/nonce', secretHex, message);
-  const R = G().multiply(k).encode();
-  const e = hashScalar('ls/credential/signature', R, X, message);
-  return { r: R, s: scalarHex(k + e * x) };
+// The secret scalar, clamped, and the prefix of the nonces, from 32 secret bytes.
+function expand(secret) {
+  if (!isHex(secret, 32)) throw new EyemindError('LS credential: a secret key is 64 lowercase hexadecimal digits');
+  const digest = sha512Of(bytesOf(secret));
+  const scalar = (littleEndian(digest.slice(0, 64)) & ((1n << 254n) - 8n)) | (1n << 254n);
+  return { scalar, prefix: bytesOf(digest.slice(64)) };
 }
 
-export function verify(publicHex, message, signature) {
+// A public key that is not the identity, under which anyone could sign.
+function decodeKey(hex) {
+  const point = decodePoint(hex);
+  if (point.equals(IDENTITY)) throw new EyemindError('LS credential: a public key cannot be the identity');
+  return point;
+}
+export function isPublicKey(hex) {
   try {
-    const X = decodePoint(publicHex), R = decodePoint(signature?.r), s = decodeScalar(signature?.s);
-    const e = hashScalar('ls/credential/signature', signature.r, publicHex, message);
-    return G().multiply(s).equals(R.add(X.multiply(e)));
+    decodeKey(hex);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// A key pair from 32 secret bytes, random ones unless given.
+export function generateKey(secret = randomHex(32)) {
+  return { secret, public: G().multiply(expand(secret).scalar).encode() };
+}
+
+export function sign(secret, message) {
+  const { scalar, prefix } = expand(secret), text = utf8(message), publicKey = G().multiply(scalar).encode();
+  const r = mod(littleEndian(sha512Of(prefix, text)), ORDER), R = G().multiply(r).encode();
+  const k = mod(littleEndian(sha512Of(bytesOf(R), bytesOf(publicKey), text)), ORDER);
+  return R + littleEndianHex(mod(r + k * scalar, ORDER));
+}
+
+export function verify(publicKey, message, signature) {
+  try {
+    if (!isHex(signature, 64)) return false;
+    const A = decodeKey(publicKey), encoded = signature.slice(0, 64), R = decodePoint(encoded), s = littleEndian(signature.slice(64));
+    if (s >= ORDER) return false;
+    const k = mod(littleEndian(sha512Of(bytesOf(encoded), bytesOf(publicKey), utf8(message))), ORDER);
+    return G().multiply(s).equals(R.add(A.multiply(k)));
   } catch {
     return false;
   }
@@ -203,17 +237,17 @@ export function proveRange(value, blinding, bits, context) {
   const C = commit(value, blinding).encode();
   const seed = hashHex('ls/credential/range/seed', scalarHex(blinding), value, context, bits);
   let counter = 0;
-  const randomScalar = () => hashScalar('ls/credential/range/random', seed, counter++);
-  const blindings = Array.from({ length: bits - 1 }, () => randomScalar());
+  const draw = () => hashScalar('ls/credential/range/random', seed, counter++);
+  const blindings = Array.from({ length: bits - 1 }, draw);
   const sum = blindings.reduce((acc, r, i) => acc + (r << BigInt(i)), 0n);
   blindings.push(mod((blinding - sum) * invert(1n << BigInt(bits - 1), ORDER), ORDER));
   const proofs = blindings.map((r, i) => {
     const bit = Number((value >> BigInt(i)) & 1n), Ci = commit(BigInt(bit), r);
     const statements = [Ci, Ci.subtract(G())];
-    const other = 1 - bit, a = randomScalar();
+    const other = 1 - bit, a = draw();
     const c = [0n, 0n], z = [0n, 0n], A = [null, null];
-    c[other] = randomScalar();
-    z[other] = randomScalar();
+    c[other] = draw();
+    z[other] = draw();
     A[other] = H().multiply(z[other]).subtract(statements[other].multiply(c[other]));
     A[bit] = H().multiply(a);
     const challenge = hashScalar('ls/credential/range/bit', context, C, bits, i, Ci.encode(), A[0].encode(), A[1].encode());

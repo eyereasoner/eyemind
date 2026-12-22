@@ -1,10 +1,12 @@
 import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createPrivateKey, createPublicKey, sign as nodeSign, verify as nodeVerify } from 'node:crypto';
 import { assert, cli } from './helpers.js';
-import { G, H, commit, decodePoint, generateKey, proveComparison, proveRange, sign, verify, verifyComparison, verifyRange } from '../src/credential-crypto.js';
+import { G, H, ORDER, commit, decodePoint, generateKey, isPublicKey, proveComparison, proveRange, sign, verify, verifyComparison, verifyRange } from '../src/credential-crypto.js';
 import { loadText, credentialRequest } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { canonicalJson } from '../src/jsonld.js';
 
 const rules = loadText(`
 implied_by(eligible(P), [income_below(P, 35000), resident(P, 'belgium')])
@@ -12,7 +14,10 @@ implied_by(eligible(P), [income(P, I), lt(I, 35000), resident(P, 'belgium')])
 implied_by(eligible(P), [address(P, _), income(P, I), lt(I, 20000)])
 query(eligible('ana'))
 `);
-const issuer = { '@type': 'Issue', issuer: 'tax-office', seed: 'tax office test seed' };
+const keyPair = (seed) => JSON.parse(credentialRequest(loadText(''), { '@type': 'GenerateKey', ...(seed && { seed }) }).output());
+const ana = keyPair('ana'), at = '2026-12-21T12:00:00Z';
+const issuer = { '@type': 'Issue', issuer: 'tax-office', seed: 'tax office test seed', holderKey: ana.public,
+  validFrom: '2026-12-01T00:00:00Z', validUntil: '2027-11-30T23:59:59Z' };
 const credential = credentialRequest(loadText(`
 fact(income('ana', 18000))
 fact(income_below('ana', 35000))
@@ -20,10 +25,12 @@ fact(resident('ana', 'belgium'))
 fact(address('ana', 'Kerkstraat 1'))
 `), issuer).output();
 const credentials = [[credential, 'tax-office.json']];
-const holder = { '@type': 'Present', neverUse: ['address'], nonce: 'test-nonce' };
+const holder = { '@type': 'Present', neverUse: ['address'], audience: 'desk', nonce: 'test-nonce', seed: 'ana', at };
 const present = (neverReveal = []) => JSON.parse(credentialRequest(rules, { ...holder, neverReveal }, credentials).output());
-const verifier = (nonce = 'test-nonce', predicates) => credentialRequest(rules, { '@type': 'Verify', nonce,
-  trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key, predicates }] });
+const verifier = (nonce = 'test-nonce', predicates, more = {}, lists = []) => credentialRequest(rules, { '@type': 'Verify', audience: 'desk', nonce, at,
+  trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key, predicates }], ...more }, lists.map((list) => [JSON.stringify(list), 'list.json']));
+// A presentation changed by somebody who can sign with the holder's key.
+const resigned = ({ signature, ...rest }, secret = ana.secret) => ({ ...rest, signature: sign(secret, canonicalJson(rest)) });
 const check = (presentation, v = verifier()) => v.verify(JSON.stringify(presentation));
 
 export const tests = {
@@ -31,14 +38,42 @@ export const tests = {
     // The base point encodes as Ed25519's, y = 4/5 with even x.
     assert.equal(G().encode(), '5866666666666666666666666666666666666666666666666666666666666666');
     assert.ok(!decodePoint(H().encode()).equals(G()));
-    const key = generateKey(42n), signature = sign(key.secret, 'claim');
+    const key = generateKey('42'.repeat(32)), signature = sign(key.secret, 'claim');
     assert.equal(verify(key.public, 'claim', signature), true);
     assert.equal(verify(key.public, 'other claim', signature), false);
-    assert.equal(verify(generateKey(43n).public, 'claim', signature), false);
+    assert.equal(verify(generateKey('43'.repeat(32)).public, 'claim', signature), false);
     assert.equal(commit(5n, 7n).add(commit(2n, 1n)).equals(commit(7n, 8n)), true);
     // A point outside the curve or the prime-order group is refused.
     assert.throws(() => decodePoint('0200000000000000000000000000000000000000000000000000000000000000'), /not a point|not in the prime-order group/);
     assert.throws(() => decodePoint('0000000000000000000000000000000000000000000000000000000000000080'), /not a point|not in the prime-order group/);
+  },
+
+  'LS signatures are the Ed25519 of RFC 8032 and of Node'() {
+    // RFC 8032 Section 7.1, tests 1 and 2.
+    for (const [secret, publicKey, message, signature] of [
+      ['9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60', 'd75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a', '',
+        'e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b'],
+      ['4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb', '3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c', 'r',
+        '92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00'],
+    ]) {
+      assert.equal(generateKey(secret).public, publicKey);
+      assert.equal(sign(secret, message), signature);
+      assert.equal(verify(publicKey, message, signature), true);
+    }
+    for (let i = 0; i < 10; i++) {
+      const key = generateKey(), message = `message ${i} \u00e9`, signature = sign(key.secret, message);
+      const secret = createPrivateKey({ key: Buffer.from(`302e020100300506032b657004220420${key.secret}`, 'hex'), format: 'der', type: 'pkcs8' });
+      assert.equal(createPublicKey(secret).export({ format: 'der', type: 'spki' }).subarray(-32).toString('hex'), key.public);
+      assert.equal(nodeSign(null, Buffer.from(message), secret).toString('hex'), signature);
+      assert.equal(nodeVerify(null, Buffer.from(message), createPublicKey(secret), Buffer.from(signature, 'hex')), true);
+    }
+    // The response scalar has one encoding, and nobody signs under the identity.
+    const key = generateKey(), signature = sign(key.secret, 'm'), little = (hex) => BigInt(`0x${hex.match(/../g).reverse().join('')}`);
+    const larger = (little(signature.slice(64)) + ORDER).toString(16).padStart(64, '0').match(/../g).reverse().join('');
+    assert.equal(verify(key.public, 'm', signature.slice(0, 64) + larger), false);
+    const identity = `01${'0'.repeat(62)}`;
+    assert.equal(verify(identity, 'm', G().encode() + `01${'0'.repeat(62)}`), false);
+    assert.equal(isPublicKey(identity), false);
   },
 
   'LS range and comparison proofs are sound for their statement and context only'() {
@@ -58,12 +93,12 @@ export const tests = {
   },
 
   'LS signs the RFC 8785 credential payload and ignores input member order'() {
-    const { issuer, key, holder, digests, signature } = JSON.parse(credential);
-    const canonical = JSON.stringify({ '@type': 'Credential', digests, holder, issuer, key });
+    const { issuer, key, id, holder: subject, holderKey, validFrom, validUntil, digests, signature } = JSON.parse(credential);
+    const canonical = JSON.stringify({ '@type': 'Credential', digests, holder: subject, holderKey, id, issuer, key, validFrom, validUntil });
     assert.equal(verify(key, canonical, signature), true);
     const reordered = Object.fromEntries(Object.entries(JSON.parse(credential)).reverse());
     const inputs = [[JSON.stringify(reordered), 'credential.json']];
-    assert.deepEqual(JSON.parse(credentialRequest(rules, { '@type': 'Present', neverUse: ['address'], nonce: 'test-nonce' }, inputs).output()), present());
+    assert.deepEqual(JSON.parse(credentialRequest(rules, holder, inputs).output()), present());
   },
 
   'LS presents the proof its policy allows that discloses least'() {
@@ -93,18 +128,99 @@ export const tests = {
       [change((p) => { p.comparisons[0].bound = '99999'; }), /does not show that a hidden value is < 35000/],
       [change((p) => { p.comparisons[0].value.proofs[0].z0 = p.comparisons[0].value.proofs[1].z0; }), /does not show/],
       [change((p) => { p.claims[1].form = 'resident(ana, netherlands)'; }), /claim 2 is not one its credential signs/],
-      [change((p) => { p.credentials[0].signature.s = p.credentials[0].signature.s.replace(/^./, (c) => c === '0' ? '1' : '0'); }), /no valid signature/],
+      [change((p) => { p.credentials[0].signature = p.credentials[0].signature.replace(/^./, (c) => c === '0' ? '1' : '0'); }), /no valid signature/],
       [change((p) => { p.claims.push(p.claims[0]); }), /a claim of the presentation is not used by its steps/],
       [change((p) => { p.steps[0].rule = 0; }), /does not cite a rule and one reference per condition|does not match/],
       [change((p) => { p.claims[0].openings = [{ position: 1, value: '18000', blinding: '0'.repeat(64) }]; }), /does not open its commitment/],
       [{ ...structuredClone(plain), claims: plain.claims.map((c, i) => i ? c : { ...c, openings: c.openings.map((o) => ({ ...o, value: '30000' })) }) }, /does not open its commitment/],
     ]) {
-      const result = check(forged);
+      // The holder's signature stops any change by somebody else; the other
+      // checks stop the holder.
+      const other = check(forged);
+      assert.equal(other.valid, false, reason.source);
+      if (forged.credentials[0].signature === presentation.credentials[0].signature) assert.match(other.text, /did not sign this presentation|made under other rules/);
+      const result = check(resigned(forged));
       assert.equal(result.valid, false, reason.source);
       assert.match(result.text, reason);
     }
     assert.match(check(presentation, verifier('another-nonce')).text, /answers the nonce "test-nonce", not "another-nonce"/);
     assert.match(check(presentation, verifier('test-nonce', ['income_below', 'resident'])).text, /tax-office is not trusted for income/);
+  },
+
+  'an LS presentation serves its holder, for one audience, nonce and time'() {
+    const plain = present(), hidden = present(['income', 'income_below']);
+    for (const presentation of [plain, hidden]) {
+      // Whoever intercepts a presentation cannot readdress it, revealed claims or not.
+      assert.match(check({ ...presentation, nonce: 'new' }, verifier('new')).text, /did not sign/);
+      assert.match(check({ ...presentation, audience: 'shop' }, verifier(undefined, undefined, { audience: 'shop' })).text, /did not sign/);
+      assert.match(check(presentation, verifier(undefined, undefined, { audience: 'shop' })).text, /is for "desk", not "shop"/);
+      // Nor can somebody who has a copy of the credential but another key.
+      assert.match(check(resigned(presentation, generateKey().secret)).text, /did not sign/);
+      assert.match(check({ ...presentation, signature: undefined }).text, /did not sign/);
+      assert.match(check(presentation, verifier(undefined, undefined, { at: '2027-12-01T00:00:00Z' })).text, /not valid at 2027/);
+      assert.match(check(presentation, verifier(undefined, undefined, { at: '2026-11-30T23:59:59Z' })).text, /not valid at 2026/);
+    }
+    // The range proofs carry the same binding on their own.
+    assert.match(check(resigned({ ...hidden, nonce: 'new' }), verifier('new')).text, /range proof 1 does not show/);
+    assert.throws(() => credentialRequest(rules, { ...holder, seed: 'bob' }, credentials).output(), /bound to another holder key/);
+    // A holder key swapped into the credential breaks the issuer's signature.
+    const stolen = structuredClone(plain), thief = generateKey();
+    stolen.credentials[0].holderKey = thief.public;
+    assert.match(check(resigned(stolen, thief.secret)).text, /no valid signature/);
+    assert.throws(() => credentialRequest(rules, { ...holder, at: '2028-01-01T00:00:00Z' }, credentials).output(), /1 of the credentials is not valid at 2028/);
+  },
+
+  'LS credentials of two holders do not combine in one presentation'() {
+    const program = loadText("implied_by(ok(P), [income_below(P, 35000), member(P, 'club')])\nquery(ok('ana'))");
+    const bob = generateKey(), club = { ...issuer, issuer: 'club', seed: 'club' };
+    const issued = (holderKey) => credentialRequest(loadText("fact(member('ana', 'club'))"), { ...club, holderKey }).output();
+    const both = (second) => credentialRequest(program, holder, [...credentials, [second, 'club.json']]).output();
+    const own = JSON.parse(both(issued(ana.public))), theirs = JSON.parse(issued(bob.public));
+    const trust = [credential, issued(ana.public)].map((text) => { const { issuer: name, key } = JSON.parse(text); return { issuer: name, key }; });
+    const city = credentialRequest(program, { '@type': 'Verify', audience: 'desk', nonce: 'test-nonce', at, trust });
+    assert.equal(check(own, city).valid, true);
+    assert.throws(() => both(JSON.stringify(theirs)), /bound to another holder key/);
+    const { claims, ...pub } = theirs, i = own.credentials.findIndex((c) => c.issuer === 'club');
+    own.credentials[i] = pub;
+    Object.assign(own.claims.find((c) => c.credential === i), { salt: claims[0].salt, form: claims[0].form });
+    assert.match(check(resigned(own), city).text, /bound to different holder keys/);
+  },
+
+  'LS issuers revoke credentials with signed lists that expire'() {
+    const { id, key } = JSON.parse(credential), presentation = present();
+    const revoke = (ids, more = {}) => JSON.parse(credentialRequest(loadText(''), { '@type': 'Revoke', issuer: issuer.issuer, seed: issuer.seed,
+      validFrom: '2026-12-20T00:00:00Z', validUntil: '2026-12-27T00:00:00Z', credentials: ids, ...more }).output());
+    const strict = { trust: [{ issuer: issuer.issuer, key, revocation: true }] };
+    const against = (lists, more) => check(presentation, verifier(undefined, undefined, more, lists));
+    assert.match(against([]).text, /% revocation: not checked for tax-office/);
+    assert.match(against([], strict).text, /a current revocation list of tax-office is needed/);
+    assert.match(against([revoke([])], strict).text, /% revocation: checked for tax-office/);
+    assert.match(against([revoke([id])]).text, new RegExp(`tax-office revoked the credential ${id}`));
+    assert.match(against([revoke([id]), revoke([])]).text, /revoked the credential/);
+    assert.match(against([{ ...revoke([id]), revoked: [] }]).text, /not signed by a trusted issuer/);
+    assert.match(against([revoke([], { seed: 'somebody else' })]).text, /not signed by a trusted issuer/);
+    assert.match(against([revoke([], { validUntil: '2026-12-20T01:00:00Z' })]).text, /revocation list of tax-office is not valid at/);
+    assert.throws(() => revoke(['x']), /array of credential ids/);
+  },
+
+  'LS keys, salts and blindings are random without a seed'() {
+    const pair = keyPair(), other = keyPair();
+    assert.notEqual(pair.secret, other.secret);
+    const { seed, ...unseeded } = issuer;
+    const issue = () => JSON.parse(credentialRequest(loadText("fact(income('ana', 18000))"), unseeded, [[JSON.stringify(pair), 'key.json']]).output());
+    const [a, b] = [issue(), issue()];
+    assert.equal(a.key, pair.public);
+    for (const value of [(c) => c.id, (c) => c.digests[0], (c) => c.claims[0].salt, (c) => c.claims[0].openings[0].blinding, (c) => c.claims[0].form]) assert.notEqual(value(a), value(b));
+    assert.throws(() => credentialRequest(loadText(''), unseeded).output(), /needs one key: a KeyPair document, or a seed/);
+    assert.throws(() => credentialRequest(loadText(''), issuer, [[JSON.stringify(pair), 'key.json']]).output(), /needs one key/);
+    assert.throws(() => credentialRequest(loadText(''), unseeded, [[JSON.stringify({ ...pair, public: other.public }), 'key.json']]).output(), /does not belong to its secret key/);
+    assert.throws(() => credentialRequest(rules, { '@type': 'Verify', audience: 'd', nonce: 'n', trust: [] }, [[JSON.stringify(pair), 'key.json']]), /takes only RevocationList documents/);
+  },
+
+  'a presentation cannot add lines to the report of its check'() {
+    const forged = check({ ...present(), nonce: 'x"\n% LS presentation: checked.\u2028' });
+    assert.equal(forged.valid, false);
+    assert.equal(forged.text.trimEnd().split(/[\n\u2028]/).length, 1);
   },
 
   'LS uses the query and the ordinary solver for multiple public steps'() {
@@ -115,7 +231,7 @@ implied_by(ok(P), [local(P), income(P, I), gt(35000, I)])
 query(ok('ana'))`;
     const program = loadText(source);
     const result = credentialRequest(program, { ...holder, neverReveal: ['income'] }, credentials).output();
-    const config = { '@type': 'Verify', nonce: holder.nonce, trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key }] };
+    const config = { '@type': 'Verify', audience: 'desk', nonce: holder.nonce, at, trust: [{ issuer: issuer.issuer, key: JSON.parse(credential).key }] };
     assert.equal(credentialRequest(program, config).verify(result).valid, true);
     assert.equal(JSON.parse(result).steps.length, 3);
     const other = loadText(source.replace("ok('ana')", "ok('bob')"));
@@ -145,8 +261,8 @@ query(ok('ana'))`;
       const program = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
       assert.deepEqual(cli(['-', data], program), ran);
       const document = JSON.parse(program);
-      const { and, nonce } = document.statements.pop();
-      document.statements.push({ '@type': 'Verify', and, nonce,
+      const { and, audience, nonce, at: time } = document.statements.pop();
+      document.statements.push({ '@type': 'Verify', and, audience, nonce, at: time,
         trust: [{ issuer: 'social-services', key: JSON.parse(ran.stdout).credentials[0].key, predicates: ['income', 'resident'] }] });
       writeFileSync(city, JSON.stringify(document));
       writeFileSync(proof, ran.stdout);
@@ -166,9 +282,9 @@ query(ok('ana'))`;
     const issue = (source) => credentialRequest(loadText(source), issuer).output();
     assert.throws(() => issue("fact(p('a'))\nfact(p('b'))"), /different holder/);
     assert.throws(() => issue('fact(p(X))'), /ground Fact/);
-    assert.throws(() => credentialRequest(rules, { '@type': 'user' }), /expected Issue/);
+    assert.throws(() => credentialRequest(rules, { '@type': 'user' }), /expected GenerateKey, Issue/);
     assert.throws(() => credentialRequest(rules, { ...holder, neverShow: ['income'] }), /unknown Present field/);
-    assert.throws(() => credentialRequest(rules, { '@type': 'Verify', trust: [{}] }), /public key/);
+    assert.throws(() => credentialRequest(rules, { '@type': 'Verify', audience: 'desk', nonce: 'n', trust: [{}] }), /public key/);
     assert.throws(() => credentialRequest(loadText('query(ok(X))'), holder), /ground call/);
     assert.throws(() => credentialRequest(loadText("implied_by(ok(X), not(p(X)))\nquery(ok('a'))"), holder), /only logical calls/);
     assert.throws(() => credentialRequest(rules, holder, [['{}', 'data.json']]).output(), /credential/);
@@ -180,10 +296,11 @@ query(ok('ana'))`;
     assert.throws(() => loadInputs([[JSON.stringify(program), 'program.jsonld']]), /Fact and BackwardRule/);
     const load = (statements) => loadInputs([[JSON.stringify({ ...program, statements }), 'program.jsonld']]);
     const ask = { ...holder, and: [{ call: 'q' }] };
+    for (const field of ['audience', 'nonce']) assert.throws(() => load([{ ...ask, [field]: '' }]), new RegExp(`${field} must be a nonempty string`));
     assert.throws(() => load([ask, ask]), /only one/);
     assert.throws(() => load([{ ...ask, neverShow: ['income'] }]), /unknown Present field/);
     assert.throws(() => load([{ ...ask, and: [] }]), /one ground call/);
-    assert.throws(() => load([{ ...issuer, and: ask.and }]), /without "and"/);
+    assert.throws(() => load([{ ...issuer, and: ask.and }]), /takes no "and"/);
     assert.throws(() => load([{ ...ask, and: [{ call: 'q', args: [{ '@id': 'var:X' }] }] }]), /ground call/);
   },
 };

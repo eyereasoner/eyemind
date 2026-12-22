@@ -8,17 +8,29 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "Program": "ls:Program",
+    "GenerateKey": {
+      "@id": "ls:GenerateKey",
+      "@context": {
+        "seed": "ls:seed"
+      }
+    },
     "Issue": {
       "@id": "ls:Issue",
       "@context": {
         "issuer": "ls:issuer",
-        "seed": "ls:seed"
+        "seed": "ls:seed",
+        "holderKey": "ls:holderKey",
+        "validFrom": "ls:validFrom",
+        "validUntil": "ls:validUntil"
       }
     },
     "Present": {
       "@id": "ls:Present",
       "@context": {
+        "audience": "ls:audience",
         "nonce": "ls:nonce",
+        "seed": "ls:seed",
+        "at": "ls:at",
         "neverUse": {
           "@id": "ls:neverUse",
           "@container": "@list"
@@ -32,10 +44,25 @@
     "Verify": {
       "@id": "ls:Verify",
       "@context": {
+        "audience": "ls:audience",
         "nonce": "ls:nonce",
+        "at": "ls:at",
         "trust": {
           "@id": "ls:trust",
           "@type": "@json"
+        }
+      }
+    },
+    "Revoke": {
+      "@id": "ls:Revoke",
+      "@context": {
+        "issuer": "ls:issuer",
+        "seed": "ls:seed",
+        "validFrom": "ls:validFrom",
+        "validUntil": "ls:validUntil",
+        "credentials": {
+          "@id": "ls:credentials",
+          "@container": "@list"
         }
       }
     },

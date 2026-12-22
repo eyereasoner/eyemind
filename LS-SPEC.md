@@ -130,6 +130,8 @@ provides executable tests for a selection of those requirements.
   - [24.6 Integer comparisons](#246-integer-comparisons)
   - [24.7 Range proofs](#247-range-proofs)
   - [24.8 Verification](#248-verification)
+  - [24.9 Revocation](#249-revocation)
+  - [24.10 Threat model](#2410-threat-model)
 - [Appendix A. Document Grammar](#appendix-a-document-grammar)
 - [Appendix B. Example](#appendix-b-example)
 - [Appendix C. JSON-LD Examples](#appendix-c-json-ld-examples)
@@ -2366,7 +2368,7 @@ names the context, work offline.
 | --- | --- | --- |
 | `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled`, `FactsFrom` | `ls:` + the term | |
 | `statements` | `ls:statements` | `@list` |
-| `Issue`, `Present`, `Verify` | `ls:` + the term, with scoped fields for [selective disclosure](#24-selective-disclosure) | |
+| `GenerateKey`, `Issue`, `Present`, `Verify`, `Revoke` | `ls:` + the term, with scoped fields for [selective disclosure](#24-selective-disclosure) | |
 | `if`, `then`, `graph`, `quote` | `ls:if`, `ls:then`, `ls:graph`, `ls:quote` | `@graph` |
 | `and`, `args`, `list` | `ls:and`, `ls:args`, `ls:list` | `@list` |
 | `call`, `tail`, `arity` | `ls:call`, `ls:tail`, `ls:arity` | |
@@ -2432,11 +2434,13 @@ an ordered list of goals ([Section 17.4](#174-goals)).
 | `Contradiction` | `if`, `and` | Halt with the conclusion `'false'` when the premises succeed |
 | `Tabled` | `call`, `arity` | Table backward calls with that name and nonnegative integer arity |
 | `FactsFrom` | `document` | Read a saved term document as facts |
-| `Issue` | `issuer`, `seed` | Sign the facts about one subject |
-| `Present` | `and`, `nonce`, `neverUse`, `neverReveal` | Prove a ground call under a disclosure policy |
-| `Verify` | `and`, `nonce`, `trust` | Check a presentation against a ground call and trusted keys |
+| `GenerateKey` | `seed` | Make a key pair |
+| `Issue` | `issuer`, `seed`, `holderKey`, `validFrom`, `validUntil` | Sign the facts about one subject |
+| `Present` | `and`, `audience`, `nonce`, `seed`, `at`, `neverUse`, `neverReveal` | Prove a ground call under a disclosure policy |
+| `Verify` | `and`, `audience`, `nonce`, `at`, `trust` | Check a presentation against a ground call and trusted keys |
+| `Revoke` | `issuer`, `seed`, `validFrom`, `validUntil`, `credentials` | Sign a list of revoked credentials |
 
-[Section 24](#24-selective-disclosure) defines the last three statements and their optional fields.
+[Section 24](#24-selective-disclosure) defines the last five statements and their optional fields.
 
 The precise rules:
 
@@ -3576,7 +3580,7 @@ other test reports.
 
 ## 24. Selective disclosure
 
-The OPTIONAL `Issue`, `Present` and `Verify` statements let a user prove a ground query
+The OPTIONAL `GenerateKey`, `Issue`, `Present`, `Verify` and `Revoke` statements let a user prove a ground query
 from public rules and signed claims. A claim is an LS fact about one
 subject. A credential contains claims and their private openings. A
 presentation supplies evidence for the selected derivation. It makes
@@ -3589,31 +3593,46 @@ a verifier checks. A presentation has its own verification procedure.
 It MUST NOT be accepted as an ordinary [LS proof](#10-proof-documents).
 
 **Status.** The cryptography is unaudited and uses variable-time
-arithmetic. Use demonstration data only. The
+arithmetic. Use demonstration data only. [Section 24.10](#2410-threat-model)
+states what the protocol protects and what it does not. The
 [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility)
 gives complete programs for all three roles.
 
 ### 24.1 Programs and roles
 
 Use one compact LS `Program` with the published context. Include one
-of the following statements alongside the facts and rules. Only
-`Present` takes additional inputs, zero or more JSON credentials in
-input order.
+of the following statements alongside the facts and rules. Some take JSON
+documents as additional inputs, identified by their `@type`.
 
-| Statement | Required fields | Optional fields | Other statements |
-| --- | --- | --- | --- |
-| `Issue` | `issuer`, `seed` | None | Ground facts about one subject |
-| `Present` | `and` | `nonce`, `neverUse`, `neverReveal` | Public facts and backward rules |
-| `Verify` | `and`, `trust` | `nonce` | Public facts and backward rules |
+| Statement | Required fields | Optional fields | Other statements | JSON inputs | Result |
+| --- | --- | --- | --- | --- | --- |
+| `GenerateKey` | None | `seed` | None | None | `KeyPair` |
+| `Issue` | `issuer`, `holderKey`, `validFrom`, `validUntil` | `seed` | Ground facts about one subject | `KeyPair` | `Credential` |
+| `Present` | `and`, `audience`, `nonce` | `seed`, `at`, `neverUse`, `neverReveal` | Public facts and backward rules | `KeyPair`, any number of `Credential` | `Presentation` |
+| `Verify` | `and`, `audience`, `nonce`, `trust` | `at` | Public facts and backward rules | Any number of `RevocationList` | Report on a `Presentation` |
+| `Revoke` | `issuer`, `validFrom`, `validUntil`, `credentials` | `seed` | None | `KeyPair` | `RevocationList` |
 
 The context scopes the fields to their statement type. The two policy
 lists use JSON-LD lists. The trust list is a
 [JSON-LD 1.1 JSON literal](https://www.w3.org/TR/json-ld11/#json-literals).
 A statement may also have a `comment`.
 
-Unknown request fields are errors. An issuer name matches
-`[a-z][a-z0-9_-]*`. A seed is a nonempty private string. A nonce is a
-string agreed with the verifier and defaults to the empty string.
+Unknown request fields are errors, and so are inputs of another type. An
+issuer name matches `[a-z][a-z0-9_-]*`. The audience names the verifier and
+the nonce is the verifier's challenge. Both are nonempty strings that the
+holder and the verifier agree on. A verifier SHOULD draw a fresh, unpredictable
+nonce of at least 128 bits for each request, and MUST accept each nonce once.
+
+An instant is a UTC date and time of the form `YYYY-MM-DDThh:mm:ssZ` that
+exists in the calendar, so instants compare as text. A period runs from
+`validFrom` up to and including `validUntil`, which MUST NOT be earlier.
+The optional `at` replaces the current time, to reproduce a presentation or
+to examine a kept one again. A verifier that decides now omits it.
+
+`Issue`, `Revoke` and a `Present` with credentials sign with one secret key.
+It comes from exactly one source, a `KeyPair` input or a `seed`. A seed is a
+nonempty string in the program, from which every key, salt and blinding
+follows. It makes a demonstration reproducible and MUST NOT protect real data.
 
 Each issuer fact MUST be a compound whose first argument is the same
 subject atom throughout the program. Public facts MUST be ground.
@@ -3625,7 +3644,7 @@ outside these statements. The unary functor `ls:commitment` is reserved for
 evidence.
 
 The following holder asks for evidence of eligibility. It takes its
-signed credentials separately.
+key pair and signed credentials separately.
 
 ```json
 {
@@ -3643,7 +3662,8 @@ signed credentials separately.
     {
       "@type": "Present",
       "and": [{ "call": "eligible", "args": ["ana"] }],
-      "nonce": "demo",
+      "audience": "city-hall",
+      "nonce": "0b1f6c1ad8e94f27",
       "neverReveal": ["income"]
     }
   ]
@@ -3695,55 +3715,74 @@ E(H) = 273657d4be7fcc686e2e699af34eb50e92fb63fb69c5c637f2e1e69984da5188
 Write `C(v,r) = vG + rH` for a Pedersen commitment. Arithmetic on
 scalars is modulo `q`. When a hash takes a point, supply its encoded text.
 
+`J(object)` is the [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)
+canonical JSON serialization of an object. Signatures are Ed25519, as
+[RFC 8032](https://www.rfc-editor.org/rfc/rfc8032#section-5.1) defines it, over
+the UTF-8 bytes of such a serialization. The signed object includes its
+`@type`, so a signature on one kind of document never serves as one on another.
+Secret keys (32 bytes) and public keys are 64 lowercase hexadecimal digits,
+signatures 128, all in the byte order of RFC 8032. A verifier MUST also apply
+the decoding rules above to the public key and to the point of the signature,
+reject the identity as a public key, and require a response scalar below `q`.
+
+A `KeyPair` document has the members `@type`, `public` and `secret`.
+`GenerateKey` draws the secret key from a cryptographic random generator.
+With a seed, the secret key is `D("ls/credential/key", seed)`. A reader MUST
+check that the public key belongs to the secret key.
+
 ### 24.3 Issuing credentials
 
-Derive the secret scalar `x = S("ls/credential/key", seed)` and the public key
-`X = E(xG)`. Process claims in document order. For claim index `i`, let
-`claim = T(term)`. For each **direct integer argument** at position `j`,
-in order, perform the following steps.
+Let `X` be the issuer's public key. Require the `holderKey` to be a public key.
+The issuer SHOULD first have the holder prove possession of its secret key, for
+example by a signature on a challenge. Draw a random `id` of 16 bytes, written
+as 32 lowercase hexadecimal digits. Process claims in document order. For claim
+index `i`, let `claim = T(term)`. For each **direct integer argument** at
+position `j`, in order, perform the following steps.
 
-1. Compute `r = S("ls/credential/blinding", s(x), claim, j, i)`.
+1. Draw a uniformly random scalar `r`.
 2. Replace the integer `v` in the committed form with the unary term
    `struct('ls:commitment', Point)`, where `Point` is the atom `E(C(v,r))`.
 3. Record an opening with numeric `position` equal to `j`, decimal string
    `value` equal to `v` and `blinding` equal to `s(r)`.
 
 Preserve every other argument, including nested integers. Let `form` be
-the resulting term text. The salt is the first 32 hex digits of
-`D("ls/credential/salt", s(x), claim, i)`. Append `D("ls/credential/claim", salt, form)`
+the resulting term text. The salt is 16 random bytes as 32 lowercase
+hexadecimal digits. Append `D("ls/credential/claim", salt, form)`
 to the ordered digest array.
+
+With a seed, let `k` be the secret key and derive these values as follows,
+keeping the first 32 digits of each `D`.
+
+```text
+id   = D("ls/credential/id", k, issuer, holderKey, validFrom, validUntil, claim0, claim1, ...)
+r    = S("ls/credential/blinding", k, id, i, j)
+salt = D("ls/credential/salt", k, id, i)
+```
 
 | Credential member | Content |
 | --- | --- |
 | `@type` | `Credential` |
-| `issuer`, `key`, `holder` | Issuer name, public key `X`, holder atom as a string or null for no claims |
+| `issuer`, `key` | Issuer name and public key `X` |
+| `id` | Identifier of this credential, for revocation |
+| `holder` | Subject atom as a string, or null for no claims |
+| `holderKey` | Public key of the holder |
+| `validFrom`, `validUntil` | Period in which the credential is valid |
 | `digests` | One digest per claim |
-| `signature` | Object with encoded point `r` and scalar `s` |
+| `signature` | Issuer's signature |
 | `claims` | Holder’s private array of objects with `claim`, `form`, `salt` and `openings` |
 
-The signed message `m` is the [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)
-canonical JSON serialization of the object containing exactly `@type`,
-`issuer`, `key`, `holder` and `digests`. The signature
-uses these Schnorr equations.
-
-```text
-k = S("ls/credential/signature/nonce", s(x), m)
-R = E(kG)
-e = S("ls/credential/signature", R, X, m)
-signature = { r: R, s: s(k + e x) }
-```
-
-To verify, decode the public key, signature point and response scalar
-`z`. Recompute `e` and require `zG = decode(R) + e decode(X)`. The signature
-covers the digest list. A recipient checks each disclosed form against
-its digest separately.
+The signature is over `J` of the object containing exactly the members
+`@type`, `issuer`, `key`, `id`, `holder`, `holderKey`, `validFrom`,
+`validUntil` and `digests`. It covers the digest list. A recipient checks
+each disclosed form against its digest separately.
 
 ### 24.4 Holder search and policy
 
 A holder MUST check each supplied credential’s signature, digest list,
 claim forms and openings and require that the reconstructed clear facts
-match the private claim texts. This checks internal consistency. The
-verifier chooses its own trusted issuers.
+match the private claim texts. It MUST require its own public key as the
+`holderKey` of each. This checks internal consistency. The verifier
+chooses its own trusted issuers. Credentials outside their period are left out.
 
 Prepend these clear facts to the public clauses, preserving credential
 and claim order. Ask the query’s call by LS backward search with proof
@@ -3779,12 +3818,18 @@ use [canonical LS notation](#9-document-syntax-and-canonical-text).
 | `@type` | `Presentation` |
 | `conclusion` | Text of the ground term established at the root |
 | `rules` | Rules identifier |
-| `nonce` | Public challenge string |
+| `audience`, `nonce` | The verifier addressed, and its challenge |
 | `credentials` | Used credentials in first-use order, omitting each private `claims` array |
 | `claims` | Views of the cited claims in first-use order |
 | `steps` | Rule applications in children-first order |
 | `root` | Reference to the final step or a single claim |
 | `comparisons` | One proof for each hidden comparison in derivation order |
+| `signature` | Holder's signature, exactly when the presentation has credentials |
+
+The holder signs `J` of the whole presentation without its `signature`
+member. The signature thus covers every other member, including the
+audience, the nonce and the evidence. A presentation without credentials
+rests on public facts alone and is unsigned. It says nothing about who made it.
 
 A claim view has a `credential` index into the presentation’s credentials,
 an `index` into that credential’s digests, the `salt` and the exact `form`
@@ -3829,7 +3874,7 @@ For `lt` and `le`, the bit width is the number of binary digits in
 fit the unsigned width. The verifier accepts widths from 1 through 128.
 The issuer does not enforce these ranges when reading claims.
 
-Compute `ctx = D("ls/credential/context", nonce, rules, E(C))`. Append the literal
+Compute `ctx = D("ls/credential/context", audience, nonce, rules, holderKey, E(C))`. Append the literal
 suffix `/value` or `/distance` to this hex string for the corresponding
 range proof. The holder also writes the encoded distance commitment in
 `distance.expected`. The verifier computes it independently from the
@@ -3868,16 +3913,19 @@ It MUST require that `c_0 + c_1` equals the recomputed challenge modulo
 ### 24.8 Verification
 
 The verifier’s `trust` array contains entries with an `issuer` name,
-a public `key` and optionally a `predicates` array of permitted predicate
-names. An absent array permits every predicate from that issuer. An
+a public `key`, optionally a `predicates` array of permitted predicate
+names and optionally a boolean `revocation`. An absent array permits every predicate from that issuer. An
 empty array permits none. Duplicate issuers and unknown trust fields
 are errors. Obtain the keys independently of the presentation.
 
 A verifier MUST perform these checks without running a search.
 
-1. Require a `Presentation` with the verifier’s rules identifier and
-   nonce. Check every included credential signature under the key
-   configured for that issuer.
+1. Require a `Presentation` with the verifier’s rules identifier, audience
+   and nonce. Check every included credential signature under the key
+   configured for that issuer, and that the credential is valid at the time
+   of verification and not [revoked](#249-revocation). Require the same
+   `holderKey` in every credential and check the holder's signature under
+   it. Without credentials, require that there is no `signature` member.
 2. Check the digest of each supplied claim form at its cited index.
    Parse the form as a ground LS fact. Match its first argument to the
    credential subject. Check the predicate against the trust entry. If
@@ -3901,7 +3949,8 @@ A verifier MUST perform these checks without running a search.
 
 Any failed check precludes a checked verdict. The verifier establishes
 the cited derivation. It does not evaluate the holder’s policy or search
-for a smaller proof.
+for a smaller proof. Its report states the holder key, the time and, for
+each issuer cited, whether revocation was checked.
 
 **Privacy and interoperability (informative).** The roles follow the
 [W3C Verifiable Credentials Data Model](https://www.w3.org/TR/vc-data-model-2.0/).
@@ -3920,11 +3969,86 @@ different protocol. A verifier for that protocol would need to associate
 each authenticated predicate with the corresponding LS premise. `Verify`
 accepts only the evidence defined above.
 
-A presentation exposes subject and issuer names, digests, the selected
-rules, bounds and visible arguments. Repeated evidence can be linked.
-The nonce appears in the contexts of hidden comparisons. Checking it
-does not authenticate the presenter or track prior use. LS
-provides no revocation or expiry check.
+### 24.9 Revocation
+
+An issuer withdraws credentials before they expire by publishing a
+`RevocationList` with the members `@type`, `issuer`, `key`, `validFrom`,
+`validUntil`, `revoked` and `signature`. The `credentials` field of `Revoke`
+is an array of credential identifiers. `revoked` holds them without
+duplicates, in ascending order. The signature is over `J` of the object
+without its `signature` member. An issuer publishes a new list before the
+last one lapses, also when nothing has changed.
+
+A verifier takes the current lists as inputs, from the issuer and never from
+the holder. It MUST reject a list that is malformed, that is not signed under the key
+trusted for its issuer, or that is outside its period. A credential whose
+`id` is in a list of its issuer is revoked. When a trust entry has
+`"revocation": true`, a current list of that issuer is REQUIRED.
+Otherwise a verifier without one proceeds and reports that revocation was
+not checked.
+
+### 24.10 Threat model
+
+This section states what an attacker may do, what the protocol is designed
+to prevent and what it leaves open. These are design goals, argued here and
+exercised by tests. They have not been proved formally or reviewed by an
+independent expert.
+
+**Parties.** The *issuer* is trusted by the verifier to state true claims
+about the right person. The *holder* may try to convince the verifier of
+something the issuer never signed. The *verifier* may try to learn more than
+the presentation tells, or to use it elsewhere. A *third party* may read,
+change, withhold or replay any message, and may hold credentials of its own.
+Issuers and verifiers may compare what they have seen.
+
+**Assumptions.** Discrete logarithms are hard in the group of
+[Section 24.2](#242-common-encodings), nobody knows the logarithm of `H` to
+base `G`, and SHA-256 and SHA-512 behave as random functions. Random
+generators are sound. Each party keeps its secret key, runs unmodified
+software and has a roughly correct clock. A verifier gets issuer keys and
+revocation lists by an authentic route.
+
+| Threat | Protection |
+| --- | --- |
+| The holder invents or alters a claim | The issuer's signature covers a digest of each claim's committed form |
+| The holder proves a false comparison | Commitments are binding, and the range proofs bound the value and its distance to the bound |
+| The holder misapplies or invents a rule | The verifier replays each step against its own rules |
+| Somebody presents a stolen credential | Only the secret key of `holderKey` can sign the presentation |
+| Two holders pool their credentials | All credentials of a presentation carry one `holderKey` |
+| A presentation is replayed, to the same verifier or another | The holder signs the audience and the nonce, which the verifier accepts once |
+| Evidence is moved into another presentation | The holder signs the whole presentation, and range proofs are bound to its audience, nonce, rules and holder key |
+| A credential is used after it lapsed or was withdrawn | Signed periods and revocation lists |
+| The verifier derives a hidden integer from its commitment | The commitment hides it whatever the computing power, and the range proofs reveal only the comparison |
+| The verifier guesses an undisclosed claim from its digest | Each digest has its own random salt of 128 bits |
+| An issuer's key leaks later | Salts and blindings are random, so the key does not open past commitments |
+| A signature is taken for one on another document | Signed objects carry their type |
+
+**What it leaves open.**
+
+- **Side channels.** Arithmetic takes time that depends on secret values.
+  An attacker who can measure it closely may learn keys or hidden integers.
+- **Linkability.** The credential's `id`, signature and digests and the
+  `holderKey` are the same in every presentation. Verifiers and issuers can
+  recognize a holder by them.
+- **What is shown.** A presentation shows the issuer, the subject's name,
+  the number of claims in each credential, the rules used, their bounds and every
+  argument that is not a direct integer. Repeated questions with different
+  bounds narrow a hidden integer down. A verifier chooses the bounds, so the
+  holder decides which rules to answer.
+- **Lent keys.** A holder can give the secret key to somebody else, or sign on
+  their behalf. The protocol proves possession of a key, not who is present.
+- **Forwarding.** A verifier can show a signed presentation to others, who
+  can check it too.
+- **Dishonest issuers.** An issuer can sign false claims, bind them to the wrong
+  key or leave a credential off its list. It knows every value it signs.
+- **Endpoints.** Lost keys, stolen devices and unencrypted transport are for
+  the application. Send credentials and key pairs over confidential channels
+  only.
+- **Quantum computers.** A large one could forge signatures and range proofs.
+  Commitments would still hide their values.
+
+An implementation MUST NOT describe a checked presentation as establishing
+more than this section claims.
 
 ## Appendix A. Document Grammar
 

@@ -93,12 +93,13 @@ instead.
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
     split into supplementary links; a negation over a demand its consumer derives gets its own copy.
-  - `credentials.js`: `Issue`, `Present` and `Verify` in LS-SPEC Section 24. An issuer program
-    signs claims about a holder, their integers as Pedersen commitments; a holder's program considers
+  - `credentials.js`: `GenerateKey`, `Issue`, `Present`, `Verify` and `Revoke` in LS-SPEC Section 24,
+    whose threat model says what they protect. An issuer program signs claims about a holder, bound to the
+    holder's key and a period, their integers as Pedersen commitments; a holder's program considers
     up to 64 proofs to depth 32, refuses those its policy forbids, and presents the one with
-    the fewest cited claims plus hidden comparisons; a verifier's document checks a presentation with `--check-proof`, without
-    searching. `credential-crypto.js` is its cryptography over edwards25519: Schnorr signatures, salted
-    claim digests, commitments and zero-knowledge range proofs, deterministic and unaudited.
+    the fewest cited claims plus hidden comparisons, signed for one audience and nonce; a verifier's document checks a presentation with `--check-proof`, without
+    searching. `credential-crypto.js` is its cryptography over edwards25519: Ed25519 signatures, salted
+    claim digests, commitments and zero-knowledge range proofs, unaudited; a `seed` makes it deterministic for demonstrations.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
     read by the RDF parser (`rdf-lexer.js`, `rdf-parser.js`,

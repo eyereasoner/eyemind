@@ -660,18 +660,22 @@ Script](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure), 
 show that she qualifies without sending the amount.
 
 Three LS programs take part. Each is a `.jsonld` document of type
-`Program`. Each makes one request.
+`Program`. Each makes one request. Ana and the issuer each have a key pair,
+made with `GenerateKey`.
 
 1. The **issuer** uses `Issue` to sign ground `Fact` statements about Ana. The private
-   credential includes her income and the opening of its commitment.
+   credential includes her income and the opening of its commitment. It is
+   bound to Ana's public key and valid for a stated period.
 2. The **holder** uses `Present` to prove a ground goal under public `BackwardRule`
    statements. Ana sets `"neverReveal": ["income"]` and
    `"neverUse": ["address"]`. The LS solver considers up to 64 proofs
    to depth 32. Among those allowed, it minimizes the number of cited
-   claims plus hidden comparisons.
+   claims plus hidden comparisons. Ana's key signs the result, with the name
+   of the city and the nonce it sent her.
 3. The **verifier** uses `Verify` to check the same goal against its own public rules,
-   trusted issuer keys and nonce. It checks each signature, claim,
-   inference and range proof without searching.
+   trusted issuer keys, name and nonce. It checks each signature, period, claim,
+   inference and range proof without searching. An issuer withdraws
+   credentials with `Revoke`, and the verifier can demand its current list.
 
 Try the [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility).
 
@@ -690,9 +694,12 @@ The presentation includes a zero-knowledge proof of the comparison
 ```
 
 The policy hides direct integer arguments. Other arguments, the holder’s
-name and the issuer remain visible. Credentials are private. The
-cryptography is unaudited and uses variable-time arithmetic. Use only
-demonstration data.
+name and the issuer remain visible. Credentials and key pairs are private.
+A copied credential is useless without Ana's key, and a presentation
+serves one verifier, once. Verifiers can still recognize Ana by her key.
+The [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model)
+lists what is protected and what is not. The cryptography is unaudited and
+uses variable-time arithmetic. Use only demonstration data.
 
 ### Historical background
 
@@ -1979,7 +1986,7 @@ Logic Script statements, including when read from standard input.
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
-| `.json` | Supply private credentials alongside an LS program with [`Present`](#proofs-that-keep-secrets). |
+| `.json` | Supply credentials, key pairs and revocation lists alongside an LS program with [`Present`](#proofs-that-keep-secrets). |
 
 An `http:` or `https:` URL is read once, before reasoning starts, within
 ten seconds and 16 MiB, like a document that `log:semantics` reads. The

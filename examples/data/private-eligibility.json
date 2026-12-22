@@ -1,40 +1,41 @@
 {
   "@type": "Credential",
   "issuer": "social-services",
-  "key": "4a8deb644ff2d047f8fc5675eb8194a59dd6d3a60ccc7425c519bea2b5bf5019",
+  "key": "890cf95c4cb0344aea4127a4ee2568a171fe1de3b6cb1a8e9df4ba280fd6f654",
+  "id": "8b96d26433d8e4ade93e69dfb7abd474",
   "holder": "ana",
+  "holderKey": "5e73674edf8a28adca093a769e75f0957660988fc82e63e86c30c40a97dd3fd5",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "validUntil": "2027-11-30T23:59:59Z",
   "digests": [
-    "c5a5f14ffbb719a2e0401a950ed1250fb5ac86bad8e4fdbc75c9b0dffebb0c4d",
-    "54f166a5032aaf989d9c3f121b217e2c1ef73445946193444a84fb155c9b98ac",
-    "e32bfdb6507a585dcfdf6396b56c58dd5fc34da61e8d12ec3f061e8f200cf2c0"
+    "625f27b6202e09f6ef17b3d5326dd42e6837d38b27e5694b100069d64c27a3e4",
+    "9ae11ca672ae0a6c38a06c848f68aab3ac80e78a3fa8c69c924e970266b18d9a",
+    "b69a16d8c2a09b29557dfdf072c16a6b4473443a9509fcaba5a7a9769eeab019"
   ],
-  "signature": {
-    "r": "b570bae527af8ee929512d30ef21a189f26bb0191376a45a23b08dd48411b351",
-    "s": "0af42de1a52019e21a7c4ab04e5d1230ab48d8d2c9c09835e4dea2fdefd85894"
-  },
+  "signature": "d5404f8f555acd1e71c3494361dbf29a9bba6ca41dd3e184045cd788d135a98a508a4949cdb278e3328e41c1ba7e559e36f30b14654d07a07044991e76882a08",
   "claims": [
     {
       "claim": "income('ana', 18000)",
-      "form": "income('ana', struct('ls:commitment', '7da152f2c2043016700436b44bb40e453683c82e0192e7e2f1924fdb3a48dad6'))",
-      "salt": "71d1f9ea3a9c73c78acfe3d21b553e09",
+      "form": "income('ana', struct('ls:commitment', '4bbd5ac94e5a4e9b477a7369f927279a6bf70b8a8e747499fa44f764f273ac31'))",
+      "salt": "c268ed0abeb079ffadceb332fda5fc75",
       "openings": [
         {
           "position": 1,
           "value": "18000",
-          "blinding": "0f35d63e669256c210fab2caff862ae475fddc5177f2269419179fd8f4e58f0f"
+          "blinding": "09b29674ff3baf240a676fea5013af5ea5e77e9185779e9848b1a9222868523a"
         }
       ]
     },
     {
       "claim": "resident('ana', 'belgium')",
       "form": "resident('ana', 'belgium')",
-      "salt": "45d6d9e5ecfc4515f76b8b58ed7475dc",
+      "salt": "5d6d84fc32d952c3f7b0daf706808bad",
       "openings": []
     },
     {
       "claim": "address('ana', 'Kerkstraat 1, Gent')",
       "form": "address('ana', 'Kerkstraat 1, Gent')",
-      "salt": "4812343063a6aee634d2652c30c2ce6e",
+      "salt": "9453f936493eabbf6385c0f6c3801dd3",
       "openings": []
     }
   ]

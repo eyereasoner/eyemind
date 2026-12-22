@@ -451,7 +451,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     // --check-proof checks a presentation against a verifier's document.
     if (loaded.request) {
       if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || format !== null) {
-        throw new UsageError('an LS credential request writes a credential or a presentation, or checks one with --check-proof; reasoning and output options do not apply');
+        throw new UsageError('a selective disclosure request writes a JSON document, or checks a presentation with --check-proof; reasoning and output options do not apply');
       }
       if (proofFile !== null) {
         const checked = loaded.request.verify(document);
