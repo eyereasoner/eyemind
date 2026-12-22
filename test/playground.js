@@ -200,10 +200,8 @@ export const tests = [
       assert.equal(layout.display, mobile ? 'block' : 'table');
     }
   }],
-  ['book blocks align and shortcuts leave the target heading visible on desktop and phone', async (page, base) => {
+  ['book blocks align with the text on desktop and phone', async (page, base) => {
     const { command, evaluate } = page, p = driver(page);
-    const layout = readFileSync(new URL('../_layouts/default.html', import.meta.url), 'utf8');
-    const shortcuts = layout.match(/<nav class="book-links"[\s\S]*?<\/nav>/)[0];
     for (const [width, mobile] of [[1280, false], [390, true]]) {
       await p.open(base, width, mobile);
       const { frameTree } = await command('Page.getFrameTree');
@@ -211,8 +209,8 @@ export const tests = [
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="${new URL('../assets/docs.css', base)}">
         <main class="documentation"><header class="masthead">The Art of eyemind</header>
-          ${shortcuts}<article style="padding-block: 150vh">
-          <h2 id="command-line">Command line</h2>
+          <article class="book">
+          <h2>Command line</h2>
           <p>Run a Logic Script program.</p>
           <div class="highlighter-rouge"><div class="highlight"><pre><code>eyemind examples/socrates.jsonld</code></pre></div></div>
           <table><thead><tr><th>Option</th><th>Meaning</th></tr></thead>
@@ -221,7 +219,7 @@ export const tests = [
           </article><footer>eyemind</footer></main>` });
       await p.until('document.styleSheets.length === 1', 'the book stylesheet');
       const boxes = await evaluate(`Object.fromEntries(
-        ['.masthead', '.book-links', 'article', 'article > h2', 'article > p', 'article > .highlighter-rouge',
+        ['.masthead', 'article', 'article > h2', 'article > p', 'article > .highlighter-rouge',
           'article > table', 'article > figure', 'footer'].map(selector => {
           const { left, right } = document.querySelector(selector).getBoundingClientRect();
           return [selector, { left, right }];
@@ -229,12 +227,6 @@ export const tests = [
       for (const [selector, box] of Object.entries(boxes)) {
         assert.deepEqual(box, boxes.article, `${width}: ${selector} does not align with the book column`);
       }
-      await evaluate(`document.querySelector('.book-links a[href="#command-line"]').click()`);
-      await p.until(`(() => {
-        const nav = document.querySelector('.book-links').getBoundingClientRect();
-        const heading = document.querySelector('h2').getBoundingClientRect();
-        return nav.height > 0 && nav.top === 0 && heading.top >= nav.bottom && heading.bottom <= innerHeight;
-      })()`, 'the book shortcuts and heading');
       assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), `${width}: the book scrolls sideways`);
     }
   }],

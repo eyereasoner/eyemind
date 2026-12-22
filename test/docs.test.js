@@ -323,6 +323,49 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.equal(result.stdout, listing.split('\n').slice(1).join('\n'));
   },
 
+  'the book stops at a contradiction, answers under an assumption and adds up stock as shown'() {
+    const [constraint, step] = blocks(book, '### What must never happen');
+    const program = loadText(constraint);
+    const halted = run(program, { proof: true });
+    assert.deepEqual([halted.answers, halted.haltCode], [["'false'"], 65]);
+    assert.ok(halted.proof.includes(step));
+    assert.equal(checkProof(program, halted.proof).valid, true);
+
+    const [shop, answers] = blocks(book, '### Answers that rest on an assumption', 'text');
+    const loaded = compileLe([[`the target language is: prolog.
+
+the templates are:
+    *an order* can be shipped,
+    *an order* is in stock,
+    *an order* is paid.
+
+the knowledge base shop includes:
+
+${shop}
+query shipping is:
+    which order can be shipped.
+`, 'shop.le']]);
+    assert.ok(writeLe(run(loaded.program), loaded).endsWith(answers));
+
+    const [rules] = blocks(book, '### Rules in SPARQL syntax', 'text');
+    const lines = (text) => text.split('\n').filter((line) => line && !line.startsWith('#'));
+    assert.deepEqual(lines(rules), lines(document('examples/inventory-srl.srl')));
+  },
+
+  async 'the SPARQL RL rules of the paper lend Ada the film of the city network'() {
+    const [rules] = blocks('PAPER.md', '### From questions to rules: SPARQL RL', 'text');
+    const data = `@prefix : <https://example.org/> .
+:ada :memberOf :library . :ben :memberOf :library ; :hasOverdue :loan .
+:library :partOf :city . :city :partOf :nation . :film :heldBy :city .
+`;
+    const loaded = await loadInputs([[rules, 'library.srl'], [data, 'library.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(result.answers.filter((answer) => answer.includes('mayBorrow')).length, 1);
+    assert.ok(result.answers.some((answer) => /ada'.*mayBorrow.*film/.test(answer)));
+    assert.ok(result.answers.some((answer) => /ada'.*memberOf.*nation/.test(answer)));
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+
   'the book derives conjunction templates with local variables'() {
     const [source] = blocks(book, '### Rules that make rules');
     const result = run(loadText(source), { proof: true });

@@ -23,7 +23,8 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [1.7 Historical background](#17-historical-background)
   - [2. What is not there](#2-what-is-not-there)
     - [2.1 An empty field is not a no](#21-an-empty-field-is-not-a-no)
-    - [2.2 Historical background](#22-historical-background)
+    - [2.2 What must never happen](#22-what-must-never-happen)
+    - [2.3 Historical background](#23-historical-background)
   - [3. Proofs you can check](#3-proofs-you-can-check)
     - [3.1 What a proof holds](#31-what-a-proof-holds)
     - [3.2 A forged proof fails](#32-a-forged-proof-fails)
@@ -46,8 +47,9 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [4.6 Quantities and equations](#46-quantities-and-equations)
     - [4.7 Reviewing and translating](#47-reviewing-and-translating)
     - [4.8 Someone exists](#48-someone-exists)
-    - [4.9 Logical English 2](#49-logical-english-2)
-    - [4.10 Historical background](#410-historical-background)
+    - [4.9 Answers that rest on an assumption](#49-answers-that-rest-on-an-assumption)
+    - [4.10 Logical English 2](#410-logical-english-2)
+    - [4.11 Historical background](#411-historical-background)
   - [5. The law as a program](#5-the-law-as-a-program)
     - [5.1 Deadlines and exceptions](#51-deadlines-and-exceptions)
     - [5.2 Test a change in the scenario](#52-test-a-change-in-the-scenario)
@@ -66,7 +68,8 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
   - [8. Bridges, cases and chains](#8-bridges-cases-and-chains)
     - [8.1 Either way](#81-either-way)
     - [8.2 Probabilities without rounding](#82-probabilities-without-rounding)
-    - [8.3 Historical background](#83-historical-background)
+    - [8.3 Beams, molecules and qubits](#83-beams-molecules-and-qubits)
+    - [8.4 Historical background](#84-historical-background)
 - [Part IV — Reasoning on the Web](#part-iv--reasoning-on-the-web)
   - [9. Data with names](#9-data-with-names)
     - [9.1 Notation3](#91-notation3)
@@ -75,8 +78,9 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [9.4 Historical background](#94-historical-background)
   - [10. Asking the data: SPARQL](#10-asking-the-data-sparql)
     - [10.1 Lists and maps](#101-lists-and-maps)
-    - [10.2 Update and rules](#102-update-and-rules)
-    - [10.3 Historical background](#103-historical-background)
+    - [10.2 Changing the data](#102-changing-the-data)
+    - [10.3 Rules in SPARQL syntax](#103-rules-in-sparql-syntax)
+    - [10.4 Historical background](#104-historical-background)
   - [11. Vocabularies that promise more](#11-vocabularies-that-promise-more)
     - [11.1 Contracts and combinations](#111-contracts-and-combinations)
     - [11.2 Historical background](#112-historical-background)
@@ -153,18 +157,19 @@ can check how those answers follow.
 
 Three characters will help us follow the reasoning. **Quill** writes the
 facts, rules and questions. **Mind** searches for answers. **Checker**
-compares the answers and each step of the proof with Quill’s program.
+compares the answers and each step of the proof with Quill's program.
 
 Start with [the first program](#1-a-program-is-a-little-theory), or with
 [Logical English](#4-logical-english) if you prefer to write rules in
 sentences.
 
-Each numbered chapter starts from a small problem, looks at how eyemind
-deals with it, and ends with the history of the ideas behind it. Along
-the way you will meet Euler's bridges, Alcuin's goat, Markov's vowels
-and Kowalski's work on statutes. The title is a nod to Sterling and
-Shapiro's *The Art of Prolog*, which taught a generation to read a rule
-first as a statement and only then as a computation.
+Chapters 1 to 13 each start from a small problem, look at how eyemind deals
+with it, and end with the history of the ideas behind it. The chapters after
+them, in [Part V](#part-v--reference), are for looking things up. Along the
+way you will meet Euler's bridges, Alcuin's goat, Markov's vowels and
+Kowalski's work on statutes. The title is a nod to Sterling and Shapiro's
+*The Art of Prolog*, which taught a generation to read a rule first as a
+statement and only then as a computation.
 
 Whatever language a rule is written in, it travels the same way. eyemind
 reads the facts, rules and questions and turns them into one program in its
@@ -188,6 +193,12 @@ example in the playground. You can edit the program, check a saved proof,
 look for unused clauses or process a log of RDF messages one at a time.
 The [browser conformance suites](https://eyereasoner.github.io/eyemind/playground/conformance)
 let you run individual cases for Logic Script, Logical English and Prolog.
+
+The playground runs the reasoner in your own browser. **Share link** copies
+a link that contains your program, its options and a loaded proof, so a
+colleague who opens it sees what you see. For inputs too long for a link,
+**Create Gist share** uploads them to an unlisted GitHub Gist, which anyone
+with the link can read.
 
 ### In a terminal
 
@@ -221,8 +232,8 @@ Look for `verdict('checked')` at the end of the report.
 
 # Part I — Reasoning you can check
 
-We’ll follow a single question from a fact and a rule to an answer.
-Then we’ll ask what happens when a fact is missing, and how someone
+We'll follow a single question from a fact and a rule to an answer.
+Then we'll ask what happens when a fact is missing, and how someone
 else can check the reasoning.
 
 ## 1. A program is a little theory
@@ -402,7 +413,9 @@ For text there are `atom_chars`, `atom_concat`, `atom_length`,
 `regex_find` and `regex_replace`; hashes with `digest('sha256', A, Hex)`;
 and `term_text`, which writes a term as its canonical text.
 `findall_sorted` collects answers in the standard order of terms, and
-`once` keeps only the first answer.
+`once` keeps only the first answer. Tests such as `is_atom`, `is_number` and
+`is_ground` ask what kind of term a variable holds, and `functor` takes a
+compound term apart into its name and arguments.
 
 Data that you don't trust can be read without being run. `facts_from`
 and its JSON-LD spelling `FactsFrom` read terms as facts. Use them to read
@@ -548,18 +561,6 @@ second above the first, like two people who each insist that the other
 go through the door first. The meaning is just as impossible: if `q` is
 absent, it is present. eyemind rejects this program.
 
-A negation also needs values for its named variables when it runs.
-For a given `X`, write `not(q(X, _))` to check that no second argument
-makes `q` hold.
-
-When a goal cannot run yet, because its arithmetic has an input without a
-value or its negation has an unbound variable, it **waits** instead of
-failing. The rest of the rule goes on, and the goal runs as soon as a
-later goal supplies what it needs. That is why `implied_by(total(T),
-[is(T, add(P, 1)), price(P)])` works, even though the price is looked up
-after the sum. `when_ground([X], G)` asks for the same waiting explicitly:
-the goal `G` waits until `X` has a value.
-
 Some programs seem to run in such a circle and still have one clear
 meaning. This happens with rules about properties on the Web. Take a
 club where every member may enter unless the member's status is
@@ -583,6 +584,18 @@ through one that has two meanings or none.
 [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond) ·
 [Chain stratification](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)
 
+A negation also needs values for its named variables when it runs.
+For a given `X`, write `not(q(X, _))` to check that no second argument
+makes `q` hold.
+
+When a goal cannot run yet, because its arithmetic has an input without a
+value or its negation has an unbound variable, it **waits** instead of
+failing. The rest of the rule goes on, and the goal runs as soon as a
+later goal supplies what it needs. That is why `implied_by(total(T),
+[is(T, add(P, 1)), price(P)])` works, even though the price is looked up
+after the sum. `when_ground([X], G)` asks for the same waiting explicitly:
+the goal `G` waits until `X` has a value.
+
 ### 2.1 An empty field is not a no
 
 ![Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.](assets/book/incomplete-records/01-register.svg)
@@ -595,8 +608,8 @@ example, a register confirms that no decision has been made on an
 application, records a partner code, and says nothing about the rents. The
 rules keep these three cases apart. The decision is *absent*, because the
 register says there is none. The partner code is *known*. The rents are
-*unknown*, and treating an unknown rent as zero would quietly produce
-wrong answers.
+*unknown*, and treating an unknown rent as zero would quietly produce wrong
+answers.
 
 ![Mind uses a known false test to settle an AND question and a known true test to settle an OR question, with rent still unknown.](assets/book/incomplete-records/02-known-test.svg)
 
@@ -610,7 +623,41 @@ which missing fields each calculation needs. Add the applicant's rent and
 one more answer falls into place, while the comparison of the two rents
 still needs the partner's rent.
 
-### 2.2 Historical background
+### 2.2 What must never happen
+
+Most rules say what follows. Some say what may never be. An account
+balance may not be negative, and a door cannot be locked and open at the
+same time. In Logic Script such a rule is a `contradiction`:
+
+```js
+fact(balance('alice', 30), balance('bob', -5))
+contradiction([balance(Account, Amount), lt(Amount, 0)])
+query(balance(Account, Amount))
+```
+
+It works like a fuse. As soon as Bob's balance turns up, eyemind concludes
+`'false'`, stops, and exits with code 65. It does not answer the query
+either, not even for Alice. That may seem harsh, but in classical logic
+anything at all follows from a contradiction, so an answer drawn from
+facts that contradict each other is worth little. Better no answer than
+one you cannot trust.
+
+A fuse that blows should also tell you where to look. The proof names the
+rule and the values that set it off:
+
+```js
+step('false', clause(3), {Account: 'bob', Amount: -5}, [balance('bob', -5), lt(-5, 0)])
+```
+
+If you would rather have a list of everything that is wrong, write an
+ordinary rule that derives a finding for each problem, or use
+[SHACL](#11-vocabularies-that-promise-more), which reports on every record
+without stopping. A contradiction is for the things after which it makes no
+sense to go on.
+[An integrity constraint](https://eyereasoner.github.io/eyemind/examples/deck/integrity) ·
+[An inconsistent door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-n3)
+
+### 2.3 Historical background
 
 A timetable can list the flights that exist and leave the rest implicit.
 In 1978 Raymond Reiter formalized this reading as the *closed-world
@@ -637,6 +684,14 @@ conclusion, and a *skeptical* one accepts neither, as the evidence
 cancels out. The example became known as the Nixon diamond, after the
 shape of its drawing, and it is one of eyemind's examples as well.
 [Non-monotonic logic, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/logic-nonmonotonic/)
+
+Databases met the question of what must never happen as well. One of the
+twelve rules that E. F. Codd drew up for relational databases, *integrity
+independence*, says that such constraints belong in the database itself and
+not in the programs that use it. Otherwise every new program could forget
+one. A `contradiction` follows that advice: it stands among the rules and
+holds for whatever data comes in.
+[Codd's 12 rules](https://en.wikipedia.org/wiki/Codd%27s_12_rules)
 
 eyemind requires a stratification that lets it settle a negated goal
 before relying on its absence. Chain stratification lets it accept
@@ -768,8 +823,8 @@ same way, as does a step that cites the wrong clause or a step that the
 check never uses. Checker never asks Mind to fill a gap. eyemind checks
 every proof before it gives it to you, and when the proof format cannot
 certify a result, for instance because it rests on `compare/3` over terms
-that are not ground, eyemind refuses to give a proof rather than hand you one that has not been
-checked.
+that are not ground, eyemind refuses to give a proof rather than hand you
+one that has not been checked.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
 
 ### 3.3 Questions, halts and limits
@@ -796,14 +851,14 @@ refused. A check report can also be written as JSON, with `--json`.
 
 ### 3.4 Proofs as JSON-LD
 
-A proof can also be written as a JSON-LD document, with `--proof --to ls-jsonld`.
-The JSON-LD document holds the same proof statements in the same order.
-Each term is written in canonical text. The document can be stored with the
-data it justifies, queried with SPARQL, or canonicalized and hashed.
-`--check-proof` reads either serialization. For JSON-LD it parses each term
-separately before checking the proof. With `--to ls-jsonld`,
-`--prove-and-check` and `--check-proof` write a JSON-LD check report with an
-EARL outcome of `earl:passed` or `earl:failed`.
+A proof can also be written as a JSON-LD document, with
+`--proof --to ls-jsonld`. It holds the same proof statements in the same
+order, with each term in canonical text, and can be stored with the data it
+justifies, queried with SPARQL, or canonicalized and hashed. `--check-proof`
+reads either serialization. For JSON-LD it parses each term separately
+before checking the proof. With `--to ls-jsonld`, `--prove-and-check` and
+`--check-proof` write a JSON-LD check report with an EARL outcome of
+`earl:passed` or `earl:failed`.
 [Proofs and check reports in Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#23-json-ld-proofs-and-check-reports)
 
 ### 3.5 Checking the translation
@@ -886,28 +941,31 @@ component.
 
 ### 3.7 Proofs that keep secrets
 
-A city needs to know whether Ana’s income falls below a threshold.
+A city needs to know whether Ana's income falls below a threshold.
 Does it need to know the amount? With [selective disclosure in Logic
 Script](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure), Ana can
 show that she qualifies without sending the amount.
 
-Three LS programs take part. Each is a `.jsonld` document of type
-`Program`. Each makes one request. Ana and the issuer each have a key pair,
-made with `GenerateKey`.
+Three parties take part, each with a Logic Script program of its own that
+makes one request. Ana and the issuer also each have a key pair, made with
+`GenerateKey`.
 
-1. The **issuer** uses `Issue` to sign ground `Fact` statements about Ana. The private
-   credential includes her income and the opening of its commitment. It is
-   bound to Ana's public key and valid for a stated period.
-2. The **holder** uses `Present` to prove a ground goal under public `BackwardRule`
-   statements. Ana sets `"neverReveal": ["income"]` and
-   `"neverUse": ["address"]`. The LS solver considers up to 64 proofs
-   to depth 32. Among those allowed, it minimizes the number of cited
-   claims plus hidden comparisons. Ana's key signs the result, with the name
-   of the city and the nonce it sent her.
-3. The **verifier** uses `Verify` to check the same goal against its own public rules,
-   trusted issuer keys, name and nonce. It checks each signature, period, claim,
-   inference and range proof without searching. An issuer withdraws
-   credentials with `Revoke`, and the verifier can demand its current list.
+1. The **issuer**, here the social services, uses `Issue` to sign facts about
+   Ana. The result is a private credential, bound to Ana's public key and
+   valid for a stated period. It holds her income and what she needs to prove
+   something about it later.
+2. The **holder**, Ana, uses `Present` to prove a goal from those facts and
+   public `BackwardRule` statements. With `"neverReveal": ["income"]` and
+   `"neverUse": ["address"]` she says what must stay out of sight. eyemind
+   considers up to 64 proofs to depth 32 and, among those she allows, picks
+   the one with the fewest cited claims plus hidden comparisons. Her key signs
+   the result, together with the name of the city and the *nonce*, a number
+   the city chose for this one occasion.
+3. The **verifier**, the city, uses `Verify` to check the same goal against
+   its own public rules, trusted issuer keys, name and nonce. It checks each
+   signature, period, claim, inference and range proof without searching. An
+   issuer withdraws credentials with `Revoke`, and the verifier can demand its
+   current list.
 
 Try the [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility).
 
@@ -925,7 +983,7 @@ The presentation includes a zero-knowledge proof of the comparison
 %   V1 < 35000
 ```
 
-The policy hides direct integer arguments. Other arguments, the holder’s
+The policy hides direct integer arguments. Other arguments, the holder's
 name and the issuer remain visible. Credentials and key pairs are private.
 A copied credential is useless without Ana's key, and a presentation
 serves one verifier, once.
@@ -991,12 +1049,12 @@ which questions she answers.
 ### 3.9 Calculating with hidden numbers
 
 Because sealed numbers can be added, a comparison may add, subtract and
-negate them, multiply them by public numbers, and set one against
-another. In the [tenancy
+negate them, multiply them by public numbers, and set one against another.
+In the [tenancy
 example](https://eyereasoner.github.io/eyemind/examples/deck/private-rent),
-an agency asks for a wage, less the repayments on loans, of at least
-three times the rent: `ge(sub(W, L), mul(3, R))`. The employer signs the
-wage and the credit register the repayments. The agency learns
+an agency asks for a wage, less the repayments on loans, of at least three
+times the rent: `ge(sub(W, L), mul(3, R))`. The employer signs the wage and
+the credit register the repayments. The agency learns
 
 ```text
 %   wage('holder', V1), from bakery
@@ -1064,7 +1122,7 @@ provenance of each conclusion, in a form anyone can verify.
 
 In 1985 Shafi Goldwasser, Silvio Micali and Charles Rackoff conceived
 zero-knowledge proofs, which convey nothing beyond the truth of what they
-prove. LS range proofs are of that kind, over Pedersen commitments,
+prove. eyemind's range proofs are of that kind, over Pedersen commitments,
 which hide a value information-theoretically. The W3C Verifiable
 Credentials Data Model v2.0, a Recommendation since May 2025, names the
 issuer, holder and verifier roles in this example, and calls a
@@ -1100,10 +1158,10 @@ Pedersen.
 
 # Part II — Rules in human words
 
-How close can a rule stay to the words of a law? We’ll write rules in
-Logical English, available in ten languages, then follow a citizenship
-case through its exceptions. The last chapter asks similar questions in
-Prolog and shows what changes when answers form a set.
+How close can a rule stay to the words of a law? We'll write rules in
+Logical English, available in ten languages, then follow a citizenship case
+through its exceptions. The last chapter of this part asks similar questions
+in Prolog and shows what changes when answers form a set.
 
 ## 4. Logical English
 
@@ -1174,7 +1232,7 @@ with what.
 
 The price of this precision is that eyemind takes you at your word. If
 you write `the custmoer`, it does not know that you meant the customer.
-The reviewing tool later in this chapter is there for such slips.
+The [reviewing tool](#47-reviewing-and-translating) is there for such slips.
 
 ### 4.1 One program, ten languages
 
@@ -1227,11 +1285,11 @@ Socrate est mortel
 The
 [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 example assesses fictional dossiers for a reserved parking space and an EU
-disability card. A dossier is *incomplete* when a required score is
-unknown, *not eligible* when a known score is too low, and *eligible*
-otherwise. Milan has no score yet for using public transport. The rule
-that finds a missing score uses a negation, which holds only when no score
-at all is on record; a score of 0 would count as a known score:
+disability card. A dossier is *incomplete* when a required score is unknown,
+*not eligible* when a known score is too low, and *eligible* otherwise.
+Milan has no score yet for using public transport. The rule that finds a
+missing score uses a negation, which holds only when no score at all is on
+record; a score of 0 would count as a known score:
 
 ```text
 een dossier mist voor een voorziening de score voor een onderdeel
@@ -1289,15 +1347,15 @@ and SPARQL CDT lists and maps arrive as ordinary LE lists.
 
 The [Heron's
 formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
-example compares two formulas using exact integers before it takes a
-square root. A quantity model goes further and makes units part of the
+example compares two formulas using exact integers before it takes a square
+root. A quantity model goes further and makes units part of the
 declarations. In the
 [pendulum](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
-example, a length given in centimetres is converted to metres, `compute T
-: time = 2 * pi * sqrt(L / g)` declares a formula and the dimension of its
-result, and two tolerances test the answer: the looser one passes and the
-tighter one fails. The proof traces each value from the measurements to
-the checks.
+example, a length given in centimetres is converted to metres,
+`compute T : time = 2 * pi * sqrt(L / g)` declares a formula and the
+dimension of its result, and two tolerances test the answer: the looser one
+passes and the tighter one fails. The proof traces each value from the
+measurements to the checks.
 [Quantity models](https://eyereasoner.github.io/eyemind/LE-SPEC#21-quantity-models)
 
 ### 4.7 Reviewing and translating
@@ -1324,7 +1382,43 @@ Logical English 2, which reads `some` in a fact in the same way as `a`; a
 program that names its individuals gets the same answers in both.
 [LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
 
-### 4.9 Logical English 2
+### 4.9 Answers that rest on an assumption
+
+Sometimes the useful answer is a conditional one. A shop has two orders in
+stock, and knows that one of them is paid. About the other it has not heard
+yet. One sentence tells eyemind that this may be assumed:
+
+```text
+it is unknown whether an order is paid.
+
+an order can be shipped
+    if the order is in stock
+    and the order is paid.
+
+scenario today is:
+    order 12 is in stock.
+    order 15 is in stock.
+    order 15 is paid.
+```
+
+Asked which order can be shipped, eyemind answers:
+
+```text
+order 12 can be shipped.
+% assuming that order 12 is paid
+order 15 can be shipped.
+```
+
+Order 15 can go. Order 12 can go too, *if* somebody confirms the payment, and
+that is exactly the thing to find out next. Doctors and detectives reason
+this way all the time: what would have to be true for this to make sense? It
+is called *abduction*. eyemind assumes only what the document allows, writes
+every assumption below the answer that needs it, and lets the rules exclude
+assumptions that cannot go together, with `it must not be true that`. The
+proof covers such answers too, but `--explain` does not put them into words.
+[Abduction](https://eyereasoner.github.io/eyemind/LE-SPEC#11-abduction)
+
+### 4.10 Logical English 2
 
 eyemind also reads what Logical English 2 adds to the shared core:
 constants and functions; included files and web addresses; Prolog
@@ -1341,7 +1435,7 @@ s(CASP), decision tables and services as unsupported. The Logical English
 conformance suite also runs in the browser.
 [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
 
-### 4.10 Historical background
+### 4.11 Historical background
 
 C. K. Ogden's *Basic English*, published in 1930, used a small vocabulary
 to make English easier to learn. Attempto Controlled English, begun at
@@ -1362,6 +1456,13 @@ training could read. The language of law was one inspiration. Templates
 give a rule its grammatical structure while leaving room for the
 author's own vocabulary.
 [Kowalski, *Logical English*](https://www.doc.ic.ac.uk/~rak/papers/LPOP.pdf)
+
+Reasoning from an observation back to what could explain it has been called
+*abduction* since the American philosopher Charles Sanders Peirce, who
+developed the idea from the second half of the nineteenth century onwards.
+He gave good advice for it as well: a hypothesis should not be more
+extraordinary than the facts it is meant to explain.
+[Abductive reasoning](https://en.wikipedia.org/wiki/Abductive_reasoning)
 
 eyemind reads the core that Logical English 1 and 2 share and supports
 templates in ten European languages. The full test run includes the
@@ -1422,11 +1523,11 @@ held because nothing rebutted it.
 
 The [consumer
 withdrawal](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
-example applies selected articles of the EU Consumer Rights Directive to
-a web shop. The jacket arrived on 4 March, so `is 14 days after` makes
-18 March the last day to withdraw, and Ben's withdrawal on 20 March is
-too late. The engraved ring is personalized, so an exception rule
-excludes it from the right of withdrawal.
+example applies selected articles of the EU Consumer Rights Directive to a
+web shop. The jacket arrived on 4 March, so `is 14 days after` makes 18
+March the last day to withdraw, and Ben's withdrawal on 20 March is too
+late. The engraved ring is personalized, so an exception rule excludes it
+from the right of withdrawal.
 
 Fourteen days after 4 March is easy. Fourteen days after 20 February is
 not, until you know the year. eyemind avoids the puzzle of long and
@@ -1490,8 +1591,6 @@ a Logic Program*. They translated provisions of the 1981 Act into
 clauses that could answer questions about cases. The paper received the
 inaugural CodeX Prize in 2021. The citizenship example follows its
 treatment of section 1.
-[Sergot et al., *The British Nationality Act as a Logic Program*](https://www.doc.ic.ac.uk/~rak/papers/British%20Nationality%20Act.pdf) ·
-[Imperial College London on the CodeX Prize](https://www.imperial.ac.uk/news/219293/doc-researchers-awarded-2021-inaugural-codex/)
 
 The work itself was done with modest means. Fariba Sadri, a student at
 the time, translated some fifty pages of the act in July and August
@@ -1501,7 +1600,8 @@ of memory. The authors found that they were refining the rules by trial
 and error, as each new section showed that an earlier rule had been too
 simple. They did not see that as bad programming. To them it was like
 finding the right axioms for a theory.
-[Sergot et al., *The British Nationality Act as a Logic Program*](https://www.doc.ic.ac.uk/~rak/papers/British%20Nationality%20Act.pdf)
+[Sergot et al., *The British Nationality Act as a Logic Program*](https://www.doc.ic.ac.uk/~rak/papers/British%20Nationality%20Act.pdf) ·
+[Imperial College London on the CodeX Prize](https://www.imperial.ac.uk/news/219293/doc-researchers-awarded-2021-inaugural-codex/)
 
 Numbering the days has a history of its own. In October 1582 the
 Gregorian reform dropped ten days from the calendar: Thursday the 4th
@@ -1564,11 +1664,10 @@ and records, exact arithmetic, negation with `\+`, `aggregate_all/3`,
 
 ### 6.2 How it runs
 
-A Prolog program says what is true, and leaves open how to find it.
-eyemind decides that for each rule. A rule whose body gives a value to
-every variable runs forward, as in [chapter
-1](#1-a-program-is-a-little-theory). Other rules run backward, on
-demand.
+A Prolog program says what is true, and leaves open how to find it. eyemind
+decides that for each rule. A rule whose body gives a value to every
+variable runs forward, as in [chapter 1](#1-a-program-is-a-little-theory).
+Other rules run backward, on demand.
 
 The interesting case is a rule that calls itself. Take the classic one
 for the length of a list: an empty list has length 0, and any other list
@@ -1678,11 +1777,11 @@ said only that the people he analysed were ill.
 [Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf#page=6)
 
 David H. D. Warren brought the Marseille system to Edinburgh and
-developed a compiler for the DEC-10. In 1983 he described the instruction
-set and memory model now called the Warren Abstract Machine. In 1980
-Fernando Pereira and Warren published their account of *definite clause
-grammars*. A grammar rule written with `-->` becomes a Prolog clause,
-which is how the binoculars example relates a sentence to its parses.
+developed a compiler for the DEC-10. In 1980 Fernando Pereira and Warren
+published their account of *definite clause grammars*. A grammar rule
+written with `-->` becomes a Prolog clause, which is how the binoculars
+example relates a sentence to its parses. In 1983 Warren described the
+instruction set and memory model now called the Warren Abstract Machine.
 [Pereira and Warren, *Definite Clause Grammars for Language Analysis*](https://cgi.di.uoa.gr/~takis/pereira-warren.pdf) ·
 [*Fifty Years of Prolog and Beyond*](https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/fifty-years-of-prolog-and-beyond/3A5329B6E3639879301A6D44346FD1DD)
 
@@ -1716,7 +1815,7 @@ commercial databases such as IBM's DB2.
 
 A boat can carry only one passenger. A bridge can be crossed only once.
 In both puzzles the trick is deciding what to remember after each move.
-We’ll use that choice to explore routes, costs and probabilities.
+We'll use that choice to explore routes, costs and probabilities.
 
 ## 7. Crossings, plans and routes
 
@@ -1725,15 +1824,15 @@ We’ll use that choice to explore routes, costs and probabilities.
 <p aria-hidden="true"><em>Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.</em></p>
 
 A farmer must ferry a wolf, a goat and a cabbage across a river in a boat
-that holds the farmer and one passenger. Left alone, the wolf eats the
-goat and the goat eats the cabbage. In the [river
+that holds the farmer and one passenger. Left alone, the wolf eats the goat
+and the goat eats the cabbage. In the [river
 crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
-example, a state is a list giving the bank of the farmer, the wolf, the
-goat and the cabbage. A variable repeated in a pattern means that two of
-them are on the same bank: the farmer can take the wolf only from a state
-`[F, F, G, C]`, where both are on bank `F`. A state is safe when the
-farmer is with the goat, or when the goat is away from both the wolf and
-the cabbage:
+example, a state is a list giving the bank of the farmer, the wolf, the goat
+and the cabbage. A variable repeated in a pattern means that two of them are
+on the same bank: the farmer can take the wolf only from a state
+`[F, F, G, C]`, where both are on bank `F`. A state is safe when the farmer
+is with the goat, or when the goat is away from both the wolf and the
+cabbage:
 
 ```text
 a state is safe
@@ -1792,11 +1891,11 @@ establishes this for exactly the question asked.
 Now let a state be a place, and a step a road with a travel time. The
 [shortest
 paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
-example lists the routes that use at most four roads, adds up their
-minutes, and keeps those that tie for the shortest time. The direct road
-takes 15 minutes, while the routes through the library and the garden take
-10 minutes each. Allow only one road, and the direct route wins by
-default: its travel time hasn't changed, but the question has.
+example lists the routes that use at most four roads, adds up their minutes,
+and keeps those that tie for the shortest time. The direct road takes 15
+minutes, while the routes through the library and the garden take 10 minutes
+each. Allow only one road, and the direct route wins by default: its travel
+time hasn't changed, but the question has.
 
 The word *shortest* hides another "not". A route takes ten minutes, and
 *no other route takes less*. You can say that only after seeing them
@@ -1806,6 +1905,11 @@ exists and that nothing beats it. There are cleverer ways for a large
 map, which discard most routes early. The rules here state what a
 shortest route *is* and leave it at that. This makes them easy to
 believe, at the price of some extra work.
+
+The same way of thinking serves in a workshop. A [bill of
+materials](https://eyereasoner.github.io/eyemind/examples/deck/bill-of-materials) adds up the parts within the parts of a
+product, and a [project schedule](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-schedule) finds the chain
+of tasks that decides when the work is done.
 
 ### 7.2 Historical background
 
@@ -1874,12 +1978,12 @@ insert it in your walk, and repeat until no bridge is left.
 
 The [Eulerian
 circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
-example uses this insight. It does not walk at all. It counts the
-bridges at each place, follows the connections, and gives its verdict
-with a negation, which waits until both are complete. Its proof shows
-that the city meets the two conditions. That these conditions are the
-right ones is Euler's theorem, and it remains your responsibility to
-have written it down correctly. A proof is never better than its rules.
+example uses this insight. It does not walk at all. It counts the bridges at
+each place, follows the connections, and gives its verdict with a negation,
+which waits until both are complete. Its proof shows that the city meets the
+two conditions. That these conditions are the right ones is Euler's theorem,
+and it remains your responsibility to have written it down correctly. A
+proof is never better than its rules.
 
 ![Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.](assets/book/eulerian-circuits/03-one-more.svg)
 
@@ -1900,17 +2004,17 @@ either way. People reason like this without noticing. For a program that
 deals in facts it is less obvious, because "green or blue" is neither
 the fact that the Beetle is green nor the fact that it is blue.
 
-One could draw up every possible world and see what holds in all of
-them. With one car that makes two worlds, but with twenty cars more than
-a million. The
+One could draw up every possible world and see what holds in all of them.
+With one car that makes two worlds, but with twenty cars more than a
+million. The
 [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
-examples do something simpler. They keep both alternatives together in
-one sentence, as a single fact about two colours, and a rule says that
-whatever follows from each of the two follows from the choice. Nobody
-ever has to guess. The examples also rule one alternative out when it is
-impossible, and pass a guarantee up a tree of eight cases. Remove the
-beauty of a single leaf, and the rules can no longer conclude that the
-Beetle is beautiful, because one case is left open.
+examples do something simpler. They keep both alternatives together in one
+sentence, as a single fact about two colours, and a rule says that whatever
+follows from each of the two follows from the choice. Nobody ever has to
+guess. The examples also rule one alternative out when it is impossible, and
+pass a guarantee up a tree of eight cases. Remove the beauty of a single
+leaf, and the rules can no longer conclude that the Beetle is beautiful,
+because one case is left open.
 
 ### 8.2 Probabilities without rounding
 
@@ -1950,7 +2054,49 @@ time, and after many steps the shares may no longer add up to one. A row
 of percentages that adds up to 99 is rejected as invalid before it can
 do any harm.
 
-### 8.3 Historical background
+### 8.3 Beams, molecules and qubits
+
+A formula from a physics book is a rule too. It says what follows from a few
+measured numbers, and a proof can show each step of the calculation. The
+examples therefore include a good deal of science and engineering.
+
+A [beam](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le) rests on two supports with a load in the
+middle. How much stress can it take? The floor in the example has a stress of
+11,250 kilopascals. Double the load, and the stress doubles to 22,500, which
+is over its limit. Make the beam half as high again instead, and it drops to
+5,000. The formulas say so, because the height counts twice. The verdict
+compares whole numbers with each other, so rounding cannot tip a beam that is
+exactly at its limit.
+
+In the [molar mass](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le) example, glucose weighs 180.156 grams
+per mole. That is a sum over the atoms in its formula, and the proof lists
+all three contributions, from carbon, hydrogen and oxygen. A
+[control system](https://eyereasoner.github.io/eyemind/examples/deck/control-system) computes how hard to drive two actuators, such
+as a valve and a motor, from sensor readings, with every intermediate value on
+record.
+
+A printer is jammed and offline. What is wrong with it? In the
+[diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) example each fault gets a weight: how common it
+is, times how well it explains each symptom. Divided by their sum, the weights
+become chances. With the invented figures of the example, a real paper jam
+comes out at about 48 percent, a lost network connection at 38 and a power failure
+at 13. None of them is certain, and the answer does not pretend otherwise.
+
+Some models are small enough to try every case. In
+[quantum teleportation](https://eyereasoner.github.io/eyemind/examples/deck/teleportation) Alice passes the state of a quantum
+bit on to Bob by sending two ordinary bits. The example uses a simplified
+quantum theory with three states and four possible outcomes of Alice's
+measurement. That makes twelve cases, and in each of them Bob ends up with
+what Alice had.
+
+What does such a proof tell you about the real beam? Only as much as the
+model does. The calculation is right, and so is every step in it. Whether the
+load was measured well, and whether the formula suits this beam, is still up
+to an engineer.
+[More science and measurements](https://eyereasoner.github.io/eyemind/examples/#science-and-measurements) ·
+[Mathematics and computing](https://eyereasoner.github.io/eyemind/examples/#mathematics-and-computing)
+
+### 8.4 Historical background
 
 On 26 August 1735 Leonhard Euler presented a paper to the Academy in St.
 Petersburg about a riddle from Königsberg. Could one take a walk through
@@ -1977,6 +2123,17 @@ of natural deduction in the 1930s. In modern notation their tradition
 gives us *disjunction elimination*. If one of two cases must hold, and
 each case establishes the same conclusion, that conclusion holds.
 [Natural deduction, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/)
+
+In 1638 Galileo Galilei published his last book, *Two New Sciences*. One of
+the two was the strength of materials: when does a beam break? The
+Inquisition had forbidden the publication of anything he wrote, and
+attempts to have the book printed in France, Germany and Poland failed. It
+finally appeared in Leiden, where the Inquisition had little to say. The
+weighing of causes in the printer example goes back to Thomas Bayes. His
+essay came out in 1763, after his death. His family had given his papers to
+his friend Richard Price, who spent two years editing it.
+[Two New Sciences](https://en.wikipedia.org/wiki/Two_New_Sciences) ·
+[Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem)
 
 Markov chains began as a quarrel. In 1902 Pavel Nekrasov, a
 mathematician in Moscow with a background in theology, argued that crime
@@ -2014,8 +2171,8 @@ decision about who may use it.
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property
 and an object. eyemind reads RDF in all of its formats (Turtle, TriG,
-N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and the binary Jelly) as plain
-`rdf(S, P, O, G)` facts, where `G` names the graph, and writes its
+N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and the binary Jelly)
+as plain `rdf(S, P, O, G)` facts, where `G` names the graph, and writes its
 conclusions back in any of them. Data is only ever read, never run.
 [Linked data examples](https://eyereasoner.github.io/eyemind/examples/#linked-data-and-evidence)
 
@@ -2142,7 +2299,8 @@ The rule, in `examples/socrates.jsonld`:
 }
 ```
 
-`eyemind examples/socrates.jsonld examples/data/socrates.jsonld` writes the conclusion as JSON-LD:
+`eyemind examples/socrates.jsonld examples/data/socrates.jsonld` writes the
+conclusion as JSON-LD:
 
 ```json
 [
@@ -2217,7 +2375,9 @@ came and went and information was constantly being lost. It suggested a
 web of notes with links between them, drawn as circles and arrows. The
 arrows had labels, so that a link could say what kind of link it was.
 That detail got less attention than the rest, but it is where the Web of
-data begins. In 1997 Ramanathan V. Guha and Tim Bray's XML-based Meta
+data begins.
+
+In 1997 Ramanathan V. Guha and Tim Bray's XML-based Meta
 Content Framework proposed a way to exchange structured metadata. It was
 one precursor to RDF. W3C published the first RDF Model and Syntax
 Recommendation in 1999, revised the specifications in 2004 and published
@@ -2234,8 +2394,8 @@ In 2001 Berners-Lee, James Hendler and Ora Lassila described the
 Semantic Web in *Scientific American*. The 2008 Notation3 Team
 Submission by Berners-Lee and Dan Connolly included formulas and
 implication alongside RDF data. JSON-LD became a W3C Recommendation
-in 2014, giving JSON a way to express linked data. eyemind's JSON-LD
-Rules uses graph patterns written in JSON-LD to state rules.
+in 2014, giving JSON a way to express linked data. A Logic Script file
+uses the same notation for its rules, with variables in the patterns.
 [W3C on the 2001 Semantic Web article](https://www.w3.org/news/2001/semantic-web-featured-in-scientific-american/) ·
 [Notation3 Team Submission](https://www.w3.org/TeamSubmission/n3/) ·
 [JSON-LD 1.0](https://www.w3.org/TR/2014/REC-json-ld-20140116/)
@@ -2339,11 +2499,11 @@ as literals, such as `"[1, 'two', null]"^^cdt:List` and `"{'max':
 the literals, so their proofs check like any other.
 [SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest)
 
+### 10.2 Changing the data
+
 ![Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.](assets/book/sparql/02-update.svg)
 
 <p aria-hidden="true"><em>Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.</em></p>
-
-### 10.2 Update and rules
 
 A `.ru` file holds a SPARQL Update request. It changes the dataset given
 with it, one operation after another, and writes the result as TriG, which
@@ -2352,15 +2512,48 @@ supplied with `--load-document`. An update has no proof, because it
 changes data rather than drawing conclusions.
 [Correcting a published reading](https://eyereasoner.github.io/eyemind/examples/deck/correct-reading-ru)
 
-A `.srl` file holds *rules* written in SPARQL syntax: SPARQL RL. Decimals
-are exact, `WHERE GROUND` matches only the original data, and the result
-is the graph of inferred triples not already in the data, with a checked
-proof. `--program --to
-rq` translates each rule into a SPARQL CONSTRUCT query, following the
-Working Group's note on translating SPARQL RL to SPARQL.
+### 10.3 Rules in SPARQL syntax
+
+Anyone who can write a SPARQL query can also write a rule. SPARQL RL, a draft
+of the W3C group that also looks after SHACL, uses the same patterns. What
+the `WHERE` part finds, the `RULE` part adds to the data, and other rules can
+build on it. A `.srl` file holds such rules, and may bring data of its own.
+Here a warehouse adds up its stock per product:
+
+```text
+PREFIX : <http://example.org/inventory#>
+
+DATA {
+  :bolt a :Product . :nut a :Product . :gear a :Product .
+  :s1 :product :bolt ; :location :ghent ; :quantity 120 .
+  :s2 :product :bolt ; :location :lyon ; :quantity 80 .
+  :s3 :product :nut ; :location :ghent ; :quantity 500 .
+}
+
+RULE { ?p :locations ?n ; :total ?sum ; :smallest ?min ; :largest ?max }
+WHERE {
+  ?p a :Product
+  GROUP BY ?p { ?s :product ?p ; :location ?l ; :quantity ?q }
+    [ ?n := COUNT(DISTINCT ?l), ?sum := SUM(?q), ?min := MIN(?q), ?max := MAX(?q) ]
+}
+```
+
+There are 200 bolts in two places, and 500 nuts in one. For the gear there
+are no stock records, and so the rule says nothing about it: no total, not
+even zero. An empty field is not a no here either.
+
+Rules may use `NOT` and aggregates. As in every other language of this book,
+eyemind first completes what they look at. Decimals are exact, and `WHERE
+GROUND` looks only at the original data, not at what other rules have added.
+The output holds the inferred triples and those of the `DATA` blocks, but
+does not repeat the data files you supplied, and it comes with a checked
+proof on request. `--program --to rq` translates each rule into a SPARQL
+`CONSTRUCT` query, following the Working Group's note on translating SPARQL RL
+to SPARQL. eyemind passes the W3C tests for SPARQL RL.
+[Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) ·
 [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl)
 
-### 10.3 Historical background
+### 10.4 Historical background
 
 The idea that you should say what you want to know, and not how to find
 it, came to databases in 1970. E. F. Codd, a researcher at IBM,
@@ -2407,7 +2600,7 @@ says that cycling is a narrower topic than active travel. A unit catalog
 says that 36 km/h is 10 m/s. A shapes graph says what a valid record looks
 like. eyemind's *profiles* draw these conclusions. Each profile is
 switched on by a command-line option, never by the vocabulary in the data,
-and inference always runs before validation:
+and inference always runs before validation.
 
 A profile is simply a set of rules that eyemind already has on the
 shelf. What makes such a small set enough for every vocabulary is that
@@ -2415,7 +2608,8 @@ the vocabulary is data too. There is no separate rule for researchers
 and employees. There is one rule that says: if something belongs to a
 class, and the data calls that class a part of a larger class, then it
 belongs to the larger one as well. Give eyemind another ontology, and
-the same rule goes to work on other names.
+the same rule goes to work on other names. One option is enough to put a
+profile to work, and several can be combined:
 
 ```sh
 eyemind --owl2rl examples/people-owl2rl.ttl              # the new triples, as Turtle
@@ -2428,10 +2622,7 @@ equal values written in different ways and spots literals that are not
 valid for their type. A contradiction, such as one individual in two
 disjoint classes, concludes `'false'` and halts reasoning. eyemind passes
 the MobiBench OWL 2 RL test suite.
-**SKOS** follows broader and narrower links in both directions and
-transitively, along with exact and close matches and ordered collections.
-[People](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) ·
-[Thesaurus](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-skos)
+[People](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl)
 
 OWL takes some getting used to, because it never assumes that it has
 been told everything. Suppose an ontology says that a person has only
@@ -2447,6 +2638,11 @@ because they would have to reason about people nobody has named or go
 through many cases. OWL 2 RL is the part that rules can handle well.
 `--owl2rl` warns when an ontology uses a term that no rule reads, so
 that you know what is not being used.
+
+**SKOS** is for thesauri. The profile follows broader and narrower links
+in both directions and transitively, along with exact and close matches
+and ordered collections.
+[Thesaurus](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-skos)
 
 ![Mind turns a card reading 36 km/h into a card reading 10.0 m/s and says: the same speed, in SI units.](assets/book/rdf-profiles/02-units.svg)
 
@@ -2474,8 +2670,7 @@ that agrees, and so no speed will ever turn into a weight.
 validation report. In the people example one entry has no name and another
 person is under age, and the report names both. eyemind implements SHACL
 Core, node expressions, SHACL-SPARQL, inference rules and UI ordering, and
-passes every case in the repository's recorded run of the W3C SHACL 1.2
-test suite.
+passes every case of the W3C SHACL 1.2 test suite.
 [People with SHACL](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl)
 
 SHACL looks at the world from the other side. OWL asks: what may I
@@ -2602,8 +2797,8 @@ the triples the consumer asked for or establish a contradiction. SHACL
 input shapes, given with `--shacl-in`, describe the messages in advance,
 so the rules are ready before the first message arrives. Logs can come
 from files, from standard input or over HTTP(S), in Turtle, TriG,
-N-Triples, N-Quads, RDF/XML, NDJSON-LD, Jelly or YAML-LD. All RDF
-Messages test cases in the repository's recorded run pass.
+N-Triples, N-Quads, RDF/XML, NDJSON-LD, Jelly or YAML-LD. eyemind
+passes all RDF Messages test cases.
 [Sensor observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) ·
 [Shape planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) ·
 [Readings with SKOS and QUDT](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt)
@@ -2657,14 +2852,14 @@ replays the log later.
 
 The Open Digital Rights Language (ODRL) states who may do what with which
 asset: permissions, prohibitions, and the duties that come with them. With
-`--odrl`, eyemind evaluates a set of policies against requests and writes
-a decision for each request: `Allowed`, `Prohibited`, `NotApplicable` or
+`--odrl`, eyemind evaluates a set of policies against requests and writes a
+decision for each request: `Allowed`, `Prohibited`, `NotApplicable` or
 `Undetermined`. In the [handicap
 card](https://eyereasoner.github.io/eyemind/examples/deck/handicap-card)
-example, Alice's request is allowed. Bob also has an administrative hold,
-so his request meets a permission and a prohibition at once. In this
-evaluation prohibitions take precedence, and the report names the conflict
-and the rules behind it.
+example, Alice's request is allowed. Bob also has an administrative hold, so
+his request meets a permission and a prohibition at once. In this evaluation
+prohibitions take precedence, and the report names the conflict and the
+rules behind it.
 
 ![Three streamed requests arrive: ready is Allowed, pending is Undetermined and marketing is NotApplicable. Mind says: pending still waits for its duty evidence.](assets/book/odrl/02-duties.svg)
 
@@ -2724,12 +2919,12 @@ reasoning.
 
 <p aria-hidden="true"><em>Mind opens a quoted report to read its claim. The separate register stays on Checker's desk.</em></p>
 
-Keep what a report *says* separate from what the register *records*. In
-the [quoted
+Keep what a report *says* separate from what the register *records*. In the
+[quoted
 report](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 example, each report is a quoted graph. A question about what a report
-claims looks inside the quotation, while a question about the recorded
-score never does.
+claims looks inside the quotation, while a question about the recorded score
+never does.
 
 ### 13.2 Repairs that restore a service
 
@@ -2811,7 +3006,7 @@ eyemind [OPTION ...] [FILE-OR-URL ...]
 ```
 
 With no files, eyemind reads standard input. Multiple inputs form one
-program. By default, eyemind prints the conclusions. Put each option’s
+program. By default, eyemind prints the conclusions. Put each option's
 value immediately after it.
 
 [Input formats](#141-input-formats) · [Proofs and checks](#142-proofs-and-checks) ·
@@ -2881,11 +3076,11 @@ error that explains how to check a proof instead.
 | `--add-fact FACT` | Allow a ground fact to be added for this question. |
 | `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#1413-unused-clauses) that make no difference to the conclusions. |
-| `--explain` | Use a checked proof to explain Logical English answers in the document’s language or trace Logic Script answers to their source statements and premises. |
+| `--explain` | Use a checked proof to explain Logical English answers in the document's language or trace Logic Script answers to their source statements and premises. |
 | `--review-le` | [Review Logical English rules](#1410-reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
-| `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call’s answers. |
+| `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call's answers. |
 
-Why can’t we establish that Sam is over 80? Ask one question in the same
+Why can't we establish that Sam is over 80? Ask one question in the same
 notation as `--goal`.
 
 ```sh
@@ -2903,7 +3098,7 @@ Trying age_above('sam', years(80), date(2026, 10, 1)) by clause 4
 ```
 
 The program has a reference date and accepts the threshold. It lacks
-Sam’s birth date. Try `'pat_h'` in place of `'sam'` to see a successful
+Sam's birth date. Try `'pat_h'` in place of `'sam'` to see a successful
 answer, then raise the threshold to 90 to see a comparison fail.
 
 `--why-not` stops at the first answer. If search finishes without one,
@@ -2917,7 +3112,7 @@ is separate from proof checking. A reasoning limit still raises an error.
 
 #### What must change?
 
-Eve meets the income limit for a grant. Why doesn’t she qualify? The
+Eve meets the income limit for a grant. Why doesn't she qualify? The
 [grant policy](https://eyereasoner.github.io/eyemind/examples/grant-policy.jsonld) also checks whether she has
 already received one. Ask what would make the rule succeed.
 
@@ -2997,7 +3192,7 @@ output, even if it already found some answers.
 | `--all` | Include input data alongside conclusions in RDF or N3 output. |
 | `--basic-encode` | Convert RDF 1.2 Full to Basic RDF by replacing triple terms with proposition forms. |
 | `--basic-decode` | Restore triple terms in a Basic-encoded dataset. |
-| `--program` | Print the compiled program in the JavaScript library’s notation. |
+| `--program` | Print the compiled program in the JavaScript library's notation. |
 
 Both Basic RDF conversions default to `trig`. Choose another RDF
 serialization with `--to`.
@@ -3018,7 +3213,7 @@ clauses of the exported program.
 | --- | --- |
 | RDF | `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly` |
 | Logic Script terms | `eyemind` |
-| Answers in the input language | `n3`, `le`, `pl`, each for the matching input. Logical English keeps the document’s language. |
+| Answers in the input language | `n3`, `le`, `pl`, each for the matching input. Logical English keeps the document's language. |
 | SELECT and ASK | `sparql-json`, `sparql-xml`. SELECT also accepts `csv` and `tsv`. |
 | Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. |
 
@@ -3037,9 +3232,9 @@ clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| `--odrl` | Validate and evaluate ODRL policies over the RDF inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how profiles combine. |
+| `--odrl` | Validate and evaluate ODRL policies over the RDF inputs. [Chapter 19](#19-odrl-in-detail) explains how it combines with the other profiles. |
 | `--owl2rl` | Apply OWL 2 RL rules, including RDFS, and halt on contradictions. |
-| `--qudt` | Convert supported QUDT and CDT quantities to SI units and record each value’s source. |
+| `--qudt` | Convert supported QUDT and CDT quantities to SI units and record each value's source. |
 | `--skos` | Add positive SKOS Core entailments. |
 | `--shacl` | Run SHACL validation and write a standard report. Core, node expressions, SHACL-SPARQL and inference rules compile to Logic Script. |
 
@@ -3047,7 +3242,7 @@ clauses of the exported program.
 
 | Option | Meaning |
 | --- | --- |
-| `--base IRI` | Resolve relative IRIs against `IRI` in place of each file’s location. |
+| `--base IRI` | Resolve relative IRIs against `IRI` in place of each file's location. |
 | `--load-document FILE` | Supply a local RDF document under its file IRI for SPARQL Update `LOAD` or `USING`. Repeat for more documents. |
 | `--stream-messages` | Run rules, a SPARQL query or a SPARQL Update separately for each RDF message. |
 | `--shacl-in FILE` | With a profile and `--stream-messages`, specialize rules before the first message arrives. A closed shape drops triples with unlisted properties. |
@@ -3146,14 +3341,14 @@ and checks that the run still succeeds with the same conclusions and the
 same exit code. Leaving a clause out keeps the numbering of the other
 clauses, and therefore also their Skolem witnesses.
 
-The report lists each unused clause, in source order, as `unused(line(L),
-Display)`. In a Logic Script file, `L` is the number of the statement that
-states the clause, or of the rule that generated it, counted from 1. A
-program that has both RDF patterns and a `FactsFrom` statement numbers its
-compiled clauses instead. In a
-program stated in JavaScript it is the line of that statement. `Display` shows the clause as it
-appears in a proof. The command exits with code 0 even when the program
-concludes `'false'`.
+The report lists each unused clause, in source order, as
+`unused(line(L), Display)`. In a Logic Script file, `L` is the number of the
+statement that states the clause, or of the rule that generated it, counted
+from 1. A program that has both RDF patterns and a `FactsFrom` statement
+numbers its compiled clauses instead. In a program stated in JavaScript it
+is the line of that statement. `Display` shows the clause as it appears in a
+proof. The command exits with code 0 even when the program concludes
+`'false'`.
 
 The report describes one run and the derivations it recorded. If a
 conclusion has two derivations, removing either one may do no harm, while
@@ -3203,21 +3398,21 @@ Exceeding a limit throws an `EyemindError`.
 
 ### 15.2 Loading a program
 
-For [selective disclosure](#37-proofs-that-keep-secrets), `loadInputs` returns
-the LS program and its compiled request. Use `loaded.request.output()` for
-`Issue` or `Present` and `loaded.request.verify(presentationText)` for
-`Verify`. The latter returns `{ valid, text }`. For a program built in
-JavaScript, `credentialRequest(program, fields, credentials)` from
-`eyemind` supplies the same operations. Pass the statement’s `@type` and
-options in `fields`. Supply the goal as a single `query` in the program
-and any credentials as `[text, filename]` pairs.
-
 Use `loadInputs` from `eyemind/formats` for Logic Script files. For trusted
 JavaScript sources, use `loadSources([[text, filename], ...], io)`. Pass
 `nodeIO` from `eyemind/node` to let `facts_from(path)` read files.
 
 Use `readTerm` for one term, `readTerms` for several and `write` to turn a
 term back into canonical text.
+
+For [selective disclosure](#37-proofs-that-keep-secrets), `loadInputs` returns
+the LS program and its compiled request. Use `loaded.request.output()` for
+`Issue` or `Present` and `loaded.request.verify(presentationText)` for
+`Verify`. The latter returns `{ valid, text }`. For a program built in
+JavaScript, `credentialRequest(program, fields, credentials)` from
+`eyemind` supplies the same operations. Pass the statement's `@type` and
+options in `fields`. Supply the goal as a single `query` in the program
+and any credentials as `[text, filename]` pairs.
 
 ### 15.3 Checking and exchanging proofs
 
@@ -3242,7 +3437,7 @@ document to the matching writer.
 | Prolog | `compilePl([[text, filename], ...])` | `writePl(result, loaded)` |
 
 For Logical English, `explainLe(loaded, proof)` checks the proof and
-explains the answers in the document’s language.
+explains the answers in the document's language.
 
 ### 15.5 Updating a dataset
 
@@ -3320,15 +3515,16 @@ documents. In anticipation of [JSON-LD 1.2's native direction mapping](https://g
 the 1.2 mode maps `@language` and `@direction` directly to an RDF 1.2
 directional language string (`rdf:dirLangString`). A direction without a
 language uses the tag `und` (undetermined language) in eyemind. The 1.1 mode
-defaults to discarding the direction, as before. The `rdfDirection` option
+discards the direction by default. The `rdfDirection` option
 can select `rdf-1.2`, `i18n-datatype`, `compound-literal` or `null` explicitly.
 `writeRdf` writes expanded JSON-LD, including `@direction` for native
 directional language strings, and accepts the options `useNativeTypes`,
 `useRdfType` and `rdfDirection`.
+
 The library also gives a JSON-LD document's other forms:
 `jsonLdExpand(input, options)`, `jsonLdCompact(input, context, options)`,
-`jsonLdFlatten(input, context, options)` and `jsonLdFrame(input, frame,
-options)`, which follow the JSON-LD 1.1 API and
+`jsonLdFlatten(input, context, options)` and
+`jsonLdFrame(input, frame, options)`, which follow the JSON-LD 1.1 API and
 [JSON-LD 1.1 Framing](https://www.w3.org/TR/json-ld11-framing/). Every
 `npm test` runs the W3C JSON-LD API and framing tests against them, and a
 wrong result fails it.
@@ -3375,32 +3571,35 @@ Inside eyemind, RDF terms look like this:
 ### 17.5 YAML-LD
 
 eyemind reads `.yamlld` files, served as `application/ld+yaml` from a URL,
-following the
-[YAML-LD 1.0 Working Draft](https://www.w3.org/TR/yaml-ld-10/). Each
-UTF-8 YAML 1.2 document becomes the JSON-LD document it represents, so a `.yamlld`
-file is RDF data or, with type `Program`, a Logic Script file, and it can
-carry `#` comments. Plain scalars take the types of the YAML Core Schema,
-integer digits are preserved in the intermediate JSON text. The reader rejects a
-tag outside the Core Schema, an infinite or NaN number, a mapping key that
-is not a string, an alias that would make a cycle, or aliases that expand
-past a million nodes per document. A stream of several documents is read as an RDF
-Message Log, one message per document, as the RDF Messages Community
-Group's [YAML-LD serialization](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
+following the [YAML-LD 1.0 Working
+Draft](https://www.w3.org/TR/yaml-ld-10/). Each UTF-8 YAML 1.2 document
+becomes the JSON-LD document it represents, so a `.yamlld` file is RDF data
+or, with type `Program`, a Logic Script file, and it can carry `#` comments.
+Plain scalars take the types of the YAML Core Schema, and integers keep all
+their digits. The reader rejects a tag outside the Core Schema, an infinite
+or NaN number, a mapping key that is not a string, an alias that would make
+a cycle, or aliases that expand past a million nodes per document.
+
+A stream of several documents is read as an RDF Message Log, one message per
+document, as the RDF Messages Community Group's [YAML-LD
+serialization](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
 defines it, also served as `application/rdfm+yaml`. YAML-LD 1.0 itself
 refuses such a stream, and the two drafts have yet to agree. `--to yaml-ld`
 writes the JSON-LD that `--to json-ld` writes as one YAML document, opened
 by `---`, and with `--stream-messages` one document per message, which
-together form such a log. An `.html` page, or a URL served as `text/html`,
-is RDF data too: the JSON-LD and YAML-LD of all its `<script>` elements of
-type `application/ld+json` or `application/ld+yaml`, each read as written,
+together form such a log.
+
+An `.html` page, or a URL served as `text/html`, is RDF data too: the
+JSON-LD and YAML-LD of all its `<script>` elements of type
+`application/ld+json` or `application/ld+yaml`, each read as written,
 whitespace included, against the base its `<base>` element sets, as JSON-LD
 1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
+
 A full `npm test` scores YAML-LD against the W3C suite. The recorded run
 passes 74 of its 94 cases and counts 20 as disputed, neither passed nor
 failed: their expectations contradict YAML-LD 1.0, and
 [YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267)
 corrects them.
-
 
 ### 17.6 CBOR-LD
 
@@ -3409,26 +3608,29 @@ CBOR-LD is the binary serialization of JSON-LD defined by the
 eyemind reads `.cborld` and `.cbor` files and URLs served as `application/cbor`
 with CBOR tag 51997, and writes them with `--to cbor-ld`. It supports registry
 entries 0 (uncompressed) and 1 (the default semantic compression), including
-context term IDs and the URL, date, datetime and multibase codecs. The
-writer uses entry 1. The library's `encodeCborLd(document, { registryEntryId: 0 })`
-selects entry 0. `decodeCborLd(bytes, { loadDocument })` reads either entry;
-external contexts use a caller-supplied loader, as JSON-LD does. Other registry
-entries require their own compression tables. CBOR-LD encodes both RDF data
-and Logic Script files. A compiled program, proof or check report can also
-be written with `--to cbor-ld` in the corresponding command mode. For example,
+context term IDs and the URL, date, datetime and multibase codecs.
+
+The writer uses entry 1. The library's
+`encodeCborLd(document, { registryEntryId: 0 })` selects entry 0.
+`decodeCborLd(bytes, { loadDocument })` reads either entry; external
+contexts use a caller-supplied loader, as JSON-LD does. Other registry
+entries require their own compression tables.
+
+CBOR-LD encodes both RDF data and Logic Script files. A compiled program,
+proof or check report can also be written with `--to cbor-ld` in the
+corresponding command mode. For example,
 `eyemind --program --to cbor-ld examples/socrates.jsonld > socrates.cborld`
-writes a program as CBOR-LD.
-`npm test` checks the binary codec, interchange vectors from the reference
-implementation and the reasoning and proof workflows.
+writes a program as CBOR-LD. `npm test` checks the binary codec, interchange
+vectors from the reference implementation and the reasoning and proof
+workflows.
 
 ### 17.7 RDF message logs
 
 RDF Message logs can be written in Turtle, TriG, N-Triples, N-Quads,
 RDF/XML, NDJSON-LD, Jelly or YAML-LD. With `--stream-messages`, eyemind
 reasons over each message as it arrives, together with the background graph.
-Notation3 rules run over the same data.
-[RDF Messages and streaming](#12-messages-that-keep-coming) ·
-[Notation3 rules](#91-notation3)
+Notation3 rules run over the same data. [RDF Messages and
+streaming](#12-messages-that-keep-coming) · [Notation3 rules](#91-notation3)
 
 ## 18. RDF profiles in detail
 
@@ -3441,18 +3643,17 @@ Notation3 rules run over the same data.
 RL](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs)
 rules, including the datatype map of the profile's table 8. That covers
 equality and difference of values, membership across lexical forms, and
-ill-typed literals, for the XSD numeric, string, temporal and binary
-types as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals
-are checked for well-formed content and namespaces, and compared by
-their lexical forms.
+ill-typed literals, for the XSD numeric, string, temporal and binary types
+as well as `rdf:PlainLiteral` and `rdf:XMLLiteral`. XML literals are checked
+for well-formed content and namespaces, and compared by their lexical forms.
 
-Each OWL 2 RL rule with a false conclusion is a
-Logic Script contradiction. A firing of one halts the run with exit 65
-and a diagnostic on standard error. There is no completed RDF result or
-SPARQL answer for a halted run. `--to eyemind` writes its derived facts
-ending in `'false'`, and `--proof` writes their proof. In a message stream
-a contradiction stops processing at that message. Output contracts
-retain the rules needed to detect contradictions.
+Each OWL 2 RL rule with a false conclusion is a Logic Script contradiction.
+A firing of one halts the run with exit 65 and a diagnostic on standard
+error. There is no completed RDF result or SPARQL answer for a halted run.
+`--to eyemind` writes its derived facts ending in `'false'`, and `--proof`
+writes their proof. In a message stream a contradiction stops processing at
+that message. Output contracts retain the rules needed to detect
+contradictions.
 
 The profile leaves out some OWL terms, so no rule reads them. When the
 data uses one, a warning on standard error names it, and the run goes on
@@ -3470,8 +3671,7 @@ To check such constraints on the data as given, state them in SHACL.
 `owl:imports` loads nothing: give the imported ontologies as inputs too.
 
 eyemind passes all 273 cases of the
-[MobiBench](https://github.com/william-vw/mobibench) OWL 2
-RL suite.
+[MobiBench](https://github.com/william-vw/mobibench) OWL 2 RL suite.
 
 ### 18.2 QUDT unit conversion
 
@@ -3502,18 +3702,17 @@ shares a quantity kind with it (QUDT's own, or one the input states with
 with the fewest UCUM factors. So kW/m² always becomes W/m², and a
 radiance stays W/(m²·sr).
 
-A property can choose a different target with
-`qconv:normalizationProfile`, whose profile supplies `qconv:targetUnit`,
-`qconv:targetUcumCode` and `qconv:datatype`. `qconv:unresolvedUnit`
-reports quantity values whose units have no usable conversion, including
-composed units whose multipliers are zero or overflow binary64 floating
-point.
+A property can choose a different target with `qconv:normalizationProfile`,
+whose profile supplies `qconv:targetUnit`, `qconv:targetUcumCode` and
+`qconv:datatype`. `qconv:unresolvedUnit` reports quantity values whose units
+have no usable conversion, including composed units whose multipliers are
+zero or overflow binary64 floating point.
 
 ### 18.3 SKOS entailment
 
 `--skos` adds the positive [SKOS
-Core](https://www.w3.org/TR/skos-reference/) entailments. It does not
-check the SKOS integrity conditions and does not support SKOS-XL.
+Core](https://www.w3.org/TR/skos-reference/) entailments. It does not check
+the SKOS integrity conditions and does not support SKOS-XL.
 
 ### 18.4 SHACL validation
 
@@ -3527,13 +3726,13 @@ check the SKOS integrity conditions and does not support SKOS-XL.
   with ASK and SELECT validators, select and SPARQL expressions, and
   calls from SPARQL to functions declared in the shapes graph.
 
-The SPARQL compiler turns each query into goals over the working graph.
-A pre-bound variable such
-as `$this` is replaced by its value in every group of the query,
-subqueries included. A query that uses `MINUS`, uses `VALUES` or `AS`
-for a pre-bound variable, or uses `SERVICE` is rejected, and a solution
-that binds `?failure` to true concludes `'false'` and stops validation
-without a report, with exit code 65 and a diagnostic on standard error.
+The SPARQL compiler turns each query into goals over the working graph. A
+pre-bound variable such as `$this` is replaced by its value in every group
+of the query, subqueries included. A query that uses `MINUS`, uses `VALUES`
+or `AS` for a pre-bound variable, or uses `SERVICE` is rejected, and a
+solution that binds `?failure` to true concludes `'false'` and stops
+validation without a report, with exit code 65 and a diagnostic on standard
+error.
 
 When the shapes graph names `sh:RulesEntailment` or a rule set as its
 `sh:entailment`, the SHACL inference rules run first, and the data
@@ -3544,9 +3743,9 @@ base graph available as the named graph `urn:graph:base`. Each group of
 rules with the same order is one Logic Script run over the graph as it
 stands when the group starts.
 
-All 609 cases of the W3C SHACL 1.2 suite
-pass: Core, node expressions, SHACL-SPARQL, inference rules and UI
-ordering. Recursive shapes are not supported.
+All 609 cases of the W3C SHACL 1.2 suite pass: Core, node expressions,
+SHACL-SPARQL, inference rules and UI ordering. Recursive shapes are not
+supported.
 
 ## 19. ODRL in detail
 
@@ -3558,16 +3757,16 @@ The report lists conflicts between permissions and prohibitions. Each
 request gets one decision — `Allowed`, `Prohibited`, `NotApplicable` or
 `Undetermined`.
 
-Each rule has one assignee, one action and one target. Constraints compare properties of the state with plain values
-or with DPV categories, and can be combined with `odrl:and`, `odrl:or` or
-`odrl:xone`. A permission can require duties, and each request carries the
-evidence that its duties are fulfilled.
+Each rule has one assignee, one action and one target. Constraints compare
+properties of the state with plain values or with DPV categories, and can be
+combined with `odrl:and`, `odrl:or` or `odrl:xone`. A permission can require
+duties, and each request carries the evidence that its duties are fulfilled.
 
-With `--stream-messages`, each RDF Message of a log, such as a Jelly
-stream, is combined with the other inputs into a snapshot of its own and
-gets its own report. The policies can then live in a background file, and
-each message can hold one request with its evaluation and state of the
-world, as in the [research
+With `--stream-messages`, each RDF Message of a log, such as a Jelly stream,
+is combined with the other inputs into a snapshot of its own and gets its
+own report. The policies can then live in a background file, and each
+message can hold one request with its evaluation and state of the world, as
+in the [research
 requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl)
 deck.
 
@@ -3583,9 +3782,9 @@ the profiles' own reports, such as a SHACL validation report.
 
 ## 20. Troubleshooting
 
-If a run succeeds but an answer is missing, try [`--why-not`](#143-questions-and-explanations)
-with the goal you expected to hold. If the run stops with an error,
-look for its wording below.
+If a run succeeds but an answer is missing, try
+[`--why-not`](#143-questions-and-explanations) with the goal you expected to
+hold. If the run stops with an error, look for its wording below.
 
 | What you see | What to do |
 | --- | --- |
@@ -3648,16 +3847,15 @@ review the differences.
 catalog and the benchmark inputs, and records their revisions in
 `test/upstream.json`. GitHub Actions keeps the `.cache/` suites between
 runs, keyed on that file, so CI fetches them again only after a sync has
-changed it. Only a full run writes `REPORT.md`. A full run or a run
-that names `w3c` refreshes the W3C EARL reports. The SPARQL RL
-runner checks syntax, well-formedness and stratification at the stage named
-by each test. It runs evaluation through the command-line entry point and
-compares RDF graphs up to blank-node renaming. CI runs `npm
-test` on the latest stable Node.js release and the one before it. With
-`EYEMIND_CLI_ALL=1` on the latest release, every command-line case runs in
-a separate process. The Logic Script specification
-suite uses the library’s JavaScript program reader. `npm run bench`
-runs the RDF reasoning and Jelly codec benchmarks.
+changed it. Only a full run writes `REPORT.md`. A full run or a run that
+names `w3c` refreshes the W3C EARL reports. The SPARQL RL runner checks
+syntax, well-formedness and stratification at the stage named by each test.
+It runs evaluation through the command-line entry point and compares RDF
+graphs up to blank-node renaming. CI runs `npm test` on the latest stable
+Node.js release and the one before it. With `EYEMIND_CLI_ALL=1` on the
+latest release, every command-line case runs in a separate process. The
+Logic Script specification suite uses the library's JavaScript program
+reader. `npm run bench` runs the RDF reasoning and Jelly codec benchmarks.
 [Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·
 [Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
 [Benchmarks](https://github.com/eyereasoner/eyemind/blob/main/bench/README.md)
@@ -3768,14 +3966,15 @@ attention while too few leave decisions to the agent.
 
 ### 22.6 eyemind's checks
 
-For eyemind, the checks around the agent matter more than the agent
-itself. The specification comes first, and the conformance suites are
-written from it, never from eyemind's own output. The W3C and other
-upstream test suites decide what is correct for RDF, SPARQL and SHACL, and
-the published Logical English examples decide it for Logical English. As
-chapter 3 explains, the proof checker never calls the engine, so a forged
-proof fails. Saved example outputs are regenerated and compared after
-every change, and each release runs the full test suite first, as
-described under [Testing and releasing](#21-testing-and-releasing). Written
-project instructions give the agent this context in every session, while
-the direction stays with the maintainer.
+For eyemind, the checks around the agent matter more than the agent itself.
+The specification comes first, and the conformance suites are written from
+it, never from eyemind's own output. The W3C and other upstream test suites
+decide what is correct for RDF, SPARQL and SHACL, and the published Logical
+English examples decide it for Logical English. As [chapter
+3](#3-proofs-you-can-check) explains, the proof checker never calls the
+engine, so a forged proof fails. Saved example outputs are regenerated and
+compared after every change, and each release runs the full test suite
+first, as described under [Testing and
+releasing](#21-testing-and-releasing). Written project instructions give the
+agent this context in every session, while the direction stays with the
+maintainer.

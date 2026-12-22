@@ -59,14 +59,11 @@ human is mortal. Is Socrates mortal? The first sentence is a **fact**, the
 second a **rule**, the third a **question**. A program for eyemind consists
 of statements of these three kinds, and very little else.
 
-This style of programming differs from the usual one. Most programs are
-recipes: do this, then that, and if the oven is hot, do something else. The
-reader has to run the recipe mentally to discover what it means. A rule, by
-contrast, can be read by itself as a statement that is either right or
-wrong. "Everyone who is human is mortal" does not depend on what the
-computer did a moment ago. This makes it possible for a lawyer, a doctor or
-an auditor to look at a single rule and say: yes, that is what our
-regulation says.
+Most programs are recipes: do this, then that, and if the oven is hot, do
+something else. The reader has to run the recipe mentally to discover what it
+means. A rule can be read by itself, as a statement that is either right or
+wrong. A lawyer, a doctor or an auditor can look at a single rule and say:
+yes, that is what our regulation says.
 
 The idea goes back to the early 1970s, when Alain Colmerauer and Philippe
 Roussel in Marseille, working with Robert Kowalski, created the language
@@ -95,10 +92,9 @@ made today could not be checked tomorrow.
 
 In 1986 Marek Sergot, Robert Kowalski and their colleagues published *The
 British Nationality Act as a Logic Program* [4]. They showed that a real
-statute, with its definitions, conditions and exceptions, could be written
-as rules that a computer can apply. The paper became a landmark in the
-study of computers and law, and one of eyemind's examples follows its
-treatment of the first section of the 1981 Act.
+statute could be written as rules that a computer can apply. One of
+eyemind's examples follows their treatment of the first section of the 1981
+Act.
 
 The rules are written in Logical English, a controlled form of English
 designed by Kowalski [5]. It looks like ordinary prose, but a fixed grammar
@@ -149,20 +145,13 @@ for Eve". For another foundling, Finn, the contrary has been shown, and the
 rule no longer applies. Law is full of such defaults and exceptions, and
 handling them carefully is the subject of Section 5.
 
-The same approach works far from citizenship. Another example applies parts
-of the European Consumer Rights Directive to a web shop. It works out the
-last day on which a customer may withdraw from a purchase, sets aside an
-engraved ring because personalized goods are excluded, and adds up the
-refund. Its author can also state the answers that are expected for a set
-of test cases. If a rule is later amended, eyemind points out which of those
-answers changed.
+Another example applies parts of the European Consumer Rights Directive to a
+web shop. It works out the last day on which a customer may withdraw from a
+purchase and adds up the refund. Its author can also state the answers that
+are expected for a set of test cases. If a rule is later amended, eyemind
+points out which of those answers changed.
 
 ## 4. What a proof contains, and who checks it
-
-<figure>
-<img src="assets/diagrams/eyemind-workflow.svg" alt="How eyemind produces answers and checks proofs" width="560">
-<figcaption aria-hidden="true">How eyemind produces answers and checks proofs</figcaption>
-</figure>
 
 An explanation in sentences is meant for people. Behind it stands a more
 detailed document meant for a machine: the proof. It has three parts.
@@ -189,6 +178,19 @@ overlooked. The certificate therefore records every answer to each smaller
 question that the search had to ask, so that the checker can confirm that
 the lists are complete.
 
+How can a list show that nothing is missing from it? Suppose somebody hands
+you a list of all towns between which you can travel by road, and has left
+out the journey from Ghent to Liège. You do not have to search the map. Take
+each journey on the list and look one road further. From Ghent you can reach
+Leuven, says the list, and a road leads from Leuven to Liège, so Ghent to
+Liège should be there, and the gap is exposed. If one road further never
+brings anything new, the list is complete.
+
+<figure>
+<img src="assets/diagrams/eyemind-workflow.svg" alt="How eyemind produces answers and checks proofs" width="350">
+<figcaption aria-hidden="true">How eyemind produces answers and checks proofs</figcaption>
+</figure>
+
 The checker reads the proof next to the original program. It works through
 the questions again, one level at a time, comparing each recorded list of
 answers with what the rules allow. It replays the recorded steps from the
@@ -199,11 +201,10 @@ line "Plato is mortal" into the proof about Socrates, the check fails and
 says that the question does not return this answer.
 
 This separation has a distinguished history. In the late 1960s Nicolaas de
-Bruijn began the Automath project in Eindhoven, so that mathematical texts
-could be verified by a computer [6]. In the 1990s George Necula and Peter
-Lee developed *proof-carrying code*, in which a program arrives with a proof
-that it is safe to run, and the computer receiving it checks the proof first
-[7]. In both cases the burden of proof lies with whoever makes the claim.
+Bruijn began the Automath project, so that a computer could verify
+mathematical texts [6]. In the 1990s George Necula and Peter Lee developed
+*proof-carrying code*, in which a program arrives with a proof that it is
+safe to run [7]. The burden of proof lies with whoever makes the claim.
 
 Three practical consequences follow.
 
@@ -212,11 +213,9 @@ decision to be re-examined years later by somebody who was not present when
 it was made.
 
 A proof can be **exchanged**. It is a document in a published format, and
-reading it never executes anything inside it. The language and the proof
-format have a public specification with a set of conformance tests, so
-another team can write a checker of its own. Independent checkers would
-strengthen trust further, because a mistake would have to occur in both to
-go unnoticed.
+reading it never executes anything inside it. The format has a public
+specification with conformance tests, so another team can write a checker of
+its own. A mistake would then have to occur in both to go unnoticed.
 
 A proof can be **refused**. There are results whose completeness the proof
 format cannot establish. In those cases eyemind can still print the
@@ -236,15 +235,14 @@ have studied this reading since the late 1970s under the names *closed-world
 assumption* and *negation as failure* [8]. It is the wrong reading for an
 incomplete medical record.
 
-eyemind cannot know which kind of record it has been given. It does make the
-distinction expressible. One of its examples keeps three situations apart: a
-decision that the register confirms has not been made, a value that is
-known, and a value about which the register is silent. Some questions can be
-settled despite the gap. If an applicant must meet two conditions and is
-known to fail one, the outcome does not depend on the other. For the
-remaining questions, the example lists which missing fields are needed.
-"We cannot decide yet, because the partner's rent is unknown" is more useful,
-and more honest, than a guess.
+eyemind cannot know which kind of record it has been given, but rules can
+make the distinction. One example keeps three situations apart: a decision
+that the register confirms has not been made, a value that is known, and a
+value about which the register is silent. If an applicant must meet two
+conditions and is known to fail one, the outcome does not depend on the
+other. For the remaining questions, the example lists which missing fields
+are needed. "We cannot decide yet, because the partner's rent is unknown" is
+more useful, and more honest, than a guess.
 
 Order matters here too. It would be unsafe to conclude that no objection
 exists while other rules may still produce one. eyemind therefore finishes
@@ -254,11 +252,23 @@ absence of a thing would bring about that very thing. When eyemind cannot
 establish that a program has a single clear meaning, it reports the problem
 and does not pick an interpretation silently.
 
+Sometimes the facts themselves cannot all be right. A door is recorded as
+both locked and open, or an account has a balance below zero although that is
+not allowed. A rule can state what must never happen, and it then works like a
+fuse: eyemind stops, gives no answers, and names the facts that broke the
+rule. An answer drawn from records that contradict each other would be worth
+little.
+
+In other cases an answer is useful even though something is still open. The
+author of a Logical English document can say which things may be assumed.
+eyemind then answers that an order can be shipped, *assuming that it is paid*,
+and so tells the reader exactly what remains to be confirmed.
+
 The same care applies to numbers. Computers usually represent decimal
 fractions approximately, so that 0.1 plus 0.2 comes out slightly different
-from 0.3. Logical English in eyemind calculates such decimals exactly, and
-whole numbers are exact at any size. An amount of money in a proof is the
-amount one would find on paper.
+from 0.3. Logical English and SPARQL in eyemind calculate such decimals
+exactly, and whole numbers are exact at any size. An amount of money in a
+proof is the amount one would find on paper.
 
 ## 6. One reasoner, many languages
 
@@ -271,24 +281,21 @@ are defined once, for that core.
 contracts. A single opening sentence selects the language of the document,
 so the same style of rules can be written in Dutch, French, German, Spanish,
 Portuguese, Italian, Swedish, Danish and Polish as well as in English. The
-explanations come back in the language of the rules. This matters in a
-continent where laws have equal force in many languages and where citizens
-have a right to understand decisions about them.
+explanations come back in the language of the rules.
 
 **Prolog** serves programmers who already know the classic language of the
 field. eyemind reads a subset of it without the features that change facts
 or depend on side effects.
 
 The **languages of the Web of data** serve organizations that publish and
-combine information. They are many, and each has its own purpose, so the
-next section is devoted to them.
+combine information. The next section is devoted to them.
 
-The translation is hidden from the author but open to inspection. Anyone can
-ask eyemind to show the Logic Script that a document became.
+The translation is open to inspection: anyone can ask eyemind to show the
+Logic Script that a document became.
 
-eyemind itself is a compact piece of software written in JavaScript, with no
-dependencies on other packages. It runs as a command, as a library inside
-other applications, and in an ordinary web browser. The
+eyemind itself is written in JavaScript, with no dependencies on other
+packages. It runs as a command, as a library inside other applications, and
+in an ordinary web browser. The
 [playground](https://eyereasoner.github.io/eyemind/playground/) does its
 reasoning on the visitor's own computer, with nothing to install.
 
@@ -314,13 +321,11 @@ An organization can keep the format it has, and a file in one format can be
 converted to another. Facts can also be grouped into named collections, so
 that a rule can take into account which source said what.
 
-Around RDF the W3C community has developed languages for different tasks:
-stating rules, asking questions, describing vocabularies and checking data.
-They are usually supported by separate tools. eyemind translates them to the
-same core as its other languages, so they share one reasoner and one kind
-of proof.
+Around RDF the W3C community has developed languages for stating rules, asking
+questions, describing vocabularies and checking data. They usually need
+separate tools. In eyemind they share one reasoner and one kind of proof.
 
-### Rules: Notation3 and SPARQL RL
+### Rules about statements: Notation3
 
 Notation3, often called N3, extends the readable Turtle format with rules
 [10]. This complete document states a fact and a rule:
@@ -339,9 +344,6 @@ endorsing them. "The report claims that the bridge is safe" is then a fact
 about the report, and it does not make the bridge safe. This distinction is
 essential when information from many sources is combined.
 
-SPARQL RL, a newer W3C draft, writes rules in the style of the SPARQL query
-language. It will feel familiar to people who already query RDF data.
-
 ### Questions: SPARQL
 
 SPARQL is to RDF what SQL is to databases [11]. A query describes a pattern,
@@ -351,6 +353,50 @@ come with a checked proof. A figure in a report can then be traced back to the
 records behind it, and the absence of a row can be examined as well as its
 presence. eyemind also carries out SPARQL updates, which change a dataset.
 Those have no proof, because they alter data and draw no conclusions.
+
+### From questions to rules: SPARQL RL
+
+A query answers a question once. Often one would like to keep the result and
+reason on from there. That is the purpose of SPARQL RL, a rule language
+drafted by the W3C group that also looks after SHACL [12]. Anyone who writes
+SPARQL can write such rules, because their conditions look just like the
+pattern of a query:
+
+```text
+PREFIX : <https://example.org/>
+
+RULE { ?person :memberOf ?network }
+WHERE { ?person :memberOf ?library . ?library :partOf ?network }
+
+RULE { ?person :mayBorrow ?item }
+WHERE {
+  ?person :memberOf ?place . ?item :heldBy ?place .
+  NOT { ?person :hasOverdue ?loan }
+}
+```
+
+What follows `WHERE` is looked up, and what follows `RULE` is added. The
+first rule says that a member of a library is also a member of the network
+the library belongs to. The second lets members borrow what is held there,
+unless they have a loan that is overdue. Suppose Ada is a member of the town
+library, the library is part of a city network, and the network holds a film.
+Nobody has recorded that Ada may borrow the film, and no single rule says so,
+but the two rules together lead to it.
+
+The first rule can also use its own conclusions. If the city network is part
+of a national one, Ada is a member there too, however many levels there are.
+eyemind applies the rules until nothing new appears, as in Section 2.
+
+The word `NOT` needs the care described in Section 5. Before eyemind decides
+that Ada has no overdue loans, it completes everything that could show that
+she has one. Totals are treated likewise: a rule can count the copies of a
+book in all branches, but only once the list is complete.
+
+The result is ordinary RDF, which can be published, queried or checked like
+any other data, and each new fact comes with a proof if one is asked for. An
+organization without a rule engine can still use its rules: eyemind can
+rewrite each of them as a standard SPARQL query, to be run by any SPARQL
+system in turn until nothing new appears.
 
 ### Shared vocabularies: OWL, SKOS and QUDT
 
@@ -374,7 +420,7 @@ vocabulary does not by itself change the outcome.
 
 ### Quality: SHACL
 
-SHACL describes what good data looks like [12]. Every person has exactly one
+SHACL describes what good data looks like [13]. Every person has exactly one
 name; an end date does not precede a start date. eyemind compares data with
 such descriptions, called shapes, and writes a standard report that names
 each record with a problem and the requirement it violates. Vocabulary
@@ -393,17 +439,14 @@ Support for a standard is only useful if it means the same as everybody
 else's. For these languages the public test collections decide what is
 correct, as Section 9 explains. In the recorded run for this release,
 eyemind passed every applicable case for RDF, SPARQL queries and updates,
-SPARQL RL, SHACL and Notation3. Several of the standards involved,
-among them SPARQL 1.2 and SHACL 1.2, are still being developed at the W3C,
-so details may change and eyemind will have to follow.
+SPARQL RL, SHACL and Notation3. SPARQL 1.2, SPARQL RL and SHACL 1.2
+are still being developed at the W3C, so details may change.
 
 ## 8. Where checkable reasoning helps
 
 ### Regulations and public services
 
-The examples above show the pattern: rules that a domain expert can read,
-decisions that carry their reasons, and test cases that reveal the effect of
-an amendment. A Dutch example assesses invented files for a disability
+A Dutch example assesses invented files for a disability
 parking space and a European disability card. One person's file is
 sufficient for the first and incomplete for the second, because one score
 has not been recorded. The explanation, in Dutch, names the missing score.
@@ -414,7 +457,7 @@ the file was not rejected.
 
 Organizations that share data attach conditions: for research only, not for
 marketing, credit the source. The Open Digital Rights Language, a W3C
-standard, expresses such policies [13]. eyemind can evaluate requests against
+standard, expresses such policies [14]. eyemind can evaluate requests against
 them and reports whether each one is allowed, prohibited, not covered by any
 policy, or undetermined. The last category is worth having. A request that
 still lacks evidence of a required duty has not been refused, and the report
@@ -427,6 +470,15 @@ rules to each message as it arrives, so an alarm raised by one reading does
 not leak into the next. It can also replay a complete log afterwards, with a
 proof, when somebody wants to know why an alarm went off, or why it did not.
 
+### Science and engineering
+
+A formula is a rule as well: it says what follows from a few measured
+numbers. One example works out the stress in a beam under a load and compares
+it with a limit. Another weighs the possible causes of a printer fault, given
+two symptoms, and answers with chances instead of a verdict. The proof shows
+every step of the calculation. Whether the formula suits this particular beam
+remains a question for an engineer.
+
 ### A partner for artificial intelligence
 
 Language models are good at reading documents, and they are weak at showing
@@ -436,7 +488,7 @@ A model proposes facts and rules drawn from a document. People review them.
 eyemind derives the answers, and the checker verifies the proof. The model,
 or eyemind itself, then explains the checked result in plain words.
 Researchers have argued for joining learning and reasoning in this spirit
-under the name *neurosymbolic AI* [14].
+under the name *neurosymbolic AI* [15].
 
 The human review cannot be skipped. If a model misreads the regulation and
 proposes a wrong rule, eyemind will faithfully prove a wrong answer. The
@@ -457,17 +509,24 @@ this city and this request only, so a copy is of no use to anybody else. The
 city checks the signatures, the rule and the comparison without ever seeing
 the number, and the issuer can withdraw what it signed.
 
+How is that possible? Think of the signed amount as a note in a sealed
+envelope. Nobody can look inside, and Ana cannot swap the note without
+breaking the seal. These envelopes have a remarkable property: it is possible
+to calculate with them unopened. The city can turn the envelope with Ana's
+income into one that holds the difference between her income and the limit.
+Ana then only has to show that this difference is not negative, and she can do
+so without opening the envelope.
+
 A rule can also calculate with hidden numbers. A housing agency may ask that a
 tenant's wage, less the repayments on loans, is at least three times the
 rent. The employer signs one amount and a credit register the other, and the
-agency learns only that the condition holds. To keep two agencies
-from recognizing the same tenant, the tenant can ask for a batch of credentials
+agency learns only that the condition holds. To keep two agencies from
+recognizing the same tenant, the tenant can ask for a batch of credentials
 without a name, and show each of them once.
 
-The underlying technique, the
-*zero-knowledge proof*, dates from the 1980s, and the roles of issuer, holder
-and verifier match those of the W3C standard for verifiable credentials
-[15].
+The underlying technique, the *zero-knowledge proof*, dates from the 1980s,
+and the roles of issuer, holder and verifier match those of the W3C standard
+for verifiable credentials [16].
 
 This part of eyemind is for demonstration only. An independent expert has
 not audited the cryptography, and it should not be used with real personal
@@ -477,8 +536,8 @@ states what is protected and what is not.
 
 ## 9. Why believe the checker?
 
-A sceptical reader will ask the obvious question: who checks the checker?
-No single answer is enough, so eyemind relies on several.
+Who checks the checker? No single answer is enough, so eyemind relies on
+several.
 
 The first is **specification before software**. Published documents say what
 the languages mean and what a valid proof is. The project's own conformance
@@ -502,11 +561,10 @@ The fourth is **openness**. The source code, examples, saved proofs and
 tests are available under the permissive MIT licence. The conformance tests
 can be run in a browser.
 
-Openness includes how the software is made. eyemind is designed and
-maintained by its author, who uses AI coding tools for much of the reading,
-writing and testing. The project's answer to the risks of that way of working
-is the same as its answer to the risks of automated reasoning in general:
-let the tool propose, and rely on independent checks.
+Openness includes how the software is made. Its author uses AI coding tools
+for much of the reading, writing and testing. The answer to the risks of that
+is the same as for automated reasoning in general: let the tool propose, and
+rely on independent checks.
 
 None of this amounts to a mathematical guarantee that the checker has no
 errors. The checker is itself a program, and it has not been formally
@@ -514,8 +572,6 @@ verified. What the approach offers is a smaller and better-defined thing to
 trust, open to scrutiny and to replacement by an independent implementation.
 
 ## 10. What a proof does not say
-
-A tool for trustworthy reasoning should be clear about its own boundaries.
 
 **A proof does not make the facts true.** If the file says that Farid settled
 in 1975 and he did not, the conclusion rests on a falsehood. The proof
@@ -531,16 +587,15 @@ They do not replace it.
 **Not everything should be a rule.** Laws deliberately use words such as
 "reasonable" and "good faith". A program can record that an authorized
 person judged a delay to be reasonable, and reason onward from there. It
-should not pretend to make that judgment. Statistical questions, such as
-recognizing a tumour in an image, also call for other methods.
+should not pretend to make that judgment. Recognizing a tumour in
+an image also calls for other methods.
 
 **Not everything will finish quickly.** Some questions need more work than
 is practical, and some rules describe searches without an end. eyemind has
 limits on the effort it spends. When it reaches one it stops with an error,
-so that a partial answer is never mistaken for a complete one. Certain large
-problems also take considerably longer than they would in software built for
-that one purpose, and detailed proofs of large runs can become very large
-documents themselves.
+so that a partial answer is never mistaken for a complete one. Large
+problems can take longer than in software built for one purpose, and their
+proofs can become very large documents.
 
 **Not every result comes with a proof.** As Section 4 explained, eyemind
 declines to certify what the format cannot establish. Operations that change
@@ -549,9 +604,8 @@ data, as opposed to drawing conclusions from it, have no proof either.
 ## 11. Conclusion
 
 We are used to judging an automated answer by the reputation of the system
-that gave it. That habit is fragile. Systems change, and reputations say
-little about the case at hand. The alternative is to ask each answer for its
-evidence.
+that gave it. But a reputation says little about the case at hand. The
+alternative is to ask each answer for its evidence.
 
 eyemind shows that this is workable for a broad class of questions: those in
 which facts and rules can be written down. Its rules can be read by the
@@ -561,16 +615,16 @@ that does not trust the one that produced them. It leaves to people what
 belongs to people: deciding whether the facts are true, whether the rules are
 right, and what ought to be done.
 
-The quickest way to form an opinion is to try it. The
-[Socrates example](https://eyereasoner.github.io/eyemind/playground/#example=socrates)
-opens in a browser, and so does the
-[citizenship example](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le).
+The quickest way to form an opinion is to try it. The [Socrates
+example](https://eyereasoner.github.io/eyemind/playground/#example=socrates)
+opens in a browser, and so does the [citizenship
+example](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le).
 Change a fact, run it again, and see which conclusions survive. Readers who
-want to go further will find an illustrated introduction in
-[*The Art of eyemind*](https://eyereasoner.github.io/eyemind/BOOK), the exact
-definitions in the
-[Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC),
-and the source code [on GitHub](https://github.com/eyereasoner/eyemind).
+want to go further will find an illustrated introduction in [*The Art of
+eyemind*](https://eyereasoner.github.io/eyemind/BOOK), the exact definitions
+in the [Logic Script
+specification](https://eyereasoner.github.io/eyemind/LS-SPEC), and the
+source code [on GitHub](https://github.com/eyereasoner/eyemind).
 
 ## References
 
@@ -585,7 +639,8 @@ and the source code [on GitHub](https://github.com/eyereasoner/eyemind).
 9. W3C. [*RDF 1.1 Concepts and Abstract Syntax*](https://www.w3.org/TR/rdf11-concepts/). 2014.
 10. W3C Notation3 Community Group. [*Notation3 Language*](https://w3c-cg.github.io/N3/spec/).
 11. W3C. [*SPARQL 1.1 Overview*](https://www.w3.org/TR/sparql11-overview/). 2013.
-12. W3C. [*Shapes Constraint Language (SHACL)*](https://www.w3.org/TR/shacl/). 2017.
-13. W3C. [*ODRL Information Model 2.2*](https://www.w3.org/TR/odrl-model/). 2018.
-14. A. d'Avila Garcez and L. Lamb. [*Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876). 2020.
-15. W3C. [*Verifiable Credentials Data Model v2.0*](https://www.w3.org/TR/vc-data-model-2.0/). 2025.
+12. W3C. [*SPARQL 1.2 RL*](https://www.w3.org/TR/sparql12-rl/). Working Draft.
+13. W3C. [*Shapes Constraint Language (SHACL)*](https://www.w3.org/TR/shacl/). 2017.
+14. W3C. [*ODRL Information Model 2.2*](https://www.w3.org/TR/odrl-model/). 2018.
+15. A. d'Avila Garcez and L. Lamb. [*Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876). 2020.
+16. W3C. [*Verifiable Credentials Data Model v2.0*](https://www.w3.org/TR/vc-data-model-2.0/). 2025.
