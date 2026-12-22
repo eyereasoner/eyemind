@@ -633,7 +633,7 @@ source code [on GitHub](https://github.com/eyereasoner/eyemind).
 3. R. Kowalski. [*Algorithm = Logic + Control*](https://www.doc.ic.ac.uk/~rak/papers/algorithm%20%3D%20logic%20%2B%20control.pdf). 1979.
 4. M. Sergot, F. Sadri, R. Kowalski, F. Kriwaczek, P. Hammond and T. Cory. [*The British Nationality Act as a Logic Program*](https://www.doc.ic.ac.uk/~rak/papers/British%20Nationality%20Act.pdf). 1986.
 5. R. Kowalski. [*Logical English*](https://www.doc.ic.ac.uk/~rak/papers/LPOP.pdf). 2020.
-6. N. G. de Bruijn. [*The AUTOMATH Mathematics Checking Project*](https://pure.tue.nl/ws/portalfiles/portal/4304253/696505.pdf).
+6. N. G. de Bruijn. [*The AUTOMATH Mathematics Checking Project*](https://pure.tue.nl/ws/portalfiles/portal/4304253/696505.pdf). 1974.
 7. G. Necula and P. Lee. [*Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking). 1996.
 8. K. Clark. [*Negation as Failure*](https://www.krichardson.me/files/naf.pdf). 1978.
 9. W3C. [*RDF 1.1 Concepts and Abstract Syntax*](https://www.w3.org/TR/rdf11-concepts/). 2014.
