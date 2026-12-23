@@ -3823,8 +3823,12 @@ tests need Chrome; set `CHROME` to its executable if it is not found. On a
 machine with little memory, cap the full run:
 
 ```sh
-systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
+systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -- npm test
 ```
+
+The unit tests, examples and playground tests are divided over three
+processes, while the other suites run. Set `EYEMIND_TEST_PROCESSES=1` to
+use one process and less memory.
 
 | Command | What runs |
 | --- | --- |

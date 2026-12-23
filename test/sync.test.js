@@ -1,7 +1,7 @@
 // Sync tests use small local Git repositories, never the network or the
 // main test cache. Upstream bytes and failures are both significant.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -54,7 +54,21 @@ function zip(entries) {
   return Buffer.concat([...locals, directory, end]);
 }
 
+// A project and its upstream repositories, a fresh copy for each test of the
+// ones made for the first test.
+let made = null;
 function fixture() {
+  if (made === null) {
+    made = makeFixture();
+    process.once('exit', () => rmSync(made.temporary, { recursive: true, force: true }));
+  }
+  const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
+  cpSync(made.temporary, temporary, { recursive: true });
+  const checkouts = Object.fromEntries(Object.keys(made.checkouts).map((name) => [name, join(temporary, name)]));
+  return { temporary, root: join(temporary, 'project'), checkouts, revisions: { ...made.revisions } };
+}
+
+function makeFixture() {
   const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
   const root = join(temporary, 'project');
   const checkouts = Object.fromEntries(['notation3tests', 'w3c-rdf', 'w3c-sparql-rl', 'mobibench', 'logical-english', 'rdf-messages', 'w3c-json-ld', 'w3c-json-ld-framing', 'jelly', 'srltests', 'sparql-cdts', 'w3c-rdf-canon', 'w3c-yaml-ld'].map((name) => [name, join(temporary, name)]));
@@ -250,7 +264,7 @@ function fixture() {
   put(join(yamlld, 'tests/generate_index.js'), '// the index script is not copied\n');
   const revisions = {};
   for (const [name, path] of Object.entries(checkouts)) {
-    git(path, 'init', '-q');
+    git(path, 'init', '-q', '--template=');
     git(path, 'add', '-A');
     git(path, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'Test suite fixture');
     revisions[name] = git(path, 'rev-parse', 'HEAD');
@@ -330,7 +344,7 @@ export const tests = {
         @prefix qu: <http://qudt.org/schema/qudt/>.
         @prefix dim: <http://qudt.org/vocab/dimensionvector/>.\n`;
       put(join(source, QUDT_UNITS), prefixes + unit('B', 1, 'length') + unit('D', 1, 'time') + unit('Z', 1, 'mass'));
-      git(source, 'init', '-q');
+      git(source, 'init', '-q', '--template=');
       const commit = (release) => {
         git(source, 'add', '-A');
         git(source, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', release);
@@ -559,7 +573,7 @@ export const tests = {
       const root = join(temporary, 'project'), source = join(temporary, 'rdfjs-jelly');
       put(join(source, 'package.json'), '{ "version": "9.9.9" }\n');
       put(join(source, RDFJS_FIXTURE), 'fixture');
-      git(source, 'init', '-q');
+      git(source, 'init', '-q', '--template=');
       git(source, 'add', '-A');
       git(source, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'rdfjs-jelly fixture');
       const revision = git(source, 'rev-parse', 'HEAD');

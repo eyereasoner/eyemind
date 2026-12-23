@@ -265,6 +265,8 @@ instead.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
   in `.cache/sparql-cdts/`, the same way, and `yaml-ld.js` the W3C YAML-LD tests,
   cached in `.cache/w3c/yaml-ld/`, for YAML-LD input.
+  `divided.js` divides unit tests and examples over processes that each take the next one, for `run.js`;
+  `.cache/test-times.json` keeps their times, so that the slowest start first.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -363,9 +365,10 @@ git diff --check
 This machine has little memory and has frozen under heavy jobs. Run the full
 suite and large examples under a cap with no swap, and never start a second
 heavy job alongside one already running:
-`systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
-`npm test` already runs the examples and then the playground in a child
-process beside the unit tests, which peaks at about 2.6 GB.
+`systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -- npm test`.
+`npm test` already divides its tests over three processes, which together
+peak at about 3.7 GB; `EYEMIND_TEST_PROCESSES=1` runs them in one. More processes do not make it
+faster, since they share the speed of the memory.
 Large examples such as `deep-taxonomy-100000` and `path-discovery` produce
 very large proofs; redirect them to a file and inspect focused parts.
 

@@ -40,7 +40,7 @@ git pull --ff-only
 # Test before anything changes, within a memory cap where systemd allows one.
 test_release() {
   if command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope -q true 2>/dev/null; then
-    systemd-run --user --scope -q -p MemoryMax="${EYEMIND_TEST_MEMORY:-3G}" -p MemorySwapMax=0 -- npm test "$@"
+    systemd-run --user --scope -q -p MemoryMax="${EYEMIND_TEST_MEMORY:-4G}" -p MemorySwapMax=0 -- npm test "$@"
   else
     npm test "$@"
   fi

@@ -21,16 +21,20 @@
 // also reports Notation3 progress and prints the combined table and writes
 // it to REPORT.md.
 //
-// When the unit tests run, the examples and then the playground run beside
-// them in child processes, one at a time, and their results are reported in
-// section order afterwards: a whole run then holds at most the unit tests
-// and the examples at once, within the 3 GB the release script allows.
+// A run of many unit tests or examples divides them over three processes.
+// This one runs the other sections and the upstream suites first, the second
+// the playground and then the examples that need much memory, and each then
+// takes the next test nobody has taken, the slowest of the last run first,
+// as the third does from the start. More processes do not help: eyemind's
+// speed is that of the memory, which they share. EYEMIND_TEST_PROCESSES sets
+// how many there are. The divided tests are reported last.
 import { spawn, spawnSync } from 'node:child_process';
-import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { selectTests } from './selection.js';
+import { SECTIONS, selectTests } from './selection.js';
+import { collect, jobsOf, outcomeOf, problemOf, takeJobs } from './divided.js';
 import { VERSION } from '../src/index.js';
 import { check, execute, loadCases, shellSplit } from '../ls-conformance/run.js';
 import { isScriptCase } from '../ls-conformance/script-cli.js';
@@ -96,13 +100,13 @@ class Reporter {
     this.sectionStart = [performance.now(), this.passed, this.total];
   }
 
-  // A section run in a child process ends with the time it took there.
+  // A section run in other processes ends with the time its tests took there.
   endSection(name, ms = null) {
     const [started, passed, total] = this.sectionStart;
     if (this.total === total) return;
     ms ??= performance.now() - started;
     this.summary(this.passed - passed, this.total - total, COUNTED[name], ms);
-    this.rows.push({ suite: `npm test: ${COUNTED[name]}`, cases: this.total - total, passed: this.passed - passed, seconds: ms / 1000 });
+    this.rows.push({ section: name, suite: `npm test: ${COUNTED[name]}`, cases: this.total - total, passed: this.passed - passed, seconds: ms / 1000 });
   }
 
   summary(passed, total, what, ms) {
@@ -169,29 +173,79 @@ class Recorder extends Reporter {
   }
 }
 
-// Run a section in a child process: a promise of its events and the time
-// it took. The child writes them to a file rather than a pipe, which the
-// parent, busy with its own tests, would not empty.
-function childSection(section, pattern) {
+// The examples that need a gigabyte or more, which run one at a time.
+const LARGE = /^examples\/(?:deep-taxonomy-100000|zeta-zeros)\./;
+// Fewer tests than this run in this process, sooner than workers would start.
+const DIVIDED = 60;
+const TIMES = join(ROOT, '.cache', 'test-times.json');
+
+function processCount() {
+  const set = Number(process.env.EYEMIND_TEST_PROCESSES);
+  return Number.isInteger(set) && set > 0 ? set : Math.max(1, Math.min(3, cpus().length - 1));
+}
+
+// Start the divided tests, in a directory where each process writes a line
+// per result. Files rather than pipes, since this process, busy with its own
+// tests, would not empty them, and a job is taken by creating its file. The
+// function returned takes the jobs that are left and gives [section, event]
+// pairs in the order of the tests.
+function divide(tests, sections, pattern, wanted) {
   const directory = mkdtempSync(join(tmpdir(), 'eyemind-test-'));
-  const results = join(directory, 'results.json');
-  const log = openSync(join(directory, 'log.txt'), 'w');
-  const started = performance.now();
-  const args = [join(HERE, 'run.js'), '--child', section, results, ...(pattern === null ? [] : ['-k', pattern])];
-  const child = spawn(process.execPath, args, { stdio: ['ignore', log, log] });
-  return new Promise((resolve) => child.on('exit', (code) => {
-    closeSync(log);
-    const ms = performance.now() - started;
-    let events;
-    try {
-      events = JSON.parse(readFileSync(results, 'utf8'));
-    } catch {
-      const output = readFileSync(join(directory, 'log.txt'), 'utf8');
-      events = [{ label: `${section}: the section runs in a child process`, ms, problem: `exit ${code}\n${output}` }];
+  mkdirSync(join(directory, 'taken'));
+  let times = {};
+  try { times = JSON.parse(readFileSync(TIMES, 'utf8')); } catch { /* the first run has none */ }
+  const jobs = jobsOf(tests, wanted, times);
+  const large = jobs.filter((job) => LARGE.test(tests[job[0]][1]));
+  const playground = sections.includes('playground');
+  writeFileSync(join(directory, 'jobs.json'), JSON.stringify({ playground, pattern, large, rest: jobs.filter((job) => !large.includes(job)) }));
+  const problems = [];
+  const start = (name) => new Promise((resolve) => {
+    const path = join(directory, `${name}.log`);
+    const log = openSync(path, 'w');
+    const child = spawn(process.execPath, [join(HERE, 'run.js'), '--work', directory, name], { stdio: ['ignore', log, log] });
+    child.on('error', (error) => problems.push(`${name}: ${error.message}\n`));
+    child.on('close', (code, signal) => {
+      closeSync(log);
+      if (code !== 0) problems.push(`${name} ended with ${signal ?? `exit ${code}`}\n${readFileSync(path, 'utf8')}`);
+      resolve();
+    });
+  });
+  // The first process takes the playground and the large examples; without
+  // others, this one does.
+  const others = processCount() - 1;
+  const started = Array.from({ length: others }, (_, i) => start(i === 0 ? 'first' : `worker-${i}`));
+  return async () => {
+    await work(directory, others === 0 ? 'first' : 'main', tests);
+    await Promise.all(started);
+    const events = collect(directory, jobs, tests, problems.join(''));
+    // A process that failed with all its results written still shows why.
+    if (problems.length) console.error(problems.join(''));
+    for (const [, { label, ms, problem }] of events) if (problem === null) times[label] = Math.round(ms);
+    if (playground) {
+      let played;
+      try {
+        played = JSON.parse(readFileSync(join(directory, 'playground.json'), 'utf8'));
+      } catch {
+        played = [{ label: 'playground: the section gives its results', ms: 0, problem: problems.join('') || 'no results\n' }];
+      }
+      for (const event of played) events.push(['playground', event]);
     }
     rmSync(directory, { recursive: true, force: true });
-    resolve({ events, ms });
-  }));
+    mkdirSync(dirname(TIMES), { recursive: true });
+    writeFileSync(TIMES, JSON.stringify(times));
+    return events;
+  };
+}
+
+// The part of one process in a divided run: take jobs until none is left.
+async function work(directory, name, tests) {
+  const { playground, pattern, large, rest } = JSON.parse(readFileSync(join(directory, 'jobs.json'), 'utf8'));
+  if (name === 'first' && playground) {
+    const recorder = new Recorder(pattern);
+    await runPlayground(recorder);
+    writeFileSync(join(directory, 'playground.json'), JSON.stringify(recorder.events));
+  }
+  await takeJobs(directory, name, name === 'first' ? [...large, ...rest] : rest, tests);
 }
 
 // Every test of the test modules, as [section, label, fn]. A module exports
@@ -209,21 +263,11 @@ async function moduleTests() {
   return found;
 }
 
-function problemOf(error) {
-  return `${error && error.stack ? error.stack : String(error)}\n`;
-}
-
 async function runTests(reporter, tests) {
   for (const [, label, fn] of tests) {
     if (!reporter.wanted(label)) continue;
-    const started = performance.now();
-    let problem = null;
-    try {
-      await fn();
-    } catch (error) {
-      problem = problemOf(error);
-    }
-    reporter.result(label, performance.now() - started, problem);
+    const { ms, problem } = await outcomeOf(fn);
+    reporter.result(label, ms, problem);
   }
 }
 
@@ -232,11 +276,11 @@ function casesFor(reporter, cases) {
 }
 
 // MobiBench's OWL 2 RL subsuite through --owl2rl, one test per case.
-async function runMobibench(reporter) {
+async function runMobibench(reporter, jobs) {
   const cases = mobibenchCases();
   const labels = cases.map((c) => `mobibench ${c.kind} ${c.id}`);
   const indexes = labels.flatMap((label, i) => reporter.wanted(label) ? [i] : []);
-  const results = await scoreUpstreamCases('mobibench', indexes, cases);
+  const results = await scoreUpstreamCases('mobibench', indexes, cases, jobs);
   results.forEach(({ ms, problem }, i) => reporter.result(labels[indexes[i]], ms, problem));
 }
 
@@ -274,9 +318,7 @@ function throughCommand(cases) {
 // Cases run through the actual command, each in a process and directory of
 // its own. Results retain case order; bounded concurrency keeps process
 // startup from dominating the suite.
-async function runThroughCommandLine(reporter) {
-  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os');
+async function runThroughCommandLine(reporter, jobs) {
   const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
@@ -316,7 +358,7 @@ async function runThroughCommandLine(reporter) {
     }
   };
   try {
-    await Promise.all(Array.from({ length: Math.min(cpus().length || 4, 8) }, worker));
+    await Promise.all(Array.from({ length: Math.min(cpus().length || 4, jobs) }, worker));
   } finally {
     rmSync(cache, { recursive: true, force: true });
   }
@@ -374,19 +416,11 @@ async function runPlayground(reporter) {
   }
 }
 
-// One section, in a child process of a whole run, its events written to a file.
-async function child(section, file, pattern) {
-  const recorder = new Recorder(pattern);
-  if (section === 'playground') await runPlayground(recorder);
-  else await runTests(recorder, (await moduleTests()).filter(([name]) => name === section));
-  writeFileSync(file, JSON.stringify(recorder.events));
-  return 0;
-}
-
-const CHILD_SECTIONS = ['examples', 'playground'];
-
 async function main(argv) {
-  if (argv[0] === '--child') return child(argv[1], argv[2], argv[3] === '-k' ? argv[4] : null);
+  if (argv[0] === '--work') {
+    await work(argv[1], argv[2], await moduleTests());
+    return 0;
+  }
   let selection;
   try {
     selection = selectTests(argv);
@@ -399,52 +433,46 @@ async function main(argv) {
   console.log(paint('2', `eyemind ${VERSION} on Node.js ${process.versions.node}`));
   // Some unit tests use the cached manifests as fixtures.
   if (upstream || sections.includes('unit') || sections.includes('mobibench')) await ensureTestCache();
-  const code = sections.length ? await runSections(reporter, sections, pattern, full) : 0;
-  if (!upstream) return code;
-  return upstreamSuites(reporter, full, code);
-}
-
-// The sections asked for, or all of them: the exit code of their tests.
-async function runSections(reporter, sections, pattern, full) {
   const included = (section) => sections.includes(section);
   const tests = included('unit') || included('examples') ? await moduleTests() : [];
-  // Beside the unit tests, the examples and the playground run in turn in a
-  // child process (see the top of this file).
-  const children = new Map();
-  if (included('unit')) {
-    let lane = Promise.resolve();
-    for (const section of CHILD_SECTIONS.filter(included)) {
-      lane = lane.then(() => childSection(section, pattern));
-      children.set(section, lane);
-    }
-  }
-  for (const section of sections) {
+  const wanted = (section, label) => included(section) && reporter.wanted(label);
+  const divided = tests.filter(([section, label]) => wanted(section, label)).length >= DIVIDED
+    ? divide(tests, sections, pattern, wanted) : null;
+  const elsewhere = (section) => divided !== null && ['unit', 'examples', 'playground'].includes(section);
+  for (const section of sections.filter((name) => !elsewhere(name))) {
     reporter.section(section);
-    if (children.has(section)) {
-      const { events, ms } = await children.get(section);
-      for (const event of events) {
-        if ('note' in event) reporter.note(event.note);
-        else reporter.result(event.label, event.ms, event.problem);
-      }
-      reporter.endSection(section, ms);
-      continue;
-    }
     if (section === 'ls-conformance') runInProcess(reporter, loadCases());
     else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
     else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
-    else if (section === 'mobibench') await runMobibench(reporter);
-    else if (section === 'cli') await runThroughCommandLine(reporter);
+    else if (section === 'mobibench') await runMobibench(reporter, divided === null ? 2 : 1);
+    else if (section === 'cli') await runThroughCommandLine(reporter, divided === null ? 8 : 2);
     else if (section === 'playground') await runPlayground(reporter);
     else await runTests(reporter, tests.filter(([name]) => name === section));
     reporter.endSection(section);
   }
-  return reporter.finish(full ? 'Main test total' : 'Total');
+  const scored = upstream ? await scoreUpstream(reporter, full, divided === null ? 2 : 1) : null;
+  if (divided !== null) {
+    const events = await divided();
+    for (const section of sections.filter(elsewhere)) {
+      reporter.section(section);
+      let ms = 0;
+      for (const [name, event] of events) {
+        if (name !== section) continue;
+        if ('note' in event) reporter.note(event.note);
+        else {
+          reporter.result(event.label, event.ms, event.problem);
+          ms += event.ms;
+        }
+      }
+      reporter.endSection(section, ms);
+    }
+  }
+  const code = sections.length ? reporter.finish(full ? 'Main test total' : 'Total') : 0;
+  return upstream ? reportUpstream(reporter, full, code, scored) : code;
 }
 
-// The upstream suites, scored completely, and the EARL reports written from
-// them: a report never presents a skipped case or an old result as a fresh
-// pass. A whole run adds Notation3 and QUDT and writes REPORT.md.
-async function upstreamSuites(reporter, full, code) {
+// The upstream suites, scored completely; a whole run adds Notation3 and QUDT.
+async function scoreUpstream(reporter, full, jobs) {
   console.log(`\n${paint('33', '== W3C RDF and SPARQL 1.2 RL suites')}`);
   const started = performance.now();
   const w3c = w3cRows();
@@ -456,7 +484,7 @@ async function upstreamSuites(reporter, full, code) {
   for (const group of shaclGroups(shaclCases)) {
     const indexes = shaclCases.flatMap((c, i) => c.group === group ? [i] : []);
     const started = performance.now();
-    const results = await scoreUpstreamCases('shacl', indexes, shaclCases);
+    const results = await scoreUpstreamCases('shacl', indexes, shaclCases, jobs);
     shaclTime.set(group, (performance.now() - started) / 1000);
     results.forEach((result, i) => { shacl[indexes[i]] = { case: shaclCases[indexes[i]], ...result }; });
   }
@@ -469,10 +497,6 @@ async function upstreamSuites(reporter, full, code) {
   const cdts = coverageRows('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase);
   const yamlld = coverageRows('W3C YAML-LD tests', yamlLdCases(), scoreYamlLdCase);
   const srltests = srltestsRows();
-  const reports = join(ROOT, 'reports');
-  writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]);
-  checkCompleteEarlReports(reports);
-  console.log('Wrote reports/w3c-rdf-earl.ttl, reports/w3c-sparql-rl-earl.ttl, reports/w3c-shacl-earl.ttl and reports/w3c-sparql-earl.ttl.');
   // One summary row for the whole manifest; the EARL report has every case.
   const shaclRows = [{ suite: 'W3C SHACL 1.2', cases: shacl.length, passed: shacl.filter((r) => r.ok).length,
     seconds: [...shaclTime.values()].reduce((sum, t) => sum + t, 0), coverage: true }];
@@ -481,15 +505,29 @@ async function upstreamSuites(reporter, full, code) {
   const jsonld = jsonLdRows();
   const jelly = jellyRows();
   const canon = canonRows();
-  let qudt = [];
-  if (full) {
-    qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, srltests.row, canon.row, jsonld.row, yamlld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
-  }
+  const qudt = full ? qudtRows(reporter) : [];
+  const notation3 = full ? notation3Rows(reporter) : [];
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed || yamlld.failed) return 1;
-  return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
+  const failed = brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed ||
+    updates.failed || cdts.failed || yamlld.failed || passed !== total || qudt.some((row) => row.passed !== row.cases);
+  return { failed: Boolean(failed), earl: [w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]],
+    rows: [...w3c.rows, srltests.row, canon.row, jsonld.row, yamlld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3, ...qudt] };
+}
+
+// The EARL reports written from complete scores: a report never presents a
+// skipped case or an old result as a fresh pass. They are written once the
+// divided tests, some of which read them, are done. A whole run writes REPORT.md.
+function reportUpstream(reporter, full, code, { failed, earl, rows }) {
+  const reports = join(ROOT, 'reports');
+  writeEarlReports(reports, ...earl);
+  checkCompleteEarlReports(reports);
+  console.log('\nWrote reports/w3c-rdf-earl.ttl, reports/w3c-sparql-rl-earl.ttl, reports/w3c-shacl-earl.ttl and reports/w3c-sparql-earl.ttl.');
+  if (full) {
+    const own = reporter.rows.sort((a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section));
+    printReport([...own, ...rows], (performance.now() - reporter.started) / 1000);
+  }
+  return failed ? 1 : code;
 }
 
 // The Logical English 2 examples that state their expected answers, as
@@ -680,7 +718,8 @@ function qudtRows(reporter) {
 }
 
 // The rows as a Markdown table with a total, as REPORT.md has it. Sections
-// that run beside each other overlap, so the total time is the run's own.
+// that run beside each other overlap, and the time of a divided one is that of
+// its tests together, so the total time is the run's own.
 function printReport(rows, seconds) {
   const time = (seconds) => `${seconds.toFixed(2)} s`;
   const sum = (key) => rows.reduce((n, row) => n + row[key], 0);

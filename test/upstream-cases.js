@@ -1,4 +1,4 @@
-// Run independent upstream cases in at most two threads. Pass case indexes
+// Run independent upstream cases in at most two threads, or in this one. Pass case indexes
 // so the terms parsed in each thread keep their LS prototypes. Publish
 // results in the same order as a serial run.
 import * as os from 'node:os';
@@ -24,8 +24,8 @@ function score(suite, indexes, cases = suites[suite][0]()) {
   return indexes.map((index) => run(cases[index]));
 }
 
-export async function scoreUpstreamCases(suite, indexes, cases) {
-  const jobs = Math.min(2, os.availableParallelism?.() ?? os.cpus().length, indexes.length);
+export async function scoreUpstreamCases(suite, indexes, cases, threads = 2) {
+  const jobs = Math.min(threads, os.availableParallelism?.() ?? os.cpus().length, indexes.length);
   if (jobs < 2) return score(suite, indexes, cases);
   const workers = [];
   const results = new Array(indexes.length);

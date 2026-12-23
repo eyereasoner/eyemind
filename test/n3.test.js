@@ -793,8 +793,8 @@ test('the Notation3 scorer replaces timed-out workers and finishes later cases',
     writeFileSync(join(tmp, `success-after-${i}.n3`), `@prefix : <http://example.org/>.
       {} => { :test :contains :success-after. :result :has :success-after }.`);
   }
-  const result = spawnSync(process.execPath, ['tools/notation3tests.js', '--json', '--timeout', '1', tmp], {
-    cwd: ROOT, encoding: 'utf8', timeout: 15000,
+  const result = spawnSync(process.execPath, ['tools/notation3tests.js', '--json', '--timeout', '2', tmp], {
+    cwd: ROOT, encoding: 'utf8', timeout: 30000,
   });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
