@@ -3,7 +3,7 @@
 import { loadSources, loadText } from './lang.js';
 import { rdfFactTerms, rdfFacts } from './rdf.js';
 import { Lettering, write } from './writer.js';
-import { owl2rlMessageRules, owl2rlRules } from './owl2rl.js';
+import { owl2rlRules } from './owl2rl.js';
 import { skosRules } from './skos.js';
 import { qudtRules, qudtUnits } from './qudt.js';
 import { compileShacl } from './shacl.js';
@@ -14,7 +14,7 @@ import { rdfValueRules } from './rdf-values.js';
 import { libraryText } from './srl-functions.js';
 import { ODRL_EVAL, odrlProfileRules } from './odrl.js';
 import { run } from './engine.js';
-import { Specializer, shape } from './specialize.js';
+import { Specializer, integer, shape } from './specialize.js';
 import { Env, EyemindError, Struct, Var, freshTerm, identity, key, unify } from './terms.js';
 import { CONTROL_KEYS, Program } from './program.js';
 import { OWL, RDF, RDFS, SH } from './namespaces.js';
@@ -53,7 +53,7 @@ export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null
       : library.length ? `\n${libraryText(new Set(library))}\n` : '') +
     own.map((n) => NODE_FUNCTIONS[n] + '\n').join('') +
     (execution ? `implied_by(srl_execution(${JSON.stringify(execution.now)}, ${JSON.stringify(execution.seed)}), 'true');\n` : '') +
-    (selected.has('owl2rl') ? (stream ? owl2rlMessageRules : owl2rlRules) : '') +
+    (selected.has('owl2rl') ? owl2rlRules : '') +
     (selected.has('skos') ? skosRules : '') +
     (selected.has('qudt') ? qudtRules(stableRuleIds ? [] : quads) : '') +
     shacl + (rules ? 'query(sh_rule_out(K, S, P, O));\nquery(sh_rule_failure(K));\n' : evaluate ? "query(sh_evaluation(R));\n" : odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted)) +
@@ -107,7 +107,8 @@ function shapePatterns(quads, name, input) {
     const given = [...values(node, SH + 'hasValue'), ...values(node, SH + 'in').flatMap(list)];
     if (given.length) return given.map((term) => kept ? term : shape(term));
     const datatype = named(value(node, SH + 'datatype'));
-    if (datatype === XSD_INTEGER) return [any()];
+    // An integer in canonical form is a bare number term, any other a literal.
+    if (datatype === XSD_INTEGER) return input ? [integer(), new Struct('literal', [any(), new Struct('datatype', [datatype])])] : [any()];
     if (datatype === RDF + 'langString') return [new Struct('literal', [any(), new Struct('lang', [any()])])];
     if (datatype) return [new Struct('literal', [any(), new Struct('datatype', [datatype])])];
     const kind = named(value(node, SH + 'nodeKind'))?.slice(SH.length);
@@ -315,6 +316,17 @@ function planRules(program, quads, { input = null, output = null }) {
       }
     }
     selected = selected.filter((rule) => needed.has(rule));
+  }
+  // A premise whose every conclusion was left out never holds, so neither
+  // does its rule.
+  const concluded = (rules) => new Set([...rules.flatMap((rule) => rule.clause.heads),
+    ...program.clauses.filter((c) => !c.forward).map((c) => c.head)].filter((head) => head instanceof Struct).map((head) => key(head)));
+  const before = concluded(rules);
+  for (let size = Infinity; selected.length < size;) {
+    size = selected.length;
+    const left = concluded(selected);
+    selected = selected.filter((rule) => rule.clause.body.every((goal) => !(goal instanceof Struct) || QUADS.has(key(goal)) ||
+      !before.has(key(goal)) || left.has(key(goal))));
   }
   const keep = new Set(selected.map((rule) => rule.clause.id));
   return new Program(program.sources.filter((_, i) => !program.byId.get(i + 1)?.forward || keep.has(i + 1)));

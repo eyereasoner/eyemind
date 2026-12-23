@@ -9,7 +9,7 @@
     {
       "@type": "Step",
       "fact": "sparql_select(['class', 'animals'], [[iri('https://example.org/zoo#Animal'), 5], [iri('https://example.org/zoo#Mammal'), 3], [iri('https://example.org/zoo#Dog'), 2], [iri('https://example.org/zoo#Bird'), 1], [iri('https://example.org/zoo#Cat'), 1]])",
-      "by": "clause(599)",
+      "by": "clause(618)",
       "bindings": [
         {
           "variable": "Class",
@@ -11614,6 +11614,16 @@
       "facts": []
     },
     {
+      "@type": "Listing",
+      "pattern": "ent_keyed(L, M, N)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "ent_stated(L, M)",
+      "facts": []
+    },
+    {
       "@type": "CallTable",
       "goal": "sparql_select(A, B)",
       "answers": [
@@ -19768,12 +19778,850 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Y16, iri('http://www.w3.org/2002/07/owl#maxQualifiedCardinality'), Z16, A17)",
+      "goal": "ent_keyed(Y16, Z16, A17)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(_443, _444, D17, E17)",
+      "goal": "ent_stated(B17, 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#Mammal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#Animal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#Bird'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#Dog'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#Cat'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#rex'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#fido'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#felix'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#tweety'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('https://example.org/zoo#nemo'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#comment'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#deprecated'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#versionInfo'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#priorVersion'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#incompatibleWith'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_keyed(C17, iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#Mammal'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#Mammal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#Animal'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#Animal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#Bird'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#Bird'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#Dog'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#Dog'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#Cat'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#Cat'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#rex'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#rex'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#fido'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#fido'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#felix'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#felix'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#tweety'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#tweety'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('https://example.org/zoo#nemo'))",
+      "answers": [
+        "ent_resource(iri('https://example.org/zoo#nemo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Resource'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Resource'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Class'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Class'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#sameAs'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#sameAs'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#label'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#label'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#comment'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#comment'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#deprecated'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#deprecated'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#versionInfo'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#versionInfo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#priorVersion'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#priorVersion'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#incompatibleWith'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#incompatibleWith'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#Thing'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#Thing'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#Class'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#Class'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#Nothing'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#Nothing'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#equivalentClass'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#equivalentClass'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2002/07/owl#equivalentProperty'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2002/07/owl#equivalentProperty'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#integer'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#long'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#long'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#int'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#int'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#short'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#short'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#byte'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#byte'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#decimal'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#decimal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#float'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#float'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#double'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#double'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#boolean'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#boolean'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#string'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#string'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#normalizedString'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#normalizedString'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#token'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#token'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#language'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#language'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#Name'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#Name'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#NCName'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#NCName'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#anyURI'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#anyURI'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#date'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#date'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#dateTime'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#dateTime'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#time'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#time'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#hexBinary'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#hexBinary'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2001/XMLSchema#base64Binary'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2001/XMLSchema#base64Binary'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Literal'))",
+      "answers": [
+        "ent_resource(iri('http://www.w3.org/2000/01/rdf-schema#Literal'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D17, iri('http://www.w3.org/2002/07/owl#maxQualifiedCardinality'), E17, F17)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(_448, _449, I17, J17)",
       "answers": [
         "rdf(iri('https://example.org/zoo#tweety'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/zoo#Animal'), 'default_graph')",
         "rdf(iri('https://example.org/zoo#rex'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/zoo#Mammal'), 'default_graph')",
@@ -20236,7 +21084,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#Animal'), _447)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Animal'), _452)",
       "answers": []
     },
     {
@@ -20246,7 +21094,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#Mammal'), _448)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Mammal'), _453)",
       "answers": []
     },
     {
@@ -20256,7 +21104,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), _449)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), _454)",
       "answers": []
     },
     {
@@ -20266,7 +21114,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), _450)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), _455)",
       "answers": []
     },
     {
@@ -20276,7 +21124,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Class'), _451)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Class'), _456)",
       "answers": []
     },
     {
@@ -20286,7 +21134,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), _452)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), _457)",
       "answers": []
     },
     {
@@ -20296,7 +21144,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), _453)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), _458)",
       "answers": []
     },
     {
@@ -20306,7 +21154,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#Dog'), _454)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Dog'), _459)",
       "answers": []
     },
     {
@@ -20316,7 +21164,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#Cat'), _455)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Cat'), _460)",
       "answers": []
     },
     {
@@ -20326,7 +21174,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#Bird'), _456)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Bird'), _461)",
       "answers": []
     },
     {
@@ -20336,7 +21184,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#rex'), _457)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#rex'), _462)",
       "answers": []
     },
     {
@@ -20346,7 +21194,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#fido'), _458)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#fido'), _463)",
       "answers": []
     },
     {
@@ -20356,7 +21204,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#felix'), _459)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#felix'), _464)",
       "answers": []
     },
     {
@@ -20366,7 +21214,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#tweety'), _460)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#tweety'), _465)",
       "answers": []
     },
     {
@@ -20376,7 +21224,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('https://example.org/zoo#nemo'), _461)",
+      "goal": "rv_datatype(iri('https://example.org/zoo#nemo'), _466)",
       "answers": []
     },
     {
@@ -20386,7 +21234,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), _462)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), _467)",
       "answers": []
     },
     {
@@ -20396,7 +21244,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Class'), _463)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Class'), _468)",
       "answers": []
     },
     {
@@ -20406,7 +21254,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Thing'), _464)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Thing'), _469)",
       "answers": []
     },
     {
@@ -20416,7 +21264,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Nothing'), _465)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Nothing'), _470)",
       "answers": []
     },
     {
@@ -20426,7 +21274,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), _466)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), _471)",
       "answers": []
     },
     {
@@ -20436,7 +21284,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), _467)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), _472)",
       "answers": []
     },
     {
@@ -20446,7 +21294,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#sameAs'), _468)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#sameAs'), _473)",
       "answers": []
     },
     {
@@ -20456,7 +21304,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentClass'), _469)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentClass'), _474)",
       "answers": []
     },
     {
@@ -20466,7 +21314,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), _470)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), _475)",
       "answers": []
     },
     {
@@ -20476,7 +21324,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), _471)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), _476)",
       "answers": []
     },
     {
@@ -20486,7 +21334,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#label'), _472)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#label'), _477)",
       "answers": []
     },
     {
@@ -20496,7 +21344,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#comment'), _473)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#comment'), _478)",
       "answers": []
     },
     {
@@ -20506,7 +21354,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), _474)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), _479)",
       "answers": []
     },
     {
@@ -20516,7 +21364,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), _475)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), _480)",
       "answers": []
     },
     {
@@ -20526,7 +21374,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#deprecated'), _476)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#deprecated'), _481)",
       "answers": []
     },
     {
@@ -20536,7 +21384,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#versionInfo'), _477)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#versionInfo'), _482)",
       "answers": []
     },
     {
@@ -20546,7 +21394,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#priorVersion'), _478)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#priorVersion'), _483)",
       "answers": []
     },
     {
@@ -20556,7 +21404,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), _479)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), _484)",
       "answers": []
     },
     {
@@ -20566,7 +21414,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), _480)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), _485)",
       "answers": []
     },
     {
@@ -20576,7 +21424,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#integer'), _481)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#integer'), _486)",
       "answers": []
     },
     {
@@ -20586,7 +21434,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#long'), _482)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#long'), _487)",
       "answers": []
     },
     {
@@ -20596,7 +21444,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#int'), _483)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#int'), _488)",
       "answers": []
     },
     {
@@ -20606,7 +21454,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#short'), _484)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#short'), _489)",
       "answers": []
     },
     {
@@ -20616,7 +21464,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#byte'), _485)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#byte'), _490)",
       "answers": []
     },
     {
@@ -20626,7 +21474,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), _486)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), _491)",
       "answers": []
     },
     {
@@ -20636,7 +21484,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), _487)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), _492)",
       "answers": []
     },
     {
@@ -20646,7 +21494,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), _488)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), _493)",
       "answers": []
     },
     {
@@ -20656,7 +21504,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), _489)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), _494)",
       "answers": []
     },
     {
@@ -20666,7 +21514,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), _490)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), _495)",
       "answers": []
     },
     {
@@ -20676,7 +21524,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), _491)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), _496)",
       "answers": []
     },
     {
@@ -20686,7 +21534,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), _492)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), _497)",
       "answers": []
     },
     {
@@ -20696,7 +21544,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), _493)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), _498)",
       "answers": []
     },
     {
@@ -20706,7 +21554,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#decimal'), _494)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#decimal'), _499)",
       "answers": []
     },
     {
@@ -20716,7 +21564,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#float'), _495)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#float'), _500)",
       "answers": []
     },
     {
@@ -20726,7 +21574,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#double'), _496)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#double'), _501)",
       "answers": []
     },
     {
@@ -20736,7 +21584,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#boolean'), _497)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#boolean'), _502)",
       "answers": []
     },
     {
@@ -20746,7 +21594,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#string'), _498)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#string'), _503)",
       "answers": []
     },
     {
@@ -20756,7 +21604,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), _499)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), _504)",
       "answers": []
     },
     {
@@ -20766,7 +21614,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#token'), _500)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#token'), _505)",
       "answers": []
     },
     {
@@ -20776,7 +21624,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#language'), _501)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#language'), _506)",
       "answers": []
     },
     {
@@ -20786,7 +21634,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#Name'), _502)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#Name'), _507)",
       "answers": []
     },
     {
@@ -20796,7 +21644,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NCName'), _503)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NCName'), _508)",
       "answers": []
     },
     {
@@ -20806,7 +21654,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), _504)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), _509)",
       "answers": []
     },
     {
@@ -20816,7 +21664,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#anyURI'), _505)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#anyURI'), _510)",
       "answers": []
     },
     {
@@ -20826,7 +21674,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#date'), _506)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#date'), _511)",
       "answers": []
     },
     {
@@ -20836,7 +21684,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTime'), _507)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTime'), _512)",
       "answers": []
     },
     {
@@ -20846,7 +21694,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), _508)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), _513)",
       "answers": []
     },
     {
@@ -20856,7 +21704,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#time'), _509)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#time'), _514)",
       "answers": []
     },
     {
@@ -20866,7 +21714,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), _510)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), _515)",
       "answers": []
     },
     {
@@ -20876,7 +21724,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), _511)",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), _516)",
       "answers": []
     },
     {
@@ -20886,7 +21734,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), _512)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), _517)",
       "answers": []
     },
     {
@@ -20896,7 +21744,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), _513)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), _518)",
       "answers": []
     },
     {
@@ -20906,7 +21754,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), _514)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), _519)",
       "answers": []
     },
     {
@@ -20916,7 +21764,2422 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), _515)",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), _520)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#Animal'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#Animal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#Animal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Animal'), C20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#Animal'), D20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#Animal'), E20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#Animal'), F20, G20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#Mammal'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#Mammal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#Mammal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Mammal'), H20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#Mammal'), I20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#Mammal'), J20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#Mammal'), K20, L20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), M20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), N20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), O20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), P20, Q20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#Resource'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#Resource'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), R20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), S20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), T20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), U20, V20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#Class'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#Class'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#Class'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Class'), W20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#Class'), X20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#Class'), Y20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#Class'), Z20, A21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), B21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), C21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), D21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), E21, F21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), G21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), H21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), I21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), J21, K21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#Dog'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#Dog'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#Dog'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Dog'), L21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#Dog'), M21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#Dog'), N21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#Dog'), O21, P21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#Cat'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#Cat'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#Cat'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Cat'), Q21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#Cat'), R21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#Cat'), S21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#Cat'), T21, U21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#Bird'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#Bird'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#Bird'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#Bird'), V21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#Bird'), W21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#Bird'), X21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#Bird'), Y21, Z21)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#rex'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#rex'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#rex'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#rex'), A22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#rex'), B22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#rex'), C22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#rex'), D22, E22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#fido'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#fido'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#fido'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#fido'), F22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#fido'), G22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#fido'), H22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#fido'), I22, J22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#felix'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#felix'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#felix'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#felix'), K22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#felix'), L22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#felix'), M22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#felix'), N22, O22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#tweety'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#tweety'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#tweety'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#tweety'), P22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#tweety'), Q22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#tweety'), R22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#tweety'), S22, T22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('https://example.org/zoo#nemo'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('https://example.org/zoo#nemo'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('https://example.org/zoo#nemo'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('https://example.org/zoo#nemo'), U22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('https://example.org/zoo#nemo'), V22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('https://example.org/zoo#nemo'), W22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('https://example.org/zoo#nemo'), X22, Y22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), Z22)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), A23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), B23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), C23, D23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#Class'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#Class'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#Class'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Class'), E23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#Class'), F23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#Class'), G23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#Class'), H23, I23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#Thing'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#Thing'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#Thing'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Thing'), J23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#Thing'), K23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#Thing'), L23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#Thing'), M23, N23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#Nothing'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#Nothing'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#Nothing'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#Nothing'), O23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#Nothing'), P23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#Nothing'), Q23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#Nothing'), R23, S23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), T23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), U23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), V23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), W23, X23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), Y23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), Z23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), A24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), B24, C24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#sameAs'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#sameAs'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#sameAs'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#sameAs'), D24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#sameAs'), E24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#sameAs'), F24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#sameAs'), G24, H24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#equivalentClass'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#equivalentClass'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#equivalentClass'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentClass'), I24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#equivalentClass'), J24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#equivalentClass'), K24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#equivalentClass'), L24, M24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#equivalentProperty'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#equivalentProperty'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), N24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), O24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), P24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), Q24, R24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#Literal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#Literal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), S24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), T24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), U24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), V24, W24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#label'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#label'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#label'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#label'), X24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#label'), Y24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#label'), Z24)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#label'), A25, B25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#comment'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#comment'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#comment'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#comment'), C25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#comment'), D25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#comment'), E25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#comment'), F25, G25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), H25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), I25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), J25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), K25, L25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), M25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), N25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), O25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), P25, Q25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#deprecated'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#deprecated'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#deprecated'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#deprecated'), R25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#deprecated'), S25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#deprecated'), T25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#deprecated'), U25, V25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#versionInfo'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#versionInfo'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#versionInfo'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#versionInfo'), W25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#versionInfo'), X25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#versionInfo'), Y25)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#versionInfo'), Z25, A26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#priorVersion'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#priorVersion'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#priorVersion'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#priorVersion'), B26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#priorVersion'), C26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#priorVersion'), D26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#priorVersion'), E26, F26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), G26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), H26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), I26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), J26, K26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2002/07/owl#incompatibleWith'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2002/07/owl#incompatibleWith'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), L26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), M26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), N26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), O26, P26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#integer'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#integer'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#integer'), Q26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#integer'), R26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#integer'), S26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#integer'), T26, U26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#long'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#long'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#long'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#long'), V26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#long'), W26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#long'), X26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#long'), Y26, Z26)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#int'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#int'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#int'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#int'), A27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#int'), B27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#int'), C27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#int'), D27, E27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#short'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#short'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#short'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#short'), F27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#short'), G27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#short'), H27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#short'), I27, J27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#byte'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#byte'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#byte'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#byte'), K27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#byte'), L27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#byte'), M27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#byte'), N27, O27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), P27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), Q27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), R27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), S27, T27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), U27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), V27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), W27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), X27, Y27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), Z27)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), A28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), B28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), C28, D28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), E28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), F28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), G28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), H28, I28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), J28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), K28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), L28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), M28, N28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), O28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), P28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), Q28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), R28, S28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), T28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), U28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), V28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), W28, X28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), Y28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), Z28)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), A29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), B29, C29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#decimal'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#decimal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#decimal'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#decimal'), D29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#decimal'), E29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#decimal'), F29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#decimal'), G29, H29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#float'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#float'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#float'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#float'), I29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#float'), J29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#float'), K29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#float'), L29, M29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#double'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#double'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#double'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#double'), N29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#double'), O29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#double'), P29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#double'), Q29, R29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#boolean'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#boolean'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#boolean'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#boolean'), S29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#boolean'), T29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#boolean'), U29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#boolean'), V29, W29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#string'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#string'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#string'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#string'), X29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#string'), Y29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#string'), Z29)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#string'), A30, B30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#normalizedString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#normalizedString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), C30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), D30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), E30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), F30, G30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#token'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#token'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#token'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#token'), H30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#token'), I30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#token'), J30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#token'), K30, L30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#language'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#language'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#language'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#language'), M30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#language'), N30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#language'), O30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#language'), P30, Q30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#Name'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#Name'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#Name'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#Name'), R30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#Name'), S30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#Name'), T30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#Name'), U30, V30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#NCName'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#NCName'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#NCName'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NCName'), W30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#NCName'), X30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#NCName'), Y30)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#NCName'), Z30, A31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), B31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), C31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), D31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), E31, F31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#anyURI'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#anyURI'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#anyURI'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#anyURI'), G31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#anyURI'), H31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#anyURI'), I31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#anyURI'), J31, K31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#date'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#date'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#date'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#date'), L31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#date'), M31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#date'), N31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#date'), O31, P31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#dateTime'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#dateTime'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#dateTime'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTime'), Q31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#dateTime'), R31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#dateTime'), S31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#dateTime'), T31, U31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), V31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), W31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), X31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), Y31, Z31)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#time'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#time'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#time'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#time'), A32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#time'), B32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#time'), C32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#time'), D32, E32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#hexBinary'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#hexBinary'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), F32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), G32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), H32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), I32, J32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/2001/XMLSchema#base64Binary'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/2001/XMLSchema#base64Binary'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), K32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), L32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), M32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), N32, O32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), P32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), Q32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), R32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), S32, T32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), U32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), V32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), W32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), X32, Y32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), Z32)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), A33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), B33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), C33, D33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ent_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), B20)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_exact(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_valid(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_datatype(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), E33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_boolean(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), F33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_text_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), G33)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rv_value(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), H33, I33)",
       "answers": []
     }
   ]

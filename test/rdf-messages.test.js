@@ -495,6 +495,48 @@ export const tests = {
     assert.match(cli(['--owl2rl', '--shacl-out', open, ontology, data]).stderr, /the SHACL shapes describe no triples/);
   },
 
+  'messages with every kind of literal are specialized, in steps that do not grow with the background'() {
+    const tmp = temporaryFolder('literals');
+    const P = 'PREFIX : <https://example.org/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n';
+    const infer = (background, message) => {
+      const schema = join(tmp, 'schema.ttl'), log = join(tmp, 'log.trig');
+      writeFileSync(schema, `${P}:age rdfs:domain :Person .\n${background}`);
+      writeFileSync(log, `VERSION "1.2-messages"\n${P}${message}`);
+      const ran = cli(['--owl2rl', '--stream-messages', '--stats', schema, log]);
+      assert.equal(ran.code, 0, ran.stderr);
+      return { out: ran.stdout, stats: JSON.parse(ran.stderr.trim()) };
+    };
+    // A literal of the background and one of the message may be equal, and an
+    // integer is a bare term: neither makes a property of a literal.
+    for (const [mine, yours] of [['7', '5'], ['7.5', '5.5'], ['7', '7.0'], ['7e0', '5e0'], ['true', 'false'], ['"a"@en', '"b"@en'],
+      ['"2030-01-01T10:00:00Z"^^xsd:dateTime', '"2030-01-01T11:00:00+01:00"^^xsd:dateTime'], ['7, "a", 1.5', '7, "b"']]) {
+      const { out, stats } = infer(`:a :v ${mine} .`, `:m :v ${yours} ; :age 5 .`);
+      assert.ok(stats.specialized, `${mine} and ${yours}`);
+      assert.match(out, /^:m a :Person \.$/m);
+    }
+    // A shape says integer, for canonical and other lexical forms.
+    const shapes = join(tmp, 'shapes.ttl'), log = join(tmp, 'ages.trig'), schema = join(tmp, 'ages.ttl');
+    writeFileSync(shapes, `PREFIX sh: <http://www.w3.org/ns/shacl#>\n${P}:S sh:closed true ; sh:property [ sh:path :age ; sh:datatype xsd:integer ] .`);
+    writeFileSync(schema, `${P}:age rdfs:domain :Person .\n:a :age 7 .`);
+    writeFileSync(log, `VERSION "1.2-messages"\n${P}:m :age 5 .\nMESSAGE\n:n :age "05"^^xsd:integer .\nMESSAGE\n:o :age "x" .`);
+    const shaped = cli(['--owl2rl', '--stream-messages', '--stats', '--shacl-in', shapes, schema, log]);
+    assert.equal(shaped.code, 0, shaped.stderr);
+    const seen = shaped.stderr.trim().split('\n').map((line) => JSON.parse(line));
+    assert.deepEqual(seen.map((line) => [line.specialized, line.conforms]), [[true, true], [true, true], [true, false]]);
+    // An equal value of the background still replaces the message's.
+    assert.match(infer(':a :v 7 .', ':m :v 7.0 .').out, /^:m :v 7 \.$/m);
+    const people = (name, n) => Array.from({ length: n }, (_, i) => `:${name}${i} :age ${i} ; :name "${name} ${i}" .`).join('\n');
+    const steps = (old, arriving) => {
+      const { stats } = infer(people('b', old), people('m', arriving));
+      assert.ok(stats.specialized);
+      return stats.inferences;
+    };
+    const [few, many] = [steps(10, 5), steps(120, 5)];
+    assert.ok(many < 1.5 * few, `${few} inferences over 10 people, ${many} over 120`);
+    const [short, long] = [steps(10, 15), steps(10, 60)];
+    assert.ok(long < 9 * short, `${short} inferences for 15 people in a message, ${long} for 60`);
+  },
+
   'trusted SHACL shapes plan the rules of point messages over a chain alignment'() {
     const tmp = temporaryFolder('plan');
     const file = (name, text) => { const path = join(tmp, name); writeFileSync(path, text); return path; };

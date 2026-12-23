@@ -3251,8 +3251,13 @@ clauses of the exported program.
 
 Node reads logs incrementally from files, standard input or HTTP(S).
 With an RDF profile, eyemind processes the background graph once and
-specializes the rules for each kind of message. It trusts the input
-shapes supplied with `--shacl-in`. Logical English and ODRL read each
+specializes the rules for each kind of message, so the work per message
+hardly depends on the size of the background. A message whose new facts
+could have any property, such as one that says two resources are
+`owl:sameAs`, runs all rules over the background instead, and so does
+every message with `--owl2rl` and `--qudt` together. The answers are the
+same; `--stats` shows `specialized` for each message. eyemind trusts the
+input shapes supplied with `--shacl-in`. Logical English and ODRL read each
 message together with the other inputs.
 
 ### 14.8 General

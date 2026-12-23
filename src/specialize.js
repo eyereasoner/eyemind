@@ -38,17 +38,40 @@ const DEPTH = 4;
 // or on a shape of messages that takes more search steps than STEPS.
 const LEAVES = 100000;
 const STEPS = 60000;
+// Remember the old facts of at most this many patterns.
+const PATTERNS = 10000;
 
 class Unsupported extends Error {}
 
 let fresh = 0;
 const variable = () => new Var(`G#${++fresh}`);
+// An integer is a bare term, so a variable in its place would also stand for
+// an IRI, and an equality of two integers for one of two properties: a
+// variable whose name starts with INT stands for integers only.
+const INT = '\u0001int#';
+export const integer = () => new Var(`${INT}${++fresh}`);
+const isInteger = (term) => typeof term === 'bigint' || (term instanceof Var && term.name.startsWith(INT));
+// Bindings that keep it so: of two variables the integer one stays, and
+// binding it to another kind of term is noted for unifyTyped to refuse.
+class TypedEnv extends Env {
+  bind(name, value) {
+    if (isInteger(name) && !isInteger(value)) {
+      if (value instanceof Var) return super.bind(value, name);
+      this.mistyped = true;
+    }
+    return super.bind(name, value);
+  }
+}
+function unifyTyped(left, right, env) {
+  env.mistyped = false;
+  return unify(left, right, env) && !env.mistyped;
+}
 const renamed = (term) => freshTerm(term, `p${++fresh}`);
 const isType = (term) => term instanceof Struct && term.name === 'iri' && term.args[0] === RDF_TYPE;
 // Type tests a pattern can decide once its argument is bound.
 const TYPE_TESTS = new Map([
-  ['is_atom/1', (t) => typeof t === 'string'], ['is_int/1', (t) => typeof t === 'bigint'],
-  ['is_float/1', (t) => typeof t === 'number'], ['is_number/1', (t) => typeof t === 'bigint' || typeof t === 'number' || t instanceof Struct],
+  ['is_atom/1', (t) => typeof t === 'string'], ['is_int/1', isInteger],
+  ['is_float/1', (t) => typeof t === 'number'], ['is_number/1', (t) => isInteger(t) || typeof t === 'number' || t instanceof Struct],
 ]);
 const old = (goal) => new Struct(`old_${goal.name}`, goal.args);
 
@@ -65,7 +88,7 @@ export function generalize(terms) {
       if (!(a instanceof Var) && !(a instanceof Struct) && typeof a === typeof b && a === b) return a;
       const pair = `${identity(a)}\u0001${identity(b)}`;
       let found = pairs.get(pair);
-      if (found === undefined) pairs.set(pair, found = variable());
+      if (found === undefined) pairs.set(pair, found = isInteger(a) && isInteger(b) ? integer() : variable());
       return found;
     };
     general = walk(general, term);
@@ -75,18 +98,27 @@ export function generalize(terms) {
 
 // Whether term is an instance of pattern.
 function instance(pattern, term) {
-  const env = new Env();
+  const env = new TypedEnv();
   const frozen = new Map();
-  for (const [name] of variables(term)) frozen.set(name, `\u0000${name}`);
+  // An integer variable is frozen to an integer no program has.
+  for (const [name] of variables(term)) frozen.set(name, name.startsWith(INT) ? -(10n ** 40n) - BigInt(frozen.size) : `\u0000${name}`);
   const freeze = (t) => t instanceof Var ? frozen.get(t.name) : t instanceof Struct ? new Struct(t.name, t.args.map(freeze)) : t;
-  return unify(renamed(pattern), freeze(term), env);
+  return unifyTyped(renamed(pattern), freeze(term), env);
+}
+
+// Whether a goal can be this fact, leaving no bindings.
+function agrees(goal, fact, env) {
+  const mark = env.mark();
+  const same = unifyTyped(goal, fact, env);
+  env.undo(mark);
+  return same;
 }
 
 // Whether two terms differ in a constant or functor near their roots, so
 // they cannot unify; false is no promise that they do.
 function clashes(a, b, env, depth = 2) {
   a = deref(a, env);
-  if (a instanceof Var || b instanceof Var) return false;
+  if (a instanceof Var || b instanceof Var) return (isInteger(a) && !(b instanceof Var) && !isInteger(b)) || (isInteger(b) && !(a instanceof Var) && !isInteger(a));
   if (!(a instanceof Struct) || !(b instanceof Struct)) return a !== b || typeof a !== typeof b;
   if (a.name !== b.name || a.args.length !== b.args.length) return true;
   return depth > 1 && a.args.some((arg, i) => clashes(arg, b.args[i], env, depth - 1));
@@ -97,7 +129,7 @@ function canonical(pattern) {
   const names = new Map();
   const walk = (t) => {
     if (t instanceof Var) {
-      if (!names.has(t.name)) names.set(t.name, new Var(`V${names.size}`));
+      if (!names.has(t.name)) names.set(t.name, new Var(`${isInteger(t) ? INT : ''}V${names.size}`));
       return names.get(t.name);
     }
     return t instanceof Struct ? new Struct(t.name, t.args.map(walk)) : t;
@@ -106,12 +138,12 @@ function canonical(pattern) {
 }
 
 // A term with its atoms and numbers made variables: the shape of a value.
-// A literal keeps its datatype.
-export const shape = (term) => term instanceof Var ? term : !(term instanceof Struct) ? variable()
+// A literal keeps its datatype, and an integer stays one.
+export const shape = (term) => term instanceof Var ? term : !(term instanceof Struct) ? (isInteger(term) ? integer() : variable())
   : term.name === 'datatype' && term.args.length === 1 ? term : new Struct(term.name, term.args.map(shape));
 // The functors of a term to a depth, and the known datatypes of its
 // literals: patterns with the same skeleton are generalized into one.
-const skeleton = (term, depth) => term instanceof Var || !depth ? '*' : !(term instanceof Struct) ? typeof term
+const skeleton = (term, depth) => isInteger(term) && depth ? 'bigint' : term instanceof Var || !depth ? '*' : !(term instanceof Struct) ? typeof term
   : term.name === 'datatype' && term.args.length === 1 ? (isGround(term) ? identity(term) : '*')
     : `${term.name}(${term.args.map((arg) => skeleton(arg, depth - 1)).join(',')})`;
 
@@ -138,6 +170,8 @@ export class Specializer {
     this.wanted = wanted;
     this.limits = limits;
     this.cache = new Map();
+    this.matched = new Map();
+    this.generalized = new WeakMap();
     this.reason = null;
     try {
       this.prepare(program);
@@ -197,6 +231,9 @@ export class Specializer {
         list.push(fact);
       }
     }
+    // The properties of the old facts, few however many facts there are.
+    this.properties = new Map([...this.quads].map((k) => [k, new Map()]));
+    for (const fact of facts) if (this.quads.has(key(fact))) this.properties.get(key(fact)).set(identity(fact.args[1]), fact.args[1]);
   }
 
   // The index keys of a term from least to most specific: its key, and for
@@ -214,16 +251,34 @@ export class Specializer {
     return keys;
   }
 
-  // The old facts a goal matches.
+  // The old facts a goal matches, or null for a goal with more than limit
+  // facts to try, unless its property is none of theirs, such as a literal.
   matches(goal, env, limit = Infinity) {
+    if (this.quads.has(key(goal))) {
+      const p = copyResolved(goal.args[1], env);
+      if ((!(p instanceof Var) || isInteger(p)) && ![...this.properties.get(key(goal)).values()].some((q) => unifyTyped(p, q, new TypedEnv()))) return [];
+    }
     const bucket = this.index.get(this.indexKeys(goal, env).at(-1)) ?? [];
     if (bucket.length > limit) return null;
-    return bucket.filter((fact) => {
-      const mark = env.mark();
-      const matches = unify(goal, fact, env);
-      env.undo(mark);
-      return matches;
-    });
+    if (bucket.length < 8) return bucket.filter((fact) => agrees(goal, fact, env));
+    // The old facts never change, and many variants, also of other shapes of
+    // messages, ask for those of the same pattern.
+    const resolved = copyResolved(goal, env);
+    const id = canonical(resolved);
+    let found = this.matched.get(id);
+    if (found === undefined) {
+      if (this.matched.size >= PATTERNS) this.matched.clear();
+      const free = new TypedEnv();
+      this.matched.set(id, found = bucket.filter((fact) => agrees(resolved, fact, free)));
+    }
+    return found;
+  }
+
+  // What these old facts, as matches found them, have in common.
+  common(facts) {
+    let general = this.generalized.get(facts);
+    if (general === undefined) this.generalized.set(facts, general = generalize(facts));
+    return renamed(general);
   }
 
   // Declare the patterns every arriving fact is expected to be an instance
@@ -312,13 +367,13 @@ export class Specializer {
       if (pattern.args.some((arg, i) => clashes(args[i], arg, env))) continue;
       const copy = renamed(pattern);
       const mark = env.mark();
-      if (unify(goal, copy, env)) found.push(copy);
+      if (unifyTyped(goal, copy, env)) found.push(copy);
       env.undo(mark);
     }
     return found;
   }
 
-  mayBeNew(goal, env = new Env()) {
+  mayBeNew(goal, env = new TypedEnv()) {
     return this.newPatterns(goal, env).length > 0;
   }
 
@@ -340,7 +395,7 @@ export class Specializer {
     const sources = [];
     const needed = new Map();
     const need = (goal) => {
-      for (const fact of this.matches(goal, new Env())) needed.set(identity(fact), fact);
+      for (const fact of this.matches(goal, new TypedEnv())) needed.set(identity(fact), fact);
     };
     for (const [heads, body, newIndex] of this.relevant(variants)) {
       const goals = body.map(([goal, mode]) => {
@@ -366,7 +421,7 @@ export class Specializer {
         }
         // An old conclusion is not new: say so when the old facts it
         // could be are few enough to copy.
-        const could = this.matches(head, new Env(), MANY);
+        const could = this.matches(head, new TypedEnv(), MANY);
         if (could !== null && could.length) {
           need(head);
           sources.push(new Source('forward', head, [...ordered, new Struct('not', [old(head)])]));
@@ -407,11 +462,11 @@ export class Specializer {
       wanted.push({ goal: copy, open, heads: heads && heads.map((head) => freshTerm(head, suffix, names)),
         premises: premises && premises.map((premise) => freshTerm(premise, suffix, names)), positions });
     };
-    const env = new Env();
+    const env = new TypedEnv();
     const serves = (head, own, { goal, open, heads, premises, positions }) => {
       const mark = env.mark();
       try {
-        if (!unify(head, goal, env)) return false;
+        if (!unifyTyped(head, goal, env)) return false;
         if (heads === null) return true;
         // Every firing whose conclusion is read here has such a premise when
         // the premise, as the firing binds it, is an instance of the read one.
@@ -498,15 +553,15 @@ export class Specializer {
     const resolved = copyResolved(goal, env);
     if (!(resolved instanceof Struct)) return true;
     const goalKey = key(resolved);
-    if (TYPE_TESTS.has(goalKey)) return resolved.args[0] instanceof Var || TYPE_TESTS.get(goalKey)(resolved.args[0]);
+    if (TYPE_TESTS.has(goalKey)) return (resolved.args[0] instanceof Var && !isInteger(resolved.args[0])) || TYPE_TESTS.get(goalKey)(resolved.args[0]);
     if (goalKey === 'and/2') return resolved.args.every((arg) => this.holds(arg, depth, env));
-    if (goalKey === 'or/2') return resolved.args.some((arg) => this.holds(arg, depth, new Env()));
+    if (goalKey === 'or/2') return resolved.args.some((arg) => this.holds(arg, depth, new TypedEnv()));
     // Facts that cannot be new are the old ones: one of them must match, and
     // when only one does, the goal is that fact.
     if (this.data.has(goalKey) && !this.mayBeNew(resolved)) {
-      const facts = this.matches(resolved, new Env(), MANY);
+      const facts = this.matches(resolved, new TypedEnv(), MANY);
       if (facts === null) return true;
-      if (facts.length === 1) unify(resolved, facts[0], env);
+      if (facts.length === 1) unifyTyped(resolved, facts[0], env);
       return facts.length > 0;
     }
     if (!this.backwardKeys.has(goalKey)) return true;
@@ -516,15 +571,14 @@ export class Specializer {
       const names = new Map();
       const suffix = `h${++fresh}`;
       const head = freshTerm(clause.head, suffix, names);
-      const local = new Env();
-      if (!unify(resolved, head, local)) continue;
+      const local = new TypedEnv();
+      if (!unifyTyped(resolved, head, local)) continue;
       if (depth && !clause.body.every((item) => this.holds(freshTerm(item, suffix, names), depth - 1, local))) continue;
       if (++count > 1) return true;
       // Every answer is an instance of the one clause head that applies.
       only = copyResolved(head, local);
     }
-    if (only !== null) unify(resolved, only, env);
-    return count > 0;
+    return count > 0 && (only === null || unifyTyped(resolved, only, env));
   }
 
   // Whether a goal that is no premise reads facts that can be new: a data
@@ -591,24 +645,81 @@ export class Specializer {
     // A goal that is no premise but reads new facts makes a variant new.
     const reading = body.some((goal) => !this.data.has(key(goal)) && this.readsNew(goal));
     const modes = new Array(body.length).fill(null);
-    const env = new Env();
+    const env = new TypedEnv();
     let leaves = 0;
     const leaf = (count) => {
       if (!count && !reading) return;
       const mark = env.mark();
       try {
         for (const [i, goal] of body.entries()) if (modes[i] === null && !this.holds(goal, DEPTH, env)) return;
+        if (byProperty(count) || byKind(count)) return;
         // An old premise kept before later premises bound it reads only the
         // old facts it still matches, and none ends the variant.
         for (const [i, goal] of body.entries()) {
           if (modes[i] !== 'old') continue;
           const facts = this.matches(goal, env, MANY);
-          if (facts !== null && (!facts.length || !unify(goal, generalize(facts), env))) return;
+          if (facts !== null && (!facts.length || !unifyTyped(goal, this.common(facts), env))) return;
         }
         settled(count);
       } finally {
         env.undo(mark);
       }
+    };
+    // A conclusion that copies the property of an old premise, as replacing a
+    // literal by an equal one does, could have any property: a variant for
+    // each property of the old facts that premise matches keeps it specific.
+    // The same holds for the class of a type.
+    const byProperty = (count) => {
+      const keyedAt = (goal, at) => goal instanceof Struct && this.quads.has(key(goal)) && (at === 1 || isType(copyResolved(goal.args[1], env)))
+        ? [...variables(copyResolved(goal.args[at], env)).keys()] : [];
+      for (const at of [1, 2]) {
+        const open = new Set(heads.flatMap((head) => keyedAt(head, at)));
+        if (!open.size) continue;
+        const i = body.findIndex((goal, k) => modes[k] === 'old' && keyedAt(goal, at).some((name) => open.has(name)));
+        if (i < 0) continue;
+        const goal = body[i];
+        const found = new Map(this.matches(goal, env).map((fact) => [identity(fact.args[at]), fact.args[at]]));
+        if (found.size > UNFOLD) continue;
+        for (const term of found.values()) {
+          const mark = env.mark();
+          if (unifyTyped(goal.args[at], term, env)) leaf(count);
+          env.undo(mark);
+        }
+        return true;
+      }
+      return false;
+    };
+    // Likewise a conclusion about any value of an old premise, such as a
+    // literal of the background: a variant for each kind of value, so that
+    // an integer is never taken for the equal of a string.
+    const byKind = (count) => {
+      const loose = new Set();
+      for (const head of heads) {
+        if (!(head instanceof Struct) || !this.quads.has(key(head))) continue;
+        for (const at of [0, 2]) {
+          const value = deref(head.args[at], env);
+          if (value instanceof Var && !isInteger(value)) loose.add(value.name);
+        }
+      }
+      if (!loose.size) return false;
+      for (const [i, goal] of body.entries()) {
+        if (modes[i] !== 'old' || this.quads.has(key(goal))) continue;
+        const at = goal.args.findIndex((arg) => loose.has(deref(arg, env).name));
+        if (at < 0) continue;
+        const kinds = new Map();
+        for (const fact of this.matches(goal, env)) {
+          const kind = skeleton(fact.args[at], 4);
+          kinds.set(kind, kinds.has(kind) ? generalize([kinds.get(kind), fact.args[at]]) : fact.args[at]);
+        }
+        if (kinds.size > UNFOLD) return false;
+        for (const value of kinds.values()) {
+          const mark = env.mark();
+          if (unifyTyped(goal.args[at], value, env)) leaf(count);
+          env.undo(mark);
+        }
+        return true;
+      }
+      return false;
     };
     const settled = () => {
       const resolved = body.map((goal) => copyResolved(goal, env));
@@ -663,7 +774,7 @@ export class Specializer {
       const goal = body[i];
       for (const pattern of patterns) {
         const mark = env.mark();
-        if (unify(goal, pattern, env)) {
+        if (unifyTyped(goal, pattern, env)) {
           modes[i] = 'new';
           visit(rest, count + 1);
         }
@@ -674,7 +785,7 @@ export class Specializer {
         if (unfold) {
           for (const fact of facts) {
             const mark = env.mark();
-            if (unify(goal, fact, env)) {
+            if (unifyTyped(goal, fact, env)) {
               modes[i] = 'fact';
               if (++leaves > LEAVES) throw new Unsupported(`rule ${rule.id} has too many specialized instances`);
               visit(rest, count);
@@ -685,7 +796,7 @@ export class Specializer {
           // What all the old facts it matches share, such as the same
           // subject and object, still binds the premise.
           const mark = env.mark();
-          if (facts !== null) unify(goal, generalize(facts), env);
+          if (facts !== null) unifyTyped(goal, this.common(facts), env);
           modes[i] = 'old';
           visit(rest, count);
           env.undo(mark);

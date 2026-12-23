@@ -197,29 +197,28 @@ implied_by(ent_value(T, ent_other(Space, K)), [rv_value(T, Space, V), ent_value_
 implied_by(ent_value_key(Space, V, K), [rv_binary_type(Space), or([eq(V, 0), unify(K, 0)], [ne(V, 0), unify(K, V)])]);
 implied_by(ent_value_key(temporal(_, _), V, K), [srl_decimal_value(V, D), srl_decimal_normal(D, K)]);
 implied_by(ent_value_key(Space, V, V), rv_identity_space(Space));
+// Values of one space with different keys differ, but NaN differs from none.
+implied_by(ent_apart(ent_number(V), ent_number(W)), not_identical(V, W));
+implied_by(ent_apart(ent_boolean(V), ent_boolean(W)), not_identical(V, W));
+implied_by(ent_apart(ent_text(V), ent_text(W)), not_identical(V, W));
+implied_by(ent_apart(ent_other(Space, V), ent_other(Space, W)), [not_identical(V, W), ent_comparable(Space, V), ent_comparable(Space, W)]);
+implied_by(ent_comparable(Space, V), [rv_binary_type(Space), eq(V, V)]);
+implied_by(ent_comparable(Space, _), rv_identity_space(Space));
+fact(ent_comparable(temporal(_, _), _));
 // Almost all literals have different values (dt-diff), so that is concluded
 // only where a rule can use it: for literals that are the same, for one that
 // a resource is the same as, and for the values of a functional property.
-// One pair of the input's literals stands for the others, since what follows
-// about owl:differentFrom itself needs a triple with it. Only literals with
-// a key are tried: two of those soon differ, whatever the others are.
-implies([ent_base(_, _, T, G), ent_value(T, K)], ent_stated(T, G));
-implies([ent_graph(G), once([ent_stated(A, G), ent_stated(B, G), rv_different(A, B)])], t(A, o('differentFrom'), B));
-implies([t(A, o('sameAs'), B), ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
-implies([t(X, o('sameAs'), A), ent_resource(X), ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
-implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), ent_literal(V, G), t(Y, P, W), ent_literal(W, G), rv_different(V, W)], t(V, o('differentFrom'), W));
+// What the other pairs would add is that owl:differentFrom is a property.
+// Only literals of the input are tried for that: once takes the first pair,
+// and a proof can establish the order of the input's facts in any program.
+implies([ent_base(_, _, T, G), ent_value(T, K)], ent_stated(K, G));
+implies([ent_graph(G), once([ent_stated(K, G), ent_stated(L, G), ent_apart(K, L)])], t(o('differentFrom'), r('type'), r('Property')));
+implies([t(A, o('sameAs'), B), ent_keyed(K, A, G), ent_keyed(L, B, G), ent_apart(K, L)], t(A, o('differentFrom'), B));
+implies([t(X, o('sameAs'), A), ent_resource(X), ent_keyed(K, A, G), ent_keyed(L, B, G), ent_apart(K, L)], t(A, o('differentFrom'), B));
+implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), ent_keyed(K, V, G), t(Y, P, W), ent_keyed(L, W, G), ent_apart(K, L)], t(V, o('differentFrom'), W));
 `;
 
-// A message has few literals: comparing each pair takes fewer steps than
-// making keys, and its rules are specialized to the datatypes of the pair.
-const PAIRED_LITERALS = String.raw`
-implies([ent_literal(A, G), ent_literal(B, G), not_identical(A, B), rv_same(A, B)], t(A, o('sameAs'), B));
-implies([ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
-`;
-
-const rulesWith = (literals) => COMMON + RDFS + OWL + ADDITIONS + literals + QUALIFIED;
-export const owl2rlRules = rulesWith(KEYED_LITERALS);
-export const owl2rlMessageRules = rulesWith(PAIRED_LITERALS);
+export const owl2rlRules = COMMON + RDFS + OWL + ADDITIONS + KEYED_LITERALS + QUALIFIED;
 
 // The OWL terms that constrain or define something and that no rule above
 // reads, since the profile leaves them out: properties, and the empty
