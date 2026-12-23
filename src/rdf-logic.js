@@ -3,7 +3,7 @@
 import { loadSources, loadText } from './lang.js';
 import { rdfFactTerms, rdfFacts } from './rdf.js';
 import { Lettering, write } from './writer.js';
-import { owl2rlRules } from './owl2rl.js';
+import { owl2rlMessageRules, owl2rlRules } from './owl2rl.js';
 import { skosRules } from './skos.js';
 import { qudtRules, qudtUnits } from './qudt.js';
 import { compileShacl } from './shacl.js';
@@ -53,7 +53,7 @@ export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null
       : library.length ? `\n${libraryText(new Set(library))}\n` : '') +
     own.map((n) => NODE_FUNCTIONS[n] + '\n').join('') +
     (execution ? `implied_by(srl_execution(${JSON.stringify(execution.now)}, ${JSON.stringify(execution.seed)}), 'true');\n` : '') +
-    (selected.has('owl2rl') ? owl2rlRules : '') +
+    (selected.has('owl2rl') ? (stream ? owl2rlMessageRules : owl2rlRules) : '') +
     (selected.has('skos') ? skosRules : '') +
     (selected.has('qudt') ? qudtRules(stableRuleIds ? [] : quads) : '') +
     shacl + (rules ? 'query(sh_rule_out(K, S, P, O));\nquery(sh_rule_failure(K));\n' : evaluate ? "query(sh_evaluation(R));\n" : odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted)) +

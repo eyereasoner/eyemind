@@ -165,7 +165,7 @@ implies([t(A, r('type'), o('AllDisjointProperties')), t(A, o('members'), L), ent
   [t(X, o('propertyDisjointWith'), Y), t(Y, o('propertyDisjointWith'), X)]);
 implies([t(P, o('propertyDisjointWith'), Q), t(X, P, V), t(Y, Q, V)], t(X, o('differentFrom'), Y));
 implies([t(P, o('propertyDisjointWith'), Q), t(X, P, V), t(X, Q, W)], t(V, o('differentFrom'), W));
-implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), t(Y, P, W), t(V, o('differentFrom'), W)], t(X, o('differentFrom'), Y));
+implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), t(V, o('differentFrom'), W), t(Y, P, W)], t(X, o('differentFrom'), Y));
 // The datatype map (dt-type1): every supported datatype, and rdfs:Literal.
 implies([ent_graph(G), rv_supported(D)], t(D, r('type'), s('Datatype')));
 implies(ent_graph(G), t(s('Literal'), r('type'), s('Datatype')));
@@ -177,14 +177,49 @@ implies([ent_literal(T, G), rv_datatype(T, D), rv_valid(T)], t(T, r('type'), D))
 implies([ent_literal(T, G), rv_supported(D), rv_member(T, D)], t(T, r('type'), D));
 // dt-not-type
 contradiction([ent_literal(T, G), rdf(T, r('type'), D, G), rv_supported(D), not(rv_member(T, D))]);
-implies([ent_literal(A, G), ent_literal(B, G), not_identical(A, B), rv_same(A, B)], t(A, o('sameAs'), B));
-implies([ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
+`;
+
+const QUALIFIED = String.raw`
 // Qualified datatype restrictions use value-space membership as well.
 implies([t(C, o('maxQualifiedCardinality'), N), ent_cardinality(N, K), t(C, o('onProperty'), P), t(C, o('onDataRange'), D),
   t(X, r('type'), C), t(X, P, V), rv_member(V, D)], ent_qualified(C, K, X, P, V, G));
 `;
 
-export const owl2rlRules = COMMON + RDFS + OWL + ADDITIONS;
+const KEYED_LITERALS = String.raw`
+// Literals with the same value (dt-eq) meet through a key: identical terms
+// for equal values. So their number of pairs does not matter.
+implies([rdf(_, _, T, G), ent_value(T, K)], ent_keyed(K, T, G));
+implies([ent_keyed(K, A, G), ent_keyed(K, B, G), not_identical(A, B)], t(A, o('sameAs'), B));
+implied_by(ent_value(T, ent_number(N)), [rv_exact(T), srl_num(T, _, V), srl_decimal_value(V, D), srl_decimal_normal(D, N)]);
+implied_by(ent_value(T, ent_boolean(V)), rv_boolean(T, V));
+implied_by(ent_value(T, ent_text(V)), rv_text_value(T, V));
+implied_by(ent_value(T, ent_other(Space, K)), [rv_value(T, Space, V), ent_value_key(Space, V, K)]);
+implied_by(ent_value_key(Space, V, K), [rv_binary_type(Space), or([eq(V, 0), unify(K, 0)], [ne(V, 0), unify(K, V)])]);
+implied_by(ent_value_key(temporal(_, _), V, K), [srl_decimal_value(V, D), srl_decimal_normal(D, K)]);
+implied_by(ent_value_key(Space, V, V), rv_identity_space(Space));
+// Almost all literals have different values (dt-diff), so that is concluded
+// only where a rule can use it: for literals that are the same, for one that
+// a resource is the same as, and for the values of a functional property.
+// One pair of the input's literals stands for the others, since what follows
+// about owl:differentFrom itself needs a triple with it. Only literals with
+// a key are tried: two of those soon differ, whatever the others are.
+implies([ent_base(_, _, T, G), ent_value(T, K)], ent_stated(T, G));
+implies([ent_graph(G), once([ent_stated(A, G), ent_stated(B, G), rv_different(A, B)])], t(A, o('differentFrom'), B));
+implies([t(A, o('sameAs'), B), ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
+implies([t(X, o('sameAs'), A), ent_resource(X), ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
+implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), ent_literal(V, G), t(Y, P, W), ent_literal(W, G), rv_different(V, W)], t(V, o('differentFrom'), W));
+`;
+
+// A message has few literals: comparing each pair takes fewer steps than
+// making keys, and its rules are specialized to the datatypes of the pair.
+const PAIRED_LITERALS = String.raw`
+implies([ent_literal(A, G), ent_literal(B, G), not_identical(A, B), rv_same(A, B)], t(A, o('sameAs'), B));
+implies([ent_literal(A, G), ent_literal(B, G), rv_different(A, B)], t(A, o('differentFrom'), B));
+`;
+
+const rulesWith = (literals) => COMMON + RDFS + OWL + ADDITIONS + literals + QUALIFIED;
+export const owl2rlRules = rulesWith(KEYED_LITERALS);
+export const owl2rlMessageRules = rulesWith(PAIRED_LITERALS);
 
 // The OWL terms that constrain or define something and that no rule above
 // reads, since the profile leaves them out: properties, and the empty

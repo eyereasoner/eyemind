@@ -53,6 +53,8 @@ implied_by(rv_temporal(literal(L, datatype(rvXsd + 'dateTimeStamp')), 'dateTime'
 implied_by(rv_temporal(literal(L, datatype(rvXsd + 'time')), 'time', K, N), rv_time(L, K, N));
 implied_by(rv_order(A, B, O), [rv_temporal(A, T, K, X), rv_temporal(B, T, K, Y), srl_decimal_value(X, A0), srl_decimal_value(Y, B0), srl_value_compare(A0, B0, O)]);
 implied_by(rv_member(T, iri(rvXsd + 'dateTime')), [rv_datatype(T, iri(rvXsd + 'dateTimeStamp')), rv_valid(T)]);
+// A dateTime with a timezone is a value of dateTimeStamp too.
+implied_by(rv_member(T, iri(rvXsd + 'dateTimeStamp')), [rv_datatype(T, iri(rvXsd + 'dateTime')), rv_temporal(T, _, 'utc', _)]);
 `;
 
 // The SPARQL definitions the value rules use; a profile may add more.

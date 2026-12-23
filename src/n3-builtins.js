@@ -166,9 +166,14 @@ implied_by(n3_list_view(skolem(_, _, _), 'described'), 'true')
 implied_by(n3_list_view(_, 'as_is'), 'true')
 implied_by(n3_as_list_('as_is', T, T), 'true')
 implied_by(n3_as_list_('described', T, L), once(or(n3_described(T, [], L), unify(L, T))))
-// Seen holds the nodes already read, so a cycle is no list.
+// Seen holds nodes already read (n3_seen), so a cycle is no list.
 implied_by(n3_described(iri('${RDF}nil'), _, []), 'true')
-implied_by(n3_described(T, Seen, [X, ...R]), [not(n3_member(T, Seen)), rdf(T, iri('${RDF}first'), Y), n3_as_list(Y, X), rdf(T, iri('${RDF}rest'), N), n3_described(N, [T, ...Seen], R)])`,
+implied_by(n3_described(T, Seen, [X, ...R]), [not(n3_member(T, Seen)), rdf(T, iri('${RDF}first'), Y), n3_as_list(Y, X), rdf(T, iri('${RDF}rest'), N), n3_seen(T, Seen, S), n3_described(N, S, R)])
+// A path of cells first comes back to its start or to a cell that is the
+// rest of two others, so it only remembers those.
+implied_by(n3_seen(T, [], [T]), 'true')
+implied_by(n3_seen(T, [C, ...Cs], S), once(or([n3_shared(T), unify(S, [T, C, ...Cs])], unify(S, [C, ...Cs]))))
+implied_by(n3_shared(T), [rdf(A, iri('${RDF}rest'), T), rdf(B, iri('${RDF}rest'), T), not_identical(A, B)])`,
   },
   n3_includes: {
     needs: ['n3_member'],

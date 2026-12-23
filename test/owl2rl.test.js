@@ -90,6 +90,23 @@ export const tests = {
       :j a xsd:decimal, xsd:byte. :k a xsd:NCName, xsd:Name, xsd:string. :l a rdf:XMLLiteral.`);
   },
 
+  'OWL 2 RL datatypes: one moment as dateTime and dateTimeStamp is no contradiction'() {
+    const out = conclusions(`:x owl:sameAs "2020-01-01T10:00:00Z"^^xsd:dateTime. :y owl:sameAs "2020-01-01T11:00:00.0+01:00"^^xsd:dateTimeStamp.`);
+    includes(out, ':x owl:sameAs :y; a xsd:dateTime, xsd:dateTimeStamp.');
+    // Without a timezone it is no dateTimeStamp.
+    contradiction(':x a xsd:dateTimeStamp; owl:sameAs "2020-01-01T10:00:00"^^xsd:dateTime.');
+  },
+
+  'OWL 2 RL datatypes: the work grows with the literals, not with their pairs'() {
+    const inferences = (n) => run(loadInputs([[PREFIX + Array.from({ length: n }, (_, i) => `:s${i} :age ${i}; :name "name ${i}".`).join('\n'), 'input.ttl']], null, { owl2rl: true }).program).stats.inferences;
+    const [small, large] = [inferences(15), inferences(60)];
+    assert.ok(large < 6 * small, `${small} inferences for 15 subjects, ${large} for 60`);
+    // Different literals still conclude what they did: a functional value, and owl:differentFrom as a property.
+    const out = conclusions(':age a owl:FunctionalProperty. :x :age 1. :y :age 2. :z :age 1.0.');
+    includes(out, ':x owl:differentFrom :y. :y owl:differentFrom :z. owl:differentFrom a rdf:Property.');
+    assert.ok(!new Set(out.map(key)).has(key(parseRdf(PREFIX + ':x owl:differentFrom :z.').quads[0])));
+  },
+
   'OWL 2 RL datatypes: ill-typed values are contradictions, including 64-bit bounds and float ranges'() {
     for (const [type, lexical] of [['long', '9223372036854775808'], ['unsignedLong', '18446744073709551616'], ['float', '1.0E+40'],
       ['float', '1.0E-50'], ['double', '1.0E+310'], ['double', '1.0E-330'], ['token', ' abc 123 '], ['NCName', 'ex:tag'],
