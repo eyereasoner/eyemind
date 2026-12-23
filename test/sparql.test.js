@@ -320,6 +320,13 @@ export const tests = {
       'SELECT ?s ?n { ?s :v ?v { SELECT ?s (COUNT(?w) AS ?n) { ?s :v ?w } GROUP BY ?s } }',
       'SELECT ?o { :s1 :p+ ?o }',
       'SELECT ?s { ?s :p* :s20 }',
+      // A pattern linked to a value goes before one that is not.
+      'SELECT ?s { ?s :p ?o . ?y :v ?w . ?y :p ?s }',
+      'SELECT ?s { ?s :p ?o MINUS { ?x :v ?v . ?x :p ?s } }',
+      'SELECT ?s { ?s :p ?o MINUS { ?s :v ?v FILTER(?v > 50) } }',
+      'SELECT ?s { ?s :p ?o MINUS { ?x :v ?v . ?x :p ?s OPTIONAL { ?x :z ?z } } }',
+      'SELECT ?s ?v { ?s :p ?o OPTIONAL { ?x :v ?v . ?x :p ?s } }',
+      'SELECT ?s { ?s :p ?o FILTER NOT EXISTS { ?x :v ?v . ?x :p ?s } }',
     ]) {
       const [small, large] = [inferences(query, 40), inferences(query, 160)];
       assert.ok(large < 6 * small, `${query}: ${small} steps for 40 subjects, ${large} for 160`);
@@ -343,6 +350,17 @@ export const tests = {
     assert.deepEqual(answer('SELECT ?s ?v { ?s :q ?q { SELECT ?v { ?x :p ?v } } }').length, 6);
     // An unbound value of the subquery is compatible with every other.
     assert.deepEqual(answer('SELECT ?s ?q { ?s :p 1 { SELECT ?q { ?x :p ?v OPTIONAL { ?x :q ?q } } } }'), ['<http://example/a>\t', '<http://example/a>\t"x"', '<http://example/a>\t"y"@en']);
+  },
+
+  'patterns joined in another order keep SELECT *, and MINUS keeps its filters to itself'() {
+    const data = `${P}:a :p :b ; :v 1 . :b :p :c ; :v 2 . :c :p :a ; :v 3 .`;
+    const compiled = loadSparql(`${P}SELECT * { ?s :p ?o . ?x :v ?w . FILTER(?w > 1) ?o :p ?x }`, { data: parseRdf(data, { format: 'turtle', scope: 'data' }).quads });
+    assert.deepEqual(sparqlResult(compiled.query, run(compiled.nativeProgram)).names, ['s', 'o', 'x', 'w']);
+    assert.equal(answer('SELECT * { ?s :p ?o . ?x :v ?w . FILTER(?w > 1) ?o :p ?x }', { data }).length, 2);
+    // ?v has no value inside MINUS, so its filter is an error and removes nothing.
+    assert.equal(answer('SELECT ?s { ?s :v ?v MINUS { ?s :p ?o FILTER(?v > 1) } }', { data }).length, 3);
+    assert.equal(answer('SELECT ?s { ?s :v ?v MINUS { ?s :v ?v FILTER(?v > 1) } }', { data }).length, 1);
+    assert.equal(answer('SELECT ?s { ?s :v ?v MINUS { ?s :p ?o { ?o :p ?z FILTER(BOUND(?v)) } } }', { data }).length, 3);
   },
 
   'ORDER BY keeps rows with NaN, after the other numbers'() {

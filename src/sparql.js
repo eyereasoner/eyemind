@@ -579,24 +579,27 @@ class QueryCompiler extends RuleCompiler {
   }
 
   // A group graph pattern, evaluated on its own and joined with the
-  // bindings ctx.shared holds. Returns its goals and its bindings.
-  group(group, ctx) {
+  // bindings ctx.shared holds. Returns its goals and its bindings. Only its
+  // own triple patterns take the values of given.seeds.
+  group(group, given) {
+    const ctx = { ...given, seeds: null };
     const local = new Map();
     const goals = [];
     const filters = [];
+    const patterns = [];
     const monotone = () => ({ ...ctx, shared: new Map([...ctx.shared, ...local]), seeShared: false });
     for (const [index, element] of group.elements.entries()) {
       switch (element.type) {
         case 'triple':
-          this.triple(element.triple, local, ctx, goals);
-          break;
         case 'path':
-          if (plainPath(element.triple.p)) {
-            for (const t of this.path(element.triple.s, element.triple.p, element.triple.o)) this.triple(t, local, ctx, goals);
-          } else this.pathPattern(element.triple, local, ctx, goals);
+          patterns.push(...(element.type === 'triple' ? [element.triple]
+            : plainPath(element.triple.p) ? this.path(element.triple.s, element.triple.p, element.triple.o) : [{ ...element.triple, closure: true }]));
+          // Filters apply to the whole group, so patterns go on after them.
+          if (!['triple', 'path', 'filter'].includes(group.elements[index + 1]?.type)) this.patterns(patterns.splice(0), local, given, goals);
           break;
         case 'filter':
           filters.push(element.expr);
+          if (!['triple', 'path', 'filter'].includes(group.elements[index + 1]?.type)) this.patterns(patterns.splice(0), local, given, goals);
           break;
         case 'bind':
           if (local.has(element.variable)) throw new SparqlError(`BIND(... AS ?${element.variable}): ?${element.variable} is already in scope`);
@@ -667,7 +670,7 @@ class QueryCompiler extends RuleCompiler {
   // A variable of a triple pattern: certainly bound after it.
   bindVar(v, local, ctx, post) {
     const known = local.get(v);
-    const outer = known ? null : ctx.shared.get(v) ?? ctx.constants.get(v);
+    const outer = known ? null : ctx.shared.get(v) ?? ctx.constants.get(v) ?? ctx.seeds?.get(v);
     const e = known ?? outer;
     if (e?.state === 'certain') {
       if (!known) local.set(v, entry(e.name, 'certain', true));
@@ -684,6 +687,29 @@ class QueryCompiler extends RuleCompiler {
     if (x.type === 'var') return this.bindVar(x.value, local, ctx, post);
     if (x.type === 'triple') return `triple(${[x.s, x.p, x.o].map((part) => this.patternTerm(part, local, ctx, post)).join(', ')})`;
     return this.terms.term(x);
+  }
+
+  // Triple patterns joined in the order written, except that one which names
+  // a variable with a value goes before those that name none: it is looked
+  // up by that value, where the others would range over all their triples.
+  patterns(triples, local, ctx, goals) {
+    const written = new Set();
+    for (const t of triples) for (const x of [t.s, t.p, t.o]) termVariables(x, written);
+    const introduced = [...written].filter((v) => !local.has(v));
+    const bound = (v) => (local.get(v) ?? ctx.shared.get(v) ?? ctx.constants.get(v) ?? ctx.seeds?.get(v))?.state === 'certain';
+    const rest = [...triples];
+    while (rest.length) {
+      const linked = rest.findIndex((t) => [...[t.s, t.p, t.o].reduce((found, x) => termVariables(x, found), new Set())].some(bound));
+      const [t] = rest.splice(Math.max(0, linked), 1);
+      if (t.closure) this.pathPattern(t, local, ctx, goals);
+      else this.triple(t, local, ctx, goals);
+    }
+    // SELECT * names the variables in the order written.
+    for (const v of introduced) {
+      const e = local.get(v);
+      local.delete(v);
+      if (e) local.set(v, e);
+    }
   }
 
   triple(t, local, ctx, goals) {
@@ -935,11 +961,11 @@ class QueryCompiler extends RuleCompiler {
   }
 
   minus(element, local, ctx, goals) {
-    // Triple patterns alone may take the certainly bound values they share:
-    // a solution of them with those values is a compatible one.
-    const plain = element.group.elements.every((e) => e.type === 'triple' || e.type === 'path');
-    const constants = new Map(plain ? [...local].filter(([, e]) => e.state === 'certain') : []);
-    const child = this.group(element.group, { shared: new Map(), constants, graph: ctx.graph, seeShared: false });
+    // Its triple patterns take the certainly bound values they share: only
+    // solutions with those values are compatible. The rest of the group does
+    // not see them, since a FILTER in MINUS has no access to outer variables.
+    const seeds = new Map([...local].filter(([, e]) => e.state === 'certain'));
+    const child = this.group(element.group, { shared: new Map(), constants: new Map(), seeds, graph: ctx.graph, seeShared: false });
     const shared = [...child.local.keys()].filter((v) => local.has(v));
     if (!shared.length) return;
     const body = [...child.goals, ...shared.filter((v) => local.get(v).name !== child.local.get(v).name)
@@ -1110,6 +1136,13 @@ function expressionVariables(expr, out = new Set()) {
 
 // A path of IRIs, sequences and inverses only: triple patterns.
 const plainPath = (path) => path.type !== 'path' || (['inverse', 'sequence'].includes(path.kind) && (path.kind === 'inverse' ? plainPath(path.path) : path.parts.every(plainPath)));
+
+// The variables of a term of a triple pattern, inside triple terms too.
+function termVariables(x, found) {
+  if (x.type === 'var') found.add(x.value);
+  else if (x.type === 'triple') for (const part of [x.s, x.p, x.o]) termVariables(part, found);
+  return found;
+}
 
 function collectBlanks(t, blank) {
   if (t.type === 'blank') blank(t.value);
