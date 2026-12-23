@@ -22,7 +22,10 @@
 //   VALUES                        srl_member over the rows, UNDEF as 'undef'
 //   GRAPH ?g { P }                ?g a named graph, sparql_graph(G), and P in it
 //   EXISTS { P }                  once(or([sparql_N(Bound...), true], false))
-//   ?s :p+ ?o                     sparql_path_N(G, S, O), by forward closure rules
+//   ?s :p+ ?o                     sparql_path_N(G, S, O), by forward closure rules,
+//                                 from or to an IRI only its own steps
+//   { SELECT ... }                sparql_subquery_N_row(I, X, ...), its rows found
+//                                 once by rules of their own
 //   GROUP BY ?k                   findall_sorted of keys and arguments, grouped
 //   ORDER BY, OFFSET, LIMIT       sparql_sort and sparql_slice over the rows
 //   DESCRIBE ?x                   sparql_triple(X, P, O) for each described X
@@ -87,7 +90,10 @@ implied_by(sparql_item_order([K1, _], [K2, _], Ds, O), sparql_keys_order(K1, K2,
 fact(sparql_keys_order([], [], [], '='))
 implied_by(sparql_keys_order([A, ...As], [B, ...Bs], [D, ...Ds], O), [sparql_order(A, B, O1), sparql_direction(D, O1, O2), or([identical(O2, '='), sparql_keys_order(As, Bs, Ds, O)], [not_identical(O2, '='), unify(O, O2)])])
 fact(sparql_direction('asc', O, O), sparql_direction('desc', '<', '>'), sparql_direction('desc', '=', '='), sparql_direction('desc', '>', '<'))
-implied_by(sparql_order(A, B, O), once(or([identical(A, 'undef'), identical(B, 'undef'), unify(O, '=')], or([identical(A, 'undef'), unify(O, '<')], or([identical(B, 'undef'), unify(O, '>')], srl_rank_order(A, B, O))))))
+implied_by(sparql_order(A, B, O), once(or([identical(A, 'undef'), identical(B, 'undef'), unify(O, '=')], or([identical(A, 'undef'), unify(O, '<')], or([identical(B, 'undef'), unify(O, '>')], [srl_rank_order(A, B, R), sparql_total(R, A, B, O)])))))
+// NaN is unordered with every number: it comes after the others.
+implied_by(sparql_total(R, _, _, R), not_identical(R, 'unordered'))
+implied_by(sparql_total('unordered', A, B, O), [srl_order(A, A, X), srl_order(B, B, Y), compare(O, X, Y)])
 fact(sparql_rows([], []))
 implied_by(sparql_rows([[_, R], ...T], [R, ...Rs]), sparql_rows(T, Rs))
 // sparql_slice(L, Offset, Limit, S): Limit items after the first Offset; all
@@ -99,10 +105,24 @@ implied_by(sparql_drop(N, [_, ...T], R), [gt(N, 0), is(M, sub(N, 1)), sparql_dro
 fact(sparql_take('none', L, L), sparql_take(0, _, []))
 implied_by(sparql_take(N, [], []), [is_int(N), gt(N, 0)])
 implied_by(sparql_take(N, [X, ...T], [X, ...R]), [is_int(N), gt(N, 0), is(M, sub(N, 1)), sparql_take(M, T, R)])
-// sparql_groups(Solutions, Groups): solutions [Key, Arguments] grouped by
-// key, in order of first appearance; without GROUP BY, one group, even of
-// no solutions.
-implied_by(sparql_groups(Ss, Gs), [findall(K, srl_member([K, _], Ss), Ks), srl_distinct(Ks, Ds), findall([K, Vs], [srl_member(K, Ds), findall(V, srl_member([K, V], Ss), Vs)], Gs)])
+// sparql_unique(L, Seen, D): the distinct terms of L, which is sorted in the
+// standard order; Seen holds those before L that the order calls equal to the
+// last one, since 0.0 and -0.0 are equal there and yet not identical.
+fact(sparql_unique([], _, []))
+implied_by(sparql_unique([X, ...T], Seen, D), or([srl_seen(X, Seen), sparql_unique(T, Seen, D)], [not(srl_seen(X, Seen)), unify(D, [X, ...D1]), sparql_equals(X, Seen, S), sparql_unique(T, S, D1)]))
+fact(sparql_equals(X, [], [X]))
+implied_by(sparql_equals(X, [Y, ...T], S), [compare(O, X, Y), or([identical(O, '='), unify(S, [X, Y, ...T])], [not_identical(O, '='), unify(S, [X])])])
+// sparql_groups(Solutions, Groups): solutions [Key, Arguments], sorted in the
+// standard order, grouped by key, in order of first appearance; without
+// GROUP BY, one group, even of no solutions. The solutions whose keys the
+// order calls equal are taken together, and then grouped by identical keys.
+fact(sparql_groups([], []))
+implied_by(sparql_groups([[K, V], ...T], Gs), [sparql_run(T, K, Same, Rest), sparql_key_groups([[K, V], ...Same], G1), sparql_groups(Rest, G2), sparql_append(G1, G2, Gs)])
+fact(sparql_run([], _, [], []))
+implied_by(sparql_run([[K2, V], ...T], K, Same, Rest), [compare(O, K, K2), or([identical(O, '='), unify(Same, [[K2, V], ...S1]), sparql_run(T, K, S1, Rest)], [not_identical(O, '='), unify(Same, []), unify(Rest, [[K2, V], ...T])])])
+fact(sparql_append([], L, L))
+implied_by(sparql_append([X, ...T], L, [X, ...R]), sparql_append(T, L, R))
+implied_by(sparql_key_groups(Ss, Gs), [findall(K, srl_member([K, _], Ss), Ks), srl_distinct(Ks, Ds), findall([K, Vs], [srl_member(K, Ds), findall(V, srl_member([K, V], Ss), Vs)], Gs)])
 implied_by(sparql_group(Ss, [[[], Vs]]), findall(V, srl_member([_, V], Ss), Vs))
 // The bound values of a column, and whether all of them are.
 fact(sparql_bound([], []))
@@ -110,6 +130,9 @@ implied_by(sparql_bound([V, ...Vs], Bs), or([identical(V, 'undef'), sparql_bound
 implied_by(sparql_all_bound(Vs), not(srl_member('undef', Vs)))
 // GROUP_CONCAT: the strings of the values joined by a separator.
 implied_by(sparql_concat(Vs, Sep, literal(T, datatype('${XSD}string'))), [sparql_strings(Vs, Ss), sparql_join_atoms(Ss, Sep, T)])
+// sparql_row(Rows, N, I, Row): Row is the I-th of Rows, counted from N.
+fact(sparql_row([R, ..._], N, N, R))
+implied_by(sparql_row([_, ...T], N, I, R), [is(M, add(N, 1)), sparql_row(T, M, I, R)])
 fact(sparql_strings([], []))
 implied_by(sparql_strings([V, ...Vs], [S, ...Ss]), [srl_str(V, literal(S, _)), sparql_strings(Vs, Ss)])
 fact(sparql_join_atoms([], _, ''), sparql_join_atoms([S], _, S))
@@ -129,6 +152,7 @@ export function compileSparql(text, options) {
 function compileQuery(query, { filename = '<input>', data = [], load = null, service = null, context = null, facts = true, namedGraphs = [], blankScope } = {}) {
   const compiler = new QueryCompiler(query.baseIRI);
   compiler.blankScope = blankScope;
+  compiler.standalone = true;
   compiler.service = service;
   const dataset = !facts ? [] : query.dataset.length ? datasetOf(query.dataset, data, load) : data;
   // The values a SELECT query's one column takes over the dataset, which
@@ -276,6 +300,8 @@ class QueryCompiler extends RuleCompiler {
     // and the head of its triples.
     this.premise = [];
     this.tripleHead = null;
+    // Whether the query is a whole program, not part of a larger one.
+    this.standalone = false;
   }
 
   helper(args, goals) {
@@ -356,11 +382,18 @@ class QueryCompiler extends RuleCompiler {
       collected.push(goal(rows, next));
       rows = next;
     };
+    // Rows that the ordered values are part of are distinct with them, while
+    // they are still sorted in the standard order.
+    const unique = query.distinct && orderBy.every(({ expr }) => expr.type === 'var' && seen.has(expr.name));
+    if (unique) {
+      this.need('srl_distinct');
+      step((from, to) => `sparql_unique(${from}, [], ${to})`);
+    }
     if (keys.length) {
       this.need('srl_aggregates');
       step((from, to) => `sparql_sort(${from}, [${orderBy.map((o) => (o.descending ? "'desc'" : "'asc'")).join(', ')}], ${to})`);
     }
-    if (query.distinct) {
+    if (query.distinct && !unique) {
       this.need('srl_distinct');
       step((from, to) => `srl_distinct(${from}, ${to})`);
     }
@@ -399,11 +432,11 @@ class QueryCompiler extends RuleCompiler {
     const rows = this.fresh('Group');
     const level = [`srl_member([[${names.join(', ')}], ${rows}], ${groups})`];
     keys.forEach((k, i) => {
-      if (k.variable) local.set(k.variable, entry(names[i], 'maybe', false));
+      if (k.variable) local.set(k.variable, entry(names[i], where.local.get(k.variable)?.state ?? 'maybe', false));
     });
     aggregates.forEach((a, i) => {
       const column = this.fresh('Values'), value = this.fresh('Aggregate');
-      level.push(`srl_column(${rows}, ${i + 1}, ${column})`, `once(or(${branch(this.aggregate(a, column, value))}, unify(${value}, 'undef')))`);
+      level.push(`srl_column(${rows}, ${i + 1}, ${column})`, `once(or(${branch(this.aggregate(a, column, value, i === 0))}, unify(${value}, 'undef')))`);
       local.set(`@_agg${i + 1}`, entry(value, 'maybe', false));
     });
     return { local, goals: level };
@@ -412,8 +445,8 @@ class QueryCompiler extends RuleCompiler {
   // An aggregate over a group's column of argument values, 'undef' for an
   // unbound argument or an error: COUNT counts the bound ones, SUM, AVG and
   // GROUP_CONCAT are errors with an unbound one, and MIN, MAX and SAMPLE
-  // take the bound ones.
-  aggregate(a, column, value) {
+  // take the bound ones. The first aggregate's column is still sorted.
+  aggregate(a, column, value, sorted) {
     if (a.name === 'FOLD') return this.fold(a, column, value);
     const goals = [];
     let values = column;
@@ -425,7 +458,7 @@ class QueryCompiler extends RuleCompiler {
     if (a.name === 'COUNT' || ['MIN', 'MAX', 'SAMPLE'].includes(a.name)) {
       if (a.argument !== '*') next((from, to) => `sparql_bound(${from}, ${to})`);
     } else goals.push(`sparql_all_bound(${column})`);
-    if (a.distinct) next((from, to) => `srl_distinct(${from}, ${to})`);
+    if (a.distinct) next((from, to) => sorted ? `sparql_unique(${from}, [], ${to})` : `srl_distinct(${from}, ${to})`);
     this.need('srl_aggregates');
     switch (a.name) {
       case 'COUNT':
@@ -576,6 +609,12 @@ class QueryCompiler extends RuleCompiler {
           this.unfold(element, local, goals, this.view(local, ctx, false));
           break;
         case 'group': {
+          // A subquery in braces of its own is joined as a subquery.
+          const [only, ...others] = element.group.elements;
+          if (only?.type === 'subselect' && !others.length) {
+            this.subquery(only.query, local, ctx, goals);
+            break;
+          }
           const child = this.group(element.group, monotone());
           goals.push(...child.goals);
           this.absorb(child.local, local, goals);
@@ -716,10 +755,10 @@ class QueryCompiler extends RuleCompiler {
         return side(inverse);
       }
       case 'oneOrMore':
-        return [`${this.closure(path.path, true)}(${g}, ${s}, ${o})`];
+        return [`${this.closure(path.path, true, s, o)}(${g}, ${s}, ${o})`];
       case 'zeroOrMore':
       case 'zeroOrOne': {
-        const name = this.closure(path.path, path.kind === 'zeroOrMore');
+        const name = this.closure(path.path, path.kind === 'zeroOrMore', s, o);
         return [`or(${branch(this.zeroPath(s, o, g, sBound, oBound))}, ${branch([`${name}(${g}, ${s}, ${o})`, `not_identical(${s}, ${o})`])})`];
       }
       default:
@@ -739,16 +778,19 @@ class QueryCompiler extends RuleCompiler {
   }
 
   // The predicate of a path's distinct steps, sparql_path_N(G, X, Y), or
-  // with closed, of one step or more.
-  closure(path, closed) {
+  // with closed, of one step or more. When s or o is an IRI, only the steps
+  // from s, or else to o, are followed, not those between all nodes.
+  closure(path, closed, s, o) {
     this.closures ??= new Map();
-    const key = `${closed}${JSON.stringify(path)}`;
+    const from = closed && s.startsWith('iri(') ? s : null, to = closed && !from && o.startsWith('iri(') ? o : null;
+    const key = JSON.stringify([closed, from, to, path]);
     if (this.closures.has(key)) return this.closures.get(key);
     const name = `${this.prefix}_path_${this.closures.size + 1}`;
     this.closures.set(key, name);
-    const [g, x, y, z] = ['G', 'X', 'Y', 'Z'].map((v) => this.fresh(v));
+    const [g, x, y, z] = [this.fresh('G'), from ?? this.fresh('X'), to ?? this.fresh('Y'), this.fresh('Z')];
     this.helpers.push(`implies(${conj(this.pathGoals(path, x, y, g, false, false))}, ${name}(${g}, ${x}, ${y}))`);
-    if (closed) this.helpers.push(`implies(${conj([`${name}(${g}, ${x}, ${y})`, ...this.pathGoals(path, y, z, g, false, false)])}, ${name}(${g}, ${x}, ${z}))`);
+    if (to) this.helpers.push(`implies(${conj([`${name}(${g}, ${x}, ${y})`, ...this.pathGoals(path, z, x, g, false, false)])}, ${name}(${g}, ${z}, ${y}))`);
+    else if (closed) this.helpers.push(`implies(${conj([`${name}(${g}, ${x}, ${y})`, ...this.pathGoals(path, y, z, g, false, false)])}, ${name}(${g}, ${x}, ${z}))`);
     return name;
   }
 
@@ -823,11 +865,24 @@ class QueryCompiler extends RuleCompiler {
     if (query.form !== 'select') throw new SparqlError('a subquery is a SELECT query');
     const select = this.select({ ...query, dataset: [] }, { shared: new Map(), constants: new Map(this.prebound), graph: ctx.graph, seeShared: false });
     this.need('srl_member');
-    const names = select.names.map((v) => this.fresh(v));
-    goals.push(...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`);
+    const states = select.names.map((v) => select.bindings.get(v)?.state ?? 'maybe');
+    let names;
+    if (this.standalone && !ctx.graph.variable) {
+      // Rules of its own find the rows once, not again for each solution of
+      // the patterns before it, and state each, with its number since rows
+      // can repeat: a value bound on both sides then selects them by index.
+      const name = `${this.prefix}_subquery_${++this.count}`, number = this.fresh('N');
+      const columns = select.names.map((v) => this.fresh(v));
+      this.helpers.push(`implies(${conj(select.goals)}, ${name}(${select.rows}))`,
+        `implies([${name}(${select.rows}), sparql_row(${select.rows}, 1, ${number}, [${columns.join(', ')}])], ${name}_row(${[number, ...columns].join(', ')}))`);
+      names = select.names.map((v, k) => (states[k] === 'certain' && local.get(v)?.state === 'certain' ? local.get(v).name : this.fresh(v)));
+      goals.push(`${name}_row(${[this.fresh('N'), ...names].join(', ')})`);
+    } else {
+      names = select.names.map((v) => this.fresh(v));
+      goals.push(...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`);
+    }
     select.names.forEach((v, k) => {
-      const state = select.bindings.get(v)?.state ?? 'maybe';
-      this.joinColumn(v, names[k], state, local, goals);
+      if (local.get(v)?.name !== names[k]) this.joinColumn(v, names[k], states[k], local, goals);
     });
   }
 

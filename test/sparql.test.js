@@ -303,6 +303,61 @@ export const tests = {
     assert.match(cli(['--to', 'tsv', join(dir, 'data.ttl')]).stderr, /--to tsv writes the answer of a SPARQL query/);
   },
 
+  'the work of grouping, distinct rows, subqueries and paths from an IRI grows with the data'() {
+    const inferences = (query, n) => {
+      const data = Array.from({ length: n }, (_, i) => `<http://example/s${i}> <http://example/p> <http://example/s${i + 1}> ; <http://example/v> ${i} .`).join('\n');
+      const compiled = loadSparql(P + query, { data: parseRdf(data, { format: 'turtle', scope: 'data' }).quads });
+      const { stats, answers } = run(compiled.nativeProgram);
+      assert.equal(answers.length, 1);
+      return stats.inferences + stats.derived;
+    };
+    for (const query of [
+      'SELECT DISTINCT ?s { ?s :v ?v }',
+      'SELECT DISTINCT ?v { ?s :v ?v } ORDER BY DESC(?v)',
+      'SELECT (COUNT(DISTINCT ?s) AS ?n) { ?s :v ?v }',
+      'SELECT ?s (COUNT(?v) AS ?n) { ?s :v ?v } GROUP BY ?s',
+      'SELECT ?s ?m { ?s :v ?v { SELECT (MAX(?w) AS ?m) { ?x :v ?w } } }',
+      'SELECT ?s ?n { ?s :v ?v { SELECT ?s (COUNT(?w) AS ?n) { ?s :v ?w } GROUP BY ?s } }',
+      'SELECT ?o { :s1 :p+ ?o }',
+      'SELECT ?s { ?s :p* :s20 }',
+    ]) {
+      const [small, large] = [inferences(query, 40), inferences(query, 160)];
+      assert.ok(large < 6 * small, `${query}: ${small} steps for 40 subjects, ${large} for 160`);
+    }
+  },
+
+  'a path from or to an IRI follows cycles, and starts at a term the graph does not have'() {
+    const data = `${P}:a :p :b . :b :p :c . :c :p :a . :x :p :a . :c :q :d .`;
+    const iris = (...names) => names.map((name) => `<http://example/${name}>`);
+    assert.deepEqual(answer('SELECT ?o { :a :p+ ?o }', { data }), iris('a', 'b', 'c'));
+    assert.deepEqual(answer('SELECT ?s { ?s :p+ :a }', { data }), iris('a', 'b', 'c', 'x'));
+    assert.deepEqual(answer('SELECT ?o { :x (:p|:q)* ?o }', { data }), iris('a', 'b', 'c', 'd', 'x'));
+    assert.deepEqual(answer('SELECT ?o { :nowhere :p* ?o }', { data }), iris('nowhere'));
+    // Both ends, and a path used from two starts and between all nodes.
+    assert.equal(answer('SELECT ?s { ?s :p+ :a . :x :p+ ?s . ?s :p+ ?s }', { data }).length, 3);
+  },
+
+  'a subquery joins its repeated and unbound rows, and is found once'() {
+    assert.deepEqual(answer('SELECT ?s ?n { ?s :p ?v { SELECT ?v (COUNT(?x) AS ?n) { ?x :p ?v } GROUP BY ?v } }'),
+      ['<http://example/a>\t1', '<http://example/b>\t2', '<http://example/c>\t2']);
+    assert.deepEqual(answer('SELECT ?s ?v { ?s :q ?q { SELECT ?v { ?x :p ?v } } }').length, 6);
+    // An unbound value of the subquery is compatible with every other.
+    assert.deepEqual(answer('SELECT ?s ?q { ?s :p 1 { SELECT ?q { ?x :p ?v OPTIONAL { ?x :q ?q } } } }'), ['<http://example/a>\t', '<http://example/a>\t"x"', '<http://example/a>\t"y"@en']);
+  },
+
+  'ORDER BY keeps rows with NaN, after the other numbers'() {
+    const data = `${P}PREFIX x: <http://www.w3.org/2001/XMLSchema#>\n:a :v 3 . :b :v "NaN"^^x:double . :c :v 1 . :d :v "INF"^^x:double .`;
+    const values = (order) => answer(`SELECT ?s { ?s :v ?v } ORDER BY ${order}`, { data, ordered: true }).map((row) => row.at(-2)).join('');
+    assert.equal(values('?v'), 'cadb');
+    assert.equal(values('DESC(?v)'), 'bdac');
+  },
+
+  'DISTINCT and GROUP BY keep 0.0 and -0.0 apart'() {
+    const data = `${P}:a :v 0.0e0 . :b :v -0.0e0 . :c :v 0.0e0 . :d :v -0.0e0 .`;
+    assert.equal(answer('SELECT DISTINCT ?v { ?s :v ?v }', { data }).length, 2);
+    assert.deepEqual(answer('SELECT (COUNT(*) AS ?n) { ?s :v ?v } GROUP BY ?v', { data }), ['2', '2']);
+  },
+
   'SPARQL CDT lists and maps: functions, comparison, FOLD and UNFOLD, with checked proofs'() {
     const C = 'PREFIX cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/>\n';
     const list = '"[1, \'two\', <http://example/a>, null, [3, {4: 5}]]"^^cdt:List';
