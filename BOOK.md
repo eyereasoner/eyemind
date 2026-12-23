@@ -3311,7 +3311,9 @@ With `--json`, the checking modes write a JSON object with these fields:
 `answers`, the canonical texts of the claims, including unverified claims
 when `valid` is false; `halted`, whether the claims contain `'false'`; and
 `failures`, a list of `{detail, subject?}` objects, where `subject` is the
-canonical text of the term concerned. Variables keep the names that the
+canonical text of the term concerned. When the program can derive a
+contradiction and a valid proof contains none, a `note` says that the check
+does not show whether there is one: only a run of the program does. Variables keep the names that the
 proof document gives them. With `--to ls-jsonld` instead, the same fields form a
 JSON-LD check report of type `CheckReport`, with its EARL `outcome`.
 

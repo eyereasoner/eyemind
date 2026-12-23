@@ -2,6 +2,8 @@
 // command line, and assertions.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from '../src/cli.js';
@@ -12,6 +14,14 @@ import { DEFAULT_GRAPH } from '../src/rdf.js';
 
 export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 export { assert };
+
+// A new folder for a test's files, removed when the process ends.
+const folders = [];
+export function temporaryFolder(name) {
+  if (!folders.length) process.once('exit', () => { for (const folder of folders) rmSync(folder, { recursive: true, force: true }); });
+  folders.push(mkdtempSync(join(tmpdir(), `eyemind-${name}-`)));
+  return folders.at(-1);
+}
 
 export function program(source) {
   return loadText(source, '<program>', nodeIO);

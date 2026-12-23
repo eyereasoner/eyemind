@@ -2238,6 +2238,10 @@ For a successful check of a proof without claims, the comment MUST
 state that there are no required answers
 ([Section 11.1](#111-what-a-checked-proof-establishes)).
 
+If the check succeeds for a non-halted proof and the program has a
+clause that concludes `'false'`, a comment MUST state that the check does
+not show whether the program derives a contradiction.
+
 Comments MAY
 explain the checks of Sections [11.2](#112-original-questions)–[11.6](#116-nothing-unused),
 but MUST NOT assert guarantees beyond those of the verdict. The wording of
@@ -3574,6 +3578,7 @@ the result defined in [Section 12](#12-check-reports).
 | `claims`, `steps` | How many claims and steps the proof has |
 | `answers` | An array of the canonical texts of the claims, in proof order |
 | `halted` | Whether the claims contain `'false'`, a boolean |
+| `note` | Only when the check succeeds for a non-halted proof of a program with a clause that concludes `'false'`: the string `This check does not show whether the program derives a contradiction.` |
 | `failures` | An array of objects, each with a `detail` string and, when a term is concerned, its canonical text as `subject` |
 
 The outcome is a term of the W3C Evaluation and Report Language, as in

@@ -29,6 +29,29 @@ conformance('a check report is written as JSON with --json', [
   ]),
 ])
 
+conformance('a check without a contradiction notes that the program can derive one', [
+  spec('LS-SPEC.12, README.json-check-reports'),
+  args('--json --check-proof proof.js program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "p", "args": [1]}]}',
+    ']}',
+  ]),
+  file('proof.js', []),
+  stdout_json([
+    "{",
+    "  \"valid\": true,",
+    "  \"claims\": 0,",
+    "  \"steps\": 0,",
+    "  \"answers\": [],",
+    "  \"halted\": false,",
+    "  \"note\": \"This check does not show whether the program derives a contradiction.\",",
+    "  \"failures\": []",
+    "}",
+  ]),
+])
+
 conformance('an invalid proof exits with 2 and prints its report', [
   spec('LS-SPEC.12, README.command-line'),
   args('--to eyemind --check-proof proof.js program.jsonld'),

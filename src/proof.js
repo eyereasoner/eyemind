@@ -198,6 +198,8 @@ function stepIdOf(steps, spellings, goal) {
   return index.get(variant(goal)) ?? stepId;
 }
 
+const CONTRADICTION_NOTE = 'This check does not show whether the program derives a contradiction.';
+
 function check(program, claims, steps, certificate, goals, fail, spellings, name) {
   const usedSteps = new Set();
   const stepOf = (goal) => {
@@ -217,12 +219,15 @@ function check(program, claims, steps, certificate, goals, fail, spellings, name
   for (const [callKey, call] of certificate.callTerms) {
     if (!used.tables.has(callKey)) fail.add(`the check does not use the call table of ${text(call)}`, call);
   }
+  const valid = !fail.items.length, halted = claims.includes('false');
   return {
-    valid: !fail.items.length,
+    valid,
     claims: claims.length,
     steps: steps.size,
     answers: claims.map((claim) => name(claim)),
-    halted: claims.includes('false'),
+    halted,
+    // Nobody should read "checked" as "consistent" (LS-SPEC 11.1).
+    ...(valid && !halted && program.forward.some((clause) => clause.heads.includes('false')) ? { note: CONTRADICTION_NOTE } : {}),
     failures: fail.items.map(([detail, term]) => (term === null ? { detail } : { detail, subject: fail.name(term) })),
     // Terms behind the records, for the term report.
     failureTerms: fail.items.map(([, term]) => term),
@@ -328,6 +333,7 @@ export function checkReport(report) {
       '// Replay: every required firing replays from no bindings; primitives, controls and',
       '// Skolem witnesses are checked at the bindings where they run.',
       '// Evidence: every recorded step, call table and listing is used by the check.');
+    if (report.note) lines.push(`// ${report.note}`);
   } else {
     lines.push('// Proof check (LS-SPEC 11): failed; no claim is certified by this report.');
   }

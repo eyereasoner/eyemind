@@ -1,12 +1,12 @@
 // Proofs and check reports as Logic Script: a LS in JSON-LD proof holds its LS proof
 // exactly, checks as that proof does, and no text inside it can change the
 // shape of a statement.
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from '../src/index.js';
+import { documentTerms } from '../src/ls-jsonld-proofs.js';
 import { readManifest, sourceFiles } from '../tools/corpus.js';
-import { ROOT, assert, cli } from './helpers.js';
+import { ROOT, assert, cli, temporaryFolder } from './helpers.js';
 
 const CONTEXT = 'https://eyereasoner.github.io/eyemind/logic-script.jsonld';
 
@@ -35,7 +35,7 @@ export const tests = {
   },
 
   'a LS in JSON-LD proof checks as its LS proof does, in every input language'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-ls-jsonld-proofs-'));
+    const tmp = temporaryFolder('ls-jsonld-proofs');
     for (const name of ['socrates', 'socrates-n3', 'socrates-pl', 'socrates-en-le', 'staffing-rq']) {
       const files = exampleFiles(name);
       const proof = cli(['--proof', '--to', 'ls-jsonld', ...files]);
@@ -48,8 +48,26 @@ export const tests = {
     }
   },
 
+  'a check report notes that a program can derive a contradiction, unless the proof has it or fails'() {
+    const files = ['examples/integrity.jsonld', 'examples/data/integrity.jsonld'], note = 'This check does not show whether the program derives a contradiction.';
+    const path = join(temporaryFolder('check-note'), 'empty.js');
+    writeFileSync(path, '');
+    const report = (args) => { const ran = cli(args); return [ran.code, ran.stdout]; };
+    const [code, saved] = report(['--check-proof', path, '--to', 'ls-jsonld', ...files]);
+    assert.deepEqual([code, JSON.parse(saved).note], [0, note]);
+    const [, plain] = report(['--check-proof', path, ...files]);
+    assert.ok(plain.includes(`// ${note}\n`));
+    assert.equal(documentTerms(saved), plain);
+    // A halted proof has the contradiction, a failed one certifies nothing, and Socrates has no such rule.
+    writeFileSync(path, 'made_up(1)\n');
+    for (const [args, expected] of [[['-c', ...files], 65], [['--check-proof', path, ...files], 2], [['-c', 'examples/socrates.jsonld'], 0]]) {
+      const [status, text] = report(['--json', ...args]);
+      assert.deepEqual([status, JSON.parse(text).note], [expected, undefined]);
+    }
+  },
+
   'a LS in JSON-LD proof cannot change the shape of a statement, and a malformed one fails its check'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-ls-jsonld-forged-'));
+    const tmp = temporaryFolder('ls-jsonld-forged');
     const good = proofToLsJson(readFileSync(join(ROOT, 'test', 'programs', 'socrates-proof.js'), 'utf8'));
     const forge = (change) => {
       const forged = structuredClone(good);

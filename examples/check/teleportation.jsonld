@@ -20,5 +20,6 @@
     "teleported('plus', 3, ['false', 'true'])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

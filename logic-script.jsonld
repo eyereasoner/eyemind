@@ -180,6 +180,7 @@
           "@container": "@list"
         },
         "halted": "ls:halted",
+        "note": "ls:note",
         "failures": {
           "@id": "ls:failures",
           "@container": "@list"

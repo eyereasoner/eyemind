@@ -161,7 +161,8 @@ export function documentTerms(source) {
     if (!Array.isArray(entries)) throw new EyemindError('a check report needs an array of failures');
     const failures = strings(entries.map((failure) => failure?.detail), 'failure details').map((detail) => ({ detail }));
     for (const answer of answers) readTerm(answer);
-    return checkReport({ valid: document.valid === true, halted: document.halted === true, answers, failures });
+    return checkReport({ valid: document.valid === true, halted: document.halted === true, answers, failures,
+      note: strings([document.note ?? ''], 'its note')[0].replace(/\s+/g, ' ') });
   }
   const nodes = Array.isArray(document) ? document : document?.['@graph'];
   if (!Array.isArray(nodes)) throw new EyemindError('expected a JSON-LD proof, check report or the conclusions eyemind writes');

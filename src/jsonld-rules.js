@@ -109,6 +109,7 @@ export const LS_JSONLD_CONTEXT = {
         steps: 'ls:steps',
         answers: { '@id': 'ls:answers', '@container': '@list' },
         halted: 'ls:halted',
+        note: 'ls:note',
         failures: { '@id': 'ls:failures', '@container': '@list' },
         detail: 'ls:detail',
         subject: 'ls:subject',

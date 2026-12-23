@@ -92,5 +92,6 @@
     "rdf(iri('https://example.org/research-portal#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#canHappen'), iri('https://example.org/research-portal#r1'))"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }
