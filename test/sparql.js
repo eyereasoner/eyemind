@@ -362,16 +362,3 @@ function sameRows(actual, expected) {
   };
   return match(0);
 }
-
-// Score every case: { counts, failures }.
-export function scoreSparql(options = {}) {
-  const counts = { passed: 0, unsupported: 0, failed: 0 };
-  const failures = [], unsupported = [];
-  for (const c of sparqlCases(options)) {
-    const { status, message } = scoreSparqlCase(c);
-    counts[status]++;
-    if (status === 'failed') failures.push({ id: c.id, message });
-    if (status === 'unsupported') unsupported.push({ id: c.id, message });
-  }
-  return { counts, failures, unsupported };
-}

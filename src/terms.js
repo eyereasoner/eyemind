@@ -38,13 +38,19 @@ export class Var {
   }
 }
 
+const UNKNOWN = -1, GROUND = -2;
+// The most subterms a search remembers in order to mark them.
+const MARKED = 1 << 22;
+
 export class Struct {
   constructor(name, args) {
     this.name = name;
     this.args = args;
     // The number the TermIds numbering gave this term, which never changes.
+    // Without one, GROUND says the term is known to hold no variable. Either
+    // way it need not be searched for one again: only UNKNOWN terms are.
     this.numbering = null;
-    this.number = -1;
+    this.number = UNKNOWN;
   }
 
   *[Symbol.iterator]() {
@@ -230,15 +236,27 @@ export function deref(term, env) {
 }
 
 function occurs(name, term, env) {
+  if (term.number !== UNKNOWN) return false;
   const pending = [term];
+  // The compounds met, until a variable shows that the term is not ground.
+  let met = [];
   while (pending.length) {
-    const item = deref(pending.pop(), env);
+    let item = pending.pop();
     if (item instanceof Var) {
-      if (item.name === name) return true;
-    } else if (item instanceof Struct) {
-      for (const arg of item.args) pending.push(arg);
+      met = null;
+      item = deref(item, env);
+      if (item instanceof Var) {
+        if (item.name === name) return true;
+        continue;
+      }
+    }
+    if (item instanceof Struct && item.number === UNKNOWN) {
+      if (met !== null && met.push(item) > MARKED) met = null;
+      const args = item.args;
+      for (let i = 0; i < args.length; i++) pending.push(args[i]);
     }
   }
+  if (met !== null) for (const item of met) item.number = GROUND;
   return false;
 }
 
@@ -456,18 +474,23 @@ export function isGroundButAnonymous(term, env) {
 
 export function isGround(term, env = null) {
   const pending = [term];
-  let seen = null;
+  let seen = null, bound = false;
   while (pending.length) {
     let item = pending.pop();
-    if (env !== null) item = deref(item, env);
-    if (item instanceof Var) return false;
-    if (item instanceof Struct) {
+    if (item instanceof Var) {
+      if (env === null) return false;
+      item = deref(item, env);
+      if (item instanceof Var) return false;
+      bound = true;
+    }
+    if (item instanceof Struct && item.number === UNKNOWN) {
       if (seen === null) seen = new Set();
       if (seen.has(item)) continue;
       seen.add(item);
       for (const arg of item.args) pending.push(arg);
     }
   }
+  if (!bound && seen !== null) for (const item of seen) item.number = GROUND;
   return true;
 }
 

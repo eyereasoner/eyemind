@@ -1,5 +1,5 @@
 import { EyemindError, Struct, Var, readTerm, run, write } from '../src/index.js';
-import { Env, TermIds, compareTerms, copyResolved, deref, identity, indexKey, match, unify } from '../src/terms.js';
+import { Env, TermIds, compareTerms, copyResolved, deref, identity, indexKey, isGround, match, unify } from '../src/terms.js';
 import { assert, program, proven, throwsMatching } from './helpers.js';
 
 const order = (left, right) => run(program(''), { goal: `compare(O, ${left}, ${right})` }).bindings[0].O;
@@ -246,6 +246,25 @@ export const tests = {
     throwsMatching(() => program('fact(p(true))'), /true is not a term/);
     throwsMatching(() => program('fact(p(null))'), /null is not a term/);
     throwsMatching(() => program('fact(p(Math))'), /not a term/);
+  },
+
+  'a term is remembered as ground only when it holds no variable, bound or not'() {
+    const env = new Env(), [x, y] = [new Var('X'), new Var('Y')];
+    const list = new Struct('f', [new Struct('g', [y]), 1n]);
+    const mark = env.mark();
+    env.bind(y, new Struct('h', ['a']));
+    // Ground through its bindings: X may take it, and it is ground under them.
+    assert.equal(unify(x, list, env), true);
+    assert.equal(isGround(list, env), true);
+    env.undo(mark);
+    assert.equal(isGround(list, env), false);
+    // The occurs check still finds Y in it afterwards.
+    assert.equal(unify(y, list, env), false);
+    env.undo(mark);
+    const ground = new Struct('f', [new Struct('g', ['a']), 1n]);
+    assert.equal(unify(x, ground, env), true);
+    assert.equal(isGround(ground), true);
+    assert.equal(unify(y, new Struct('k', [ground, y]), env), false);
   },
 
   'calls build the terms operators build in other languages'() {

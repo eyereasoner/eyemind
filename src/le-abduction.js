@@ -1,6 +1,6 @@
 // Abduction in Logical English: answers that rest on assumptions, with the
 // constraints and denials that limit them.
-import { flatten, keyOf } from './le-goals.js';
+import { flatten, keyOf, relationsIn } from './le-goals.js';
 import { ANSWER, SCENARIO, st } from './le-words.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
 
@@ -19,13 +19,7 @@ import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './
 export function abduce(pending, { templates, threaded, assumable, abducibles, constraints, denials, helpers, emit }) {
   const user = new Set([...templates.map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`), `is_a/${threaded ? 3 : 2}`,
     `le_is/${threaded ? 3 : 2}`, ...assumable]);
-  const calls = (term, out = new Set()) => {
-    if (term instanceof Struct) {
-      if (user.has(keyOf(term))) out.add(keyOf(term));
-      for (const arg of term.args) calls(arg, out);
-    }
-    return out;
-  };
+  const calls = (term) => relationsIn(term, user);
   const clauses = pending.filter((c) => c.kind !== 'query');
   const closure = (start) => {
     const set = new Set(start);

@@ -1,7 +1,7 @@
 // Passes over the clauses of a Logical English document, before they are
 // stated: recursion as forward rules, the worlds of flip queries,
 // source-scoped proofs, and negation through recursion in levels.
-import { components, keyOf, varsOf } from './le-goals.js';
+import { components, keyOf, relationsIn, varsOf } from './le-goals.js';
 import { ADMISSIBLE, ANSWER, SCENARIO, st } from './le-words.js';
 import { EyemindError, Struct, Var, listFromItems } from './terms.js';
 import { write } from './writer.js';
@@ -150,13 +150,7 @@ export function scopeProofs(pending, { templates, threaded, emit }) {
   };
   for (const clause of pending) for (const goal of clause.body ?? []) find(goal);
   if (!placeholders.length) return;
-  const calls = (term, out = new Set()) => {
-    if (term instanceof Struct) {
-      if (user.has(keyOf(term))) out.add(keyOf(term));
-      for (const arg of term.args) calls(arg, out);
-    }
-    return out;
-  };
+  const calls = (term) => relationsIn(term, user);
   const reach = new Set();
   for (const p of placeholders) for (const k of calls(p.args[0])) reach.add(k);
   for (let changed = true; changed;) {

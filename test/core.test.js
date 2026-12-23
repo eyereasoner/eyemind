@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Program, Struct, checkProof, loadText, readTerm, run } from '../src/index.js';
+import { Program, Struct, checkProof, readTerm, run } from '../src/index.js';
 import { Node, Solver, clausesBehindBoundaries, clausesUsed } from '../src/engine.js';
 import { Env, Var } from '../src/terms.js';
 import { Lettering, SourceNaming, write } from '../src/writer.js';

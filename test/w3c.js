@@ -120,22 +120,6 @@ export function runCase(c) {
   }
 }
 
-// Every case of the given manifests: { case, ok, message }.
-export function runManifests(manifests = RDF_MANIFESTS) {
-  const results = [];
-  for (const manifest of manifests) {
-    for (const c of manifestCases(manifest)) {
-      try {
-        runCase(c);
-        results.push({ case: c, ok: true, message: 'passed' });
-      } catch (error) {
-        results.push({ case: c, ok: false, message: error?.message ?? String(error) });
-      }
-    }
-  }
-  return results;
-}
-
 // The W3C SPARQL 1.2 RL test suite, from .cache/w3c/sparql-rl.
 // Syntax tests parse a rule set; well-formedness and stratification tests
 // also analyze and compile it, and a stratification test loads the compiled

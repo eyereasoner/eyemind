@@ -121,6 +121,15 @@ export function openVariables(goals) {
 // The relation of a goal, as name/arity, or null for a variable.
 export const keyOf = (term) => term instanceof Struct ? `${term.name}/${term.args.length}` : null;
 
+// The relations among keys that a term holds, at any depth.
+export function relationsIn(term, keys, out = new Set()) {
+  if (term instanceof Struct) {
+    if (keys.has(keyOf(term))) out.add(keyOf(term));
+    for (const arg of term.args) relationsIn(arg, keys, out);
+  }
+  return out;
+}
+
 // Tarjan's strongly connected components of a graph, given its nodes and the
 // nodes each one leads to: each node maps to the members of its component.
 export function components(nodes, next) {

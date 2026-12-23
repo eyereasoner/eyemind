@@ -26,6 +26,10 @@ const checkedReason = (text) => {
 };
 const P = '@prefix : <http://example.org/#>.\n';
 
+// Clauses as plain data, without what terms remember of earlier searches.
+const stated = (sources) => JSON.parse(JSON.stringify(sources, (name, value) => (name === 'number' || name === 'numbering' ? undefined
+  : typeof value === 'bigint' ? `${value}n` : Object.is(value, -0) ? '-0.0' : value)));
+
 test('direct N3 clauses preserve the generated program and its proof', () => {
   for (const text of [
     ':a :p :b. { ?x :p ?y } => { ?x :q ?y; :r ?y }. { ?x :q ?y } => { ?y :q ?x }.',
@@ -35,7 +39,7 @@ test('direct N3 clauses preserve the generated program and its proof', () => {
     const loaded = loadInputs([[`${P}${text}`, 'input.n3']]);
     assert.ok(loaded.compiled.nativeProgram);
     const generated = loadText(loaded.text);
-    assert.deepEqual(loaded.program.sources, generated.sources);
+    assert.deepEqual(stated(loaded.program.sources), stated(generated.sources));
     const direct = run(loaded.program, { proof: true });
     const ordinary = run(generated, { proof: true });
     assert.equal(direct.proof, ordinary.proof);

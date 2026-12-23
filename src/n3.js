@@ -442,13 +442,20 @@ function withWitnesses(triples) {
       const deps = declared ? [...universals.get(find(bnodeKey(t))).values()] : [];
       return { t: 'witness', label: bnodeLabel(t), deps };
     }
-    if (t.t === 'list') return { ...t, items: t.items.map(term) };
-    if (t.t === 'graph') return { ...t, triples: t.triples.map(triple) };
-    if (t.t === 'triple') return triple(t);
-    return t;
+    return withParts(t, term);
   };
-  const triple = (x) => ({ ...x, s: term(x.s), p: term(x.p), o: term(x.o) });
+  const triple = (x) => tripleOf(x, term);
   return { triples: triples.map((x) => changed.has(x) ? triple(x) : x), term };
+}
+
+// A term with its parts, or a triple with its terms, each replaced by what
+// term gives for it.
+const tripleOf = (x, term) => ({ ...x, s: term(x.s), p: term(x.p), o: term(x.o) });
+
+function withParts(t, term) {
+  if (t.t === 'list') return { ...t, items: t.items.map(term) };
+  if (t.t === 'graph') return { ...t, triples: t.triples.map((x) => tripleOf(x, term)) };
+  return t.t === 'triple' ? tripleOf(t, term) : t;
 }
 
 // Naming for one clause: variables for ?names and, in rules, blank nodes.
@@ -1251,13 +1258,9 @@ const isOutputString = ([, p]) => p instanceof Struct && p.name === 'iri' && p.a
 function relabel(triples, prefix) {
   const term = (t) => {
     if (t.t === 'bnode') return { ...t, v: prefix + t.v };
-    if (t.t === 'list') return { ...t, items: t.items.map(term) };
-    if (t.t === 'graph') return { ...t, triples: t.triples.map(triple) };
-    if (t.t === 'triple') return triple(t);
-    return t;
+    return withParts(t, term);
   };
-  const triple = (x) => ({ ...x, s: term(x.s), p: term(x.p), o: term(x.o) });
-  return triples.map(triple);
+  return triples.map((x) => tripleOf(x, term));
 }
 
 // N3 has no dataset syntax. A named graph's name points to its formula;

@@ -365,11 +365,13 @@ export function checkAnswers(program, claims, goals, certificate, stepOf, fail, 
   });
   replayTables(program, settler, used, spellings, replays.answer,
     (answer) => fail.add(`the answer of a tabled call does not replay a recorded step: ${text(answer)}`, answer));
+  // By their variant keys: as many claims as answers are compared.
+  for (const outcome of outcomes) outcome.answerKeys = new Set((outcome.answers ?? []).map((answer) => variant(answer)));
   for (const claim of claims) {
     const matching = outcomes.filter(({ question }) => instance(claim, question));
     if (!matching.length) fail.add(`the claim answers no question: ${text(claim)}`, claim);
     else if (matching.every(({ status }) => status === 'settled') &&
-             !matching.some(({ answers }) => answers.some((answer) => sameVariant(answer, claim)))) {
+             !matching.some(({ answerKeys }) => answerKeys.has(variant(claim)))) {
       fail.add(`the question does not return this answer: ${text(claim)}`, claim);
     }
   }

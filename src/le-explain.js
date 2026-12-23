@@ -75,6 +75,9 @@ export function explainLe(loaded, document) {
   return blocks.length ? blocks.join('\n\n') + '\n' : `% ${locale?.phrases.noQueries[0] ?? (dutch ? 'geen vragen' : 'no queries')}\n`;
 }
 
+// What a clause without a body gives as the conditions of its answer.
+const FACT = Symbol('fact');
+
 class Explainer {
   constructor(program, compiled, settler, tableOf, stepOf, dutch) {
     this.program = program;
@@ -84,6 +87,7 @@ class Explainer {
     this.stepOf = stepOf;
     this.dutch = dutch;
     this.serial = 0;
+    this.passes = new Map();
   }
 
   // An answer's lines: its sentence, then what it rests on. A query of one
@@ -133,23 +137,45 @@ class Explainer {
     // A derived fact, or an answer of a tabled call, rests on its step.
     const step = this.settler.derivedKeys.has(goalKey) || this.program.tabled.has(goalKey) ? this.stepOf(goal) : undefined;
     if (step) return this.fired(goal, step);
-    const entry = this.tableOf.get(variant(goal));
+    const id = variant(goal);
+    const entry = this.tableOf.get(id);
     if (!entry) return null;
     for (const clause of this.program.groups.get(goalKey) || []) {
       if (clause.forward) continue;
-      const env = new Env();
-      const [head, body, names] = freshClause(clause, `explain${++this.serial}`);
-      const call = freshTerm(entry.call, `call${this.serial}`);
-      if (!unify(call, head, env)) continue;
+      const found = this.solution(entry, clause, id);
       // A fact of the program, or of a scenario, rests on nothing.
-      if (!body.length) {
-        if (variant(copyResolved(call, env)) === variant(goal)) return null;
-        continue;
-      }
-      const found = this.first(clause, body, env, names, () => variant(copyResolved(call, env)) === variant(goal));
+      if (found === FACT) return null;
       if (found) return found;
     }
     return null;
+  }
+
+  // The conditions of the first solution a clause gives for one answer of a
+  // table, FACT for a clause without a body, or undefined. The solutions met
+  // on the way to it are kept, and the search goes on from there for the next
+  // answer: a table's answers are found in one pass over them.
+  solution(entry, clause, id) {
+    if (!this.passes.has(entry)) this.passes.set(entry, new Map());
+    const passes = this.passes.get(entry);
+    if (!passes.has(clause)) passes.set(clause, { met: new Map(), rest: this.solutions(entry, clause) });
+    const { met, rest } = passes.get(clause);
+    while (!met.has(id)) {
+      const { done, value } = rest.next();
+      if (done) return undefined;
+      if (!met.has(value[0])) met.set(...value);
+    }
+    return met.get(id);
+  }
+
+  // Each solution of a clause for a table's call: its answer and conditions.
+  * solutions(entry, clause) {
+    const env = new Env();
+    const [head, body, names] = freshClause(clause, `explain${++this.serial}`);
+    const call = freshTerm(entry.call, `call${this.serial}`);
+    if (!unify(call, head, env)) return;
+    const answer = () => variant(copyResolved(call, env));
+    if (!body.length) yield [answer(), FACT];
+    else yield* this.described(clause, body, env, names, (conditions) => [answer(), conditions]);
   }
 
   // A derived fact rests on the firing its step records: the rule, with the
@@ -165,22 +191,20 @@ class Explainer {
       const [name, value] = pair instanceof Struct ? pair.args : pair;
       if (names.has(name) && !unify(names.get(name), freshTerm(value, `bound${this.serial}`), env)) return null;
     }
-    return this.first(clause, body, env, names, () => true);
+    for (const conditions of this.described(clause, body, env, names, (found) => found)) return conditions;
+    return null;
   }
 
-  // The conditions of the first solution of a body that passes accept, or
-  // null; each is written while its bindings hold.
-  first(clause, body, env, names, accept) {
+  // What take makes of the conditions of each solution of a body, written
+  // while its bindings hold.
+  * described(clause, body, env, names, take) {
     const path = [];
     try {
-      for (const _ of this.all(body, 0, env, path)) { // eslint-disable-line no-unused-vars
-        if (accept()) return this.describe(clause, path, env, names);
-      }
+      for (const _ of this.all(body, 0, env, path)) yield take(this.describe(clause, path, env, names)); // eslint-disable-line no-unused-vars
     } catch (error) {
       // A goal the proof's tables cannot settle leaves the goal unexplained.
       if (!(error instanceof EyemindError) && !(error instanceof Unsettled)) throw error;
     }
-    return null;
   }
 
   * all(goals, index, env, path) {
