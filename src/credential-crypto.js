@@ -14,18 +14,29 @@ const sha256 = DIGESTS.get('sha256'), sha512 = DIGESTS.get('sha512');
 // The field, the curve -x^2 + y^2 = 1 + d x^2 y^2 and its prime subgroup order.
 export const P = 2n ** 255n - 19n;
 export const ORDER = 2n ** 252n + 27742317777372353535851937790883648493n;
-const mod = (a, m = P) => ((a % m) + m) % m;
+const mod = (a, m = P) => (a %= m) < 0n ? a + m : a;
+// A power, four bits of the exponent at a time from the top.
 function power(base, exponent, m = P) {
+  const powers = [1n];
+  for (let i = 1; i < 16; i++) powers.push(mod(powers[i - 1] * base, m));
   let result = 1n;
-  base = mod(base, m);
-  for (let e = exponent; e > 0n; e >>= 1n) {
-    if (e & 1n) result = result * base % m;
-    base = base * base % m;
+  for (const digit of exponent.toString(16)) {
+    for (let i = 0; i < 4; i++) result = result * result % m;
+    result = result * powers[parseInt(digit, 16)] % m;
   }
   return result;
 }
-const invert = (a, m = P) => power(a, m - 2n, m);
-const D = mod(-121665n * invert(121666n));
+// The inverse modulo a prime, by the extended Euclidean algorithm; of 0, 0.
+function invert(a, m = P) {
+  let r = m, next = mod(a, m), s = 0n, coefficient = 1n;
+  while (next > 0n) {
+    const q = r / next;
+    [r, next] = [next, r - q * next];
+    [s, coefficient] = [coefficient, s - q * coefficient];
+  }
+  return r === 1n ? mod(s, m) : 0n;
+}
+const D = mod(-121665n * invert(121666n)), D2 = mod(2n * D);
 const SQRT_M1 = power(2n, (P - 1n) / 4n);
 
 // A point in extended coordinates (X, Y, Z, T), with x = X/Z, y = Y/Z, xy = T/Z.
@@ -34,7 +45,7 @@ class Point {
   static affine(x, y) { return new Point(x, y, 1n, mod(x * y)); }
   add(q) {
     const a = mod((this.Y - this.X) * (q.Y - q.X)), b = mod((this.Y + this.X) * (q.Y + q.X));
-    const c = mod(this.T * 2n * D * q.T), d = mod(this.Z * 2n * q.Z);
+    const c = mod(mod(this.T * q.T) * D2), d = mod(this.Z * 2n * q.Z);
     const e = b - a, f = d - c, g = d + c, h = b + a;
     return new Point(mod(e * f), mod(g * h), mod(f * g), mod(e * h));
   }
@@ -52,24 +63,32 @@ class Point {
   }
   // The point times the full integer, not reduced by the order, four bits at
   // a time from the top.
-  times(k) {
-    const multiples = [IDENTITY];
-    for (let i = 1; i < 16; i++) multiples.push(multiples[i - 1].add(this));
+  times(k, multiples = this.multiples()) {
     let result = IDENTITY;
     const nibbles = k.toString(16);
     for (const nibble of nibbles) result = result.double().double().double().double().add(multiples[parseInt(nibble, 16)]);
     return result;
   }
-  // A fixed generator keeps its doublings, 2^i times itself, so a multiple
-  // is one addition per set bit.
+  // The point times 0 to 15.
+  multiples() {
+    const multiples = [IDENTITY];
+    for (let i = 1; i < 16; i++) multiples.push(multiples[i - 1].add(this));
+    return multiples;
+  }
+  // A fixed generator keeps its multiples by 1 to 15 times each power of 16,
+  // so a multiple is one addition per four bits.
   precompute() {
-    this.table = [this];
-    for (let i = 1; i < 253; i++) this.table.push(this.table[i - 1].double());
+    this.table = [];
+    for (let i = 0, base = this; i < 64; i++) {
+      const multiples = base.multiples();
+      this.table.push(multiples);
+      base = multiples[15].add(base);
+    }
     return this;
   }
   fixed(k) {
     let result = IDENTITY;
-    for (let i = 0; k > 0n; i++, k >>= 1n) if (k & 1n) result = result.add(this.table[i]);
+    for (let i = 0; k > 0n; i++, k >>= 4n) if (k & 15n) result = result.add(this.table[i][Number(k & 15n)]);
     return result;
   }
   equals(q) { return mod(this.X * q.Z - q.X * this.Z) === 0n && mod(this.Y * q.Z - q.Y * this.Z) === 0n; }
@@ -87,7 +106,7 @@ const IDENTITY = new Point(0n, 1n, 1n, 0n);
 // The x of a point with this y and parity, or null when none is on the curve.
 function recoverX(y, odd) {
   const u = mod(y * y - 1n), v = mod(D * y * y + 1n);
-  let x = mod(u * power(v, P - 2n));
+  let x = mod(u * invert(v));
   x = power(x, (P + 3n) / 8n);
   if (mod(x * x * v - u) !== 0n) x = mod(x * SQRT_M1);
   if (mod(x * x * v - u) !== 0n) return null;
@@ -243,12 +262,12 @@ export function proveRange(value, blinding, bits, context) {
   blindings.push(mod((blinding - sum) * invert(1n << BigInt(bits - 1), ORDER), ORDER));
   const proofs = blindings.map((r, i) => {
     const bit = Number((value >> BigInt(i)) & 1n), Ci = commit(BigInt(bit), r);
-    const statements = [Ci, Ci.subtract(G())];
     const other = 1 - bit, a = draw();
     const c = [0n, 0n], z = [0n, 0n], A = [null, null];
     c[other] = draw();
     z[other] = draw();
-    A[other] = H().multiply(z[other]).subtract(statements[other].multiply(c[other]));
+    // z H - c S for the statement S = Ci - other G, which is (bit - other) G + r H.
+    A[other] = commit(BigInt(other - bit) * c[other], z[other] - c[other] * r);
     A[bit] = H().multiply(a);
     const challenge = hashScalar('ls/credential/range/bit', context, C, bits, i, Ci.encode(), A[0].encode(), A[1].encode());
     c[bit] = mod(challenge - c[other], ORDER);
@@ -263,15 +282,17 @@ export function verifyRange(proof, context) {
     const { commitment, bits, proofs } = proof;
     if (!Number.isInteger(bits) || bits < 1 || bits > 128 || !Array.isArray(proofs) || proofs.length !== bits) return false;
     const C = decodePoint(commitment);
+    // The sum of 2^i times the commitment to bit i, from the top bit.
     let total = IDENTITY;
-    for (let i = 0; i < bits; i++) {
+    for (let i = bits - 1; i >= 0; i--) {
       const p = proofs[i], Ci = decodePoint(p.commitment);
       const c = [decodeScalar(p.c0), decodeScalar(p.c1)], z = [decodeScalar(p.z0), decodeScalar(p.z1)];
-      const statements = [Ci, Ci.subtract(G())];
-      const A = [0, 1].map((j) => H().multiply(z[j]).subtract(statements[j].multiply(c[j])));
+      // z H - c S for the statements S = Ci and S = Ci - G.
+      const multiples = Ci.multiples();
+      const A = [0, 1].map((j) => commit(BigInt(j) * c[j], z[j]).subtract(Ci.times(c[j], multiples)));
       const challenge = hashScalar('ls/credential/range/bit', context, commitment, bits, i, p.commitment, A[0].encode(), A[1].encode());
       if (mod(c[0] + c[1], ORDER) !== challenge) return false;
-      total = total.add(Ci.multiply(1n << BigInt(i)));
+      total = total.double().add(Ci);
     }
     return total.equals(C);
   } catch {

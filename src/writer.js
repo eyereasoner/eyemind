@@ -240,14 +240,10 @@ function format(root, env, names) {
         items.push(cursor.args[0]);
         cursor = env === null ? cursor.args[1] : deref(cursor.args[1], env);
       }
-      const parts = [OPEN_LIST];
-      items.forEach((item, index) => {
-        if (index) parts.push(COMMA);
-        parts.push(item);
-      });
-      if (cursor !== '[]') parts.push(SPREAD, cursor);
-      parts.push(CLOSE_LIST);
-      for (let i = parts.length - 1; i >= 0; i--) stack.push(parts[i]);
+      out.push('[');
+      stack.push(CLOSE_LIST);
+      if (cursor !== '[]') stack.push(cursor, SPREAD);
+      pushItems(stack, items);
     } else {
       let args = term.args;
       if (CHAINED.has(term.name) && args.length === 2) {
@@ -263,22 +259,20 @@ function format(root, env, names) {
         chain.push(left);
         args = chain.reverse();
       }
-      const parts = [];
-      if (callableName(term.name, term.args.length)) {
-        parts.push(new Text(`${term.name}(`));
-      } else {
-        parts.push(new Text(`struct(${quote(term.name)}`));
-        if (args.length) parts.push(COMMA);
-      }
-      args.forEach((arg, index) => {
-        if (index) parts.push(COMMA);
-        parts.push(arg);
-      });
-      parts.push(CLOSE_CALL);
-      for (let i = parts.length - 1; i >= 0; i--) stack.push(parts[i]);
+      out.push(callableName(term.name, term.args.length) ? `${term.name}(` : `struct(${quote(term.name)}${args.length ? ', ' : ''}`);
+      stack.push(CLOSE_CALL);
+      pushItems(stack, args);
     }
   }
   return out.join('');
+}
+
+// Terms with commas between them, the first to be written on top.
+function pushItems(stack, items) {
+  for (let i = items.length - 1; i >= 0; i--) {
+    stack.push(items[i]);
+    if (i) stack.push(COMMA);
+  }
 }
 
 class Text {
@@ -287,7 +281,6 @@ class Text {
   }
 }
 
-const OPEN_LIST = new Text('[');
 const CLOSE_LIST = new Text(']');
 const CLOSE_CALL = new Text(')');
 const COMMA = new Text(', ');

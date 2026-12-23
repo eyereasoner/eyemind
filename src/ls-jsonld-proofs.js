@@ -81,10 +81,12 @@ export function lsJsonToProof(source) {
   if (document['@context'] !== LS_JSONLD_CONTEXT_URL) throw new EyemindError(`a LS in JSON-LD proof's @context must be ${LS_JSONLD_CONTEXT_URL}`);
   if (document['@type'] !== 'Proof') throw new EyemindError('a LS in JSON-LD proof must have the @type Proof');
   if (!Array.isArray(document.statements)) throw new EyemindError('a LS in JSON-LD proof must have an array of statements');
-  return document.statements.map((statement, index) => statementText(statement, index + 1)).join('\n') + '\n';
+  // A proof repeats its facts, in steps, uses and listings: read each once.
+  const known = new Map();
+  return document.statements.map((statement, index) => statementText(statement, index + 1, known)).join('\n') + '\n';
 }
 
-function statementText(statement, number) {
+function statementText(statement, number, known) {
   const where = `statement ${number} of a LS in JSON-LD proof`;
   if (statement === null || typeof statement !== 'object' || Array.isArray(statement)) throw new EyemindError(`${where} must be an object`);
   const kind = statement['@type'];
@@ -93,7 +95,11 @@ function statementText(statement, number) {
   const names = Object.keys(statement).filter((name) => name !== '@type');
   const odd = names.find((name) => !fields.includes(name)) ?? fields.find((name) => !names.includes(name));
   if (odd !== undefined) throw new EyemindError(`${where}, a ${kind}, must have exactly the fields ${fields.join(', ')}`);
-  const term = (text) => termText(text, where);
+  const term = (text) => {
+    let canonical = known.get(text);
+    if (canonical === undefined) known.set(text, canonical = termText(text, where));
+    return canonical;
+  };
   const terms = (list, name) => {
     if (!Array.isArray(list)) throw new EyemindError(`${where}: ${name} must be an array`);
     return list.map(term).join(', ');
@@ -116,6 +122,8 @@ function statementText(statement, number) {
 // one term whatever the text holds.
 function termText(text, where) {
   if (typeof text !== 'string') throw new EyemindError(`${where}: a term must be a string of its canonical text`);
+  // A clause or step number is written as it is.
+  if (/^(?:0|[1-9][0-9]*)$/.test(text)) return text;
   try {
     return write(readTerm(text));
   } catch (error) {
