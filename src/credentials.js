@@ -623,7 +623,7 @@ export function credentialRequest(program, config, inputs = [], file = '<program
       })];
       const { key, own } = held.length || pairs.length || batches.length || config.seed !== undefined
         ? holderKeyOf(config.seed, pairs, batches, held, typed('Presentation'), now) : { key: null };
-      for (const credential of held) check(own.has(credential?.holderKey), `the credential of ${credential?.issuer} is bound to another holder key`);
+      for (const credential of held) check(own.has(credential?.holderKey), `the credential of ${credential?.issuer ?? 'an unnamed issuer'} is bound to another holder key`);
       const credentials = held.filter((credential) => credential.holderKey === key.public);
       const presentation = present(request, credentials, key, now, policy, options);
       const output = json(presentation);

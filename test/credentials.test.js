@@ -173,6 +173,9 @@ export const tests = {
     // The range proofs carry the same binding on their own.
     assert.match(check(resigned({ ...hidden, nonce: 'new' }), verifier('new')).text, /range proof 1 does not show/);
     assert.throws(() => credentialRequest(rules, { ...holder, seed: 'bob' }, credentials).output(), /bound to another holder key/);
+    // A damaged credential is named by what it holds.
+    const damaged = (change) => { const document = JSON.parse(credentials[0][0]); change(document); return [[JSON.stringify(document), 'damaged.json'], ...credentials.slice(1)]; };
+    assert.throws(() => credentialRequest(rules, holder, damaged((d) => { delete d.issuer; delete d.holderKey; })).output(), /^(?!.*undefined).*(unnamed issuer|issuer)/);
     // A holder key swapped into the credential breaks the issuer's signature.
     const stolen = structuredClone(plain), thief = generateKey();
     stolen.credentials[0].holderKey = thief.public;

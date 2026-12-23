@@ -116,7 +116,7 @@ function recoverX(y, odd) {
 
 // A point from its encoding, which must be canonical and in the prime subgroup.
 export function decodePoint(hex) {
-  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: "${hex}" is not an encoded point`);
+  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: ${JSON.stringify(hex)} is not an encoded point`);
   let n = 0n;
   for (let i = 31; i >= 0; i--) n = (n << 8n) | BigInt(parseInt(hex.slice(2 * i, 2 * i + 2), 16));
   const odd = Number(n >> 255n), y = n & ((1n << 255n) - 1n);
@@ -163,7 +163,7 @@ export const randomHex = (length) => [...crypto.getRandomValues(new Uint8Array(l
 export const randomScalar = () => mod(BigInt(`0x${randomHex(64)}`), ORDER);
 export const scalarHex = (s) => mod(s, ORDER).toString(16).padStart(64, '0');
 export function decodeScalar(hex) {
-  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: "${hex}" is not an encoded scalar`);
+  if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/.test(hex)) throw new EyemindError(`LS credential: ${JSON.stringify(hex)} is not an encoded scalar`);
   const s = BigInt(`0x${hex}`);
   if (s >= ORDER) throw new EyemindError(`LS credential: ${hex} is not a reduced scalar`);
   return s;

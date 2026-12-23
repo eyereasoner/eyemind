@@ -2,8 +2,7 @@
 // document it represents (https://www.w3.org/TR/yaml-ld-10/), and a stream of
 // several documents as an RDF Message Log, one message per document
 // (https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld).
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
@@ -13,7 +12,7 @@ import { RdfMessageReader, parseRdfMessages, writeRdfMessages } from '../src/mes
 import { parseRdf, rdfFormat, servedAs, writeRdf } from '../src/rdf.js';
 import { isYamlMessageLog, yamlDocuments, yamlLdJson, yamlText } from '../src/yaml.js';
 import { htmlJsonLd, htmlScripts } from '../src/html.js';
-import { ROOT, assert, cli, command, isomorphic } from './helpers.js';
+import { ROOT, assert, cli, command, isomorphic, temporaryFolder } from './helpers.js';
 
 const json = (text) => JSON.parse(yamlLdJson(text));
 const failure = (text) => {
@@ -108,7 +107,7 @@ export const tests = {
   },
 
   'a Logic Script program in YAML-LD concludes and proves what its JSON-LD form does'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-'));
+    const dir = temporaryFolder('yaml-ld');
     const program = join(dir, 'socrates.yamlld');
     writeFileSync(program, [
       '# Socrates is human and humans are mortal.',
@@ -156,7 +155,7 @@ export const tests = {
     const blanks = messages.slice(0, 2).map(({ quads }) => write(quads.find(([, p]) => write(p).includes('example.org/by'))[2]));
     assert.notEqual(blanks[0], blanks[1]);
     // Each message is reasoned on alone when streamed.
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-log-'));
+    const dir = temporaryFolder('yaml-ld-log');
     writeFileSync(join(dir, 'readings.yamlld'), log);
     writeFileSync(join(dir, 'alert.n3'), '@prefix ex: <http://example.org/>.\n@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n' +
       '{ ?r ex:temperature ?t. ?t math:greaterThan 30 } => { ?r ex:alert true }.\n');
@@ -189,7 +188,7 @@ export const tests = {
   },
 
   async 'YAML-LD messages resolve their own external contexts and reject malformed UTF-8'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-context-'));
+    const dir = temporaryFolder('yaml-ld-context');
     const context = join(dir, 'context.yamlld');
     const log = join(dir, 'readings.yamlld');
     writeFileSync(context, '"@context": {ex: "http://example.org/"}\n');
@@ -272,7 +271,7 @@ export const tests = {
     const log = writeRdfMessages([quads, [], quads.slice(0, 1)], { format: 'yaml-ld' });
     assert.equal(isYamlMessageLog(log), true);
     assert.deepEqual(parseRdfMessages(log, { format: 'yaml-ld' }).messages.map(({ quads: q }) => q.length), [2, 0, 1]);
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-yaml-ld-out-'));
+    const dir = temporaryFolder('yaml-ld-out');
     writeFileSync(join(dir, 'readings.yamlld'), '"@context": {"ex": "http://example.org/"}\n"@id": ex:r1\nex:t: 21\n---\n' +
       '"@context": {"ex": "http://example.org/"}\n"@id": ex:r2\nex:t: 35\n');
     writeFileSync(join(dir, 'alert.n3'), '@prefix ex: <http://example.org/>.\n@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n' +

@@ -8,8 +8,6 @@
 import { EMPTY, EyemindError, Struct, Var, nonfinite } from './terms.js';
 import { CHAINED, RESERVED_WORDS, decodeName } from './writer.js';
 
-// Names that a program reads as JavaScript values, so a document may not use them.
-
 // The name of the variable an identifier writes: names starting VAR_ are
 // encoded (Section 9.2).
 function variableName(text, line) {
@@ -49,8 +47,8 @@ class Tokens {
     let { pos, line } = this;
     try {
       while (pos < n) {
+        const code = text.charCodeAt(pos);
         const ch = text[pos];
-        const code = ch.charCodeAt(0);
         if (ch === '\n') {
           pos++;
           line++;
@@ -69,6 +67,15 @@ class Tokens {
           pos = next;
           return { kind: 'string', text: value, line };
         } else if (isDigit(code) || (ch === '.' && isDigit(text.charCodeAt(pos + 1)))) {
+          // Plain digits, which most numbers are, need no pattern.
+          let end = pos;
+          while (isDigit(text.charCodeAt(end))) end++;
+          const following = text.charCodeAt(end);
+          if (end > pos && ch !== '0' && !isNamePart(following) && following !== 46) {
+            const digits = text.slice(pos, end);
+            pos = end;
+            return { kind: 'int', text: digits, line };
+          }
           NUMBER.lastIndex = pos;
           const match = NUMBER.exec(text);
           const after = text.charCodeAt(pos + match[0].length);

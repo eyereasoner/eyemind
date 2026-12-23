@@ -1,7 +1,6 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { assert, cli, proven } from './helpers.js';
+import { assert, cli, proven, temporaryFolder } from './helpers.js';
 import { isomorphic } from './helpers.js';
 import { checkProof, loadText, readTerm, run } from '../src/index.js';
 import { defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
@@ -545,7 +544,7 @@ contradiction(edge(X, X))`;
   },
 
   'FactsFrom reads proofs, check reports and conclusions, as text and as JSON-LD'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-facts-from-'));
+    const dir = temporaryFolder('facts-from');
     const save = (name, text) => { writeFileSync(join(dir, name), text); return name; };
     const policy = 'test/programs/socrates.jsonld';
     const files = {

@@ -1,8 +1,7 @@
 // SPARQL 1.2 RL compiled to Logic Script: reading and analyzing rule sets, the
 // compiler, expressions and aggregates, proofs, the SRL examples and
 // the W3C SPARQL 1.2 RL test suite in .cache/w3c/sparql-rl.
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkProof, loadText, run } from '../src/index.js';
 import { statementSources } from '../src/lang.js';
@@ -10,7 +9,7 @@ import { write } from '../src/writer.js';
 import { parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
 import { SrlError, compileSrl, parseRuleSet, readRuleSet, reasonSrl, srlContextFromProof } from '../src/srl.js';
 import { loadInputs } from '../src/formats.js';
-import { assert, command } from './helpers.js';
+import { assert, command, temporaryFolder } from './helpers.js';
 import { translateRule } from '../src/srl-construct.js';
 import { runSparqlRl, runSrlTranslationCase, sparqlRlCases } from './w3c.js';
 
@@ -199,7 +198,7 @@ test('saved SRL execution proofs replay their context and reject forged computat
   assert.ok(!checkProof(loadText(replay.program), forged).valid);
   const forgedId = r.result.proof.replaceAll(/urn:uuid:[0-9a-f-]+/g, 'urn:uuid:00000000-0000-4000-8000-000000000000');
   assert.ok(!checkProof(loadText(replay.program), forgedId).valid);
-  const dir = mkdtempSync(join(tmpdir(), 'eyemind-srl-clock-'));
+  const dir = temporaryFolder('srl-clock');
   const source = join(dir, 'run.srl');
   const saved = join(dir, 'proof.srl');
   writeFileSync(source, text);
@@ -519,7 +518,7 @@ test('proofs: a forged conclusion is not checked', () => {
 });
 
 test('the eyemind options act on the compiled rule set', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-srl-'));
+  const tmp = temporaryFolder('srl');
   const proof = join(tmp, 'proof.srl');
   writeFileSync(proof, command(['--proof', 'examples/family-srl.srl']).stdout);
   const check = command(['--check-proof', proof, 'examples/family-srl.srl']);
@@ -537,7 +536,7 @@ test('the eyemind options act on the compiled rule set', () => {
 // SPARQL-RL to SPARQL", and the graph the query gives over a dataset.
 const translated = (text) => translateRule(readRuleSet(P + text).rules[0], readRuleSet(P + text).prefixes);
 const constructed = (query, trig) => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-srl-rq-'));
+  const tmp = temporaryFolder('srl-rq');
   writeFileSync(join(tmp, 'q.rq'), query);
   writeFileSync(join(tmp, 'd.trig'), P + trig);
   const r = command([join(tmp, 'q.rq'), join(tmp, 'd.trig')]);
@@ -623,7 +622,7 @@ test('symmetric RDF: a literal subject is derived and matched; its CONSTRUCT que
   const rules = 'RULE { ?o :inv ?s } WHERE { ?s :p ?o }\nRULE { ?x :back ?y } WHERE { ?x :inv ?y FILTER(isLiteral(?x)) }';
   const data = [[`${P}:a :p 5 . :a :p :b .`, 'data.ttl']];
   assert.deepEqual(derived(rules, { data }).sort(), ['5 :back :a .', '5 :inv :a .', ':b :inv :a .']);
-  const directory = mkdtempSync(join(tmpdir(), 'eyemind-symmetric-'));
+  const directory = temporaryFolder('symmetric');
   writeFileSync(join(directory, 'rules.srl'), `${P}${rules}`);
   writeFileSync(join(directory, 'data.ttl'), data[0][0]);
   const translated = command(['--program', '--to', 'rq', join(directory, 'rules.srl')]);

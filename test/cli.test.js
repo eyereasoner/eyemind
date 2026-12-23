@@ -1,12 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { executeMemory } from '../ls-conformance/memory.js';
 import { EyemindError, VERSION, readTerm } from '../src/index.js';
 import { main } from '../src/cli.js';
 import { parseRdf } from '../src/rdf.js';
-import { ROOT, assert, cli, command, isomorphic, jsonProgram } from './helpers.js';
+import { ROOT, assert, cli, command, isomorphic, jsonProgram, temporaryFolder } from './helpers.js';
 
 const SOCRATES = "// Answers: each instance of a query() that holds.\ntype('socrates', 'mortal')\ntype('socrates', 'human')\n";
 
@@ -281,7 +280,7 @@ ${body}
     const prefixes = '@prefix : <http://example.org/t#> . ';
     const shape = prefixes + '@prefix sh: <http://www.w3.org/ns/shacl#> . :S sh:targetClass :Wine; sh:property [sh:path :maker; sh:minCount 1] .';
     const messages = 'VERSION "1.2-messages"\nPREFIX : <http://example.org/t#>\n:one a :Wine; :maker :m .\nMESSAGE\n:two a :Wine .\nMESSAGE\n:three a :Wine .\nMESSAGE\n';
-    const folder = mkdtempSync(join(tmpdir(), 'eyemind-profile-status-'));
+    const folder = temporaryFolder('profile-status');
     const shapeFile = join(folder, 'shapes.ttl'), logFile = join(folder, 'messages.trig');
     writeFileSync(shapeFile, shape);
     writeFileSync(logFile, messages);
@@ -573,7 +572,7 @@ implied_by(eligible(X), [person(X), permit(X)])`);
 
   'URL inputs are read like files, by extension or media type, with the URL as their base'() {
     // Saved documents stand in for the network, as for log:semantics.
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-urls-'));
+    const tmp = temporaryFolder('urls');
     const fixture = join(tmp, 'documents.json');
     writeFileSync(fixture, JSON.stringify({
       'https://example.org/rules/socrates.n3': { text: '@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n@prefix : <http://example.org/#>.\n' +

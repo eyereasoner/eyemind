@@ -492,27 +492,28 @@ async function scoreUpstream(reporter, full, jobs) {
   for (const [name, g] of Object.entries(groups)) console.log(`${name}: ${g.passed}/${g.cases} passed; ${g.conforms} matching conforms; ${g.unsupported} unsupported`);
   const brokenHarness = shacl.filter((r) => r.message.startsWith('test harness:'));
   for (const r of brokenHarness) console.error(`${r.case.id}: ${r.message}`);
-  const sparql = coverageRows('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase);
-  const updates = coverageRows('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase);
-  const cdts = coverageRows('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase);
-  const yamlld = coverageRows('W3C YAML-LD tests', yamlLdCases(), scoreYamlLdCase);
-  const srltests = srltestsRows();
+  const sparql = suiteRow('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase, { coverage: true });
+  const updates = suiteRow('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase, { coverage: true });
+  const cdts = suiteRow('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase, { coverage: true });
+  const yamlld = suiteRow('W3C YAML-LD tests', yamlLdCases(), scoreYamlLdCase, { coverage: true });
+  const srltests = suiteRow('srltests', srltestsCases(), scoreSrltestsCase);
   // One summary row for the whole manifest; the EARL report has every case.
   const shaclRows = [{ suite: 'W3C SHACL 1.2', cases: shacl.length, passed: shacl.filter((r) => r.ok).length,
     seconds: [...shaclTime.values()].reduce((sum, t) => sum + t, 0), coverage: true }];
-  const le = logicalEnglishRows();
-  const rdfm = rdfMessagesRows();
-  const jsonld = jsonLdRows();
-  const jelly = jellyRows();
-  const canon = canonRows();
+  const le = suiteRow('Logical English 2 examples', leCases(), scoreLeCase, { coverage: true });
+  const rdfm = suiteRow('RDF Messages tests', rdfmCases(), scoreRdfmCase);
+  const jsonld = suiteRow('W3C JSON-LD API and framing', jsonLdCases(), scoreJsonLdCase);
+  const jelly = suiteRow('Jelly-RDF conformance tests', jellyCases(), scoreJellyCase);
+  const canon = suiteRow('W3C RDF Dataset Canonicalization', canonCases(), scoreCanonCase);
   const qudt = full ? qudtRows(reporter) : [];
   const notation3 = full ? notation3Rows(reporter) : [];
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  const failed = brokenHarness.length || srltests.failed || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed ||
-    updates.failed || cdts.failed || yamlld.failed || passed !== total || qudt.some((row) => row.passed !== row.cases);
+  const suites = [srltests, canon, jsonld, yamlld, jelly, sparql, updates, cdts];
+  const failed = brokenHarness.length || [...suites, le, rdfm].some((suite) => suite.failed) || passed !== total ||
+    qudt.some((row) => row.passed !== row.cases);
   return { failed: Boolean(failed), earl: [w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]],
-    rows: [...w3c.rows, srltests.row, canon.row, jsonld.row, yamlld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3, ...qudt] };
+    rows: [...w3c.rows, ...suites.map(({ row }) => row), ...shaclRows, le.row, rdfm.row, ...notation3, ...qudt] };
 }
 
 // The EARL reports written from complete scores: a report never presents a
@@ -530,120 +531,26 @@ function reportUpstream(reporter, full, code, { failed, earl, rows }) {
   return failed ? 1 : code;
 }
 
-// The Logical English 2 examples that state their expected answers, as
-// coverage: an unsupported feature is not passed, a wrong answer fails.
-function logicalEnglishRows() {
-  console.log(`\n${paint('33', '== Logical English 2 examples (coverage)')}`);
+// Score a suite case by case: unsupported and disputed cases are counted as
+// coverage, and a wrong result fails. results holds each case's outcome for
+// the EARL report, where an unsupported or disputed one is untested.
+function suiteRow(suite, cases, score, { coverage = false } = {}) {
+  const title = coverage ? `${suite} (coverage)` : suite;
+  console.log(`\n${paint('33', `== ${title}`)}`);
   const started = performance.now();
-  const counts = { passed: 0, unsupported: 0, known: 0, failed: 0 };
-  const cases = leCases();
-  for (const c of cases) {
-    const { status, message } = scoreLeCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.known} known differences; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'Logical English 2 examples (coverage)', cases: cases.length, passed: counts.passed, known: counts.known, seconds, coverage: true } };
-}
-
-// The JSON-LD API and framing tests: any wrong result fails.
-function jsonLdRows() {
-  console.log(`\n${paint('33', '== W3C JSON-LD API and framing')}`);
-  const started = performance.now();
-  const counts = { passed: 0, failed: 0 };
-  const cases = jsonLdCases();
-  for (const c of cases) {
-    const { status, message } = scoreJsonLdCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id} ${c.name}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'W3C JSON-LD API and framing', cases: cases.length, passed: counts.passed, seconds } };
-}
-
-// Patrick Hochstenbach's SPARQL 1.2 RL tests: any wrong result fails.
-function srltestsRows() {
-  console.log(`\n${paint('33', '== srltests')}`);
-  const started = performance.now();
-  const counts = { passed: 0, failed: 0 };
-  const cases = srltestsCases();
-  for (const c of cases) {
-    const { status, message } = scoreSrltestsCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'srltests', cases: cases.length, passed: counts.passed, seconds } };
-}
-
-// The Jelly-RDF tests: any wrong result fails.
-function jellyRows() {
-  console.log(`\n${paint('33', '== Jelly-RDF conformance tests')}`);
-  const started = performance.now();
-  const counts = { passed: 0, failed: 0 };
-  const cases = jellyCases();
-  for (const c of cases) {
-    const { status, message } = scoreJellyCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'Jelly-RDF conformance tests', cases: cases.length, passed: counts.passed, seconds } };
-}
-
-// The RDF Dataset Canonicalization tests: any wrong result fails.
-function canonRows() {
-  console.log(`\n${paint('33', '== W3C RDF Dataset Canonicalization')}`);
-  const started = performance.now();
-  const counts = { passed: 0, failed: 0 };
-  const cases = canonCases();
-  for (const c of cases) {
-    const { status, message } = scoreCanonCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id} ${c.name}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'W3C RDF Dataset Canonicalization', cases: cases.length, passed: counts.passed, seconds } };
-}
-
-// Unsupported features are recorded as coverage. Wrong results fail.
-function coverageRows(suite, cases, score) {
-  console.log(`\n${paint('33', `== ${suite} (coverage)`)}`);
-  const started = performance.now();
-  const counts = { passed: 0, unsupported: 0, disputed: 0, failed: 0 };
-  // Each case's outcome for the EARL report: an unsupported or disputed one
-  // is untested.
+  const counts = { passed: 0, unsupported: 0, known: 0, disputed: 0, failed: 0 };
   const results = cases.map((c) => {
     const { status, message } = score(c);
     counts[status]++;
-    if (status === 'failed') console.error(`${c.id}: ${message}`);
+    if (status === 'failed') console.error(`${c.id}${c.name ? ` ${c.name}` : ''}: ${message}`);
     return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
   });
   const seconds = (performance.now() - started) / 1000;
-  const disputed = counts.disputed ? `; ${counts.disputed} disputed` : '';
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported${disputed}; ${counts.failed} failed`);
-  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, disputed: counts.disputed, seconds, coverage: true } };
-}
-
-// The RDF Messages tests: any wrong result fails.
-function rdfMessagesRows() {
-  console.log(`\n${paint('33', '== RDF Messages tests')}`);
-  const started = performance.now();
-  const counts = { passed: 0, failed: 0 };
-  const cases = rdfmCases();
-  for (const c of cases) {
-    const { status, message } = scoreRdfmCase(c);
-    counts[status]++;
-    if (status === 'failed') console.error(`${c.id}: ${message}`);
-  }
-  const seconds = (performance.now() - started) / 1000;
-  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'RDF Messages tests', cases: cases.length, passed: counts.passed, seconds } };
+  const other = Object.entries({ unsupported: 'unsupported', known: 'known differences', disputed: 'disputed' })
+    .flatMap(([status, words]) => counts[status] ? [`; ${counts[status]} ${words}`] : []).join('');
+  console.log(`${counts.passed}/${cases.length} passed${other}; ${counts.failed} failed`);
+  const { passed, known, disputed, failed } = counts;
+  return { failed, results, row: { suite: title, cases: cases.length, passed, known, disputed, seconds, coverage } };
 }
 
 // The W3C suites, case by case, timed as one row per suite.

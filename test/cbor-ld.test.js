@@ -1,8 +1,7 @@
 // CBOR-LD 1.0, WD 27 July 2026, registry entries 0 and 1. The compressed
 // interoperability vectors were produced with digitalbazaar/cborld at
 // 48bac5a57fe629c7a2271d7ca3be67a6f8f026e9, with the contexts below.
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
@@ -10,7 +9,7 @@ import { readCbor, writeCbor, CborTag } from '../src/cbor.js';
 import { decodeCborLd, encodeCborLd } from '../src/cbor-ld.js';
 import { parseRdf, writeRdf, rdfFormat, servedAs } from '../src/rdf.js';
 import { LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL } from '../src/jsonld-rules.js';
-import { ROOT, assert, cli, command, isomorphic } from './helpers.js';
+import { ROOT, assert, cli, command, isomorphic, temporaryFolder } from './helpers.js';
 
 const fromHex = (hex) => Buffer.from(hex, 'hex');
 const lsLoader = (url) => {
@@ -104,7 +103,7 @@ export const tests = {
       assert.ok(isomorphic(parseRdf(encodeCborLd(document, { registryEntryId }), { format: 'cbor-ld' }).quads, quads));
       assert.ok(isomorphic(parseRdf(writeRdf(quads, { format: 'cbor-ld', registryEntryId }), { format: 'cbor-ld' }).quads, quads));
     }
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-cbor-ld-'));
+    const dir = temporaryFolder('cbor-ld');
     const program = join(dir, 'socrates.cborld');
     const data = 'examples/data/socrates.jsonld';
     writeFileSync(program, encodeCborLd(readFileSync('examples/socrates.jsonld', 'utf8'), { loadDocument: lsLoader }));

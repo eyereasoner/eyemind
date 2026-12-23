@@ -1,7 +1,6 @@
 // RDF Messages, following the living draft and its message-level cases:
 // https://w3c-cg.github.io/rsp/spec/messages-tests (22 October 2026).
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
@@ -15,7 +14,7 @@ import { Specializer, generalize } from '../src/specialize.js';
 import { Struct, Var, identity } from '../src/terms.js';
 import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { loadText } from '../src/lang.js';
-import { ROOT, assert, cli, command } from './helpers.js';
+import { ROOT, assert, cli, command, temporaryFolder } from './helpers.js';
 
 const P = 'PREFIX : <http://example.org/>\n';
 const V = 'VERSION "1.2-messages"\n';
@@ -243,7 +242,7 @@ export const tests = {
   },
 
   'SPARQL RL, SPARQL queries and updates run once per streamed message'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-'));
+    const tmp = temporaryFolder('messages');
     const data = join(tmp, 'log.trig');
     writeFileSync(data, V + P + ':a :p :b .\nMESSAGE\n:b :p :c .\n');
     for (const [name, text] of [['r.srl', 'PREFIX : <http://example.org/> RULE { ?o :q ?s } WHERE { ?s :p ?o }'],
@@ -259,7 +258,7 @@ export const tests = {
   },
 
   'streaming files and stdin reads each message as its own triples and never combines payload facts'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-'));
+    const tmp = temporaryFolder('messages');
     const rules = join(tmp, 'rules.n3');
     const replayRules = join(tmp, 'replay.n3');
     const data = join(tmp, 'data.trig');
@@ -288,7 +287,7 @@ export const tests = {
   },
 
   'a streaming inference fuse stops before reading or validating later payloads'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-message-halt-'));
+    const tmp = temporaryFolder('message-halt');
     const rules = join(tmp, 'rules.n3');
     writeFileSync(rules, STREAM_RULES + '{ ?s :seen 1 } => false.');
     const result = command(['--stream-messages', rules, '-'], V + A + 'MESSAGE\nthis is invalid RDF');
@@ -298,7 +297,7 @@ export const tests = {
   },
 
   'streamed RDF and N3 output keep blank nodes distinct without rewriting literal text'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-message-blanks-'));
+    const tmp = temporaryFolder('message-blanks');
     const rules = join(tmp, 'rules.n3');
     writeFileSync(rules, `@prefix : <http://example.org/>.
       { ?s :value ?v } => { ?s :copied ?v; :label "_:b0" }.`);
@@ -348,7 +347,7 @@ export const tests = {
   },
 
   async 'HTTP streaming emits a completed message before the response ends and decodes split UTF-8'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-http-'));
+    const tmp = temporaryFolder('messages-http');
     const rules = join(tmp, 'rules.n3');
     writeFileSync(rules, STREAM_RULES);
     let sentTail = false;
@@ -427,7 +426,7 @@ export const tests = {
 
   'an output contract keeps rules for its conclusions and contradictions'() {
     const files = ['examples/observations-owl2rl.ttl', 'examples/data/observations-owl2rl.trig'];
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-contract-'));
+    const tmp = temporaryFolder('contract');
     const contract = join(tmp, 'contract.jsonld');
     const sensor = { '@id': 'var:S' };
     const made = { '@id': 'var:O', 'http://www.w3.org/ns/sosa/madeBySensor': sensor };
@@ -477,7 +476,7 @@ export const tests = {
     assert.equal(printed.stdout.match(/^\/\/ The rules specialized/gm).length, 1);
     // An open shape keeps the debug note; a message with it does not
     // conform and gets rules of its own shape, with the same triples.
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-shacl-'));
+    const tmp = temporaryFolder('shacl');
     const open = join(tmp, 'open.ttl');
     writeFileSync(open, readFileSync(join(ROOT, shapesIn), 'utf8').replace('sh:closed true ;', ''));
     const loose = cli(['--owl2rl', '--stream-messages', '--stats', '--shacl-in', open, '--shacl-out', shapesOut, ontology, log]);
@@ -497,7 +496,7 @@ export const tests = {
   },
 
   'trusted SHACL shapes plan the rules of point messages over a chain alignment'() {
-    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-plan-'));
+    const tmp = temporaryFolder('plan');
     const file = (name, text) => { const path = join(tmp, name); writeFileSync(path, text); return path; };
     const P = '@prefix tss: <https://w3id.org/tss#>. @prefix sosa: <http://www.w3.org/ns/sosa/>. @prefix owl: <http://www.w3.org/2002/07/owl#>. ' +
       '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>. @prefix sh: <http://www.w3.org/ns/shacl#>. @prefix xsd: <http://www.w3.org/2001/XMLSchema#>. ' +

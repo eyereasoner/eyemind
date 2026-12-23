@@ -2,8 +2,7 @@
 // algebra of group graph patterns with SPARQL's duplicates and unbound
 // variables, the query forms and their result formats, proofs, and the
 // command line. The W3C query tests are scored at the end of npm test.
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkProof, loadText, run } from '../src/index.js';
 import { parseRdf } from '../src/rdf.js';
@@ -11,7 +10,7 @@ import { clauseDisplay } from '../src/proof.js';
 import { write } from '../src/writer.js';
 import { loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
-import { assert, cli } from './helpers.js';
+import { assert, cli, temporaryFolder } from './helpers.js';
 import { scoreSparqlCase } from './sparql.js';
 import { main } from '../src/cli.js';
 
@@ -148,7 +147,7 @@ export const tests = {
   },
 
   'a negative SPARQL syntax case needs an actual query rejection'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-sparql-'));
+    const dir = temporaryFolder('sparql');
     const c = { type: 'NegativeSyntaxTest', query: 'query.rq', local: (name) => join(dir, name) };
     assert.equal(scoreSparqlCase(c).status, 'failed');
     writeFileSync(c.local(c.query), 'SELECT * FROM <urn:missing> { ?s ?p ?o }');
@@ -228,7 +227,7 @@ export const tests = {
   },
 
   'a query with an RDF logic profile runs on its entailments, its library stated once'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-sparql-'));
+    const dir = temporaryFolder('sparql');
     writeFileSync(join(dir, 'data.ttl'), `${DATA}:Dog <http://www.w3.org/2000/01/rdf-schema#subClassOf> :Animal . :a a :Dog .\n`);
     writeFileSync(join(dir, 'query.rq'), `${P}SELECT ?x { ?x a :Animal ; :p ?v FILTER(?v + 1 > 0) }\n`);
     const files = [join(dir, 'query.rq'), join(dir, 'data.ttl')];
@@ -291,7 +290,7 @@ export const tests = {
   },
 
   'the command line runs a .rq query over RDF data and checks its proof'() {
-    const dir = mkdtempSync(join(tmpdir(), 'eyemind-sparql-'));
+    const dir = temporaryFolder('sparql');
     writeFileSync(join(dir, 'data.ttl'), DATA);
     writeFileSync(join(dir, 'query.rq'), `${P}SELECT ?s ?w WHERE { ?s :p ?v OPTIONAL { ?s :q ?w } }\n`);
     const files = [join(dir, 'query.rq'), join(dir, 'data.ttl')];

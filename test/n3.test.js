@@ -1,9 +1,9 @@
 // Notation3 compiled to Logic Script: the parser, the compiler and its built-ins,
 // the writer, and the N3 documents in examples/.
 import { executeMemory } from '../ls-conformance/memory.js';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { cpus, tmpdir } from 'node:os';
+import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkProof, loadText, run } from '../src/index.js';
@@ -12,7 +12,7 @@ import { parseN3 } from '../src/n3-parser.js';
 import { readDocuments } from '../src/n3-documents.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
-import { ROOT, assert, command } from './helpers.js';
+import { ROOT, assert, command, temporaryFolder } from './helpers.js';
 
 export const tests = {};
 const test = (name, fn) => {
@@ -429,7 +429,7 @@ test('digests, skolem IRIs, Unicode case and formula conjunction', () => {
   assert.notEqual(same[0], other);
 });
 test('documents a program names are read before compiling', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'eyemind-n3-'));
+  const dir = temporaryFolder('n3');
   writeFileSync(join(dir, 'hello.n3'), '@prefix : <http://example.org/#>.\n:Hello a :World.\n');
   writeFileSync(join(dir, 'broken.n3'), ':Hello a\n');
   const url = (name) => pathToFileURL(join(dir, name)).href;
@@ -700,7 +700,7 @@ test('the input loader passes its HTTP reader to the N3 compiler', () => {
   assert.match(loaded.text, /fact\(n3_content\(iri\("https:\/\/example.org\/text"\), "Hello, world!\\n"\)\)/);
 });
 test('saved document fixtures supply text and errors without a network fallback', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-n3-documents-'));
+  const tmp = temporaryFolder('n3-documents');
   const fixture = join(tmp, 'documents.json');
   writeFileSync(fixture, JSON.stringify({
     'https://example.org/text': { text: 'cached text' },
@@ -735,7 +735,7 @@ test('log:dtlit constructs and checks floating datatypes without losing their ki
   assert.doesNotMatch(out, /:wrong/);
 });
 test('the Notation3 scorer recognizes an inference fuse after partial output', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-n3-score-'));
+  const tmp = temporaryFolder('n3-score');
   const document = '@prefix : <http://example.org/>. {} => { :test :contains :crash-late. {} => false }.';
   writeFileSync(join(tmp, 'crash-late.n3'), document);
   writeFileSync(join(tmp, 'success-late.n3'), document.replaceAll('crash-late', 'success-late'));
@@ -751,7 +751,7 @@ test('the Notation3 scorer recognizes an inference fuse after partial output', (
   assert.match(result.failures[0], /success-late/);
 });
 test('the Notation3 scorer reuses processes and a compile cache without sharing case facts', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-n3-workers-'));
+  const tmp = temporaryFolder('n3-workers');
   const log = join(tmp, 'workers.jsonl');
   const preload = join(tmp, 'record.cjs');
   writeFileSync(preload, `const fs = require('node:fs');
@@ -786,7 +786,7 @@ test('the Notation3 scorer reuses processes and a compile cache without sharing 
   assert.ok(existsSync(cache), 'a cache supplied by the caller must remain');
 });
 test('the Notation3 scorer replaces timed-out workers and finishes later cases', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-n3-timeout-'));
+  const tmp = temporaryFolder('n3-timeout');
   for (let i = 0; i < 3; i++) {
     writeFileSync(join(tmp, `crash-loop-${i}.n3`), `@prefix : <http://example.org/>.
       :a :value 0. { :a :value ?n. (?n 1) math:sum ?next } => { :a :value ?next }.`);
@@ -811,7 +811,7 @@ test('every compiled run has a checking proof', () => {
 });
 
 test('the eyemind options act on the compiled N3 program', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-n3-'));
+  const tmp = temporaryFolder('n3');
   const socrates = 'examples/socrates-n3.n3';
   const proof = command(['--proof', socrates]);
   assert.equal(proof.code, 0, proof.stderr);
