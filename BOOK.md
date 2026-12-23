@@ -3825,10 +3825,10 @@ tests need Chrome; set `CHROME` to its executable if it is not found. On a
 machine with little memory, cap the full run:
 
 ```sh
-systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -- npm test
+systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
 ```
 
-The unit tests, examples and playground tests are divided over three
+The unit tests, examples and playground tests are divided over two
 processes, while the other suites run. Set `EYEMIND_TEST_PROCESSES=1` to
 use one process and less memory.
 
@@ -3887,14 +3887,19 @@ another implementation as well.
 ### 21.3 Publish a release
 
 From a clean checkout, run `./release patch "Describe the changes"`. The
-script switches to `main` and updates it, runs the tests, bumps the
-version, refreshes the reports for the release, and pushes the release
+script switches to `main` and updates it, runs the tests, checks their
+time, bumps the version, refreshes the reports for the release, and pushes the release
 commit together with its annotated tag. GitHub workflows then publish the
 site, the GitHub release and the npm package. Before publishing, the npm
 workflow installs the packed package and runs an example from it, because
 the release script and CI test the commit rather than the package. Use
 `node tools/submit-reports.js --dry-run` to inspect the EARL submissions
 before opening the pull requests at the W3C.
+
+A release stops when its tests take over 25% longer than the median of the
+last five releases. Since a busy machine also slows them, the script first
+runs them once more. After adding many tests, `EYEMIND_RELEASE_SECONDS=400`
+sets the seconds allowed.
 [EARL reports](https://github.com/eyereasoner/eyemind/blob/main/reports/README.md)
 
 Branch protection on `main` requires the CI checks `Node.js latest` and

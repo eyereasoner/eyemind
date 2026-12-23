@@ -21,13 +21,13 @@
 // also reports Notation3 progress and prints the combined table and writes
 // it to REPORT.md.
 //
-// A run of many unit tests or examples divides them over three processes.
+// A run of many unit tests or examples divides them over two processes.
 // This one runs the other sections and the upstream suites first, the second
 // the playground and then the examples that need much memory, and each then
 // takes the next test nobody has taken, the slowest of the last run first,
-// as the third does from the start. More processes do not help: eyemind's
-// speed is that of the memory, which they share. EYEMIND_TEST_PROCESSES sets
-// how many there are. The divided tests are reported last.
+// as any further process does from the start. A third saves about a tenth of
+// the time and needs 1 GB more: eyemind's speed is that of the memory, which
+// they share. EYEMIND_TEST_PROCESSES sets how many there are. The divided tests are reported last.
 import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
@@ -181,7 +181,7 @@ const TIMES = join(ROOT, '.cache', 'test-times.json');
 
 function processCount() {
   const set = Number(process.env.EYEMIND_TEST_PROCESSES);
-  return Number.isInteger(set) && set > 0 ? set : Math.max(1, Math.min(3, cpus().length - 1));
+  return Number.isInteger(set) && set > 0 ? set : Math.max(1, Math.min(2, cpus().length - 1));
 }
 
 // Start the divided tests, in a directory where each process writes a line

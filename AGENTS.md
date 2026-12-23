@@ -282,6 +282,7 @@ instead.
   SHACL 1.2 with complete-report comparison, `earl.js` writes the EARL
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
+  `release-time.js` compares its total time with the latest releases, for `release`.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
   `sync.js`, run with `npm run sync`, stages and refreshes all fourteen upstream
   test caches and records their revisions, and regenerates
@@ -365,10 +366,10 @@ git diff --check
 This machine has little memory and has frozen under heavy jobs. Run the full
 suite and large examples under a cap with no swap, and never start a second
 heavy job alongside one already running:
-`systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -- npm test`.
-`npm test` already divides its tests over three processes, which together
-peak at about 3.7 GB; `EYEMIND_TEST_PROCESSES=1` runs them in one. More processes do not make it
-faster, since they share the speed of the memory.
+`systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
+`npm test` already divides its tests over two processes, which together
+peak at about 2.4 GB; `EYEMIND_TEST_PROCESSES=1` runs them in one. A third saves about a tenth of
+the time and needs a 4 GB cap, since the processes share the speed of the memory.
 Large examples such as `deep-taxonomy-100000` and `path-discovery` produce
 very large proofs; redirect them to a file and inspect focused parts.
 
@@ -532,7 +533,8 @@ CI and Pages workflows. Check the Actions titles and publication after a
 release. The script rejects empty and version-only messages before doing work.
 
 The script requires a clean working tree, switches to `main`, pulls with
-`--ff-only`, runs `npm test` under a memory cap, bumps the version with
+`--ff-only`, runs `npm test` under a memory cap, checks its time with
+`tools/release-time.js`, bumps the version with
 `npm version`, writes it into `src/version.js`, the specifications, the book and the paper with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
@@ -540,6 +542,11 @@ Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and
 publishes the npm package `eyemind` through
 `.github/workflows/publish-npm.yml`, only through npm trusted publishing. See
 the book's Testing and releasing section for existing-tag dispatch.
+
+A release never ships with much slower tests: a run over 25% slower than the
+median of the last five releases is repeated once, in case the machine was
+busy, and a second slow run stops the release before the bump. Then find the
+cause; set `EYEMIND_RELEASE_SECONDS` only for time that added tests explain.
 
 After the bump and version sync, the script runs `npm test -- w3c`, which
 reruns all complete W3C suites, so the committed reports identify the
