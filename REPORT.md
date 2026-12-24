@@ -2,27 +2,27 @@
 
 | Suite | Cases | Passed | Result | Time |
 | --- | ---: | ---: | --- | ---: |
-| npm test: unit tests | 3009 | 3009 | ✅ ok | 164.82 s |
-| npm test: example tests | 1934 | 1934 | ✅ ok | 139.59 s |
-| npm test: Logic Script conformance cases | 1750 | 1750 | ✅ ok | 8.56 s |
-| npm test: Logical English conformance cases | 688 | 688 | ✅ ok | 3.42 s |
+| npm test: unit tests | 3010 | 3010 | ✅ ok | 173.60 s |
+| npm test: example tests | 1934 | 1934 | ✅ ok | 141.44 s |
+| npm test: Logic Script conformance cases | 1750 | 1750 | ✅ ok | 9.44 s |
+| npm test: Logical English conformance cases | 688 | 688 | ✅ ok | 3.43 s |
 | npm test: Prolog conformance cases | 139 | 139 | ✅ ok | 0.77 s |
-| npm test: MobiBench OWL 2 RL cases | 273 | 273 | ✅ ok | 23.96 s |
-| npm test: command-line cases through the eyemind command | 207 | 207 | ✅ ok | 24.78 s |
-| npm test: playground tests | 40 | 40 | ✅ ok | 55.82 s |
-| W3C RDF 1.1 and 1.2 | 1421 | 1421 | ✅ ok | 2.31 s |
-| W3C SPARQL 1.2 RL | 412 | 412 | ✅ ok | 1.73 s |
-| srltests | 52 | 52 | ✅ ok | 0.29 s |
-| W3C RDF Dataset Canonicalization | 86 | 86 | ✅ ok | 0.51 s |
-| W3C JSON-LD API and framing | 1330 | 1330 | ✅ ok | 2.36 s |
-| W3C YAML-LD tests (coverage) | 94 | 74 | ✅ 74 passed, 20 disputed | 0.12 s |
-| Jelly-RDF conformance tests | 367 | 367 | ✅ ok | 0.76 s |
-| W3C SPARQL query tests (coverage) | 1106 | 1106 | ✅ ok | 5.89 s |
-| W3C SPARQL Update tests (coverage) | 172 | 172 | ✅ ok | 0.46 s |
-| SPARQL CDTs tests (coverage) | 659 | 659 | ✅ ok | 9.68 s |
-| W3C SHACL 1.2 | 609 | 609 | ✅ ok | 17.94 s |
-| Logical English 2 examples (coverage) | 87 | 87 | ✅ ok | 1.08 s |
+| npm test: MobiBench OWL 2 RL cases | 273 | 273 | ✅ ok | 19.93 s |
+| npm test: command-line cases through the eyemind command | 207 | 207 | ✅ ok | 25.36 s |
+| npm test: playground tests | 40 | 40 | ✅ ok | 56.49 s |
+| W3C RDF 1.1 and 1.2 | 1421 | 1421 | ✅ ok | 2.39 s |
+| W3C SPARQL 1.2 RL | 412 | 412 | ✅ ok | 1.32 s |
+| srltests | 52 | 52 | ✅ ok | 0.30 s |
+| W3C RDF Dataset Canonicalization | 86 | 86 | ✅ ok | 0.36 s |
+| W3C JSON-LD API and framing | 1330 | 1330 | ✅ ok | 2.39 s |
+| W3C YAML-LD tests (coverage) | 94 | 74 | ✅ 74 passed, 20 disputed | 0.13 s |
+| Jelly-RDF conformance tests | 367 | 367 | ✅ ok | 0.71 s |
+| W3C SPARQL query tests (coverage) | 1106 | 1106 | ✅ ok | 6.21 s |
+| W3C SPARQL Update tests (coverage) | 172 | 172 | ✅ ok | 0.44 s |
+| SPARQL CDTs tests (coverage) | 659 | 659 | ✅ ok | 10.17 s |
+| W3C SHACL 1.2 | 609 | 609 | ✅ ok | 17.80 s |
+| Logical English 2 examples (coverage) | 87 | 87 | ✅ ok | 0.86 s |
 | RDF Messages tests | 35 | 35 | ✅ ok | 0.03 s |
-| notation3tests | 1163 | 1163 | ✅ ok | 2.87 s |
+| notation3tests | 1163 | 1163 | ✅ ok | 3.10 s |
 | QUDT unit catalog v3.5.5 | 2604 | 2604 | ✅ ok | 0.02 s |
-| **Total** | **18237** | **18217** | **99.9% ok** | **239.78 s** |
+| **Total** | **18238** | **18218** | **99.9% ok** | **244.53 s** |
