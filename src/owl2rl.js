@@ -170,10 +170,9 @@ implies([t(P, r('type'), o('FunctionalProperty')), t(X, P, V), t(V, o('different
 implies([ent_graph(G), rv_supported(D)], t(D, r('type'), s('Datatype')));
 implies(ent_graph(G), t(s('Literal'), r('type'), s('Datatype')));
 implies([rdf(_, _, T, G), rv_literal(T)], ent_literal(T, G));
-// A literal is an instance of its own datatype and of every supported
-// datatype whose value space holds its value (dt-type2), and a literal typed
+// A literal is an instance of every supported datatype whose value space
+// holds its value, its own included (dt-type2), and a literal typed
 // with a supported datatype that does not hold its value is a contradiction.
-implies([ent_literal(T, G), rv_datatype(T, D), rv_valid(T)], t(T, r('type'), D));
 implies([ent_literal(T, G), rv_supported(D), rv_member(T, D)], t(T, r('type'), D));
 // dt-not-type
 contradiction([ent_literal(T, G), rdf(T, r('type'), D, G), rv_supported(D), not(rv_member(T, D))]);

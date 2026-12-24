@@ -738,6 +738,52 @@ export const tests = {
     assert.throws(() => program.withFacts([new Struct('edge', [new Var('X'), 'c'])]), /not a ground fact/);
   },
 
+  'messages with OWL, QUDT, SKOS and SHACL together are specialized, in steps that do not grow with the background'() {
+    const P = Object.entries({ '': 'http://example.org/', owl: 'http://www.w3.org/2002/07/owl#', rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+      sh: 'http://www.w3.org/ns/shacl#', qudt: 'http://qudt.org/schema/qudt/', unit: 'http://qudt.org/vocab/unit/', cdt: 'https://w3id.org/cdt/' })
+      .map(([name, iri]) => `PREFIX ${name}: <${iri}>\n`).join('');
+    const schema = `:speed rdfs:domain :Car . :Car rdfs:subClassOf :Thing . :knot owl:sameAs unit:KiloM-PER-HR .
+      :S a sh:NodeShape ; sh:targetClass :Car ; sh:property [ sh:path :owner ; sh:minCount 1 ] .\n`;
+    const cars = (n) => Array.from({ length: n }, (_, i) => `:car${i} a :Car ; :owner :o${i} ; :length "${i} m"^^cdt:length .`).join('\n');
+    const reasoner = (profiles, background, n = 0) => messageReasoner({ quads: parseRdf(P + background + cars(n)).quads, prefixes: {} }, { profiles });
+    // Skolem terms name the clause they come from, which differs when the
+    // message is compiled in.
+    const text = (result) => result.quads.map((quad) => quad.map((term) => write(term)).join(' ').replace(/skolem\(\d+,/g, 'skolem(')).sort();
+    const messages = [':m :speed "36 km/h"^^cdt:speed .', ':m :speed "36 km/h"^^cdt:speed ; :owner :o .', ':m :speed 5 .',
+      ':m :speed [ a qudt:QuantityValue ; qudt:numericValue 36.0 ; qudt:unit :knot ] .', '_:m :owner :car0 .'];
+    for (const profiles of [['shacl'], ['owl2rl', 'qudt', 'skos', 'shacl']]) {
+      const special = reasoner(profiles, schema, 1), whole = reasoner(profiles, schema, 1);
+      whole.specializer.reason = 'compared';
+      for (const message of messages) {
+        const { quads } = parseRdf(P + message);
+        const got = special.infer(quads);
+        assert.ok(got.specialized, `${profiles}: ${message}`);
+        assert.deepEqual(text(got), text(whole.infer(quads)), `${profiles}: ${message}`);
+      }
+    }
+    const steps = (n) => {
+      const ready = reasoner(['owl2rl', 'qudt'], schema, n);
+      const { quads } = parseRdf(P + messages[0]);
+      ready.infer(quads);
+      return ready.infer(quads).stats.inferences;
+    };
+    const [few, many] = [steps(10), steps(30)];
+    assert.ok(many < few * 1.5, `${few} steps, then ${many}`);
+    // A measurement two prepared rules both read is one quantity.
+    const once = reasoner(['qudt'], 'unit:M <http://www.w3.org/2004/02/skos/core#exactMatch> :metre .')
+      .infer(parseRdf(`${P}:m a :C ; :g [ a qudt:QuantityValue ; qudt:numericValue 1.5e0 ; qudt:unit unit:M ] .`).quads);
+    assert.ok(once.specialized);
+    assert.equal(text(once).filter((line) => line.includes('#normalizedQuantity')).length, 1);
+    // Rules sh:entailment names run on each message's data during compilation.
+    const inferring = reasoner(['shacl'], `<urn:shapes> sh:entailment sh:RulesEntailment .
+      :S a sh:NodeShape ; sh:targetSubjectsOf :speed ; sh:rule [ a sh:TripleRule ; sh:predicate :fast ; sh:object true ] ;
+        sh:property [ sh:path :fast ; sh:maxCount 0 ] .`);
+    const found = inferring.infer(parseRdf(`${P}:m :speed 5 .`).quads);
+    assert.equal(found.specialized, false);
+    assert.match(inferring.reason, /evaluated for each message/);
+    assert.ok(text(found).some((line) => line.includes('MaxCountConstraintComponent')));
+  },
+
   'a specialized program keeps rules whose new premise is inside a control goal or a backward clause'() {
     const program = loadText(`fact(seen(old)); fact(kind(a)); implies([kind(X), or(seen(X), alarm(X))], flagged(X));
       implied_by(watched(X), seen(X)); implies([kind(X), watched(X)], tracked(X)); implies(flagged(X), report(X));`);
@@ -747,10 +793,14 @@ export const tests = {
     assert.ok(special);
     assert.deepEqual(run(special.program).derived.map((node) => write(node.goal)).sort(),
       ["flagged('a')", "report('a')", "tracked('a')"]);
-    // Negating facts that can be new is not specialized, nor are arriving
-    // facts of a relation the program has no facts or forward rules for.
-    assert.equal(new Specializer(loadText('fact(kind(a)); fact(seen(b)); implies([kind(X), not(seen(X))], fresh(X));'))
-      .specialize([new Struct('seen', ['a'])]), null);
+    // A rule that negates facts that can be new runs whole, after the others,
+    // with the rules that read its conclusions: what no longer follows is gone.
+    const negating = new Specializer(loadText(`fact(kind(a)); fact(kind(c)); fact(seen(b)); implies([kind(X), not(seen(X))], fresh(X));
+      implies(fresh(X), listed(X)); implies(seen(X), noted(X));`));
+    const after = negating.specialize([new Struct('seen', ['a'])]);
+    assert.deepEqual(run(after.program).derived.map((node) => write(node.goal)).sort(), ["fresh('c')", "listed('c')", "noted('a')"]);
+    // Arriving facts of a relation the program has no facts or forward rules
+    // for are not specialized.
     assert.equal(new Specializer(loadText('fact(kind(a)); implies([kind(X), not(seen(X))], fresh(X));'))
       .specialize([new Struct('seen', ['a'])]), null);
   },

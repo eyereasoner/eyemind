@@ -92,14 +92,16 @@ implied_by(qu_dimension(U, G, D), qu_unit(U, G, D, _, _));
 implied_by(qu_dimension(U, G, iri('http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1')), qu_log(U, G, _, _));
 implied_by(qu_token(T, U, G), qu_builtin_token(T, U));
 for (const p of ['symbol', 'ucumCode', 'expression']) implied_by(qu_token(T, U, G), [ent_base(U, qu(p), L, G), srl_str(L, literal(T, datatype(quString)))]);
+// A unit is aligned with itself here, and only here: OWL makes every resource
+// the same as itself, and no such fact is a new alignment.
 implied_by(qu_align(U, U, G), qu_dimension(U, G, _));
 for (const p of [iri('${SAME_AS}'), iri('${EXACT_MATCH}'), qc('alignedQudtUnit')]) {
-  implied_by(qu_align(Local, U, G), [rdf(Local, p, U, G), qu_dimension(U, G, _)]);
+  implied_by(qu_align(Local, U, G), [rdf(Local, p, U, G), not_identical(Local, U), qu_dimension(U, G, _)]);
 }
 // owl:sameAs and skos:exactMatch are symmetric, so a known unit can name its
 // local alias without --owl2rl or --skos; qconv:alignedQudtUnit is directed.
 for (const p of [iri('${SAME_AS}'), iri('${EXACT_MATCH}')]) {
-  implied_by(qu_align(Local, U, G), [rdf(U, p, Local, G), qu_dimension(U, G, _)]);
+  implied_by(qu_align(Local, U, G), [rdf(U, p, Local, G), not_identical(Local, U), qu_dimension(U, G, _)]);
 }
 implied_by(qu_custom_profile(P, G), ent_base(P, qc('targetUnit'), _, G));
 implied_by(qu_profile(P, DT, U, Code, G), [qu_builtin_profile(P, DT, U, Code), not(qu_custom_profile(P, G))]);
@@ -132,11 +134,11 @@ implied_by(qu_ratio(V, U, G, R), [qu_unit(U, G, _, M, O), float64('add', V, O, A
 implied_by(qu_ratio(V, U, G, R), [qu_log(U, G, B, E), float64('mul', V, E, X), is_float(X), is(LB, log(B)), float64('mul', X, LB, Ln), is_float(Ln), lt(Ln, float(709.782712893384)), is(R, pow(B, X))]);
 implied_by(qu_from_ratio(R, T, G, V), [qu_unit(T, G, _, M, O), float64('div', R, M, A), float64('sub', A, O, V), is_float(V)]);
 implied_by(qu_from_ratio(R, T, G, V), [qu_log(T, G, B, E), gt(R, 0.0), is(LR, log(R)), is(LB, log(B)), float64('div', LR, LB, A), float64('div', A, E, V), is_float(V)]);
-implies([qu_input(S, P, Q, Kind, U, V, T, Code, DT, G), qu_ratio(V, U, G, R), qu_from_ratio(R, T, G, N), srl_make('double', N, Number), number_chars(N, Cs), atom_chars(L, Cs), atom_concat(L, ' ', A), atom_concat(A, Code, Lexical)], [
+implies([qu_input(S, P, Q, Kind, U, V, T, Code, DT, G), qu_ratio(V, U, G, R), qu_from_ratio(R, T, G, N), srl_make('double', N, literal(Digits, datatype('http://www.w3.org/2001/XMLSchema#double'))), number_chars(N, Cs), atom_chars(L, Cs), atom_concat(L, ' ', A), atom_concat(A, Code, Lexical)], [
   rdf(S, qc('normalizedQuantity'), B, G), rdf(S, qc('normalizedUcumLiteral'), literal(Lexical, datatype('https://w3id.org/cdt/ucum')), G),
   rdf(S, qc('normalizedCdtLiteral'), literal(Lexical, datatype(DT)), G),
   rdf(B, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), qu('QuantityValue'), G),
-  rdf(B, qu('numericValue'), Number, G), rdf(B, qu('unit'), T, G), rdf(B, qc('sourceProperty'), P, G), qu_source(B, Kind, Q, G), rdf(B, qc('sourceUnit'), U, G)
+  rdf(B, qu('numericValue'), literal(Digits, datatype('http://www.w3.org/2001/XMLSchema#double')), G), rdf(B, qu('unit'), T, G), rdf(B, qc('sourceProperty'), P, G), qu_source(B, Kind, Q, G), rdf(B, qc('sourceUnit'), U, G)
 ]);
 // The source of a normalized quantity, with the property of its kind, so that
 // every rule names the properties it concludes and messages can be specialized.

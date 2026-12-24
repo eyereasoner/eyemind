@@ -518,6 +518,9 @@ function stratify(clauses, stratifying) {
   const index = headIndex(clauses);
   const everyHead = [];
   for (const clause of clauses) for (const head of clause.plainHeads) everyHead.push([clause, head]);
+  // Each head renamed once, however many goals it is compared with.
+  const renamed = new Map();
+  const env = new Env();
   for (const clause of clauses) {
     if (clause.parentId !== null && ranks.has(clause.parentId)) {
       const edge = [clause.id, clause.parentId, false];
@@ -535,10 +538,16 @@ function stratify(clauses, stratifying) {
         // A source fact depends on nothing, so its rank stays 0: one matching
         // fact ranks the goal as all of them would.
         let factMatched = false;
+        const wanted = candidates.length ? freshTerm(depGoal, 'dependency') : null;
         for (const [candidateClause, head] of candidates) {
           const fact = !candidateClause.forward && !candidateClause.body.length && candidateClause.parentId === null;
           if (fact && factMatched) continue;
-          if (unify(freshTerm(depGoal, 'dependency'), freshTerm(head, 'head'), new Env())) {
+          let fresh = renamed.get(head);
+          if (fresh === undefined) renamed.set(head, (fresh = freshTerm(head, 'head')));
+          const mark = env.mark();
+          const matches = unify(wanted, fresh, env);
+          env.undo(mark);
+          if (matches) {
             if (fact) factMatched = true;
             const edge = [clause.id, candidateClause.id, closed];
             edges.push(edge);

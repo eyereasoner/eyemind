@@ -60,7 +60,7 @@ instead.
     and reasons over streamed messages with a background graph, planning
     the rules by property and class from trusted SHACL shapes;
     `specialize.js` specializes a program to the shape of facts that arrive
-    repeatedly, after closing its own facts once, and prunes it to an output
+    repeatedly, after closing its own facts once, leaving rules whose negations new facts can overturn whole, and prunes it to an output
     contract of `query(rdf(...))` statements or SHACL output shapes, after
     specializing it at once to the message triples SHACL input shapes describe; `rdf-values.js` supplies
     shared LS datatype and value rules. `qudt.js`, `skos.js` and `shacl.js`

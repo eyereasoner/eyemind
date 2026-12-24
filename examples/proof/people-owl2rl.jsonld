@@ -1781,7 +1781,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/people#Employee'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -1854,7 +1854,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -1920,7 +1920,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -1982,7 +1982,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2044,7 +2044,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Alice'), iri('https://example.org/people#knows'), iri('https://example.org/people#Bob'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2110,7 +2110,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2165,7 +2165,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2219,7 +2219,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2273,7 +2273,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#knows'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2327,7 +2327,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2381,7 +2381,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2435,7 +2435,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2489,7 +2489,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2543,7 +2543,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2597,7 +2597,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2651,7 +2651,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2705,7 +2705,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2759,7 +2759,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2813,7 +2813,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2867,7 +2867,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2921,7 +2921,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -2975,7 +2975,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3029,7 +3029,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#knows'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3083,7 +3083,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3137,7 +3137,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3191,7 +3191,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3245,7 +3245,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3295,7 +3295,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3345,7 +3345,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3395,7 +3395,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3445,7 +3445,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3502,7 +3502,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3548,7 +3548,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3594,7 +3594,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#knows'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/people#knows'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3640,7 +3640,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3686,7 +3686,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3732,7 +3732,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#range'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3778,7 +3778,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/people#colleague'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3824,7 +3824,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('https://example.org/people#Employee'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3870,7 +3870,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3916,7 +3916,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -3962,7 +3962,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4008,7 +4008,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4054,7 +4054,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4100,7 +4100,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4146,7 +4146,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('https://example.org/people#Researcher'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4192,7 +4192,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4238,7 +4238,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#Researcher'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4310,7 +4310,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4382,7 +4382,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#Employee'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4454,7 +4454,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4526,7 +4526,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#colleague'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4598,7 +4598,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4670,7 +4670,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#knows'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#knows'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4742,7 +4742,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4814,7 +4814,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#range'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4886,7 +4886,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Alice'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#Alice'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -4958,7 +4958,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5030,7 +5030,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Bob'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/people#Bob'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5102,7 +5102,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#label'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5170,7 +5170,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#comment'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5212,7 +5212,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5254,7 +5254,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5296,7 +5296,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#deprecated'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5338,7 +5338,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#versionInfo'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5380,7 +5380,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#priorVersion'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5422,7 +5422,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5464,7 +5464,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5506,7 +5506,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5548,7 +5548,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5590,7 +5590,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5636,7 +5636,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5682,7 +5682,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5728,7 +5728,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5774,7 +5774,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5820,7 +5820,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Employee'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('https://example.org/people#Employee'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5871,7 +5871,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Person'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('https://example.org/people#Person'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5922,7 +5922,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -5973,7 +5973,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6024,7 +6024,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#Researcher'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('https://example.org/people#Researcher'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6075,7 +6075,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6126,7 +6126,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6177,7 +6177,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#knows'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('https://example.org/people#knows'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6228,7 +6228,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6279,7 +6279,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6330,7 +6330,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2000/01/rdf-schema#range'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6381,7 +6381,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('https://example.org/people#colleague'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6432,7 +6432,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6479,7 +6479,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6526,7 +6526,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6573,7 +6573,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6620,7 +6620,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6667,7 +6667,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6714,7 +6714,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6761,7 +6761,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6808,7 +6808,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6855,7 +6855,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6902,7 +6902,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6949,7 +6949,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -6996,7 +6996,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7043,7 +7043,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7090,7 +7090,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7137,7 +7137,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7184,7 +7184,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7231,7 +7231,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7278,7 +7278,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7325,7 +7325,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7372,7 +7372,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7419,7 +7419,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7466,7 +7466,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7513,7 +7513,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7560,7 +7560,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7607,7 +7607,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7654,7 +7654,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7701,7 +7701,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7748,7 +7748,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7795,7 +7795,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7842,7 +7842,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7889,7 +7889,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7936,7 +7936,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -7983,7 +7983,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8030,7 +8030,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8077,7 +8077,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8119,7 +8119,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2000/01/rdf-schema#domain'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8174,7 +8174,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('https://example.org/people#colleague'), iri('http://www.w3.org/2000/01/rdf-schema#range'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8229,7 +8229,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8283,7 +8283,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8337,7 +8337,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8391,7 +8391,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8445,7 +8445,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8499,7 +8499,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#label'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8553,7 +8553,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8607,7 +8607,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#comment'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8661,7 +8661,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8715,7 +8715,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8769,7 +8769,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#deprecated'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8823,7 +8823,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#versionInfo'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8877,7 +8877,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#priorVersion'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8931,7 +8931,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -8985,7 +8985,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9039,7 +9039,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9093,7 +9093,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9147,7 +9147,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9201,7 +9201,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9255,7 +9255,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9309,7 +9309,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9363,7 +9363,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9417,7 +9417,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9471,7 +9471,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9525,7 +9525,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9579,7 +9579,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9633,7 +9633,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9687,7 +9687,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9741,7 +9741,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9795,7 +9795,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9849,7 +9849,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9903,7 +9903,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -9957,7 +9957,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10011,7 +10011,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10065,7 +10065,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10119,7 +10119,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10173,7 +10173,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10227,7 +10227,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10281,7 +10281,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10335,7 +10335,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10389,7 +10389,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10443,7 +10443,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10497,7 +10497,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10551,7 +10551,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10605,7 +10605,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10659,7 +10659,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10713,7 +10713,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10767,7 +10767,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10821,7 +10821,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10875,7 +10875,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10929,7 +10929,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -10983,7 +10983,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11037,7 +11037,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11091,7 +11091,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11145,7 +11145,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11199,7 +11199,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11253,7 +11253,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11307,7 +11307,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11361,7 +11361,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11411,7 +11411,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11461,7 +11461,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11511,7 +11511,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11561,7 +11561,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11611,7 +11611,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11661,7 +11661,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11707,7 +11707,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11753,7 +11753,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11799,7 +11799,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11845,7 +11845,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11891,7 +11891,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11937,7 +11937,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -11983,7 +11983,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12029,7 +12029,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12075,7 +12075,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12121,7 +12121,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12167,7 +12167,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12213,7 +12213,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12259,7 +12259,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12305,7 +12305,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12351,7 +12351,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12397,7 +12397,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12443,7 +12443,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12489,7 +12489,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12535,7 +12535,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12581,7 +12581,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12627,7 +12627,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12673,7 +12673,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12719,7 +12719,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12765,7 +12765,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12811,7 +12811,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12857,7 +12857,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12903,7 +12903,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12949,7 +12949,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -12995,7 +12995,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13041,7 +13041,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13087,7 +13087,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13133,7 +13133,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13179,7 +13179,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13225,7 +13225,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13271,7 +13271,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13317,7 +13317,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13363,7 +13363,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13409,7 +13409,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13455,7 +13455,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13501,7 +13501,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13547,7 +13547,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13593,7 +13593,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13639,7 +13639,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13685,7 +13685,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13731,7 +13731,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13777,7 +13777,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13823,7 +13823,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13869,7 +13869,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13915,7 +13915,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -13987,7 +13987,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14059,7 +14059,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14131,7 +14131,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14203,7 +14203,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#label'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14275,7 +14275,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14347,7 +14347,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#comment'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#comment'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14419,7 +14419,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14491,7 +14491,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14563,7 +14563,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#deprecated'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#deprecated'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14635,7 +14635,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#versionInfo'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#versionInfo'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14707,7 +14707,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#priorVersion'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#priorVersion'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14779,7 +14779,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14851,7 +14851,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#incompatibleWith'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14923,7 +14923,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -14995,7 +14995,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15067,7 +15067,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15139,7 +15139,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15211,7 +15211,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15283,7 +15283,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15355,7 +15355,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15427,7 +15427,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15499,7 +15499,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15571,7 +15571,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15643,7 +15643,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15715,7 +15715,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15787,7 +15787,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15859,7 +15859,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -15931,7 +15931,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16003,7 +16003,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16075,7 +16075,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16147,7 +16147,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16219,7 +16219,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16291,7 +16291,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16363,7 +16363,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16435,7 +16435,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16507,7 +16507,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16579,7 +16579,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16651,7 +16651,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16723,7 +16723,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16795,7 +16795,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16867,7 +16867,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -16939,7 +16939,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17011,7 +17011,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17083,7 +17083,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17155,7 +17155,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17227,7 +17227,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17299,7 +17299,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17371,7 +17371,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17443,7 +17443,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17515,7 +17515,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17587,7 +17587,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17659,7 +17659,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17731,7 +17731,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17803,7 +17803,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17875,7 +17875,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17947,7 +17947,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Class'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -17998,7 +17998,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18049,7 +18049,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#Class'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18100,7 +18100,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18151,7 +18151,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18202,7 +18202,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18253,7 +18253,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18304,7 +18304,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18355,7 +18355,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18405,7 +18405,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18455,7 +18455,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18505,7 +18505,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18555,7 +18555,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18605,7 +18605,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18655,7 +18655,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18705,7 +18705,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18755,7 +18755,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18805,7 +18805,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18855,7 +18855,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18905,7 +18905,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -18955,7 +18955,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19005,7 +19005,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19055,7 +19055,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19105,7 +19105,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19155,7 +19155,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19205,7 +19205,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19255,7 +19255,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19305,7 +19305,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19355,7 +19355,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19405,7 +19405,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19455,7 +19455,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19505,7 +19505,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19555,7 +19555,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19605,7 +19605,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19655,7 +19655,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19705,7 +19705,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19755,7 +19755,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19805,7 +19805,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19855,7 +19855,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19905,7 +19905,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -19955,7 +19955,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20005,7 +20005,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20055,7 +20055,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20105,7 +20105,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20155,7 +20155,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20201,7 +20201,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20247,7 +20247,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20293,7 +20293,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20339,7 +20339,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20385,7 +20385,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20431,7 +20431,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20477,7 +20477,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20523,7 +20523,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20569,7 +20569,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20615,7 +20615,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20661,7 +20661,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20707,7 +20707,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20753,7 +20753,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20799,7 +20799,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20845,7 +20845,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20891,7 +20891,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20937,7 +20937,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -20983,7 +20983,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21029,7 +21029,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21075,7 +21075,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21121,7 +21121,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21167,7 +21167,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21213,7 +21213,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21259,7 +21259,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21305,7 +21305,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21351,7 +21351,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21397,7 +21397,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21443,7 +21443,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21489,7 +21489,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21535,7 +21535,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21581,7 +21581,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21627,7 +21627,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21673,7 +21673,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21719,7 +21719,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21765,7 +21765,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21811,7 +21811,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21857,7 +21857,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21903,7 +21903,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21949,7 +21949,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -21995,7 +21995,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22041,7 +22041,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22087,7 +22087,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22133,7 +22133,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22179,7 +22179,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22225,7 +22225,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22271,7 +22271,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22317,7 +22317,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22363,7 +22363,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22409,7 +22409,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22455,7 +22455,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22501,7 +22501,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22547,7 +22547,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22593,7 +22593,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22639,7 +22639,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22685,7 +22685,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22731,7 +22731,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22777,7 +22777,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22823,7 +22823,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22869,7 +22869,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22915,7 +22915,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -22961,7 +22961,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23007,7 +23007,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23053,7 +23053,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23099,7 +23099,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23145,7 +23145,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23191,7 +23191,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23237,7 +23237,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23283,7 +23283,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23329,7 +23329,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23375,7 +23375,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23421,7 +23421,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#integer'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23472,7 +23472,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#long'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23523,7 +23523,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#int'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23574,7 +23574,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#short'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23625,7 +23625,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#byte'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23676,7 +23676,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23727,7 +23727,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23778,7 +23778,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23829,7 +23829,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23880,7 +23880,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23931,7 +23931,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -23982,7 +23982,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24033,7 +24033,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24084,7 +24084,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#decimal'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24135,7 +24135,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#float'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24186,7 +24186,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#double'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24237,7 +24237,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#boolean'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24288,7 +24288,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#string'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24339,7 +24339,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24390,7 +24390,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#token'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24441,7 +24441,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#language'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24492,7 +24492,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#Name'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24543,7 +24543,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NCName'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24594,7 +24594,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24645,7 +24645,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#anyURI'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24696,7 +24696,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#date'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24747,7 +24747,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTime'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24798,7 +24798,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24849,7 +24849,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#time'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24900,7 +24900,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -24951,7 +24951,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -25002,7 +25002,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -25053,7 +25053,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -25104,7 +25104,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",
@@ -25155,7 +25155,7 @@
     {
       "@type": "Step",
       "fact": "result_rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')",
-      "by": "clause(587)",
+      "by": "clause(586)",
       "bindings": [
         {
           "variable": "S",

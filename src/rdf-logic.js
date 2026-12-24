@@ -362,12 +362,17 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
   // of the graph. A message whose units need facts that the background's
   // program lacks runs the whole program, compiled with its own units; the
   // others, such as those of QUDT's builtin units, are specialized.
-  const qudt = profiles.includes('qudt'), usePlan = planned && !qudt;
+  // The rules sh:entailment names run on the data during compilation, and a
+  // SHACL expression that reads the clock or draws a random value has one
+  // moment and seed for each compiled program: such messages run whole too.
+  const inferred = profiles.includes('shacl') && shaclEntailment(quads) !== null;
+  const qudt = profiles.includes('qudt'), usePlan = planned && !qudt && !inferred;
   const backgroundUnits = qudt ? qudtUnits(quads) : '';
   const background = compileRdfLogic({ quads, prefixes }, { ...options, stream: true });
   // Trusted SHACL shapes plan the rules first, as rdfjs-inference-engine does.
   const program = usePlan ? planRules(background.program, quads, { input: expected && vocabularyOf(expected.patterns),
     output: wanted && vocabularyOf(wanted) }) : background.program;
+  const compiledEach = inferred || background.program.clauses.some((clause) => key(clause.head) === 'srl_execution/2');
   const specializer = new Specializer(program, { quads: ['rdf/4', 'ent_base/4'], limits,
     wanted: wanted && wanted.flatMap((pattern) => [pattern, new Struct('ent_report', pattern.args)]) });
   // The program for the messages an input shape describes is made at once.
@@ -379,7 +384,7 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
   const answers = (program, limits) => run(program, limits).conclusions.filter((t) => t instanceof Struct && t.name === 'result_rdf');
   return {
     prefixes: background.prefixes,
-    reason: specializer.reason,
+    reason: compiledEach ? 'its SHACL shapes are evaluated for each message' : specializer.reason,
     specializer,
     // limits are run()'s bounds. The result has the added quads, whether
     // the rules were specialized, and the specialized program's sources the
@@ -391,7 +396,7 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
       const shaped = expected ? { dropped: all.length - message.length } : {};
       const facts = message.flatMap((q) => [new Struct('rdf', q), new Struct('ent_base', q)]);
       const ownUnits = qudt && qudtUnits([...quads, ...message]) !== backgroundUnits;
-      const special = ownUnits ? null : specializer.specialize(facts);
+      const special = ownUnits || compiledEach ? null : specializer.specialize(facts);
       if (special !== null) {
         const result = run(special.program, runLimits);
         const added = result.derived.map((node) => node.goal).filter((t) => !special.old.has(identity(t)) &&
