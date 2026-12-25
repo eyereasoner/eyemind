@@ -60,7 +60,8 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [6.3 Reusing an answer](#63-reusing-an-answer)
     - [6.4 Words into trees](#64-words-into-trees)
     - [6.5 When the answer is wrong](#65-when-the-answer-is-wrong)
-    - [6.6 Historical background](#66-historical-background)
+    - [6.6 Datalog tables](#66-datalog-tables)
+    - [6.7 Historical background](#67-historical-background)
 - [Part III — Puzzles and models](#part-iii--puzzles-and-models)
   - [7. Crossings, plans and routes](#7-crossings-plans-and-routes)
     - [7.1 Give each step a price](#71-give-each-step-a-price)
@@ -109,7 +110,7 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [15.1 Reading a result](#151-reading-a-result)
     - [15.2 Loading a program](#152-loading-a-program)
     - [15.3 Checking and exchanging proofs](#153-checking-and-exchanging-proofs)
-    - [15.4 Logical English and Prolog](#154-logical-english-and-prolog)
+    - [15.4 Logical English, Prolog and Datalog](#154-logical-english-prolog-and-datalog)
     - [15.5 Updating a dataset](#155-updating-a-dataset)
   - [16. Format and profile APIs](#16-format-and-profile-apis)
   - [17. RDF formats](#17-rdf-formats)
@@ -192,7 +193,7 @@ The [catalog](https://eyereasoner.github.io/eyemind/examples/) opens each
 example in the playground. You can edit the program, check a saved proof,
 look for unused clauses or process a log of RDF messages one at a time.
 The [browser conformance suites](https://eyereasoner.github.io/eyemind/playground/conformance)
-let you run individual cases for Logic Script, Logical English and Prolog.
+let you run individual cases for Logic Script, Logical English, Prolog and Datalog.
 
 The playground runs the reasoner in your own browser. **Share link** copies
 a link that contains your program, its options and a loaded proof, so a
@@ -1797,7 +1798,53 @@ that follows from wrong rules; only comparing the result with what the
 rule was meant to do exposes the bug.
 [Declarative fault localization](https://eyereasoner.github.io/eyemind/examples/deck/declarative-fault-localization-pl)
 
-### 6.6 Historical background
+### 6.6 Datalog tables
+
+Imagine a timetable with two columns. One row takes you from A to B,
+another from B to C. A traveller wants to see every pair of stops
+connected by a journey of one or more legs. Save this as `journeys.dl`.
+
+```datalog
+.decl edge(a:symbol, b:symbol)
+.decl path(a:symbol, b:symbol)
+edge("A", "B").
+edge("B", "C").
+path(X, Y) :- edge(X, Y).
+path(X, Z) :- path(X, Y), edge(Y, Z).
+.output path
+```
+
+Run `eyemind journeys.dl`. The first rule copies the two direct links.
+The second joins on Y, the stop where you change trains. Its new row
+can serve as the first part of a longer trip in the next round.
+
+```text
+path("A", "B").
+path("A", "C").
+path("B", "C").
+```
+
+Even a return train cannot make the table grow forever. A pair already
+in the table stays there once. The [routes example](https://eyereasoner.github.io/eyemind/examples/deck/routes-dl)
+adds a loop and uses `!leg(X, _)` to find a terminus. The underscore
+accepts any destination. The absence test succeeds only if no train
+leaves X. A negative dependency cannot lead back to the same relation.
+
+Each column holds a quoted `symbol` or an integer `number`. A name in
+an argument position is a variable, even in lowercase. A positive body
+atom must supply each named variable before a test can use it. The
+[stock example](https://eyereasoner.github.io/eyemind/examples/deck/restock-dl)
+compares counts and excludes pending orders. [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-dl)
+shows how the same rule follows several subclass links.
+
+Several `.dl` files form one program. Each `.output` asks for a complete
+relation in sorted order. Use `--program` to see the forward rules and
+queries, or `--prove-and-check` to verify the answers against them.
+The [Datalog specification](https://eyereasoner.github.io/eyemind/DL-SPEC)
+defines the subset. Supply the facts in Datalog. This mode has no RDF
+input, file imports, aggregates or arithmetic expressions.
+
+### 6.7 Historical background
 
 In July 1970 two young researchers, Robert Pasero and Philippe Roussel,
 arrived in Montreal at the invitation of Alain Colmerauer, who was
@@ -2202,9 +2249,9 @@ decision about who may use it.
 
 ## 9. Data with names
 
-![Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
+![Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and Datalog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
 
-<p aria-hidden="true"><em>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
+<p aria-hidden="true"><em>Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and Datalog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
 
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property
@@ -3075,6 +3122,7 @@ Logic Script statements, including when read from standard input.
 | `.n3`, `.srl` | Notation3 and SPARQL RL. |
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
+| `.dl` | Typed Datalog facts, rules and output requests. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
 | `.json` | Supply credentials, keys, earlier presentations and revocation lists alongside an LS program with [`Present`](#37-proofs-that-keep-secrets). |
 
@@ -3253,7 +3301,7 @@ clauses of the exported program.
 | --- | --- |
 | RDF | `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `yaml-ld`, `cbor-ld`, `jelly` |
 | Logic Script terms | `eyemind` |
-| Answers in the input language | `n3`, `le`, `pl`, each for the matching input. Logical English keeps the document's language. |
+| Answers in the input language | `n3`, `le`, `pl`, `dl`, each for the matching input. Logical English keeps the document's language. |
 | SELECT and ASK | `sparql-json`, `sparql-xml`. SELECT also accepts `csv` and `tsv`. |
 | Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. |
 
@@ -3262,7 +3310,7 @@ clauses of the exported program.
 | Input or operation | Default format |
 | --- | --- |
 | Logic Script | `json-ld` |
-| Logical English, Prolog, Notation3 | `le`, `pl`, `n3` respectively |
+| Logical English, Prolog, Datalog, Notation3 | `le`, `pl`, `dl`, `n3` respectively |
 | SELECT and ASK | `sparql-json` |
 | SPARQL Update | `trig` |
 | SPARQL RL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE | `turtle` |
@@ -3504,15 +3552,16 @@ and any credentials as `[text, filename]` pairs.
 | Recover proof text from JSON-LD | `lsJsonToProof(text)` |
 | Write the check report as JSON-LD | `reportToLsJson(report)` |
 
-### 15.4 Logical English and Prolog
+### 15.4 Logical English, Prolog and Datalog
 
-Both compilers return a Logic Script `program` and its standalone
+These compilers return a Logic Script `program` and its standalone
 JavaScript `text`. Run the program and pass the result and the compiled
 document to the matching writer.
 
 | Language | Compile | Write answers |
 | --- | --- | --- |
 | Logical English | `compileLe([[text, filename], ...], io)` | `writeLe(result, loaded)` |
+| Datalog | `compileDl([[text, filename], ...])` | `writeDl(result, loaded)` |
 | Prolog | `compilePl([[text, filename], ...])` | `writePl(result, loaded)` |
 
 For Logical English, `explainLe(loaded, proof)` checks the proof and
@@ -3947,7 +3996,8 @@ Each language's conformance suite accepts `--command`, so it can test
 another implementation as well.
 [Logic Script](https://eyereasoner.github.io/eyemind/ls-conformance/) ·
 [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/) ·
-[Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/)
+[Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) ·
+[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/)
 
 ### 21.3 Publish a release
 

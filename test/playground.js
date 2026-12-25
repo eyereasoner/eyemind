@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { loadCases } from '../ls-conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
+import { loadCases as loadDlCases } from '../dl-conformance/run.js';
 import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
 import { encodeCborLd } from '../src/cbor-ld.js';
 import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
@@ -303,6 +304,7 @@ export const tests = [
     assert.ok(groups['Logical English'].includes('socrates-en-le'));
     assert.ok(groups['Logisch Nederlands'].includes('socrates-nl-le'));
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
+    assert.ok(groups.Datalog.includes('routes-dl'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
     assert.ok(groups['Logic Script'].includes('family') && groups['Logic Script'].includes('age'));
@@ -489,6 +491,23 @@ export const tests = [
     await p.run();
     assert.match(await p.status(), /^Contradiction · exit 65/);
     assert.equal(await p.output(), '');
+  }],
+
+  ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
+    const p = driver(page);
+    for (const name of ['socrates-dl', 'routes-dl', 'restock-dl']) {
+      await p.open(`${base}#example=${name}`);
+      await p.run();
+      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.dl`, import.meta.url), 'utf8'));
+    }
+    await page.evaluate(`(() => {
+      HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+      document.getElementById('save-output').click();
+    })()`);
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.dl');
+    await p.select('mode', '--prove-and-check');
+    await p.run();
+    assert.match(await p.output(), /verdict\('checked'\)/);
   }],
 
   ['Prolog examples download Prolog answers and check their JavaScript proofs', async (page, base) => {
@@ -1180,7 +1199,7 @@ query(or(q(X), r(X)))`));
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../DL-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Paper').getAttribute('href')"), '../PAPER');
 
@@ -1237,6 +1256,11 @@ query(or(q(X), r(X)))`));
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Prolog');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: PL-SPEC.'))"));
     await runSample('the first program', plCount);
+    await p.follow('#dl-suite', new URL('conformance?suite=dl', base).href);
+    const dlCount = loadDlCases().length;
+    await ready(dlCount);
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Datalog');
+    await runSample('recursive paths', dlCount);
     // The JSON-LD cases are part of the Logic Script suite, which an older link to them opens.
     await p.follow('#ls-suite', new URL('conformance', base).href);
     await ready(count);

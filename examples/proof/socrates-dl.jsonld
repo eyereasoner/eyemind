@@ -1,0 +1,88 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:member', 'Socrates', 'mortal')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:member', 'Socrates', 'human')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:member', 'Socrates', 'living being')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:member', 'Socrates', 'mortal')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Socrates'"
+        },
+        {
+          "variable": "V1",
+          "value": "'human'"
+        },
+        {
+          "variable": "V2",
+          "value": "'mortal'"
+        }
+      ],
+      "uses": [
+        "struct('$dl:member', 'Socrates', 'human')",
+        "struct('$dl:subclass', 'human', 'mortal')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:member', 'Socrates', 'human')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:member', 'Socrates', 'living being')",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Socrates'"
+        },
+        {
+          "variable": "V1",
+          "value": "'mortal'"
+        },
+        {
+          "variable": "V2",
+          "value": "'living being'"
+        }
+      ],
+      "uses": [
+        "struct('$dl:member', 'Socrates', 'mortal')",
+        "struct('$dl:subclass', 'mortal', 'living being')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$dl:member', A, B)",
+      "facts": [
+        "struct('$dl:member', 'Socrates', 'mortal')",
+        "struct('$dl:member', 'Socrates', 'living being')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:member', A, B)",
+      "answers": [
+        "struct('$dl:member', 'Socrates', 'mortal')",
+        "struct('$dl:member', 'Socrates', 'living being')",
+        "struct('$dl:member', 'Socrates', 'human')"
+      ]
+    }
+  ]
+}

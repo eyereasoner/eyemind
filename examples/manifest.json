@@ -1596,6 +1596,27 @@
     "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
+    "name": "socrates-dl",
+    "files": [
+      "socrates-dl.dl"
+    ],
+    "description": "Follow class membership through two subclass links"
+  },
+  {
+    "name": "routes-dl",
+    "files": [
+      "routes-dl.dl"
+    ],
+    "description": "Follow a cycle and find the reachable terminus"
+  },
+  {
+    "name": "restock-dl",
+    "files": [
+      "restock-dl.dl"
+    ],
+    "description": "Compare quantities and exclude items already on order"
+  },
+  {
     "name": "socrates-pl",
     "files": [
       "socrates-pl.pl"

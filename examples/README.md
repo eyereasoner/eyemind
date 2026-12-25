@@ -7,7 +7,8 @@ human, and every human is mortal. Look for both classes in the answers.
 **Compare the same question across languages.** Open the decks for
 [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le),
 [Logic Script (LS)](https://eyereasoner.github.io/eyemind/examples/deck/socrates),
-[Prolog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) or
+[Prolog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl),
+[Datalog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-dl) or
 [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3).
 Each deck explains the result and links to the source and Playground.
 Where available, it also links to the saved proof and check report in JSON-LD.
@@ -80,6 +81,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Schema inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference) (Logic Script) — Variable predicates read an RDF Schema in JSON-LD to type Koko, relate Alice to Bob and classify both as people
 - [Scoped audit](https://eyereasoner.github.io/eyemind/examples/deck/scoped-audit) (Logic Script) — Presence and absence within separate quoted graphs
 - [Shared existential](https://eyereasoner.github.io/eyemind/examples/deck/shared-existential-n3) (Notation3) — A top-level @forSome witness is the one individual a universal conclusion talks about
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-dl) (Datalog) — Follow class membership through two subclass links
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3) (Notation3) — Class membership follows the subclass hierarchy in Notation3
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) (Logical English) — Class membership follows the subclass hierarchy in Logical English
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
@@ -132,6 +134,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Staffing a Rust project](https://eyereasoner.github.io/eyemind/examples/deck/staffing) (Logic Script) — A comparison, a negation, a disjunction and a second query stand for SPARQL's FILTER, MINUS, BIND and OPTIONAL
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL RL) — Grouped stock records yield location counts, totals, minimums and maximums
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory) (Logic Script) — Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds
+- [Stock below the minimum](https://eyereasoner.github.io/eyemind/examples/deck/restock-dl) (Datalog) — Compare quantities and exclude items already on order
 - [The critical path of a release](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-pl) (Prolog) — Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five) (Logic Script) — A count over the criteria on an RDF-list checklist scores four submissions and qualifies the two that meet at least three
@@ -195,6 +198,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Path discovery](https://eyereasoner.github.io/eyemind/examples/deck/path-discovery) (Logic Script) — Full airport network with configurable endpoints and maximum stopovers
 - [Planning a drone corridor route](https://eyereasoner.github.io/eyemind/examples/deck/drone-corridor-planner-pl) (Prolog) — Tabled recursion over battery and permit states lists the 17 drone routes from Gent to Oostende, within seven actions, that meet a belief and cost threshold
 - [Reachability](https://eyereasoner.github.io/eyemind/examples/deck/reachability) (Logic Script) — Finite closure in a graph containing a cycle
+- [Reachable stops](https://eyereasoner.github.io/eyemind/examples/deck/routes-dl) (Datalog) — Follow a cycle and find the reachable terminus
 - [River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-pl) (Prolog) — A search with a negation as its loop check finds both seven-crossing wolf, goat and cabbage plans
 - [River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le) (Logical English) — States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans
 - [Shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le) (Logical English) — Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle

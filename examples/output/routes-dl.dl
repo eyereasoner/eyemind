@@ -1,0 +1,4 @@
+reachable("beach").
+reachable("hub").
+reachable("pier").
+terminus("beach").

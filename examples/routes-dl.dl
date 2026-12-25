@@ -1,0 +1,21 @@
+// A train can return to the hub. Find every stop reachable from the
+// depot and every terminus using recursion and a negative wildcard.
+
+.decl leg(origin:symbol, destination:symbol)
+.decl reachable(stop:symbol)
+.decl terminus(stop:symbol)
+
+leg("depot", "hub").
+leg("hub", "pier").
+leg("pier", "hub").
+leg("pier", "beach").
+leg("hub", "beach").
+leg("airport", "city").
+
+reachable(Y) :- leg("depot", Y).
+reachable(Y) :- reachable(X), leg(X, Y).
+
+// A terminus is reachable and has no outgoing leg to any stop.
+terminus(X) :- reachable(X), !leg(X, _).
+.output reachable
+.output terminus

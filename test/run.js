@@ -10,7 +10,7 @@
 //     npm test -- -k skolem          only tests whose line contains "skolem"
 //     npm test -- w3c                only the upstream suites and EARL reports
 //
-// Sections: unit, examples, ls-conformance, le-conformance, pl-conformance,
+// Sections: unit, examples, ls-conformance, le-conformance, pl-conformance, dl-conformance,
 // mobibench, cli, playground. The playground section needs Chrome (CHROME
 // names it when it is not on the PATH); without one it says so and runs
 // nothing. Each test prints OK or FAIL, its
@@ -40,6 +40,7 @@ import { check, execute, loadCases, shellSplit } from '../ls-conformance/run.js'
 import { isScriptCase } from '../ls-conformance/script-cli.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
+import { loadCases as loadDlCases } from '../dl-conformance/run.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
 import { writeEarlReports } from '../tools/earl.js';
 import { checkCompleteEarlReports } from './earl.test.js';
@@ -66,13 +67,15 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
 const TITLES = {
   unit: 'Unit tests', examples: 'Examples', 'ls-conformance': 'Logic Script conformance',
-  'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance', mobibench: 'MobiBench OWL 2 RL',
+  'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance',
+  'dl-conformance': 'Datalog conformance', mobibench: 'MobiBench OWL 2 RL',
   cli: 'Command-line cases through the eyemind command',
   playground: 'Playground in a headless Chrome',
 };
 const COUNTED = {
   unit: 'unit tests', examples: 'example tests', 'ls-conformance': 'Logic Script conformance cases',
-  'le-conformance': 'Logical English conformance cases', 'pl-conformance': 'Prolog conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
+  'le-conformance': 'Logical English conformance cases', 'pl-conformance': 'Prolog conformance cases',
+  'dl-conformance': 'Datalog conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
   cli: 'command-line cases through the eyemind command', playground: 'playground tests',
 };
 const COLOR = process.env.NO_COLOR === undefined && (process.stdout.isTTY || (process.env.FORCE_COLOR ?? '0') !== '0');
@@ -319,7 +322,7 @@ function throughCommand(cases) {
 // its own. Results retain case order; bounded concurrency keeps process
 // startup from dominating the suite.
 async function runThroughCommandLine(reporter, jobs) {
-  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
+  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases(), ...loadDlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
@@ -444,6 +447,7 @@ async function main(argv) {
     if (section === 'ls-conformance') runInProcess(reporter, loadCases());
     else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
     else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
+    else if (section === 'dl-conformance') runInProcess(reporter, loadDlCases());
     else if (section === 'mobibench') await runMobibench(reporter, divided === null ? 2 : 1);
     else if (section === 'cli') await runThroughCommandLine(reporter, divided === null ? 8 : 2);
     else if (section === 'playground') await runPlayground(reporter);

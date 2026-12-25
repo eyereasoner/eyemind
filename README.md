@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
 eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
-It reads Logical English, Prolog, Notation3, SPARQL RL, SPARQL and SHACL,
+It reads Logical English, Prolog, Datalog, Notation3, SPARQL RL, SPARQL and SHACL,
 and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD,
 YAML-LD, CBOR-LD and Jelly.
 
@@ -49,6 +49,12 @@ read it from standard input or build a program with the JavaScript library.
 | Logic Script | [LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC) | [Logic Script suite](https://eyereasoner.github.io/eyemind/playground/conformance) |
 | Logical English | [LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC) | [Logical English suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) |
 | Prolog | [Prolog specification](https://eyereasoner.github.io/eyemind/PL-SPEC) | [Prolog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) |
+| Datalog | [Datalog specification](https://eyereasoner.github.io/eyemind/DL-SPEC) | [Datalog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=dl) |
+
+Try [reachable stops in Datalog](https://eyereasoner.github.io/eyemind/playground/#example=routes-dl).
+A `.dl` program declares typed tables and uses `.output` to select the
+relations to return. The [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#66-datalog-tables)
+shows how a recursive rule finds journeys with a change of trains.
 
 eyemind is authored and maintained by Jos De Roo. Codex and Claude Code
 are development tools used by the author. [MIT license](LICENSE.md)

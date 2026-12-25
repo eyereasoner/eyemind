@@ -5,12 +5,14 @@ import { uniqueNames } from '../ls-conformance/cases.js';
 import { executeMemory } from '../ls-conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
+import { HERE as DL_HERE, loadCases as loadDlCases, readManifest as readDlManifest } from '../dl-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
   [HERE, readManifest, loadCases],
   [LE_HERE, readLeManifest, loadLeCases],
   [PL_HERE, readPlManifest, loadPlCases],
+  [DL_HERE, readDlManifest, loadDlCases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -58,6 +60,12 @@ export const tests = {
     const cases = loadPlCases();
     assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('PL-SPEC.md', 2, 13).map((id) => `PL-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.pl')), item.name);
+  },
+
+  'the Datalog suite covers each behavioral section with .dl programs'() {
+    const cases = loadDlCases();
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('DL-SPEC.md', 2, 6).map((id) => `DL-SPEC.${id}`).sort());
+    for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.dl')), item.name);
   },
 
   'every documented arithmetic function has a successful evaluation case'() {

@@ -25,6 +25,7 @@ provides executable tests for a selection of those requirements.
 
 **Related specifications** · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
+· [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
 
 ## Table of Contents
 
@@ -165,7 +166,7 @@ documents. A reader MUST parse their expressions without executing them.
 language, architecture and data structures. Command-line options, exit
 codes, library APIs, browser interfaces, installation, release procedures
 and additional input formats are outside this specification. Separate
-specifications define how Logical English and Prolog compile to LS.
+specifications define how Logical English, Prolog and Datalog compile to LS.
 
 ### 1.2 Requirements and notation
 

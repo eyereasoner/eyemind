@@ -36,7 +36,7 @@ Input formats
   .html                   Embedded JSON-LD and YAML-LD
   .n3, .srl               Notation3, SPARQL RL
   .rq, .ru                SPARQL query, SPARQL Update (writes TriG)
-  .le, .pl                Logical English, Prolog
+  .le, .pl, .dl           Logical English, Prolog, Datalog
 
 Proofs and checks
   -p, --proof             Print a proof of the conclusions
@@ -102,13 +102,13 @@ General
 Output formats
   RDF                 turtle, trig, n-triples, n-quads, rdf-xml, json-ld,
                       yaml-ld, cbor-ld, jelly
-  Other conclusions   eyemind, n3, le, pl
+  Other conclusions   eyemind, n3, le, pl, dl
   SELECT and ASK      sparql-json, sparql-xml (SELECT also takes csv, tsv)
   Proofs and reports  ls-jsonld, cbor-ld
 
 Default output
   Logic Script        json-ld
-  LE, Prolog, N3      le, pl, n3 respectively
+  LE, Prolog, DL, N3  le, pl, dl, n3 respectively
   SELECT and ASK      sparql-json
   SPARQL Update       trig
   Graph results       turtle for SRL, RDF profiles, CONSTRUCT and DESCRIBE

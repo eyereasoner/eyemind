@@ -1,0 +1,125 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:reachable', 'hub')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:reachable', 'pier')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:reachable', 'beach')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:terminus', 'beach')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:reachable', 'hub')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'hub'"
+        }
+      ],
+      "uses": [
+        "struct('$dl:leg', 'depot', 'hub')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:reachable', 'pier')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'hub'"
+        },
+        {
+          "variable": "V1",
+          "value": "'pier'"
+        }
+      ],
+      "uses": [
+        "struct('$dl:reachable', 'hub')",
+        "struct('$dl:leg', 'hub', 'pier')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:reachable', 'beach')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'hub'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beach'"
+        }
+      ],
+      "uses": [
+        "struct('$dl:reachable', 'hub')",
+        "struct('$dl:leg', 'hub', 'beach')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:terminus', 'beach')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beach'"
+        },
+        {
+          "variable": "_0",
+          "value": "A"
+        }
+      ],
+      "uses": [
+        "struct('$dl:reachable', 'beach')",
+        "not(struct('$dl:leg', 'beach', A))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$dl:reachable', B)",
+      "facts": [
+        "struct('$dl:reachable', 'hub')",
+        "struct('$dl:reachable', 'pier')",
+        "struct('$dl:reachable', 'beach')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$dl:terminus', B)",
+      "facts": [
+        "struct('$dl:terminus', 'beach')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:reachable', A)",
+      "answers": [
+        "struct('$dl:reachable', 'hub')",
+        "struct('$dl:reachable', 'pier')",
+        "struct('$dl:reachable', 'beach')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:terminus', B)",
+      "answers": [
+        "struct('$dl:terminus', 'beach')"
+      ]
+    }
+  ]
+}

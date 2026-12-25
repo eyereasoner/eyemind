@@ -60,6 +60,7 @@ export const fileArgs = (entry) => sourceFiles(entry).flatMap((file) => {
 });
 export const outputExtension = (entry) => entry.output ??
   (sourceFiles(entry).some((file) => file.endsWith('.le')) ? 'le' :
+    sourceFiles(entry).some((file) => file.endsWith('.dl')) ? 'dl' :
     sourceFiles(entry).some((file) => file.endsWith('.pl')) ? 'pl' :
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
     sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
@@ -71,7 +72,7 @@ export const outputExtension = (entry) => entry.output ??
 // A Logic Script input among an example's files: a .jsonld file in
 // examples/ itself, not a data file under examples/data/.
 export const isProgramFile = (file) => /\.jsonld$/.test(file) || /^[^/]+\.jsonld$/.test(file);
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl)$/.test(file) || isProgramFile(file));
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|dl)$/.test(file) || isProgramFile(file));
 // Saved proofs and check reports use the same JSON-LD format as --to ls-jsonld.
 export function artifactPath(kind, entry) {
   const extension = kind === 'output' ? outputExtension(entry) : 'jsonld';

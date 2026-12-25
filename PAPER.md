@@ -287,6 +287,11 @@ explanations come back in the language of the rules.
 field. eyemind reads a subset of it without the features that change facts
 or depend on side effects.
 
+**Datalog** lets a reader work with tables. A rule can extend a route
+one stop at a time until every reachable stop is known. A second rule
+can then ask which stops have no onward connection. The proof covers
+all the rows requested, including any that were given at the start.
+
 The **languages of the Web of data** serve organizations that publish and
 combine information. The next section is devoted to them.
 

@@ -26,15 +26,17 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind juggles seven balls: on the left Logic Script in JSON-LD, Logical English and Prolog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</title>
+        <title>Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and Datalog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
         <circle cx="42" cy="157" r="33" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="11" text-anchor="middle"><tspan x="42" y="155">LS</tspan> <tspan x="42" y="169">JSON-LD</tspan></text>
         <circle cx="88" cy="100" r="25" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="15" text-anchor="middle"><tspan x="88" y="105">LE</tspan></text>
-        <circle cx="197" cy="58" r="28" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="11" text-anchor="middle"><tspan x="197" y="63">Prolog</tspan></text>
+        <circle cx="155" cy="69" r="28" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="11" text-anchor="middle"><tspan x="155" y="74">Prolog</tspan></text>
+        <circle cx="224" cy="53" r="28" fill="#ffb58a" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="11" text-anchor="middle"><tspan x="224" y="58">Datalog</tspan></text>
         <circle cx="425" cy="54" r="25" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="15" text-anchor="middle"><tspan x="425" y="59">N3</tspan></text>
         <circle cx="507" cy="77" r="25" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>

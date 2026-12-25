@@ -18,6 +18,7 @@ export { RdfMessageReader, parseRdfMessages, writeRdfMessages } from './messages
 export { credentialRequest } from './credentials.js';
 export { compileLe } from './le.js';
 export { writeLe } from './le-answers.js';
+export { compileDl, writeDl } from './dl.js';
 export { compilePl, writePl } from './pl.js';
 export { explainLe } from './le-explain.js';
 export { parseSparqlUpdate, sparqlUpdate } from './sparql-update.js';

@@ -16,6 +16,7 @@ Logical English (`.le`), Kowalski's controlled natural language, compiles to
 LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
+Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -94,6 +95,9 @@ instead.
     checks to ordinary LE. `le-decimal.js`: LE decimals, on the coefficient
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
+  - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
+    stratified negation and sorted answer facts. `statement.js` writes
+    compiled statements for Datalog and Prolog.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
@@ -197,6 +201,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
+  Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it
   saves only its presentation, `output/private-eligibility.json`. Its deck quotes the programs that make the documents, in the
@@ -236,9 +241,10 @@ instead.
   and manifest. It uses the same case format and browser worker. The
   table-driven cases come from `tools/le-conformance-cases.js`, which writes
   them at the end of each chapter's file, after the hand-written cases.
+- `dl-conformance/`: Datalog cases from DL-SPEC.md, also at `?suite=dl`.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `test/`: `run.js` runs every `*.test.js` module, all three conformance suites and
+- `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,
@@ -423,8 +429,8 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logic Script, Logical English in its ten languages
-and Prolog are inputs of the command line, compiled to ordinary LS programs.
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logic Script, Logical English in its ten languages,
+Prolog and Datalog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the book,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state

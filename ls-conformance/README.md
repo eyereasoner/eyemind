@@ -30,8 +30,8 @@ Add `w3c` to include the upstream suites and refresh the W3C reports.
 | `99-command-line.js` | The eyemind command-line interface. Cases tagged `README.` cover interface features. |
 
 An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#14-command-line)
-for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/)
-and [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) have separate runners and manifests.
+for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/), [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) and
+[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/) have separate runners and manifests.
 
 ## Coverage
 
@@ -74,8 +74,8 @@ claims and using every statement. Tags index the requirements exercised.
 This section defines the harness manifest, case format and pass criteria.
 Case files are data documents in [LS-SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
 A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
-the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.` and `PL-SPEC.` refer
-to the Logical English and Prolog specifications. Tags beginning `README.` retain their original prefix and
+the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.`, `PL-SPEC.` and `DL-SPEC.` refer
+to the Logical English, Prolog and Datalog specifications. Tags beginning `README.` retain their original prefix and
 refer to headings of the command-line reference in the book, without their numbers, such as `README.command-line`,
 `README.json-check-reports` and `README.unused-clauses`. These tags
 distinguish the implementation interface from the language and proof

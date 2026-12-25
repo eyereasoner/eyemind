@@ -1,0 +1,12 @@
+// Socrates belongs to the human class. Following the subclass links
+// also makes him mortal and a living being. One recursive rule does both.
+
+.decl member(person:symbol, category:symbol)
+.decl subclass(child:symbol, parent:symbol)
+
+member("Socrates", "human").
+subclass("human", "mortal").
+subclass("mortal", "living being").
+
+member(P, B) :- member(P, A), subclass(A, B).
+.output member

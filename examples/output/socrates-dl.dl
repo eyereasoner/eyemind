@@ -1,0 +1,3 @@
+member("Socrates", "human").
+member("Socrates", "living being").
+member("Socrates", "mortal").

@@ -1,0 +1,123 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:low', 'pencils', 2)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:low', 'pens', 3)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$dl:reorder', 'pencils')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:low', 'pencils', 2)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'pencils'"
+        },
+        {
+          "variable": "V1",
+          "value": "2"
+        },
+        {
+          "variable": "V2",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$dl:stock', 'pencils', 2)",
+        "struct('$dl:minimum', 'pencils', 5)",
+        "lt(2, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:low', 'pens', 3)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'pens'"
+        },
+        {
+          "variable": "V1",
+          "value": "3"
+        },
+        {
+          "variable": "V2",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$dl:stock', 'pens', 3)",
+        "struct('$dl:minimum', 'pens', 4)",
+        "lt(3, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$dl:reorder', 'pencils')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'pencils'"
+        },
+        {
+          "variable": "_0",
+          "value": "2"
+        }
+      ],
+      "uses": [
+        "struct('$dl:low', 'pencils', 2)",
+        "not(struct('$dl:pending', 'pencils'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$dl:low', A, B)",
+      "facts": [
+        "struct('$dl:low', 'pencils', 2)",
+        "struct('$dl:low', 'pens', 3)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$dl:reorder', A)",
+      "facts": [
+        "struct('$dl:reorder', 'pencils')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:low', A, B)",
+      "answers": [
+        "struct('$dl:low', 'pencils', 2)",
+        "struct('$dl:low', 'pens', 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:reorder', C)",
+      "answers": [
+        "struct('$dl:reorder', 'pencils')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$dl:low', D, _4)",
+      "answers": [
+        "struct('$dl:low', 'pencils', 2)",
+        "struct('$dl:low', 'pens', 3)"
+      ]
+    }
+  ]
+}

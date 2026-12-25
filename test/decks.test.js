@@ -460,7 +460,7 @@ for (const entry of MANIFEST) {
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
       const path = artifactPath('output', entry);
-      const language = /\.(le|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : path.endsWith('.json') ? 'json' : 'turtle';
+      const language = /\.(le|pl|dl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : path.endsWith('.json') ? 'json' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -474,7 +474,7 @@ for (const entry of MANIFEST) {
       if (name === 'path-discovery') return checkRouteLabels(conclusions);
       const snippets = blocks(conclusions, 'js');
       const path = artifactPath('output', entry);
-      if (!snippets.length && path.endsWith('.le')) {
+      if (!snippets.length && /\.(le|dl)$/.test(path)) {
         const displayed = blocks(conclusions, 'text').flatMap((block) => block.trim().split('\n'));
         const saved = new Set(readFileSync(path, 'utf8').split('\n'));
         assert.ok(displayed.length, `${name}: no displayed conclusions checked`);
@@ -586,7 +586,7 @@ for (const entry of MANIFEST) {
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
         // With --goal, the loaded Logic Script program answers with terms.
         const program = args.some((arg) => /^examples\/[^/]+\.jsonld$/.test(arg));
-        const native = args.some((arg) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
+        const native = args.some((arg) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|dl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')

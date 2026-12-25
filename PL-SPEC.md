@@ -24,6 +24,7 @@ provides executable tests for a selection of those requirements.
 
 **Related specifications** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
+· [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
 
 ## Table of Contents
 

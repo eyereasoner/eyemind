@@ -1,0 +1,21 @@
+// A shop needs pencils. Pens are already on order and pads are at
+// their minimum. Join stock to thresholds and exclude pending orders.
+
+.decl stock(item:symbol, units:number)
+.decl minimum(item:symbol, units:number)
+.decl pending(item:symbol)
+.decl low(item:symbol, units:number)
+.decl reorder(item:symbol)
+
+stock("pencils", 2).
+stock("pens", 3).
+stock("pads", 4).
+minimum("pencils", 5).
+minimum("pens", 4).
+minimum("pads", 4).
+pending("pens").
+
+low(Item, N) :- stock(Item, N), minimum(Item, M), N < M.
+reorder(Item) :- low(Item, _), !pending(Item).
+.output low
+.output reorder

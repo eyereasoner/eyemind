@@ -1,0 +1,3 @@
+low("pencils", 2).
+low("pens", 3).
+reorder("pencils").

@@ -1,6 +1,6 @@
 // Named sections are independent of the upstream suites. Only an unfiltered
 // run of everything also scores Notation3 and QUDT and writes REPORT.md.
-export const SECTIONS = ['unit', 'examples', 'ls-conformance', 'le-conformance', 'pl-conformance', 'mobibench', 'cli', 'playground'];
+export const SECTIONS = ['unit', 'examples', 'ls-conformance', 'le-conformance', 'pl-conformance', 'dl-conformance', 'mobibench', 'cli', 'playground'];
 
 export function selectTests(argv) {
   let pattern = null, w3c = false;

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "02-documents.js",
+    "spec": "DL-SPEC.2",
+    "topic": "Documents"
+  },
+  {
+    "file": "03-syntax.js",
+    "spec": "DL-SPEC.3",
+    "topic": "Syntax"
+  },
+  {
+    "file": "04-rules.js",
+    "spec": "DL-SPEC.4",
+    "topic": "Rules"
+  },
+  {
+    "file": "05-evaluation.js",
+    "spec": "DL-SPEC.5",
+    "topic": "Evaluation"
+  },
+  {
+    "file": "06-answers.js",
+    "spec": "DL-SPEC.6",
+    "topic": "Answers"
+  }
+]
