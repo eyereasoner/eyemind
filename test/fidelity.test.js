@@ -23,6 +23,24 @@ function chain(depth) {
 }
 
 export const tests = {
+  'signed zero in a recorded fact can differ from the binding in its caller'() {
+    for (const body of ['p(Z, X)', 'call(p(Z, X))', 'or(p(Z, X), missing(X))',
+      'when_ground([Z], p(Z, X))', 'via(Z, X)']) {
+      const { loaded, result } = checked(`
+fact(seed, initial(f(float(0))))
+implies(seed, p(f(float(-0)), 1))
+implied_by(via(Z, X), p(Z, X))
+implies([initial(Z), ${body}], q(Z, X))
+query(q(Z, X))
+`);
+      assert.deepEqual(result.answers, ['q(f(0.0), 1)']);
+      // Changing the head sign would change the value bound by initial/1.
+      rejected(loaded, result.proof.replaceAll('q(f(0.0), 1)', 'q(f(-0.0), 1)'));
+      // The opposite sign unifies, but its derived step has no support.
+      rejected(loaded, result.proof.replace('step(p(f(-0.0), 1)', 'step(p(f(0.0), 1)'));
+    }
+  },
+
   'a finite chain beyond fifty thousand calls plus answers checks'() {
     const loaded = program(chain(25000));
     const result = run(loaded, { proof: true });

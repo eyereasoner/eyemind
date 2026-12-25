@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Program, Struct, checkProof, readTerm, run } from '../src/index.js';
 import { Node, Solver, clausesBehindBoundaries, clausesUsed } from '../src/engine.js';
+import { Facts } from '../src/facts.js';
 import { Env, Var } from '../src/terms.js';
 import { Lettering, SourceNaming, write } from '../src/writer.js';
 import { nodeIO } from '../src/node.js';
@@ -122,13 +123,13 @@ implies(has_parent(X, P), known(X))
   },
 
   'derived fact indexes catch up after rounds that never use them'() {
-    const solver = new Solver(program('fact(seed)'), {});
-    const add = (fact) => solver.addFact('t/3', new Node(readTerm(fact), null));
-    const lookup = (goal) => solver.factOrder(readTerm(goal), null, 't/3');
+    const facts = new Facts(program('fact(seed)'));
+    const add = (fact) => facts.add(new Node(readTerm(fact), null));
+    const lookup = (goal) => facts.order(readTerm(goal), null, 't/3');
     add("t(1, 'p', 0)");
     add("t(2, 'p', 1)");
     add("t(1, 'q', 2)");
-    assert.equal(solver.factIndex.size, 0);
+    assert.equal(facts.indexes.size, 0);
     assert.deepEqual(lookup("t(1, 'p', X)"), [0]);
     add("t(1, 'p', 3)");
     assert.deepEqual(lookup('t(X, Y, 3)'), [3]);
@@ -141,7 +142,7 @@ implies(has_parent(X, P), known(X))
 
   'derived fact indexes give the answers and proof of a full scan'() {
     const { below: next } = random(5);
-    const saved = Solver.prototype.factOrder;
+    const saved = Facts.prototype.order;
     for (let trial = 0; trial < 8; trial++) {
       const facts = Array.from({ length: 40 }, () => `fact(t(${next(4)}, ${['p', 'q', 'r'][next(3)]}, ${next(6)}))\n`).join('');
       const source = program(`${facts}
@@ -150,16 +151,79 @@ implies([u(S, P, M), u(M, P, O)], u(S, P, O))
 implies([u(S, 'p', O), not(u(O, 'q', S))], only(S, O))
 `);
       const indexed = run(source, { proof: true });
-      Solver.prototype.factOrder = () => null;
+      Facts.prototype.order = () => null;
       try {
         const scan = run(source, { proof: true });
         assert.ok(indexed.proofReport.valid);
         assert.deepEqual(indexed.answers, scan.answers);
         assert.equal(indexed.proof, scan.proof);
       } finally {
-        Solver.prototype.factOrder = saved;
+        Facts.prototype.order = saved;
       }
     }
+  },
+
+  'ground lookups distinguish source and derived positions and respect both window bounds'() {
+    const facts = new Facts(program("fact(t('a', 1))\nimplies(seed(X), t(X, 1))"));
+    const add = (text) => facts.add(new Node(readTerm(text), null));
+    const lookup = (text, window) => {
+      const { order, start, stop, facts: nodes } = facts.range(readTerm(text), new Env(), 't/2', window);
+      const matches = [];
+      for (let i = start; i < stop; i++) matches.push(write(nodes[order === null ? i : order[i]].goal));
+      return matches;
+    };
+    assert.equal(add("t('a', 1)"), false);
+    for (const value of ["t('a', 2)", "t(iri('a'), 2)", "t('b', 2)"]) assert.ok(add(value));
+    assert.deepEqual(lookup("t('a', 1)"), []);
+    assert.deepEqual(lookup("t('a', 2)"), ["t('a', 2)"]);
+    assert.deepEqual(lookup("t(iri('a'), 2)", [1, 2]), ["t(iri('a'), 2)"]);
+    assert.deepEqual(lookup("t(iri('a'), 2)", [0, 1]), []);
+    assert.deepEqual(lookup("t(iri('a'), 2)", [2, 3]), []);
+    assert.equal(facts.indexes.size, 0);
+    // Both signs are possible matches, including inside a compound.
+    add("t('z', f(-0.0))");
+    add("t('z', f(0.0))");
+    assert.deepEqual(lookup("t('z', f(0.0))"), ["t('z', f(-0.0))", "t('z', f(0.0))"]);
+  },
+
+  'dense joins keep the first successful support per head in each group'() {
+    const values = ['float(-0)', 'float(0)', '0', '1', '2', '3', '4', '5', '6', '7'];
+    const edges = [1, 2, 3].flatMap((via) => values.map((value, i) =>
+      `${i % 2 ? 'edge' : 'seed'}(${via}, ${value}, ${via === 1 && i === 2 ? 'bad' : 'ok'})`));
+    const source = program(`
+fact(start(a, 1, g), start(a, 2, g), start(a, 3, h), start(b, 1, g), start(b, 2, g))
+fact(${edges.join(', ')})
+implies(seed(Y, Z, K), edge(Y, Z, K))
+implies([start(X, Y, G), edge(Y, Z, ok)], [path(X, Z, G), reach(X, G)])
+query(path(X, Z, G))
+`);
+    const joined = proven(source);
+    assert.equal(joined.answers.length, 3 * values.length);
+    // Count the firings before publication would discard duplicates.
+    const solver = new Solver(source, { proof: true });
+    solver.round([source.forward[0]], true);
+    assert.equal(solver.firings(source.forward[1]).length, joined.answers.length);
+    assert.deepEqual(run(source).answers, joined.answers);
+    const saved = Solver.prototype.joinable;
+    Solver.prototype.joinable = () => false;
+    try {
+      const searched = proven(source);
+      assert.deepEqual(joined.stats, searched.stats);
+      assert.equal(joined.proof, searched.proof);
+    } finally {
+      Solver.prototype.joinable = saved;
+    }
+    throwsMatching(() => run(source, { maxInferences: joined.stats.inferences - 1 }), /max_inferences/);
+  },
+
+  'a nested first binding determines the sign of a projected zero'() {
+    const edges = Array.from({ length: 8 }, (_, i) =>
+      `edge(1, f(float(${i % 2 ? '-0' : '0'})), float(0), ${i})`);
+    const source = program(`
+fact(start(a, 1), ${edges.join(', ')})
+implies([start(X, Y), edge(Y, f(Z), Z, _)], path(X, Z))
+`);
+    assert.deepEqual(proven(source).answers, ["path('a', 0.0)", "path('a', -0.0)"]);
   },
 
   'a run without a proof keeps one firing per new fact, in the order a proof run publishes them'() {

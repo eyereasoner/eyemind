@@ -572,6 +572,11 @@ export class TermIds {
     this.ids = [];
   }
 
+  // Only floating-point zero can unify with a different ground term.
+  get hasFloatZero() {
+    return this.negativeZero >= 0 || this.floats.has(0);
+  }
+
   next() {
     const id = this.count++;
     if (id === this.names.length) {
@@ -709,6 +714,7 @@ export class TermIds {
   // cannot overflow the stack.
   of(term) {
     if (!(term instanceof Struct)) return term instanceof Var ? -1 : this.leaf(term);
+    if (term.numbering === this) return term.number;
     const { stack, ids } = this;
     stack.length = 0;
     ids.length = 0;

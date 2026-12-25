@@ -42,7 +42,9 @@ instead.
     `inspection.js`: source rule inspection through `implies/2` and `implied_by/2` goals.
   - `engine.js`: backward search as an explicit machine, the tables of
     tabled calls, semi-naive forward rounds, Skolem terms, proof recording,
-    unused clauses. `certify.js`: a run's certificate, the call tables and
+    unused clauses. `facts.js`: derived facts in publication order, exact
+    lookups and argument indexes over the facts a search can see.
+    `certify.js`: a run's certificate, the call tables and
     listings its proof is checked by. `common.js`: renaming clauses apart, head matching and
     variant tests, shared by the engine and the proof checker.
   - `proof.js`: proof rendering, reading and check reports; the checker

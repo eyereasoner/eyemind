@@ -1,6 +1,7 @@
 // Backward resolution, forward fixpoints and proof recording.
 import { PRIMITIVE_KEYS, STATE_TESTS, decide, isWhenGround, primitive } from './builtins.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
+import { Facts } from './facts.js';
 import { goalTerm, subgoals } from './goals.js';
 import { callQuestions } from './fidelity.js';
 import { INSPECTION_KEYS } from './inspection.js';
@@ -8,8 +9,8 @@ import { checkRendered, clauseDisplay, renderProof } from './proof.js';
 import { CONTROL_KEYS, Program } from './program.js';
 import {
   Env, EyemindError, Struct, Var, compareTerms, compareText, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
-  identity, indexKey, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, listFromItems,
-  match, properListItems, sortCollected, TermIds, unify, variables,
+  identity, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, listFromItems,
+  match, properListItems, sortCollected, unify, variables,
 } from './terms.js';
 import { Lettering, SourceNaming, write } from './writer.js';
 import { certify } from './certify.js';
@@ -92,17 +93,6 @@ class Frame {
   }
 }
 
-function bisectLeft(order, value) {
-  let low = 0;
-  let high = order.length;
-  while (low < high) {
-    const mid = (low + high) >> 1;
-    if (order[mid] < value) low = mid + 1;
-    else high = mid;
-  }
-  return low;
-}
-
 // The kinds of value for which a type test holds.
 const KINDS = new Map([
   ['is_var/1', ['var']], ['is_nonvar/1', ['atom', 'int', 'float', 'compound']], ['is_atom/1', ['atom']],
@@ -137,72 +127,26 @@ function withoutFailing(clauses, goal, env) {
   });
 }
 
-// A choice point: the frame it was made in and its untried alternatives: the
-// derived facts from start to stop, then the source clauses. With an order,
-// the facts are those at the indexes order[start:stop].
+// A choice point holds a frame and its untried alternatives. Resolution
+// tries the range of derived facts first, then the source clauses.
 class Point {
-  constructor(kind, frame, mark, goal, { alternatives = NO_NODES, facts = NO_NODES, clauses = NO_NODES,
-    iterator = null, start = 0, stop = null, order = null } = {}) {
+  constructor(kind, frame, mark, goal, alternatives = NO_NODES, range = null) {
     this.kind = kind;
     this.frame = frame;
     this.mark = mark;
     this.goal = goal;
     this.alternatives = alternatives;
-    this.facts = facts;
-    this.clauses = clauses;
+    this.range = range;
     this.position = 0;
-    this.iterator = iterator;
-    this.order = order;
-    if (order === null) {
-      this.start = start;
-      this.stop = stop === null ? facts.length : stop;
-    } else {
-      this.start = bisectLeft(order, start);
-      this.stop = stop === null ? order.length : bisectLeft(order, stop);
-    }
+    this.iterator = null;
   }
 
   count() {
-    if (this.kind === 'branch' || this.kind === 'inspection') return this.alternatives.length;
-    return this.stop - this.start + this.clauses.length;
+    return this.alternatives.length + (this.range === null ? 0 : this.range.stop - this.range.start);
   }
 }
 
 const NO_NODES = Object.freeze([]);
-
-// Add a fact number to an index bucket: a single number, then an array of them.
-function addToBucket(index, key, number) {
-  const bucket = index.get(key);
-  if (bucket === undefined) index.set(key, number);
-  else if (typeof bucket === 'number') index.set(key, [bucket, number]);
-  else bucket.push(number);
-}
-
-// Each index covers a prefix of the facts in derivation order. A lookup
-// extends just the index it needs, by the facts added since its last use.
-// A pair index groups by the first argument and then by its neighbour.
-function factBucket(indexes, facts, position, first, second) {
-  const index = indexes[position] ??= { buckets: new Map(), length: 0 };
-  const { buckets } = index;
-  for (let i = index.length; i < facts.length; i++) {
-    const args = facts[i].goal.args;
-    const value = indexKey(args[position]);
-    if (value === undefined) continue;
-    if (second === undefined) {
-      addToBucket(buckets, value, i);
-    } else {
-      const next = indexKey(args[position + 1]);
-      if (next === undefined) continue;
-      let inner = buckets.get(value);
-      if (inner === undefined) buckets.set(value, inner = new Map());
-      addToBucket(inner, next, i);
-    }
-  }
-  index.length = facts.length;
-  const found = buckets.get(first);
-  const bucket = second === undefined ? found : found?.get(second);
-  return typeof bucket === 'number' ? [bucket] : bucket ?? NO_NODES;
-}
 
 const QUIET = new Pending(null, null, NO_NODES, null);
 const SPLICE = 'splice';
@@ -374,19 +318,56 @@ function compareChosen(a, b) {
   return a.length - b.length;
 }
 
+// In path(X, Y), path(Y, Z) => path(X, Z), many different Y lead to
+// the same Z. Once a match has established (X, Z), another candidate
+// with that Z can add nothing, even before we check its Y. Group by all
+// head variables already bound, leaving one argument of the last goal.
+// The first occurrence must bind it directly: unification can equate
+// signed zeros, but the sign of the first binding survives in the head.
+function projection(head, goals, ids) {
+  const last = goals.at(-1);
+  if (!(last instanceof Struct)) return null;
+  const bound = new Map();
+  for (let i = 0; i < goals.length - 1; i++) variables(goals[i], bound);
+  const group = [];
+  let column = -1;
+  for (const [name, variable] of variables(head)) {
+    if (bound.has(name)) {
+      group.push(variable);
+      continue;
+    }
+    if (column !== -1) return null;
+    column = last.args.findIndex((arg) => variables(arg).has(name));
+    if (!(last.args[column] instanceof Var)) return null;
+  }
+  // When the head keeps every earlier binding, different prefixes
+  // already give different heads. Avoid storing an entire cross product.
+  if (column === -1 || group.length === bound.size) return null;
+  const groups = new Map();
+  return (bindings) => {
+    let seen = groups;
+    for (const variable of group) {
+      const id = ids.of(deref(variable, bindings));
+      let next = seen.get(id);
+      if (next === undefined) seen.set(id, next = new Map());
+      seen = next;
+    }
+    return (goal, fact, env) => {
+      const id = ids.of(fact.args[column]);
+      if (seen.has(id) || !match(goal, fact, env)) return false;
+      seen.set(id, true);
+      return true;
+    };
+  };
+}
+
 export class Solver {
   constructor(program, options) {
     this.program = program;
     this.options = options;
     this.recording = Boolean(options.proof || program.inspectionEnabled);
     this.serial = 0;
-    this.facts = new Map();
-    this.factIndex = new Map(); // argument and adjacent pair indexes, built on demand
-    this.factKeys = new Set();
-    this.termIds = new TermIds();
-    for (const fact of program.sourceFactsForDerived()) this.factKeys.add(this.factKey(fact));
-    this.genericKeys = new Set();
-    this.genericPredicates = new Set();
+    this.facts = new Facts(program);
     this.derived = [];
     this.guards = [];
     this.reported = new Map();
@@ -657,9 +638,9 @@ export class Solver {
     }
     let point;
     if (INSPECTION_KEYS.has(goalKey)) {
-      point = new Point('inspection', frame, env.mark(), goal, { alternatives: this.program.inspections.get(goalKey) });
+      point = new Point('inspection', frame, env.mark(), goal, this.program.inspections.get(goalKey));
     } else if (goalKey === 'or/2') {
-      point = new Point('branch', frame, env.mark(), goal, { alternatives: goal.args });
+      point = new Point('branch', frame, env.mark(), goal, goal.args);
     } else if (goalKey === 'call/1' || goalKey === 'once/1') {
       const cut = goalKey === 'once/1' ? choices.length : null;
       return this.childFrame(frame, [goal.args[0]], this.controlPending(goal, cut), frame.depth + 1);
@@ -688,22 +669,12 @@ export class Solver {
       if (next !== null) choices.push(point);
       return next;
     } else if (this.program.tabled.has(goalKey) && !this.expanding(goal)) {
-      point = new Point('resolve', frame, env.mark(), goal, { facts: this.table(goal, env, frame.depth).nodes });
-    } else if (windowed && this.window[frame.index] !== null) {
-      const [start, stop, withClauses] = this.window[frame.index];
-      point = new Point('resolve', frame, env.mark(), goal, {
-        facts: this.facts.get(goalKey) || NO_NODES,
-        clauses: withClauses ? this.candidates(goal, env, goalKey) : NO_NODES,
-        start, stop, order: this.factOrder(goal, env, goalKey),
-      });
+      const facts = this.table(goal, env, frame.depth).nodes;
+      point = new Point('resolve', frame, env.mark(), goal, NO_NODES, { facts, order: null, start: 0, stop: facts.length });
     } else {
-      // Derived facts are tried before source clauses. Neither list changes
-      // while a search runs.
-      point = new Point('resolve', frame, env.mark(), goal, {
-        facts: this.facts.get(goalKey) || NO_NODES,
-        clauses: this.candidates(goal, env, goalKey),
-        order: this.factOrder(goal, env, goalKey),
-      });
+      const window = windowed ? this.window[frame.index] : null;
+      const clauses = window === null || window[2] ? this.candidates(goal, env, goalKey) : NO_NODES;
+      point = new Point('resolve', frame, env.mark(), goal, clauses, this.facts.range(goal, env, goalKey, window));
     }
     const next = this.retry(point, env);
     if (next === null) return null;
@@ -792,7 +763,7 @@ export class Solver {
         throw new EyemindError(`the tabled call ${write(table.call, null, lettering)} has an answer that is not ground: ` +
                                `${write(answer, null, lettering)}; a tabled relation's answers bind every argument`);
       }
-      const answerId = this.factKey(answer);
+      const answerId = this.facts.id(answer);
       if (table.ids.has(answerId)) continue;
       table.ids.add(answerId);
       let node;
@@ -853,55 +824,6 @@ export class Solver {
     return derived;
   }
 
-  addFact(goalKey, node) {
-    // A table answers from the facts derived so far.
-    if (this.tables.size) this.tables.clear();
-    if (node.generic) this.genericPredicates.add(goalKey);
-    let facts = this.facts.get(goalKey);
-    if (facts === undefined) {
-      facts = [];
-      this.facts.set(goalKey, facts);
-    }
-    facts.push(node);
-  }
-
-  // A ground fact's number from the run's TermIds, and identity() for
-  // anything else, so duplicates are found without building a string.
-  factKey(term) {
-    const id = this.termIds.of(term);
-    return id < 0 ? identity(term) : id;
-  }
-
-  // The indexes of the derived facts a goal could match, in order, when an
-  // argument of the goal narrows them down; null to try them all.
-  factOrder(goal, env, goalKey) {
-    const facts = this.facts.get(goalKey);
-    if (!facts || !goal.args || this.genericPredicates.has(goalKey)) return null;
-    let indexes = this.factIndex.get(goalKey);
-    if (indexes === undefined) {
-      indexes = { singles: [], pairs: [] };
-      this.factIndex.set(goalKey, indexes);
-    }
-    let best = null;
-    let size = facts.length;
-    const keys = goal.args.map((arg) => indexKey(arg, env));
-    const consider = (bucket) => {
-      if (bucket.length < size) {
-        best = bucket;
-        size = bucket.length;
-      }
-    };
-    for (let position = 0; position < keys.length && size; position++) {
-      if (keys[position] !== undefined) consider(factBucket(indexes.singles, facts, position, keys[position]));
-    }
-    // A common subject and a common property can still make a rare pair.
-    for (let position = 0; position + 1 < keys.length && size; position++) {
-      const first = keys[position], second = keys[position + 1];
-      if (first !== undefined && second !== undefined) consider(factBucket(indexes.pairs, facts, position, first, second));
-    }
-    return best;
-  }
-
   // How a solved primitive is justified: a state test whose goal still has a
   // variable keeps its instance as called, renamed apart from later bindings.
   primitiveBy(goal, env) {
@@ -941,11 +863,12 @@ export class Solver {
         env.undo(point.mark);
         continue;
       }
-      const inWindow = point.stop - point.start;
+      const { facts, order, start, stop } = point.range;
+      const inWindow = stop - start;
       if (position < inWindow) {
-        let index = point.start + position;
-        if (point.order !== null) index = point.order[index];
-        let fact = point.facts[index];
+        let index = start + position;
+        if (order !== null) index = order[index];
+        let fact = facts[index];
         const generic = fact.generic;
         if (generic) fact = freshNode(fact, ++this.serial);
         if (generic ? unify(point.goal, fact.goal, env) : match(point.goal, fact.goal, env)) {
@@ -955,7 +878,7 @@ export class Solver {
         env.undo(point.mark);
         continue;
       }
-      const clause = point.clauses[position - inWindow];
+      const clause = point.alternatives[position - inWindow];
       if (windowed) this.chosen[point.frame.index] = [1, clause.id];
       this.serial++;
       if (clause.instance) {
@@ -1086,7 +1009,7 @@ export class Solver {
     let now = null;
     let previous = null;
     if (keys !== null) {
-      now = keys.map((goalKey) => goalKey === null ? null : (this.facts.get(goalKey) || NO_NODES).length);
+      now = keys.map((goalKey) => goalKey === null ? null : this.facts.get(goalKey).length);
       previous = this.snapshots.get(clause) || null;
       this.snapshots.set(clause, now);
     }
@@ -1096,9 +1019,12 @@ export class Solver {
       keys.forEach((goalKey, i) => {
         if (goalKey && now[i] > previous[i]) positions.push(i);
       });
-      if (!positions.some((i) => this.mayMatchNew(clause.localBody[i], keys[i], previous[i], now[i]))) {
-        return []; // nothing derived since its last search can be used, so nothing new follows
-      }
+      // Skip a rule when none of its goals can use a newly derived fact.
+      const mayMatch = positions.some((i) => {
+        const { start, stop } = this.facts.range(clause.localBody[i], null, keys[i], [previous[i], now[i]]);
+        return start < stop;
+      });
+      if (!mayMatch) return [];
     }
     this.serial++;
     const direct = this.directFirings(clause, keys, previous);
@@ -1110,7 +1036,7 @@ export class Solver {
     // The firings of one call share their duplicate check (see scan).
     this.pendingFirings = new Map();
     const joined = this.joinable(clause, keys);
-    const solve = joined ? () => this.join(body, keys, env) : () => this.solve(body, env);
+    const solve = joined ? () => this.join(body, keys, env, head) : () => this.solve(body, env);
     if (previous === null) return this.scan(clause, head, body, names, env, prefix, solve).map(([found]) => found);
     const found = [];
     for (const delta of positions) {
@@ -1144,17 +1070,15 @@ export class Solver {
     if (!this.groundHeads(goalKey)) return null;
     if (++this.stats.inferences > this.maxInferences) throw new EyemindError('reasoning exceeded max_inferences');
     const goal = clause.localBody[0];
-    const facts = this.facts.get(goalKey) || NO_NODES;
-    const order = this.factOrder(goal, null, goalKey);
-    const start = previous === null ? 0 : previous[0];
+    const { facts, order, start, stop } = this.facts.range(goal, null, goalKey, previous);
     const found = [];
     const env = new Env();
     // A firing whose facts are all known concludes nothing new, which shows
     // in the numbers of its heads before they are copied, as in scan().
     const heads = clause.heads.some((item) => item === 'true' || item === 'false') ? null : clause.heads;
     const redundant = () => heads !== null && heads.every((item) => {
-      const number = this.termIds.find(item, env);
-      return number >= 0 && this.factKeys.has(number);
+      const number = this.facts.ids.find(item, env);
+      return number >= 0 && this.facts.has(number);
     });
     const add = (fact) => {
       if (match(goal, fact, env) && !redundant()) {
@@ -1164,11 +1088,7 @@ export class Solver {
       }
       env.undo(0);
     };
-    if (order === null) {
-      for (let i = start; i < facts.length; i++) add(facts[i].goal);
-    } else {
-      for (let i = bisectLeft(order, start); i < order.length; i++) add(facts[order[i]].goal);
-    }
+    for (let i = start; i < stop; i++) add(facts[order === null ? i : order[i]].goal);
     if (previous === null) {
       for (const candidate of this.program.candidates(goal, null, goalKey)) {
         this.serial++;
@@ -1215,7 +1135,7 @@ export class Solver {
   // are sorted back into the order a full search finds them (firings()),
   // and a proof's evidence is put back in the written order; only the
   // inferences counted differ from a search in the written order.
-  *join(goals, keys, env) {
+  *join(goals, keys, env, head) {
     const count = goals.length;
     const windowed = this.window !== null && goals === this.windowGoals;
     let sequence = null;
@@ -1229,6 +1149,9 @@ export class Solver {
       }
     }
     const at = (index) => sequence === null ? index : sequence[index];
+    // Within a window searched in written order, the first match also
+    // supplies the proof. A reordered window can find an earlier one later.
+    let project;
     const stats = this.stats;
     const levels = new Array(count);
     // When recording, the evidence of each goal by its written position: a
@@ -1303,26 +1226,16 @@ export class Solver {
           if (++stats.inferences > this.maxInferences) throw new EyemindError('reasoning exceeded max_inferences');
           if (windowed) this.chosen[position] = [0, 0];
           const goalKey = keys[position];
-          const facts = this.facts.get(goalKey) || NO_NODES;
-          const order = this.factOrder(goal, env, goalKey);
-          let start = 0;
-          let stop = null;
-          let clauses;
-          if (windowed) {
-            const window = this.window[position];
-            start = window[0];
-            stop = window[1];
-            clauses = window[2] ? this.program.candidates(goal, env, goalKey) : NO_NODES;
-          } else {
-            clauses = this.program.candidates(goal, env, goalKey);
+          const window = windowed ? this.window[position] : null;
+          const { facts, order, start, stop } = this.facts.range(goal, env, goalKey, window);
+          const clauses = window === null || window[2] ? this.program.candidates(goal, env, goalKey) : NO_NODES;
+          // Short candidate lists seldom repay building a group.
+          let accepts = match;
+          if (level === count - 1 && count > 1 && sequence === null && stop - start + clauses.length >= 8) {
+            if (project === undefined) project = keys.includes(null) ? null : projection(head, goals, this.facts.ids);
+            if (project) accepts = project(env);
           }
-          if (order === null) {
-            if (stop === null) stop = facts.length;
-          } else {
-            start = bisectLeft(order, start);
-            stop = stop === null ? order.length : bisectLeft(order, stop);
-          }
-          state = levels[level] = { position, then: chosen.then, mark: env.mark(), facts, order, next: start, stop, clauses, clause: 0 };
+          state = levels[level] = { position, then: chosen.then, mark: env.mark(), facts, order, next: start, stop, clauses, clause: 0, accepts };
         } else {
           state = levels[level];
           env.undo(state.mark);
@@ -1331,9 +1244,10 @@ export class Solver {
         while (state.next < state.stop) {
           const index = state.order === null ? state.next : state.order[state.next];
           state.next++;
-          if (match(goal, state.facts[index].goal, env)) {
+          const fact = state.facts[index];
+          if (state.accepts(goal, fact.goal, env)) {
             if (windowed) this.chosen[position] = [0, index];
-            if (evidence !== null) evidence[position] = state.facts[index];
+            if (evidence !== null) evidence[position] = fact;
             found = true;
             break;
           }
@@ -1343,7 +1257,7 @@ export class Solver {
           const clause = state.clauses[state.clause++];
           if (windowed) this.chosen[position] = [1, clause.id];
           this.serial++;
-          if (match(goal, clause.head, env)) {
+          if (state.accepts(goal, clause.head, env)) {
             if (evidence !== null) evidence[position] = new Node(goal, new Struct('clause', [BigInt(clause.id)]), []);
             found = true;
             break;
@@ -1362,16 +1276,6 @@ export class Solver {
       for (let i = count - 1; i >= 0; i--) levels[i]?.solutions?.return();
       env.undo(entry);
     }
-  }
-
-  // Whether a body goal, as the rule writes it, could match a fact derived
-  // since the rule's last search. The goal's own atoms and numbers narrow the
-  // facts down before the rule is renamed and searched.
-  mayMatchNew(goal, goalKey, previous, now) {
-    const order = this.factOrder(goal, null, goalKey);
-    if (order === null) return true;
-    const first = bisectLeft(order, previous);
-    return first < order.length && order[first] < now;
   }
 
   // The solutions of a rule's body. A restricted rule's guard is a negation
@@ -1406,12 +1310,12 @@ export class Solver {
     // Whether a firing with these keys, chosen so, would publish nothing:
     // its facts are known, or an earlier duplicate was chosen no later.
     const redundant = (keys, chosen) => {
-      if (keys.every((k) => this.factKeys.has(k))) return true;
+      if (keys.every((k) => this.facts.has(k))) return true;
       const earlier = this.pendingFirings.get(keys.length === 1 ? keys[0] : keys.join('\u0000'));
       return earlier !== undefined && !(chosen !== null && earlier[1] !== null && compareChosen(chosen, earlier[1]) < 0);
     };
     const publish = (keys, firing, chosen) => {
-      if (keys.every((k) => this.factKeys.has(k))) return;
+      if (keys.every((k) => this.facts.has(k))) return;
       const id = keys.length === 1 ? keys[0] : keys.join('\u0000');
       const earlier = this.pendingFirings.get(id);
       if (earlier) {
@@ -1432,7 +1336,7 @@ export class Solver {
     const known = heads !== null && !heads.includes('true') && !heads.includes('false');
     const numbers = known ? new Array(heads.length) : null;
     const numbered = (env) => {
-      for (let i = 0; i < heads.length; i++) if ((numbers[i] = this.termIds.find(heads[i], env)) < 0) return false;
+      for (let i = 0; i < heads.length; i++) if ((numbers[i] = this.facts.ids.find(heads[i], env)) < 0) return false;
       return true;
     };
     for (const [answerEnv, nodes] of this.guarded(clause, body[body.length - 1], solve())) {
@@ -1447,7 +1351,7 @@ export class Solver {
         let ground = true;
         for (let i = 0; i < conclusions.length && ground; i++) {
           const item = conclusions[i];
-          keys[i] = item === 'true' || item === 'false' ? -1 : this.termIds.of(item);
+          keys[i] = item === 'true' || item === 'false' ? -1 : this.facts.ids.of(item);
           ground = keys[i] >= 0;
         }
         if (ground) {
@@ -1493,7 +1397,7 @@ export class Solver {
       const guard = clause.guard === null || !unresolved.size ? null : copyResolved(body[body.length - 1], answerEnv);
       const chosen = this.chosen !== null ? [...this.chosen] : null;
       const keys = !this.recording && !clause.templates.length && guard === null && claim === null && !this.program.inspectionEnabled &&
-        !conclusions.includes('false') ? conclusions.map((item) => this.termIds.of(item)) : null;
+        !conclusions.includes('false') ? conclusions.map((item) => this.facts.ids.of(item)) : null;
       if (keys !== null && !keys.includes(-1)) {
         publish(keys, [conclusions, children, bindings, claim, guard], chosen);
         answerEnv.undo(mark);
@@ -1606,7 +1510,7 @@ export class Solver {
             continue;
           }
           if (conclusion === 'true') {
-            const claimId = this.program.inspectionEnabled ? variant(claim) : this.factKey(claim);
+            const claimId = this.program.inspectionEnabled ? variant(claim) : this.facts.id(claim);
             if (!this.reported.has(claimId)) this.reported.set(claimId, [claim, children, clause.id]);
             continue;
           }
@@ -1615,14 +1519,11 @@ export class Solver {
             this.haltCode = 65;
             return 'halt';
           }
-          const generic = this.program.inspectionEnabled && !isGround(conclusion);
-          const conclusionId = generic ? variant(conclusion) : this.factKey(conclusion);
-          const factKeys = generic ? this.genericKeys : this.factKeys;
-          if (factKeys.has(conclusionId)) continue;
-          factKeys.add(conclusionId);
           const node = new Node(conclusion, by, bindings, children, null, true);
-          node.generic = generic;
-          this.addFact(key(conclusion), node);
+          node.generic = this.program.inspectionEnabled && !isGround(conclusion);
+          if (!this.facts.add(node)) continue;
+          // A table answers from the facts derived so far.
+          if (this.tables.size) this.tables.clear();
           this.derived.push(node);
           this.stats.derived++;
           changed = true;

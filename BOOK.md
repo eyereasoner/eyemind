@@ -345,6 +345,21 @@ index in the order it found them. If a later round discovers more
 connections, the next lookup adds just those to the index. Looking up
 connections by destination uses a separate index, built when needed.
 
+Now ask whether we can get from Ghent to Liège. With both towns known,
+eyemind can look up a derived connection directly by the number it
+gave the fact. The entry gives the connection's place in the list,
+so a rule can tell whether it has seen that connection before.
+
+On a busy map there might be a hundred towns through which we can
+reach Liège. Consider a rule that joins two connections to make a
+third. When it works in written order and only the destination is
+left to fill in, eyemind can remember the destinations it has already
+reached from Ghent in this search. Once it finds Liège by way of
+Brussels, it can skip Liège on the list of destinations from Leuven.
+The first route still supplies the proof. If the rule also reports
+the town along the way, the two routes give different answers and
+eyemind keeps both.
+
 Does it matter in which order the rules are applied? As long as rules
 only add conclusions, it does not. A new fact never makes an earlier
 conclusion wrong, so every order leads to the same collection in the
@@ -832,6 +847,11 @@ certify a result, for instance because it rests on `compare/3` over terms
 that are not ground, eyemind refuses to give a proof rather than hand you
 one that has not been checked.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+
+Logic Script lets `0.0` and `-0.0` unify. If a rule has already bound a
+variable to `0.0`, it can use a derived fact containing `-0.0`. The proof
+cites the fact with its original sign, and the checker keeps the rule's
+existing binding when it reconstructs the conclusion.
 
 ### 3.3 Questions, halts and limits
 

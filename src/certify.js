@@ -7,9 +7,6 @@ import { Spellings, text, variant } from './common.js';
 import { replayTables, replayer } from './fidelity.js';
 import { Env, EyemindError, Var, copyResolved, freshTerm, key, variables } from './terms.js';
 
-// The empty list of nodes, shared and never written to.
-const NO_NODES = Object.freeze([]);
-
 // The certificate of a run's answers: a call table for every call its
 // original questions make, each answered by expanding the call one level,
 // every inner call by its own table, so the tables cost what the searches
@@ -106,7 +103,7 @@ function certificateOf(solver, questions, firings, low) {
       }
     },
     facts(goalKey) {
-      const nodes = solver.facts.get(goalKey) || NO_NODES;
+      const nodes = solver.facts.get(goalKey);
       listed.set(goalKey, nodes);
       recorded = null;
       return nodes.map((node) => node.goal);

@@ -14,6 +14,7 @@ import {
 import { Lettering, write } from './writer.js';
 
 const instance = (goal, pattern) => isInstance(goal, pattern, 'callQuestion');
+const GROUND_SUPPORT = Symbol('ground support');
 
 // The original questions of Section 8.6, without specializing them to claims.
 // A halted run answers none of them.
@@ -147,7 +148,7 @@ export function replayer(program, settler, stepOf, used, spellings) {
   // aside, the goals set aside are tried again before each next goal, and
   // when no written goal is left, a when_ground set aside runs. Any other
   // goal still set aside would have raised an error, which no proof records.
-  function* all(goals, uses, env) {
+  function* all(goals, uses, env, replayed) {
     if (goals.length !== uses.length) return false;
     let next = 0;
     let waiting = [];
@@ -165,7 +166,11 @@ export function replayer(program, settler, stepOf, used, spellings) {
         if (position === undefined) return false;
       }
       waiting = waiting.filter((p) => p !== position);
-      if (!(yield one(goals[position], uses[position], env))) return false;
+      const solved = yield one(goals[position], uses[position], env);
+      if (!solved) return false;
+      // These uses name the fact or tabled answer itself. A bound argument
+      // of the call can have the other sign of zero and still match it.
+      replayed[position] = solved === GROUND_SUPPORT ? uses[position] : goals[position];
     }
   }
   function* one(goal, use, env, direct = false) {
@@ -194,7 +199,8 @@ export function replayer(program, settler, stepOf, used, spellings) {
     // An answer of a tabled relation is ground and replays once, whatever
     // its caller.
     if (!direct && program.tabled.has(goalKey)) {
-      return isGround(use) && (yield tabledAnswer(use)) && unify(goal, fresh(use), env) && compatible(goal, use, env);
+      if (!isGround(use) || !(yield tabledAnswer(use)) || !unify(goal, fresh(use), env)) return false;
+      return GROUND_SUPPORT;
     }
     const decided = answered(goal, use, env);
     if (decided !== null) return decided;
@@ -206,17 +212,26 @@ export function replayer(program, settler, stepOf, used, spellings) {
       const side = sides.find((i) => {
         const parts = flattenConjunction(use.args[i]);
         return parts.length === used.length && parts.every((part, j) => text(part) === used[j]);
+      }) ?? sides.find((i) => {
+        const parts = flattenConjunction(use.args[i]);
+        return parts.length === used.length && parts.every((part, j) => text(part) === used[j] ||
+          (isGround(part) && isGround(step.uses[j]) && unify(part, step.uses[j], env)));
       });
       if (side === undefined) return false;
       const parts = flattenConjunction(goal.args[side]);
-      followed.push([new Struct('step', [goal, ...parts]), new Struct('step', [use, ...step.uses])]);
-      return yield all(parts, step.uses, env);
+      const replayed = [];
+      if (!(yield all(parts, step.uses, env, replayed))) return false;
+      followed.push([new Struct('step', [goal, ...replayed]), new Struct('step', [use, ...step.uses])]);
+      return true;
     }
     const step = stepOf(use);
     if (!step || !isTerm(step.by, 'clause', 1)) return false;
     const clause = program.byId.get(Number(step.by.args[0]));
     if (!supportedRule(clause)) return false;
-    if (clause.forward) return (yield fact(use)) && unify(goal, freshTerm(use, `pattern${++serial}`), env);
+    if (clause.forward) {
+      if (!(yield fact(use)) || !unify(goal, freshTerm(use, `pattern${++serial}`), env)) return false;
+      return isGround(use) ? GROUND_SUPPORT : true;
+    }
     const [head, body, names] = freshClause(clause, `replay${++serial}`);
     if (!body.length) return unify(goal, head, env) && bound(step, names, env) && compatible(goal, use, env);
     const id = spellings.spell(use);
@@ -225,10 +240,11 @@ export function replayer(program, settler, stepOf, used, spellings) {
     // A generator ran before any caller: its premises replay before the head
     // meets the call.
     const prefix = clause.prefixLength;
-    const solved = step.uses.length === body.length && (yield all(body.slice(0, prefix), step.uses.slice(0, prefix), env)) &&
-      unify(goal, head, env) && (yield all(body.slice(prefix), step.uses.slice(prefix), env)) && bound(step, names, env) &&
-      compatible(goal, use, env);
-    if (solved) followed.push([new Struct('step', [head, ...body]), new Struct('step', [use, ...step.uses])]);
+    const generator = [], replayed = [];
+    const solved = step.uses.length === body.length && (yield all(body.slice(0, prefix), step.uses.slice(0, prefix), env, generator)) &&
+      unify(goal, head, env) && (yield all(body.slice(prefix), step.uses.slice(prefix), env, replayed)) &&
+      bound(step, names, env) && compatible(goal, use, env);
+    if (solved) followed.push([new Struct('step', [head, ...generator, ...replayed]), new Struct('step', [use, ...step.uses])]);
     active.delete(id);
     return solved;
   }
@@ -255,7 +271,8 @@ export function replayer(program, settler, stepOf, used, spellings) {
       followed = [];
       const [head, body, names] = freshClause(clause, `replay${++serial}`);
       const env = new Env();
-      holds = yield all(body, step.uses, env);
+      const replayed = [];
+      holds = yield all(body, step.uses, env, replayed);
       if (holds && clause.witnessNames.length) {
         // Each witness is the Skolem term of this firing (Section 8.2).
         const witnesses = new Set(clause.witnessNames.map((name) => names.get(name).name));
@@ -281,7 +298,7 @@ export function replayer(program, settler, stepOf, used, spellings) {
         if (!isCallable(item)) return false;
         const conclusion = copyResolved(item, env);
         return [...variables(conclusion).keys()].every((name) => /#(?:inspect|pattern)\d+(?:#|$)/.test(name)) &&
-          exactly([new Struct('step', [item, ...body]), recorded], env);
+          exactly([new Struct('step', [item, ...replayed]), recorded], env);
       }) && followed.every((pair) => exactly(pair, env));
       followed = outer;
       active.delete(id);

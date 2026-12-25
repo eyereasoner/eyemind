@@ -91,8 +91,17 @@ the constraint component it violates.
 
 Run the benchmark under a memory cap on a small machine, as the full test
 suite runs: `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm run bench`.
-For eyemind alone, the reasoning workloads take a few minutes, most of it
-for `owl-subclass-500x10`.
+To exercise duplicate detection in forward joins, run
+`npm run bench -- --case owl-subclass-100x100 --case owl-subclass-500x10`.
+In a long hierarchy, each intermediate class gives another way to prove
+the same subclass relation. The longer chain puts more of the time into
+finding those connections. The shorter chain has more instances to classify.
+
+On Node.js 26.14.0, a single timed run of `owl-subclass-500x10` with
+`--stats --owl2rl --to n-quads` took 45.80 s on v1.0.59 and 12.52 s with
+early duplicate detection and direct ground lookups. Peak resident memory
+rose from 512 to 543 MiB. Both runs took 12 rounds and 3,474,541 inferences
+and wrote the same 133,170 lines of N-Quads, byte for byte.
 
 ### Sample results
 

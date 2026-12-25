@@ -1753,7 +1753,9 @@ A step records the firing behind a derived fact, and how its uses were
 solved where the call tables cannot show it. `Goal` is the derived goal with
 every variable the whole solution bound replaced by its value. `Uses` is the
 list of the goals that justify `Goal`, in the body's written order, whatever
-order the search solved them in ([Section 8.1](#81-goal-search)). `By` is
+order the search solved them in ([Section 8.1](#81-goal-search)). When a
+goal uses a ground derived fact or tabled answer, record that fact or answer
+with its own zero signs ([Section 11.4](#114-replaying-derived-facts)). `By` is
 one of:
 
 | `By` | Meaning | `Bindings` | `Uses` |
@@ -2152,8 +2154,10 @@ follows:
   backward rule appended by a template, the generator's part of the body
   replays before the head meets the goal, and the template's part after.
   `call/1`, `when_ground/2` and a disjunction replay the goals their
-  `'control'` step uses, a disjunction from the side those uses form. A
-  step whose replay meets the same step again does not replay, so derived
+  `'control'` step uses, a disjunction from the side those uses form. Prefer
+  a side that matches exactly. Otherwise, a ground goal can match its
+  ground use by unification, including opposite signs of zero.
+  A step whose replay meets the same step again does not replay, so derived
   facts support each other only without a cycle. Positive firings can thus
   replay when a halt left a relation unfinished, using the recorded step
   and its premises. Controls that require closure still require a settled
@@ -2163,8 +2167,12 @@ follows:
 
 Each witness is then bound to its Skolem term
 ([Section 8.2](#82-forward-evaluation-and-witnesses)), computed from the
-values of the heads' other variables, which MUST be ground. Once the whole
-firing has replayed, the fact with the rule's body instance MUST be one of
+values of the heads' other variables, which MUST be ground. A ground use
+that followed a forward fact or tabled answer shows that evidence itself.
+Its zero signs can differ from those of the corresponding call, which
+keeps the signs of its existing bindings. In the following comparison,
+use that checked evidence in the body instance. Once the whole firing
+has replayed, the fact with the rule's body instance MUST be one of
 the rule's heads with its body, and each step followed within the firing
 its rule's head with its body, identical up to the renaming of variables;
 a derived pattern's variables are all supplied by an inspection or a listed
