@@ -532,7 +532,7 @@ export const tests = [
 
   ['the Beetle examples load their shared Logic Script rules in the browser', async (page, base) => {
     const p = driver(page);
-    for (const name of ['beetle-interaction', 'beetle-limit']) {
+    for (const name of ['beetle-interaction', 'beetle-limit', 'beetle-covered', 'beetle-conditional']) {
       const entry = manifest.find((example) => example.name === name);
       await p.open(`${base}#example=${name}`);
       assert.match(await page.evaluate("document.getElementById('input-source').textContent"), /shared\/binary-cases\.jsonld/);

@@ -19,7 +19,7 @@ imply visible. A second loop connects large and heavy without any fact
 to establish either one.
 
 The program below supplies the facts and questions. The second file
-contains the [rules shared by all seven examples](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
 
 ```json
 {

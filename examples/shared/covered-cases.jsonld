@@ -1,0 +1,36 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Extend binary-cases with proof by cases under a common premise. If either branch combined with A gives D, record the implication from A to D without asserting A. The alternatives may themselves depend on A.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "The premises of a conjunction can be given in either order.",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:D"}]}
+      ],
+      "then": {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "B or C is known. Whichever holds, A suffices for D.",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:D"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:C"}, {"@id": "var:D"}]}
+      ],
+      "then": {"call": "leads", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "Even when B or C follows only from A, both branches still establish A implies D.",
+      "and": [
+        {"call": "fork", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:C"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:D"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:C"}, {"@id": "var:D"}]}
+      ],
+      "then": {"call": "leads", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    }
+  ]
+}

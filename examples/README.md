@@ -46,7 +46,9 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le) (Logical English) — A car is green or blue, and proof by cases shows that the beetle is beautiful
 - [Beetle and 256 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) (Logic Script) — Each of 256 cars needs inspection regardless of its colour, with a separate pair per car
 - [Beetle and a loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle) (Logic Script) — A loop passes on a guarantee while an unrelated loop establishes no property
+- [Beetle and a recovered conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered) (Logic Script) — Each colour guarantees inspection across both finishes, resolving the original open question
 - [Beetle and a shared alternative](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction) (Logic Script) — Two alternatives share green, so the car must be green or eligible for an inspection
+- [Beetle and conditional choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional) (Logic Script) — Each colour has its own finishes and its own test, yet inspection follows for both
 - [Beetle and explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution) (Logic Script) — An explicit exclusion eliminates blue and then pretty, leaving green and nice
 - [Beetle and the missing conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit) (Logic Script) — Two independent choices cover all four routes to inspection but binary propagation misses the conclusion
 - [Beetle and two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation) (Logic Script) — A colour choice implies a new choice between two finishes without settling either one

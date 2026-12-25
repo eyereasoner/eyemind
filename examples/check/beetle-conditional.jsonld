@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 42,
+  "answers": [
+    "leads('beetle', 'green', 'paint_test')",
+    "leads('beetle', 'blue', 'coating_test')",
+    "holds('beetle', 'inspect')"
+  ],
+  "halted": false,
+  "failures": []
+}

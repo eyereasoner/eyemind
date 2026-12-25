@@ -179,7 +179,9 @@ instead.
   source files in order; one that lists none is the Logic Script file
   `NAME.jsonld`, a JSON-LD document of type `Program`. Companion programs
   in `examples/shared/` can be reused by several entries. The Beetle cases
-  each load `shared/binary-cases.jsonld` after their own program. RDF examples pair Turtle or TriG data in
+  in Logic Script load `shared/binary-cases.jsonld` after their own program.
+  The covered and conditional examples add `shared/covered-cases.jsonld`.
+  RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
   after its profile (`people-owl2rl.ttl`, `thesaurus-skos.ttl`,

@@ -1,0 +1,38 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Each colour has its own possible finishes. Both finishes of a given colour require the same test. Both tests lead to inspection. Run with shared/binary-cases.jsonld and shared/covered-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "green", "matte", "glossy"]}},
+    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "blue", "metallic", "pearl"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "matte", "paint_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "glossy", "green", "paint_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "metallic", "coating_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "pearl", "coating_test"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "paint_test", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "coating_test", "inspect"]}},
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "leads", "args": ["beetle", "green", "paint_test"]}
+      ],
+      "then": {"call": "leads", "args": ["beetle", "green", "paint_test"]}
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "leads", "args": ["beetle", "blue", "coating_test"]}
+      ],
+      "then": {"call": "leads", "args": ["beetle", "blue", "coating_test"]}
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      ],
+      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+    }
+  ]
+}

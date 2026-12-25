@@ -53,6 +53,24 @@
     ]
   },
   {
+    "name": "beetle-covered",
+    "description": "Each colour guarantees inspection across both finishes, resolving the original open question",
+    "files": [
+      "beetle-covered.jsonld",
+      "shared/binary-cases.jsonld",
+      "shared/covered-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-conditional",
+    "description": "Each colour has its own finishes and its own test, yet inspection follows for both",
+    "files": [
+      "beetle-conditional.jsonld",
+      "shared/binary-cases.jsonld",
+      "shared/covered-cases.jsonld"
+    ]
+  },
+  {
     "name": "beetle-independent",
     "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car",
     "files": [

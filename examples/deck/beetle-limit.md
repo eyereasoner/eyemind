@@ -21,7 +21,7 @@ A complete case analysis would first show that green implies inspection
 using both finishes, then repeat that argument for blue.
 
 The program below supplies the facts and questions. The second file
-contains the [rules shared by all seven examples](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
 
 ```json
 {
@@ -82,3 +82,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shar
 ```
 
 Add the fact `holds(beetle, green)` using the JSON-LD call form. The remaining finish pair now suffices to derive inspection.
+
+Keep all the facts as they are and add the [extra rules for covered cases](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered).
+The same question now returns inspection. The [book](https://eyereasoner.github.io/eyemind/BOOK#81-either-way) gives the command.

@@ -19,7 +19,7 @@ together require inspection. If green holds, the requested pair is
 already true. Otherwise both blue and striped hold, so inspection follows.
 
 The program below supplies the facts and questions. The second file
-contains the [rules shared by all seven examples](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
 
 ```json
 {

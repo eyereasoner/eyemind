@@ -2173,6 +2173,39 @@ a test enumerates the nine satisfying assignments and confirms that
 every one requires inspection. A checked proof of the program's answers
 does not establish that its inference rules cover all classical reasoning.
 
+#### Recovering the missing conclusion
+
+Keep the same facts and questions. Add one more file to the command.
+
+```sh
+node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shared/binary-cases.jsonld examples/shared/covered-cases.jsonld
+```
+
+The [extra rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.jsonld)
+let us read the requirements one row at a time. Take green as the
+condition for the first row. Whether the finish is matte or glossy,
+a green car needs inspection. We have learned something useful even
+though the colour is still unknown. We can record
+`leads('beetle', 'green', 'inspect')`. The same reasoning works for blue.
+Now the original rules finish the argument. See
+[a recovered conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered).
+
+More generally, suppose A together with B implies D, and A together
+with C also implies D. We can conclude that A implies D if B or C
+is known. It even suffices for A itself to imply B or C. The
+[conditional choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
+example uses this second form. Each colour has its own finishes and
+its own test. Only inspection follows unconditionally.
+
+The extra rules reverse the two premises of each joint condition and
+derive at most n² distinct implications per subject for n properties.
+They do not build a list of worlds. There is still a limit. Suppose
+green matte and blue glossy require a paint test, while green glossy
+and blue matte require a coating test. Both tests require inspection.
+No row or column has a common immediate result. These rules cannot
+yet combine the two different tests inside a row, so inspection
+remains out of reach.
+
 ### 8.2 Probabilities without rounding
 
 ![Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.](assets/book/markov-chains/01-jars.svg)

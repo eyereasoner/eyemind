@@ -20,7 +20,7 @@ directly. Both colours imply visible. The question asks for every
 property that holds. The shared rules mention none of these properties.
 
 The program below supplies the facts and questions. The second file
-contains the [rules shared by all seven examples](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
 
 ```json
 {

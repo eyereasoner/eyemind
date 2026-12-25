@@ -20,7 +20,7 @@ both out. Green follows from green or blue. Its fork gives nice or
 pretty. Only nice remains possible in that pair.
 
 The program below supplies the facts and questions. The second file
-contains the [rules shared by all seven examples](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
 
 ```json
 {
