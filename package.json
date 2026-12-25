@@ -1,6 +1,6 @@
 {
   "name": "eyemind",
-  "version": "1.0.61",
+  "version": "1.1.0",
   "description": "A dependency-free Logic Script (LS) reasoner with checkable proofs. It reads Logical English, Prolog, Datalog, Notation3, SPARQL RL, SPARQL and SHACL, and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.",
   "type": "module",
   "main": "./src/index.js",
