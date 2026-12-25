@@ -38,23 +38,9 @@ import { loadInputs } from '../src/formats.js';
 import { SrlError } from '../src/srl.js';
 import { compareText, identity } from '../src/terms.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
-import { ROOT, assert, program, throwsMatching } from './helpers.js';
+import { ROOT, assert, program, random, throwsMatching } from './helpers.js';
 
 const SCALE = Math.max(1, Number(process.env.EYEMIND_PROPERTY_SCALE) || 1);
-
-// A small, fast, seeded generator (mulberry32).
-function random(seed) {
-  let state = seed >>> 0;
-  const next = () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const below = (n) => Math.floor(next() * n);
-  return { next, below, pick: (items) => items[below(items.length)], chance: (p) => next() < p };
-}
 
 // Run fn for each seed, naming the seed in any failure.
 function forSeeds(count, fn) {

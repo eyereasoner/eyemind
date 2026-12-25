@@ -15,6 +15,20 @@ import { DEFAULT_GRAPH } from '../src/rdf.js';
 export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 export { assert };
 
+// A small, fast, seeded generator (mulberry32).
+export function random(seed) {
+  let state = seed >>> 0;
+  const next = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const below = (n) => Math.floor(next() * n);
+  return { next, below, pick: (items) => items[below(items.length)], chance: (p) => next() < p };
+}
+
 // A new folder for a test's files, removed when the process ends.
 const folders = [];
 export function temporaryFolder(name) {

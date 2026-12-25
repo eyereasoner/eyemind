@@ -7,22 +7,13 @@ import { Env, Var } from '../src/terms.js';
 import { Lettering, SourceNaming, write } from '../src/writer.js';
 import { nodeIO } from '../src/node.js';
 import { loadInputs } from '../src/formats.js';
-import { ROOT, assert, program, proven, throwsMatching } from './helpers.js';
+import { ROOT, assert, program, proven, random, throwsMatching } from './helpers.js';
 
 // An example program, or a test program of the same name in test/programs.
 function example(name) {
   const fixture = join(ROOT, 'test', 'programs', `${name}.jsonld`);
   const path = existsSync(fixture) ? fixture : join(ROOT, 'examples', `${name}.jsonld`);
   return loadInputs([[readFileSync(path, 'utf8'), path]], nodeIO).program;
-}
-
-// A small deterministic random generator, so every run tests the same graphs.
-function random(seed) {
-  let state = seed;
-  return (n) => {
-    state = (state * 1103515245 + 12345) % 2147483648;
-    return state % n;
-  };
 }
 
 export const tests = {
@@ -130,10 +121,26 @@ implies(has_parent(X, P), known(X))
     assert.deepEqual(run(source).answers, result.answers);
   },
 
-  'indexing derived facts on argument pairs changes neither the answers nor the proof'() {
-    // A subject with many facts and a property with many subjects: only the
-    // pair of both narrows the second goal of the rule to its facts.
-    const next = random(5);
+  'derived fact indexes catch up after rounds that never use them'() {
+    const solver = new Solver(program('fact(seed)'), {});
+    const add = (fact) => solver.addFact('t/3', new Node(readTerm(fact), null));
+    const lookup = (goal) => solver.factOrder(readTerm(goal), null, 't/3');
+    add("t(1, 'p', 0)");
+    add("t(2, 'p', 1)");
+    add("t(1, 'q', 2)");
+    assert.equal(solver.factIndex.size, 0);
+    assert.deepEqual(lookup("t(1, 'p', X)"), [0]);
+    add("t(1, 'p', 3)");
+    assert.deepEqual(lookup('t(X, Y, 3)'), [3]);
+    add("t(2, 'q', 4)");
+    add("t(1, 'p', 5)");
+    assert.deepEqual(lookup("t(1, 'p', X)"), [0, 3, 5]);
+    assert.deepEqual(lookup('t(1, Y, X)'), [0, 2, 3, 5]);
+    assert.deepEqual(lookup("t(2, 'q', X)"), [4]);
+  },
+
+  'derived fact indexes give the answers and proof of a full scan'() {
+    const { below: next } = random(5);
     const saved = Solver.prototype.factOrder;
     for (let trial = 0; trial < 8; trial++) {
       const facts = Array.from({ length: 40 }, () => `fact(t(${next(4)}, ${['p', 'q', 'r'][next(3)]}, ${next(6)}))\n`).join('');
@@ -142,27 +149,23 @@ implies(t(S, P, O), u(S, P, O))
 implies([u(S, P, M), u(M, P, O)], u(S, P, O))
 implies([u(S, 'p', O), not(u(O, 'q', S))], only(S, O))
 `);
-      const paired = run(source, { proof: true });
-      Solver.prototype.factOrder = function (...args) {
-        const pairs = this.pairIndex;
-        this.pairIndex = new Map();
-        try { return saved.apply(this, args); } finally { this.pairIndex = pairs; }
-      };
-      let single;
+      const indexed = run(source, { proof: true });
+      Solver.prototype.factOrder = () => null;
       try {
-        single = run(source, { proof: true });
+        const scan = run(source, { proof: true });
+        assert.ok(indexed.proofReport.valid);
+        assert.deepEqual(indexed.answers, scan.answers);
+        assert.equal(indexed.proof, scan.proof);
       } finally {
         Solver.prototype.factOrder = saved;
       }
-      assert.ok(paired.proofReport.valid);
-      assert.deepEqual([paired.answers, paired.proof], [single.answers, single.proof]);
     }
   },
 
   'a run without a proof keeps one firing per new fact, in the order a proof run publishes them'() {
     // Transitive closures of dense graphs derive most facts many times over;
     // the run without a proof drops known and duplicate firings early.
-    const next = random(11);
+    const { below: next } = random(11);
     for (let trial = 0; trial < 12; trial++) {
       const nodes = 4 + next(8);
       const edges = new Set();
@@ -180,7 +183,7 @@ implies([path(X, Y), edge(Y, Z), lt(X, Z)], ahead(X, Z))
   },
 
   'semi-naive forward reasoning concludes and proves as a full search does'() {
-    const next = random(7);
+    const { below: next } = random(7);
     const saved = Solver.prototype.directKeys;
     for (let trial = 0; trial < 12; trial++) {
       const nodes = 3 + next(6);
@@ -235,7 +238,7 @@ implies([edge(X, Y), r(Y), r(X)], both(X, Y))`);
   },
 
   'rules with fixed backward goals search semi-naively and join as the search machine does'() {
-    const next = random(11);
+    const { below: next } = random(11);
     const saved = { directKeys: Solver.prototype.directKeys, joinable: Solver.prototype.joinable };
     for (let trial = 0; trial < 12; trial++) {
       const nodes = 3 + next(6);
@@ -267,7 +270,11 @@ implies([reach(X, Y), small(Y), edge(Y, Z)], path(Y, Z))
         }
       }
       const [[join, proof], [machine, machineProof], [naive, naiveProof]] = [runs.join, runs.machine, runs.naive];
-      assert.deepEqual([join.stdout, join.stats], [machine.stdout, machine.stats]);
+      assert.equal(join.stdout, machine.stdout);
+      assert.equal(join.stats.derived, machine.stats.derived);
+      assert.equal(join.stats.rounds, machine.stats.rounds);
+      // Starting with the new near/2 facts can save calls in the pair/2 rule.
+      assert.ok(join.stats.inferences <= machine.stats.inferences);
       assert.deepEqual([proof.stdout, proof.proof], [machineProof.stdout, machineProof.proof]);
       assert.deepEqual([join.stdout, proof.proof], [naive.stdout, naiveProof.proof]);
       assert.ok(proof.proofReport.valid);
@@ -639,7 +646,7 @@ fact(p(float(0), 'positive_zero'), p(9007199254740993n, 'large'), p(f(1), 'struc
       const indexed = run(source, { goal });
       assert.deepEqual(indexed.bindings.map((binding) => binding.Y), labels.map((label) => `'${label}'`));
       const indexes = source.indexes;
-      source.indexes = new Map();
+      source.indexes = new Map([['p/2', []]]); // an absent entry would rebuild the index
       try {
         assert.deepEqual(run(source, { goal }).answers, indexed.answers);
       } finally {

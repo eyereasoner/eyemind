@@ -255,8 +255,15 @@ export class Program {
       program.clauses.push(clause);
       program.byId.set(clause.id, clause);
       const factKey = key(fact);
-      program.groups.set(factKey, [...(program.groups.get(factKey) ?? []), clause]);
-      program.indexes.delete(factKey);
+      // Copy a shared group once, even when a whole message consists of
+      // facts of that relation. Its old index belongs to the base program.
+      let group = program.groups.get(factKey);
+      if (group === this.groups.get(factKey)) {
+        group = group ? group.slice() : [];
+        program.groups.set(factKey, group);
+        program.indexes.delete(factKey);
+      }
+      group.push(clause);
       if (program.derivedKeys.has(factKey)) program.groundFactKeys.add(identity(fact));
     }
     return program;

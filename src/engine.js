@@ -8,7 +8,7 @@ import { checkRendered, clauseDisplay, renderProof } from './proof.js';
 import { CONTROL_KEYS, Program } from './program.js';
 import {
   Env, EyemindError, Struct, Var, compareTerms, compareText, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
-  identity, indexKey, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, keyArity, listFromItems,
+  identity, indexKey, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, listFromItems,
   match, properListItems, sortCollected, TermIds, unify, variables,
 } from './terms.js';
 import { Lettering, SourceNaming, write } from './writer.js';
@@ -177,6 +177,33 @@ function addToBucket(index, key, number) {
   else if (typeof bucket === 'number') index.set(key, [bucket, number]);
   else bucket.push(number);
 }
+
+// Each index covers a prefix of the facts in derivation order. A lookup
+// extends just the index it needs, by the facts added since its last use.
+// A pair index groups by the first argument and then by its neighbour.
+function factBucket(indexes, facts, position, first, second) {
+  const index = indexes[position] ??= { buckets: new Map(), length: 0 };
+  const { buckets } = index;
+  for (let i = index.length; i < facts.length; i++) {
+    const args = facts[i].goal.args;
+    const value = indexKey(args[position]);
+    if (value === undefined) continue;
+    if (second === undefined) {
+      addToBucket(buckets, value, i);
+    } else {
+      const next = indexKey(args[position + 1]);
+      if (next === undefined) continue;
+      let inner = buckets.get(value);
+      if (inner === undefined) buckets.set(value, inner = new Map());
+      addToBucket(inner, next, i);
+    }
+  }
+  index.length = facts.length;
+  const found = buckets.get(first);
+  const bucket = second === undefined ? found : found?.get(second);
+  return typeof bucket === 'number' ? [bucket] : bucket ?? NO_NODES;
+}
+
 const QUIET = new Pending(null, null, NO_NODES, null);
 const SPLICE = 'splice';
 
@@ -354,14 +381,7 @@ export class Solver {
     this.recording = Boolean(options.proof || program.inspectionEnabled);
     this.serial = 0;
     this.facts = new Map();
-    // Derived facts indexed by argument: for each name and arity, one map
-    // per argument position from an atom or number to the indexes, in order,
-    // of the facts with that value there.
-    this.factIndex = new Map();
-    // Derived facts are also indexed on adjacent argument pairs, so a goal such
-    // as rdf(S, P, O, G) with a common subject and a given property finds its
-    // facts directly rather than among all the subject's facts.
-    this.pairIndex = new Map();
+    this.factIndex = new Map(); // argument and adjacent pair indexes, built on demand
     this.factKeys = new Set();
     this.termIds = new TermIds();
     for (const fact of program.sourceFactsForDerived()) this.factKeys.add(this.factKey(fact));
@@ -842,35 +862,7 @@ export class Solver {
       facts = [];
       this.facts.set(goalKey, facts);
     }
-    const number = facts.length;
     facts.push(node);
-    const arity = keyArity(goalKey);
-    if (arity) {
-      let positions = this.factIndex.get(goalKey);
-      if (positions === undefined) {
-        positions = Array.from({ length: arity }, () => new Map());
-        this.factIndex.set(goalKey, positions);
-      }
-      const keys = node.goal.args.map((arg) => indexKey(arg));
-      for (let position = 0; position < arity; position++) {
-        if (keys[position] !== undefined) addToBucket(positions[position], keys[position], number);
-      }
-      if (arity > 1) {
-        let pairs = this.pairIndex.get(goalKey);
-        if (pairs === undefined) {
-          pairs = Array.from({ length: arity - 1 }, () => new Map());
-          this.pairIndex.set(goalKey, pairs);
-        }
-        for (let position = 0; position + 1 < arity; position++) {
-          const first = keys[position];
-          const second = keys[position + 1];
-          if (first === undefined || second === undefined) continue;
-          let inner = pairs[position].get(first);
-          if (inner === undefined) pairs[position].set(first, inner = new Map());
-          addToBucket(inner, second, number);
-        }
-      }
-    }
   }
 
   // A ground fact's number from the run's TermIds, and identity() for
@@ -883,25 +875,29 @@ export class Solver {
   // The indexes of the derived facts a goal could match, in order, when an
   // argument of the goal narrows them down; null to try them all.
   factOrder(goal, env, goalKey) {
-    if (this.genericPredicates.has(goalKey)) return null;
-    const positions = this.factIndex.get(goalKey);
-    if (positions === undefined) return null;
+    const facts = this.facts.get(goalKey);
+    if (!facts || !goal.args || this.genericPredicates.has(goalKey)) return null;
+    let indexes = this.factIndex.get(goalKey);
+    if (indexes === undefined) {
+      indexes = { singles: [], pairs: [] };
+      this.factIndex.set(goalKey, indexes);
+    }
     let best = null;
-    let size = this.facts.get(goalKey).length;
+    let size = facts.length;
     const keys = goal.args.map((arg) => indexKey(arg, env));
-    const consider = (stored) => {
-      const bucket = typeof stored === 'number' ? [stored] : stored ?? NO_NODES;
+    const consider = (bucket) => {
       if (bucket.length < size) {
         best = bucket;
         size = bucket.length;
       }
     };
     for (let position = 0; position < keys.length && size; position++) {
-      if (keys[position] !== undefined) consider(positions[position].get(keys[position]));
+      if (keys[position] !== undefined) consider(factBucket(indexes.singles, facts, position, keys[position]));
     }
-    const pairs = this.pairIndex.get(goalKey);
-    for (let position = 0; pairs !== undefined && position + 1 < keys.length && size; position++) {
-      if (keys[position] !== undefined && keys[position + 1] !== undefined) consider(pairs[position].get(keys[position])?.get(keys[position + 1]));
+    // A common subject and a common property can still make a rare pair.
+    for (let position = 0; position + 1 < keys.length && size; position++) {
+      const first = keys[position], second = keys[position + 1];
+      if (first !== undefined && second !== undefined) consider(factBucket(indexes.pairs, facts, position, first, second));
     }
     return best;
   }

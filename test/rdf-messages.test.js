@@ -730,12 +730,28 @@ export const tests = {
   },
 
   'a program with more facts shares its rules and concludes as one built with them'() {
-    const program = loadText('implies(edge(X, Y), path(X, Y)); implies([edge(X, Y), path(Y, Z)], path(X, Z)); implies([node(X), not(edge(X, _))], sink(X)); fact(edge(a, b));');
-    const extra = [new Struct('edge', ['b', 'c']), new Struct('node', ['c']), new Struct('node', ['a'])];
-    const together = loadText('implies(edge(X, Y), path(X, Y)); implies([edge(X, Y), path(Y, Z)], path(X, Z)); implies([node(X), not(edge(X, _))], sink(X)); fact(edge(a, b)); fact(edge(b, c)); fact(node(c)); fact(node(a));');
-    assert.deepEqual(run(program.withFacts(extra)).answers, run(together).answers);
+    const base = `
+implies(edge(X, Y), path(X, Y))
+implies([edge(X, Y), path(Y, Z)], path(X, Z))
+implies([node(X), not(edge(X, _))], sink(X))
+fact(edge(a, b))
+`;
+    const program = loadText(base);
+    // Warm the base index before appending interleaved facts to an existing
+    // relation and a new one. A second message starts from the same base.
+    assert.deepEqual(run(program, { goal: "edge('b', Y)" }).answers, []);
+    const extra = [new Struct('edge', ['b', 'c']), new Struct('node', ['d']),
+      new Struct('edge', ['c', 'd']), new Struct('node', ['a'])];
+    const together = loadText(base + 'fact(edge(b, c), node(d), edge(c, d), node(a))');
+    const first = program.withFacts(extra);
+    const second = program.withFacts([new Struct('edge', ['b', 'e'])]);
+    const result = run(first, { proof: true });
+    assert.deepEqual(result.answers, run(together).answers);
+    assert.equal(result.proof, run(together, { proof: true }).proof);
+    assert.deepEqual(run(second, { goal: "path('a', Y)" }).answers, ["path('a', 'b')", "path('a', 'e')"]);
     assert.deepEqual(run(program).answers, ["path('a', 'b')"]);
-    assert.throws(() => program.withFacts([new Struct('edge', [new Var('X'), 'c'])]), /not a ground fact/);
+    assert.throws(() => program.withFacts([...extra, new Struct('edge', [new Var('X'), 'c'])]), /not a ground fact/);
+    assert.deepEqual(run(program, { goal: "edge('b', Y)" }).answers, []);
   },
 
   'messages with OWL, QUDT, SKOS and SHACL together are specialized, in steps that do not grow with the background'() {

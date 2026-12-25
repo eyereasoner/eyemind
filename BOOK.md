@@ -339,6 +339,12 @@ therefore looks only at combinations with something new in them: a
 connection found a moment ago, and the roads that continue from it. On a
 large map that saves a great deal of work.
 
+Suppose we ask which towns we can reach from Ghent. The first time
+eyemind looks up derived connections by departure town, it builds an
+index in the order it found them. If a later round discovers more
+connections, the next lookup adds just those to the index. Looking up
+connections by destination uses a separate index, built when needed.
+
 Does it matter in which order the rules are applied? As long as rules
 only add conclusions, it does not. A new fact never makes an earlier
 conclusion wrong, so every order leads to the same collection in the
@@ -3428,6 +3434,22 @@ JavaScript sources, use `loadSources([[text, filename], ...], io)`. Pass
 
 Use `readTerm` for one term, `readTerms` for several and `write` to turn a
 term back into canonical text.
+
+To try several batches of facts against the same rules, call
+`program.withFacts(facts)` on the original program for each batch.
+It returns a program with the new facts in the order supplied. Each
+fact must be a term without variables. The programs share their rules,
+and each batch gets its own copy of the clause list for each relation
+it extends. For example, the second run below starts with Socrates alone.
+
+```js
+import { loadText, readTerm, run } from 'eyemind';
+
+const base = loadText("fact(human('socrates')); implies(human(X), mortal(X))");
+const extended = base.withFacts([readTerm("human('plato')")]);
+console.log(run(extended).answers); // ["mortal('socrates')", "mortal('plato')"]
+console.log(run(base).answers);     // ["mortal('socrates')"]
+```
 
 For [selective disclosure](#37-proofs-that-keep-secrets), `loadInputs` returns
 the LS program and its compiled request. Use `loaded.request.output()` for
