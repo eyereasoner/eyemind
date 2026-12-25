@@ -1,0 +1,380 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "either('beetle', 'matte', 'glossy')"
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('green'), 'matte')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "Q",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'green', 'matte')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('blue'), 'glossy')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Q",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'blue', 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'matte', denied('green'))",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('green'), 'matte')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'glossy', denied('blue'))",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('blue')"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('blue'), 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'green')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'blue')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'glossy')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', denied('blue'), 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'matte')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')",
+        "either('beetle', denied('green'), 'matte')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'glossy', 'green')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'matte', 'blue')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'matte')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'glossy', 'matte')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'glossy')",
+        "either('beetle', denied('green'), 'matte')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'matte', 'glossy')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'matte')",
+        "either('beetle', denied('blue'), 'glossy')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "either(A, B, C)",
+      "facts": [
+        "either('beetle', denied('green'), 'matte')",
+        "either('beetle', denied('blue'), 'glossy')",
+        "either('beetle', 'matte', denied('green'))",
+        "either('beetle', 'glossy', denied('blue'))",
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', 'green', 'glossy')",
+        "either('beetle', 'blue', 'matte')",
+        "either('beetle', 'glossy', 'green')",
+        "either('beetle', 'matte', 'blue')",
+        "either('beetle', 'glossy', 'matte')",
+        "either('beetle', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "holds(A, B)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', 'matte', 'glossy')",
+      "answers": [
+        "either('beetle', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(A, B, C)",
+      "answers": [
+        "either('beetle', denied('green'), 'matte')",
+        "either('beetle', denied('blue'), 'glossy')",
+        "either('beetle', 'matte', denied('green'))",
+        "either('beetle', 'glossy', denied('blue'))",
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', 'green', 'glossy')",
+        "either('beetle', 'blue', 'matte')",
+        "either('beetle', 'glossy', 'green')",
+        "either('beetle', 'matte', 'blue')",
+        "either('beetle', 'glossy', 'matte')",
+        "either('beetle', 'matte', 'glossy')",
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('green')), D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('blue')), D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('matte'), D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('glossy'), D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('blue'), D)",
+      "answers": [
+        "either('beetle', denied('blue'), 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('green'), D)",
+      "answers": [
+        "either('beetle', denied('green'), 'matte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(F, G, G)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(H, I)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(J, denied(K))",
+      "answers": []
+    }
+  ]
+}

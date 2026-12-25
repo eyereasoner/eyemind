@@ -2101,6 +2101,78 @@ pass a guarantee up a tree of eight cases. Remove the beauty of a single
 leaf, and the rules can no longer conclude that the Beetle is beautiful,
 because one case is left open.
 
+#### One set of rules for many questions
+
+What changes if we ask about visibility as well as beauty? The original
+rule mentions beauty by name. In [two guarantees](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
+we put the links between properties into facts. A single set of
+[shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld)
+now follows both chains. Run the two files together from a checkout.
+
+```sh
+node bin/eyemind.js --prove-and-check examples/beetle-general.jsonld examples/shared/binary-cases.jsonld
+```
+
+The first file gives the situation and asks the questions. The second
+is an ordinary Logic Script program. To reuse it, keep the subject S
+the same across facts that should interact. Choose atoms for properties.
+A literal is a property P or its explicit denial `denied(P)`. Use a
+single layer of denial. The following table uses LS term notation for
+the calls in the JSON-LD files.
+
+| Statement | Meaning for subject S |
+| --- | --- |
+| `holds(S, L)` | Literal L is established. |
+| `either(S, L, M)` | At least one of the two literals holds. Both may hold. |
+| `leads(S, P, Q)` | Property P implies property Q. |
+| `fork(S, P, Q, R)` | P implies Q or R. |
+| `joint(S, P, Q, R)` | P and Q together imply R. |
+| `conflict(S, P)` | Both P and its denial were established. |
+
+A conflict is reported when queried. It does not make every property
+follow. Failure to find P supplies no denial either. The
+[explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
+example starts with a denial of beauty. Without it the car's colour
+remains open.
+
+One move does much of the work. If we have green or blue, and green
+implies matte, then we have matte or blue. The implication gives us
+*not green or matte*. We can cancel the opposite occurrences of green
+and keep the other two possibilities. This is the resolution rule
+described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/).
+The [two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
+example repeats the move and returns matte or glossy. When both sides
+of a pair become the same, that literal holds on its own.
+
+A fork passes a guarantee back to its starting property when both
+arms imply it. A [loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
+can pass on a guarantee but cannot serve as its own evidence. A joint
+rule can also combine two pairs with a [shared alternative](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction).
+Given A or B and A or C, either A holds or both B and C hold. If
+those two together imply D, we obtain A or D.
+
+#### What the bound buys and what it costs
+
+With n properties per subject there are at most 2n different literals
+and (2n)² ordered pairs of them. The shared rules add only such pairs,
+single literals and conflict reports. They can reuse those facts any
+number of times. This count bounds the different conclusions, not the
+number of ways to derive them. In the [fleet](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent),
+each of 256 cars has its own pair. The report records 256 inspection
+claims and 3,840 steps. No rule combines colours from different cars.
+
+Now suppose the Beetle is green or blue, and matte or glossy. Every
+combination of a colour and a finish requires inspection. Whichever
+colour we start with, both finishes lead to inspection. We can see that
+inspection must follow. But the two pairs have no common alternative,
+and the shared rules never assume a colour temporarily to try both
+finishes. In [the missing conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
+the answer is `unresolved`. The checker verifies the absence of both
+a conclusion and its denial in the closure of these rules. Separately,
+a test enumerates the nine satisfying assignments and confirms that
+every one requires inspection. A checked proof of the program's answers
+does not establish that its inference rules cover all classical reasoning.
+
 ### 8.2 Probabilities without rounding
 
 ![Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.](assets/book/markov-chains/01-jars.svg)

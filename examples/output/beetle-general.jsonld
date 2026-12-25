@@ -1,0 +1,24 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "holds('beetle', 'beautiful')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "holds('beetle', 'visible')"
+      }
+    ]
+  }
+]

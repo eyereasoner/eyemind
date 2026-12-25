@@ -1,0 +1,20 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "An explicit exclusion eliminates blue and then pretty, leaving green and nice. Run with shared/binary-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "green", "nice", "pretty"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "beautiful"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "pretty", "beautiful"]}},
+    {"@type": "Fact", "then": {"call": "holds", "args": ["beetle", {"call": "denied", "args": ["beautiful"]}]}},
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      ],
+      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+    }
+  ]
+}

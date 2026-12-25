@@ -1,0 +1,970 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "holds('beetle', 'beautiful')"
+    },
+    {
+      "@type": "Claim",
+      "term": "holds('beetle', 'visible')"
+    },
+    {
+      "@type": "Step",
+      "fact": "holds('beetle', 'beautiful')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'beautiful', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'beautiful')",
+        "either('beetle', denied('green'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', denied('blue'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'green')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'blue')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('blue'), 'beautiful')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Q",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('green'), 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'nice'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'nice', denied('green'))",
+        "either('beetle', denied('nice'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'nice', denied('green'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('green'), 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('green'), 'nice')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "Q",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'green', 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('nice'), 'beautiful')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'nice'"
+        },
+        {
+          "variable": "Q",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'nice', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "holds('beetle', 'visible')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'visible', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', 'visible')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'visible'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'visible')",
+        "either('beetle', denied('green'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'visible')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', denied('blue'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('blue'), 'visible')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Q",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', denied('green'), 'visible')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "Q",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "leads('beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', denied('nice'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('nice')"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('nice'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', denied('blue'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('blue')"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('blue'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', denied('green'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('green'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', denied('blue'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('blue')"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('blue'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'nice')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')",
+        "either('beetle', denied('green'), 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'visible')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')",
+        "either('beetle', denied('green'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', denied('green'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', denied('green'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', 'green')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', 'green')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'nice', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', 'nice')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "B",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'beautiful')",
+        "either('beetle', denied('green'), 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', 'visible')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'beautiful')",
+        "either('beetle', denied('green'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', 'nice')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'visible'"
+        },
+        {
+          "variable": "B",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'visible')",
+        "either('beetle', denied('green'), 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'visible', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'visible'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'visible')",
+        "either('beetle', denied('green'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'nice', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'nice'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'nice')",
+        "either('beetle', denied('blue'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'nice', 'visible')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'nice'"
+        },
+        {
+          "variable": "B",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'nice')",
+        "either('beetle', denied('blue'), 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "P",
+          "value": "'nice'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'nice', 'blue')",
+        "either('beetle', denied('nice'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'beautiful', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "holds(A, B)",
+      "facts": [
+        "holds('beetle', 'beautiful')",
+        "holds('beetle', 'visible')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "either(A, B, C)",
+      "facts": [
+        "either('beetle', denied('green'), 'nice')",
+        "either('beetle', denied('nice'), 'beautiful')",
+        "either('beetle', denied('blue'), 'beautiful')",
+        "either('beetle', denied('green'), 'visible')",
+        "either('beetle', denied('blue'), 'visible')",
+        "either('beetle', 'nice', denied('green'))",
+        "either('beetle', 'beautiful', denied('nice'))",
+        "either('beetle', 'beautiful', denied('blue'))",
+        "either('beetle', 'visible', denied('green'))",
+        "either('beetle', 'visible', denied('blue'))",
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', denied('green'), 'beautiful')",
+        "either('beetle', 'green', 'beautiful')",
+        "either('beetle', 'green', 'visible')",
+        "either('beetle', 'blue', 'nice')",
+        "either('beetle', 'blue', 'visible')",
+        "either('beetle', 'beautiful', denied('green'))",
+        "either('beetle', 'beautiful', 'green')",
+        "either('beetle', 'visible', 'green')",
+        "either('beetle', 'nice', 'blue')",
+        "either('beetle', 'visible', 'blue')",
+        "either('beetle', 'beautiful', 'nice')",
+        "either('beetle', 'beautiful', 'visible')",
+        "either('beetle', 'beautiful', 'beautiful')",
+        "either('beetle', 'visible', 'nice')",
+        "either('beetle', 'visible', 'visible')",
+        "either('beetle', 'visible', 'beautiful')",
+        "either('beetle', 'nice', 'beautiful')",
+        "either('beetle', 'nice', 'visible')",
+        "either('beetle', 'blue', 'beautiful')",
+        "either('beetle', 'beautiful', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', A)",
+      "answers": [
+        "holds('beetle', 'beautiful')",
+        "holds('beetle', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(B, C, C)",
+      "answers": [
+        "either('beetle', 'beautiful', 'beautiful')",
+        "either('beetle', 'visible', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(D, E)",
+      "answers": [
+        "holds('beetle', 'beautiful')",
+        "holds('beetle', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('beautiful'), F)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('visible'), F)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(G, denied(H))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(I, J, K)",
+      "answers": [
+        "either('beetle', denied('green'), 'nice')",
+        "either('beetle', denied('nice'), 'beautiful')",
+        "either('beetle', denied('blue'), 'beautiful')",
+        "either('beetle', denied('green'), 'visible')",
+        "either('beetle', denied('blue'), 'visible')",
+        "either('beetle', 'nice', denied('green'))",
+        "either('beetle', 'beautiful', denied('nice'))",
+        "either('beetle', 'beautiful', denied('blue'))",
+        "either('beetle', 'visible', denied('green'))",
+        "either('beetle', 'visible', denied('blue'))",
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', denied('green'), 'beautiful')",
+        "either('beetle', 'green', 'beautiful')",
+        "either('beetle', 'green', 'visible')",
+        "either('beetle', 'blue', 'nice')",
+        "either('beetle', 'blue', 'visible')",
+        "either('beetle', 'beautiful', denied('green'))",
+        "either('beetle', 'beautiful', 'green')",
+        "either('beetle', 'visible', 'green')",
+        "either('beetle', 'nice', 'blue')",
+        "either('beetle', 'visible', 'blue')",
+        "either('beetle', 'beautiful', 'nice')",
+        "either('beetle', 'beautiful', 'visible')",
+        "either('beetle', 'beautiful', 'beautiful')",
+        "either('beetle', 'visible', 'nice')",
+        "either('beetle', 'visible', 'visible')",
+        "either('beetle', 'visible', 'beautiful')",
+        "either('beetle', 'nice', 'beautiful')",
+        "either('beetle', 'nice', 'visible')",
+        "either('beetle', 'blue', 'beautiful')",
+        "either('beetle', 'beautiful', 'blue')",
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('green')), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('nice')), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('blue')), L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('nice'), L)",
+      "answers": [
+        "either('beetle', denied('nice'), 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('blue'), L)",
+      "answers": [
+        "either('beetle', denied('blue'), 'beautiful')",
+        "either('beetle', denied('blue'), 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('green'), L)",
+      "answers": [
+        "either('beetle', denied('green'), 'nice')",
+        "either('beetle', denied('green'), 'visible')",
+        "either('beetle', denied('green'), 'beautiful')"
+      ]
+    }
+  ]
+}

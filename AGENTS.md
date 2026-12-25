@@ -177,7 +177,9 @@ instead.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
   their description and halt code. An entry can list its
   source files in order; one that lists none is the Logic Script file
-  `NAME.jsonld`, a JSON-LD document of type `Program`. RDF examples pair Turtle or TriG data in
+  `NAME.jsonld`, a JSON-LD document of type `Program`. Companion programs
+  in `examples/shared/` can be reused by several entries. The Beetle cases
+  each load `shared/binary-cases.jsonld` after their own program. RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
   after its profile (`people-owl2rl.ttl`, `thesaurus-skos.ttl`,
@@ -190,7 +192,7 @@ instead.
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
   use the input format’s default (`.jsonld` for a Logic Script input file, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
-  report); proofs and check reports are `.jsonld` for every example. Every file of an example is named after the example, and the
+  report); proofs and check reports are `.jsonld` for every example. Every file except a shared companion is named after the example, and the
   name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,

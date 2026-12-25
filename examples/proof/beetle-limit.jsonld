@@ -1,0 +1,202 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "ls_result(unresolved('beetle', 'inspect'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'blue', 'green')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'green', 'blue')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'glossy', 'matte')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('beetle', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('beetle', 'matte', 'glossy')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "holds(A, B)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "either(A, B, C)",
+      "facts": [
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', 'glossy', 'matte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', A)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(B, C, C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(D, E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds(F, denied(G))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(H, I, J)",
+      "answers": [
+        "either('beetle', 'blue', 'green')",
+        "either('beetle', 'glossy', 'matte')",
+        "either('beetle', 'green', 'blue')",
+        "either('beetle', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('blue'), K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('glossy'), K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('green'), K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('matte'), K)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', L, 'green')",
+      "answers": [
+        "either('beetle', 'blue', 'green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', 'blue', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', 'blue', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', L, 'blue')",
+      "answers": [
+        "either('beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', 'green', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', 'green', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "ls_result(M)",
+      "answers": [
+        "ls_result(unresolved('beetle', 'inspect'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('beetle', denied('inspect'))",
+      "answers": []
+    }
+  ]
+}

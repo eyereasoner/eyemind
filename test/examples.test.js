@@ -80,7 +80,11 @@ export const tests = {
       'N3, SRL, LS_JSONLD, SPARQL, Datalog and Prolog source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
-    assert.deepEqual(sources.sort(), MANIFEST.flatMap(sourceFiles).sort());
+    const inputs = MANIFEST.flatMap(sourceFiles);
+    const shared = (file) => file.startsWith('shared/');
+    assert.deepEqual(sources.sort(), inputs.filter((file) => !shared(file)).sort());
+    assert.deepEqual(readdirSync(join(examples, 'shared')).map((file) => `shared/${file}`).sort(),
+      [...new Set(inputs.filter(shared))].sort());
     for (const kind of KINDS) {
       assert.deepEqual(readdirSync(join(examples, kind)).sort(),
         MANIFEST.filter((entry) => artifactKinds(entry).includes(kind)).map((entry) => basename(artifactPath(kind, entry))).sort());

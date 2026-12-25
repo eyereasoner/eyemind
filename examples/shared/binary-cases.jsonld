@@ -1,0 +1,125 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Reason about alternatives for each subject separately. Keep single literals and inclusive pairs. A negative literal is denied(P), with P an atom. Resolve complementary literals as in Robinson (1965). The fork and joint rules cover selected interactions, not every classical consequence.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "P implies Q means denied(P) or Q.",
+      "and": [
+        {"call": "leads", "args": [{"@id": "var:S"}, {"@id": "var:P"}, {"@id": "var:Q"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:P"}]}, {"@id": "var:Q"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "Keep both orientations so the following rules need only one.",
+      "and": [
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:A"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "Two identical alternatives establish the literal.",
+      "and": [
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:A"}]}
+      ],
+      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:A"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "Resolve the opposite occurrences of P. Neither side has to be chosen.",
+      "and": [
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:P"}, {"@id": "var:A"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:P"}]}, {"@id": "var:B"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "A known literal eliminates its opposite.",
+      "and": [
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:P"}]}, {"@id": "var:A"}]}
+      ],
+      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:A"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {"call": "holds", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:P"}]}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:P"}, {"@id": "var:A"}]}
+      ],
+      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:A"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "Report a conflict locally. It supplies no arbitrary conclusions.",
+      "and": [
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:P"}]}]}
+      ],
+      "then": {"call": "conflict", "args": [{"@id": "var:S"}, {"@id": "var:P"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "If A holds, its fork supplies B or C.",
+      "and": [
+        {"call": "fork", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:C"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:A"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "If both arms imply R, the property at the fork also implies R.",
+      "and": [
+        {"call": "fork", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:C"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:B"}]}, {"@id": "var:R"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:C"}]}, {"@id": "var:R"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:A"}]}, {"@id": "var:R"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "B and C together suffice for D.",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}, {"@id": "var:D"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:B"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:C"}]}
+      ],
+      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "If A fails, the two pairs supply both B and C. Hence A or D.",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}, {"@id": "var:D"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:C"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "One premise may already be established.",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}, {"@id": "var:D"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:B"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:C"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:B"}, {"@id": "var:C"}, {"@id": "var:D"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}]},
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:C"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:D"}]}
+    }
+  ]
+}

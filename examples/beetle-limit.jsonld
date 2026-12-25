@@ -1,0 +1,29 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion. Run with shared/binary-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "matte", "glossy"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "matte", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "glossy", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "matte", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "glossy", "inspect"]}},
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "not", "args": [{"call": "holds", "args": ["beetle", "inspect"]}]},
+        {"call": "not", "args": [{"call": "holds", "args": ["beetle", {"call": "denied", "args": ["inspect"]}]}]}
+      ],
+      "then": {"call": "unresolved", "args": ["beetle", "inspect"]}
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      ],
+      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+    }
+  ]
+}

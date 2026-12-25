@@ -1,0 +1,47 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car. Run with shared/binary-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "car", "args": [1]}},
+    {
+      "@type": "Rule",
+      "comment": "Number the cars from 1 through 256.",
+      "and": [
+        {"call": "car", "args": [{"@id": "var:I"}]},
+        {"call": "lt", "args": [{"@id": "var:I"}, 256]},
+        {"call": "is", "args": [{"@id": "var:J"}, {"call": "add", "args": [{"@id": "var:I"}, 1]}]}
+      ],
+      "then": {"call": "car", "args": [{"@id": "var:J"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {"call": "car", "args": [{"@id": "var:I"}]}
+      ],
+      "then": {"call": "either", "args": [{"@id": "var:I"}, "green", "blue"]}
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {"call": "car", "args": [{"@id": "var:I"}]}
+      ],
+      "then": {"call": "leads", "args": [{"@id": "var:I"}, "green", "inspect"]}
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {"call": "car", "args": [{"@id": "var:I"}]}
+      ],
+      "then": {"call": "leads", "args": [{"@id": "var:I"}, "blue", "inspect"]}
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": [{"@id": "var:I"}, {"@id": "var:IProperty"}]}
+      ],
+      "then": {"call": "holds", "args": [{"@id": "var:I"}, {"@id": "var:IProperty"}]}
+    }
+  ]
+}

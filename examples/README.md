@@ -44,6 +44,13 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Atoms, strings and numbers](https://eyereasoner.github.io/eyemind/examples/deck/values-pl) (Prolog) — The record that holds the string "42" is selected rather than the atom or the integer, alongside every record and a label with an IRI
 - [Backward](https://eyereasoner.github.io/eyemind/examples/deck/backward) (Logic Script) — Backward definitions inside forward bodies
 - [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le) (Logical English) — A car is green or blue, and proof by cases shows that the beetle is beautiful
+- [Beetle and 256 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) (Logic Script) — Each of 256 cars needs inspection regardless of its colour, with a separate pair per car
+- [Beetle and a loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle) (Logic Script) — A loop passes on a guarantee while an unrelated loop establishes no property
+- [Beetle and a shared alternative](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction) (Logic Script) — Two alternatives share green, so the car must be green or eligible for an inspection
+- [Beetle and explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution) (Logic Script) — An explicit exclusion eliminates blue and then pretty, leaving green and nice
+- [Beetle and the missing conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit) (Logic Script) — Two independent choices cover all four routes to inspection but binary propagation misses the conclusion
+- [Beetle and two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation) (Logic Script) — A colour choice implies a new choice between two finishes without settling either one
+- [Beetle and two guarantees](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general) (Logic Script) — Both colours guarantee beauty and visibility through different chains of properties
 - [Beetle with impossible alternatives](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le) (Logical English) — Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice
 - [Beetle with nested alternatives](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le) (Logical English) — Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful
 - [Birds that fly by default](https://eyereasoner.github.io/eyemind/examples/deck/birds-by-default-n3) (Notation3) — Birds fly unless they are known to be abnormal, so Tweety flies and the penguin Polly does not

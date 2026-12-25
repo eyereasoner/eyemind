@@ -530,6 +530,20 @@ export const tests = [
     assert.match(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), /^\/\//);
   }],
 
+  ['the Beetle examples load their shared Logic Script rules in the browser', async (page, base) => {
+    const p = driver(page);
+    for (const name of ['beetle-interaction', 'beetle-limit']) {
+      const entry = manifest.find((example) => example.name === name);
+      await p.open(`${base}#example=${name}`);
+      assert.match(await page.evaluate("document.getElementById('input-source').textContent"), /shared\/binary-cases\.jsonld/);
+      await p.run();
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+      await p.select('mode', '--prove-and-check');
+      await p.run();
+      assert.equal(await p.output(), documentTerms(readFileSync(artifactPath('check', entry), 'utf8')));
+    }
+  }],
+
   ['Logic Script examples run with their referenced documents', async (page, base) => {
     const p = driver(page);
     for (const name of ['audited-grants', 'delfour']) {

@@ -5,6 +5,62 @@
     "files": ["socrates.jsonld", "data/socrates.jsonld"]
   },
   {
+    "name": "beetle-general",
+    "description": "Both colours guarantee beauty and visibility through different chains of properties",
+    "files": [
+      "beetle-general.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-propagation",
+    "description": "A colour choice implies a new choice between two finishes without settling either one",
+    "files": [
+      "beetle-propagation.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-resolution",
+    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice",
+    "files": [
+      "beetle-resolution.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-cycle",
+    "description": "A loop passes on a guarantee while an unrelated loop establishes no property",
+    "files": [
+      "beetle-cycle.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-interaction",
+    "description": "Two alternatives share green, so the car must be green or eligible for an inspection",
+    "files": [
+      "beetle-interaction.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-limit",
+    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion",
+    "files": [
+      "beetle-limit.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
+    "name": "beetle-independent",
+    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car",
+    "files": [
+      "beetle-independent.jsonld",
+      "shared/binary-cases.jsonld"
+    ]
+  },
+  {
     "name": "trusted-reports",
     "description": "A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher",
     "files": ["trusted-reports.jsonld", "data/trusted-reports.jsonld"]

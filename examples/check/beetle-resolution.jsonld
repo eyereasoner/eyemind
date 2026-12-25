@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 17,
+  "answers": [
+    "holds('beetle', denied('beautiful'))",
+    "holds('beetle', denied('blue'))",
+    "holds('beetle', denied('pretty'))",
+    "holds('beetle', 'green')",
+    "holds('beetle', 'nice')"
+  ],
+  "halted": false,
+  "failures": []
+}

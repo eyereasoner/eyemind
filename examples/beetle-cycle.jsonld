@@ -1,0 +1,22 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "A loop passes on a guarantee while an unrelated loop establishes no property. Run with shared/binary-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "green", "bright"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "bright", "green"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "bright", "visible"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "visible"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "large", "heavy"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "heavy", "large"]}},
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      ],
+      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Two alternatives share green, so the car must be green or eligible for an inspection. Run with shared/binary-cases.jsonld.",
+
+  "statements": [
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "striped"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "striped", "inspect"]}},
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "either", "args": ["beetle", "green", "inspect"]}
+      ],
+      "then": {"call": "either", "args": ["beetle", "green", "inspect"]}
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      ],
+      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+    }
+  ]
+}

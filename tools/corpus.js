@@ -30,6 +30,8 @@ export function readManifest() {
     const le = source?.endsWith('.le');
     const stem = le ? entry.name.slice(0, -3) : entry.name;
     for (const file of sourceFiles(entry)) {
+      // A companion in shared/ supplies the same LS theory to several programs.
+      if (file !== source && /^shared\/[a-z][a-z0-9-]*\.jsonld$/.test(file)) continue;
       const expected = `${stem}${extname(file)}`;
       // Selective disclosure takes a document from each party: NAME-ROLE.json.
       const role = entry.output === 'json' && basename(file).startsWith(`${stem}-`) && /^data\/[a-z-]+\.json$/.test(file);
