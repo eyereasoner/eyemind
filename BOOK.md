@@ -2237,7 +2237,9 @@ and the generated name.
 [Restricted chase](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3)
 
 More of N3 works too. `<=` writes a backward rule, and `{ ... } => false`
-a contradiction. `log:query` asks a question, and `log:semantics` reads
+a contradiction. `[] log:table :path` remembers the answers for the
+backward rules of `:path`, so a path can be made of two paths and the
+search still ends. `log:query` asks a question, and `log:semantics` reads
 the documents a rule names before the program is compiled, from a file or
 a URL alike; a relative name resolves against the document that uses it,
 so a program read from the Web finds its neighbours there. A built-in such

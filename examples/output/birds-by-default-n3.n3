@@ -1,0 +1,4 @@
+@prefix : <http://example.org/birds#> .
+
+:tweety :flies true .
+:polly :flies false .

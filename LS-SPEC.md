@@ -1777,7 +1777,9 @@ derivations they record, the step of each use of a tabled relation and of
 each use whose call the tables answer only through derived facts or tables
 of tabled calls. Each distinct goal (by canonical text) has at most one
 step; a derived pattern ([Section 6.3](#63-source-rule-inspection)) has one
-up to the renaming of its variables. Steps follow a depth-first walk from
+up to the renaming of its variables. When the run derived a goal in several
+ways, its step records one that does not rest on the goal itself, such as
+the derivation of least height. Steps follow a depth-first walk from
 the listed facts, in listing order, then from a halted run's claims, then
 from the answers of tables of tabled calls, table by table in the order of
 [Section 10.1](#101-structure), each table's answers in order.
@@ -2105,7 +2107,15 @@ body, if any, against the step's uses, as for a backward rule below. Its
 bindings must agree, and each step its replay followed must be its rule's
 head with its body, up to the renaming of variables, as for a firing.
 
-A fact's step MUST cite a forward rule that introduces no witnesses within a
+A forward rule can conclude a fact that backward rules or source facts also
+give, as `implies(p(X), p(X))` does. The step of such a fact MAY cite the
+backward rule or source fact instead. It then replays as an answer of a
+tabled call does, starting from the fact itself, and an unrestricted forward
+rule that introduces no witnesses and belongs to no template MUST conclude
+the fact: with one of its heads unified with the fact, its body has an
+answer under the certificate ([Section 11.3](#113-answering-calls)).
+
+Otherwise a fact's step MUST cite a forward rule that introduces no witnesses within a
 template's scope, and one with a guard only when the fact's listing has
 certified order ([Section 11.3](#113-answering-calls)). For a rule appended by a template,
 every enclosing generator MUST belong to the program and have no guard or

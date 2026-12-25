@@ -1,0 +1,56 @@
+# Six places are joined by roads with a length, which can be used both ways.
+# Dijkstra's algorithm finds the shortest route from :a to :f, by always
+# extending the shortest route so far. log:collectAllIn gathers the next steps,
+# and list:sort puts the shortest route first.
+
+@prefix list: <http://www.w3.org/2000/10/swap/list#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+@prefix : <http://example.org/roads#> .
+
+(:a :b) :road 4 .
+(:a :c) :road 2 .
+(:b :c) :road 1 .
+(:b :d) :road 5 .
+(:c :d) :road 8 .
+(:c :e) :road 10 .
+(:d :e) :road 2 .
+(:d :f) :road 6 .
+(:e :f) :road 3 .
+
+{ (?from ?to) :step ?length } <= { (?from ?to) :road ?length } .
+{ (?from ?to) :step ?length } <= { (?to ?from) :road ?length } .
+
+# A route is its length followed by its places, the last one first.
+{ (?start ?goal) :shortest (?route ?length) } <= {
+  (((0 ?start)) ?goal ()) :search (?length ?places) .
+  ?places list:reverse ?route .
+} .
+
+# The first route in the queue ends at the goal.
+{ (?queue ?goal ?visited) :search (?length ?places) } <= {
+  ?queue list:first ?route .
+  ?route list:firstRest (?length ?places) .
+  ?places list:first ?goal .
+} .
+
+# Otherwise it is extended to every neighbour that is not visited yet.
+{ (?queue ?goal ?visited) :search ?result } <= {
+  ?queue list:firstRest (?route ?others) .
+  ?route list:firstRest (?length ?places) .
+  ?places list:first ?place .
+  ?place log:notEqualTo ?goal .
+  (?extended {
+    (?place ?next) :step ?more .
+    ?visited list:notMember ?next .
+    (?length ?more) math:sum ?total .
+    ?longer list:firstRest (?next ?places) .
+    ?extended list:firstRest (?total ?longer) .
+  } ?extensions) log:collectAllIn ?everything .
+  (?others ?extensions) list:append ?routes .
+  ?routes list:sort ?sorted .
+  ?nowVisited list:firstRest (?place ?visited) .
+  (?sorted ?goal ?nowVisited) :search ?result .
+} .
+
+{ (:a :f) :shortest ?answer } log:query { (:a :f) :shortest ?answer } .

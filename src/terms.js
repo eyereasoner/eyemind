@@ -787,7 +787,8 @@ export function indexKey(term, env = null) {
     } else if (typeof item === 'string') {
       out.push('a', String(item.length), item);
     } else if (typeof item === 'bigint') {
-      out.push('i', String(item));
+      // In base 32, as decimal digits take quadratic time on a large integer.
+      out.push('i', item.toString(32));
     } else {
       out.push('f', String(item));
     }

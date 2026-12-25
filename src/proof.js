@@ -69,8 +69,8 @@ function relationPattern(goalKey) {
 // says what the claims are. certificate holds the listings, as [Key, Nodes]
 // with the nodes of each listed derived fact, the call tables, as
 // [Call, Answers], tabled, the nodes of the answers of tabled calls, and
-// followed, the goals whose steps its replays follow:
-// the steps the proof holds. firings holds the nodes of further claims to
+// followed, the derivation of each goal whose step its replays follow: the
+// steps the proof holds. firings holds the nodes of further claims to
 // replay, those of a halted run. With checkable, also what checkRendered() needs to check it
 // without reading the document back: the document and that, as a pair.
 // Comments are ignored when it is read.
@@ -80,10 +80,11 @@ export function renderProof(program, claims, certificate, firings = [], checkabl
   const seen = new Set();
   const pending = [...certificate.listings.flatMap(([, nodes]) => nodes), ...firings, ...(certificate.tabled || [])].reverse();
   while (pending.length) {
-    const node = pending.pop();
-    const nodeId = spellings.spell(node.goal);
-    if (steps.has(nodeId) || seen.has(node)) continue;
-    seen.add(node);
+    const met = pending.pop();
+    const nodeId = spellings.spell(met.goal);
+    if (steps.has(nodeId) || seen.has(met)) continue;
+    const node = certificate.followed.get(nodeId) ?? met;
+    seen.add(met).add(node);
     for (let i = node.children.length - 1; i >= 0; i--) pending.push(node.children[i]);
     if (!certificate.followed.has(nodeId)) continue;
     // A derived pattern another step already shows, up to the renaming of its

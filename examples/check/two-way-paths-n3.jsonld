@@ -1,0 +1,16 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 30,
+  "answers": [
+    "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+    "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+    "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+    "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+  ],
+  "halted": false,
+  "failures": []
+}

@@ -3,7 +3,7 @@
 import { createReadStream, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { rdfMessageFormat } from './formats.js';
+import { rdfMessageFormat } from './inputs.js';
 import { rdfFormat, servedAs } from './rdf.js';
 import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';

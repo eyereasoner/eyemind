@@ -1,0 +1,21 @@
+# The Fibonacci numbers start with 0 and 1, and every next one is the sum of
+# the two before it. The rule counts down while it carries the last two
+# numbers along, so it takes one step per number. Integers are exact, of any
+# size.
+
+@prefix list: <http://www.w3.org/2000/10/swap/list#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+@prefix : <http://example.org/fibonacci#> .
+
+{ ?n :fibonacci ?value } <= { (?n 0 1) :count ?value } .
+
+{ (0 ?a ?b) :count ?a } <= true .
+{ (?n ?a ?b) :count ?value } <= {
+  ?n math:greaterThan 0 .
+  (?n 1) math:difference ?m .
+  (?a ?b) math:sum ?c .
+  (?m ?b ?c) :count ?value .
+} .
+
+{ ?n list:in (0 1 10 100 283) . ?n :fibonacci ?value } log:query { ?n :fibonacci ?value } .

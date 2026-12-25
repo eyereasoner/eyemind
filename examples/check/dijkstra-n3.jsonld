@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 1,
+  "answers": [
+    "result([iri('http://example.org/roads#a'), iri('http://example.org/roads#f')], iri('http://example.org/roads#shortest'), [[iri('http://example.org/roads#a'), iri('http://example.org/roads#c'), iri('http://example.org/roads#b'), iri('http://example.org/roads#d'), iri('http://example.org/roads#e'), iri('http://example.org/roads#f')], 13])"
+  ],
+  "halted": false,
+  "failures": []
+}

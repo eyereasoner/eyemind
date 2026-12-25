@@ -38,6 +38,7 @@
 // joined by sparql_join otherwise, which accepts an unbound value on either
 // side. An expression sees only the variables its group has bound; using
 // another is an error, so its FILTER fails, as in SPARQL.
+import { RESULT_FORMATS } from './optional.js';
 import { libraryText } from './srl-functions.js';
 import { mentionsCdt } from './cdt.js';
 import { RuleCompiler, SrlError, Terms, executionContext } from './srl.js';
@@ -1168,7 +1169,7 @@ export function sparqlResult(query, result) {
   return { form: 'select', names: list(answer.args[0]).map(String), rows: list(answer.args[1]).map(list) };
 }
 
-export const RESULT_FORMATS = ['sparql-json', 'sparql-xml', 'csv', 'tsv'];
+export { RESULT_FORMATS };
 
 // A query's answer in an output format; 'sparql' is the query form's own:
 // SPARQL JSON results for SELECT and ASK, Turtle for CONSTRUCT and DESCRIBE.

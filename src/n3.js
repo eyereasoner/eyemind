@@ -63,6 +63,10 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   // list out as triples, so only its built-ins read lists that way.
   const views = ['first', 'rest', 'nil'].some((name) => mentions(doc.triples, `${RDF}${name}`));
   const { triples, term: witnessed } = withWitnesses(doc.triples);
+  // The backward rules of a predicate that log:table names conclude a tabled
+  // relation, so that such a rule can call itself first and still end.
+  const backwardHeads = doc.triples.filter((x) => x.p.t === 'iri' && x.p.v === `${LOG}impliedBy` && isFormulaLike(x.s) && isFormulaLike(x.o)).flatMap((x) => triplesOf(x.s));
+  const tabled = new Set(doc.triples.filter((x) => x.p.t === 'iri' && x.p.v === `${LOG}table` && x.o.t === 'iri' && usesPredicate(backwardHeads, x.o.v)).map((x) => x.o.v));
   const rulesAsTriples = doc.triples.some((x) => {
     if (x.p.t !== 'iri' || (!RULE_PREDICATES.has(x.p.v) && x.p.v !== `${LOG}query`) || !isFormulaLike(x.s) || !isFormulaLike(x.o)) return false;
     const body = triplesOf(x.p.v === `${LOG}impliedBy` ? x.o : x.s);
@@ -76,7 +80,7 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
     if (p === `${LOG}implies` && isFormulaLike(triple.s) && (isFormulaLike(triple.o) || triple.o.t === 'var')) {
       rules.push(compileRule(triple.s, triple.o, 'forward', needed, views, values, witnessed));
     } else if (p === `${LOG}impliedBy` && isFormulaLike(triple.s) && isFormulaLike(triple.o)) {
-      rules.push(compileRule(triple.o, triple.s, 'backward', needed, views, values, witnessed));
+      rules.push(compileRule(triple.o, triple.s, 'backward', needed, views, values, witnessed, tabled));
     } else if (p === `${LOG}query` && isFormulaLike(triple.s) && isFormulaLike(triple.o)) {
       queries++;
       rules.push(compileRule(triple.s, triple.o, 'query', needed, views, values, witnessed));
@@ -85,6 +89,8 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
       facts.push(`fact(${ctx.rdf(triple)})`);
     }
   }
+  if (tabled.size) rules.push(["tabled('n3_tabled', 3)",
+    ...[...tabled].map((p) => `implied_by(rdf(S, iri(${q(p)}), O), n3_tabled(S, iri(${q(p)}), O))`)]);
   if (views) rules.push([
     `implied_by(rdf([H, ..._], iri('${RDF}first'), H), 'true')`,
     `implied_by(rdf([_, ...T], iri('${RDF}rest'), R), n3_list_rest(T, R))`,
@@ -612,7 +618,7 @@ function takesList(p, position) {
 }
 const SCOPED_OBJECT = new Set([`${LOG}collectAllIn`, `${LOG}forAllIn`]);
 
-function compileRule(body, head, kind, needed, views = true, values = [], witnessed = (t) => t) {
+function compileRule(body, head, kind, needed, views = true, values = [], witnessed = (t) => t, tabled = new Set()) {
   const ctx = new Context(true);
   if (!isFormulaLike(body)) throw new N3CompileError('a rule premise must be a formula');
   const bodyTriples = triplesOf(body);
@@ -877,7 +883,7 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
   const headTriples = triplesOf(head);
   if (headTriples.length === 0) return [];
   if (kind === 'backward') {
-    return headTriples.map((h) => `implied_by(${ctx.rdf(h)}, ${premise})`);
+    return headTriples.map((h) => `implied_by(${ctx.rdf(h, h.p.t === 'iri' && tabled.has(h.p.v) ? 'n3_tabled' : 'rdf')}, ${premise})`);
   }
   // A conclusion's own universals hold of everything: the triples that
   // mention them, or a blank node in their scope, are backward rules, whose
@@ -1052,17 +1058,18 @@ const isPlainTriple = (x) => x.p.t !== 'iri' || (!BUILTINS.has(x.p.v) && !INLINE
 
 // The variables a built-in needs bound, of those the rest of its rule
 // shares (out): a test's every variable, a collection's template and
-// formula, and another built-in's subject; log:includes and log:equalTo
-// need none.
+// formula, the list of list:in, and another built-in's subject; log:includes
+// and log:equalTo need none.
 function builtinInputs(x, out) {
   const p = x.p.v;
   if (p === `${LOG}includes` || p === `${LOG}equalTo`) return new Set();
-  const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: x.s.items?.slice(0, 2) ?? [] }) : keysOf(x.s);
+  const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: x.s.items?.slice(0, 2) ?? [] })
+    : keysOf(p === `${LIST}in` ? x.o : x.s);
   return new Set([...keys].filter((key) => out.has(key)));
 }
 
 // What a built-in run with its inputs bound binds: a test nothing, a
-// collection its list, and another built-in its object.
+// collection its list, list:in its subject, and another built-in its object.
 function builtinBinds(x, bound) {
   const p = x.p.v;
   if (TESTS.has(p) || SCOPED_SUBJECT.has(p)) return;
@@ -1070,7 +1077,7 @@ function builtinBinds(x, bound) {
     if (x.s.t === 'list' && x.s.items[2]) keysOf(x.s.items[2], bound);
     return;
   }
-  keysOf(x.o, bound);
+  keysOf(p === `${LIST}in` ? x.s : x.o, bound);
 }
 
 function scopeTerms(triples, given) {

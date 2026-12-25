@@ -240,6 +240,13 @@ export function replayer(program, settler, stepOf, used, spellings) {
     const step = stepOf(goal);
     const clause = step && isTerm(step.by, 'clause', 1) ? program.byId.get(Number(step.by.args[0])) : null;
     let holds = false;
+    // A fact that backward rules also derive, as when a question concludes
+    // the very goal it asks, can have that derivation as its step.
+    if (clause && !clause.forward) {
+      holds = (yield tabledAnswer(goal)) && concluded(goal);
+      confirmed.set(id, holds);
+      return holds;
+    }
     // A restricted firing rests on what was known when it fired, which the
     // certified order of its listing shows.
     if (supportedRule(clause) && clause.forward && (clause.guard === null || settler.orderedListing(key(goal)).ordered)) {
@@ -281,6 +288,23 @@ export function replayer(program, settler, stepOf, used, spellings) {
     }
     confirmed.set(id, holds);
     return holds;
+  }
+  // Whether an unrestricted forward rule concludes a fact, by the call tables
+  // of its body. A step by a backward rule shows that the fact holds, not that
+  // it is among the facts that forward rules derive.
+  function concluded(goal) {
+    return program.forward.some((rule) => {
+      if (rule.guard !== null || rule.witnessNames.length || rule.parentId !== null || !supportedRule(rule)) return false;
+      const [head, body] = freshClause(rule, `replay${++serial}`);
+      return flattenConjunction(head).some((item) => {
+        const env = new Env();
+        if (!isCallable(item) || !unify(item, goal, env)) return false;
+        const outcome = settler.answers(copyResolved(conjunction(body), env));
+        if (outcome.status !== 'settled' || !outcome.answers.length) return false;
+        markUsed(used, outcome);
+        return true;
+      });
+    });
   }
   // An answer of a tabled call: the backward rule, source fact or forward
   // firing its step records, replayed from the answer itself.

@@ -242,161 +242,70 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([45, 80, 120], P)",
+      "goal": "n3_sum_kind([45, 80, 120], [45, 80, 120], P)",
       "answers": [
-        "n3_sum_kind([45, 80, 120], 'decimal')"
+        "n3_sum_kind([45, 80, 120], [45, 80, 120], 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(literal(_16, datatype(R)), [45, 80, 120])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(literal(_18, datatype(T)), [80, 120])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(literal(_20, datatype(V)), [120])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(literal(_22, datatype(X)), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_value('decimal', [45, 80, 120], Y)",
+      "goal": "n3_integers([45, 80, 120])",
       "answers": [
-        "n3_sum_value('decimal', [45, 80, 120], 245)"
+        "n3_integers([45, 80, 120])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_sum([45, 80, 120], 0, 0, Z, A1)",
+      "goal": "n3_integers([80, 120])",
       "answers": [
-        "n3_decimal_sum([45, 80, 120], 0, 0, 245, 0)"
+        "n3_integers([80, 120])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal(45, B1, C1)",
+      "goal": "n3_integers([120])",
       "answers": [
-        "n3_decimal(45, 45, 0)"
+        "n3_integers([120])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_exp('', D1)",
+      "goal": "n3_integers([])",
       "answers": [
-        "n3_decimal_exp('', 0)"
+        "n3_integers([])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_add(0, 0, 45, 0, E1, F1)",
+      "goal": "n3_sum_value('integer', [45, 80, 120], Q)",
       "answers": [
-        "n3_decimal_add(0, 0, 45, 0, 45, 0)"
+        "n3_sum_value('integer', [45, 80, 120], 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_sum([80, 120], 45, 0, G1, H1)",
+      "goal": "n3_sum([45, 80, 120], 0, R)",
       "answers": [
-        "n3_decimal_sum([80, 120], 45, 0, 245, 0)"
+        "n3_sum([45, 80, 120], 0, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal(80, I1, J1)",
+      "goal": "n3_sum([120], 125, S)",
       "answers": [
-        "n3_decimal(80, 80, 0)"
+        "n3_sum([120], 125, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_add(45, 0, 80, 0, K1, L1)",
+      "goal": "n3_sum([], 245, T)",
       "answers": [
-        "n3_decimal_add(45, 0, 80, 0, 125, 0)"
+        "n3_sum([], 245, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_sum([120], 125, 0, M1, N1)",
-      "answers": [
-        "n3_decimal_sum([120], 125, 0, 245, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_decimal(120, O1, P1)",
-      "answers": [
-        "n3_decimal(120, 120, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_decimal_add(125, 0, 120, 0, Q1, R1)",
-      "answers": [
-        "n3_decimal_add(125, 0, 120, 0, 245, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_decimal_sum([], 245, 0, S1, T1)",
-      "answers": [
-        "n3_decimal_sum([], 245, 0, 245, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_result([45, 80, 120], 245, 0, U1)",
-      "answers": [
-        "n3_sum_result([45, 80, 120], 245, 0, 245)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(V1, [45, 80, 120])",
-      "answers": [
-        "n3_member(45, [45, 80, 120])",
-        "n3_member(80, [45, 80, 120])",
-        "n3_member(120, [45, 80, 120])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(W1, [80, 120])",
-      "answers": [
-        "n3_member(80, [80, 120])",
-        "n3_member(120, [80, 120])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(X1, [120])",
-      "answers": [
-        "n3_member(120, [120])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(Y1, [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_number('int', 245, 0, Z1)",
-      "answers": [
-        "n3_sum_number('int', 245, 0, 245)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_result(245, A2)",
+      "goal": "n3_result(245, U)",
       "answers": [
         "n3_result(245, 245)"
       ]
@@ -432,144 +341,84 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums([10, 15], B2)",
+      "goal": "n3_nums([10, 15], V)",
       "answers": [
         "n3_nums([10, 15], [10, 15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([10, 15], C2)",
+      "goal": "n3_nums_([10, 15], W)",
       "answers": [
         "n3_nums_([10, 15], [10, 15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(10, D2)",
+      "goal": "n3_num(10, X)",
       "answers": [
         "n3_num(10, 10)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([15], E2)",
+      "goal": "n3_nums_([15], Y)",
       "answers": [
         "n3_nums_([15], [15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(15, F2)",
+      "goal": "n3_num(15, Z)",
       "answers": [
         "n3_num(15, 15)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([10, 15], G2)",
+      "goal": "n3_sum_kind([10, 15], [10, 15], A1)",
       "answers": [
-        "n3_sum_kind([10, 15], 'decimal')"
+        "n3_sum_kind([10, 15], [10, 15], 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(literal(_59, datatype(I2)), [10, 15])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(literal(_61, datatype(K2)), [15])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_value('decimal', [10, 15], L2)",
+      "goal": "n3_integers([10, 15])",
       "answers": [
-        "n3_sum_value('decimal', [10, 15], 25)"
+        "n3_integers([10, 15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_sum([10, 15], 0, 0, M2, N2)",
+      "goal": "n3_integers([15])",
       "answers": [
-        "n3_decimal_sum([10, 15], 0, 0, 25, 0)"
+        "n3_integers([15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal(10, O2, P2)",
+      "goal": "n3_sum_value('integer', [10, 15], B1)",
       "answers": [
-        "n3_decimal(10, 10, 0)"
+        "n3_sum_value('integer', [10, 15], 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_add(0, 0, 10, 0, Q2, R2)",
+      "goal": "n3_sum([10, 15], 0, C1)",
       "answers": [
-        "n3_decimal_add(0, 0, 10, 0, 10, 0)"
+        "n3_sum([10, 15], 0, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal_sum([15], 10, 0, S2, T2)",
+      "goal": "n3_sum([], 25, D1)",
       "answers": [
-        "n3_decimal_sum([15], 10, 0, 25, 0)"
+        "n3_sum([], 25, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_decimal(15, U2, V2)",
-      "answers": [
-        "n3_decimal(15, 15, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_decimal_add(10, 0, 15, 0, W2, X2)",
-      "answers": [
-        "n3_decimal_add(10, 0, 15, 0, 25, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_decimal_sum([], 25, 0, Y2, Z2)",
-      "answers": [
-        "n3_decimal_sum([], 25, 0, 25, 0)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_result([10, 15], 25, 0, A3)",
-      "answers": [
-        "n3_sum_result([10, 15], 25, 0, 25)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(B3, [10, 15])",
-      "answers": [
-        "n3_member(10, [10, 15])",
-        "n3_member(15, [10, 15])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_member(C3, [15])",
-      "answers": [
-        "n3_member(15, [15])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_sum_number('int', 25, 0, D3)",
-      "answers": [
-        "n3_sum_number('int', 25, 0, 25)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "n3_result(25, E3)",
+      "goal": "n3_result(25, E1)",
       "answers": [
         "n3_result(25, 25)"
       ]
@@ -583,33 +432,33 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(245, F3)",
+      "goal": "n3_num(245, F1)",
       "answers": [
         "n3_num(245, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(200, G3)",
+      "goal": "n3_num(200, G1)",
       "answers": [
         "n3_num(200, 200)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(245, 200, H3)",
+      "goal": "n3_infinite_order(245, 200, H1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(245, [I3, J3])",
+      "goal": "n3_extended(245, [I1, J1])",
       "answers": [
         "n3_extended(245, [1, 245])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(200, [K3, L3])",
+      "goal": "n3_extended(200, [K1, L1])",
       "answers": [
         "n3_extended(200, [1, 200])"
       ]
@@ -621,26 +470,26 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(25, M3)",
+      "goal": "n3_num(25, M1)",
       "answers": [
         "n3_num(25, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(25, 200, N3)",
+      "goal": "n3_infinite_order(25, 200, N1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(25, [O3, P3])",
+      "goal": "n3_extended(25, [O1, P1])",
       "answers": [
         "n3_extended(25, [1, 25])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Q3, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))",
+      "goal": "rdf(Q1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))",
       "answers": [
         "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))"
       ]

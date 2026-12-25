@@ -1,0 +1,195 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Step",
+      "fact": "result(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#tweety')"
+        },
+        {
+          "variable": "Answer",
+          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#tweety')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+        "not(rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#tweety'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "result(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#polly')"
+        },
+        {
+          "variable": "Answer",
+          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#polly')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+        "not(rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#polly')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Penguin'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Penguin'))",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "Bird",
+          "value": "iri('http://example.org/birds#polly')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Penguin'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "result(A, B, C)",
+      "facts": [
+        "result(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "result(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+        "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(A, B, C)",
+      "answers": [
+        "result(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "result(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D, iri('http://example.org/birds#flies'), E)",
+      "answers": [
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(F, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Penguin'))",
+      "answers": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Penguin'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(G, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+      "answers": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))",
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/birds#Bird'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#abnormal'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "answers": [
+        "rdf(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      ]
+    }
+  ]
+}

@@ -51,8 +51,11 @@ instead.
     closure of its listings. `fidelity.js`: the check itself: the original
     questions, their answers against the claims, and the replay of recorded
     firings.
-  - `cli.js`: the command line, with no Node imports so the playground's
-    worker runs it too. `node.js`: Node's file access for it. `index.js`:
+  - `command.js`: the command line, with no Node imports so the playground's
+    worker runs it too. `optional.js` loads the parts that only some inputs
+    or options need: `bin/eyemind.js` asks for those of its arguments, while
+    `cli.js` and `formats.js` load every part (`every-part.js`), for hosts
+    that call them as functions. `node.js`: Node's file access for it. `index.js`:
     library API. `version.js`: the version, synced from `package.json`.
     `namespaces.js`: the namespace IRIs (RDF, RDFS, XSD, OWL, SHACL, SKOS)
     the modules share.
@@ -101,7 +104,7 @@ instead.
     coefficients, and shows with one range proof that it is not negative; batches of keys and credentials that serve once keep verifiers from linking presentations; a verifier's document checks a presentation with `--check-proof`, without
     searching. `credential-crypto.js` is its cryptography over edwards25519: Ed25519 signatures, salted
     claim digests, commitments and zero-knowledge range proofs, unaudited; a `seed` makes it deterministic for demonstrations.
-  - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
+  - `inputs.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
     read by the RDF parser (`rdf-lexer.js`, `rdf-parser.js`,
     `rdf-prelude.js`) after the strict token pass of `rdf-syntax.js`;

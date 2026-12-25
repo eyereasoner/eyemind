@@ -5,7 +5,7 @@
 import { Reliance, Settler, Unsettled, markUsed } from './closure.js';
 import { Spellings, text, variant } from './common.js';
 import { replayTables, replayer } from './fidelity.js';
-import { Env, EyemindError, copyResolved, freshTerm, key } from './terms.js';
+import { Env, EyemindError, Var, copyResolved, freshTerm, key, variables } from './terms.js';
 
 // The empty list of nodes, shared and never written to.
 const NO_NODES = Object.freeze([]);
@@ -22,6 +22,13 @@ const NO_NODES = Object.freeze([]);
 // out, and checking the proof then fails; an invalid one is an error, since a
 // proof must not hide it.
 function certify(solver, questions, firings) {
+  // A goal with several derivations is recorded by the first one met. Where
+  // that does not replay, as it rests on the goal itself, the lowest does.
+  const first = certificateOf(solver, questions, firings, false);
+  return first.replayed ? first : certificateOf(solver, questions, firings, true);
+}
+
+function certificateOf(solver, questions, firings, low) {
   const program = solver.program;
   const computed = new Map();
   const met = new Map();
@@ -82,7 +89,7 @@ function certify(solver, questions, firings) {
         for (const _ of settler.expand(term, env, new Reliance())) { // eslint-disable-line no-unused-vars
           if (++budget > limit) throw new Unsettled();
           // Each answer is written with variables of its own.
-          const answer = freshTerm(copyResolved(term, env), `answer${++settler.serial}`);
+          const answer = shortlyNamed(copyResolved(term, env), `answer${++settler.serial}`);
           if ((volume += text(answer).length) > 8 * 1024 * 1024) throw new Unsettled();
           answers.push(answer);
         }
@@ -143,27 +150,32 @@ function certify(solver, questions, firings) {
   // The recorded derivation of a listed fact or a halted claim and of its
   // premises, for the replay of its firing; followed keeps the goals whose
   // steps a replay followed, the steps the proof holds.
-  const followed = new Set();
+  const followed = new Map();
   const spellings = new Spellings();
   const stepOf = (goal) => {
     if (recorded === null) {
-      recorded = new Map();
-      const pending = [...[...listed.values()].flat(), ...firings, ...tabled];
+      const roots = [...[...listed.values()].flat(), ...firings, ...tabled];
+      recorded = low ? lowest(roots, spellings) : new Map();
+      const pending = low ? [] : roots;
       while (pending.length) {
         const node = pending.pop();
         const goalText = spellings.spell(node.goal);
         if (recorded.has(goalText)) continue;
-        recorded.set(goalText, { by: node.by, bindings: node.bindings, uses: node.children.map((child) => child.goal) });
+        recorded.set(goalText, node);
         pending.push(...node.children);
       }
     }
+    // A step that a replay followed stays the step of its goal, when tables
+    // made later give another derivation.
     const goalText = spellings.spell(goal);
-    const step = recorded.get(goalText);
-    if (step) followed.add(goalText);
-    return step;
+    const node = followed.get(goalText) ?? recorded.get(goalText);
+    if (!node) return undefined;
+    followed.set(goalText, node);
+    return { by: node.by, bindings: node.bindings, uses: node.children.map((child) => child.goal) };
   };
   const used = { tables: new Set(), listings: new Set() };
   const replays = replayer(program, settler, stepOf, used, spellings);
+  let replayed = true;
   for (const question of questions) {
     budget = 0;
     volume = 0;
@@ -175,20 +187,69 @@ function certify(solver, questions, firings) {
     }
     markUsed(used, outcome);
     for (const goalKey of outcome.listings) {
-      for (const fact of settler.listings.get(goalKey).facts) attempt(() => replays(fact));
+      for (const fact of settler.listings.get(goalKey).facts) if (!attempt(() => replays(fact))) replayed = false;
     }
   }
-  for (const node of firings) attempt(() => replays(node.goal));
-  replayTables(program, settler, used, spellings, (answer) => attempt(() => replays.answer(answer)));
+  for (const node of firings) if (!attempt(() => replays(node.goal))) replayed = false;
+  replayTables(program, settler, used, spellings, (answer) => attempt(() => replays.answer(answer)), () => { replayed = false; });
   return {
     // Tables in the order their calls were first met.
     tables: [...settler.tables].filter(([callKey]) => used.tables.has(callKey))
       .sort(([a], [b]) => met.get(a) - met.get(b)).map(([, entry]) => [entry.call, entry.answers]),
     listings: [...settler.listings.keys()].filter((goalKey) => used.listings.has(goalKey)).map((goalKey) => [goalKey, listed.get(goalKey)]),
     tabled,
+    replayed,
     followed,
     spellings,
   };
+}
+
+// A term with fresh variables named by what the program wrote, not by every
+// renaming since, which makes the names of a deep search ever longer. A name
+// that an inspection or a derived pattern supplied stays, as it tells so.
+function shortlyNamed(term, suffix) {
+  const names = new Map();
+  const taken = new Set();
+  for (const name of variables(term).keys()) {
+    const written = /#(?:inspect|pattern)\d/.test(name) ? name : name.split('#')[0];
+    let short = `${written}#${suffix}`;
+    for (let n = 2; taken.has(short); n++) short = `${written}#${n}#${suffix}`;
+    taken.add(short);
+    names.set(name, new Var(short));
+  }
+  return names.size ? freshTerm(term, suffix, names) : term;
+}
+
+// The derivation of least height of every goal under the roots. An answer can
+// stand in several tables, with a derivation in each, and one of those can use
+// the answer itself as another table gives it. A proof has one step for a
+// goal: in the lowest derivation every premise has a lower one, so that such
+// steps never rest on themselves.
+function lowest(roots, spellings) {
+  const heights = new Map();
+  const chosen = new Map();
+  const pending = [...roots];
+  while (pending.length) {
+    const node = pending[pending.length - 1];
+    if (heights.has(node)) {
+      pending.pop();
+      continue;
+    }
+    let height = 0;
+    const open = pending.length;
+    for (const child of node.children) {
+      const known = heights.get(child);
+      if (known === undefined) pending.push(child);
+      else if (known >= height) height = known + 1;
+    }
+    if (pending.length > open) continue;
+    pending.pop();
+    heights.set(node, height);
+    const goalText = spellings.spell(node.goal);
+    const other = chosen.get(goalText);
+    if (other === undefined || height < heights.get(other)) chosen.set(goalText, node);
+  }
+  return chosen;
 }
 
 // How many calls deep a certificate's tables are made by direct recursion.

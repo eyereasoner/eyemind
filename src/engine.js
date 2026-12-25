@@ -1,5 +1,5 @@
 // Backward resolution, forward fixpoints and proof recording.
-import { PRIMITIVE_KEYS, STATE_TESTS, isWhenGround, primitive } from './builtins.js';
+import { PRIMITIVE_KEYS, STATE_TESTS, decide, isWhenGround, primitive } from './builtins.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
 import { goalTerm, subgoals } from './goals.js';
 import { callQuestions } from './fidelity.js';
@@ -101,6 +101,40 @@ function bisectLeft(order, value) {
     else high = mid;
   }
   return low;
+}
+
+// The kinds of value for which a type test holds.
+const KINDS = new Map([
+  ['is_var/1', ['var']], ['is_nonvar/1', ['atom', 'int', 'float', 'compound']], ['is_atom/1', ['atom']],
+  ['is_number/1', ['int', 'float']], ['is_int/1', ['int']], ['is_float/1', ['float']], ['is_compound/1', ['compound']],
+]);
+const kindOf = (term) => (term instanceof Var ? 'var' : term instanceof Struct ? 'compound'
+  : typeof term === 'string' ? 'atom' : typeof term === 'bigint' ? 'int' : 'float');
+
+// The type test a clause begins with, as [argument position, kinds], when its
+// head has only distinct variables: matching that head binds nothing of the
+// goal, so the test can be decided before the clause is tried. Otherwise null.
+const typeTests = new WeakMap();
+function typeTest(clause) {
+  let known = typeTests.get(clause);
+  if (known === undefined) {
+    const kinds = clause.body.length && clause.body[0] instanceof Struct ? KINDS.get(key(clause.body[0])) : undefined;
+    const names = kinds === undefined ? [] : clause.head.args.map((arg) => (arg instanceof Var ? arg.name : null));
+    const tested = kinds?.length && clause.body[0].args[0] instanceof Var ? names.indexOf(clause.body[0].args[0].name) : -1;
+    known = tested < 0 || names.includes(null) || new Set(names).size < names.length ? null : [tested, kinds];
+    typeTests.set(clause, known);
+  }
+  return known;
+}
+
+// Leave out the clauses that fail on their first goal, so that they stay no
+// untried alternatives, which would keep the whole search so far in memory.
+function withoutFailing(clauses, goal, env) {
+  if (clauses.length < 2 || !clauses.some(typeTest)) return clauses;
+  return clauses.filter((clause) => {
+    const test = typeTest(clause);
+    return test === null || test[1].includes(kindOf(deref(goal.args[test[0]], env)));
+  });
 }
 
 // A choice point: the frame it was made in and its untried alternatives: the
@@ -493,6 +527,8 @@ export class Solver {
             choices.pop();
             continue;
           }
+          // Its last alternative leaves nothing to come back for.
+          if (point.kind !== 'primitive' && point.position >= point.count()) choices.pop();
           frame = resumed;
           failed = false;
           continue;
@@ -618,6 +654,9 @@ export class Solver {
       point = new Point('primitive', frame, env.mark(), goal);
       let next;
       try {
+        // A primitive with at most one solution leaves nothing to try again.
+        const holds = decide(goal, env);
+        if (holds !== null) return holds ? this.advance(frame, recording ? new Node(goal, this.primitiveBy(goal, env)) : null) : null;
         point.iterator = primitive(goal, env);
         next = this.retry(point, env);
       } catch (error) {
@@ -750,7 +789,7 @@ export class Solver {
   }
 
   candidates(goal, env, goalKey) {
-    const candidates = this.program.candidates(goal, env, goalKey);
+    const candidates = withoutFailing(this.program.candidates(goal, env, goalKey), goal, env);
     if (!this.program.hasTemplates) return candidates;
     if (!candidates.some((clause) => clause.parentId !== null)) return candidates;
     return candidates.flatMap((clause) => clause.parentId === null ? [clause] : this.rules.get(clause.id) || NO_NODES);

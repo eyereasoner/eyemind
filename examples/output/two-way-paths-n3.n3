@@ -1,0 +1,6 @@
+@prefix : <http://example.org/towns#> .
+
+:b :path :a .
+:b :path :b .
+:b :path :c .
+:b :path :d .

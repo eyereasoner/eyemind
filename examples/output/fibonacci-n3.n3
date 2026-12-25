@@ -1,0 +1,7 @@
+@prefix : <http://example.org/fibonacci#> .
+
+0 :fibonacci 0 .
+1 :fibonacci 1 .
+10 :fibonacci 55 .
+100 :fibonacci 354224848179261915075 .
+283 :fibonacci 62232491515607091882574410635924603070626544377175485625797 .

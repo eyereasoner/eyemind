@@ -1,0 +1,3 @@
+@prefix : <http://example.org/houses#> .
+
+:german :keeps :fish .

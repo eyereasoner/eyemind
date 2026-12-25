@@ -1,0 +1,3 @@
+@prefix : <http://example.org/roads#> .
+
+(:a :f) :shortest ((:a :c :b :d :e :f) 13) .

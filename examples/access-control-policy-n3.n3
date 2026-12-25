@@ -1,0 +1,34 @@
+# A request carries attributes, and a policy says which ones it must all have,
+# of which it needs at least one, and which it may not have. PolicyX accepts
+# the request. log:forAllIn checks every required attribute, and
+# log:notIncludes that no forbidden one is there.
+
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix : <http://example.org/access#> .
+
+:request1 :policy :PolicyX ; :has :A, :B, :C .
+
+:PolicyX a :Policy ; :allOf :A, :B ; :anyOf :C ; :noneOf :D .
+
+# Every required attribute is there.
+{ ?policy :passes :allOfTest } <= {
+  ?request :policy ?policy .
+  ({ ?policy :allOf ?attribute } { ?request :has ?attribute }) log:forAllIn ?everything .
+} .
+
+# At least one of the alternatives is there.
+{ ?policy :passes :anyOfTest } <= {
+  ?request :policy ?policy .
+  ?everything log:includes { ?policy :anyOf ?attribute . ?request :has ?attribute } .
+} .
+
+# None of the forbidden attributes is there.
+{ ?policy :passes :noneOfTest } <= {
+  ?request :policy ?policy .
+  ?everything log:notIncludes { ?policy :noneOf ?attribute . ?request :has ?attribute } .
+} .
+
+{
+  ?request :policy ?policy .
+  ?policy :passes :allOfTest, :anyOfTest, :noneOfTest .
+} log:query { ?policy :accepts ?request } .

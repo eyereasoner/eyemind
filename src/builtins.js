@@ -358,21 +358,28 @@ const RELATIONS = new Map([['atom_concat/3', atomConcat], ['regex_find/3', regex
 export const STATE_TESTS = new Set(['is_var/1', 'not_identical/2', 'compare/3']);
 export const PRIMITIVE_KEYS = new Set([...TESTS.keys(), ...RELATIONS.keys()]);
 
+// Solve a primitive that has at most one solution: whether it holds, or null
+// for one that can have more, which primitive() enumerates.
+export function decide(goal, env) {
+  const test = TESTS.get(key(goal));
+  if (test === undefined) return null;
+  const args = goal instanceof Struct ? goal.args : [];
+  const mark = env.mark();
+  if (test(args, args.map((a) => deref(a, env)), env, (a, b) => unify(a, b, env))) return true;
+  env.undo(mark);
+  return false;
+}
+
 // Solve a primitive goal: a generator yielding env once per solution.
 export function* primitive(goal, env) {
-  const goalKey = key(goal);
-  const args = goal instanceof Struct ? goal.args : [];
-  const resolved = args.map((a) => deref(a, env));
-  const mark = env.mark();
-  const test = TESTS.get(goalKey);
-  if (test === undefined) {
-    const relation = RELATIONS.get(goalKey);
-    if (relation === undefined) throw new EyemindError(`unsupported primitive ${goalKey}`);
-    yield* relation(args, resolved, env, mark);
+  const holds = decide(goal, env);
+  if (holds !== null) {
+    if (holds) yield env;
     return;
   }
-  if (test(args, resolved, env, (a, b) => unify(a, b, env))) yield env;
-  else env.undo(mark);
+  const relation = RELATIONS.get(key(goal));
+  if (relation === undefined) throw new EyemindError(`unsupported primitive ${key(goal)}`);
+  yield* relation(goal.args, goal.args.map((a) => deref(a, env)), env, env.mark());
 }
 
 // Whether a goal waits (LS-SPEC Section 8.1): it cannot run yet, so its body

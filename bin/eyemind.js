@@ -7,10 +7,14 @@ import { join, resolve, sep } from 'node:path';
 // Node keeps the compiled modules between runs, in its own cache folder, and
 // goes on without when it cannot. The modules are imported after this call.
 enableCompileCache();
-const { main } = await import('../src/cli.js');
+const { provide } = await import('../src/optional.js');
+const args = process.argv.slice(2);
+const parts = provide(args);
+const { main } = await import('../src/command.js');
 const { nodeIO } = await import('../src/node.js');
 const { streamMessages } = await import('../src/node-messages.js');
 const { isCborLd } = await import('../src/cbor-ld.js');
+await parts;
 
 function write(fd, text) {
   // Written synchronously, so a large proof is complete before the exit.
@@ -28,7 +32,6 @@ function write(fd, text) {
   }
 }
 
-const args = process.argv.slice(2);
 const io = {
   ...nodeIO,
   streamMessages,

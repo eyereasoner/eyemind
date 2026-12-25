@@ -108,6 +108,44 @@ export const tests = {
     invalid(source, forged, /the answer of a tabled call does not replay a recorded step: path\('a', 'c'\)/);
   },
 
+  'an answer with several derivations is proved by one that does not rest on itself'() {
+    // t('b', 'd') is a road, and in another table also t('b', 'd') with t('d', 'd').
+    for (const conclusion of ["way('b', 'b')", "path('b', 'b')"]) {
+      const source = program([
+        "tabled('t', 2)",
+        "fact(road('a', 'b'), road('a', 'c'), road('b', 'd'), road('c', 'd'))",
+        'implied_by(t(X, Y), [path(X, Z), path(Z, Y)])',
+        'implied_by(t(X, Y), road(X, Y))',
+        'implied_by(t(X, Y), road(Y, X))',
+        'implied_by(path(X, Y), t(X, Y))',
+        `implies(path('b', 'b'), ${conclusion})`,
+      ].join('\n'));
+      assert.deepEqual(run(source).answers, [conclusion]);
+      assert.ok(checkProof(source, proof(source)).valid);
+    }
+  },
+
+  'a fact proved by a backward rule must also be concluded by a forward rule'() {
+    const source = program([
+      "fact(q('a'), q('b'))",
+      'implied_by(p(X), q(X))',
+      "implies(p('a'), p('a'))",
+    ].join('\n'));
+    const honest = proof(source);
+    assert.ok(checkProof(source, honest).valid);
+    assert.match(honest, /^step\(p\('a'\), clause\(3\), \{X: 'a'\}, \[q\('a'\)\]\)$/m);
+    // p('b') holds too, but no forward rule concludes it.
+    invalid(source, honest.replace(/^p\('a'\)$/m, "p('a')\np('b')")
+      .replace("step(p('a')", "step(p('b'), clause(3), {X: 'b'}, [q('b')])\nstep(q('b'), clause(2), {}, [])\nstep(p('a')")
+      .replace("derived(p(A), [p('a')])", "derived(p(A), [p('a'), p('b')])"), /the derived fact does not replay a recorded firing: p\('b'\)/);
+    // A fact that only its own firing gives does not hold.
+    const circular = program(["fact(q('b'))", 'implied_by(p(X), q(X))', "implies(p('a'), p('a'))"].join('\n'));
+    assert.deepEqual(run(circular).answers, []);
+    for (const by of ["clause(3), {}, [p('a')]", "clause(2), {X: 'a'}, [q('a')]"]) {
+      invalid(circular, ["p('a')", '', `step(p('a'), ${by})`, "derived(p(A), [p('a')])", "called(p('a'), [p('a')])"].join('\n'), /./);
+    }
+  },
+
   'tabled answers that support each other only in a cycle do not replay'() {
     const source = program([
       "tabled('p', 1)",

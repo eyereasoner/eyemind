@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 5,
+  "answers": [
+    "result(0, iri('http://example.org/fibonacci#fibonacci'), 0)",
+    "result(1, iri('http://example.org/fibonacci#fibonacci'), 1)",
+    "result(10, iri('http://example.org/fibonacci#fibonacci'), 55)",
+    "result(100, iri('http://example.org/fibonacci#fibonacci'), 354224848179261915075)",
+    "result(283, iri('http://example.org/fibonacci#fibonacci'), 62232491515607091882574410635924603070626544377175485625797)"
+  ],
+  "halted": false,
+  "failures": []
+}

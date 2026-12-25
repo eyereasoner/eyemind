@@ -4773,5 +4773,47 @@
     ],
     "description": "Przelicza 100 cm na 1 m i sprawdza okres wahadła z dwiema tolerancjami",
     "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "access-control-policy-n3",
+    "files": [
+      "access-control-policy-n3.n3"
+    ],
+    "description": "A request satisfies the all-of, any-of and none-of tests of a policy, decided with log:forAllIn, log:includes and log:notIncludes"
+  },
+  {
+    "name": "birds-by-default-n3",
+    "files": [
+      "birds-by-default-n3.n3"
+    ],
+    "description": "Birds fly unless they are known to be abnormal, so Tweety flies and the penguin Polly does not"
+  },
+  {
+    "name": "dijkstra-n3",
+    "files": [
+      "dijkstra-n3.n3"
+    ],
+    "description": "Dijkstra's shortest route over a sorted queue of routes, written as N3 backward rules"
+  },
+  {
+    "name": "fibonacci-n3",
+    "files": [
+      "fibonacci-n3.n3"
+    ],
+    "description": "Fibonacci numbers up to the 283rd, exact, with one rule step per number"
+  },
+  {
+    "name": "two-way-paths-n3",
+    "files": [
+      "two-way-paths-n3.n3"
+    ],
+    "description": "With log:table, a rule for paths that first asks for paths still ends on roads that go both ways"
+  },
+  {
+    "name": "zebra-n3",
+    "files": [
+      "zebra-n3.n3"
+    ],
+    "description": "Fifteen clues fill in a row of five houses and tell who keeps the fish"
   }
 ]

@@ -1,0 +1,19 @@
+# Four towns are joined by roads that can be driven both ways, and a path can
+# be made of two paths. Every town reaches every town, itself included. The
+# first rule for :path asks for :path itself: log:table remembers the answers
+# of each question, so that the search still ends.
+
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix : <http://example.org/towns#> .
+
+[] log:table :path .
+
+:a :road :b, :c .
+:b :road :d .
+:c :road :d .
+
+{ ?from :path ?to } <= { ?from :path ?via . ?via :path ?to } .
+{ ?from :path ?to } <= { ?from :road ?to } .
+{ ?from :path ?to } <= { ?to :road ?from } .
+
+{ :b :path ?to } log:query { :b :path ?to } .

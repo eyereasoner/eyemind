@@ -1,0 +1,43 @@
+# Five houses in a row differ in colour, nationality, pet, drink and tobacco,
+# and fifteen clues tell them apart. The German keeps the fish. The row is a
+# list of five houses, each a list with a variable for everything not known,
+# and every clue fills in some of them.
+
+@prefix list: <http://www.w3.org/2000/10/swap/list#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix : <http://example.org/houses#> .
+
+# A house is (colour nationality pet drink tobacco). The Norwegian lives in
+# the first house, next to the blue one, and milk is drunk in the middle.
+{
+  ?row log:equalTo (
+    (?c1 :norwegian ?p1 ?d1 ?t1)
+    (:blue ?n2 ?p2 ?d2 ?t2)
+    (?c3 ?n3 ?p3 :milk ?t3)
+    ?house4
+    ?house5
+  ) .
+  ?row :nextTo ((?c4 ?n4 ?p4 ?d4 :blends) (?c5 ?n5 :cats ?d5 ?t5)) .
+  ?row :nextTo ((?c6 ?n6 :horse ?d6 ?t6) (?c7 ?n7 ?p7 ?d7 :dunhill)) .
+  ?row :leftOf ((:green ?n8 ?p8 :coffee ?t8) (:white ?n9 ?p9 ?d9 ?t9)) .
+  ?row :nextTo ((?c10 ?n10 ?p10 ?d10 :blends) (?c11 ?n11 ?p11 :water ?t11)) .
+  ?row list:member
+    (:red :brit ?p12 ?d12 ?t12),
+    (?c13 :swede :dogs ?d13 ?t13),
+    (?c14 :dane ?p14 :tea ?t14),
+    (?c15 ?n15 :birds ?d15 :pallmall),
+    (:yellow ?n16 ?p16 ?d16 :dunhill),
+    (?c17 ?n17 ?p17 :beer :bluemasters),
+    (?c18 :german ?p18 ?d18 :prince),
+    (?c19 ?owner :fish ?d19 ?t19) .
+} log:query { ?owner :keeps :fish } .
+
+{ ?row :nextTo (?one ?other) } <= { ?row :leftOf (?one ?other) } .
+{ ?row :nextTo (?one ?other) } <= { ?row :leftOf (?other ?one) } .
+
+# One house stands directly left of another when the row ends in the two of
+# them, up to some point.
+{ ?row :leftOf ?pair } <= {
+  (?start ?rest) list:append ?row .
+  (?before ?pair) list:append ?start .
+} .

@@ -1196,10 +1196,10 @@ conformance('a step citing another rule fails', [
   ]),
 ])
 
-conformance('a step of a listed fact citing a backward rule fails', [
+conformance('a step of a listed fact may cite a backward rule when a forward rule concludes the fact too', [
   spec('LS-SPEC.11.4'),
   args('--check-proof proof.js program.jsonld'),
-  exit(2),
+  exit(0),
   file('program.jsonld', [
     '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
     '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
@@ -1210,6 +1210,26 @@ conformance('a step of a listed fact citing a backward rule fails', [
   file('proof.js', [
     'q(1)',
     'step(q(1), clause(3), {X: 1}, [p(1)])',
+    'derived(q(A), [q(1)])',
+    'called(q(A), [q(1), q(1)])',
+  ]),
+])
+
+conformance('a step citing a backward rule fails for a listed fact that no forward rule concludes', [
+  spec('LS-SPEC.11.4'),
+  args('--check-proof proof.js program.jsonld'),
+  exit(2),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": [1]}},',
+    '  {"@type": "Fact", "then": {"call": "r", "args": [2]}},',
+    '  {"@type": "Rule", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  file('proof.js', [
+    'q(1)',
+    'step(q(1), clause(4), {X: 1}, [p(1)])',
     'derived(q(A), [q(1)])',
     'called(q(A), [q(1), q(1)])',
   ]),

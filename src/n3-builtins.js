@@ -328,16 +328,16 @@ BUILTINS.get(`${MATH}exponentiation`).text = BUILTINS.get(`${MATH}exponentiation
   '[n3_num(A, X), n3_num(B, Y)', '[is_nonvar(B), n3_num(A, X), n3_num(B, Y)');
 
 def(`${MATH}sum`, 'n3_math_sum', `
-implied_by(n3_math_sum(L, O), [n3_nums(L, Ns), n3_sum_kind(L, K), n3_sum_value(K, Ns, V), n3_result(V, O)])
+implied_by(n3_math_sum(L, O), [n3_nums(L, Ns), n3_sum_kind(L, Ns, K), n3_sum_value(K, Ns, V), n3_result(V, O)])
 // Decimal inputs add integer coefficients; float and double use binary64.
-implied_by(n3_sum_kind(L, K), once(or(and(n3_member(literal(_, datatype(D)), L), or(unify(D, '${XSD}float'), unify(D, '${XSD}double')), unify(K, 'binary')), unify(K, 'decimal'))))
+implied_by(n3_sum_kind(L, Ns, K), once(or(and(n3_integers(Ns), unify(K, 'integer')), and(n3_member(literal(_, datatype(D)), L), or(unify(D, '${XSD}float'), unify(D, '${XSD}double')), unify(K, 'binary')), unify(K, 'decimal'))))
+fact(n3_integers([]))
+implied_by(n3_integers([N, ...Ns]), [is_int(N), n3_integers(Ns)])
+implied_by(n3_sum_value('integer', Ns, V), n3_sum(Ns, 0, V))
 implied_by(n3_sum_value('binary', Ns, V), n3_sum(Ns, 0, V))
-implied_by(n3_sum_value('decimal', Ns, V), [n3_decimal_sum(Ns, 0, 0, I, E), n3_sum_result(Ns, I, E, V)])
+implied_by(n3_sum_value('decimal', Ns, V), [n3_decimal_sum(Ns, 0, 0, I, E), n3_decimal_value(I, E, V)])
 fact(n3_decimal_sum([], I, E, I, E))
 implied_by(n3_decimal_sum([N, ...Ns], I, E, J, F), [n3_decimal(N, K, G), n3_decimal_add(I, E, K, G, A, B), n3_decimal_sum(Ns, A, B, J, F)])
-implied_by(n3_sum_result(Ns, I, E, V), [once(or(and(n3_member(N, Ns), is_float(N), unify(K, 'float')), unify(K, 'int'))), n3_sum_number(K, I, E, V)])
-implied_by(n3_sum_number('int', I, E, V), is(V, mul(I, pow(10, E))))
-implied_by(n3_sum_number('float', I, E, V), n3_decimal_value(I, E, V))
 fact(n3_sum([], V, V))
 implied_by(n3_sum([N], 0, N), 'true')
 implied_by(n3_sum([N, M, ...R], 0, V), [is(A, add(N, M)), n3_sum(R, A, V)])

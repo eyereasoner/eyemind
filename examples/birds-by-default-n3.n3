@@ -1,0 +1,25 @@
+# Birds normally fly, but penguins are abnormal birds. Tweety is a bird and
+# Polly a penguin, so Tweety flies and Polly does not. log:notIncludes looks at
+# what is not known, which makes the rule a default that knowledge can defeat.
+
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix : <http://example.org/birds#> .
+
+:tweety a :Bird .
+:polly a :Penguin .
+
+{ ?bird a :Penguin } => { ?bird a :Bird ; :abnormal true } .
+
+# A bird flies unless it is known to be abnormal.
+{
+  ?bird a :Bird .
+  ?everything log:notIncludes { ?bird :abnormal true } .
+} => { ?bird :flies true } .
+
+# Only then is it known which birds do not fly.
+{
+  ?bird a :Bird .
+  ?everything log:notIncludes { ?bird :flies true } .
+} => { ?bird :flies false } .
+
+{ ?bird :flies ?answer } log:query { ?bird :flies ?answer } .

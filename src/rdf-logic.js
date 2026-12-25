@@ -1,5 +1,6 @@
 // Explicit RDF profiles share one working graph. Validation and reports never
 // feed back into it; LS stratification closes inference before validation.
+import { RDF_PROFILES } from './optional.js';
 import { loadSources, loadText } from './lang.js';
 import { rdfFactTerms, rdfFacts } from './rdf.js';
 import { Lettering, write } from './writer.js';
@@ -20,7 +21,7 @@ import { CONTROL_KEYS, Program } from './program.js';
 import { OWL, RDF, RDFS, SH } from './namespaces.js';
 
 const ENTAILMENT = 'https://eyereasoner.github.io/eyemind/entailment#';
-export const RDF_PROFILES = ['owl2rl', 'qudt', 'skos', 'shacl'];
+export { RDF_PROFILES };
 
 // wanted: rdf/4 patterns of the output contract, or null for every new triple.
 // odrl: the entailed graph feeds an ODRL snapshot, whose report replaces the

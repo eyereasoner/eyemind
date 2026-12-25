@@ -48,6 +48,32 @@ test('direct N3 clauses preserve the generated program and its proof', () => {
   }
 });
 
+test('log:table lets a backward rule call itself first, with a proof that checks', () => {
+  const text = `@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n${P}[] log:table :path.
+:a :road :b, :c. :b :road :d. :c :road :d.
+{ ?x :path ?y } <= { ?x :path ?z. ?z :path ?y }. { ?x :path ?y } <= { ?x :road ?y }. { ?x :path ?y } <= { ?y :road ?x }.
+{ ?x :path ?y } => { ?x :path ?y }.`;
+  assert.equal(checkedReason(text).match(/:path/g).length, 16);
+  assert.throws(() => reasonN3(text.replace('[] log:table :path.', '')), /exceeded max_/);
+});
+
+test('a question that concludes the goal it asks has a proof, by the backward rule that answers it', () => {
+  assert.match(checkedReason(`${P}:a :road :b. { ?x :path ?y } <= { ?x :road ?y }. { :a :path ?y } => { :a :path ?y }.`), /:a :path :b/);
+});
+
+test('list:in gives its subject to the goals after it', () => {
+  const rule = (first) => reason(`@prefix list: <http://www.w3.org/2000/10/swap/list#>. @prefix math: <http://www.w3.org/2000/10/swap/math#>.
+${P}{ ?n :next ?m } <= { (?n 1) math:sum ?m }. { ${first}. ?n :next ?v } => { ?n :is ?v }.`);
+  assert.match(rule('?n list:in (0 1 10)'), /0 :is 1 \.\n1 :is 2 \.\n10 :is 11 \./);
+  assert.equal(rule('?n list:in (0 1 10)'), rule('(0 1 10) list:member ?n'));
+});
+
+test('math:sum adds integers of any size exactly, and keeps decimals exact beside them', () => {
+  const sum = (list) => /:is (\S+) \./.exec(reason(`@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n${P}{ ${list} math:sum ?s } => { :t :is ?s }.`))[1];
+  assert.deepEqual(['()', '(1 -1 5)', '(0 0 7)', '(123456789012345678901234567890 1)', '(0.1 0.2 1)', '(0.5 0.5)', '(2 1.5e0)'].map(sum),
+    ['0', '5', '7', '123456789012345678901234567891', '1.3', '1.0', '3.5']);
+});
+
 test('native N3 output avoids ground answer text and preserves universal answer names', () => {
   const loaded = loadInputs([[`${P}:a :p :b. { ?s :p ?o } => { ?s :q ?o }.`, 'input.n3']]);
   const result = run(loaded.program);
