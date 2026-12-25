@@ -12,12 +12,20 @@
     },
     {
       "@type": "Claim",
+      "term": "holds('truck', 'inspect')"
+    },
+    {
+      "@type": "Claim",
       "term": "holds('beetle', 'inspect')"
+    },
+    {
+      "@type": "Claim",
+      "term": "holds('van', 'inspect')"
     },
     {
       "@type": "Step",
       "fact": "leads('beetle', 'green', 'paint_test')",
-      "by": "clause(28)",
+      "by": "clause(47)",
       "bindings": [
         {
           "variable": "S",
@@ -56,7 +64,7 @@
     {
       "@type": "Step",
       "fact": "joint('beetle', 'green', 'glossy', 'paint_test')",
-      "by": "clause(26)",
+      "by": "clause(45)",
       "bindings": [
         {
           "variable": "S",
@@ -89,7 +97,7 @@
     {
       "@type": "Step",
       "fact": "leads('beetle', 'blue', 'coating_test')",
-      "by": "clause(28)",
+      "by": "clause(47)",
       "bindings": [
         {
           "variable": "S",
@@ -134,8 +142,892 @@
     },
     {
       "@type": "Step",
-      "fact": "joint('beetle', 'matte', 'green', 'paint_test')",
+      "fact": "leads('van', 'matte', 'inspect')",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "C",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'matte', 'green', 'inspect')",
+        "either('van', 'green', 'blue')",
+        "joint('van', 'matte', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'matte', 'green', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "joint('van', 'matte', 'green', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', denied('paint_test'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'paint_test', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('van', 'paint_test', 'inspect')",
+      "by": "clause(16)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'matte', 'green', 'paint_test')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "D",
+          "value": "'paint_test'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'green', 'matte', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'green', 'matte', 'paint_test')",
+      "by": "clause(12)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'green', 'blue')",
+      "by": "clause(10)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'matte', 'blue', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "joint('van', 'matte', 'blue', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', denied('coating_test'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'coating_test', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('van', 'coating_test', 'inspect')",
+      "by": "clause(17)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'matte', 'blue', 'coating_test')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "D",
+          "value": "'coating_test'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'blue', 'matte', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'blue', 'matte', 'coating_test')",
+      "by": "clause(14)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('van', 'glossy', 'inspect')",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "C",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'glossy', 'blue', 'inspect')",
+        "either('van', 'blue', 'green')",
+        "joint('van', 'glossy', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'glossy', 'blue', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "joint('van', 'glossy', 'blue', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'glossy', 'blue', 'paint_test')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "D",
+          "value": "'paint_test'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'blue', 'glossy', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'blue', 'glossy', 'paint_test')",
+      "by": "clause(15)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'blue', 'green')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "either('van', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'glossy', 'green', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "joint('van', 'glossy', 'green', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'glossy', 'green', 'coating_test')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "D",
+          "value": "'coating_test'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'green', 'glossy', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'green', 'glossy', 'coating_test')",
+      "by": "clause(13)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('van', 'green', 'inspect')",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "C",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'green', 'matte', 'inspect')",
+        "either('van', 'matte', 'glossy')",
+        "joint('van', 'green', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'green', 'matte', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "joint('van', 'green', 'matte', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'matte', 'glossy')",
+      "by": "clause(11)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'green', 'glossy', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "joint('van', 'green', 'glossy', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('van', 'blue', 'inspect')",
+      "by": "clause(46)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "C",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'blue', 'glossy', 'inspect')",
+        "either('van', 'glossy', 'matte')",
+        "joint('van', 'blue', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'blue', 'glossy', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "joint('van', 'blue', 'glossy', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'glossy', 'matte')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "either('van', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('van', 'blue', 'matte', 'inspect')",
+      "by": "clause(48)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "case_target('van', 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "joint('van', 'blue', 'matte', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('truck', 'green', 'inspect')",
+      "by": "clause(47)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "C",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "fork('truck', 'green', 'matte', 'glossy')",
+        "joint('truck', 'green', 'matte', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'matte', 'inspect')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'thickness'"
+        },
+        {
+          "variable": "Y",
+          "value": "'texture'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        }
+      ],
+      "uses": [
+        "case_target('truck', 'inspect')",
+        "joint('truck', 'thickness', 'texture', 'inspect')",
+        "joint('truck', 'green', 'matte', 'thickness')",
+        "joint('truck', 'green', 'matte', 'texture')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'thickness', 'texture', 'inspect')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'texture'"
+        },
+        {
+          "variable": "B",
+          "value": "'thickness'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'texture', 'thickness', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'texture', 'thickness', 'inspect')",
+      "by": "clause(24)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'matte', 'thickness')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        },
+        {
+          "variable": "D",
+          "value": "'thickness'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'matte', 'green', 'thickness')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'matte', 'green', 'thickness')",
+      "by": "clause(23)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'matte', 'texture')",
+      "by": "clause(22)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'glossy', 'inspect')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'adhesion'"
+        },
+        {
+          "variable": "Y",
+          "value": "'shine'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        }
+      ],
+      "uses": [
+        "case_target('truck', 'inspect')",
+        "joint('truck', 'adhesion', 'shine', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'adhesion')",
+        "joint('truck', 'green', 'glossy', 'shine')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'adhesion', 'shine', 'inspect')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'shine'"
+        },
+        {
+          "variable": "B",
+          "value": "'adhesion'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'shine', 'adhesion', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'shine', 'adhesion', 'inspect')",
+      "by": "clause(27)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'glossy', 'adhesion')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        },
+        {
+          "variable": "D",
+          "value": "'adhesion'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'glossy', 'green', 'adhesion')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'glossy', 'green', 'adhesion')",
       "by": "clause(26)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'green', 'glossy', 'shine')",
+      "by": "clause(25)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('beetle', 'matte', 'green', 'paint_test')",
+      "by": "clause(45)",
       "bindings": [
         {
           "variable": "S",
@@ -161,7 +1053,7 @@
     {
       "@type": "Step",
       "fact": "joint('beetle', 'metallic', 'blue', 'coating_test')",
-      "by": "clause(26)",
+      "by": "clause(45)",
       "bindings": [
         {
           "variable": "S",
@@ -187,7 +1079,7 @@
     {
       "@type": "Step",
       "fact": "joint('beetle', 'pearl', 'blue', 'coating_test')",
-      "by": "clause(26)",
+      "by": "clause(45)",
       "bindings": [
         {
           "variable": "S",
@@ -212,8 +1104,134 @@
     },
     {
       "@type": "Step",
+      "fact": "joint('truck', 'matte', 'green', 'texture')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "D",
+          "value": "'texture'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'green', 'matte', 'texture')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'glossy', 'green', 'shine')",
+      "by": "clause(45)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "D",
+          "value": "'shine'"
+        }
+      ],
+      "uses": [
+        "joint('truck', 'green', 'glossy', 'shine')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'matte', 'green', 'inspect')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'thickness'"
+        },
+        {
+          "variable": "Y",
+          "value": "'texture'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "case_target('truck', 'inspect')",
+        "joint('truck', 'thickness', 'texture', 'inspect')",
+        "joint('truck', 'matte', 'green', 'thickness')",
+        "joint('truck', 'matte', 'green', 'texture')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "joint('truck', 'glossy', 'green', 'inspect')",
+      "by": "clause(49)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "D",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "X",
+          "value": "'adhesion'"
+        },
+        {
+          "variable": "Y",
+          "value": "'shine'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "case_target('truck', 'inspect')",
+        "joint('truck', 'adhesion', 'shine', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'adhesion')",
+        "joint('truck', 'glossy', 'green', 'shine')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', denied('paint_test'), 'inspect')",
-      "by": "clause(13)",
+      "by": "clause(32)",
       "bindings": [
         {
           "variable": "S",
@@ -242,7 +1260,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', denied('coating_test'), 'inspect')",
-      "by": "clause(13)",
+      "by": "clause(32)",
       "bindings": [
         {
           "variable": "S",
@@ -270,8 +1288,37 @@
     },
     {
       "@type": "Step",
+      "fact": "either('truck', denied('blue'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('truck', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "leads('truck', 'blue', 'inspect')",
+      "by": "clause(20)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'inspect', denied('paint_test'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -293,7 +1340,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'inspect', denied('coating_test'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -314,8 +1361,74 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'inspect', denied('paint_test'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('paint_test')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('paint_test'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', denied('coating_test'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('coating_test')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('coating_test'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'inspect', denied('blue'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('blue')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'blue', 'green')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -343,8 +1456,64 @@
     },
     {
       "@type": "Step",
+      "fact": "either('truck', 'blue', 'green')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'green', 'blue')",
+      "by": "clause(19)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'green', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'blue', 'green')",
+        "either('truck', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', denied('green'), 'paint_test')",
-      "by": "clause(13)",
+      "by": "clause(32)",
       "bindings": [
         {
           "variable": "S",
@@ -366,7 +1535,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', denied('blue'), 'coating_test')",
-      "by": "clause(13)",
+      "by": "clause(32)",
       "bindings": [
         {
           "variable": "S",
@@ -387,8 +1556,30 @@
     },
     {
       "@type": "Step",
+      "fact": "either('truck', 'inspect', 'green')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'paint_test', denied('green'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -410,7 +1601,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'coating_test', denied('blue'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -432,7 +1623,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'green', 'coating_test')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -459,7 +1650,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', denied('green'), 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -486,7 +1677,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', denied('blue'), 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -513,7 +1704,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'blue', 'paint_test')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -539,8 +1730,118 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', denied('matte'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'matte'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', denied('glossy'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', denied('green'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', denied('blue'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('van', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', denied('green'), 'inspect')",
+      "by": "clause(32)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "Q",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "leads('truck', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'coating_test', 'green')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -562,7 +1863,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'inspect', denied('green'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -584,7 +1885,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'inspect', denied('blue'))",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -606,7 +1907,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'paint_test', 'blue')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -627,8 +1928,118 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'inspect', denied('matte'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('matte')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('matte'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', denied('glossy'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('glossy')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('glossy'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', denied('green'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', denied('blue'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('blue')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'inspect', denied('green'))",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "denied('green')"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'green', 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -654,8 +2065,89 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'green', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'blue'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'blue', 'green')",
+        "either('van', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'matte', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'glossy', 'matte')",
+        "either('van', denied('glossy'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'inspect', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'green', 'inspect')",
+        "either('truck', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'coating_test', 'paint_test')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -682,7 +2174,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'coating_test', 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -709,7 +2201,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'paint_test', 'coating_test')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -736,7 +2228,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'paint_test', 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -763,7 +2255,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'blue', 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -789,8 +2281,89 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'blue', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'green', 'blue')",
+        "either('van', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'glossy', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'matte'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'matte', 'glossy')",
+        "either('van', denied('matte'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'blue', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'green', 'blue')",
+        "either('truck', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'inspect', 'green')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -811,8 +2384,52 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'inspect', 'green')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'green'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', 'matte')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'matte'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'inspect', 'coating_test')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -834,7 +2451,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'inspect', 'paint_test')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -856,7 +2473,7 @@
     {
       "@type": "Step",
       "fact": "either('beetle', 'inspect', 'blue')",
-      "by": "clause(14)",
+      "by": "clause(33)",
       "bindings": [
         {
           "variable": "S",
@@ -877,8 +2494,74 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'inspect', 'blue')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', 'glossy')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('truck', 'inspect', 'blue')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'blue'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "either('beetle', 'inspect', 'inspect')",
-      "by": "clause(16)",
+      "by": "clause(35)",
       "bindings": [
         {
           "variable": "S",
@@ -904,8 +2587,161 @@
     },
     {
       "@type": "Step",
+      "fact": "either('van', 'inspect', 'inspect')",
+      "by": "clause(35)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "P",
+          "value": "'green'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "B",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'green', 'inspect')",
+        "either('van', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', 'paint_test')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "B",
+          "value": "'matte'"
+        },
+        {
+          "variable": "C",
+          "value": "'green'"
+        },
+        {
+          "variable": "D",
+          "value": "'paint_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'matte', 'green', 'paint_test')",
+        "either('van', 'inspect', 'matte')",
+        "either('van', 'inspect', 'green')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'inspect', 'coating_test')",
+      "by": "clause(42)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "B",
+          "value": "'glossy'"
+        },
+        {
+          "variable": "C",
+          "value": "'green'"
+        },
+        {
+          "variable": "D",
+          "value": "'coating_test'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "joint('van', 'glossy', 'green', 'coating_test')",
+        "either('van', 'inspect', 'glossy')",
+        "either('van', 'inspect', 'green')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'paint_test', 'inspect')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "B",
+          "value": "'paint_test'"
+        }
+      ],
+      "uses": [
+        "either('van', 'inspect', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "either('van', 'coating_test', 'inspect')",
+      "by": "clause(33)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        },
+        {
+          "variable": "B",
+          "value": "'coating_test'"
+        }
+      ],
+      "uses": [
+        "either('van', 'inspect', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "holds('truck', 'inspect')",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'truck'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('truck', 'inspect', 'inspect')"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "holds('beetle', 'inspect')",
-      "by": "clause(15)",
+      "by": "clause(34)",
       "bindings": [
         {
           "variable": "S",
@@ -921,11 +2757,34 @@
       ]
     },
     {
+      "@type": "Step",
+      "fact": "holds('van', 'inspect')",
+      "by": "clause(34)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "'van'"
+        },
+        {
+          "variable": "A",
+          "value": "'inspect'"
+        }
+      ],
+      "uses": [
+        "either('van', 'inspect', 'inspect')"
+      ]
+    },
+    {
       "@type": "Listing",
       "pattern": "leads(A, B, C)",
       "facts": [
         "leads('beetle', 'green', 'paint_test')",
-        "leads('beetle', 'blue', 'coating_test')"
+        "leads('beetle', 'blue', 'coating_test')",
+        "leads('van', 'matte', 'inspect')",
+        "leads('van', 'glossy', 'inspect')",
+        "leads('van', 'green', 'inspect')",
+        "leads('van', 'blue', 'inspect')",
+        "leads('truck', 'green', 'inspect')"
       ]
     },
     {
@@ -935,7 +2794,29 @@
         "joint('beetle', 'matte', 'green', 'paint_test')",
         "joint('beetle', 'green', 'glossy', 'paint_test')",
         "joint('beetle', 'metallic', 'blue', 'coating_test')",
-        "joint('beetle', 'pearl', 'blue', 'coating_test')"
+        "joint('beetle', 'pearl', 'blue', 'coating_test')",
+        "joint('van', 'matte', 'green', 'paint_test')",
+        "joint('van', 'glossy', 'green', 'coating_test')",
+        "joint('van', 'matte', 'blue', 'coating_test')",
+        "joint('van', 'glossy', 'blue', 'paint_test')",
+        "joint('truck', 'matte', 'green', 'texture')",
+        "joint('truck', 'green', 'matte', 'thickness')",
+        "joint('truck', 'thickness', 'texture', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'shine')",
+        "joint('truck', 'green', 'glossy', 'adhesion')",
+        "joint('truck', 'adhesion', 'shine', 'inspect')",
+        "joint('van', 'matte', 'green', 'inspect')",
+        "joint('van', 'glossy', 'blue', 'inspect')",
+        "joint('van', 'green', 'matte', 'inspect')",
+        "joint('van', 'blue', 'glossy', 'inspect')",
+        "joint('van', 'glossy', 'green', 'inspect')",
+        "joint('van', 'matte', 'blue', 'inspect')",
+        "joint('van', 'green', 'glossy', 'inspect')",
+        "joint('van', 'blue', 'matte', 'inspect')",
+        "joint('truck', 'green', 'matte', 'inspect')",
+        "joint('truck', 'matte', 'green', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'inspect')"
       ]
     },
     {
@@ -944,39 +2825,78 @@
       "facts": [
         "either('beetle', denied('paint_test'), 'inspect')",
         "either('beetle', denied('coating_test'), 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "either('truck', denied('blue'), 'inspect')",
         "either('beetle', 'inspect', denied('paint_test'))",
         "either('beetle', 'inspect', denied('coating_test'))",
+        "either('van', 'inspect', denied('paint_test'))",
+        "either('van', 'inspect', denied('coating_test'))",
+        "either('truck', 'inspect', denied('blue'))",
         "either('beetle', 'blue', 'green')",
+        "either('van', 'blue', 'green')",
+        "either('van', 'glossy', 'matte')",
+        "either('truck', 'blue', 'green')",
+        "either('truck', 'green', 'inspect')",
         "either('beetle', denied('green'), 'paint_test')",
         "either('beetle', denied('blue'), 'coating_test')",
+        "either('truck', 'inspect', 'green')",
         "either('beetle', 'paint_test', denied('green'))",
         "either('beetle', 'coating_test', denied('blue'))",
         "either('beetle', 'green', 'coating_test')",
         "either('beetle', denied('green'), 'inspect')",
         "either('beetle', denied('blue'), 'inspect')",
         "either('beetle', 'blue', 'paint_test')",
+        "either('van', denied('matte'), 'inspect')",
+        "either('van', denied('glossy'), 'inspect')",
+        "either('van', denied('green'), 'inspect')",
+        "either('van', denied('blue'), 'inspect')",
+        "either('truck', denied('green'), 'inspect')",
         "either('beetle', 'coating_test', 'green')",
         "either('beetle', 'inspect', denied('green'))",
         "either('beetle', 'inspect', denied('blue'))",
         "either('beetle', 'paint_test', 'blue')",
+        "either('van', 'inspect', denied('matte'))",
+        "either('van', 'inspect', denied('glossy'))",
+        "either('van', 'inspect', denied('green'))",
+        "either('van', 'inspect', denied('blue'))",
+        "either('truck', 'inspect', denied('green'))",
         "either('beetle', 'green', 'inspect')",
+        "either('van', 'green', 'inspect')",
+        "either('van', 'matte', 'inspect')",
+        "either('truck', 'inspect', 'inspect')",
         "either('beetle', 'coating_test', 'paint_test')",
         "either('beetle', 'coating_test', 'inspect')",
         "either('beetle', 'paint_test', 'coating_test')",
         "either('beetle', 'paint_test', 'inspect')",
         "either('beetle', 'blue', 'inspect')",
+        "either('van', 'blue', 'inspect')",
+        "either('van', 'glossy', 'inspect')",
+        "either('truck', 'blue', 'inspect')",
         "either('beetle', 'inspect', 'green')",
+        "either('van', 'inspect', 'green')",
+        "either('van', 'inspect', 'matte')",
         "either('beetle', 'inspect', 'coating_test')",
         "either('beetle', 'inspect', 'paint_test')",
         "either('beetle', 'inspect', 'blue')",
-        "either('beetle', 'inspect', 'inspect')"
+        "either('van', 'inspect', 'blue')",
+        "either('van', 'inspect', 'glossy')",
+        "either('truck', 'inspect', 'blue')",
+        "either('beetle', 'inspect', 'inspect')",
+        "either('van', 'inspect', 'inspect')",
+        "either('van', 'inspect', 'paint_test')",
+        "either('van', 'inspect', 'coating_test')",
+        "either('van', 'paint_test', 'inspect')",
+        "either('van', 'coating_test', 'inspect')"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "holds(A, B)",
       "facts": [
-        "holds('beetle', 'inspect')"
+        "holds('truck', 'inspect')",
+        "holds('beetle', 'inspect')",
+        "holds('van', 'inspect')"
       ]
     },
     {
@@ -994,10 +2914,42 @@
         "joint('beetle', 'green', 'glossy', 'paint_test')",
         "joint('beetle', 'metallic', 'blue', 'coating_test')",
         "joint('beetle', 'pearl', 'blue', 'coating_test')",
+        "joint('van', 'matte', 'green', 'paint_test')",
+        "joint('van', 'glossy', 'green', 'coating_test')",
+        "joint('van', 'matte', 'blue', 'coating_test')",
+        "joint('van', 'glossy', 'blue', 'paint_test')",
+        "joint('truck', 'matte', 'green', 'texture')",
+        "joint('truck', 'green', 'matte', 'thickness')",
+        "joint('truck', 'thickness', 'texture', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'shine')",
+        "joint('truck', 'green', 'glossy', 'adhesion')",
+        "joint('truck', 'adhesion', 'shine', 'inspect')",
+        "joint('van', 'matte', 'green', 'inspect')",
+        "joint('van', 'glossy', 'blue', 'inspect')",
+        "joint('van', 'green', 'matte', 'inspect')",
+        "joint('van', 'blue', 'glossy', 'inspect')",
+        "joint('van', 'glossy', 'green', 'inspect')",
+        "joint('van', 'matte', 'blue', 'inspect')",
+        "joint('van', 'green', 'glossy', 'inspect')",
+        "joint('van', 'blue', 'matte', 'inspect')",
+        "joint('truck', 'green', 'matte', 'inspect')",
+        "joint('truck', 'matte', 'green', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'inspect')",
         "joint('beetle', 'green', 'matte', 'paint_test')",
         "joint('beetle', 'glossy', 'green', 'paint_test')",
         "joint('beetle', 'blue', 'metallic', 'coating_test')",
-        "joint('beetle', 'blue', 'pearl', 'coating_test')"
+        "joint('beetle', 'blue', 'pearl', 'coating_test')",
+        "joint('van', 'green', 'matte', 'paint_test')",
+        "joint('van', 'green', 'glossy', 'coating_test')",
+        "joint('van', 'blue', 'matte', 'coating_test')",
+        "joint('van', 'blue', 'glossy', 'paint_test')",
+        "joint('truck', 'green', 'matte', 'texture')",
+        "joint('truck', 'matte', 'green', 'thickness')",
+        "joint('truck', 'texture', 'thickness', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'shine')",
+        "joint('truck', 'glossy', 'green', 'adhesion')",
+        "joint('truck', 'shine', 'adhesion', 'inspect')"
       ]
     },
     {
@@ -1070,6 +3022,222 @@
     },
     {
       "@type": "CallTable",
+      "goal": "either('van', 'green', E)",
+      "answers": [
+        "either('van', 'green', 'inspect')",
+        "either('van', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'inspect', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'blue', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'inspect', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'blue', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'blue', E)",
+      "answers": [
+        "either('van', 'blue', 'green')",
+        "either('van', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'green', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'inspect', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'green', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'inspect', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'green', E)",
+      "answers": [
+        "either('truck', 'green', 'inspect')",
+        "either('truck', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'inspect', 'texture')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'blue', 'texture')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'matte', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'texture', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'inspect', 'shine')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'blue', 'shine')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'glossy', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'shine', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'blue', 'inspect')",
+      "answers": [
+        "joint('van', 'matte', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'green', 'inspect')",
+      "answers": [
+        "joint('van', 'glossy', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'matte', E)",
+      "answers": [
+        "either('van', 'matte', 'inspect')",
+        "either('van', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'glossy', 'inspect')",
+      "answers": [
+        "joint('van', 'green', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'glossy', E)",
+      "answers": [
+        "either('van', 'glossy', 'matte')",
+        "either('van', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'matte', 'inspect')",
+      "answers": [
+        "joint('van', 'blue', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'glossy', 'blue', 'inspect')",
+      "answers": [
+        "joint('van', 'glossy', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'matte', 'green', 'inspect')",
+      "answers": [
+        "joint('van', 'matte', 'green', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'matte', 'inspect')",
+      "answers": [
+        "joint('van', 'green', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'glossy', 'inspect')",
+      "answers": [
+        "joint('van', 'blue', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'blue', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'inspect', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'blue', 'inspect')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
       "goal": "either('beetle', 'matte', E)",
       "answers": []
     },
@@ -1096,6 +3264,76 @@
     {
       "@type": "CallTable",
       "goal": "either('beetle', 'pearl', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'inspect', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'glossy', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'matte', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'green', 'inspect', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'inspect', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'glossy', 'coating_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'matte', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', 'blue', 'inspect', 'paint_test')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'inspect', 'thickness')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'blue', 'thickness')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'thickness', E)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'inspect', 'adhesion')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'blue', 'adhesion')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'adhesion', E)",
       "answers": []
     },
     {
@@ -1128,67 +3366,362 @@
     },
     {
       "@type": "CallTable",
-      "goal": "leads(G, H, I)",
+      "goal": "joint('truck', 'green', 'matte', F)",
       "answers": [
-        "leads('beetle', 'green', 'paint_test')",
-        "leads('beetle', 'blue', 'coating_test')",
-        "leads('beetle', 'paint_test', 'inspect')",
-        "leads('beetle', 'coating_test', 'inspect')"
+        "joint('truck', 'green', 'matte', 'thickness')",
+        "joint('truck', 'green', 'matte', 'inspect')",
+        "joint('truck', 'green', 'matte', 'texture')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "either(J, K, L)",
+      "goal": "joint('truck', 'green', 'glossy', 'thickness')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'glossy', 'inspect')",
+      "answers": [
+        "joint('truck', 'green', 'glossy', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'glossy', 'texture')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied(G), 'inspect')",
+      "answers": [
+        "either('van', denied('paint_test'), 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "either('van', denied('matte'), 'inspect')",
+        "either('van', denied('glossy'), 'inspect')",
+        "either('van', denied('green'), 'inspect')",
+        "either('van', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'paint_test')",
+      "answers": [
+        "joint('van', 'matte', 'green', 'paint_test')",
+        "joint('van', 'glossy', 'blue', 'paint_test')",
+        "joint('van', 'green', 'matte', 'paint_test')",
+        "joint('van', 'blue', 'glossy', 'paint_test')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'coating_test')",
+      "answers": [
+        "joint('van', 'glossy', 'green', 'coating_test')",
+        "joint('van', 'matte', 'blue', 'coating_test')",
+        "joint('van', 'green', 'glossy', 'coating_test')",
+        "joint('van', 'blue', 'matte', 'coating_test')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', H, I, 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied(G), 'inspect')",
+      "answers": [
+        "either('truck', denied('blue'), 'inspect')",
+        "either('truck', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', H, I, 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', H, I, 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('van', J, K, 'inspect')",
+      "answers": [
+        "joint('van', 'matte', 'green', 'inspect')",
+        "joint('van', 'glossy', 'blue', 'inspect')",
+        "joint('van', 'green', 'matte', 'inspect')",
+        "joint('van', 'blue', 'glossy', 'inspect')",
+        "joint('van', 'glossy', 'green', 'inspect')",
+        "joint('van', 'matte', 'blue', 'inspect')",
+        "joint('van', 'green', 'glossy', 'inspect')",
+        "joint('van', 'blue', 'matte', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', J, K, 'inspect')",
+      "answers": [
+        "joint('truck', 'thickness', 'texture', 'inspect')",
+        "joint('truck', 'adhesion', 'shine', 'inspect')",
+        "joint('truck', 'green', 'matte', 'inspect')",
+        "joint('truck', 'matte', 'green', 'inspect')",
+        "joint('truck', 'green', 'glossy', 'inspect')",
+        "joint('truck', 'glossy', 'green', 'inspect')",
+        "joint('truck', 'texture', 'thickness', 'inspect')",
+        "joint('truck', 'shine', 'adhesion', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'thickness')",
+      "answers": [
+        "joint('truck', 'green', 'matte', 'thickness')",
+        "joint('truck', 'matte', 'green', 'thickness')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'matte', 'texture')",
+      "answers": [
+        "joint('truck', 'green', 'matte', 'texture')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'green', 'texture')",
+      "answers": [
+        "joint('truck', 'matte', 'green', 'texture')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'adhesion')",
+      "answers": [
+        "joint('truck', 'green', 'glossy', 'adhesion')",
+        "joint('truck', 'glossy', 'green', 'adhesion')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'glossy', 'shine')",
+      "answers": [
+        "joint('truck', 'green', 'glossy', 'shine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'green', 'shine')",
+      "answers": [
+        "joint('truck', 'glossy', 'green', 'shine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'texture')",
+      "answers": [
+        "joint('truck', 'matte', 'green', 'texture')",
+        "joint('truck', 'green', 'matte', 'texture')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'matte', 'green', 'thickness')",
+      "answers": [
+        "joint('truck', 'matte', 'green', 'thickness')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'matte', 'thickness')",
+      "answers": [
+        "joint('truck', 'green', 'matte', 'thickness')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', L, M, 'shine')",
+      "answers": [
+        "joint('truck', 'glossy', 'green', 'shine')",
+        "joint('truck', 'green', 'glossy', 'shine')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'glossy', 'green', 'adhesion')",
+      "answers": [
+        "joint('truck', 'glossy', 'green', 'adhesion')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "joint('truck', 'green', 'glossy', 'adhesion')",
+      "answers": [
+        "joint('truck', 'green', 'glossy', 'adhesion')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "leads(N, O, P)",
+      "answers": [
+        "leads('beetle', 'green', 'paint_test')",
+        "leads('beetle', 'blue', 'coating_test')",
+        "leads('van', 'matte', 'inspect')",
+        "leads('van', 'glossy', 'inspect')",
+        "leads('van', 'green', 'inspect')",
+        "leads('van', 'blue', 'inspect')",
+        "leads('truck', 'green', 'inspect')",
+        "leads('beetle', 'paint_test', 'inspect')",
+        "leads('beetle', 'coating_test', 'inspect')",
+        "leads('van', 'paint_test', 'inspect')",
+        "leads('van', 'coating_test', 'inspect')",
+        "leads('truck', 'blue', 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(Q, R, S)",
       "answers": [
         "either('beetle', denied('paint_test'), 'inspect')",
         "either('beetle', denied('coating_test'), 'inspect')",
+        "either('van', denied('paint_test'), 'inspect')",
+        "either('van', denied('coating_test'), 'inspect')",
+        "either('truck', denied('blue'), 'inspect')",
         "either('beetle', 'inspect', denied('paint_test'))",
         "either('beetle', 'inspect', denied('coating_test'))",
+        "either('van', 'inspect', denied('paint_test'))",
+        "either('van', 'inspect', denied('coating_test'))",
+        "either('truck', 'inspect', denied('blue'))",
         "either('beetle', 'blue', 'green')",
+        "either('van', 'blue', 'green')",
+        "either('van', 'glossy', 'matte')",
+        "either('truck', 'blue', 'green')",
+        "either('truck', 'green', 'inspect')",
         "either('beetle', denied('green'), 'paint_test')",
         "either('beetle', denied('blue'), 'coating_test')",
+        "either('truck', 'inspect', 'green')",
         "either('beetle', 'paint_test', denied('green'))",
         "either('beetle', 'coating_test', denied('blue'))",
         "either('beetle', 'green', 'coating_test')",
         "either('beetle', denied('green'), 'inspect')",
         "either('beetle', denied('blue'), 'inspect')",
         "either('beetle', 'blue', 'paint_test')",
+        "either('van', denied('matte'), 'inspect')",
+        "either('van', denied('glossy'), 'inspect')",
+        "either('van', denied('green'), 'inspect')",
+        "either('van', denied('blue'), 'inspect')",
+        "either('truck', denied('green'), 'inspect')",
         "either('beetle', 'coating_test', 'green')",
         "either('beetle', 'inspect', denied('green'))",
         "either('beetle', 'inspect', denied('blue'))",
         "either('beetle', 'paint_test', 'blue')",
+        "either('van', 'inspect', denied('matte'))",
+        "either('van', 'inspect', denied('glossy'))",
+        "either('van', 'inspect', denied('green'))",
+        "either('van', 'inspect', denied('blue'))",
+        "either('truck', 'inspect', denied('green'))",
         "either('beetle', 'green', 'inspect')",
+        "either('van', 'green', 'inspect')",
+        "either('van', 'matte', 'inspect')",
+        "either('truck', 'inspect', 'inspect')",
         "either('beetle', 'coating_test', 'paint_test')",
         "either('beetle', 'coating_test', 'inspect')",
         "either('beetle', 'paint_test', 'coating_test')",
         "either('beetle', 'paint_test', 'inspect')",
         "either('beetle', 'blue', 'inspect')",
+        "either('van', 'blue', 'inspect')",
+        "either('van', 'glossy', 'inspect')",
+        "either('truck', 'blue', 'inspect')",
         "either('beetle', 'inspect', 'green')",
+        "either('van', 'inspect', 'green')",
+        "either('van', 'inspect', 'matte')",
         "either('beetle', 'inspect', 'coating_test')",
         "either('beetle', 'inspect', 'paint_test')",
         "either('beetle', 'inspect', 'blue')",
+        "either('van', 'inspect', 'blue')",
+        "either('van', 'inspect', 'glossy')",
+        "either('truck', 'inspect', 'blue')",
         "either('beetle', 'inspect', 'inspect')",
-        "either('beetle', 'green', 'blue')"
+        "either('van', 'inspect', 'inspect')",
+        "either('van', 'inspect', 'paint_test')",
+        "either('van', 'inspect', 'coating_test')",
+        "either('van', 'paint_test', 'inspect')",
+        "either('van', 'coating_test', 'inspect')",
+        "either('beetle', 'green', 'blue')",
+        "either('van', 'green', 'blue')",
+        "either('van', 'matte', 'glossy')",
+        "either('truck', 'green', 'blue')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied(denied('paint_test')), M)",
+      "goal": "either('beetle', denied(denied('paint_test')), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied(denied('coating_test')), M)",
+      "goal": "either('beetle', denied(denied('coating_test')), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('inspect'), M)",
+      "goal": "either('van', denied(denied('paint_test')), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('blue'), M)",
+      "goal": "either('van', denied(denied('coating_test')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied(denied('blue')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('inspect'), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('inspect'), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied('inspect'), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied('blue'), T)",
       "answers": [
         "either('beetle', denied('blue'), 'coating_test')",
         "either('beetle', denied('blue'), 'inspect')"
@@ -1196,34 +3729,115 @@
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied(denied('green')), M)",
+      "goal": "either('van', denied('blue'), T)",
+      "answers": [
+        "either('van', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('glossy'), T)",
+      "answers": [
+        "either('van', denied('glossy'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied('blue'), T)",
+      "answers": [
+        "either('truck', denied('blue'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied('green'), T)",
+      "answers": [
+        "either('truck', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', denied(denied('green')), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied(denied('blue')), M)",
+      "goal": "either('beetle', denied(denied('blue')), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('paint_test'), M)",
+      "goal": "either('beetle', denied('paint_test'), T)",
       "answers": [
         "either('beetle', denied('paint_test'), 'inspect')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('coating_test'), M)",
+      "goal": "either('beetle', denied('coating_test'), T)",
       "answers": [
         "either('beetle', denied('coating_test'), 'inspect')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('green'), M)",
+      "goal": "either('beetle', denied('green'), T)",
       "answers": [
         "either('beetle', denied('green'), 'paint_test')",
         "either('beetle', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied(denied('matte')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied(denied('glossy')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied(denied('green')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied(denied('blue')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', denied(denied('green')), T)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('green'), T)",
+      "answers": [
+        "either('van', denied('green'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('matte'), T)",
+      "answers": [
+        "either('van', denied('matte'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('paint_test'), T)",
+      "answers": [
+        "either('van', denied('paint_test'), 'inspect')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', denied('coating_test'), T)",
+      "answers": [
+        "either('van', denied('coating_test'), 'inspect')"
       ]
     },
     {
@@ -1238,22 +3852,32 @@
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('matte'), N)",
+      "goal": "holds('truck', 'green')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', denied('metallic'), N)",
+      "goal": "either('beetle', denied('matte'), U)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'matte')",
+      "goal": "either('beetle', denied('metallic'), U)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'green')",
+      "goal": "either('truck', denied('matte'), U)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', V, 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('beetle', V, 'green')",
       "answers": [
         "either('beetle', 'blue', 'green')",
         "either('beetle', 'coating_test', 'green')",
@@ -1277,12 +3901,160 @@
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'metallic')",
+      "goal": "either('beetle', V, 'metallic')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'pearl')",
+      "goal": "either('beetle', V, 'pearl')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', V, 'matte')",
+      "answers": [
+        "either('van', 'glossy', 'matte')",
+        "either('van', 'inspect', 'matte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'glossy', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'inspect', 'green')",
+      "answers": [
+        "either('van', 'inspect', 'green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', V, 'glossy')",
+      "answers": [
+        "either('van', 'inspect', 'glossy')",
+        "either('van', 'matte', 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'matte', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'glossy', 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'inspect', 'blue')",
+      "answers": [
+        "either('van', 'inspect', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'matte', 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'green')",
+      "answers": [
+        "either('truck', 'blue', 'green')",
+        "either('truck', 'inspect', 'green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'blue', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'inspect', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'thickness')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'blue', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', 'inspect', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'adhesion')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', V, 'green')",
+      "answers": [
+        "either('van', 'blue', 'green')",
+        "either('van', 'inspect', 'green')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'blue', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'inspect', 'matte')",
+      "answers": [
+        "either('van', 'inspect', 'matte')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', V, 'blue')",
+      "answers": [
+        "either('van', 'inspect', 'blue')",
+        "either('van', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'inspect', 'glossy')",
+      "answers": [
+        "either('van', 'inspect', 'glossy')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'green', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'blue', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('van', 'green', 'matte')",
       "answers": []
     },
     {
@@ -1302,12 +4074,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'glossy')",
+      "goal": "either('beetle', V, 'glossy')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either('beetle', O, 'blue')",
+      "goal": "either('beetle', V, 'blue')",
       "answers": [
         "either('beetle', 'paint_test', 'blue')",
         "either('beetle', 'inspect', 'blue')",
@@ -1346,6 +4118,16 @@
     },
     {
       "@type": "CallTable",
+      "goal": "either('truck', V, 'texture')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either('truck', V, 'shine')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
       "goal": "holds('beetle', 'matte')",
       "answers": []
     },
@@ -1361,26 +4143,80 @@
     },
     {
       "@type": "CallTable",
+      "goal": "holds('van', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('van', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('truck', 'matte')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('truck', 'thickness')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('truck', 'glossy')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('truck', 'adhesion')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('van', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('van', 'blue')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
       "goal": "holds('beetle', 'glossy')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "either(P, Q, Q)",
+      "goal": "holds('truck', 'texture')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "holds('truck', 'shine')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "either(W, X, X)",
       "answers": [
-        "either('beetle', 'inspect', 'inspect')"
+        "either('truck', 'inspect', 'inspect')",
+        "either('beetle', 'inspect', 'inspect')",
+        "either('van', 'inspect', 'inspect')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "holds(R, S)",
+      "goal": "holds(Y, Z)",
       "answers": [
-        "holds('beetle', 'inspect')"
+        "holds('truck', 'inspect')",
+        "holds('beetle', 'inspect')",
+        "holds('van', 'inspect')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "holds(T, denied(U))",
+      "goal": "holds(A1, denied(B1))",
       "answers": []
     },
     {
@@ -1388,13 +4224,6 @@
       "goal": "leads('beetle', 'blue', 'coating_test')",
       "answers": [
         "leads('beetle', 'blue', 'coating_test')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "holds('beetle', V)",
-      "answers": [
-        "holds('beetle', 'inspect')"
       ]
     }
   ]

@@ -2199,12 +2199,55 @@ its own test. Only inspection follows unconditionally.
 
 The extra rules reverse the two premises of each joint condition and
 derive at most n² distinct implications per subject for n properties.
-They do not build a list of worlds. There is still a limit. Suppose
-green matte and blue glossy require a paint test, while green glossy
-and blue matte require a coating test. Both tests require inspection.
-No row or column has a common immediate result. These rules cannot
-yet combine the two different tests inside a row, so inspection
-remains out of reach.
+
+#### Following different tests to the same conclusion
+
+The same example puts a van beside the Beetle. Green matte and blue
+glossy require a paint test. Green glossy and blue matte require a
+coating test. No row or column has a common immediate result. But
+the inspector cares whether the van needs inspection. Can we read
+the table again with that question in mind?
+
+We add `case_target('van', 'inspect')` and
+[the rules for joint effects](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/joint-effects.jsonld).
+Take the green matte cell. Its two conditions imply a paint test.
+If the binary rules have established that a paint test implies
+inspection, we can record that green and matte together imply
+inspection. The implication can span several links. Once all four
+cells say inspection, the existing rules finish the argument. We
+still know neither the colour nor which test the van needs.
+
+The target selects which consequences to follow. It supplies no
+evidence for them. For one target the rules add at most one result
+per ordered pair of premises already present for that subject. With
+n properties that gives at most n² new joint conditions, without
+listing possible worlds. Matching the rules can take more work than counting those facts.
+
+#### When two checks count together
+
+The third vehicle is a truck. A blue truck needs inspection. A green
+one can be matte or glossy. Green and matte together call for a texture
+check. They also call for a thickness check. Only the two checks
+together require inspection. Can we use both while the colour and
+finish are still unknown?
+
+Yes. Both checks follow from the same pair of premises about the same
+truck. The second rule records inspection under that pair of premises.
+For green and glossy the checks are shine and adhesion. The same rule
+applies again. We can now conclude that green implies inspection, and
+blue already does. The proof leaves the colour and finish open.
+
+Try exchanging the thickness and adhesion checks between finishes.
+All four checks still appear in the program, but a matte truck may
+now need only texture and adhesion. Combining checks from different
+finishes would give a false guarantee.
+
+We can also name intermediate targets. In one test texture and
+thickness together imply a surface review, and that review together
+with a density check implies inspection. Asking the rules to follow
+only inspection leaves this case open. Naming the review as a second
+target lets the same rule work twice. Each extra target has the same
+bound on new joint conditions.
 
 ### 8.2 Probabilities without rounding
 

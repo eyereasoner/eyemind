@@ -63,11 +63,12 @@
   },
   {
     "name": "beetle-conditional",
-    "description": "Each colour has its own finishes and its own test, yet inspection follows for both",
+    "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
     "files": [
       "beetle-conditional.jsonld",
       "shared/binary-cases.jsonld",
-      "shared/covered-cases.jsonld"
+      "shared/covered-cases.jsonld",
+      "shared/joint-effects.jsonld"
     ]
   },
   {

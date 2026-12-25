@@ -28,7 +28,29 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
+        "@value": "holds('truck', 'inspect')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
         "@value": "holds('beetle', 'inspect')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer5",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "holds('van', 'inspect')"
       }
     ]
   }

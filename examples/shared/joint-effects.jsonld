@@ -1,0 +1,29 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Follow a joint condition to a chosen consequence D. The binary rules supply X implies D, possibly through several links. Two results can also establish D together when they follow from the same premises.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "One result implies the target.",
+      "and": [
+        {"call": "case_target", "args": [{"@id": "var:S"}, {"@id": "var:D"}]},
+        {"call": "either", "args": [{"@id": "var:S"}, {"call": "denied", "args": [{"@id": "var:X"}]}, {"@id": "var:D"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:X"}]}
+      ],
+      "then": {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:D"}]}
+    },
+    {
+      "@type": "Rule",
+      "comment": "If A and B give both X and Y, any target requiring X and Y together follows under A and B.",
+      "and": [
+        {"call": "case_target", "args": [{"@id": "var:S"}, {"@id": "var:D"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:X"}, {"@id": "var:Y"}, {"@id": "var:D"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:X"}]},
+        {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:Y"}]}
+      ],
+      "then": {"call": "joint", "args": [{"@id": "var:S"}, {"@id": "var:A"}, {"@id": "var:B"}, {"@id": "var:D"}]}
+    }
+  ]
+}

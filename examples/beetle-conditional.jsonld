@@ -1,7 +1,7 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "Each colour has its own possible finishes. Both finishes of a given colour require the same test. Both tests lead to inspection. Run with shared/binary-cases.jsonld and shared/covered-cases.jsonld.",
+  "comment": "The Beetle needs a test determined by colour. The van needs a test determined by colour and finish together. The truck can require two checks together. All three vehicles need inspection. Run with shared/binary-cases.jsonld, shared/covered-cases.jsonld and shared/joint-effects.jsonld.",
 
   "statements": [
     {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
@@ -13,6 +13,28 @@
     {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "pearl", "coating_test"]}},
     {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "paint_test", "inspect"]}},
     {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "coating_test", "inspect"]}},
+
+    {"@type": "Fact", "then": {"call": "either", "args": ["van", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "either", "args": ["van", "matte", "glossy"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "green", "matte", "paint_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "green", "glossy", "coating_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "blue", "matte", "coating_test"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "blue", "glossy", "paint_test"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["van", "paint_test", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["van", "coating_test", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "case_target", "args": ["van", "inspect"]}},
+
+    {"@type": "Fact", "then": {"call": "either", "args": ["truck", "green", "blue"]}},
+    {"@type": "Fact", "then": {"call": "leads", "args": ["truck", "blue", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "fork", "args": ["truck", "green", "matte", "glossy"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "green", "matte", "texture"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "matte", "green", "thickness"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "texture", "thickness", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "green", "glossy", "shine"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "glossy", "green", "adhesion"]}},
+    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "shine", "adhesion", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "case_target", "args": ["truck", "inspect"]}},
+
     {
       "@type": "Query",
       "and": [
@@ -30,9 +52,9 @@
     {
       "@type": "Query",
       "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]}
       ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]}
     }
   ]
 }

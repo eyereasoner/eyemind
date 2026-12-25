@@ -3,12 +3,14 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 3,
-  "steps": 42,
+  "claims": 5,
+  "steps": 124,
   "answers": [
     "leads('beetle', 'green', 'paint_test')",
     "leads('beetle', 'blue', 'coating_test')",
-    "holds('beetle', 'inspect')"
+    "holds('truck', 'inspect')",
+    "holds('beetle', 'inspect')",
+    "holds('van', 'inspect')"
   ],
   "halted": false,
   "failures": []

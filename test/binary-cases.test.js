@@ -8,22 +8,25 @@ import { assert, random } from './helpers.js';
 const read = (file) => readFileSync(new URL('../examples/' + file, import.meta.url), 'utf8');
 const theory = read('shared/binary-cases.jsonld');
 const coverage = read('shared/covered-cases.jsonld');
+const effects = read('shared/joint-effects.jsonld');
 const literal = (call, ...args) => ({ call, args });
 const denied = (p) => literal('denied', p);
 const given = (name, ...args) => literal(name, 'beetle', ...args);
-const facts = (name) => JSON.parse(read(`beetle-${name}.jsonld`)).statements
-  .filter((s) => s['@type'] === 'Fact').map((s) => s.then);
+const facts = (name, subject = 'beetle') => JSON.parse(read(`beetle-${name}.jsonld`)).statements
+  .filter((s) => s['@type'] === 'Fact' && s.then.args[0] === subject).map((s) => s.then);
 
-function compile(input, covered = false) {
+function compile(input, covered = false, targets = []) {
   const variable = (name) => ({ '@id': 'var:' + name });
   const [s, x, y] = ['S', 'X', 'Y'].map(variable);
   const queries = [literal('holds', s, x), literal('either', s, x, y), literal('conflict', s, x)];
+  if (covered) queries.push(literal('joint', s, x, y, variable('D')));
   const program = { '@context': JSON.parse(theory)['@context'], '@type': 'Program', statements: [
-    ...input.map((then) => ({ '@type': 'Fact', then })),
+    ...[...input, ...targets].map((then) => ({ '@type': 'Fact', then })),
     ...queries.map((then) => ({ '@type': 'Query', and: [then], then })),
   ] };
   const files = [[JSON.stringify(program), 'input.jsonld'], [theory, 'binary-cases.jsonld']];
   if (covered) files.push([coverage, 'covered-cases.jsonld']);
+  if (targets.length) files.push([effects, 'joint-effects.jsonld']);
   return loadInputs(files).program;
 }
 
@@ -53,17 +56,24 @@ export const tests = {
     const { pick } = random(731);
     const atom = () => pick(['a', 'b', 'c', 'd']);
     const signed = () => pick([atom(), denied(atom())]);
-    const inputs = ['general', 'propagation', 'resolution', 'cycle', 'interaction', 'limit', 'conditional'].map(facts);
+    const inputs = ['general', 'propagation', 'resolution', 'cycle', 'interaction', 'limit', 'conditional'].map((name) => facts(name));
     for (let i = 0; i < 50; i++) inputs.push([
       given('either', signed(), signed()), given('either', signed(), signed()),
       given('leads', atom(), atom()), given('fork', atom(), atom(), atom()),
       given('joint', atom(), atom(), atom()), given('holds', signed()),
     ]);
-    for (const input of inputs) for (const covered of [false, true]) {
-      const answers = run(compile(input, covered)).answers.map(readTerm);
+    for (let i = 0; i < 50; i++) {
+      const [a, b, x, y] = [atom(), atom(), atom(), atom()];
+      inputs.push([given('joint', a, b, x), given('joint', b, a, y), given('joint', x, y, pick(['a', 'b']))]);
+    }
+    const variants = [[false], [true], [true, [given('case_target', 'a'), given('case_target', 'b')]]];
+    for (const input of inputs) for (const variant of variants) {
+      const answers = run(compile(input, ...variant)).answers.map(readTerm);
       for (const value of models(input)) for (const answer of answers) {
         assert.notEqual(answer.name, 'conflict');
-        assert.ok(answer.args.slice(1).some(value), JSON.stringify([input, write(answer)]));
+        const [a, b, d] = answer.args.slice(1);
+        const trueInModel = answer.name === 'joint' ? !value(a) || !value(b) || value(d) : answer.args.slice(1).some(value);
+        assert.ok(trueInModel, JSON.stringify([input, write(answer)]));
       }
     }
   },
@@ -129,20 +139,95 @@ export const tests = {
     }
   },
 
-  'alternating intermediate tests still leave an inspection gap'() {
-    // Every row and column has two different results. Neither colour
-    // nor finish alone has a common immediate consequence in the table.
-    const input = facts('covered').map((f) => {
-      if (f.call !== 'joint') return f;
-      const [, colour, finish] = f.args;
-      const paint = (colour === 'green') === (finish === 'matte');
-      return given('joint', colour, finish, paint ? 'paint_test' : 'coating_test');
-    });
-    input.push(given('leads', 'paint_test', 'inspect'), given('leads', 'coating_test', 'inspect'));
+  'each vehicle needs its own evidence to establish the target'() {
+    for (const subject of ['van', 'truck']) {
+      const vehicle = facts('conditional', subject);
+      const targets = vehicle.filter((f) => f.call === 'case_target');
+      const input = vehicle.filter((f) => f.call !== 'case_target');
+      const worlds = models(input);
+      assert.ok(worlds.length && worlds.every((value) => value('inspect')));
+      const singles = (result) => result.answers.filter((a) => a.startsWith('holds('));
+      const solved = run(compile(input, true, targets), { proof: true });
+      assert.ok(solved.proofReport.valid);
+      assert.deepEqual(singles(solved), [`holds('${subject}', 'inspect')`]);
+      for (const other of [[], [given('case_target', 'inspect')], [literal('case_target', subject, 'paint_test')]]) {
+        assert.deepEqual(singles(run(compile(input, true, other))), []);
+      }
+      for (const link of input.filter((f) => f.call === 'joint' || f.call === 'leads')) {
+        const remaining = input.filter((f) => f !== link);
+        assert.ok(models(remaining).some((value) => !value('inspect')));
+        const mixed = compile([...remaining, given(link.call, ...link.args.slice(1))], true, targets);
+        assert.deepEqual(singles(run(mixed)), []);
+        assert.equal(checkProof(mixed, solved.proof).valid, false);
+      }
+    }
+  },
+
+  'conditional branches can reach the same target directly and through a chain'() {
+    const input = [given('either', 'blue', 'green'), given('leads', 'blue', 'inspect'),
+      given('fork', 'green', 'matte', 'glossy'), given('joint', 'green', 'matte', 'inspect'),
+      given('joint', 'green', 'glossy', 'test'), given('leads', 'test', 'review'),
+      given('leads', 'review', 'inspect')];
+    const targets = [given('case_target', 'inspect')];
+    const result = run(compile(input, true, targets), { proof: true });
+    assert.deepEqual(result.answers.filter((a) => a.startsWith('holds(')), ["holds('beetle', 'inspect')"]);
+    assert.ok(!run(compile(input.slice(0, -1), true, targets)).answers.some((a) => a.startsWith('holds(')));
+  },
+
+  'checks from different finishes never combine into one guarantee'() {
+    const truck = facts('conditional', 'truck');
+    const targets = truck.filter((f) => f.call === 'case_target');
+    const input = truck.filter((f) => f.call !== 'case_target');
+    // Exchange any subset of the four checks between matte and glossy.
+    // The two complete pairs can also trade places.
+    for (let mask = 0; mask < 16; mask++) {
+      let i = 0;
+      const swapped = input.map(({ call, args }) => {
+        if (call !== 'joint' || args[3] === 'inspect') return literal(call, ...args);
+        const exchange = mask & (1 << i++);
+        if (!exchange) return literal(call, ...args);
+        return literal(call, ...args.map((p) => p === 'matte' ? 'glossy' : p === 'glossy' ? 'matte' : p));
+      });
+      const worlds = models(swapped);
+      const required = worlds.length > 0 && worlds.every((value) => value('inspect'));
+      assert.equal(required, mask === 0 || mask === 15);
+      const result = run(compile(swapped, true, targets), { proof: true });
+      assert.deepEqual(result.answers.filter((a) => a.startsWith('holds(')), required ? ["holds('truck', 'inspect')"] : []);
+    }
+  },
+
+  'a third check needs an explicit intermediate target and cycles cannot supply missing evidence'() {
+    const truck = facts('conditional', 'truck');
+    const input = truck.filter((f) => f.call !== 'case_target' && f.args[1] !== 'texture');
+    const joint = (...args) => literal('joint', 'truck', ...args);
+    input.push(joint('texture', 'thickness', 'surface'), joint('green', 'matte', 'density'),
+      joint('surface', 'density', 'inspect'));
     const worlds = models(input);
     assert.ok(worlds.length && worlds.every((value) => value('inspect')));
-    const result = run(compile(input, true), { proof: true });
-    assert.ok(!result.answers.some((a) => a.startsWith('holds(')));
+    const targets = [literal('case_target', 'truck', 'inspect')];
+    const singles = () => run(compile(input, true, targets), { proof: true }).answers.filter((a) => a.startsWith('holds('));
+    assert.deepEqual(singles(), []);
+    targets.push(literal('case_target', 'truck', 'surface'));
+    assert.deepEqual(singles(), ["holds('truck', 'inspect')"]);
+    input.pop();
+    input.push(joint('inspect', 'density', 'inspect'));
+    assert.deepEqual(singles(), []);
+  },
+
+  'independent trucks add the same number of proof steps per vehicle'() {
+    const truck = facts('conditional', 'truck');
+    let perTruck;
+    for (const n of [1, 4, 16, 32]) {
+      const fleet = Array.from({ length: n }, (_, i) =>
+        truck.map(({ call, args }) => literal(call, 'truck' + i, ...args.slice(1)))).flat();
+      const program = compile(fleet.filter((f) => f.call !== 'case_target'), true,
+        fleet.filter((f) => f.call === 'case_target'));
+      const result = run(program, { proof: true });
+      assert.ok(result.proofReport.valid);
+      assert.equal(result.answers.filter((a) => a.startsWith('holds(')).length, n);
+      perTruck ??= result.proofReport.steps;
+      assert.equal(result.proofReport.steps, n * perTruck);
+    }
   },
 
   'nested forks need every leaf and a forged guarantee fails'() {
