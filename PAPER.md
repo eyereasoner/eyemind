@@ -2,7 +2,7 @@
 
 ```text
 Title:      Answers That Can Be Checked: A White Paper on eyemind
-Version:    eyemind 1.0.60
+Version:    eyemind 1.0.61
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
