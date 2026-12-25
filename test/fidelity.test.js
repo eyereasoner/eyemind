@@ -59,6 +59,21 @@ query(q(Z, X))
     throwsMatching(() => run(loaded, { proof: true, maxInferences: 400 }), /cannot certify/);
   },
 
+  'shared call-table dependencies are checked for every question that needs them'() {
+    const { loaded, result } = checked(`
+fact(seed(a))
+implied_by(common(X), seed(X))
+implied_by(left(X), common(X))
+implied_by(right(X), common(X))
+query(left(X))
+query(right(X))
+`);
+    assert.deepEqual(result.answers, ["left('a')", "right('a')"]);
+    const forged = result.proof.replace(/(called\(common\([A-Z]+\), )\[common\('a'\)\]/, '$1[]');
+    assert.notEqual(forged, result.proof);
+    rejected(loaded, forged);
+  },
+
   'a deep backward derivation used by a forward firing replays'() {
     const loaded = program(chain(3000).replace('query(level(X, 3000))', 'implies(level(X, 3000), found(X))'));
     const result = run(loaded, { proof: true });

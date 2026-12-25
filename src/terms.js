@@ -339,54 +339,56 @@ export function match(term, ground, env) {
 // Rename a term's variables apart. A subterm without variables is shared.
 // unique says no other variable of the run gets this suffix (see Var).
 export function freshTerm(term, suffix, names = new Map(), unique = false) {
-  if (term instanceof Var) {
-    let fresh = names.get(term.name);
-    if (fresh === undefined) {
-      fresh = new Var(`${term.name}#${suffix}`, unique);
-      names.set(term.name, fresh);
-    }
-    return fresh;
+  return rename(term, suffix, names, unique, 0);
+}
+
+function freshVariable(term, suffix, names, unique) {
+  let fresh = names.get(term.name);
+  if (fresh === undefined) {
+    fresh = new Var(`${term.name}#${suffix}`, unique);
+    names.set(term.name, fresh);
   }
-  if (!(term instanceof Struct)) return term;
+  return fresh;
+}
+
+function rename(term, suffix, names, unique, depth) {
+  if (term instanceof Var) return freshVariable(term, suffix, names, unique);
+  if (!(term instanceof Struct) || term.number !== UNKNOWN) return term;
+  if (depth >= COPY_DEPTH) {
+    return copyIteratively(term, null, (variable) => freshVariable(variable, suffix, names, unique));
+  }
   const args = term.args;
   let copied = null;
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
-    let copy;
-    if (arg instanceof Var) {
-      copy = names.get(arg.name);
-      if (copy === undefined) {
-        copy = new Var(`${arg.name}#${suffix}`, unique);
-        names.set(arg.name, copy);
-      }
-    } else if (arg instanceof Struct) {
-      copy = freshTerm(arg, suffix, names, unique);
-    } else {
-      copy = arg;
-    }
+    const copy = arg instanceof Var ? freshVariable(arg, suffix, names, unique)
+      : arg instanceof Struct ? rename(arg, suffix, names, unique, depth + 1) : arg;
     if (copied === null) {
       if (copy === arg) continue;
       copied = args.slice(0, index);
     }
     copied.push(copy);
   }
-  return copied === null ? term : new Struct(term.name, copied);
+  if (copied !== null) return new Struct(term.name, copied);
+  // A sibling may have supplied names already. A caller can also map a
+  // variable to itself, so an unchanged term alone does not prove groundness.
+  if (!names.size || args.every(knownGround)) term.number = GROUND;
+  return term;
+}
+
+function knownGround(term) {
+  return term instanceof Struct ? term.number !== UNKNOWN : !(term instanceof Var);
 }
 
 // Terms nested deeper than this are copied iteratively instead.
 const COPY_DEPTH = 200;
-const DEEP = Symbol('deep');
 
 // The term with every bound variable replaced by its value. A subterm that
 // resolves to itself is not copied, and a value bound to a variable is copied
 // once however often it is used, so shared subterms stay shared.
 export function copyResolved(term, env) {
-  try {
-    return copy(term, env, new Map(), 0);
-  } catch (error) {
-    if (error !== DEEP) throw error;
-    return copyIteratively(term, env);
-  }
+  if (term instanceof Struct && term.number !== UNKNOWN) return term;
+  return copy(term, env, new Map(), 0);
 }
 
 function copy(term, env, memo, depth) {
@@ -401,7 +403,8 @@ function copy(term, env, memo, depth) {
     return copied;
   }
   if (!(term instanceof Struct)) return term;
-  if (depth > COPY_DEPTH) throw DEEP;
+  if (term.number !== UNKNOWN) return term;
+  if (depth >= COPY_DEPTH) return copyIteratively(term, env, null, memo);
   const args = term.args;
   let copied = null;
   for (let position = 0; position < args.length; position++) {
@@ -416,36 +419,34 @@ function copy(term, env, memo, depth) {
   return copied === null ? term : new Struct(term.name, copied);
 }
 
-function copyIteratively(term, env) {
-  const root = deref(term, env);
-  if (!(root instanceof Struct)) return root;
-  const done = new Map();
-  const stack = [root];
+// Visit children left to right, as the order of first appearances determines
+// the order of the renaming. A binding can itself need substitution, whereas
+// a replacement supplied by a renaming is already the final value.
+function copyIteratively(root, env, replace, done = new Map()) {
+  const stack = [{ node: root, index: 0, copied: null }];
   while (stack.length) {
-    const node = stack[stack.length - 1];
-    if (done.has(node)) {
+    const frame = stack[stack.length - 1];
+    const { node, index } = frame;
+    if (index === node.args.length) {
+      if (!frame.copied && node.args.every(knownGround)) node.number = GROUND;
+      done.set(node, frame.copied ? new Struct(node.name, frame.copied) : node);
       stack.pop();
       continue;
     }
-    let missing = false;
-    for (const raw of node.args) {
-      const arg = deref(raw, env);
-      if (arg instanceof Struct && !done.has(arg)) {
-        stack.push(arg);
-        missing = true;
+    const arg = node.args[index];
+    let value = env ? deref(arg, env) : arg;
+    if (value instanceof Struct && value.number === UNKNOWN) {
+      if (!done.has(value)) {
+        stack.push({ node: value, index: 0, copied: null });
+        continue;
       }
+      value = done.get(value);
+    } else if (replace && value instanceof Var) {
+      value = replace(value);
     }
-    if (missing) continue;
-    stack.pop();
-    const args = [];
-    let same = true;
-    for (const arg of node.args) {
-      let value = deref(arg, env);
-      if (value instanceof Struct) value = done.get(value);
-      if (value !== arg) same = false;
-      args.push(value);
-    }
-    done.set(node, same ? node : new Struct(node.name, args));
+    if (!frame.copied && value !== arg) frame.copied = node.args.slice(0, index);
+    if (frame.copied) frame.copied.push(value);
+    frame.index++;
   }
   return done.get(root);
 }
@@ -460,37 +461,43 @@ export function isAnonymous(variable) {
 
 // Whether every variable left in term, read through env, is anonymous.
 export function isGroundButAnonymous(term, env) {
-  const pending = [term];
-  while (pending.length) {
-    const item = deref(pending.pop(), env);
-    if (item instanceof Var) {
-      if (!isAnonymous(item)) return false;
-    } else if (item instanceof Struct) {
-      for (const arg of item.args) pending.push(arg);
-    }
-  }
-  return true;
+  return ground(term, env, true);
 }
 
 export function isGround(term, env = null) {
+  return ground(term, env, false);
+}
+
+// Tracking shared nodes costs more than revisiting a few small compounds.
+// Strict groundness needs the complete set to mark every ground subterm.
+const TRACK_AFTER = 8;
+
+// A binding or an anonymous variable can satisfy this check for one call.
+// Only a term with no variables of its own stays ground after backtracking.
+function ground(term, env, allowAnonymous) {
   const pending = [term];
-  let seen = null, bound = false;
+  let seen = null, permanent = !allowAnonymous;
+  let visited = 0;
   while (pending.length) {
     let item = pending.pop();
     if (item instanceof Var) {
-      if (env === null) return false;
-      item = deref(item, env);
-      if (item instanceof Var) return false;
-      bound = true;
+      permanent = false;
+      if (env !== null) item = deref(item, env);
+      if (item instanceof Var) {
+        if (allowAnonymous && isAnonymous(item)) continue;
+        return false;
+      }
     }
     if (item instanceof Struct && item.number === UNKNOWN) {
-      if (seen === null) seen = new Set();
-      if (seen.has(item)) continue;
-      seen.add(item);
+      if (!allowAnonymous || ++visited > TRACK_AFTER) {
+        if (seen === null) seen = new Set();
+        if (seen.has(item)) continue;
+        seen.add(item);
+      }
       for (const arg of item.args) pending.push(arg);
     }
   }
-  if (!bound && seen !== null) for (const item of seen) item.number = GROUND;
+  if (permanent && seen !== null) for (const item of seen) item.number = GROUND;
   return true;
 }
 
@@ -807,11 +814,18 @@ export function indexKey(term, env = null) {
 // The variables of a term by name, in order of first appearance.
 export function variables(term, result = new Map()) {
   const pending = [term];
+  let seen = null, visited = 0;
   while (pending.length) {
     const item = pending.pop();
     if (item instanceof Var) {
       if (!result.has(item.name)) result.set(item.name, item);
-    } else if (item instanceof Struct) {
+    } else if (item instanceof Struct && item.number === UNKNOWN) {
+      // Only a first visit can contribute a new name.
+      if (++visited > TRACK_AFTER) {
+        if (seen === null) seen = new Set();
+        if (seen.has(item)) continue;
+        seen.add(item);
+      }
       for (let i = item.args.length - 1; i >= 0; i--) pending.push(item.args[i]);
     }
   }
@@ -872,6 +886,7 @@ export function compareTerms(left, right, variablesEqual = false) {
   while (pending.length) {
     const r = pending.pop();
     const l = pending.pop();
+    if (l === r) continue;
     const lr = kindRank(l);
     const rr = kindRank(r);
     if (lr !== rr) return lr < rr ? -1 : 1;

@@ -1,5 +1,8 @@
 import { EyemindError, Struct, Var, readTerm, run, write } from '../src/index.js';
-import { Env, TermIds, compareTerms, copyResolved, deref, identity, indexKey, isGround, match, unify } from '../src/terms.js';
+import {
+  Env, TermIds, compareTerms, copyResolved, deref, freshTerm, identity, indexKey, isGround,
+  isGroundButAnonymous, listFromItems, match, unify, variables,
+} from '../src/terms.js';
 import { assert, program, proven, throwsMatching } from './helpers.js';
 
 const order = (left, right) => run(program(''), { goal: `compare(O, ${left}, ${right})` }).bindings[0].O;
@@ -18,6 +21,76 @@ export const tests = {
     assert.ok(unify(x, 'b', env));
     assert.notEqual(indexKey(term, env), a);
     assert.equal(indexKey(term, env), indexKey(new Struct('iri', ['b'])));
+  },
+
+  'shared terms preserve variable order and distinguish temporary bindings from ground values'() {
+    const x = new Var('X');
+    const any = new Var('_0#7');
+    const env = new Env();
+    let shared = new Struct('pair', [x, any]);
+    for (let i = 0; i < 16; i++) shared = new Struct('branch', [shared, shared]);
+    const goal = new Struct('p', [shared, new Var('X'), new Var('Y')]);
+    const names = variables(goal, new Map([['Z', new Var('Z')]]));
+    assert.deepEqual([...names.keys()], ['Z', 'X', '_0#7', 'Y']);
+    assert.equal(names.get('X'), x);
+    assert.equal(isGroundButAnonymous(shared, env), false);
+    assert.ok(unify(x, 'a', env));
+    assert.ok(isGroundButAnonymous(shared, env));
+    assert.equal(isGround(shared, env), false);
+    assert.ok(unify(any, 'b', env));
+    assert.ok(isGround(shared, env));
+    env.undo(0);
+    assert.equal(isGroundButAnonymous(shared, env), false);
+    assert.deepEqual([...variables(shared).values()], [x, any]);
+    const row = (value) => new Struct('row', [shared, value]);
+    assert.equal(compareTerms(row(-0), row(0)), 0);
+    assert.equal(compareTerms(row(0), row(0n)), -1);
+  },
+
+  'an anonymous variable alone does not make a term permanently ground'() {
+    const env = new Env();
+    const any = new Var('_1');
+    const goal = new Struct('p', [any]);
+    assert.ok(isGroundButAnonymous(goal, env));
+    assert.equal(isGround(goal), false);
+    assert.ok(unify(any, new Var('Named'), env));
+    assert.equal(isGroundButAnonymous(goal, env), false);
+  },
+
+  'deep open lists keep variable order and sharing through renaming and substitution'() {
+    const names = new Map();
+    const pair = new Struct('pair', [new Var('X'), new Var('Y')]);
+    const tail = new Struct('tail', [pair, new Var('X'), new Var('Rest')]);
+    const list = listFromItems(Array(30000).fill('a'), tail);
+    const fresh = freshTerm(list, 7, names, true);
+    assert.deepEqual([...names.keys()], ['X', 'Y', 'Rest']);
+    const x = names.get('X');
+    assert.equal(x.name, 'X#7');
+    assert.equal(x.owner, null);
+    const env = new Env();
+    assert.ok(unify(x, new Struct('value', [names.get('Y')]), env));
+    assert.ok(unify(names.get('Y'), -0, env));
+    let before = fresh;
+    let after = copyResolved(fresh, env);
+    for (let i = 0; i < 30000; i++) {
+      before = before.args[1];
+      after = after.args[1];
+    }
+    assert.equal(before.args[0].args[0], x);
+    assert.equal(before.args[1], x);
+    assert.equal(after.args[0].args[0], after.args[1]);
+    assert.equal(after.args[1].args[0], -0);
+    assert.equal(after.args[2], names.get('Rest'));
+    env.undo(0);
+    assert.equal(copyResolved(fresh, env), fresh);
+  },
+
+  'an identity renaming never marks a variable as ground'() {
+    const x = new Var('X');
+    const term = new Struct('p', [x]);
+    assert.equal(freshTerm(term, 1, new Map([['X', x]])), term);
+    assert.equal(isGround(term), false);
+    assert.equal(freshTerm(term, 2).args[0].name, 'X#2');
   },
 
   'fresh variable names cannot collide with source names'() {

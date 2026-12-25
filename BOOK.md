@@ -438,6 +438,12 @@ and `term_text`, which writes a term as its canonical text.
 `is_ground` ask what kind of term a variable holds, and `functor` takes a
 compound term apart into its name and arguments.
 
+A term is ground when it contains no unbound variables. For example,
+`is_ground(pair('ann', _))` fails. Negation allows that anonymous variable
+because it asks whether any value would work. For larger terms, eyemind
+tracks the parts it has checked so it can skip repeated work. A check
+that depends on a binding must be repeated after backtracking.
+
 Data that you don't trust can be read without being run. `facts_from`
 and its JSON-LD spelling `FactsFrom` read terms as facts. Use them to read
 another run's logical conclusions, proof or check report. Proof records
@@ -852,6 +858,11 @@ Logic Script lets `0.0` and `-0.0` unify. If a rule has already bound a
 variable to `0.0`, it can use a derived fact containing `-0.0`. The proof
 cites the fact with its original sign, and the checker keeps the rule's
 existing binding when it reconstructs the conclusion.
+
+When two questions consult the same chain of call tables, the checker
+reuses its summary of that chain. It walks the dependencies with an
+explicit stack so a long chain can be checked without nesting one
+JavaScript call per table.
 
 ### 3.3 Questions, halts and limits
 
@@ -3371,9 +3382,11 @@ when `B` exceeds 2^26. These limits keep the process from allocating huge
 amounts of memory.
 
 Brackets, lists and other parts of an input can nest thousands of levels
-deep. An input that nests deeper than the stack of Node.js or the browser
-allows is refused with an error that names it; YAML-LD collections nest at
-most 1,000 deep.
+deep. When the reasoner gives variables fresh names or substitutes their
+values in a long list, it keeps track of its place on an explicit stack.
+Other stages can still reach the stack limit of Node.js or the browser.
+An input that exceeds that limit is refused with an error that names it.
+YAML-LD collections nest at most 1,000 deep.
 
 Building a proof's call tables is limited too. For each question, it may
 use at most the smaller of the run's inference limit and 500,000 calls

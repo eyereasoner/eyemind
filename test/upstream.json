@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "e7096246a4bc40079155f31164680ecb035d9e13",
+    "revision": "7259bdf06c82d125067fefe6600457abee721fd5",
     "cases": 1163
   },
   "rdf": {

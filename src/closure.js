@@ -45,17 +45,25 @@ export class Unsettled extends Error {}
 // A listing whose facts are not in the order the run derived them.
 class Unordered extends Error {}
 
+// An expansion allocates a set only for a dependency it records.
+const NO_DEPENDENCIES = new Set();
+
 // What one expansion relied on: the tables it read, the listings it read,
 // the tables whose answer order it needed, and whether it read the source
 // rule catalogue or a derived pattern, the only sources of the variables a
 // derived pattern keeps.
 export class Reliance {
   constructor(ordered = false) {
-    this.tables = new Set();
-    this.listings = new Set();
-    this.ordered = new Set();
+    this.tables = NO_DEPENDENCIES;
+    this.listings = NO_DEPENDENCIES;
+    this.ordered = NO_DEPENDENCIES;
     this.inner = ordered ? 1 : 0;
     this.inspected = false;
+  }
+
+  add(kind, key) {
+    if (this[kind] === NO_DEPENDENCIES) this[kind] = new Set();
+    this[kind].add(key);
   }
 }
 
@@ -264,6 +272,7 @@ export class Settler {
   // makes each table as it is first checked, and its tables are listed in
   // that order.
   checkInOrder(root) {
+    if (!root.tables.size) return;
     const summaries = this.summaries ??= new Map();
     const seen = new Set();
     const pendingTables = [...root.tables];
@@ -293,20 +302,23 @@ export class Settler {
     if (summaries.has(start)) return summaries.get(start);
     this.exactness ??= new Map();
     // Tarjan's algorithm, with an explicit stack: a chain is as deep as its calls.
-    const index = new Map();
-    const low = new Map();
+    const open = new Map();
     const component = [];
-    const open = new Set();
-    const entryOf = (node) => (node.startsWith('t:') ? this.checkTable(node.slice(2)) : this.checkListing(node.slice(2)));
+    let index = 0;
     const frame = (node) => {
-      index.set(node, index.size);
-      low.set(node, index.get(node));
-      component.push(node);
-      open.add(node);
-      const entry = entryOf(node);
-      const reliance = entry.reliance || new Reliance();
-      const next = [...reliance.tables].map((item) => `t:${item}`).concat([...reliance.listings].map((item) => `l:${item}`));
-      return { node, entry, next, at: 0 };
+      const table = node.startsWith('t:');
+      const key = node.slice(2);
+      const entry = table ? this.checkTable(key) : this.checkListing(key);
+      const reliance = entry.reliance;
+      const next = [];
+      if (reliance !== null) {
+        for (const item of reliance.tables) next.push(`t:${item}`);
+        for (const item of reliance.listings) next.push(`l:${item}`);
+      }
+      const top = { node, table, key, entry, next, at: 0, index, low: index++, offset: component.length };
+      component.push(top);
+      open.set(node, top);
+      return top;
     };
     const stack = [frame(start)];
     while (stack.length) {
@@ -314,54 +326,63 @@ export class Settler {
       if (top.at < top.next.length) {
         const next = top.next[top.at++];
         if (summaries.has(next)) continue;
-        if (!index.has(next)) stack.push(frame(next));
-        else if (open.has(next)) low.set(top.node, Math.min(low.get(top.node), index.get(next)));
+        const earlier = open.get(next);
+        if (earlier === undefined) stack.push(frame(next));
+        else top.low = Math.min(top.low, earlier.index);
         continue;
       }
       stack.pop();
       if (stack.length) {
-        const parent = stack[stack.length - 1].node;
-        low.set(parent, Math.min(low.get(parent), low.get(top.node)));
+        const parent = stack[stack.length - 1];
+        parent.low = Math.min(parent.low, top.low);
       }
-      if (low.get(top.node) !== index.get(top.node)) continue;
-      const members = component.splice(component.lastIndexOf(top.node));
-      for (const node of members) open.delete(node);
-      const entries = members.map(entryOf);
-      const tables = members.filter((node) => node.startsWith('t:')).map((node) => node.slice(2));
-      const own = new Set(members);
-      const children = new Set();
-      for (const entry of entries) {
-        const reliance = entry.reliance || new Reliance();
-        for (const item of reliance.tables) if (!own.has(`t:${item}`)) children.add(summaries.get(`t:${item}`));
-        for (const item of reliance.listings) if (!own.has(`l:${item}`)) children.add(summaries.get(`l:${item}`));
+      if (top.low !== top.index) continue;
+      // Components occupy a suffix of the open stack. In a chain, each
+      // component holds one frame, whose edges we already have.
+      const members = component.splice(top.offset);
+      const tables = [];
+      const listings = new Set();
+      const dependencies = new Set();
+      let inspected = false;
+      let tabled = false;
+      let sound = true;
+      for (const member of members) {
+        const { entry } = member;
+        if (member.table) {
+          tables.push(member.key);
+          inspected ||= Boolean(entry.reliance?.inspected);
+          tabled ||= this.program.tabled.has(key(entry.call));
+        } else {
+          listings.add(member.key);
+        }
+        sound &&= entry.failure === null && !entry.unsettled && entry.reliance !== null;
+        for (const next of member.next) {
+          const child = summaries.get(next);
+          if (child !== undefined) dependencies.add(child);
+        }
       }
-      const listings = new Set(members.filter((node) => node.startsWith('l:')).map((node) => node.slice(2)));
-      for (const child of children) for (const goalKey of child.listings) listings.add(goalKey);
-      let sound = [...children].every((child) => child.sound) &&
-        entries.every((entry) => entry.failure === null && !entry.unsettled && entry.reliance !== null);
+      const children = [...dependencies];
+      for (const child of children) {
+        for (const goalKey of child.listings) listings.add(goalKey);
+        sound &&= child.sound;
+        inspected ||= child.inspected;
+        tabled ||= child.tabled;
+      }
       if (sound && this.checkDependencies(tables) !== null) sound = false;
       // The tables whose answer order counts and is not certified without
       // derived facts: certifyOrder decides them, outside this walk.
-      let orders = NO_EVIDENCE;
+      let pending = null;
       if (sound) {
-        let pending = null;
-        for (const entry of entries) {
+        for (const { entry } of members) {
           for (const item of entry.reliance.ordered) if (!this.exactness.get(item)) (pending ??= new Set()).add(item);
         }
         for (const child of children) for (const item of child.orders) (pending ??= new Set()).add(item);
-        if (pending !== null) orders = [...pending];
       }
-      const result = {
-        tables,
-        orders,
-        children: [...children],
-        listings,
-        inspected: members.some((node, i) => node.startsWith('t:') && entries[i].reliance?.inspected) ||
-          [...children].some((child) => child.inspected),
-        tabled: tables.some((item) => this.tabledTable(item)) || [...children].some((child) => child.tabled),
-        sound,
-      };
-      for (const node of members) summaries.set(node, result);
+      const result = { tables, orders: pending === null ? NO_EVIDENCE : [...pending], children, listings, inspected, tabled, sound };
+      for (const { node } of members) {
+        open.delete(node);
+        summaries.set(node, result);
+      }
     }
     return summaries.get(start);
   }
@@ -408,10 +429,10 @@ export class Settler {
         items.push(freshTerm(copyResolved(goal.args[0], env), `collection${++this.serial}`));
       }
       if (sorting) {
-        for (const item of inner.tables) reliance.tables.add(item);
-        for (const item of inner.listings) reliance.listings.add(item);
-        for (const item of inner.ordered) reliance.ordered.add(item);
-        if (!items.every((item) => isGround(item))) for (const item of inner.tables) reliance.ordered.add(item);
+        for (const item of inner.tables) reliance.add('tables', item);
+        for (const item of inner.listings) reliance.add('listings', item);
+        for (const item of inner.ordered) reliance.add('ordered', item);
+        if (!items.every((item) => isGround(item))) for (const item of inner.tables) reliance.add('ordered', item);
       } else {
         reliance.inner--;
       }
@@ -457,8 +478,8 @@ export class Settler {
         entry = { call, answers, checked: false, failure: null, subject: call, unsettled: false, reported: false, reliance: null };
         this.tables.set(callKey, entry);
       }
-      reliance.tables.add(callKey);
-      if (reliance.inner) reliance.ordered.add(callKey);
+      reliance.add('tables', callKey);
+      if (reliance.inner) reliance.add('ordered', callKey);
       for (const answer of entry.answers) {
         if (unify(goal, freshTerm(answer, `answer${++this.serial}`), env)) yield;
         env.undo(mark);
@@ -475,7 +496,7 @@ export class Settler {
     const mark = env.mark();
     if (this.derivedKeys.has(goalKey)) {
       const entry = this.listing(goalKey);
-      reliance.listings.add(goalKey);
+      reliance.add('listings', goalKey);
       let facts = entry.facts;
       for (const [position, index] of entry.positions.entries()) {
         // Only use buckets that leave no potentially matching facts out.
@@ -677,8 +698,8 @@ export class Settler {
         }
         if (!order.ordered) throw new Unsettled();
         for (const node of order.consulted) {
-          if (node.startsWith('t:')) entry.reliance.tables.add(node.slice(2));
-          else if (node.slice(2) !== goalKey) entry.reliance.listings.add(node.slice(2));
+          if (node.startsWith('t:')) entry.reliance.add('tables', node.slice(2));
+          else if (node.slice(2) !== goalKey) entry.reliance.add('listings', node.slice(2));
         }
       }
     } catch (error) {
@@ -1004,7 +1025,7 @@ export class Settler {
           // the facts it rests on were published.
           exact.set(top[0], this.tabledTable(top[0]) ||
             (!entry.reliance.listings.size && top[1].every((item) => exact.get(item))) ||
-            new Set(entry.answers.map((answer) => variant(answer, true))).size <= 1);
+            entry.answers.length <= 1 || new Set(entry.answers.map((answer) => variant(answer, true))).size <= 1);
           open.delete(top[0]);
           stack.pop();
           continue;
