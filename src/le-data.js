@@ -3,10 +3,10 @@
 import { cdtTerm, cdtValue } from './cdt.js';
 import { spelling } from './le-compiler.js';
 import { decimalTerm } from './le-decimal.js';
-import { javascript } from './le-goals.js';
 import { ADDRESS, BOOLEAN_DATATYPE, BOOLEAN_VALUES, DATE, PAYLOAD_TRIPLE, st } from './le-words.js';
 import { XSD } from './namespaces.js';
 import { DEFAULT_GRAPH } from './rdf.js';
+import { javascript } from './statement.js';
 import { Struct } from './terms.js';
 
 // The facts RDF data states through the templates of its properties, in every

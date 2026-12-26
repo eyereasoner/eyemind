@@ -1,10 +1,9 @@
 // Goals of Logical English rules as terms: their variables, conjunctions and
-// relations, the variables a negation stands open for, and the text and the
+// relations, the variables a negation stands open for, and the
 // dependency components of relations. The passes over a document's rules
 // share them.
 import { st } from './le-words.js';
 import { Struct, Var, conjunction } from './terms.js';
-import { write } from './writer.js';
 
 // The variables, each as identity gives it, that occur in negations of the
 // goals but nowhere else in the clause, in order of first appearance.
@@ -150,13 +149,4 @@ export function components(nodes, next) {
   };
   for (const v of nodes) if (!index.has(v)) visit(v);
   return component;
-}
-
-// Explicit constructors keep quoted names, floats and reserved JS names safe.
-export function javascript(term) {
-  if (term instanceof Var) return `vars(${JSON.stringify(term.name)})`;
-  if (term instanceof Struct) return `struct(${JSON.stringify(term.name)}, ${term.args.map(javascript).join(', ')})`;
-  if (typeof term === 'bigint') return `${term}n`;
-  if (typeof term === 'number') return `float(${write(term)})`;
-  return JSON.stringify(term);
 }

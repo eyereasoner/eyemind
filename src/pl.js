@@ -10,11 +10,10 @@
 // the demand facts its callers derive, so that every call is answered once
 // (the magic-set transformation), as a table would answer it.
 import { EMPTY, EyemindError, Struct, Var, conjunction, isGround, listFromItems, properListItems } from './terms.js';
-import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
+import { CONTROL_KEYS, Program, RESERVED_KEYS } from './program.js';
 import { PRIMITIVE_KEYS } from './builtins.js';
-import { loadText } from './lang.js';
 import { readTerm } from './reader.js';
-import { statementText } from './statement.js';
+import { statements } from './statement.js';
 import { floatText } from './writer.js';
 import { COMPARISONS, GOAL_SYNTAX, Parser, Reader, STRING, TEMPLATES, escape, unescape } from './pl-reader.js';
 
@@ -771,13 +770,8 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
     const key = keyOf(clause.head);
     return clause.fresh && (byKey.get(key).length > 1 || (key === 'rdf/4' && data.length)) ? 'restricted' : 'forward';
   };
-  const sources = [], text = [], used = new Set(), need = needer(used);
-  const emit = (kind, head, body, line, file) => {
-    if (kind === 'query') sources.push(new Source('query', 'true', [head], line, file));
-    else sources.push(new Source(kind, head, kind === 'backward' && !body.length ? ['true'] : body, line, file));
-    if (line !== null) text.push(`// ${String(file).replace(/[\r\n\u2028\u2029]/g, ' ')}: line ${line}`);
-    text.push(statementText(kind, head, body));
-  };
+  const { clauses: text, sources, emit, stateHelpers } = statements();
+  const used = new Set(), need = needer(used);
   // The demands to answer: [key, adornment] pairs met so far, in order.
   // While a gated rule compiles, its demand rules wait in collected, to be
   // stated over its supplementary facts.
@@ -888,10 +882,7 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
   for (const [s, p, o, g] of data) emit('fact', new Struct('rdf', [s, p, o, g]), [], null, source);
   // The helpers follow the program's clauses.
   const helpers = plHelpers(used);
-  if (helpers) {
-    text.push('// Prolog helpers.', helpers);
-    sources.push(...loadText(helpers, 'Prolog helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
-  }
+  if (helpers) stateHelpers('Prolog helpers', helpers);
   const renamed = new Map([...byKey.keys()].filter((key) => LS_KEYS.has(key)).map((key) => [`$${key}`, key]));
   return { kind: 'pl', text: `// Compiled from Prolog to Logic Script.\n\n${text.join('\n')}\n`, program: new Program(sources),
     prefixes: {}, compiled: { requests, renamed } };

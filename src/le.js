@@ -16,7 +16,7 @@ import { BARE_ID, Compiler, Scope, valueToken } from './le-compiler.js';
 import { dataFacts, iriOf } from './le-data.js';
 import { decimalBody, leDecimalRules, usesDecimals } from './le-decimal.js';
 import { sections } from './le-documents.js';
-import { anonymize, guardNegations, javascript, negatedOnly, openVariables, varsOf } from './le-goals.js';
+import { anonymize, guardNegations, negatedOnly, openVariables, varsOf } from './le-goals.js';
 import { HELPERS } from './le-helpers.js';
 import { leLanguage, leLanguages } from './le-languages.js';
 import { expandLeModel, isLeModel } from './le-model.js';
@@ -29,6 +29,7 @@ import {
 } from './le-words.js';
 import { compilePlResource, plHelpers } from './pl.js';
 import { Program, Source } from './program.js';
+import { javascript, statements } from './statement.js';
 import { EyemindError, Struct, Var, conjunction, isGround, keyArity, keyName, variables } from './terms.js';
 import { write } from './writer.js';
 
@@ -291,23 +292,8 @@ function readWritebacks(items, { dutch, locale, words, ifWords }) {
 
 // The clauses as LS text and as sources, followed by the helpers they use.
 function stateClauses(pending, { language, helpers, prologHelpers, tabled }) {
-  const clauses = [], sources = [];
-  const write = ({ kind, head, body, line, file }) => {
-    if (line !== null) clauses.push(`// ${String(file).replace(/[\r\n\u2028\u2029]/g, ' ')}: line ${line}`);
-    if (kind === 'fact') {
-      clauses.push(`fact(${javascript(head)})`);
-      sources.push(new Source('fact', head, [], line, file));
-    } else if (kind === 'query') {
-      clauses.push(`query(${javascript(head)})`);
-      sources.push(new Source('query', 'true', [head], line, file));
-    } else if (kind === 'forward') {
-      clauses.push(`implies(${javascript(conjunction(body))}, ${javascript(head)})`);
-      sources.push(new Source('forward', head, body, line, file));
-    } else {
-      clauses.push(`implied_by(${javascript(head)}, ${body.length ? javascript(conjunction(body)) : "'true'"})`);
-      sources.push(new Source('backward', head, body.length ? body : ['true'], line, file));
-    }
-  };
+  const { clauses, sources, emit, stateHelpers } = statements((body) => javascript(conjunction(body)));
+  const write = ({ kind, head, body, line, file }) => emit(kind, head, body, line, file);
   // With tabling, a recursive group that stays backward has its calls tabled,
   // so a search that meets a call again waits for its answers rather than
   // going round, as LE1's tabling does.
@@ -324,10 +310,6 @@ function stateClauses(pending, { language, helpers, prologHelpers, tabled }) {
   for (const clause of pending) write(exactDecimals && clause.body ? { ...clause, body: decimal(clause) } : clause);
   // The helpers follow every stated clause, each library under a comment
   // with its title, its clauses at no line of a file.
-  const stateHelpers = (title, text) => {
-    clauses.push(`// ${title}.`, text);
-    sources.push(...loadText(text, title).sources.map((s) => Object.assign(s, { line: null, file: null })));
-  };
   if (helpers.has('member')) {
     // An included Prolog resource can supply its own member/2.
     if (pending.some(({ head }) => head instanceof Struct && head.name === 'member' && head.args.length === 2)) helpers.delete('member');

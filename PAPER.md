@@ -587,8 +587,7 @@ decides which one is wrong.
 The second is **tests written by others**. For Web standards, the W3C and
 other communities publish large collections of test cases. The recorded test
 run for this release covers more than 18,000 cases, including the project's
-own. It has no failures, and 20 cases are marked as disputed because the
-project considers the expected result to contradict the standard it tests.
+own. All passed.
 The [test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
 is public.
 

@@ -33,14 +33,11 @@ import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, 
 import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SECTIONS, selectTests } from './selection.js';
+import { SECTIONS, SECTION_INFO, selectTests } from './selection.js';
 import { collect, jobsOf, outcomeOf, problemOf, takeJobs } from './divided.js';
 import { VERSION } from '../src/index.js';
-import { check, execute, loadCases, shellSplit } from '../ls-conformance/run.js';
+import { check, execute, shellSplit } from '../ls-conformance/run.js';
 import { isScriptCase } from '../ls-conformance/script-cli.js';
-import { loadCases as loadLeCases } from '../le-conformance/run.js';
-import { loadCases as loadPlCases } from '../pl-conformance/run.js';
-import { loadCases as loadDlCases } from '../dl-conformance/run.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
 import { writeEarlReports } from '../tools/earl.js';
 import { checkCompleteEarlReports } from './earl.test.js';
@@ -65,19 +62,6 @@ import { shaclSummary } from '../tools/shacltests.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const TITLES = {
-  unit: 'Unit tests', examples: 'Examples', 'ls-conformance': 'Logic Script conformance',
-  'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance',
-  'dl-conformance': 'Datalog conformance', mobibench: 'MobiBench OWL 2 RL',
-  cli: 'Command-line cases through the eyemind command',
-  playground: 'Playground in a headless Chrome',
-};
-const COUNTED = {
-  unit: 'unit tests', examples: 'example tests', 'ls-conformance': 'Logic Script conformance cases',
-  'le-conformance': 'Logical English conformance cases', 'pl-conformance': 'Prolog conformance cases',
-  'dl-conformance': 'Datalog conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
-  cli: 'command-line cases through the eyemind command', playground: 'playground tests',
-};
 const COLOR = process.env.NO_COLOR === undefined && (process.stdout.isTTY || (process.env.FORCE_COLOR ?? '0') !== '0');
 const paint = (code, text) => (COLOR ? `\x1b[${code}m${text}\x1b[0m` : text);
 
@@ -108,8 +92,8 @@ class Reporter {
     const [started, passed, total] = this.sectionStart;
     if (this.total === total) return;
     ms ??= performance.now() - started;
-    this.summary(this.passed - passed, this.total - total, COUNTED[name], ms);
-    this.rows.push({ section: name, suite: `npm test: ${COUNTED[name]}`, cases: this.total - total, passed: this.passed - passed, seconds: ms / 1000 });
+    this.summary(this.passed - passed, this.total - total, SECTION_INFO[name].counted, ms);
+    this.rows.push({ section: name, suite: `npm test: ${SECTION_INFO[name].counted}`, cases: this.total - total, passed: this.passed - passed, seconds: ms / 1000 });
   }
 
   summary(passed, total, what, ms) {
@@ -121,7 +105,7 @@ class Reporter {
   // The section's heading, once, before its first line.
   head() {
     if (this.heading !== null) {
-      console.log(`\n${paint('33', `== ${TITLES[this.heading]}`)}`);
+      console.log(`\n${paint('33', `== ${SECTION_INFO[this.heading].title}`)}`);
       this.heading = null;
     }
   }
@@ -322,7 +306,7 @@ function throughCommand(cases) {
 // its own. Results retain case order; bounded concurrency keeps process
 // startup from dominating the suite.
 async function runThroughCommandLine(reporter, jobs) {
-  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases(), ...loadDlCases()]);
+  const all = casesFor(reporter, Object.values(SECTION_INFO).flatMap(({ load }) => load ? load() : []));
   const cases = throughCommand(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
@@ -444,10 +428,7 @@ async function main(argv) {
   const elsewhere = (section) => divided !== null && ['unit', 'examples', 'playground'].includes(section);
   for (const section of sections.filter((name) => !elsewhere(name))) {
     reporter.section(section);
-    if (section === 'ls-conformance') runInProcess(reporter, loadCases());
-    else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
-    else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
-    else if (section === 'dl-conformance') runInProcess(reporter, loadDlCases());
+    if (SECTION_INFO[section].load) runInProcess(reporter, SECTION_INFO[section].load());
     else if (section === 'mobibench') await runMobibench(reporter, divided === null ? 2 : 1);
     else if (section === 'cli') await runThroughCommandLine(reporter, divided === null ? 8 : 2);
     else if (section === 'playground') await runPlayground(reporter);
@@ -535,14 +516,14 @@ function reportUpstream(reporter, full, code, { failed, earl, rows }) {
   return failed ? 1 : code;
 }
 
-// Score a suite case by case: unsupported and disputed cases are counted as
+// Score a suite case by case: unsupported cases are counted as
 // coverage, and a wrong result fails. results holds each case's outcome for
-// the EARL report, where an unsupported or disputed one is untested.
+// the EARL report, where an unsupported case is untested.
 function suiteRow(suite, cases, score, { coverage = false } = {}) {
   const title = coverage ? `${suite} (coverage)` : suite;
   console.log(`\n${paint('33', `== ${title}`)}`);
   const started = performance.now();
-  const counts = { passed: 0, unsupported: 0, known: 0, disputed: 0, failed: 0 };
+  const counts = { passed: 0, unsupported: 0, known: 0, failed: 0 };
   const results = cases.map((c) => {
     const { status, message } = score(c);
     counts[status]++;
@@ -550,11 +531,11 @@ function suiteRow(suite, cases, score, { coverage = false } = {}) {
     return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
   });
   const seconds = (performance.now() - started) / 1000;
-  const other = Object.entries({ unsupported: 'unsupported', known: 'known differences', disputed: 'disputed' })
+  const other = Object.entries({ unsupported: 'unsupported', known: 'known differences' })
     .flatMap(([status, words]) => counts[status] ? [`; ${counts[status]} ${words}`] : []).join('');
   console.log(`${counts.passed}/${cases.length} passed${other}; ${counts.failed} failed`);
-  const { passed, known, disputed, failed } = counts;
-  return { failed, results, row: { suite: title, cases: cases.length, passed, known, disputed, seconds, coverage } };
+  const { passed, known, failed } = counts;
+  return { failed, results, row: { suite: title, cases: cases.length, passed, known, seconds, coverage } };
 }
 
 // The W3C suites, case by case, timed as one row per suite.

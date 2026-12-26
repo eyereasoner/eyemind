@@ -1,6 +1,28 @@
 // Named sections are independent of the upstream suites. Only an unfiltered
 // run of everything also scores Notation3 and QUDT and writes REPORT.md.
-export const SECTIONS = ['unit', 'examples', 'ls-conformance', 'le-conformance', 'pl-conformance', 'dl-conformance', 'mobibench', 'cli', 'playground'];
+import { loadCases as loadLs } from '../ls-conformance/run.js';
+import { loadCases as loadLe } from '../le-conformance/run.js';
+import { loadCases as loadPl } from '../pl-conformance/run.js';
+import { loadCases as loadDl } from '../dl-conformance/run.js';
+
+// Each conformance suite supplies the same cases to both test paths.
+function conformance(language, load) {
+  const title = `${language} conformance`;
+  return { title, counted: `${title} cases`, load };
+}
+
+export const SECTION_INFO = {
+  unit: { title: 'Unit tests', counted: 'unit tests' },
+  examples: { title: 'Examples', counted: 'example tests' },
+  'ls-conformance': conformance('Logic Script', loadLs),
+  'le-conformance': conformance('Logical English', loadLe),
+  'pl-conformance': conformance('Prolog', loadPl),
+  'dl-conformance': conformance('Datalog', loadDl),
+  mobibench: { title: 'MobiBench OWL 2 RL', counted: 'MobiBench OWL 2 RL cases' },
+  cli: { title: 'Command-line cases through the eyemind command', counted: 'command-line cases through the eyemind command' },
+  playground: { title: 'Playground in a headless Chrome', counted: 'playground tests' },
+};
+export const SECTIONS = Object.keys(SECTION_INFO);
 
 export function selectTests(argv) {
   let pattern = null, w3c = false;

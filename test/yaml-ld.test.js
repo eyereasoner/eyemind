@@ -2,7 +2,7 @@
 // document it represents (https://www.w3.org/TR/yaml-ld-10/), and a stream of
 // several documents as an RDF Message Log, one message per document
 // (https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
@@ -13,6 +13,7 @@ import { parseRdf, rdfFormat, servedAs, writeRdf } from '../src/rdf.js';
 import { isYamlMessageLog, yamlDocuments, yamlLdJson, yamlText } from '../src/yaml.js';
 import { htmlJsonLd, htmlScripts } from '../src/html.js';
 import { ROOT, assert, cli, command, isomorphic, temporaryFolder } from './helpers.js';
+import { scoreYamlLdCase } from './yaml-ld.js';
 
 const json = (text) => JSON.parse(yamlLdJson(text));
 const failure = (text) => {
@@ -25,6 +26,19 @@ const failure = (text) => {
 };
 
 export const tests = {
+  'the YAML-LD scorer rejects a string expectation for a scientific number'() {
+    const mirror = temporaryFolder('yaml-ld-score');
+    mkdirSync(join(mirror, 'tests'));
+    const item = { mirror, id: '#cir-scalar-other-2-positive', types: ['jld:ToRDFTest'], input: 'value.yamlld', expect: 'value.nq' };
+    writeFileSync(join(mirror, 'tests', item.input), '"@id": urn:s\n"urn:value": 123.456e78\n');
+    const score = (literal) => {
+      writeFileSync(join(mirror, 'tests', item.expect), `<urn:s> <urn:value> ${literal} .\n`);
+      return scoreYamlLdCase(item).status;
+    };
+    assert.equal(score('"123.456e78"'), 'failed');
+    assert.equal(score('"1.23456E80"^^<http://www.w3.org/2001/XMLSchema#double>'), 'passed');
+  },
+
   'YAML-LD scalars take the types of the YAML Core Schema, integers digit for digit'() {
     assert.deepEqual(json('a: 1\nb: -2\nc: 1.5\nd: .5\ne: 1e3\nf: true\ng: False\nh: ~\ni:\nj: text\nk: "1"\nl: \'2\'\n'),
       { a: 1, b: -2, c: 1.5, d: 0.5, e: 1000, f: true, g: false, h: null, i: null, j: 'text', k: '1', l: '2' });

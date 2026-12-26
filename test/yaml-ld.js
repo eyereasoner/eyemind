@@ -5,11 +5,9 @@
 // a compact, flatten or frame case compares that form
 // of its input the same way; a toRdf case compares the dataset with the
 // expected N-Quads; a negative case expects the error code it names. YAML-LD
-// in HTML is read from its script elements. Cases with the disputed
-// expectations of https://github.com/w3c/yaml-ld/pull/267 are disputed,
-// neither passed nor failed: they stay unchecked until the suite changes. The informative Extended Profile's cases read its tags,
-// which leave values as the Core Schema reads them, as their expected
-// results show.
+// in HTML is read from its script elements.
+// The informative Extended Profile's cases read its tags, which leave
+// values as the Core Schema reads them.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { jsonLdExpand, jsonLdToRdf } from '../src/jsonld.js';
@@ -24,11 +22,6 @@ export const YAMLLD_SOURCE = 'https://github.com/w3c/yaml-ld';
 export const YAMLLD_PATH = 'tests';
 export const YAMLLD_MANIFEST = 'tests/manifest.jsonld';
 const BASE = 'https://w3c.github.io/yaml-ld/';
-// Cases whose expected result contradicts the normative YAML-LD 1.0, by
-// what they expect; a case that passes counts as passed all the same.
-const DISPUTED = {
-  '#cir-scalar-other-2-positive': 'it expects 123.456e78 to be a string, where the YAML 1.2 Core Schema, which YAML-LD requires and #core-float-scientific tests, makes it a float',
-};
 const TYPES = ['jld:ExpandTest', 'jld:ToRDFTest', 'jld:CompactTest', 'jld:FlattenTest', 'jld:FrameTest'];
 
 export function yamlLdCases({ mirror = cachePaths().yamlld } = {}) {
@@ -49,7 +42,6 @@ export function yamlLdCases({ mirror = cachePaths().yamlld } = {}) {
   });
 }
 
-// 'passed', 'failed', 'unsupported' or 'disputed', with a message.
 export function scoreYamlLdCase(c) {
   const option = c.option ?? {};
   const toRdf = c.types.includes('jld:ToRDFTest');
@@ -90,30 +82,14 @@ export function scoreYamlLdCase(c) {
   } catch (error) {
     const code = error.code ?? error.message;
     if (negative && code === c.expectErrorCode) return { status: 'passed' };
-    // A remote context document without @context is an invalid remote
-    // context in JSON-LD 1.1 (Context Processing, 5.2.5), which the case
-    // would have read as a context.
-    const disputedContext = 'cases/yaml-schema/context.yamlld';
-    if (!negative && code === 'invalid remote context' && c.id.startsWith('#core-') && error.message.includes(disputedContext) &&
-        !Object.hasOwn(read(disputedContext), '@context')) {
-      return { status: 'disputed', message: `${error.message} has no @context, which JSON-LD 1.1 requires of a remote context` };
-    }
     return { status: 'failed', message: `${code}${negative ? `, expected ${c.expectErrorCode}` : `: ${error.message}`}` };
   }
   if (negative) return { status: 'failed', message: `accepted, expected ${c.expectErrorCode}` };
-  const text = readFileSync(file(c.expect), 'utf8');
   if (toRdf) {
+    const text = readFileSync(file(c.expect), 'utf8');
     const expected = parseRdf(text, { format: 'n-quads', scope: 'expected' }).quads;
-    if (isomorphic(actual, expected)) return { status: 'passed' };
-    if (DISPUTED[c.id]) {
-      // Only the old expected literal is disputed. A different wrong answer
-      // must still fail, including after the upstream fixture is corrected.
-      const corrected = text.replace('"123.456e78" .', '"1.23456E80"^^<http://www.w3.org/2001/XMLSchema#double> .');
-      if (corrected !== text && isomorphic(actual, parseRdf(corrected, { format: 'n-quads', scope: 'expected' }).quads)) {
-        return { status: 'disputed', message: DISPUTED[c.id] };
-      }
-    }
-    return { status: 'failed', message: 'the dataset differs from the expected one' };
+    return isomorphic(actual, expected) ? { status: 'passed' }
+      : { status: 'failed', message: 'the dataset differs from the expected one' };
   }
   const expected = read(c.expect);
   // An expected expansion may itself be written compactly.

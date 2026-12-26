@@ -170,13 +170,10 @@ export function command(args, stdin = '') {
   return { code: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
-// The result of a row of REPORT.md. A known difference is listed with its
-// reason, and a disputed case has an expectation that contradicts its
-// specification upstream: neither is a failure, and only the rest is open.
-export function reportResult({ cases, passed, known = 0, disputed = 0, coverage = false }) {
-  const open = cases - passed - known - disputed;
+// A known difference is listed with its reason and excluded from failures.
+export function reportResult({ cases, passed, known = 0, coverage = false }) {
+  const open = cases - passed - known;
   if (open) return `❌ ${open} ${coverage ? 'not passed' : 'failed'}`;
-  if (disputed) return `✅ ${passed} passed, ${disputed} disputed`;
   return known ? `✅ ok, ${known} known difference${known === 1 ? '' : 's'}` : '✅ ok';
 }
 

@@ -262,14 +262,7 @@ the result with the expected document, arrays in any order except lists; a
 toRdf case compares the dataset; a compact, flatten or frame case compares
 that form of its input; a negative case expects its error code. YAML-LD in
 HTML is read from its script elements, and the cases of the informative
-Extended Profile with its tags. A case whose expected result reads a remote
-context document without `@context`, which JSON-LD 1.1 makes an invalid remote
-context, or needs a float that YAML 1.2 reads otherwise, is counted as
-disputed: neither passed nor failed, and unchecked against the published
-suite. `REPORT.md` shows them apart, as `✅ 74 passed, 20 disputed`. The
-corrections to those 20 cases are in
-[w3c/yaml-ld#267](https://github.com/w3c/yaml-ld/pull/267). With the two
-proposed fixture changes, all 94 cases pass. A wrong result fails the run.
+Extended Profile with its tags. A wrong result fails the run.
 
 ### Jelly
 

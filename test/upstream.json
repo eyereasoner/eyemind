@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "7259bdf06c82d125067fefe6600457abee721fd5",
+    "revision": "dc7b7d73b652777c330db66c8899092c44bc3fce",
     "cases": 1163
   },
   "rdf": {
@@ -192,10 +192,10 @@
   },
   "yamlld": {
     "source": "https://github.com/w3c/yaml-ld",
-    "revision": "4aca1801adbb511be7aef63b4d758bbf8920275d",
+    "revision": "23293f4b507832e6ce6e3d639e6f0012baf3fb82",
     "manifests": [
       "tests/manifest.jsonld"
     ],
-    "cases": 94
+    "cases": 92
   }
 }

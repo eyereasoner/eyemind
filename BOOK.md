@@ -3952,11 +3952,8 @@ JSON-LD and YAML-LD of all its `<script>` elements of type
 whitespace included, against the base its `<base>` element sets, as JSON-LD
 1.1 and YAML-LD 1.0 embed them; a fragment selects the script with that id.
 
-A full `npm test` scores YAML-LD against the W3C suite. The recorded run
-passes 74 of its 94 cases and counts 20 as disputed, neither passed nor
-failed: their expectations contradict YAML-LD 1.0, and
-[YAML-LD pull request 267](https://github.com/w3c/yaml-ld/pull/267)
-corrects them.
+A full `npm test` scores YAML-LD against the W3C suite. The
+[test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) gives the result for the recorded run.
 
 ### 17.6 CBOR-LD
 
