@@ -36,7 +36,7 @@ Input formats
   .html                   Embedded JSON-LD and YAML-LD
   .n3, .srl               Notation3, SPARQL RL
   .rq, .ru                SPARQL query, SPARQL Update (writes TriG)
-  .le, .pl, .dl           Logical English, Prolog, Datalog
+  .le, .pl, .dl, .md      Logical English, Prolog, Datalog, Logic Markdown
 
 Proofs and checks
   -p, --proof             Print a proof of the conclusions
@@ -56,7 +56,7 @@ Questions and explanations
       --remove-fact FACT  Allow this removal from the stated facts
                           Supply up to 8 edits to replace automatic search
       --unused            List clauses that do not affect the conclusions
-      --explain           Explain Logical English or Logic Script answers
+      --explain           Explain answers from .le, .md or .jsonld inputs
                           using the checked proof
       --review-le         Flag ambiguous English wording without reasoning
       --tabling           Table recursive backward calls in Logical English
@@ -102,13 +102,13 @@ General
 Output formats
   RDF                 turtle, trig, n-triples, n-quads, rdf-xml, json-ld,
                       yaml-ld, cbor-ld, jelly
-  Other conclusions   eyemind, n3, le, pl, dl
+  Other conclusions   eyemind, n3, le, pl, dl, md
   SELECT and ASK      sparql-json, sparql-xml (SELECT also takes csv, tsv)
   Proofs and reports  ls-jsonld, cbor-ld
 
 Default output
   Logic Script        json-ld
-  LE, Prolog, DL, N3  le, pl, dl, n3 respectively
+  LE, PL, DL, MD, N3  le, pl, dl, md, n3 respectively
   SELECT and ASK      sparql-json
   SPARQL Update       trig
   Graph results       turtle for SRL, RDF profiles, CONSTRUCT and DESCRIBE
@@ -511,10 +511,11 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     if (explain) {
-      if (loaded.kind !== 'le' && loaded.kind !== 'ls-jsonld') throw new UsageError('--explain explains the answers of Logical English (.le) inputs and Logic Script (.jsonld) inputs');
+      if (!['le', 'md', 'ls-jsonld'].includes(loaded.kind)) throw new UsageError('--explain explains the answers of Logical English (.le) inputs, Logic Markdown (.md) inputs and Logic Script (.jsonld) inputs');
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
-      stdout(loaded.kind === 'ls-jsonld' ? explainLsJson(loaded, result.proof) : optional.leExplain.explainLe(loaded, result.proof));
+      const describe = loaded.kind === 'ls-jsonld' ? explainLsJson : loaded.kind === 'md' ? optional.md.explainMd : optional.leExplain.explainLe;
+      stdout(describe(loaded, result.proof));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
     }

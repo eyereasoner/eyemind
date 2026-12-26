@@ -16,6 +16,7 @@ const PLACES = [
   ['LE-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['PL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['DL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
+  ['MD-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['BOOK.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
   ['PAPER.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
 ];

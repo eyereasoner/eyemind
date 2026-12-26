@@ -126,6 +126,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [A round-robin league table](https://eyereasoner.github.io/eyemind/examples/deck/tournament-standings) (Logic Script) — Collections over each club's matches total three points per win and goal difference, and a negation finds the league leader
 - [A school can look close on a map](https://eyereasoner.github.io/eyemind/examples/deck/school-placement-audit) (Logic Script) — Walking-route and preference scores audit provisional school placements
 - [A text invoice](https://eyereasoner.github.io/eyemind/examples/deck/report-n3) (Notation3) — A formatted text report of fruit quantities, prices and costs
+- [A travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md) (Logic Markdown) — Use a passenger table and check who qualifies for a discount
 - [A voucher of one's own](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers) (Logic Script) — A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-n3) (Notation3) — Collected line amounts produce invoice totals and a large-invoice classification
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals) (Logic Script) — A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large

@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+import { checkProof, compileMd, explainMd, loadText, run, writeMd } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
+import { loadCases } from '../md-conformance/run.js';
+import { assert, cli } from './helpers.js';
+
+const file = 'examples/discount-md.md';
+const discount = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const compile = (source) => compileMd([[source, 'fare.md']]);
+
+export const tests = {
+  'every successful Logic Markdown case has a standalone LS translation and a checked explanation'() {
+    for (const item of loadCases().filter((item) => item.exit === 0)) {
+      const loaded = compileMd(item.args.split(' ').map((path) => [item.files[path], path]));
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeMd(result, loaded), item.stdout, item.name);
+      assert.ok(explainMd(loaded, result.proof).startsWith(item.stdout), item.name);
+      assert.deepEqual(run(loadText(loaded.text)).answers, result.answers, item.name);
+    }
+  },
+
+  'Logic Markdown expectations apply to both the run and its saved proof'() {
+    const loaded = compile(discount);
+    const { proof } = run(loaded.program, { proof: true });
+    for (const changed of [discount.replace('[x]', '[ ]'), discount.replace('[ ]', '[x]')]) {
+      const other = compile(changed);
+      assert.throws(() => run(other.program), /fare.md: line \d+: Logic Markdown: unmet expectation/);
+      assert.equal(checkProof(other.program, proof).valid, false);
+    }
+    const forged = proof.replaceAll('Alice', 'David');
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+    assert.throws(() => explainMd(loaded, forged), /invalid Logic Markdown proof/);
+    const explanation = explainMd(loaded, proof);
+    assert.match(explanation, /discount\(Alice\) follows from passenger\(Alice, 16, true\).*fare.md, line 21/);
+    assert.match(explanation, /discount\(Carol\) follows from passenger\(Carol, 72, true\)/);
+  },
+
+  'Logic Markdown keeps names out of arithmetic and compares large integers exactly'() {
+    const source = discount.replace('16 ', 'pi ').replace('72 ', '9007199254740993 ').replace('>= 65', '> 9007199254740992')
+      .replace('[x] discount(Alice)', '[ ] discount(Alice)');
+    const loaded = compile(source);
+    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Carol |\n');
+    assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires integers/);
+  },
+
+  'Logic Markdown quotes data, preserves question order and never executes fenced text'() {
+    const source = [
+      '```js', 'throw Error("unreachable")', '## Questions', '- hidden(?x)', '```',
+      '## Facts', '### eq', '| left | right |', '| --- | --- |', '| "a|b" | "<tag>" |',
+      '## Questions', '- eq(?x, ?y)', '- eq("a|b", ?answer)', '- eq(?same, ?same)',
+    ].join('\r\n');
+    const loaded = compile(source);
+    const answer = writeMd(run(loaded.program, { proof: true }), loaded);
+    assert.ok(answer.includes('| "a\\|b" | "\\<tag\\>" |'));
+    assert.ok(answer.includes('### eq("a\\|b", ?answer)\n\n| answer |'));
+    assert.ok(answer.endsWith('### eq(?same, ?same)\n\nNo answers.\n'));
+  },
+
+  'Logic Markdown distinguishes given edges from the steps of a recursive relation'() {
+    const loaded = compile([
+      '## Facts', '### edge', '| a | b |', '| --- | --- |', '| A | B |', '| B | A |',
+      '## Rules', '### edge(?a, ?c)', '- edge(?a, ?b)', '- edge(?b, ?c)',
+      '## Questions', '- edge(?x, ?y)', '- edge(A, ?p)', '## Expectations', '- [x] edge(A, A)',
+    ].join('\n'));
+    const result = run(loaded.program, { proof: true });
+    const text = explainMd(loaded, result.proof);
+    assert.ok(text.includes('edge(A, A) follows from edge(A, B) and edge(B, A)'));
+    assert.ok(text.includes('edge(A, B) is a given fact.'));
+    assert.ok(text.includes('| A | A |\n| A | B |\n| B | A |\n| B | B |'));
+  },
+
+  'Logic Markdown runs from the command line and refuses unrelated input and output modes'() {
+    const proof = cli(['--proof', file]);
+    assert.equal(proof.code, 0, proof.stderr);
+    assert.equal(cli(['--check-proof', '-', file], proof.stdout).code, 0);
+    assert.equal(cli(['--to', 'md', file]).stdout, cli([file]).stdout);
+    assert.match(cli(['--to', 'md', 'examples/socrates-dl.dl']).stderr, /Logic Markdown run/);
+    assert.match(cli(['--goal', "'true'", file]).stderr, /would replace/);
+    assert.throws(() => loadInputs([[discount, file], ['', 'other.ttl']]), /only .md files/);
+    assert.throws(() => loadInputs([[discount, file]], null, { shacl: true }), /only .md files/);
+    const json = cli(['--program', '--to', 'ls-jsonld', file]);
+    const translated = loadInputs([[json.stdout, 'translated.jsonld']]);
+    assert.deepEqual(run(translated.program).answers, run(compile(discount).program).answers);
+  },
+};

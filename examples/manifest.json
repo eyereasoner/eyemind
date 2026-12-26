@@ -1770,6 +1770,11 @@
     "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
+    "name": "discount-md",
+    "files": ["discount-md.md"],
+    "description": "Use a passenger table and check who qualifies for a discount"
+  },
+  {
     "name": "socrates-dl",
     "files": [
       "socrates-dl.dl"

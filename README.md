@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
 eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
-It reads Logical English, Prolog, Datalog, Notation3, SPARQL RL, SPARQL and SHACL,
+It reads Logical English, Prolog, Datalog, Logic Markdown, Notation3, SPARQL RL, SPARQL and SHACL,
 and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD,
 YAML-LD, CBOR-LD and Jelly.
 
@@ -50,6 +50,11 @@ read it from standard input or build a program with the JavaScript library.
 | Logical English | [LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC) | [Logical English suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) |
 | Prolog | [Prolog specification](https://eyereasoner.github.io/eyemind/PL-SPEC) | [Prolog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) |
 | Datalog | [Datalog specification](https://eyereasoner.github.io/eyemind/DL-SPEC) | [Datalog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=dl) |
+| Logic Markdown | [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC) | [Logic Markdown suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=md) |
+
+Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
+A `.md` document states facts in tables and rules in lists. Its checkboxes
+test who qualifies. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#67-logic-markdown).
 
 Try [reachable stops in Datalog](https://eyereasoner.github.io/eyemind/playground/#example=routes-dl).
 A `.dl` program declares typed tables and uses `.output` to select the

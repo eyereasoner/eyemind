@@ -1,0 +1,151 @@
+// MD-SPEC 4. Rules.
+
+conformance("MD: recursive paths", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### edge",
+    "| A | B |",
+    "| --- | --- |",
+    "| A | B |",
+    "| B | C |",
+    "## Rules",
+    "### path(?a, ?b)",
+    "- edge(?a, ?b)",
+    "### path(?x, ?z)",
+    "- path(?x, ?y)",
+    "- edge(?y, ?z)",
+    "## Questions",
+    "- path(A, ?end)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### path(A, ?end)", "", "| end |", "| --- |", "| B |", "| C |"]),
+])
+
+conformance("MD: numeric tests", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| 17 |",
+    "| 18 |",
+    "## Rules",
+    "### chosen(?who)",
+    "- member(?who)",
+    "- ?who < 18",
+    "## Questions",
+    "- chosen(?who)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### chosen(?who)", "", "| who |", "| --- |", "| 17 |"]),
+])
+
+conformance("MD: absence after positive matches", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| Bob |",
+    "| Alice |",
+    "## Rules",
+    "### chosen(?who)",
+    "- member(?who)",
+    "- ?who = Bob",
+    "## Rules",
+    "### other(?x)",
+    "- not chosen(?x)",
+    "- member(?x)",
+    "## Questions",
+    "- other(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### other(?x)", "", "| x |", "| --- |", "| Alice |"]),
+])
+
+conformance("MD: unsafe head", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| Bob |",
+    "| Alice |",
+    "## Rules",
+    "### chosen(?other)",
+    "- member(?who)",
+    "## Questions",
+    "- chosen(?who)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: empty rule", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| Bob |",
+    "| Alice |",
+    "## Rules",
+    "### chosen(?person)",
+    "## Questions",
+    "- chosen(?who)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: wrong arity", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| Bob |",
+    "| Alice |",
+    "## Questions",
+    "- member(?x, ?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: unsafe comparison", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### member",
+    "| Name |",
+    "| --- |",
+    "| Bob |",
+    "| Alice |",
+    "## Rules",
+    "### chosen(?who)",
+    "- member(?who)",
+    "- ?missing != Bob",
+    "## Questions",
+    "- chosen(?who)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])

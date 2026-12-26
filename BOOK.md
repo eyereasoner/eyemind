@@ -61,7 +61,8 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [6.4 Words into trees](#64-words-into-trees)
     - [6.5 When the answer is wrong](#65-when-the-answer-is-wrong)
     - [6.6 Datalog tables](#66-datalog-tables)
-    - [6.7 Historical background](#67-historical-background)
+    - [6.7 Logic Markdown](#67-logic-markdown)
+    - [6.8 Historical background](#68-historical-background)
 - [Part III — Puzzles and models](#part-iii--puzzles-and-models)
   - [7. Crossings, plans and routes](#7-crossings-plans-and-routes)
     - [7.1 Give each step a price](#71-give-each-step-a-price)
@@ -110,7 +111,7 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [15.1 Reading a result](#151-reading-a-result)
     - [15.2 Loading a program](#152-loading-a-program)
     - [15.3 Checking and exchanging proofs](#153-checking-and-exchanging-proofs)
-    - [15.4 Logical English, Prolog and Datalog](#154-logical-english-prolog-and-datalog)
+    - [15.4 Logical English, Prolog, Datalog and Logic Markdown](#154-logical-english-prolog-datalog-and-logic-markdown)
     - [15.5 Updating a dataset](#155-updating-a-dataset)
   - [16. Format and profile APIs](#16-format-and-profile-apis)
   - [17. RDF formats](#17-rdf-formats)
@@ -193,7 +194,7 @@ The [catalog](https://eyereasoner.github.io/eyemind/examples/) opens each
 example in the playground. You can edit the program, check a saved proof,
 look for unused clauses or process a log of RDF messages one at a time.
 The [browser conformance suites](https://eyereasoner.github.io/eyemind/playground/conformance)
-let you run individual cases for Logic Script, Logical English, Prolog and Datalog.
+let you run individual cases for Logic Script, Logical English, Prolog, Datalog and Logic Markdown.
 
 The playground runs the reasoner in your own browser. **Share link** copies
 a link that contains your program, its options and a loaded proof, so a
@@ -1844,7 +1845,65 @@ The [Datalog specification](https://eyereasoner.github.io/eyemind/DL-SPEC)
 defines the subset. Supply the facts in Datalog. This mode has no RDF
 input, file imports, aggregates or arithmetic expressions.
 
-### 6.7 Historical background
+### 6.7 Logic Markdown
+
+Imagine reviewing a discount policy. On the page you see the passengers,
+the rule and a short checklist of decisions you want to test. Save the
+following as `fare.md`. The table and the lists are the program.
+
+```markdown
+## Facts
+
+### passenger
+
+| Name  | Age |
+| ----- | --- |
+| Alice | 16  |
+| Bob   | 42  |
+
+## Rules
+
+### discount(?person)
+
+- passenger(?person, ?age)
+- ?age < 18
+
+## Questions
+
+- discount(?person)
+
+## Expectations
+
+- [x] discount(Alice)
+- [ ] discount(Bob)
+```
+
+Run `eyemind fare.md`. The answer is a Markdown table with one column,
+`person`, and one row, Alice. A question mark introduces a variable.
+The first bullet binds both variables from a row and the second tests
+the age. Another heading with the same rule head gives a second way to
+qualify. For a name with spaces use a double-quoted string.
+
+Change Alice's age to 18. The first checkbox now fails. A check can
+catch an error in the policy without adding a single passenger to the
+answer. A blank box requires absence from the computed relation. It
+says nothing about people outside the data.
+
+Use `eyemind --explain fare.md` to see which age comparison succeeded
+and where the rule lives. With `--proof` and `--check-proof`, the checker
+verifies the projected answers and the absence of mismatches. The
+ordinary prose around the tables and lists is for readers. Put examples
+that should stay inert in fenced code blocks.
+
+The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
+adds a second age band and a ticket check. The
+[Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
+defines the exact headings, comparison operators, recursion and negation.
+Give this mode only `.md` files. It has no RDF input or message streaming.
+Use the Questions section to ask a different question. The command rejects
+`--goal` here because it would bypass the expectations.
+
+### 6.8 Historical background
 
 In July 1970 two young researchers, Robert Pasero and Philippe Roussel,
 arrived in Montreal at the invitation of Alain Colmerauer, who was
@@ -3351,6 +3410,7 @@ Logic Script statements, including when read from standard input.
 | `.n3`, `.srl` | Notation3 and SPARQL RL. |
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
+| `.md` | Logic Markdown tables, rules, questions and expectations. |
 | `.dl` | Typed Datalog facts, rules and output requests. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
 | `.json` | Supply credentials, keys, earlier presentations and revocation lists alongside an LS program with [`Present`](#37-proofs-that-keep-secrets). |
@@ -3393,7 +3453,7 @@ error that explains how to check a proof instead.
 | `--add-fact FACT` | Allow a ground fact to be added for this question. |
 | `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#1413-unused-clauses) that make no difference to the conclusions. |
-| `--explain` | Use a checked proof to explain Logical English answers in the document's language or trace Logic Script answers to their source statements and premises. |
+| `--explain` | Use a checked proof to explain Logical English answers in the document's language, trace Logic Script answers to their source statements and premises or show the rules and facts behind Logic Markdown answers. |
 | `--review-le` | [Review Logical English rules](#1410-reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
 | `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call's answers. |
 
@@ -3539,7 +3599,7 @@ clauses of the exported program.
 | Input or operation | Default format |
 | --- | --- |
 | Logic Script | `json-ld` |
-| Logical English, Prolog, Datalog, Notation3 | `le`, `pl`, `dl`, `n3` respectively |
+| Logical English, Prolog, Datalog, Logic Markdown, Notation3 | `le`, `pl`, `dl`, `md`, `n3` respectively |
 | SELECT and ASK | `sparql-json` |
 | SPARQL Update | `trig` |
 | SPARQL RL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE | `turtle` |
@@ -3781,7 +3841,7 @@ and any credentials as `[text, filename]` pairs.
 | Recover proof text from JSON-LD | `lsJsonToProof(text)` |
 | Write the check report as JSON-LD | `reportToLsJson(report)` |
 
-### 15.4 Logical English, Prolog and Datalog
+### 15.4 Logical English, Prolog, Datalog and Logic Markdown
 
 These compilers return a Logic Script `program` and its standalone
 JavaScript `text`. Run the program and pass the result and the compiled
@@ -3790,11 +3850,13 @@ document to the matching writer.
 | Language | Compile | Write answers |
 | --- | --- | --- |
 | Logical English | `compileLe([[text, filename], ...], io)` | `writeLe(result, loaded)` |
+| Logic Markdown | `compileMd([[text, filename], ...])` | `writeMd(result, loaded)` |
 | Datalog | `compileDl([[text, filename], ...])` | `writeDl(result, loaded)` |
 | Prolog | `compilePl([[text, filename], ...])` | `writePl(result, loaded)` |
 
 For Logical English, `explainLe(loaded, proof)` checks the proof and
-explains the answers in the document's language.
+explains the answers in the document's language. For Logic Markdown,
+`explainMd(loaded, proof)` returns Markdown with the answers and their evidence.
 
 ### 15.5 Updating a dataset
 
@@ -4223,7 +4285,8 @@ another implementation as well.
 [Logic Script](https://eyereasoner.github.io/eyemind/ls-conformance/) ·
 [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/) ·
 [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) ·
-[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/)
+[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/) ·
+[Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/)
 
 ### 21.3 Publish a release
 

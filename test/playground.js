@@ -8,6 +8,7 @@ import { loadCases } from '../ls-conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { loadCases as loadDlCases } from '../dl-conformance/run.js';
+import { loadCases as loadMdCases } from '../md-conformance/run.js';
 import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
 import { encodeCborLd } from '../src/cbor-ld.js';
 import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
@@ -304,6 +305,7 @@ export const tests = [
     assert.ok(groups['Logical English'].includes('socrates-en-le'));
     assert.ok(groups['Logisch Nederlands'].includes('socrates-nl-le'));
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
+    assert.ok(groups['Logic Markdown'].includes('discount-md'));
     assert.ok(groups.Datalog.includes('routes-dl'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
@@ -491,6 +493,19 @@ export const tests = [
     await p.run();
     assert.match(await p.status(), /^Contradiction · exit 65/);
     assert.equal(await p.output(), '');
+  }],
+
+  ['Logic Markdown shows the discount table and explains a checked answer', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=discount-md`);
+    await p.run();
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/discount-md.md', import.meta.url), 'utf8'));
+    await p.select('mode', '--explain');
+    await p.run();
+    assert.ok((await p.output()).includes('discount(Alice) follows from passenger(Alice, 16, true)'));
+    await p.select('mode', '--prove-and-check');
+    await p.run();
+    assert.match(await p.output(), /verdict\('checked'\)/);
   }],
 
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
@@ -1215,7 +1230,7 @@ query(or(q(X), r(X)))`));
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../DL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../DL-SPEC', '../MD-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Paper').getAttribute('href')"), '../PAPER');
 
@@ -1277,6 +1292,11 @@ query(or(q(X), r(X)))`));
     await ready(dlCount);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Datalog');
     await runSample('recursive paths', dlCount);
+    await p.follow('#md-suite', new URL('conformance?suite=md', base).href);
+    const mdCount = loadMdCases().length;
+    await ready(mdCount);
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Markdown');
+    await runSample('presence and absence', mdCount);
     // The JSON-LD cases are part of the Logic Script suite, which an older link to them opens.
     await p.follow('#ls-suite', new URL('conformance', base).href);
     await ready(count);

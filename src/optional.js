@@ -14,6 +14,7 @@ const PARTS = {
   odrl: () => import('./odrl.js'),
   owl2rl: () => import('./owl2rl.js'),
   dl: () => import('./dl.js'),
+  md: () => import('./md.js'),
   pl: () => import('./pl.js'),
   rdfLogic: () => import('./rdf-logic.js'),
   sparql: () => import('./sparql.js'),
@@ -28,6 +29,7 @@ const NEEDS = {
   jsonld: ['credentials'],
   le: ['le', 'leAnswers', 'leModel'],
   dl: ['dl'],
+  md: ['md'],
   pl: ['pl'],
   srl: ['srl'],
 };

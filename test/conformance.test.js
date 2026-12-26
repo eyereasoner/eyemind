@@ -6,6 +6,7 @@ import { executeMemory } from '../ls-conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
 import { HERE as DL_HERE, loadCases as loadDlCases, readManifest as readDlManifest } from '../dl-conformance/run.js';
+import { HERE as MD_HERE, loadCases as loadMdCases, readManifest as readMdManifest } from '../md-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
@@ -13,6 +14,7 @@ const suites = [
   [LE_HERE, readLeManifest, loadLeCases],
   [PL_HERE, readPlManifest, loadPlCases],
   [DL_HERE, readDlManifest, loadDlCases],
+  [MD_HERE, readMdManifest, loadMdCases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -66,6 +68,12 @@ export const tests = {
     const cases = loadDlCases();
     assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('DL-SPEC.md', 2, 6).map((id) => `DL-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.dl')), item.name);
+  },
+
+  'the Logic Markdown suite covers each behavioral section with .md programs'() {
+    const cases = loadMdCases();
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 6).map((id) => `MD-SPEC.${id}`).sort());
+    for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.md')), item.name);
   },
 
   'every documented arithmetic function has a successful evaluation case'() {

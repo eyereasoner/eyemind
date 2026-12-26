@@ -1,0 +1,27 @@
+[
+  {
+    "file": "02-documents.js",
+    "spec": "MD-SPEC.2",
+    "topic": "Documents"
+  },
+  {
+    "file": "03-facts.js",
+    "spec": "MD-SPEC.3",
+    "topic": "Facts"
+  },
+  {
+    "file": "04-rules.js",
+    "spec": "MD-SPEC.4",
+    "topic": "Rules"
+  },
+  {
+    "file": "05-answers.js",
+    "spec": "MD-SPEC.5",
+    "topic": "Answers"
+  },
+  {
+    "file": "06-expectations.js",
+    "spec": "MD-SPEC.6",
+    "topic": "Expectations"
+  }
+]

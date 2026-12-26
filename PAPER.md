@@ -287,6 +287,21 @@ explanations come back in the language of the rules.
 field. eyemind reads a subset of it without the features that change facts
 or depend on side effects.
 
+**Logic Markdown** puts a policy and its tests on the same page. In the
+[travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),
+a table lists passengers, their ages and whether they hold a valid ticket.
+The heading `discount(?person)` appears twice. One list of conditions
+covers passengers under 18, the other those aged 65 or over. Both lists
+require a valid ticket.
+
+Alice is 16 and David is 15. Only Alice has a valid ticket. A reviewer
+checks the box beside `discount(Alice)` and leaves the box beside
+`discount(David)` empty. Those marks test the policy. If someone replaces
+`true` with `?ticket` in the younger passengers' rule, any ticket status
+will do. David qualifies and the second test fails. The proof must account for the complete list
+of answers and establish that every box agrees with it. An empty box
+expresses absence from the result for these data.
+
 **Datalog** lets a reader work with tables. A rule can extend a route
 one stop at a time until every reachable stop is known. A second rule
 can then ask which stops have no onward connection. The proof covers

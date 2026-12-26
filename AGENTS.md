@@ -17,6 +17,7 @@ LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
+Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -95,9 +96,10 @@ instead.
     checks to ordinary LE. `le-decimal.js`: LE decimals, on the coefficient
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
+  - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
-    compiled statements for Datalog, Prolog and Logical English.
+    compiled statements for Datalog, Prolog, Logic Markdown and Logical English.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `pl-reader.js` reads its text. `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
@@ -208,6 +210,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
+  Logic Markdown uses `name-md.md` for programs and answers and `name-md.jsonld` for proofs and checks.
   Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it
@@ -248,10 +251,11 @@ instead.
   and manifest. It uses the same case format and browser worker. The
   table-driven cases come from `tools/le-conformance-cases.js`, which writes
   them at the end of each chapter's file, after the hand-written cases.
+- `md-conformance/`: Logic Markdown cases from MD-SPEC.md, also at `?suite=md`.
 - `dl-conformance/`: Datalog cases from DL-SPEC.md, also at `?suite=dl`.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
+- `test/`: `run.js` runs every `*.test.js` module, all five conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,
@@ -320,7 +324,7 @@ instead.
   the rest of the guidance lives in `BOOK.md`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
-- `PAPER.md`: a white paper on eyemind, mostly prose and under 15 pages,
+- `PAPER.md`: a white paper on eyemind, mostly prose,
   with a title box like the book's. A release updates it as it does the book: `tools/version.js`
   syncs its version, and a change that makes its text wrong updates the text with it.
 - `BOOK.md`: *The Art of eyemind*, an illustrated book
@@ -437,7 +441,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 ## Other formats
 
 RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logic Script, Logical English in its ten languages,
-Prolog and Datalog are inputs of the command line, compiled to ordinary LS programs.
+Prolog, Logic Markdown and Datalog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the book,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state

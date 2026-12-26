@@ -1,5 +1,5 @@
 // The inputs of a run in other formats than Logic Script, and its output as
-// RDF, N3, Logical English, Datalog or Prolog.
+// RDF, N3, Logical English, Datalog, Logic Markdown or Prolog.
 //
 // A file's extension says what it holds:
 //
@@ -21,6 +21,7 @@
 //   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English in its declared language, compiled to LS
 //   .dl                      Datalog, compiled to LS
+//   .md                      Logic Markdown, compiled to LS
 //   .pl                      Prolog, compiled to LS
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
@@ -45,7 +46,7 @@ import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', 'dl', ...RESULT_FORMATS];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', 'dl', 'md', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
 // A compact program has a Program type. An expanded program can be one
@@ -73,7 +74,7 @@ function notAProgram(name) {
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl', dl: 'dl' }[extensionOf(name)] ?? null;
+  return { n3: 'n3', srl: 'srl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl', dl: 'dl', md: 'md' }[extensionOf(name)] ?? null;
 }
 
 export function rdfMessageFormat(name) {
@@ -257,6 +258,13 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     });
     return { quads, prefixes };
   };
+  if (kinds.includes('md')) {
+    if (kinds.some((kind) => kind !== 'md') || odrl || profiles.length || messages || shaclIn || shaclOut) {
+      throw new EyemindError('Logic Markdown takes only .md files, without RDF profiles or message streaming');
+    }
+    if (goals.length) throw new EyemindError('Logic Markdown uses ## Questions and ## Expectations, which --goal would replace');
+    return optional.md.compileMd(inputs);
+  }
   if (kinds.includes('dl')) {
     if (kinds.some((kind) => kind !== 'dl') || odrl || profiles.length || messages || shaclIn || shaclOut) {
       throw new EyemindError('Datalog takes only .dl files, without RDF profiles or message streaming');
@@ -498,10 +506,10 @@ function importResolver(io) {
   };
 }
 
-// Default output: native answers for LE, Prolog, Datalog and N3, Turtle for SRL and the RDF logic
+// Default output: native answers for LE, Prolog, Datalog, Logic Markdown and N3, Turtle for SRL and the RDF logic
 // extensions, JSON-LD for LS_JSONLD, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', dl: 'dl', n3: 'n3', srl: 'turtle', 'ls-jsonld': 'json-ld', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', dl: 'dl', md: 'md', n3: 'n3', srl: 'turtle', 'ls-jsonld': 'json-ld', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
 
 export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 'trig', blankNodePrefix = '' } = {}) {
   const populated = new Set(quads.map((quad) => write(quad[3])));
@@ -520,6 +528,10 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
   if (format === 'le') {
     if (loaded.kind !== 'le') throw new EyemindError('--to le writes the answers of a Logical English run');
     return optional.leAnswers.writeLe(result, loaded);
+  }
+  if (format === 'md') {
+    if (loaded.kind !== 'md') throw new EyemindError('--to md writes the answers of a Logic Markdown run');
+    return optional.md.writeMd(result, loaded);
   }
   if (format === 'dl') {
     if (loaded.kind !== 'dl') throw new EyemindError('--to dl writes the answers of a Datalog run');
