@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 134,
+  "answers": [
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#paint_test')])",
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#coating_test')])",
+    "result(iri('https://example.org/beetle#truck'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#inspect'))",
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#inspect'))",
+    "result(iri('https://example.org/beetle#van'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#inspect'))"
+  ],
+  "halted": false,
+  "failures": []
+}

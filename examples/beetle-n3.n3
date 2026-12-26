@@ -1,0 +1,14 @@
+# A car is green or blue, and proof by cases shows that the beetle is beautiful.
+# See https://en.wikipedia.org/wiki/Disjunction_elimination
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle a :Car .
+{ ?car a :Car } => { ?car :either (:green :blue) } .
+
+:beetle :leads (:green :beautiful) .
+:beetle :leads (:blue :beautiful) .
+
+{ :beetle :holds :beautiful } log:query { :beetle :holds :beautiful } .

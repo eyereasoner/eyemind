@@ -80,6 +80,105 @@
     ]
   },
   {
+    "name": "beetle-general-n3",
+    "description": "Both colours guarantee beauty and visibility through different chains of properties",
+    "files": [
+      "beetle-general-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-propagation-n3",
+    "description": "A colour choice implies a new choice between two finishes without settling either one",
+    "files": [
+      "beetle-propagation-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-resolution-n3",
+    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice",
+    "files": [
+      "beetle-resolution-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-cycle-n3",
+    "description": "A loop passes on a guarantee while an unrelated loop establishes no property",
+    "files": [
+      "beetle-cycle-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-interaction-n3",
+    "description": "Two alternatives share green, so the car must be green or eligible for an inspection",
+    "files": [
+      "beetle-interaction-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-limit-n3",
+    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion",
+    "files": [
+      "beetle-limit-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-covered-n3",
+    "description": "Each colour guarantees inspection across both finishes, resolving the original open question",
+    "files": [
+      "beetle-covered-n3.n3",
+      "shared/binary-cases.n3",
+      "shared/covered-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-conditional-n3",
+    "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
+    "files": [
+      "beetle-conditional-n3.n3",
+      "shared/binary-cases.n3",
+      "shared/covered-cases.n3",
+      "shared/joint-effects.n3"
+    ]
+  },
+  {
+    "name": "beetle-independent-n3",
+    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car",
+    "files": [
+      "beetle-independent-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle-n3",
+    "description": "A car is green or blue, and proof by cases shows that the beetle is beautiful",
+    "files": [
+      "beetle-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle6-n3",
+    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice",
+    "files": [
+      "beetle6-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
+    "name": "beetle12-n3",
+    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful",
+    "files": [
+      "beetle12-n3.n3",
+      "shared/binary-cases.n3"
+    ]
+  },
+  {
     "name": "trusted-reports",
     "description": "A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher",
     "files": ["trusted-reports.jsonld", "data/trusted-reports.jsonld"]

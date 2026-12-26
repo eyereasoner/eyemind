@@ -1,0 +1,22 @@
+# Extend binary-cases.n3 with proof by cases under a common premise. If either
+# branch combined with A gives D, record the implication from A to D without
+# asserting A. The alternatives may themselves depend on A.
+
+@prefix : <https://example.org/beetle#> .
+
+# The premises of a conjunction can be given in either order.
+{ ?S :joint (?A ?B ?D) } => { ?S :joint (?B ?A ?D) } .
+
+# B or C is known. Whichever holds, A suffices for D.
+{
+  ?S :joint (?A ?B ?D) .
+  ?S :either (?B ?C) .
+  ?S :joint (?A ?C ?D) .
+} => { ?S :leads (?A ?D) } .
+
+# Even when B or C follows only from A, both branches still establish A implies D.
+{
+  ?S :fork (?A ?B ?C) .
+  ?S :joint (?A ?B ?D) .
+  ?S :joint (?A ?C ?D) .
+} => { ?S :leads (?A ?D) } .

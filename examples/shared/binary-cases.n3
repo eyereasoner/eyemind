@@ -1,0 +1,51 @@
+# Reason about alternatives for each subject separately. Keep single literals and
+# inclusive pairs. A negative literal is (:denied :p). Resolve complementary
+# literals as in Robinson (1965). The fork and joint rules cover selected
+# interactions. Some classical consequences remain open.
+
+@prefix : <https://example.org/beetle#> .
+
+# P implies Q means (:denied :P) or :Q.
+{ ?S :leads (?P ?Q) } => { ?S :either ((:denied ?P) ?Q) } .
+
+# Keep both orientations so the following rules need only one.
+{ ?S :either (?A ?B) } => { ?S :either (?B ?A) } .
+
+# Two identical alternatives establish the literal.
+{ ?S :either (?A ?A) } => { ?S :holds ?A } .
+
+# Resolve the opposite occurrences of P. Neither side has to be chosen.
+{ ?S :either (?P ?A) . ?S :either ((:denied ?P) ?B) } => { ?S :either (?A ?B) } .
+
+# A known literal eliminates its opposite.
+{ ?S :holds ?P . ?S :either ((:denied ?P) ?A) } => { ?S :holds ?A } .
+
+{ ?S :holds (:denied ?P) . ?S :either (?P ?A) } => { ?S :holds ?A } .
+
+# Report a conflict locally. It supplies no arbitrary conclusions.
+{ ?S :holds ?P . ?S :holds (:denied ?P) } => { ?S :conflict ?P } .
+
+# If A holds, its fork supplies B or C.
+{ ?S :fork (?A ?B ?C) . ?S :holds ?A } => { ?S :either (?B ?C) } .
+
+# If both arms imply R, the property at the fork also implies R.
+{
+  ?S :fork (?A ?B ?C) .
+  ?S :either ((:denied ?B) ?R) .
+  ?S :either ((:denied ?C) ?R) .
+} => { ?S :either ((:denied ?A) ?R) } .
+
+# B and C together suffice for D.
+{ ?S :joint (?B ?C ?D) . ?S :holds ?B . ?S :holds ?C } => { ?S :holds ?D } .
+
+# If A fails, the two pairs supply both B and C. Hence A or D.
+{
+  ?S :joint (?B ?C ?D) .
+  ?S :either (?A ?B) .
+  ?S :either (?A ?C) .
+} => { ?S :either (?A ?D) } .
+
+# One premise may already be established.
+{ ?S :joint (?B ?C ?D) . ?S :holds ?B . ?S :either (?A ?C) } => { ?S :either (?A ?D) } .
+
+{ ?S :joint (?B ?C ?D) . ?S :either (?A ?B) . ?S :holds ?C } => { ?S :either (?A ?D) } .

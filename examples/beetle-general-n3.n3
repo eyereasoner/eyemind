@@ -1,0 +1,15 @@
+# Both colours guarantee beauty and visibility through different chains of
+# properties.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :leads (:green :nice) .
+:beetle :leads (:nice :beautiful) .
+:beetle :leads (:blue :beautiful) .
+:beetle :leads (:green :visible) .
+:beetle :leads (:blue :visible) .
+
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

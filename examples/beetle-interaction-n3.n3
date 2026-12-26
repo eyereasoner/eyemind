@@ -1,0 +1,13 @@
+# Two alternatives share green, so the car must be green or eligible for an
+# inspection.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :either (:green :striped) .
+:beetle :joint (:blue :striped :inspect) .
+
+{ :beetle :either (:green :inspect) } log:query { :beetle :either (:green :inspect) } .
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

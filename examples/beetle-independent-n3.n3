@@ -1,0 +1,19 @@
+# Each of 256 cars needs inspection regardless of its colour, with a separate pair
+# per car.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+
+:fleet :car 1 .
+{ :fleet :car ?i . ?i math:lessThan 256 . (?i 1) math:sum ?j } => { :fleet :car ?j } .
+
+# Keep the vehicle number in every premise and conclusion.
+{ :fleet :car ?i } => {
+  (:car ?i) :either (:green :blue) .
+  (:car ?i) :leads (:green :inspect) .
+  (:car ?i) :leads (:blue :inspect) .
+} .
+
+{ ?car :holds ?p } log:query { ?car :holds ?p } .

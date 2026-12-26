@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 5,
+  "answers": [
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#unresolved'), iri('https://example.org/beetle#inspect'))"
+  ],
+  "halted": false,
+  "failures": []
+}

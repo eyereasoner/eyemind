@@ -1,0 +1,15 @@
+# A loop passes on a guarantee while an unrelated loop establishes no property.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :leads (:green :bright) .
+:beetle :leads (:bright :green) .
+:beetle :leads (:bright :visible) .
+:beetle :leads (:blue :visible) .
+:beetle :leads (:large :heavy) .
+:beetle :leads (:heavy :large) .
+
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

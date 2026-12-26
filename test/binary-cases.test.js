@@ -51,7 +51,49 @@ function models(input) {
   return result;
 }
 
+// Compare the saved answers independently of proof layout and answer order.
+// The example corpus also reproduces each output and rechecks its proof.
+function n3Answer(answer) {
+  const term = readTerm(answer);
+  const claim = term.name === 'ls_result' ? term.args[0] : term;
+  const [subject, ...properties] = claim.args;
+  const car = typeof subject === 'bigint' ? `(:car ${subject})` : ':' + subject;
+  const values = properties.map((p) => p.name === 'denied' ? `(:denied :${p.args[0]})` : ':' + p);
+  const object = values.length === 1 ? values[0] : '(' + values.join(' ') + ')';
+  return `${car} :${claim.name} ${object} .`;
+}
+
 export const tests = {
+  'all Beetle N3 answers match their Logic Script or Logical English counterparts'() {
+    const originals = JSON.parse(read('manifest.json')).filter(({ name, translation_of }) =>
+      name.startsWith('beetle') && !translation_of && !name.endsWith('-n3'));
+    for (const { name } of originals) {
+      const stem = name.replace(/-en-le$/, '');
+      const actual = read(`output/${stem}-n3.n3`).trim().split('\n');
+      assert.equal(actual.shift(), '@prefix : <https://example.org/beetle#> .');
+      assert.equal(actual.shift(), '');
+      const expected = name.endsWith('-en-le')
+        ? read(`output/${stem}-en.le`).split('\n').filter((s) => s.startsWith('beetle ')).map((s) =>
+          s === 'beetle is nice.' ? ':beetle :nice true .' : ':beetle :holds :' + s.split(' ').at(-1).slice(0, -1) + ' .')
+        : JSON.parse(read(`check/${name}.jsonld`)).answers.map(n3Answer);
+      assert.deepEqual(actual.sort(), expected.sort(), name);
+    }
+  },
+
+  'the nested N3 proof loses its guarantee if any terminal link is missing'() {
+    const source = read('beetle12-n3.n3');
+    const compileN3 = (text) => loadInputs([[text, 'beetle12-n3.n3'], [read('shared/binary-cases.n3'), 'binary-cases.n3']]).program;
+    const complete = run(compileN3(source), { proof: true });
+    assert.equal(complete.answers.length, 1);
+    const links = source.match(/^:beetle :leads .*$/gm);
+    assert.equal(links.length, 9);
+    for (const link of links) {
+      const reduced = compileN3(source.replace(link, ''));
+      assert.deepEqual(run(reduced).answers, []);
+      assert.equal(checkProof(reduced, complete.proof).valid, false);
+    }
+  },
+
   'binary cases establish only consequences true in every model of small theories'() {
     const { pick } = random(731);
     const atom = () => pick(['a', 'b', 'c', 'd']);

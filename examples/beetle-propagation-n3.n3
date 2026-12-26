@@ -1,0 +1,13 @@
+# A colour choice implies a new choice between two finishes without settling
+# either one.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :leads (:green :matte) .
+:beetle :leads (:blue :glossy) .
+
+{ :beetle :either (:matte :glossy) } log:query { :beetle :either (:matte :glossy) } .
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

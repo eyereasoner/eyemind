@@ -182,6 +182,8 @@ instead.
   in Logic Script load `shared/binary-cases.jsonld` after their own program.
   The covered and conditional examples add `shared/covered-cases.jsonld`.
   The conditional example also uses `shared/joint-effects.jsonld` for the van and truck.
+  The twelve Beetle N3 programs use the corresponding companions in
+  `shared/` with the `.n3` extension.
   RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named

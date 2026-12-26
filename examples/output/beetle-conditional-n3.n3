@@ -1,0 +1,7 @@
+@prefix : <https://example.org/beetle#> .
+
+:beetle :leads (:green :paint_test) .
+:beetle :leads (:blue :coating_test) .
+:truck :holds :inspect .
+:beetle :holds :inspect .
+:van :holds :inspect .

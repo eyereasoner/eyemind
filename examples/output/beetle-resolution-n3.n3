@@ -1,0 +1,7 @@
+@prefix : <https://example.org/beetle#> .
+
+:beetle :holds (:denied :beautiful) .
+:beetle :holds (:denied :blue) .
+:beetle :holds (:denied :pretty) .
+:beetle :holds :green .
+:beetle :holds :nice .

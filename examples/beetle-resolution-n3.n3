@@ -1,0 +1,13 @@
+# An explicit exclusion eliminates blue and then pretty, leaving green and nice.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :fork (:green :nice :pretty) .
+:beetle :leads (:blue :beautiful) .
+:beetle :leads (:pretty :beautiful) .
+:beetle :holds (:denied :beautiful) .
+
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

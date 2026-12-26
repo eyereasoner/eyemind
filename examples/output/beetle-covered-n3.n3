@@ -1,0 +1,3 @@
+@prefix : <https://example.org/beetle#> .
+
+:beetle :holds :inspect .

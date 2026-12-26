@@ -1,0 +1,19 @@
+# Two independent choices cover all four routes to inspection but binary
+# propagation misses the conclusion.
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle :either (:green :blue) .
+:beetle :either (:matte :glossy) .
+:beetle :joint (:green :matte :inspect) .
+:beetle :joint (:green :glossy :inspect) .
+:beetle :joint (:blue :matte :inspect) .
+:beetle :joint (:blue :glossy :inspect) .
+
+{
+  [] log:notIncludes { :beetle :holds :inspect } .
+  [] log:notIncludes { :beetle :holds (:denied :inspect) } .
+} log:query { :beetle :unresolved :inspect } .
+{ :beetle :holds ?P } log:query { :beetle :holds ?P } .

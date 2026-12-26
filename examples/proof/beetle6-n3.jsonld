@@ -1,0 +1,755 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#nice'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    },
+    {
+      "@type": "Claim",
+      "term": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#green')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "n3_log_rawType(iri('https://example.org/beetle#green'), iri('http://www.w3.org/2000/10/swap/log#Other'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#green')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#green')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "iri('https://example.org/beetle#beetle')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/beetle#Car'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/beetle#Car'))",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#green')])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#green')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#blue')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#green')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#green')])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#green')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#blue')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#blue')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#blue')])",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "iri('https://example.org/beetle#beetle')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/beetle#Car'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#blue')"
+        },
+        {
+          "variable": "Q",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#nice'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "by": "clause(7)",
+      "bindings": [],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#pretty')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#nice')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        },
+        {
+          "variable": "A",
+          "value": "[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#pretty')"
+        },
+        {
+          "variable": "Q",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#nice')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#pretty')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#green')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#nice')"
+        },
+        {
+          "variable": "C",
+          "value": "iri('https://example.org/beetle#pretty')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#fork'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#fork'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#nice')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))",
+        "n3_log_rawType(iri('https://example.org/beetle#nice'), iri('http://www.w3.org/2000/10/swap/log#Other'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')])",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        },
+        {
+          "variable": "A",
+          "value": "[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#beautiful')])",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "P",
+          "value": "iri('https://example.org/beetle#pretty')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#nice')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#nice')])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "S",
+          "value": "iri('https://example.org/beetle#beetle')"
+        },
+        {
+          "variable": "A",
+          "value": "iri('https://example.org/beetle#nice')"
+        },
+        {
+          "variable": "B",
+          "value": "iri('https://example.org/beetle#beautiful')"
+        }
+      ],
+      "uses": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "result(A, B, C)",
+      "facts": [
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#nice'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#nice')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "result(A, B, C)",
+      "answers": [
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#nice'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+        "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), D)",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_rawType([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')], iri('http://www.w3.org/2000/10/swap/log#Other'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')], E)",
+      "answers": [
+        "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')], 'http://www.w3.org/1999/02/22-rdf-syntax-ns#List')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_rawType([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('http://www.w3.org/2000/10/swap/log#Other'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], F)",
+      "answers": [
+        "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], 'http://www.w3.org/1999/02/22-rdf-syntax-ns#List')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_rawType([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('http://www.w3.org/2000/10/swap/log#Other'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], G)",
+      "answers": [
+        "n3_raw_type([iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], 'http://www.w3.org/1999/02/22-rdf-syntax-ns#List')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_rawType(iri('https://example.org/beetle#green'), iri('http://www.w3.org/2000/10/swap/log#Other'))",
+      "answers": [
+        "n3_log_rawType(iri('https://example.org/beetle#green'), iri('http://www.w3.org/2000/10/swap/log#Other'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_raw_type(iri('https://example.org/beetle#green'), H)",
+      "answers": [
+        "n3_raw_type(iri('https://example.org/beetle#green'), 'http://www.w3.org/2000/10/swap/log#Other')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_log_rawType(iri('https://example.org/beetle#nice'), iri('http://www.w3.org/2000/10/swap/log#Other'))",
+      "answers": [
+        "n3_log_rawType(iri('https://example.org/beetle#nice'), iri('http://www.w3.org/2000/10/swap/log#Other'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_raw_type(iri('https://example.org/beetle#nice'), I)",
+      "answers": [
+        "n3_raw_type(iri('https://example.org/beetle#nice'), 'http://www.w3.org/2000/10/swap/log#Other')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(J, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/beetle#Car'))",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/beetle#Car'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(K, iri('https://example.org/beetle#leads'), [L, M])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#leads'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(N, iri('https://example.org/beetle#either'), [O, P])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#nice')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Q, iri('https://example.org/beetle#either'), [R, R])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#green')], S])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]], S])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]], S])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], S])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')], S])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#nice')], S])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], S])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')], iri('https://example.org/beetle#beautiful')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(T, iri('https://example.org/beetle#holds'), U)",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [[iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')]], V])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(W, iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), X])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), Y])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#green')])",
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#beautiful'), iri('https://example.org/beetle#nice')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), Y])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#blue'), iri('https://example.org/beetle#green')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), Y])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#either'), [iri('https://example.org/beetle#pretty'), iri('https://example.org/beetle#nice')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#beautiful')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#blue')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#pretty')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#green')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), [iri('https://example.org/beetle#denied'), iri('https://example.org/beetle#nice')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(Z, iri('https://example.org/beetle#fork'), [A1, B1, C1])",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#fork'), [iri('https://example.org/beetle#green'), iri('https://example.org/beetle#nice'), iri('https://example.org/beetle#pretty')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+      "answers": [
+        "rdf(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(D1, iri('https://example.org/beetle#joint'), [E1, F1, G1])",
+      "answers": []
+    }
+  ]
+}

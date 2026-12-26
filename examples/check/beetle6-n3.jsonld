@@ -1,0 +1,15 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 3,
+  "steps": 24,
+  "answers": [
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#green'))",
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#nice'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+    "result(iri('https://example.org/beetle#beetle'), iri('https://example.org/beetle#holds'), iri('https://example.org/beetle#nice'))"
+  ],
+  "halted": false,
+  "failures": []
+}

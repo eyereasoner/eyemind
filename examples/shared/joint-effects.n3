@@ -1,0 +1,21 @@
+# Follow a joint condition to a chosen consequence D. The binary rules supply X
+# implies D, possibly through several links. Two results can also establish D
+# together when they follow from the same premises.
+
+@prefix : <https://example.org/beetle#> .
+
+# One result implies the target.
+{
+  ?S :case_target ?D .
+  ?S :either ((:denied ?X) ?D) .
+  ?S :joint (?A ?B ?X) .
+} => { ?S :joint (?A ?B ?D) } .
+
+# If A and B give both X and Y, any target requiring X and Y together follows
+# under A and B.
+{
+  ?S :case_target ?D .
+  ?S :joint (?X ?Y ?D) .
+  ?S :joint (?A ?B ?X) .
+  ?S :joint (?A ?B ?Y) .
+} => { ?S :joint (?A ?B ?D) } .

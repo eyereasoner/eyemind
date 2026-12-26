@@ -2101,6 +2101,16 @@ pass a guarantee up a tree of eight cases. Remove the beauty of a single
 leaf, and the rules can no longer conclude that the Beetle is beautiful,
 because one case is left open.
 
+All twelve Beetle problems also run in Notation3. Start with
+[one choice](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3),
+[explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-n3)
+or [nested choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-n3).
+In `:beetle :either (:green :blue) .` the list keeps both colours
+together. The meaning of `:either` comes from the
+[shared N3 rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.n3).
+They use `(:denied :blue)` for an explicit denial. A query written
+with `log:query` selects which triples to report.
+
 #### One set of rules for many questions
 
 What changes if we ask about visibility as well as beauty? The original
@@ -2248,6 +2258,14 @@ with a density check implies inspection. Asking the rules to follow
 only inspection leaves this case open. Naming the review as a second
 target lets the same rule work twice. Each extra target has the same
 bound on new joint conditions.
+
+Try the [three vehicles in N3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-n3).
+The last file supplies the two rules that follow a target. Omit it
+and only the Beetle keeps its inspection guarantee.
+
+```sh
+node bin/eyemind.js --prove-and-check examples/beetle-conditional-n3.n3 examples/shared/binary-cases.n3 examples/shared/covered-cases.n3 examples/shared/joint-effects.n3
+```
 
 ### 8.2 Probabilities without rounding
 

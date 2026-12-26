@@ -530,12 +530,14 @@ export const tests = [
     assert.match(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), /^\/\//);
   }],
 
-  ['the Beetle examples load their shared Logic Script rules in the browser', async (page, base) => {
+  ['the Beetle examples load their shared Logic Script and N3 rules in the browser', async (page, base) => {
     const p = driver(page);
-    for (const name of ['beetle-interaction', 'beetle-limit', 'beetle-covered', 'beetle-conditional']) {
+    for (const name of ['beetle-interaction', 'beetle-limit', 'beetle-covered', 'beetle-conditional',
+      'beetle12-n3', 'beetle-limit-n3', 'beetle-covered-n3', 'beetle-conditional-n3']) {
       const entry = manifest.find((example) => example.name === name);
       await p.open(`${base}#example=${name}`);
-      assert.match(await page.evaluate("document.getElementById('input-source').textContent"), /shared\/binary-cases\.jsonld/);
+      const source = await page.evaluate("document.getElementById('input-source').textContent");
+      for (const file of entry.files.slice(1)) assert.ok(source.includes(file), file);
       await p.run();
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
       await p.select('mode', '--prove-and-check');

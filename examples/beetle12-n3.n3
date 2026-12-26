@@ -1,0 +1,30 @@
+# Recursive proof by cases covers blue and all eight leaves of the green branch to
+# show that the beetle is beautiful.
+# See https://en.wikipedia.org/wiki/Disjunction_elimination
+# Run with shared/binary-cases.n3.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle a :Car .
+{ ?car a :Car } => { ?car :either (:green :blue) } .
+
+:beetle :fork (:green :nice :pretty) .
+:beetle :fork (:pretty :pretty1 :pretty2) .
+:beetle :fork (:nice :nice1 :nice2) .
+:beetle :fork (:pretty1 :pretty11 :pretty12) .
+:beetle :fork (:pretty2 :pretty21 :pretty22) .
+:beetle :fork (:nice1 :nice11 :nice12) .
+:beetle :fork (:nice2 :nice21 :nice22) .
+
+:beetle :leads (:pretty11 :beautiful) .
+:beetle :leads (:pretty12 :beautiful) .
+:beetle :leads (:pretty21 :beautiful) .
+:beetle :leads (:pretty22 :beautiful) .
+:beetle :leads (:nice11 :beautiful) .
+:beetle :leads (:nice12 :beautiful) .
+:beetle :leads (:nice21 :beautiful) .
+:beetle :leads (:nice22 :beautiful) .
+:beetle :leads (:blue :beautiful) .
+
+{ :beetle :holds :beautiful } log:query { :beetle :holds :beautiful } .
