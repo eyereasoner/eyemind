@@ -2090,8 +2090,8 @@ deals in facts it is less obvious, because "green or blue" is neither
 the fact that the Beetle is green nor the fact that it is blue.
 
 One could draw up every possible world and see what holds in all of them.
-With one car that makes two worlds, but with twenty cars more than a
-million. The
+Even if we give each car exactly one colour, twenty independent cars
+already allow more than a million combinations. The
 [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 examples do something simpler. They keep both alternatives together in one
 sentence, as a single fact about two colours, and a rule says that whatever
@@ -2138,6 +2138,7 @@ the calls in the JSON-LD files.
 | `fork(S, P, Q, R)` | P implies Q or R. |
 | `joint(S, P, Q, R)` | P and Q together imply R. |
 | `conflict(S, P)` | Both P and its denial were established. |
+| `case_target(S, D)` | Follow joint conditions to D for this subject. |
 
 A conflict is reported when queried. It does not make every property
 follow. Failure to find P supplies no denial either. The
@@ -2145,14 +2146,53 @@ follow. Failure to find P supplies no denial either. The
 example starts with a denial of beauty. Without it the car's colour
 remains open.
 
-One move does much of the work. If we have green or blue, and green
-implies matte, then we have matte or blue. The implication gives us
-*not green or matte*. We can cancel the opposite occurrences of green
-and keep the other two possibilities. This is the resolution rule
-described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/).
+#### Inside the proof of beauty
+
+There are two kinds of rule at work here. The statement
+`:beetle :leads (:green :beautiful) .` expresses a rule about the car.
+To eyemind it is an ordinary fact. A second rule can therefore ask
+what green leads to, just as it could ask who owns the car. That is
+how we build a small reasoning system inside the reasoner.
+
+Open the [N3 program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-n3.n3)
+beside its [saved proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-n3.jsonld).
+The program supplies the two links to beauty. The following three
+rules come from its companion file. Read `?S` as the subject and
+`?P` as the property we are about to eliminate.
+
+```n3
+{ ?S :leads (?P ?Q) } => { ?S :either ((:denied ?P) ?Q) } .
+{ ?S :either (?P ?A) . ?S :either ((:denied ?P) ?B) } => { ?S :either (?A ?B) } .
+{ ?S :either (?A ?A) } => { ?S :holds ?A } .
+```
+
+The first rule rewrites an implication as a choice. If green implies
+beautiful, either the car is not green or it is beautiful. The second
+rule uses the same `?P` twice, once on its own and once inside a denial.
+Start with green or blue. Put green in place of `?P`, blue in place
+of `?A` and beautiful in place of `?B`. That leaves blue or beautiful.
+The same rule can now eliminate blue. Here are the steps along that
+path, written as triples with the program's prefix.
+
+```n3
+:beetle :either (:green :blue) .
+:beetle :either (:blue :beautiful) .
+:beetle :either (:beautiful :beautiful) .
+:beetle :holds :beautiful .
+```
+
+The repeated word in the third line is the point. The last rule
+matches only when the two positions agree. In the proof, look for
+the step with `clause(8)`. Its `bindings` give the Beetle and beauty,
+and the `uses` field points back to the repeated pair. The checker replays
+that step against the compiled rule. It needs no special instruction
+for what counts as a valid argument about colours.
+
+The move that cancels opposite occurrences of a property is called
+[*resolution*](https://plato.stanford.edu/entries/reasoning-automated/).
 The [two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
-example repeats the move and returns matte or glossy. When both sides
-of a pair become the same, that literal holds on its own.
+example repeats the move and returns matte or glossy. Those two
+positions differ, so the pair survives as the answer.
 
 A fork passes a guarantee back to its starting property when both
 arms imply it. A [loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
@@ -2164,12 +2204,25 @@ those two together imply D, we obtain A or D.
 #### What the bound buys and what it costs
 
 With n properties per subject there are at most 2n different literals
-and (2n)² ordered pairs of them. The shared rules add only such pairs,
-single literals and conflict reports. They can reuse those facts any
-number of times. This count bounds the different conclusions, not the
-number of ways to derive them. In the [fleet](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent),
-each of 256 cars has its own pair. The report records 256 inspection
-claims and 3,840 steps. No rule combines colours from different cars.
+and (2n)² ordered pairs of them. The binary rules add only such pairs,
+single literals and conflict reports. Once a pair is known, deriving
+it again adds nothing to the store. Many different paths can still
+lead to that pair, and matching the premises takes work.
+
+In the fleet, each of 256 cars has its own pair. The same `?S` occurs
+on both sides of the resolution step, so car 7 cannot supply half an
+argument about car 8. We can count the steps in the two saved proofs.
+
+| Fleet program | Inspection claims | Steps per car | Total steps |
+| --- | ---: | ---: | ---: |
+| [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) | 256 | 15 | 3,840 |
+| [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-n3) | 256 | 16 | 4,096 |
+
+Why the extra step? The Logic Script query asks for the established
+fact directly. The compiled N3 query also records a `result` for each
+matching triple. The step count grows in proportion to the number of
+cars here because each car repeats the same independent argument.
+It measures neither elapsed time nor the size of the proof in bytes.
 
 Now suppose the Beetle is green or blue, and matte or glossy. Every
 combination of a colour and a finish requires inspection. Whichever
@@ -2185,11 +2238,20 @@ does not establish that its inference rules cover all classical reasoning.
 
 #### Recovering the missing conclusion
 
-Keep the same facts and questions. Add one more file to the command.
+Keep the facts and questions fixed. Run the following commands from
+a checkout. The first uses just the binary rules. The second adds
+the rules for covered cases.
 
 ```sh
+node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shared/binary-cases.jsonld
 node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shared/binary-cases.jsonld examples/shared/covered-cases.jsonld
 ```
+
+Both runs end with `verdict('checked')`. Look above the verdict.
+The first answer contains `unresolved('beetle', 'inspect')`. The
+second is `holds('beetle', 'inspect')`. Try checking either proof
+against the other program and the checker rejects it. A regression
+test makes that exchange in both directions.
 
 The [extra rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.jsonld)
 let us read the requirements one row at a time. Take green as the
@@ -2231,7 +2293,8 @@ The target selects which consequences to follow. It supplies no
 evidence for them. For one target the rules add at most one result
 per ordered pair of premises already present for that subject. With
 n properties that gives at most n² new joint conditions, without
-listing possible worlds. Matching the rules can take more work than counting those facts.
+listing possible worlds. Matching the rules can take more work than
+counting those facts.
 
 #### When two checks count together
 

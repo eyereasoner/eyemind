@@ -349,6 +349,40 @@ endorsing them. "The report claims that the bridge is safe" is then a fact
 about the report, and it does not make the bridge safe. This distinction is
 essential when information from many sources is combined.
 
+### A small reasoning system inside the reasoner
+
+Can a mechanic sign an inspection order before she knows the colour of
+the car? A Volkswagen Beetle is green or blue. In N3 we can keep that
+information in a single statement,
+`:beetle :either (:green :blue) .` The list holds the two possibilities.
+What gives the word `either` its meaning?
+
+The [shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.n3)
+treat a statement such as “green implies inspection” as a piece of data.
+They can use it to reason about the choice. If green requires
+inspection, the car must be blue or require inspection. If blue also
+requires inspection, both routes now lead to inspection. We can sign
+the order and leave the colour blank. In a [fleet of 256 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-n3)
+the rules repeat the argument for each car. They never have to assemble
+a possible colour scheme for the whole fleet.
+
+Now let the decision depend on the finish as well. The car is matte or
+glossy. Each of the four combinations requires inspection. The
+[first program](https://eyereasoner.github.io/eyemind/playground/#example=beetle-limit-n3)
+reports that the question is open. Its rules can follow a single colour
+to a consequence, but here each requirement mentions a finish too.
+The [second program](https://eyereasoner.github.io/eyemind/playground/#example=beetle-covered-n3)
+adds a way to reason under a condition. Suppose the car is green.
+Both finishes require inspection, so green alone suffices. Repeat for
+blue and the original rules finish the job.
+
+**Both answers pass the checker.** The first proof shows that the
+original rules establish neither inspection nor its denial. The second
+shows how the added rules establish inspection from the same facts.
+We can examine and improve the way the program reasons about choices
+while keeping the same proof checker. [Section 8.1 of the book](https://eyereasoner.github.io/eyemind/BOOK#81-either-way)
+walks through the proof.
+
 ### Questions: SPARQL
 
 SPARQL is to RDF what SQL is to databases [11]. A query describes a pattern,
