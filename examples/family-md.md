@@ -1,0 +1,42 @@
+<!-- A family records parent and child pairs. Two rules find Alice's descendants
+     across three generations and test a claim about the other branch. -->
+
+# Three generations
+
+Who descends from **Alice**? Follow each branch as far as the records go.
+
+## Facts
+
+### parent
+
+| Parent | Child |
+| --- | --- |
+| Alice | Ben |
+| Alice | Cleo |
+| Ben | Dana |
+| Dana | Eli |
+| Cleo | Finn |
+
+## Rules
+
+A parent is an ancestor. The second rule extends that relationship one generation at a time.
+
+### ancestor(?person, ?child)
+
+- parent(?person, ?child)
+
+### ancestor(?person, ?child)
+
+- ancestor(?person, ?middle)
+- parent(?middle, ?child)
+
+## Questions
+
+- ancestor(Alice, ?descendant)
+- ancestor(Ben, Finn)
+
+## Expectations
+
+- [x] ancestor(Alice, Eli)
+- [x] ancestor(Cleo, Finn)
+- [ ] ancestor(Ben, Finn)

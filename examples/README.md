@@ -203,6 +203,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 
 ## Puzzles, plans and routes
 
+- [A day of track repairs](https://eyereasoner.github.io/eyemind/examples/deck/routes-md) (Logic Markdown) — Trace a journey around a loop while avoiding a closed station
 - [Alternatives](https://eyereasoner.github.io/eyemind/examples/deck/alternatives) (Logic Script) — Alternative routes, disjunction and once
 - [Anagram groups](https://eyereasoner.github.io/eyemind/examples/deck/anagram-groups-pl) (Prolog) — Sorted letters as a key and setof group the words that are anagrams of one another
 - [Consumable resources](https://eyereasoner.github.io/eyemind/examples/deck/linear-logic-resources-pl) (Prolog) — A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation
@@ -328,6 +329,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [People with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) (RDF) — OWL 2 RL includes RDFS class and property rules to infer people's types and a broader contact relation
 - [Ranking managers with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) (SPARQL) — A SPARQL query counts the people under each manager through the reporting line and ranks the top three
 - [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL) — A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team
+- [Three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md) (Logic Markdown) — Trace Alice's descendants across two branches of a family
 - [Validate a directory](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl) (RDF) — SHACL reports a missing name and an underage directory entry with standard validation results
 
 ## Linked data and evidence
@@ -407,6 +409,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Stopping distances and available gaps](https://eyereasoner.github.io/eyemind/examples/deck/braking-distance-pl) (Prolog) — Reaction plus braking distance compared with the available gap in four road scenarios, with float arithmetic
 - [Superdense Coding](https://eyereasoner.github.io/eyemind/examples/deck/superdense-coding) (Logic Script) — Superdense coding in discrete quantum theory, with interference as odd path counts
 - [Teleportation](https://eyereasoner.github.io/eyemind/examples/deck/teleportation) (Logic Script) — Quantum teleportation in discrete quantum theory, checked for every state and outcome
+- [Two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md) (Logic Markdown) — Compare bird counts by species and garden across two days
 - [Weather readings in and out of Jelly](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt) (RDF) — Weather readings streamed as Jelly are normalized to SI units and placed in a SKOS hierarchy by rules that SHACL shapes specialize, and written back as Jelly
 
 ## Logical English in ten languages

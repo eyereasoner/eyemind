@@ -1,0 +1,192 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Orchard', 'Blue tit', 2, 5)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Courtyard', 'Robin', 1, 4)"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Orchard', 'Blue tit', 2, 5)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Orchard'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Blue tit'"
+        },
+        {
+          "variable": "V2",
+          "value": "2"
+        },
+        {
+          "variable": "V3",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Orchard'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Blue tit'"
+        },
+        {
+          "variable": "V2",
+          "value": "2"
+        },
+        {
+          "variable": "V3",
+          "value": "5"
+        }
+      ],
+      "uses": [
+        "struct('$md:sighting', 'Orchard', 'Blue tit', 'Saturday', 2)",
+        "struct('$md:sighting', 'Orchard', 'Blue tit', 'Sunday', 5)",
+        "is_int(5)",
+        "is_int(2)",
+        "gt(5, 2)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Courtyard', 'Robin', 1, 4)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Courtyard'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Robin'"
+        },
+        {
+          "variable": "V2",
+          "value": "1"
+        },
+        {
+          "variable": "V3",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Courtyard'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Robin'"
+        },
+        {
+          "variable": "V2",
+          "value": "1"
+        },
+        {
+          "variable": "V3",
+          "value": "4"
+        }
+      ],
+      "uses": [
+        "struct('$md:sighting', 'Courtyard', 'Robin', 'Saturday', 1)",
+        "struct('$md:sighting', 'Courtyard', 'Robin', 'Sunday', 4)",
+        "is_int(4)",
+        "is_int(1)",
+        "gt(4, 1)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A, B, C, D)",
+      "facts": [
+        "struct('$answer:0', 'Orchard', 'Blue tit', 2, 5)",
+        "struct('$answer:0', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:increase', A, B, C, D)",
+      "facts": [
+        "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)",
+        "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:1', A, B)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A, B, C, D)",
+      "answers": [
+        "struct('$answer:0', 'Orchard', 'Blue tit', 2, 5)",
+        "struct('$answer:0', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:increase', E, F, G, H)",
+      "answers": [
+        "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)",
+        "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:1', I, J)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:increase', 'Orchard', 'Robin', K, L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)",
+      "answers": [
+        "struct('$md:increase', 'Orchard', 'Blue tit', 2, 5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)",
+      "answers": [
+        "struct('$md:increase', 'Courtyard', 'Robin', 1, 4)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:increase', 'Orchard', 'Robin', 3, 1)",
+      "answers": []
+    }
+  ]
+}

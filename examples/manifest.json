@@ -1775,6 +1775,21 @@
     "description": "Use a passenger table and check who qualifies for a discount"
   },
   {
+    "name": "family-md",
+    "files": ["family-md.md"],
+    "description": "Trace Alice's descendants across two branches of a family"
+  },
+  {
+    "name": "routes-md",
+    "files": ["routes-md.md"],
+    "description": "Trace a journey around a loop while avoiding a closed station"
+  },
+  {
+    "name": "bird-count-md",
+    "files": ["bird-count-md.md"],
+    "description": "Compare bird counts by species and garden across two days"
+  },
+  {
     "name": "socrates-dl",
     "files": [
       "socrates-dl.dl"

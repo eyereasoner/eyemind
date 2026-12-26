@@ -1,0 +1,308 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Market')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Park')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'East Pier')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Market')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Market'"
+        }
+      ],
+      "uses": [
+        "struct('$md:reachable', 'Market')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:reachable', 'Market')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Market'"
+        }
+      ],
+      "uses": [
+        "struct('$md:openLeg', 'Depot', 'Market')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:openLeg', 'Depot', 'Market')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Depot'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Market'"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 'Depot', 'Market')",
+        "not(struct('$md:closed', 'Market'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Park')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Park'"
+        }
+      ],
+      "uses": [
+        "struct('$md:reachable', 'Park')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:reachable', 'Park')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "'Market'"
+        },
+        {
+          "variable": "V0",
+          "value": "'Park'"
+        }
+      ],
+      "uses": [
+        "struct('$md:reachable', 'Market')",
+        "struct('$md:openLeg', 'Market', 'Park')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:openLeg', 'Market', 'Park')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Market'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Park'"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 'Market', 'Park')",
+        "not(struct('$md:closed', 'Park'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'East Pier')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'East Pier'"
+        }
+      ],
+      "uses": [
+        "struct('$md:reachable', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:reachable', 'East Pier')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "'Park'"
+        },
+        {
+          "variable": "V0",
+          "value": "'East Pier'"
+        }
+      ],
+      "uses": [
+        "struct('$md:reachable', 'Park')",
+        "struct('$md:openLeg', 'Park', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:openLeg', 'Park', 'East Pier')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Park'"
+        },
+        {
+          "variable": "V1",
+          "value": "'East Pier'"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 'Park', 'East Pier')",
+        "not(struct('$md:closed', 'East Pier'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:openLeg', 'Park', 'Market')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Park'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Market'"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 'Park', 'Market')",
+        "not(struct('$md:closed', 'Market'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:openLeg', 'Museum', 'Hill')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Museum'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Hill'"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 'Museum', 'Hill')",
+        "not(struct('$md:closed', 'Hill'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A)",
+      "facts": [
+        "struct('$answer:0', 'Market')",
+        "struct('$answer:0', 'Park')",
+        "struct('$answer:0', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:reachable', A)",
+      "facts": [
+        "struct('$md:reachable', 'Market')",
+        "struct('$md:reachable', 'Park')",
+        "struct('$md:reachable', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:openLeg', A, B)",
+      "facts": [
+        "struct('$md:openLeg', 'Depot', 'Market')",
+        "struct('$md:openLeg', 'Market', 'Park')",
+        "struct('$md:openLeg', 'Park', 'Market')",
+        "struct('$md:openLeg', 'Park', 'East Pier')",
+        "struct('$md:openLeg', 'Museum', 'Hill')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "'$answer:1'",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A)",
+      "answers": [
+        "struct('$answer:0', 'Market')",
+        "struct('$answer:0', 'Park')",
+        "struct('$answer:0', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:reachable', B)",
+      "answers": [
+        "struct('$md:reachable', 'Market')",
+        "struct('$md:reachable', 'Park')",
+        "struct('$md:reachable', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:openLeg', 'Depot', C)",
+      "answers": [
+        "struct('$md:openLeg', 'Depot', 'Market')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:openLeg', 'Market', D)",
+      "answers": [
+        "struct('$md:openLeg', 'Market', 'Park')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:openLeg', 'Park', D)",
+      "answers": [
+        "struct('$md:openLeg', 'Park', 'Market')",
+        "struct('$md:openLeg', 'Park', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:openLeg', 'East Pier', D)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "'$answer:1'",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:reachable', 'Hill')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:reachable', 'East Pier')",
+      "answers": [
+        "struct('$md:reachable', 'East Pier')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:reachable', 'Museum')",
+      "answers": []
+    }
+  ]
+}

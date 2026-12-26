@@ -1,0 +1,370 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Ben')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Cleo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Dana')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Finn')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Eli')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Ben')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ben'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Alice', 'Ben')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Ben'"
+        }
+      ],
+      "uses": [
+        "struct('$md:parent', 'Alice', 'Ben')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Cleo')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Cleo'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Cleo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Alice', 'Cleo')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Cleo'"
+        }
+      ],
+      "uses": [
+        "struct('$md:parent', 'Alice', 'Cleo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Dana')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dana'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Dana')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Alice', 'Dana')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Dana'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Ben')",
+        "struct('$md:parent', 'Ben', 'Dana')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Finn')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Finn'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Alice', 'Finn')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Cleo'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Finn'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Cleo')",
+        "struct('$md:parent', 'Cleo', 'Finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Eli')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Eli'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Alice', 'Eli')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Alice'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Dana'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eli'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Alice', 'Dana')",
+        "struct('$md:parent', 'Dana', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Ben', 'Dana')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Dana'"
+        }
+      ],
+      "uses": [
+        "struct('$md:parent', 'Ben', 'Dana')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Dana', 'Eli')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dana'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eli'"
+        }
+      ],
+      "uses": [
+        "struct('$md:parent', 'Dana', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Cleo', 'Finn')",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Cleo'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Finn'"
+        }
+      ],
+      "uses": [
+        "struct('$md:parent', 'Cleo', 'Finn')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:ancestor', 'Ben', 'Eli')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ben'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Dana'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eli'"
+        }
+      ],
+      "uses": [
+        "struct('$md:ancestor', 'Ben', 'Dana')",
+        "struct('$md:parent', 'Dana', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A)",
+      "facts": [
+        "struct('$answer:0', 'Ben')",
+        "struct('$answer:0', 'Cleo')",
+        "struct('$answer:0', 'Dana')",
+        "struct('$answer:0', 'Finn')",
+        "struct('$answer:0', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:ancestor', A, B)",
+      "facts": [
+        "struct('$md:ancestor', 'Alice', 'Ben')",
+        "struct('$md:ancestor', 'Alice', 'Cleo')",
+        "struct('$md:ancestor', 'Ben', 'Dana')",
+        "struct('$md:ancestor', 'Dana', 'Eli')",
+        "struct('$md:ancestor', 'Cleo', 'Finn')",
+        "struct('$md:ancestor', 'Alice', 'Dana')",
+        "struct('$md:ancestor', 'Alice', 'Finn')",
+        "struct('$md:ancestor', 'Ben', 'Eli')",
+        "struct('$md:ancestor', 'Alice', 'Eli')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "'$answer:1'",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A)",
+      "answers": [
+        "struct('$answer:0', 'Ben')",
+        "struct('$answer:0', 'Cleo')",
+        "struct('$answer:0', 'Dana')",
+        "struct('$answer:0', 'Finn')",
+        "struct('$answer:0', 'Eli')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:ancestor', 'Alice', B)",
+      "answers": [
+        "struct('$md:ancestor', 'Alice', 'Ben')",
+        "struct('$md:ancestor', 'Alice', 'Cleo')",
+        "struct('$md:ancestor', 'Alice', 'Dana')",
+        "struct('$md:ancestor', 'Alice', 'Finn')",
+        "struct('$md:ancestor', 'Alice', 'Eli')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:ancestor', C, D)",
+      "answers": [
+        "struct('$md:ancestor', 'Alice', 'Ben')",
+        "struct('$md:ancestor', 'Alice', 'Cleo')",
+        "struct('$md:ancestor', 'Ben', 'Dana')",
+        "struct('$md:ancestor', 'Dana', 'Eli')",
+        "struct('$md:ancestor', 'Cleo', 'Finn')",
+        "struct('$md:ancestor', 'Alice', 'Dana')",
+        "struct('$md:ancestor', 'Alice', 'Finn')",
+        "struct('$md:ancestor', 'Ben', 'Eli')",
+        "struct('$md:ancestor', 'Alice', 'Eli')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "'$answer:1'",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:ancestor', 'Ben', 'Finn')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:ancestor', 'Alice', 'Eli')",
+      "answers": [
+        "struct('$md:ancestor', 'Alice', 'Eli')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:ancestor', 'Cleo', 'Finn')",
+      "answers": [
+        "struct('$md:ancestor', 'Cleo', 'Finn')"
+      ]
+    }
+  ]
+}

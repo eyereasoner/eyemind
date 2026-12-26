@@ -64,7 +64,29 @@
       .options-card input[type="text"], .options-card input[type="number"], .options-card select { min-height: 34px; padding: 0.35rem 0.5rem; font-size: 0.9rem; }
       .output-card { grid-area: output; }
       .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem; }
-      .panel-heading h2 { margin: 0; }
+      .panel-heading h2 { margin: 0; margin-right: auto; }
+      .markdown-toggle { color: #1d4ed8; background: #eff6ff; font-size: 0.9rem; }
+      .markdown { border: 1px solid var(--border); border-radius: 0.5rem; padding: clamp(0.8rem, 2vw, 1.5rem); line-height: 1.55; overflow-wrap: anywhere; }
+      .markdown > :first-child { margin-top: 0; }
+      .markdown > :last-child { margin-bottom: 0; }
+      .markdown h1 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+      .markdown h2 { margin: 1.5rem 0 0.75rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.35rem; font-size: 1.2rem; }
+      .markdown h3 { margin: 1rem 0 0.5rem; color: #4338a2; font: 600 0.94rem/1.5 ui-monospace, monospace; }
+      .markdown a { color: var(--accent); }
+      .markdown p, .markdown ul { margin: 0.55rem 0 1rem; }
+      .markdown ul { padding-left: 1.25rem; }
+      .markdown li { margin: 0.25rem 0; }
+      .markdown li::marker { color: var(--accent); }
+      .markdown .task { list-style: none; margin-left: -1.25rem; }
+      .markdown .task span { color: #1d4ed8; font-size: 1.15rem; }
+      .markdown pre, .markdown code { background: #f3f4f6; border-radius: 0.3rem; padding: 0.12em 0.3em; }
+      .markdown pre { padding: 0.75rem; overflow-x: auto; }
+      .markdown .table-scroll { overflow-x: auto; margin: 0.5rem 0 1rem; border: 1px solid #dbe2ea; border-radius: 0.45rem; }
+      .markdown table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+      .markdown th, .markdown td { padding: 0.45rem 0.7rem; text-align: left; overflow-wrap: normal; }
+      .markdown th { background: #edf2fb; color: #25385c; }
+      .markdown td { border-top: 1px solid #e5e7eb; }
+      .markdown tbody tr:nth-child(even) { background: #f8fafc; }
       .example-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.75rem; }
       .input-source { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
       .additional-input { margin-top: 1rem; }
@@ -127,6 +149,9 @@
         .options-fields { gap: 0.75rem; }
         .options-fields .field > span { overflow-wrap: anywhere; }
         .panel-heading { flex-wrap: wrap; }
+        .panel-heading:has(.markdown-toggle:not([hidden])) { gap: 0.4rem; }
+        .panel-heading:has(.markdown-toggle:not([hidden])) button { padding-inline: 0.55rem; font-size: 0.85rem; }
+        .markdown th, .markdown td { padding-inline: 0.4rem; font-size: 0.85rem; }
         .url-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
         button, select, input[type="search"], input[type="text"], input[type="url"], input[type="number"] { min-height: 44px; font-size: 16px; }
         .options-card input[type="text"], .options-card input[type="number"], .options-card select { min-height: 44px; font-size: 16px; }
@@ -190,6 +215,7 @@
         <div class="card input-card">
           <div class="panel-heading">
             <h2>Input</h2>
+            <button type="button" class="markdown-toggle" id="input-toggle" aria-controls="input-preview input" hidden>Edit source</button>
           </div>
           <div class="example-picker">
             <label class="field"><span>Find an example</span><input id="example-search" type="search" placeholder="Name or topic" autocomplete="off" /></label>
@@ -202,9 +228,10 @@
             <button id="load-url" class="secondary" type="submit">Load URL</button>
           </form>
           <p id="input-source" class="input-source" hidden></p>
+          <article class="markdown" id="input-preview" aria-label="Rendered input" hidden></article>
           <textarea id="input" spellcheck="false" aria-label="Input text"></textarea>
           <p id="example-description" class="hint" hidden></p>
-          <p class="hint">Edit the program above, choose an example, or load a URL. Loading replaces the input.</p>
+          <p class="hint">Choose an example or load a URL to replace the input. You can edit the source before running it.</p>
           <section id="proof-panel" class="proof-input" aria-labelledby="proof-heading" hidden>
             <h2 id="proof-heading">Proof to check</h2>
             <form id="proof-url-form" class="row url-row"><input id="proof-url" type="url" placeholder="https://example.org/proof.js" aria-label="Proof URL" autocapitalize="off" spellcheck="false" required /><button id="load-proof-url" class="secondary" type="submit">Load URL</button></form>
@@ -242,12 +269,18 @@
           <pre class="command" aria-label="Equivalent command"><code id="command">eyemind -</code></pre>
         </section>
         <div class="card output-card">
-          <div class="panel-heading"><h2>Output</h2><button id="save-output" class="secondary" type="button" disabled>Save output</button></div>
+          <div class="panel-heading">
+            <h2>Output</h2>
+            <button type="button" class="markdown-toggle" id="output-toggle" aria-controls="output-preview output" hidden>View source</button>
+            <button id="save-output" class="secondary" type="button" disabled>Save output</button>
+          </div>
+          <article class="markdown" id="output-preview" aria-label="Rendered output" hidden></article>
           <textarea id="output" spellcheck="false" aria-label="Command output"></textarea>
         </div>
       </div>
     </main>
     <script type="module">
+      import { renderMarkdown } from '../src/md-preview.js';
       import { leLanguage, leLanguages } from '../src/le-languages.js';
 
       const projectRoot = new URL('../', location.href);
@@ -389,7 +422,7 @@
           return code === 'nl' ? lnTokens : localizedTokens[code] ?? leTokens;
         }
         if (/\.(?:jsonld|json|srj)$/.test(filename)) return jsonTokens;
-        if (filename.endsWith('.md')) return mdTokens;
+        if (isMarkdown(filename)) return mdTokens;
         if (filename.endsWith('.dl')) return dlTokens;
         return filename.endsWith('.pl') ? plTokens : jsTokens;
       }
@@ -509,6 +542,32 @@
       const input = createEditor(byId('input'), { label: 'Program' });
       const proof = createEditor(byId('proof-input'), { label: 'Saved proof' });
       const output = createEditor(byId('output'), { label: 'Command output', readOnly: true });
+      // The editor always owns the source, including while its rendered
+      // view is visible. Saving, sharing and reasoning read the same text.
+      function markdownView(id, editor) {
+        const panel = byId(id + '-preview');
+        const button = byId(id + '-toggle');
+        const frame = byId(id).parentElement;
+        const show = (preview) => {
+          if (preview) renderMarkdown(panel, editor.getValue(), id === 'output');
+          else panel.replaceChildren();
+          frame.hidden = preview;
+          panel.hidden = !preview;
+          button.textContent = preview ? (id === 'input' ? 'Edit source' : 'View source') : 'Preview';
+        };
+        button.addEventListener('click', () => show(panel.hidden));
+        return {
+          load(markdown) {
+            button.hidden = !markdown;
+            show(markdown && editor.getValue().length <= maxHighlighted);
+          },
+          revealSource() { if (!panel.hidden) show(false); },
+        };
+      }
+      const inputView = markdownView('input', input);
+      const outputView = markdownView('output', output);
+      const filePath = (name) => name.split(/[?#]/, 1)[0];
+      const isMarkdown = (name) => /\.md$/i.test(filePath(name));
       const defaultProgram = "// Socrates is human, and every human is mortal.\nfact(type('socrates', 'human'))\nfact(subclass_of('human', 'mortal'))\n\nimplies([type(S, A), subclass_of(A, B)], type(S, B))\n\nquery(type(X, Y))\n";
       const stateKey = 'eyemind.playground.cli.v1';
       const logicFlags = ['odrl', 'owl2rl', 'qudt', 'skos', 'shacl', 'tabling'];
@@ -555,6 +614,12 @@
         const wasRestoring = restoring;
         restoring = true;
         input.setValue(source.text, (text) => tokensForFile(source.name, text));
+        inputView.load(isMarkdown(source.name));
+        if (isMarkdown(outputName)) {
+          output.setValue('');
+          outputView.load(false);
+          byId('save-output').disabled = true;
+        }
         byId('input-source').textContent = [source.name, ...(source.companions ?? []).map((file) => file.name)].join(' + ');
         byId('input-source').hidden = source.name === '-';
         const entry = exampleNamed(activeExample);
@@ -898,11 +963,13 @@
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
-        const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
+        const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
+        const markdown = isMarkdown(name) && (defaultOutput || mode === '--explain');
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
-        output.setValue('', jsonReport ? null : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName, source.text));
+        outputView.load(false);
+        output.setValue('', jsonReport ? null : markdown ? mdTokens : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName, source.text));
         input.markLine(null);
         messages.hidden = true;
         messages.textContent = '';
@@ -917,7 +984,8 @@
           // A SPARQL query writes its results as SPARQL JSON, or Turtle for CONSTRUCT.
           if (defaultOutput && /\.rq$/i.test(name)) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
-          if (mode === '--explain') outputName = /\.md$/i.test(name) ? 'explanation.md' : 'explanation.txt';
+          if (mode === '--explain') outputName = isMarkdown(name) ? 'explanation.md' : 'explanation.txt';
+          if (markdown && report.exitCode === 0) outputView.load(true);
           messages.textContent = report.stderr;
           messages.hidden = !report.stderr;
           // An error in the program names its line: mark it in the input.
@@ -925,7 +993,10 @@
           const jsonError = report.stderr.match(/the JSON is malformed:[^\n]*? (?:at position (\d+)|line (\d+) column \d+)/);
           const line = failedLine?.[1] ?? jsonError?.[2] ??
             (jsonError?.[1] === undefined ? null : source.text.slice(0, Number(jsonError[1])).split('\n').length);
-          if (line && report.exitCode !== 0) input.markLine(Number(line));
+          if (line && report.exitCode !== 0) {
+            inputView.revealSource();
+            input.markLine(Number(line));
+          }
           const verdict = report.exitCode === 0 ? 'Done' : report.exitCode === 65 ? 'Contradiction' :
             report.exitCode === 2 ? 'Proof not valid' : 'Failed';
           setStatus(`${verdict} · exit ${report.exitCode} · ${((performance.now() - started) / 1000).toFixed(2)} s`, report.exitCode === 0 ? 'ok' : 'error');

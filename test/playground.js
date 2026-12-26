@@ -495,6 +495,65 @@ export const tests = [
     assert.equal(await p.output(), '');
   }],
 
+  ['Logic Markdown renders editable examples and answer tables at both widths', async (page, base) => {
+    const p = driver(page);
+    for (const [name, width] of [['family-md', 1280], ['routes-md', 1280], ['bird-count-md', 390]]) {
+      await p.open(`${base}#example=${name}`, width, width === 390);
+      assert.ok(await page.evaluate("document.querySelector('#input-preview table').offsetWidth > 0"));
+      assert.ok(await page.evaluate("document.querySelector('#input-preview strong') !== null"));
+      assert.equal(await page.evaluate("document.querySelectorAll('#input-preview .task').length"), 3);
+      await p.run();
+      const saved = readFileSync(new URL(`../examples/output/${name}.md`, import.meta.url), 'utf8');
+      assert.equal(await p.output(), saved);
+      assert.ok(await page.evaluate("document.querySelector('#output-preview table').offsetWidth > 0"));
+      assert.equal(await page.evaluate("document.querySelector('#output-preview p').textContent"), name === 'bird-count-md' ? 'No answers.' : 'No.');
+      assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
+      await page.evaluate("document.getElementById('output-toggle').click()");
+      assert.ok(await page.evaluate("document.getElementById('output').offsetWidth > 0"));
+      await page.evaluate("document.getElementById('output-toggle').click()");
+      assert.equal(await p.output(), saved);
+    }
+    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('#output-preview tbody tr:first-child td')].map(td => td.textContent)"),
+      ['Courtyard', 'Robin', '1', '4']);
+    await page.evaluate(`(() => {
+      HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+      document.getElementById('save-output').click();
+    })()`);
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.md');
+    await p.select('examples', 'socrates-dl');
+    await p.until("document.getElementById('input-source').textContent.endsWith('socrates-dl.dl')", 'Datalog source');
+    assert.ok(await page.evaluate("['input-toggle','output-toggle','input-preview','output-preview'].every(id => document.getElementById(id).hidden)"));
+  }],
+
+  ['Logic Markdown previews literal values and never interprets embedded HTML', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=discount-md`);
+    const program = [
+      '# **Notes**', '<img src=x onerror=alert(1)>', '[unsafe](javascript:alert(1))', '<!-- hidden -->',
+      '~~~', '## Rules', '~~~', '## Facts', '### entry', '| Text |', '| --- |', '| "<tag>|a_b" |',
+      '## Questions', '- entry(?text)',
+    ].join('\n');
+    const toggle = () => page.evaluate("document.getElementById('input-toggle').click()");
+    await toggle();
+    assert.ok(await page.evaluate("document.getElementById('input').offsetWidth > 0"));
+    await p.type('input', program);
+    await toggle();
+    assert.ok(await page.evaluate("document.querySelector('#input-preview pre').textContent.includes('## Rules')"));
+    assert.ok(await page.evaluate("!document.getElementById('input-preview').textContent.includes('hidden')"));
+    await p.run();
+    for (const id of ['input-preview', 'output-preview']) {
+      assert.equal(await page.evaluate(`document.querySelector('#${id} td').textContent`), '"<tag>|a_b"');
+      assert.equal(await page.evaluate(`document.querySelectorAll('#${id} img, #${id} a, #${id} tag').length`), 0);
+    }
+    await toggle();
+    assert.equal(await page.evaluate("document.getElementById('input').value"), program);
+    await p.type('input', program.replace('?text', '?'));
+    await toggle();
+    await p.run();
+    assert.equal(await p.marked(), '- entry(?)');
+    assert.ok(await page.evaluate("document.getElementById('input-preview').hidden && document.getElementById('output-preview').hidden"));
+  }],
+
   ['Logic Markdown shows the discount table and explains a checked answer', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=discount-md`);
@@ -502,10 +561,12 @@ export const tests = [
     assert.equal(await p.output(), readFileSync(new URL('../examples/output/discount-md.md', import.meta.url), 'utf8'));
     await p.select('mode', '--explain');
     await p.run();
+    assert.ok(await page.evaluate("document.querySelector('#output-preview li').textContent.includes('16 < 18')"));
     assert.ok((await p.output()).includes('discount(Alice) follows from passenger(Alice, 16, true)'));
     await p.select('mode', '--prove-and-check');
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
+    assert.ok(await page.evaluate("document.getElementById('output-preview').hidden && document.getElementById('output').offsetWidth > 0"));
   }],
 
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {

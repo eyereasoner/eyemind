@@ -54,7 +54,8 @@ read it from standard input or build a program with the JavaScript library.
 
 Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
 A `.md` document states facts in tables and rules in lists. Its checkboxes
-test who qualifies. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#67-logic-markdown).
+test who qualifies. The playground renders the input and answers, with
+**Edit source** and **View source** to see the Markdown. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#67-logic-markdown).
 
 Try [reachable stops in Datalog](https://eyereasoner.github.io/eyemind/playground/#example=routes-dl).
 A `.dl` program declares typed tables and uses `.output` to select the

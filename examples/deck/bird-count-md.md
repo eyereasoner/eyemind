@@ -1,0 +1,90 @@
+# Two mornings in the garden in Logic Markdown
+
+*Compare bird counts by species and garden across two days.*
+
+[bird-count-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/bird-count-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bird-count-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bird-count-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bird-count-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md)
+
+## The question
+
+Where did a second morning bring a higher count of the same species?
+
+## Historical background
+
+The Cornell Lab of Ornithology and the National Audubon Society launched
+the [Great Backyard Bird Count](https://www.birdcount.org/about/) in 1998.
+This small fictional survey borrows the practice of recording birds by
+species and place. Two mornings alone cannot establish a population trend.
+
+## What we tell eyemind
+
+Both occurrences of `sighting` use the same garden and bird variables.
+A missing Sunday observation leaves a pair incomplete. It contributes no
+comparison.
+
+```markdown
+<!-- A garden group counts birds on two mornings. Joining the counts on
+     species and garden finds where a species was seen in greater numbers. -->
+
+# Two mornings in the garden
+
+Which counts went up? Compare **the same species in the same garden** on both days.
+The counts are illustrative.
+
+## Facts
+
+### sighting
+
+| Garden | Species | Day | Count |
+| --- | --- | --- | ---: |
+| Orchard | "Blue tit" | Saturday | 2 |
+| Orchard | "Blue tit" | Sunday | 5 |
+| Orchard | Robin | Saturday | 3 |
+| Orchard | Robin | Sunday | 1 |
+| Courtyard | Robin | Saturday | 1 |
+| Courtyard | Robin | Sunday | 4 |
+| Courtyard | "Blue tit" | Saturday | 6 |
+
+## Rules
+
+### increase(?garden, ?bird, ?before, ?after)
+
+- sighting(?garden, ?bird, Saturday, ?before)
+- sighting(?garden, ?bird, Sunday, ?after)
+- ?after > ?before
+
+## Questions
+
+- increase(?garden, ?bird, ?before, ?after)
+- increase(Orchard, Robin, ?before, ?after)
+
+## Expectations
+
+- [x] increase(Orchard, "Blue tit", 2, 5)
+- [x] increase(Courtyard, Robin, 1, 4)
+- [ ] increase(Orchard, Robin, 3, 1)
+```
+
+## What eyemind concludes
+
+```text
+| garden | bird | before | after |
+| --- | --- | --- | --- |
+| Courtyard | Robin | 1 | 4 |
+| Orchard | "Blue tit" | 2 | 5 |
+```
+
+## What the proof establishes
+
+The blue tit count rose in the orchard and the robin count rose in the
+courtyard. The second question has no rows because the orchard robin
+count fell from three to one. The verdict is **checked**.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/bird-count-md.md
+node bin/eyemind.js --explain examples/bird-count-md.md
+node bin/eyemind.js --prove-and-check examples/bird-count-md.md
+```
+
+Add `| Courtyard | "Blue tit" | Sunday | 7 |` to the table and look for the new comparison.

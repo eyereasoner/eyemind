@@ -1896,8 +1896,25 @@ ordinary prose around the tables and lists is for readers. Put examples
 that should stay inert in fenced code blocks.
 
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
-adds a second age band and a ticket check. The
-[Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
+adds a second age band and a ticket check. Try
+[three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md)
+for recursion, [a day of track repairs](https://eyereasoner.github.io/eyemind/examples/deck/routes-md)
+for negation or [two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md)
+to match two rows by garden and species.
+
+Open the [bird count in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md).
+The input opens as a page. Choose **Edit source** to change a count, then
+**Preview** to read the revised table. **Run** uses the source in either view.
+The output shows the answer tables and, with `--explain`, the evidence.
+**View source** shows the Markdown behind the result. **Save output** saves
+that same text. Proofs and check reports keep their own text format.
+
+The preview shows headings, paragraphs, tables, lists, checkboxes and code.
+It supports emphasis and web links in prose and treats HTML as text.
+Comments stay hidden. Documents over 200,000 characters open in source
+view so you can choose when to render them.
+
+The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
 defines the exact headings, comparison operators, recursion and negation.
 Give this mode only `.md` files. It has no RDF input or message streaming.
 Use the Questions section to ask a different question. The command rejects
@@ -1954,6 +1971,15 @@ strange ways turned out to be practical. They later found a place in
 commercial databases such as IBM's DB2.
 [*Magic Sets and Other Strange Ways to Implement Logic Programs*](https://doi.org/10.1145/6012.15399) ·
 [Datalog](https://en.wikipedia.org/wiki/Datalog)
+
+John Gruber wanted a Markdown document to be readable even if nobody
+ever turned it into HTML. He drew inspiration from plain text email.
+In his [acknowledgements](https://daringfireball.net/projects/markdown/),
+Gruber singles out Aaron Swartz for the ideas, feedback and testing
+that helped shape Markdown’s syntax. Swartz also wrote `html2text`,
+which takes the return trip from HTML to Markdown. You can see the value
+of that focus on readability in the fare example. Open the source in a
+text editor and you can still tell who should get a discount.
 
 # Part III — Puzzles and models
 
@@ -2537,9 +2563,9 @@ decision about who may use it.
 
 ## 9. Data with names
 
-![Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and Datalog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
+![Mind juggles nine balls. On the left are Logic Script in JSON-LD, Logical English, Prolog, Datalog and Logic Markdown. On the right are N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.](assets/book/standards/01-formats.svg)
 
-<p aria-hidden="true"><em>Mind juggles eight balls: on the left Logic Script in JSON-LD, Logical English, Prolog and Datalog, and on the right the Web languages, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
+<p aria-hidden="true"><em>Mind juggles nine balls. On the left are Logic Script in JSON-LD, Logical English, Prolog, Datalog and Logic Markdown. On the right are N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, YAML-LD, CBOR-LD and Jelly.</em></p>
 
 On the Web of data, things are named with web addresses, such as
 `https://example.org/bob`, and facts are *triples*: a subject, a property

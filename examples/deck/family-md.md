@@ -1,0 +1,93 @@
+# Three generations in Logic Markdown
+
+*Trace Alice's descendants across two branches of a family.*
+
+[family-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/family-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-md)
+
+## The question
+
+Can both Eli and Finn descend from Alice even though Ben is an ancestor of only one of them?
+
+## Historical background
+
+The [Soufflé tutorial](https://souffle-lang.github.io/tutorial) introduces
+transitive closure by extending a path in a directed graph. A family tree
+gives that classic Datalog example a direction in time. Each edge leads
+from a parent to a child.
+
+## What we tell eyemind
+
+Each line of the table records one generation. Both rules have the same
+head. One starts a path and the other adds a child at its far end.
+
+```markdown
+<!-- A family records parent and child pairs. Two rules find Alice's descendants
+     across three generations and test a claim about the other branch. -->
+
+# Three generations
+
+Who descends from **Alice**? Follow each branch as far as the records go.
+
+## Facts
+
+### parent
+
+| Parent | Child |
+| --- | --- |
+| Alice | Ben |
+| Alice | Cleo |
+| Ben | Dana |
+| Dana | Eli |
+| Cleo | Finn |
+
+## Rules
+
+A parent is an ancestor. The second rule extends that relationship one generation at a time.
+
+### ancestor(?person, ?child)
+
+- parent(?person, ?child)
+
+### ancestor(?person, ?child)
+
+- ancestor(?person, ?middle)
+- parent(?middle, ?child)
+
+## Questions
+
+- ancestor(Alice, ?descendant)
+- ancestor(Ben, Finn)
+
+## Expectations
+
+- [x] ancestor(Alice, Eli)
+- [x] ancestor(Cleo, Finn)
+- [ ] ancestor(Ben, Finn)
+```
+
+## What eyemind concludes
+
+```text
+| descendant |
+| --- |
+| Ben |
+| Cleo |
+| Dana |
+| Eli |
+| Finn |
+```
+
+## What the proof establishes
+
+Alice reaches Eli through Ben and Dana. Finn belongs to Cleo's branch,
+so the answer to the second question is No. The verdict is **checked**.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/family-md.md
+node bin/eyemind.js --explain examples/family-md.md
+node bin/eyemind.js --prove-and-check examples/family-md.md
+```
+
+Change the second question to `ancestor(Cleo, Finn)`. The first table stays the same and the second answer becomes Yes.

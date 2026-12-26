@@ -1,5 +1,6 @@
 // Logic Markdown (MD-SPEC.md). Only reserved sections contribute clauses.
 // A rule's variables are local, and all its values come from positive atoms.
+import { fields, markdownLines } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
 import { readTerm } from './reader.js';
@@ -12,21 +13,8 @@ const comparisons = new Map([['=', 'identical'], ['!=', 'not_identical'], ['<', 
 const fail = ({ file, line }, message) => { throw new EyemindError(`${file}: line ${line}: Logic Markdown: ${message}`); };
 const call = (name, ...args) => new Struct(name, args);
 
-// Split only outside JSON strings, including in a table cell.
-function fields(text, separator, at) {
-  const values = [];
-  let quoted = false, start = 0;
-  for (let i = 0; i < text.length; i++) {
-    if (quoted && text[i] === '\\') i++;
-    else if (text[i] === '"') quoted = !quoted;
-    else if (!quoted && text[i] === separator) {
-      values.push(text.slice(start, i).trim());
-      start = i + 1;
-    }
-  }
-  if (quoted) fail(at, 'unterminated quoted string');
-  values.push(text.slice(start).trim());
-  return values;
+function split(text, separator, at) {
+  return fields(text, separator) ?? fail(at, 'unterminated quoted string');
 }
 
 function term(text, at, variables) {
@@ -46,7 +34,7 @@ function term(text, at, variables) {
 function atom(text, at, variables) {
   const match = /^([A-Za-z]\w*)\s*\((.*)\)$/.exec(text);
   if (!match) fail(at, 'expected a relation such as parent(Alice, ?child)');
-  return { name: match[1], at, args: fields(match[2], ',', at).map((value) => term(value, at, variables)) };
+  return { name: match[1], at, args: split(match[2], ',', at).map((value) => term(value, at, variables)) };
 }
 
 function condition(rule, text, at) {
@@ -70,29 +58,16 @@ function condition(rule, text, at) {
 }
 
 function read(text, file, program) {
-  let section, table, rule, fence, comment;
+  let section, table, rule;
   const finish = () => {
     if (table && !table.divider) fail(table.at, 'expected a header row and a separator row');
     if (rule && !rule.positive.length) fail(rule.head.at, 'a rule needs a positive relation');
     table = rule = null;
   };
-  for (const [index, raw] of text.replace(/^\uFEFF/, '').split(/\r\n?|\n/).entries()) {
-    const at = { file, line: index + 1 };
-    const s = raw.trim();
-    if (fence) {
-      if (fence.test(raw)) fence = null;
-      continue;
-    }
-    if (comment || s.startsWith('<!--')) {
-      comment = !s.includes('-->');
-      continue;
-    }
-    const opening = /^ {0,3}(`{3,}|~{3,})/.exec(raw);
-    if (opening) {
-      fence = new RegExp('^ {0,3}' + opening[1][0] + '{' + opening[1].length + ',}\\s*$');
-      continue;
-    }
-    if (!s || /^(?: {4}|\t)/.test(raw)) continue;
+  for (const { line, kind, text: s } of markdownLines(text)) {
+    const at = { file, line };
+    if (kind === 'unclosed') fail(at, 'unclosed code fence or comment');
+    if (kind !== 'text') continue;
     const heading = /^(#{1,6})\s+(.+)$/.exec(s);
     if (heading) {
       finish();
@@ -108,7 +83,7 @@ function read(text, file, program) {
       }
     } else if (section === 'Facts' && s.startsWith('|')) {
       if (!table || !s.endsWith('|')) fail(at, 'expected a named table with outer pipes');
-      const cells = fields(s.slice(1, -1), '|', at);
+      const cells = split(s.slice(1, -1), '|', at);
       if (!table.columns) {
         if (cells.includes('') || new Set(cells).size !== cells.length) fail(at, 'expected distinct nonempty column labels');
         table.columns = cells.length;
@@ -133,7 +108,6 @@ function read(text, file, program) {
       }
     }
   }
-  if (fence || comment) fail({ file, line: text.split(/\r\n?|\n/).length }, 'unclosed code fence or comment');
   finish();
 }
 
