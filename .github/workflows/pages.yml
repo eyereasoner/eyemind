@@ -23,9 +23,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1
-      # Keep the original Markdown programs available to the playground.
-      - run: cp examples/*-md.md _site/examples/
+      # Jekyll's container owns _site. Stage a writable copy so the
+      # playground can fetch the original Markdown alongside rendered pages.
+      - name: Include Logic Markdown programs
+        run: |
+          cp -R _site "$RUNNER_TEMP/site"
+          cp examples/*-md.md "$RUNNER_TEMP/site/examples/"
       - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
 
   deploy:
     runs-on: ubuntu-latest
