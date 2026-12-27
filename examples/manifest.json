@@ -832,6 +832,13 @@
     "description": "An active policy derives and reports a membership rule"
   },
   {
+    "name": "complex-n3",
+    "files": [
+      "complex-n3.n3"
+    ],
+    "description": "Powers, an arcsine and an arccosine of complex numbers through their polar form"
+  },
+  {
     "name": "existential-n3",
     "files": [
       "existential-n3.n3"
@@ -1848,6 +1855,11 @@
     "name": "lost-umbrellas-md",
     "files": ["lost-umbrellas-md.md"],
     "description": "Links to names on the page tell two black umbrellas apart and match them with their owners"
+  },
+  {
+    "name": "complex-md",
+    "files": ["complex-md.md"],
+    "description": "Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine"
   },
   {
     "name": "discount-md",

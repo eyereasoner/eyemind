@@ -18,8 +18,8 @@ and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS,
-with links as IRIs, `#name` links as things of one file, `some ?x` for existential
-rules and exact integer arithmetic.
+with links as IRIs, `#name` links as blank nodes of one file, `some ?x` for existential
+rules, exact integers, decimals and mathematical functions.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design

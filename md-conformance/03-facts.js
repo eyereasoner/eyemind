@@ -180,7 +180,7 @@ conformance("MD: a link differs from its label and address as text", [
   stdout(["## Answers", "", "### item(Ada)", "", "No.", "", "### item(\"https://example.org/a\")", "", "No.", "", "### item(<https://example.org/a>)", "", "Yes."]),
 ])
 
-conformance("MD: a decimal number needs quotes", [
+conformance("MD: decimals are numbers apart from integers and text", [
   spec("MD-SPEC.3"),
   args("p0.md"),
   file("p0.md", [
@@ -188,7 +188,28 @@ conformance("MD: a decimal number needs quotes", [
     "### item",
     "| C0 |",
     "| --- |",
-    "| 3.5 |",
+    "| 2.50 |",
+    "| 25e-1 |",
+    "| 2 |",
+    "| 2.0 |",
+    "| \"2.0\" |",
+    "## Questions",
+    "- item(2.5)",
+    "- item(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### item(2.5)", "", "Yes.", "", "### item(?x)", "", "| x |", "| --- |", "| 2.0 |", "| 2 |", "| 2.5 |", "| \"2.0\" |"]),
+])
+
+conformance("MD: a decimal comma needs quotes", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| 3,5 |",
     "## Questions",
     "- item(?x)",
   ]),

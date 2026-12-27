@@ -1899,8 +1899,16 @@ A rule can calculate. The condition `?total = ?coach + ?ticket * ?children`
 gives `?total` a value from the integers before it. In
 [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md)
 the outing with the cheapest coach turns out to be the most expensive.
-Put spaces around `+`, `-` and `*`. There is no division. A calculation
+Put spaces around the operators `+`, `-`, `*`, `/` and `^`. A calculation
 cannot feed its own relation, because counting upwards would never stop.
+
+Whole numbers are exact, however large. A number such as `0.5` is a decimal,
+rounded to about sixteen digits as in most programs. A quotient is always a
+decimal. Count money in cents if every cent matters. The functions include
+`sqrt`, `exp`, `ln`, `log`, `sin`, `atan2`, `min` and `round`, and `pi` and `e`
+are known. In [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
+they raise i to the power i. A logarithm of zero has no value, so it ends the
+run with the line of the rule. A condition such as `?x > 0` before it prevents that.
 
 A name can also be a link. Write `[Ada](https://example.org/ada)` in a cell
 and the address says who is meant, while the label says what to show. If
@@ -1911,13 +1919,14 @@ uses links to follow Markdown and RDF to what others built on them.
 Every row cites a page and every answer is a list of links.
 
 Most things have no web address. A link such as `[scarf](#scarf)` names a
-thing on this page alone. The `#scarf` in another file is another scarf. In
+thing on this page alone. RDF calls this a blank node. The `#scarf` in another file is another scarf. In
 [Whose umbrella is this?](https://eyereasoner.github.io/eyemind/examples/deck/lost-umbrellas-md)
 two black umbrellas would be hard to tell apart in a table, and their
 local names keep them separate.
 
-Sometimes we know that something exists and nothing more. The condition
-`some ?parent` gives each person a parent without saying who it is.
+Sometimes we know that something exists and nothing more. An existential
+rule says so. Its condition `some ?parent` gives each person a parent
+without saying who it is.
 
 ```markdown
 ### hasParent(?child, ?parent)
@@ -1959,7 +1968,7 @@ Comments stay hidden. Documents over 200,000 characters open in source
 view so you can choose when to render them.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
-defines the exact headings, values, arithmetic, recursion and negation.
+defines the exact headings, values, blank nodes, calculations, existential rules, recursion and negation.
 Give this mode only `.md` files. It has no RDF input or message streaming.
 Use the Questions section to ask a different question. The command rejects
 `--goal` here because it would bypass the expectations.

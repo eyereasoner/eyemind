@@ -1280,16 +1280,19 @@ export class Solver {
 
   // The solutions of a rule's body. A restricted rule's guard is a negation
   // the program did not write: when its premise leaves a variable of its
-  // heads unbound, the error names the rule rather than the guard.
+  // heads unbound, the error names the rule rather than the guard. A program
+  // compiled from a document can also say where a calculation went wrong.
   *guarded(clause, guard, solutions) {
-    if (clause.guard === null) {
+    const { locate } = this.program;
+    if (clause.guard === null && !locate) {
       yield* solutions;
       return;
     }
     try {
       yield* solutions;
     } catch (error) {
-      if (!(error instanceof EyemindError) || error.goal !== guard) throw error;
+      if (locate && error instanceof EyemindError && error.message.startsWith('arithmetic')) throw new EyemindError(locate(clause, error.message));
+      if (clause.guard === null || !(error instanceof EyemindError) || error.goal !== guard) throw error;
       throw new EyemindError(`restricted rule ${clause.id} needs its premise to bind the variables of its conclusion other than its new values`);
     }
   }

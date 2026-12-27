@@ -1,0 +1,3674 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))"
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "C1",
+          "value": "[6.123233995736766e-17, 1.0]"
+        },
+        {
+          "variable": "C2",
+          "value": "[-1.0, 1.2246467991473532e-16]"
+        },
+        {
+          "variable": "C3",
+          "value": "[0.20787957635076193, 0.0]"
+        },
+        {
+          "variable": "C4",
+          "value": "[0.20787957635177984, 0.0]"
+        },
+        {
+          "variable": "C5",
+          "value": "[1.5707963267948966, 1.3169578969248166]"
+        },
+        {
+          "variable": "C6",
+          "value": "[0.0, -1.3169578969248166]"
+        }
+      ],
+      "uses": [
+        "rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0])",
+        "rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16])",
+        "rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0])",
+        "rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0])",
+        "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166])",
+        "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0])",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "-1"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0.5"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "E",
+          "value": "6.123233995736766e-17"
+        },
+        {
+          "variable": "F",
+          "value": "1.0"
+        },
+        {
+          "variable": "R",
+          "value": "1.0"
+        },
+        {
+          "variable": "T",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Z1",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z2",
+          "value": "0"
+        },
+        {
+          "variable": "Z3",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z4",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z5",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z7",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "Z8",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "Z9",
+          "value": "6.123233995736766e-17"
+        },
+        {
+          "variable": "Z10",
+          "value": "1.0"
+        }
+      ],
+      "uses": [
+        "rdf([-1, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 3.141592653589793])",
+        "n3_math_exponentiation([1.0, 0.5], 1.0)",
+        "n3_math_negation(0, 0)",
+        "n3_math_product([0, 3.141592653589793], 0.0)",
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)",
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)",
+        "n3_math_product([0, 0.0], 0.0)",
+        "n3_math_product([0.5, 3.141592653589793], 1.5707963267948966)",
+        "n3_math_sum([0.0, 1.5707963267948966], 1.5707963267948966)",
+        "n3_math_cos(1.5707963267948966, 6.123233995736766e-17)",
+        "n3_math_product([1.0, 1.0, 6.123233995736766e-17], 6.123233995736766e-17)",
+        "n3_math_sin(1.5707963267948966, 1.0)",
+        "n3_math_product([1.0, 1.0, 1.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([-1, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 3.141592653589793])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "-1"
+        },
+        {
+          "variable": "Y",
+          "value": "0"
+        },
+        {
+          "variable": "R",
+          "value": "1.0"
+        },
+        {
+          "variable": "Tp",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Z1",
+          "value": "1"
+        },
+        {
+          "variable": "Z2",
+          "value": "0"
+        },
+        {
+          "variable": "Z3",
+          "value": "1"
+        },
+        {
+          "variable": "Z4",
+          "value": "1"
+        },
+        {
+          "variable": "Z5",
+          "value": "1.0"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "n3_math_exponentiation([-1, 2], 1)",
+        "n3_math_exponentiation([0, 2], 0)",
+        "n3_math_sum([1, 0], 1)",
+        "n3_math_exponentiation([1, 0.5], 1.0)",
+        "n3_math_absoluteValue(-1, 1)",
+        "n3_math_quotient([1, 1.0], 1.0)",
+        "n3_math_acos(1.0, 0.0)",
+        "rdf([-1, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([-1, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 3.141592653589793)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "-1"
+        },
+        {
+          "variable": "Y",
+          "value": "0"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        },
+        {
+          "variable": "Tp",
+          "value": "3.141592653589793"
+        }
+      ],
+      "uses": [
+        "n3_math_lessThan(-1, 0)",
+        "n3_math_notLessThan(0, 0)",
+        "n3_math_difference([3.141592653589793, 0.0], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16])",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "E",
+          "value": "-1.0"
+        },
+        {
+          "variable": "F",
+          "value": "1.2246467991473532e-16"
+        },
+        {
+          "variable": "R",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z1",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z2",
+          "value": "-3.141592653589793"
+        },
+        {
+          "variable": "Z3",
+          "value": "-0.0"
+        },
+        {
+          "variable": "Z4",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z5",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Z7",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z8",
+          "value": "3.141592653589793"
+        },
+        {
+          "variable": "Z9",
+          "value": "-1.0"
+        },
+        {
+          "variable": "Z10",
+          "value": "1.2246467991473532e-16"
+        }
+      ],
+      "uses": [
+        "rdf([2.718281828459045, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [2.718281828459045, 0.0])",
+        "n3_math_exponentiation([2.718281828459045, 0], 1.0)",
+        "n3_math_negation(3.141592653589793, -3.141592653589793)",
+        "n3_math_product([-3.141592653589793, 0.0], -0.0)",
+        "n3_math_exponentiation([2.718281828459045, -0.0], 1.0)",
+        "n3_math_exponentiation([2.718281828459045, 1.0], 2.718281828459045)",
+        "n3_math_product([3.141592653589793, 1.0], 3.141592653589793)",
+        "n3_math_product([0, 0.0], 0.0)",
+        "n3_math_sum([3.141592653589793, 0.0], 3.141592653589793)",
+        "n3_math_cos(3.141592653589793, -1.0)",
+        "n3_math_product([1.0, 1.0, -1.0], -1.0)",
+        "n3_math_sin(3.141592653589793, 1.2246467991473532e-16)",
+        "n3_math_product([1.0, 1.0, 1.2246467991473532e-16], 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([2.718281828459045, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [2.718281828459045, 0.0])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Y",
+          "value": "0"
+        },
+        {
+          "variable": "R",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Tp",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z1",
+          "value": "7.3890560989306495"
+        },
+        {
+          "variable": "Z2",
+          "value": "0"
+        },
+        {
+          "variable": "Z3",
+          "value": "7.3890560989306495"
+        },
+        {
+          "variable": "Z4",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Z5",
+          "value": "1.0"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "n3_math_exponentiation([2.718281828459045, 2], 7.3890560989306495)",
+        "n3_math_exponentiation([0, 2], 0)",
+        "n3_math_sum([7.3890560989306495, 0], 7.3890560989306495)",
+        "n3_math_exponentiation([7.3890560989306495, 0.5], 2.718281828459045)",
+        "n3_math_absoluteValue(2.718281828459045, 2.718281828459045)",
+        "n3_math_quotient([2.718281828459045, 2.718281828459045], 1.0)",
+        "n3_math_acos(1.0, 0.0)",
+        "rdf([2.718281828459045, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([2.718281828459045, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 0.0)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "Y",
+          "value": "0"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        },
+        {
+          "variable": "Tp",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "n3_math_notLessThan(2.718281828459045, 0)",
+        "n3_math_notLessThan(0, 0)",
+        "n3_math_sum([0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0])",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "0"
+        },
+        {
+          "variable": "B",
+          "value": "1"
+        },
+        {
+          "variable": "C",
+          "value": "0"
+        },
+        {
+          "variable": "D",
+          "value": "1"
+        },
+        {
+          "variable": "E",
+          "value": "0.20787957635076193"
+        },
+        {
+          "variable": "F",
+          "value": "0.0"
+        },
+        {
+          "variable": "R",
+          "value": "1.0"
+        },
+        {
+          "variable": "T",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "Z1",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z2",
+          "value": "-1"
+        },
+        {
+          "variable": "Z3",
+          "value": "-1.5707963267948966"
+        },
+        {
+          "variable": "Z4",
+          "value": "0.20787957635076193"
+        },
+        {
+          "variable": "Z5",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z7",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z8",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z9",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z10",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "rdf([0, 1], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 1.5707963267948966])",
+        "n3_math_exponentiation([1.0, 0], 1.0)",
+        "n3_math_negation(1, -1)",
+        "n3_math_product([-1, 1.5707963267948966], -1.5707963267948966)",
+        "n3_math_exponentiation([2.718281828459045, -1.5707963267948966], 0.20787957635076193)",
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)",
+        "n3_math_product([1, 0.0], 0.0)",
+        "n3_math_product([0, 1.5707963267948966], 0.0)",
+        "n3_math_sum([0.0, 0.0], 0.0)",
+        "n3_math_cos(0.0, 1.0)",
+        "n3_math_product([1.0, 0.20787957635076193, 1.0], 0.20787957635076193)",
+        "n3_math_sin(0.0, 0.0)",
+        "n3_math_product([1.0, 0.20787957635076193, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([0, 1], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 1.5707963267948966])",
+      "by": "clause(4)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "0"
+        },
+        {
+          "variable": "Y",
+          "value": "1"
+        },
+        {
+          "variable": "R",
+          "value": "1.0"
+        },
+        {
+          "variable": "Tp",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "Z1",
+          "value": "0"
+        },
+        {
+          "variable": "Z2",
+          "value": "1"
+        },
+        {
+          "variable": "Z3",
+          "value": "1"
+        },
+        {
+          "variable": "Z4",
+          "value": "0"
+        },
+        {
+          "variable": "Z5",
+          "value": "0.0"
+        },
+        {
+          "variable": "T",
+          "value": "1.5707963267948966"
+        }
+      ],
+      "uses": [
+        "n3_math_exponentiation([0, 2], 0)",
+        "n3_math_exponentiation([1, 2], 1)",
+        "n3_math_sum([0, 1], 1)",
+        "n3_math_exponentiation([1, 0.5], 1.0)",
+        "n3_math_absoluteValue(0, 0)",
+        "n3_math_quotient([0, 1.0], 0.0)",
+        "n3_math_acos(0.0, 1.5707963267948966)",
+        "rdf([0, 1, 1.5707963267948966], iri('https://eyereasoner.github.io/eye/complex#dial'), 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([0, 1, 1.5707963267948966], iri('https://eyereasoner.github.io/eye/complex#dial'), 1.5707963267948966)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "0"
+        },
+        {
+          "variable": "Y",
+          "value": "1"
+        },
+        {
+          "variable": "T",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "Tp",
+          "value": "1.5707963267948966"
+        }
+      ],
+      "uses": [
+        "n3_math_notLessThan(0, 0)",
+        "n3_math_notLessThan(1, 0)",
+        "n3_math_sum([0, 1.5707963267948966], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0])",
+      "by": "clause(1)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "-1.57079632679"
+        },
+        {
+          "variable": "D",
+          "value": "0"
+        },
+        {
+          "variable": "E",
+          "value": "0.20787957635177984"
+        },
+        {
+          "variable": "F",
+          "value": "0.0"
+        },
+        {
+          "variable": "R",
+          "value": "2.718281828459045"
+        },
+        {
+          "variable": "T",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z1",
+          "value": "0.20787957635177984"
+        },
+        {
+          "variable": "Z2",
+          "value": "0"
+        },
+        {
+          "variable": "Z3",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z4",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z5",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z7",
+          "value": "-0.0"
+        },
+        {
+          "variable": "Z8",
+          "value": "0.0"
+        },
+        {
+          "variable": "Z9",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z10",
+          "value": "0.0"
+        }
+      ],
+      "uses": [
+        "rdf([2.718281828459045, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [2.718281828459045, 0.0])",
+        "n3_math_exponentiation([2.718281828459045, -1.57079632679], 0.20787957635177984)",
+        "n3_math_negation(0, 0)",
+        "n3_math_product([0, 0.0], 0.0)",
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)",
+        "n3_math_exponentiation([2.718281828459045, 1.0], 2.718281828459045)",
+        "n3_math_product([0, 1.0], 0.0)",
+        "n3_math_product([-1.57079632679, 0.0], -0.0)",
+        "n3_math_sum([0.0, -0.0], 0.0)",
+        "n3_math_cos(0.0, 1.0)",
+        "n3_math_product([0.20787957635177984, 1.0, 1.0], 0.20787957635177984)",
+        "n3_math_sin(0.0, 0.0)",
+        "n3_math_product([0.20787957635177984, 1.0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "1.5707963267948966"
+        },
+        {
+          "variable": "D",
+          "value": "1.3169578969248166"
+        },
+        {
+          "variable": "Z1",
+          "value": "3"
+        },
+        {
+          "variable": "Z2",
+          "value": "9"
+        },
+        {
+          "variable": "Z3",
+          "value": "0"
+        },
+        {
+          "variable": "Z4",
+          "value": "9"
+        },
+        {
+          "variable": "Z5",
+          "value": "3.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "-1"
+        },
+        {
+          "variable": "Z7",
+          "value": "1"
+        },
+        {
+          "variable": "Z8",
+          "value": "1"
+        },
+        {
+          "variable": "Z9",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z10",
+          "value": "2.0"
+        },
+        {
+          "variable": "E",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z11",
+          "value": "4.0"
+        },
+        {
+          "variable": "F",
+          "value": "2.0"
+        },
+        {
+          "variable": "Z12",
+          "value": "4.0"
+        },
+        {
+          "variable": "Z13",
+          "value": "3.0"
+        },
+        {
+          "variable": "Z14",
+          "value": "1.7320508075688772"
+        },
+        {
+          "variable": "Z15",
+          "value": "3.732050807568877"
+        }
+      ],
+      "uses": [
+        "n3_math_sum([1, 2], 3)",
+        "n3_math_exponentiation([3, 2], 9)",
+        "n3_math_exponentiation([0, 2], 0)",
+        "n3_math_sum([9, 0], 9)",
+        "n3_math_exponentiation([9, 0.5], 3.0)",
+        "n3_math_difference([1, 2], -1)",
+        "n3_math_exponentiation([-1, 2], 1)",
+        "n3_math_sum([1, 0], 1)",
+        "n3_math_exponentiation([1, 0.5], 1.0)",
+        "n3_math_difference([3.0, 1.0], 2.0)",
+        "n3_math_quotient([2.0, 2], 1.0)",
+        "n3_math_sum([3.0, 1.0], 4.0)",
+        "n3_math_quotient([4.0, 2], 2.0)",
+        "n3_math_asin(1.0, 1.5707963267948966)",
+        "n3_math_exponentiation([2.0, 2], 4.0)",
+        "n3_math_difference([4.0, 1], 3.0)",
+        "n3_math_exponentiation([3.0, 0.5], 1.7320508075688772)",
+        "n3_math_sum([2.0, 1.7320508075688772], 3.732050807568877)",
+        "n3_math_exponentiation([2.718281828459045, 1.3169578969248166], 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])",
+      "by": "clause(3)",
+      "bindings": [
+        {
+          "variable": "A",
+          "value": "2"
+        },
+        {
+          "variable": "B",
+          "value": "0"
+        },
+        {
+          "variable": "C",
+          "value": "0.0"
+        },
+        {
+          "variable": "D",
+          "value": "-1.3169578969248166"
+        },
+        {
+          "variable": "Z1",
+          "value": "3"
+        },
+        {
+          "variable": "Z2",
+          "value": "9"
+        },
+        {
+          "variable": "Z3",
+          "value": "0"
+        },
+        {
+          "variable": "Z4",
+          "value": "9"
+        },
+        {
+          "variable": "Z5",
+          "value": "3.0"
+        },
+        {
+          "variable": "Z6",
+          "value": "-1"
+        },
+        {
+          "variable": "Z7",
+          "value": "1"
+        },
+        {
+          "variable": "Z8",
+          "value": "1"
+        },
+        {
+          "variable": "Z9",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z10",
+          "value": "2.0"
+        },
+        {
+          "variable": "E",
+          "value": "1.0"
+        },
+        {
+          "variable": "Z11",
+          "value": "4.0"
+        },
+        {
+          "variable": "F",
+          "value": "2.0"
+        },
+        {
+          "variable": "Z12",
+          "value": "4.0"
+        },
+        {
+          "variable": "Z13",
+          "value": "3.0"
+        },
+        {
+          "variable": "Z14",
+          "value": "1.7320508075688772"
+        },
+        {
+          "variable": "Z15",
+          "value": "3.732050807568877"
+        },
+        {
+          "variable": "U",
+          "value": "1.3169578969248166"
+        }
+      ],
+      "uses": [
+        "n3_math_sum([1, 2], 3)",
+        "n3_math_exponentiation([3, 2], 9)",
+        "n3_math_exponentiation([0, 2], 0)",
+        "n3_math_sum([9, 0], 9)",
+        "n3_math_exponentiation([9, 0.5], 3.0)",
+        "n3_math_difference([1, 2], -1)",
+        "n3_math_exponentiation([-1, 2], 1)",
+        "n3_math_sum([1, 0], 1)",
+        "n3_math_exponentiation([1, 0.5], 1.0)",
+        "n3_math_difference([3.0, 1.0], 2.0)",
+        "n3_math_quotient([2.0, 2], 1.0)",
+        "n3_math_sum([3.0, 1.0], 4.0)",
+        "n3_math_quotient([4.0, 2], 2.0)",
+        "n3_math_acos(1.0, 0.0)",
+        "n3_math_exponentiation([2.0, 2], 4.0)",
+        "n3_math_difference([4.0, 1], 3.0)",
+        "n3_math_exponentiation([3.0, 0.5], 1.7320508075688772)",
+        "n3_math_sum([2.0, 1.7320508075688772], 3.732050807568877)",
+        "n3_math_exponentiation([2.718281828459045, 1.3169578969248166], 3.732050807568877)",
+        "n3_math_negation(1.3169578969248166, -1.3169578969248166)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "rdf(A, B, C)",
+      "facts": [
+        "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), A), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), B), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), C), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), D), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), E), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), F)]))",
+      "answers": [
+        "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), G)",
+      "answers": [
+        "rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([-1, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [H, I])",
+      "answers": [
+        "rdf([-1, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([-1, 2], J)",
+      "answers": [
+        "n3_math_exponentiation([-1, 2], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-1, K)",
+      "answers": [
+        "n3_num(-1, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(2, L)",
+      "answers": [
+        "n3_num(2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(1, M)",
+      "answers": [
+        "n3_result(1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([0, 2], N)",
+      "answers": [
+        "n3_math_exponentiation([0, 2], 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0, O)",
+      "answers": [
+        "n3_num(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(0, P)",
+      "answers": [
+        "n3_result(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([1, 0], Q)",
+      "answers": [
+        "n3_math_sum([1, 0], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1, 0], R)",
+      "answers": [
+        "n3_nums([1, 0], [1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1, 0], S)",
+      "answers": [
+        "n3_nums_([1, 0], [1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1, T)",
+      "answers": [
+        "n3_num(1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0], U)",
+      "answers": [
+        "n3_nums_([0], [0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([], V)",
+      "answers": [
+        "n3_nums_([], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([1, 0], [1, 0], W)",
+      "answers": [
+        "n3_sum_kind([1, 0], [1, 0], 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([1, 0])",
+      "answers": [
+        "n3_integers([1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0])",
+      "answers": [
+        "n3_integers([0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([])",
+      "answers": [
+        "n3_integers([])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('integer', [1, 0], X)",
+      "answers": [
+        "n3_sum_value('integer', [1, 0], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([1, 0], 0, Y)",
+      "answers": [
+        "n3_sum([1, 0], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([], 1, Z)",
+      "answers": [
+        "n3_sum([], 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([1, 0.5], A1)",
+      "answers": [
+        "n3_math_exponentiation([1, 0.5], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.5, B1)",
+      "answers": [
+        "n3_num(0.5, 0.5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(1.0, C1)",
+      "answers": [
+        "n3_result(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_absoluteValue(-1, D1)",
+      "answers": [
+        "n3_math_absoluteValue(-1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_quotient([1, 1.0], E1)",
+      "answers": [
+        "n3_math_quotient([1, 1.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1.0, F1)",
+      "answers": [
+        "n3_num(1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_quotient(1, 1.0, G1)",
+      "answers": [
+        "n3_quotient(1, 1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_acos(1.0, H1)",
+      "answers": [
+        "n3_math_acos(1.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(0.0, I1)",
+      "answers": [
+        "n3_result(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([-1, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), J1)",
+      "answers": [
+        "rdf([-1, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_notLessThan(-1, 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(-1, 0, K1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(-1, [L1, M1])",
+      "answers": [
+        "n3_extended(-1, [1, -1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(0, [N1, O1])",
+      "answers": [
+        "n3_extended(0, [1, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_lessThan(-1, 0)",
+      "answers": [
+        "n3_math_lessThan(-1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_notLessThan(0, 0)",
+      "answers": [
+        "n3_math_notLessThan(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(0, 0, P1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_difference([3.141592653589793, 0.0], Q1)",
+      "answers": [
+        "n3_math_difference([3.141592653589793, 0.0], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(3.141592653589793, R1)",
+      "answers": [
+        "n3_num(3.141592653589793, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.0, S1)",
+      "answers": [
+        "n3_num(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(3.141592653589793, T1)",
+      "answers": [
+        "n3_result(3.141592653589793, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_lessThan(0, 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([1.0, 0.5], U1)",
+      "answers": [
+        "n3_math_exponentiation([1.0, 0.5], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_negation(0, V1)",
+      "answers": [
+        "n3_math_negation(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0, 3.141592653589793], W1)",
+      "answers": [
+        "n3_math_product([0, 3.141592653589793], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 3.141592653589793], [X1, ...Y1])",
+      "answers": [
+        "n3_nums([0, 3.141592653589793], [0, 3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 3.141592653589793], [Z1, ...A2])",
+      "answers": [
+        "n3_nums_([0, 3.141592653589793], [0, 3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([3.141592653589793], B2)",
+      "answers": [
+        "n3_nums_([3.141592653589793], [3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([3.141592653589793], 0, C2)",
+      "answers": [
+        "n3_product([3.141592653589793], 0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 0.0, D2)",
+      "answers": [
+        "n3_product([], 0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, 0.0], E2)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(2.718281828459045, F2)",
+      "answers": [
+        "n3_num(2.718281828459045, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, G2], 1.0)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 0.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0, 0.0], H2)",
+      "answers": [
+        "n3_math_product([0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 0.0], [I2, ...J2])",
+      "answers": [
+        "n3_nums([0, 0.0], [0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 0.0], [K2, ...L2])",
+      "answers": [
+        "n3_nums_([0, 0.0], [0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.0], M2)",
+      "answers": [
+        "n3_nums_([0.0], [0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], 0, N2)",
+      "answers": [
+        "n3_product([0.0], 0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0.5, 3.141592653589793], O2)",
+      "answers": [
+        "n3_math_product([0.5, 3.141592653589793], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.5, 3.141592653589793], [P2, ...Q2])",
+      "answers": [
+        "n3_nums([0.5, 3.141592653589793], [0.5, 3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.5, 3.141592653589793], [R2, ...S2])",
+      "answers": [
+        "n3_nums_([0.5, 3.141592653589793], [0.5, 3.141592653589793])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([3.141592653589793], 0.5, T2)",
+      "answers": [
+        "n3_product([3.141592653589793], 0.5, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 1.5707963267948966, U2)",
+      "answers": [
+        "n3_product([], 1.5707963267948966, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(1.5707963267948966, V2)",
+      "answers": [
+        "n3_result(1.5707963267948966, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0.0, 1.5707963267948966], W2)",
+      "answers": [
+        "n3_math_sum([0.0, 1.5707963267948966], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.0, 1.5707963267948966], X2)",
+      "answers": [
+        "n3_nums([0.0, 1.5707963267948966], [0.0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.0, 1.5707963267948966], Y2)",
+      "answers": [
+        "n3_nums_([0.0, 1.5707963267948966], [0.0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.5707963267948966], Z2)",
+      "answers": [
+        "n3_nums_([1.5707963267948966], [1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1.5707963267948966, A3)",
+      "answers": [
+        "n3_num(1.5707963267948966, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0.0, 1.5707963267948966], [0.0, 1.5707963267948966], B3)",
+      "answers": [
+        "n3_sum_kind([0.0, 1.5707963267948966], [0.0, 1.5707963267948966], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0.0, 1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_80, datatype(D3)), [0.0, 1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_82, datatype(F3)), [1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_84, datatype(H3)), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [0.0, 1.5707963267948966], I3)",
+      "answers": [
+        "n3_sum_value('decimal', [0.0, 1.5707963267948966], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0, 1.5707963267948966], 0, 0, J3, K3)",
+      "answers": [
+        "n3_decimal_sum([0.0, 1.5707963267948966], 0, 0, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(0.0, L3, M3)",
+      "answers": [
+        "n3_decimal(0.0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_exp('', N3)",
+      "answers": [
+        "n3_decimal_exp('', 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 0, -1, O3, P3)",
+      "answers": [
+        "n3_decimal_add(0, 0, 0, -1, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([1.5707963267948966], 0, -1, Q3, R3)",
+      "answers": [
+        "n3_decimal_sum([1.5707963267948966], 0, -1, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(1.5707963267948966, S3, T3)",
+      "answers": [
+        "n3_decimal(1.5707963267948966, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, -1, 15707963267948966, -16, U3, V3)",
+      "answers": [
+        "n3_decimal_add(0, -1, 15707963267948966, -16, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 15707963267948966, -16, W3, X3)",
+      "answers": [
+        "n3_decimal_sum([], 15707963267948966, -16, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(15707963267948966, -16, Y3)",
+      "answers": [
+        "n3_decimal_value(15707963267948966, -16, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_cos(1.5707963267948966, Z3)",
+      "answers": [
+        "n3_math_cos(1.5707963267948966, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(6.123233995736766e-17, A4)",
+      "answers": [
+        "n3_result(6.123233995736766e-17, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 1.0, 6.123233995736766e-17], B4)",
+      "answers": [
+        "n3_math_product([1.0, 1.0, 6.123233995736766e-17], 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 1.0, 6.123233995736766e-17], [C4, ...D4])",
+      "answers": [
+        "n3_nums([1.0, 1.0, 6.123233995736766e-17], [1.0, 1.0, 6.123233995736766e-17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.0, 6.123233995736766e-17], [E4, ...F4])",
+      "answers": [
+        "n3_nums_([1.0, 1.0, 6.123233995736766e-17], [1.0, 1.0, 6.123233995736766e-17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 6.123233995736766e-17], G4)",
+      "answers": [
+        "n3_nums_([1.0, 6.123233995736766e-17], [1.0, 6.123233995736766e-17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([6.123233995736766e-17], H4)",
+      "answers": [
+        "n3_nums_([6.123233995736766e-17], [6.123233995736766e-17])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(6.123233995736766e-17, I4)",
+      "answers": [
+        "n3_num(6.123233995736766e-17, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, 6.123233995736766e-17], 1.0, J4)",
+      "answers": [
+        "n3_product([1.0, 6.123233995736766e-17], 1.0, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([6.123233995736766e-17], 1.0, K4)",
+      "answers": [
+        "n3_product([6.123233995736766e-17], 1.0, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 6.123233995736766e-17, L4)",
+      "answers": [
+        "n3_product([], 6.123233995736766e-17, 6.123233995736766e-17)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sin(1.5707963267948966, M4)",
+      "answers": [
+        "n3_math_sin(1.5707963267948966, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 1.0, 1.0], N4)",
+      "answers": [
+        "n3_math_product([1.0, 1.0, 1.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 1.0, 1.0], [O4, ...P4])",
+      "answers": [
+        "n3_nums([1.0, 1.0, 1.0], [1.0, 1.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.0, 1.0], [Q4, ...R4])",
+      "answers": [
+        "n3_nums_([1.0, 1.0, 1.0], [1.0, 1.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.0], S4)",
+      "answers": [
+        "n3_nums_([1.0, 1.0], [1.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0], T4)",
+      "answers": [
+        "n3_nums_([1.0], [1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, 1.0], 1.0, U4)",
+      "answers": [
+        "n3_product([1.0, 1.0], 1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0], 1.0, V4)",
+      "answers": [
+        "n3_product([1.0], 1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 1.0, W4)",
+      "answers": [
+        "n3_product([], 1.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), X4)",
+      "answers": [
+        "rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([2.718281828459045, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [Y4, Z4])",
+      "answers": [
+        "rdf([2.718281828459045, 0], iri('https://eyereasoner.github.io/eye/complex#polar'), [2.718281828459045, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, 2], A5)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 2], 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(7.3890560989306495, B5)",
+      "answers": [
+        "n3_result(7.3890560989306495, 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([7.3890560989306495, 0], C5)",
+      "answers": [
+        "n3_math_sum([7.3890560989306495, 0], 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([7.3890560989306495, 0], D5)",
+      "answers": [
+        "n3_nums([7.3890560989306495, 0], [7.3890560989306495, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([7.3890560989306495, 0], E5)",
+      "answers": [
+        "n3_nums_([7.3890560989306495, 0], [7.3890560989306495, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(7.3890560989306495, F5)",
+      "answers": [
+        "n3_num(7.3890560989306495, 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([7.3890560989306495, 0], [7.3890560989306495, 0], G5)",
+      "answers": [
+        "n3_sum_kind([7.3890560989306495, 0], [7.3890560989306495, 0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([7.3890560989306495, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_137, datatype(I5)), [7.3890560989306495, 0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_139, datatype(K5)), [0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [7.3890560989306495, 0], L5)",
+      "answers": [
+        "n3_sum_value('decimal', [7.3890560989306495, 0], 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([7.3890560989306495, 0], 0, 0, M5, N5)",
+      "answers": [
+        "n3_decimal_sum([7.3890560989306495, 0], 0, 0, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(7.3890560989306495, O5, P5)",
+      "answers": [
+        "n3_decimal(7.3890560989306495, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 73890560989306495, -16, Q5, R5)",
+      "answers": [
+        "n3_decimal_add(0, 0, 73890560989306495, -16, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0], 73890560989306495, -16, S5, T5)",
+      "answers": [
+        "n3_decimal_sum([0], 73890560989306495, -16, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(0, U5, V5)",
+      "answers": [
+        "n3_decimal(0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(73890560989306495, -16, 0, 0, W5, X5)",
+      "answers": [
+        "n3_decimal_add(73890560989306495, -16, 0, 0, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 73890560989306495, -16, Y5, Z5)",
+      "answers": [
+        "n3_decimal_sum([], 73890560989306495, -16, 73890560989306495, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(73890560989306495, -16, A6)",
+      "answers": [
+        "n3_decimal_value(73890560989306495, -16, 7.3890560989306495)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([7.3890560989306495, 0.5], B6)",
+      "answers": [
+        "n3_math_exponentiation([7.3890560989306495, 0.5], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(2.718281828459045, C6)",
+      "answers": [
+        "n3_result(2.718281828459045, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_absoluteValue(2.718281828459045, D6)",
+      "answers": [
+        "n3_math_absoluteValue(2.718281828459045, 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_quotient([2.718281828459045, 2.718281828459045], E6)",
+      "answers": [
+        "n3_math_quotient([2.718281828459045, 2.718281828459045], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_quotient(2.718281828459045, 2.718281828459045, F6)",
+      "answers": [
+        "n3_quotient(2.718281828459045, 2.718281828459045, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([2.718281828459045, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), G6)",
+      "answers": [
+        "rdf([2.718281828459045, 0, 0.0], iri('https://eyereasoner.github.io/eye/complex#dial'), 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_notLessThan(2.718281828459045, 0)",
+      "answers": [
+        "n3_math_notLessThan(2.718281828459045, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(2.718281828459045, 0, H6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(2.718281828459045, [I6, J6])",
+      "answers": [
+        "n3_extended(2.718281828459045, [1, 2.718281828459045])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0, 0.0], K6)",
+      "answers": [
+        "n3_math_sum([0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 0.0], L6)",
+      "answers": [
+        "n3_nums([0, 0.0], [0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 0.0], M6)",
+      "answers": [
+        "n3_nums_([0, 0.0], [0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0, 0.0], [0, 0.0], N6)",
+      "answers": [
+        "n3_sum_kind([0, 0.0], [0, 0.0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_170, datatype(P6)), [0, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_172, datatype(R6)), [0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [0, 0.0], S6)",
+      "answers": [
+        "n3_sum_value('decimal', [0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0, 0.0], 0, 0, T6, U6)",
+      "answers": [
+        "n3_decimal_sum([0, 0.0], 0, 0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 0, 0, V6, W6)",
+      "answers": [
+        "n3_decimal_add(0, 0, 0, 0, 0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0], 0, 0, X6, Y6)",
+      "answers": [
+        "n3_decimal_sum([0.0], 0, 0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 0, -1, Z6, A7)",
+      "answers": [
+        "n3_decimal_sum([], 0, -1, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(0, -1, B7)",
+      "answers": [
+        "n3_decimal_value(0, -1, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_lessThan(2.718281828459045, 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, 0], C7)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_negation(3.141592653589793, D7)",
+      "answers": [
+        "n3_math_negation(3.141592653589793, -3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-3.141592653589793, E7)",
+      "answers": [
+        "n3_result(-3.141592653589793, -3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([-3.141592653589793, 0.0], F7)",
+      "answers": [
+        "n3_math_product([-3.141592653589793, 0.0], -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([-3.141592653589793, 0.0], [G7, ...H7])",
+      "answers": [
+        "n3_nums([-3.141592653589793, 0.0], [-3.141592653589793, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([-3.141592653589793, 0.0], [I7, ...J7])",
+      "answers": [
+        "n3_nums_([-3.141592653589793, 0.0], [-3.141592653589793, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-3.141592653589793, K7)",
+      "answers": [
+        "n3_num(-3.141592653589793, -3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], -3.141592653589793, L7)",
+      "answers": [
+        "n3_product([0.0], -3.141592653589793, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], -0.0, M7)",
+      "answers": [
+        "n3_product([], -0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-0.0, N7)",
+      "answers": [
+        "n3_result(-0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, -0.0], O7)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, -0.0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-0.0, P7)",
+      "answers": [
+        "n3_num(-0.0, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, Q7], 2.718281828459045)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 1.0], 2.718281828459045)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([3.141592653589793, 1.0], R7)",
+      "answers": [
+        "n3_math_product([3.141592653589793, 1.0], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([3.141592653589793, 1.0], [S7, ...T7])",
+      "answers": [
+        "n3_nums([3.141592653589793, 1.0], [3.141592653589793, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([3.141592653589793, 1.0], [U7, ...V7])",
+      "answers": [
+        "n3_nums_([3.141592653589793, 1.0], [3.141592653589793, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0], 3.141592653589793, W7)",
+      "answers": [
+        "n3_product([1.0], 3.141592653589793, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 3.141592653589793, X7)",
+      "answers": [
+        "n3_product([], 3.141592653589793, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([3.141592653589793, 0.0], Y7)",
+      "answers": [
+        "n3_math_sum([3.141592653589793, 0.0], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([3.141592653589793, 0.0], Z7)",
+      "answers": [
+        "n3_nums([3.141592653589793, 0.0], [3.141592653589793, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([3.141592653589793, 0.0], A8)",
+      "answers": [
+        "n3_nums_([3.141592653589793, 0.0], [3.141592653589793, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([3.141592653589793, 0.0], [3.141592653589793, 0.0], B8)",
+      "answers": [
+        "n3_sum_kind([3.141592653589793, 0.0], [3.141592653589793, 0.0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([3.141592653589793, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_210, datatype(D8)), [3.141592653589793, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [3.141592653589793, 0.0], E8)",
+      "answers": [
+        "n3_sum_value('decimal', [3.141592653589793, 0.0], 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([3.141592653589793, 0.0], 0, 0, F8, G8)",
+      "answers": [
+        "n3_decimal_sum([3.141592653589793, 0.0], 0, 0, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(3.141592653589793, H8, I8)",
+      "answers": [
+        "n3_decimal(3.141592653589793, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 3141592653589793, -15, J8, K8)",
+      "answers": [
+        "n3_decimal_add(0, 0, 3141592653589793, -15, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0], 3141592653589793, -15, L8, M8)",
+      "answers": [
+        "n3_decimal_sum([0.0], 3141592653589793, -15, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(3141592653589793, -15, 0, -1, N8, O8)",
+      "answers": [
+        "n3_decimal_add(3141592653589793, -15, 0, -1, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 3141592653589793, -15, P8, Q8)",
+      "answers": [
+        "n3_decimal_sum([], 3141592653589793, -15, 3141592653589793, -15)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(3141592653589793, -15, R8)",
+      "answers": [
+        "n3_decimal_value(3141592653589793, -15, 3.141592653589793)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_cos(3.141592653589793, S8)",
+      "answers": [
+        "n3_math_cos(3.141592653589793, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-1.0, T8)",
+      "answers": [
+        "n3_result(-1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 1.0, -1.0], U8)",
+      "answers": [
+        "n3_math_product([1.0, 1.0, -1.0], -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 1.0, -1.0], [V8, ...W8])",
+      "answers": [
+        "n3_nums([1.0, 1.0, -1.0], [1.0, 1.0, -1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.0, -1.0], [X8, ...Y8])",
+      "answers": [
+        "n3_nums_([1.0, 1.0, -1.0], [1.0, 1.0, -1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, -1.0], Z8)",
+      "answers": [
+        "n3_nums_([1.0, -1.0], [1.0, -1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([-1.0], A9)",
+      "answers": [
+        "n3_nums_([-1.0], [-1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-1.0, B9)",
+      "answers": [
+        "n3_num(-1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, -1.0], 1.0, C9)",
+      "answers": [
+        "n3_product([1.0, -1.0], 1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([-1.0], 1.0, D9)",
+      "answers": [
+        "n3_product([-1.0], 1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], -1.0, E9)",
+      "answers": [
+        "n3_product([], -1.0, -1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sin(3.141592653589793, F9)",
+      "answers": [
+        "n3_math_sin(3.141592653589793, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(1.2246467991473532e-16, G9)",
+      "answers": [
+        "n3_result(1.2246467991473532e-16, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 1.0, 1.2246467991473532e-16], H9)",
+      "answers": [
+        "n3_math_product([1.0, 1.0, 1.2246467991473532e-16], 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 1.0, 1.2246467991473532e-16], [I9, ...J9])",
+      "answers": [
+        "n3_nums([1.0, 1.0, 1.2246467991473532e-16], [1.0, 1.0, 1.2246467991473532e-16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.0, 1.2246467991473532e-16], [K9, ...L9])",
+      "answers": [
+        "n3_nums_([1.0, 1.0, 1.2246467991473532e-16], [1.0, 1.0, 1.2246467991473532e-16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 1.2246467991473532e-16], M9)",
+      "answers": [
+        "n3_nums_([1.0, 1.2246467991473532e-16], [1.0, 1.2246467991473532e-16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.2246467991473532e-16], N9)",
+      "answers": [
+        "n3_nums_([1.2246467991473532e-16], [1.2246467991473532e-16])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1.2246467991473532e-16, O9)",
+      "answers": [
+        "n3_num(1.2246467991473532e-16, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, 1.2246467991473532e-16], 1.0, P9)",
+      "answers": [
+        "n3_product([1.0, 1.2246467991473532e-16], 1.0, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.2246467991473532e-16], 1.0, Q9)",
+      "answers": [
+        "n3_product([1.2246467991473532e-16], 1.0, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 1.2246467991473532e-16, R9)",
+      "answers": [
+        "n3_product([], 1.2246467991473532e-16, 1.2246467991473532e-16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), S9)",
+      "answers": [
+        "rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([0, 1], iri('https://eyereasoner.github.io/eye/complex#polar'), [T9, U9])",
+      "answers": [
+        "rdf([0, 1], iri('https://eyereasoner.github.io/eye/complex#polar'), [1.0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([1, 2], V9)",
+      "answers": [
+        "n3_math_exponentiation([1, 2], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0, 1], W9)",
+      "answers": [
+        "n3_math_sum([0, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 1], X9)",
+      "answers": [
+        "n3_nums([0, 1], [0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 1], Y9)",
+      "answers": [
+        "n3_nums_([0, 1], [0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1], Z9)",
+      "answers": [
+        "n3_nums_([1], [1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0, 1], [0, 1], A10)",
+      "answers": [
+        "n3_sum_kind([0, 1], [0, 1], 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0, 1])",
+      "answers": [
+        "n3_integers([0, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([1])",
+      "answers": [
+        "n3_integers([1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('integer', [0, 1], B10)",
+      "answers": [
+        "n3_sum_value('integer', [0, 1], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([0, 1], 0, C10)",
+      "answers": [
+        "n3_sum([0, 1], 0, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_absoluteValue(0, D10)",
+      "answers": [
+        "n3_math_absoluteValue(0, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_quotient([0, 1.0], E10)",
+      "answers": [
+        "n3_math_quotient([0, 1.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_quotient(0, 1.0, F10)",
+      "answers": [
+        "n3_quotient(0, 1.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_acos(0.0, G10)",
+      "answers": [
+        "n3_math_acos(0.0, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([0, 1, 1.5707963267948966], iri('https://eyereasoner.github.io/eye/complex#dial'), H10)",
+      "answers": [
+        "rdf([0, 1, 1.5707963267948966], iri('https://eyereasoner.github.io/eye/complex#dial'), 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_notLessThan(1, 0)",
+      "answers": [
+        "n3_math_notLessThan(1, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(1, 0, I10)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_extended(1, [J10, K10])",
+      "answers": [
+        "n3_extended(1, [1, 1])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0, 1.5707963267948966], L10)",
+      "answers": [
+        "n3_math_sum([0, 1.5707963267948966], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 1.5707963267948966], M10)",
+      "answers": [
+        "n3_nums([0, 1.5707963267948966], [0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 1.5707963267948966], N10)",
+      "answers": [
+        "n3_nums_([0, 1.5707963267948966], [0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0, 1.5707963267948966], [0, 1.5707963267948966], O10)",
+      "answers": [
+        "n3_sum_kind([0, 1.5707963267948966], [0, 1.5707963267948966], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0, 1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_275, datatype(Q10)), [0, 1.5707963267948966])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [0, 1.5707963267948966], R10)",
+      "answers": [
+        "n3_sum_value('decimal', [0, 1.5707963267948966], 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0, 1.5707963267948966], 0, 0, S10, T10)",
+      "answers": [
+        "n3_decimal_sum([0, 1.5707963267948966], 0, 0, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([1.5707963267948966], 0, 0, U10, V10)",
+      "answers": [
+        "n3_decimal_sum([1.5707963267948966], 0, 0, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 15707963267948966, -16, W10, X10)",
+      "answers": [
+        "n3_decimal_add(0, 0, 15707963267948966, -16, 15707963267948966, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_lessThan(1, 0)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([1.0, 0], Y10)",
+      "answers": [
+        "n3_math_exponentiation([1.0, 0], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_negation(1, Z10)",
+      "answers": [
+        "n3_math_negation(1, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-1, A11)",
+      "answers": [
+        "n3_result(-1, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([-1, 1.5707963267948966], B11)",
+      "answers": [
+        "n3_math_product([-1, 1.5707963267948966], -1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([-1, 1.5707963267948966], [C11, ...D11])",
+      "answers": [
+        "n3_nums([-1, 1.5707963267948966], [-1, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([-1, 1.5707963267948966], [E11, ...F11])",
+      "answers": [
+        "n3_nums_([-1, 1.5707963267948966], [-1, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.5707963267948966], -1, G11)",
+      "answers": [
+        "n3_product([1.5707963267948966], -1, -1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], -1.5707963267948966, H11)",
+      "answers": [
+        "n3_product([], -1.5707963267948966, -1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-1.5707963267948966, I11)",
+      "answers": [
+        "n3_result(-1.5707963267948966, -1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, -1.5707963267948966], J11)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, -1.5707963267948966], 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-1.5707963267948966, K11)",
+      "answers": [
+        "n3_num(-1.5707963267948966, -1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(0.20787957635076193, L11)",
+      "answers": [
+        "n3_result(0.20787957635076193, 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1, 0.0], M11)",
+      "answers": [
+        "n3_math_product([1, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1, 0.0], [N11, ...O11])",
+      "answers": [
+        "n3_nums([1, 0.0], [1, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1, 0.0], [P11, ...Q11])",
+      "answers": [
+        "n3_nums_([1, 0.0], [1, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], 1, R11)",
+      "answers": [
+        "n3_product([0.0], 1, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0, 1.5707963267948966], S11)",
+      "answers": [
+        "n3_math_product([0, 1.5707963267948966], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 1.5707963267948966], [T11, ...U11])",
+      "answers": [
+        "n3_nums([0, 1.5707963267948966], [0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 1.5707963267948966], [V11, ...W11])",
+      "answers": [
+        "n3_nums_([0, 1.5707963267948966], [0, 1.5707963267948966])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.5707963267948966], 0, X11)",
+      "answers": [
+        "n3_product([1.5707963267948966], 0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0.0, 0.0], Y11)",
+      "answers": [
+        "n3_math_sum([0.0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.0, 0.0], Z11)",
+      "answers": [
+        "n3_nums([0.0, 0.0], [0.0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.0, 0.0], A12)",
+      "answers": [
+        "n3_nums_([0.0, 0.0], [0.0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0.0, 0.0], [0.0, 0.0], B12)",
+      "answers": [
+        "n3_sum_kind([0.0, 0.0], [0.0, 0.0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0.0, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_314, datatype(D12)), [0.0, 0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [0.0, 0.0], E12)",
+      "answers": [
+        "n3_sum_value('decimal', [0.0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0, 0.0], 0, 0, F12, G12)",
+      "answers": [
+        "n3_decimal_sum([0.0, 0.0], 0, 0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0], 0, -1, H12, I12)",
+      "answers": [
+        "n3_decimal_sum([0.0], 0, -1, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, -1, 0, -1, J12, K12)",
+      "answers": [
+        "n3_decimal_add(0, -1, 0, -1, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_cos(0.0, L12)",
+      "answers": [
+        "n3_math_cos(0.0, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 0.20787957635076193, 1.0], M12)",
+      "answers": [
+        "n3_math_product([1.0, 0.20787957635076193, 1.0], 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 0.20787957635076193, 1.0], [N12, ...O12])",
+      "answers": [
+        "n3_nums([1.0, 0.20787957635076193, 1.0], [1.0, 0.20787957635076193, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 0.20787957635076193, 1.0], [P12, ...Q12])",
+      "answers": [
+        "n3_nums_([1.0, 0.20787957635076193, 1.0], [1.0, 0.20787957635076193, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.20787957635076193, 1.0], R12)",
+      "answers": [
+        "n3_nums_([0.20787957635076193, 1.0], [0.20787957635076193, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.20787957635076193, S12)",
+      "answers": [
+        "n3_num(0.20787957635076193, 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.20787957635076193, 1.0], 1.0, T12)",
+      "answers": [
+        "n3_product([0.20787957635076193, 1.0], 1.0, 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0], 0.20787957635076193, U12)",
+      "answers": [
+        "n3_product([1.0], 0.20787957635076193, 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 0.20787957635076193, V12)",
+      "answers": [
+        "n3_product([], 0.20787957635076193, 0.20787957635076193)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sin(0.0, W12)",
+      "answers": [
+        "n3_math_sin(0.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([1.0, 0.20787957635076193, 0.0], X12)",
+      "answers": [
+        "n3_math_product([1.0, 0.20787957635076193, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1.0, 0.20787957635076193, 0.0], [Y12, ...Z12])",
+      "answers": [
+        "n3_nums([1.0, 0.20787957635076193, 0.0], [1.0, 0.20787957635076193, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 0.20787957635076193, 0.0], [A13, ...B13])",
+      "answers": [
+        "n3_nums_([1.0, 0.20787957635076193, 0.0], [1.0, 0.20787957635076193, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.20787957635076193, 0.0], C13)",
+      "answers": [
+        "n3_nums_([0.20787957635076193, 0.0], [0.20787957635076193, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.20787957635076193, 0.0], 1.0, D13)",
+      "answers": [
+        "n3_product([0.20787957635076193, 0.0], 1.0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], 0.20787957635076193, E13)",
+      "answers": [
+        "n3_product([0.0], 0.20787957635076193, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), F13)",
+      "answers": [
+        "rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, -1.57079632679], G13)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, -1.57079632679], 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(-1.57079632679, H13)",
+      "answers": [
+        "n3_num(-1.57079632679, -1.57079632679)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(0.20787957635177984, I13)",
+      "answers": [
+        "n3_result(0.20787957635177984, 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0, 1.0], J13)",
+      "answers": [
+        "n3_math_product([0, 1.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0, 1.0], [K13, ...L13])",
+      "answers": [
+        "n3_nums([0, 1.0], [0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0, 1.0], [M13, ...N13])",
+      "answers": [
+        "n3_nums_([0, 1.0], [0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0], 0, O13)",
+      "answers": [
+        "n3_product([1.0], 0, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([-1.57079632679, 0.0], P13)",
+      "answers": [
+        "n3_math_product([-1.57079632679, 0.0], -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([-1.57079632679, 0.0], [Q13, ...R13])",
+      "answers": [
+        "n3_nums([-1.57079632679, 0.0], [-1.57079632679, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([-1.57079632679, 0.0], [S13, ...T13])",
+      "answers": [
+        "n3_nums_([-1.57079632679, 0.0], [-1.57079632679, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], -1.57079632679, U13)",
+      "answers": [
+        "n3_product([0.0], -1.57079632679, -0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([0.0, -0.0], V13)",
+      "answers": [
+        "n3_math_sum([0.0, -0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.0, -0.0], W13)",
+      "answers": [
+        "n3_nums([0.0, -0.0], [0.0, -0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.0, -0.0], X13)",
+      "answers": [
+        "n3_nums_([0.0, -0.0], [0.0, -0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([-0.0], Y13)",
+      "answers": [
+        "n3_nums_([-0.0], [-0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([0.0, -0.0], [0.0, -0.0], Z13)",
+      "answers": [
+        "n3_sum_kind([0.0, -0.0], [0.0, -0.0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([0.0, -0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_364, datatype(B14)), [0.0, -0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_366, datatype(D14)), [-0.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [0.0, -0.0], E14)",
+      "answers": [
+        "n3_sum_value('decimal', [0.0, -0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([0.0, -0.0], 0, 0, F14, G14)",
+      "answers": [
+        "n3_decimal_sum([0.0, -0.0], 0, 0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([-0.0], 0, -1, H14, I14)",
+      "answers": [
+        "n3_decimal_sum([-0.0], 0, -1, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(-0.0, J14, K14)",
+      "answers": [
+        "n3_decimal(-0.0, 0, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0.20787957635177984, 1.0, 1.0], L14)",
+      "answers": [
+        "n3_math_product([0.20787957635177984, 1.0, 1.0], 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.20787957635177984, 1.0, 1.0], [M14, ...N14])",
+      "answers": [
+        "n3_nums([0.20787957635177984, 1.0, 1.0], [0.20787957635177984, 1.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.20787957635177984, 1.0, 1.0], [O14, ...P14])",
+      "answers": [
+        "n3_nums_([0.20787957635177984, 1.0, 1.0], [0.20787957635177984, 1.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(0.20787957635177984, Q14)",
+      "answers": [
+        "n3_num(0.20787957635177984, 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, 1.0], 0.20787957635177984, R14)",
+      "answers": [
+        "n3_product([1.0, 1.0], 0.20787957635177984, 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0], 0.20787957635177984, S14)",
+      "answers": [
+        "n3_product([1.0], 0.20787957635177984, 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([], 0.20787957635177984, T14)",
+      "answers": [
+        "n3_product([], 0.20787957635177984, 0.20787957635177984)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_product([0.20787957635177984, 1.0, 0.0], U14)",
+      "answers": [
+        "n3_math_product([0.20787957635177984, 1.0, 0.0], 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([0.20787957635177984, 1.0, 0.0], [V14, ...W14])",
+      "answers": [
+        "n3_nums([0.20787957635177984, 1.0, 0.0], [0.20787957635177984, 1.0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([0.20787957635177984, 1.0, 0.0], [X14, ...Y14])",
+      "answers": [
+        "n3_nums_([0.20787957635177984, 1.0, 0.0], [0.20787957635177984, 1.0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.0, 0.0], Z14)",
+      "answers": [
+        "n3_nums_([1.0, 0.0], [1.0, 0.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([1.0, 0.0], 0.20787957635177984, A15)",
+      "answers": [
+        "n3_product([1.0, 0.0], 0.20787957635177984, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_product([0.0], 0.20787957635177984, B15)",
+      "answers": [
+        "n3_product([0.0], 0.20787957635177984, 0.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), C15)",
+      "answers": [
+        "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([1, 2], D15)",
+      "answers": [
+        "n3_math_sum([1, 2], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([1, 2], E15)",
+      "answers": [
+        "n3_nums([1, 2], [1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1, 2], F15)",
+      "answers": [
+        "n3_nums_([1, 2], [1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([2], G15)",
+      "answers": [
+        "n3_nums_([2], [2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([1, 2], [1, 2], H15)",
+      "answers": [
+        "n3_sum_kind([1, 2], [1, 2], 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([1, 2])",
+      "answers": [
+        "n3_integers([1, 2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([2])",
+      "answers": [
+        "n3_integers([2])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('integer', [1, 2], I15)",
+      "answers": [
+        "n3_sum_value('integer', [1, 2], 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([1, 2], 0, J15)",
+      "answers": [
+        "n3_sum([1, 2], 0, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([], 3, K15)",
+      "answers": [
+        "n3_sum([], 3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(3, L15)",
+      "answers": [
+        "n3_result(3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([3, 2], M15)",
+      "answers": [
+        "n3_math_exponentiation([3, 2], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(3, N15)",
+      "answers": [
+        "n3_num(3, 3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(9, O15)",
+      "answers": [
+        "n3_result(9, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([9, 0], P15)",
+      "answers": [
+        "n3_math_sum([9, 0], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([9, 0], Q15)",
+      "answers": [
+        "n3_nums([9, 0], [9, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([9, 0], R15)",
+      "answers": [
+        "n3_nums_([9, 0], [9, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(9, S15)",
+      "answers": [
+        "n3_num(9, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([9, 0], [9, 0], T15)",
+      "answers": [
+        "n3_sum_kind([9, 0], [9, 0], 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([9, 0])",
+      "answers": [
+        "n3_integers([9, 0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('integer', [9, 0], U15)",
+      "answers": [
+        "n3_sum_value('integer', [9, 0], 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([9, 0], 0, V15)",
+      "answers": [
+        "n3_sum([9, 0], 0, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum([], 9, W15)",
+      "answers": [
+        "n3_sum([], 9, 9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([9, 0.5], X15)",
+      "answers": [
+        "n3_math_exponentiation([9, 0.5], 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(3.0, Y15)",
+      "answers": [
+        "n3_result(3.0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_difference([1, 2], Z15)",
+      "answers": [
+        "n3_math_difference([1, 2], -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_difference([3.0, 1.0], A16)",
+      "answers": [
+        "n3_math_difference([3.0, 1.0], 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(3.0, B16)",
+      "answers": [
+        "n3_num(3.0, 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(2.0, C16)",
+      "answers": [
+        "n3_result(2.0, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_quotient([2.0, 2], D16)",
+      "answers": [
+        "n3_math_quotient([2.0, 2], 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(2.0, E16)",
+      "answers": [
+        "n3_num(2.0, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_quotient(2.0, 2, F16)",
+      "answers": [
+        "n3_quotient(2.0, 2, 1.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([3.0, 1.0], G16)",
+      "answers": [
+        "n3_math_sum([3.0, 1.0], 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([3.0, 1.0], H16)",
+      "answers": [
+        "n3_nums([3.0, 1.0], [3.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([3.0, 1.0], I16)",
+      "answers": [
+        "n3_nums_([3.0, 1.0], [3.0, 1.0])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([3.0, 1.0], [3.0, 1.0], J16)",
+      "answers": [
+        "n3_sum_kind([3.0, 1.0], [3.0, 1.0], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([3.0, 1.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_426, datatype(L16)), [3.0, 1.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_428, datatype(N16)), [1.0])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [3.0, 1.0], O16)",
+      "answers": [
+        "n3_sum_value('decimal', [3.0, 1.0], 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([3.0, 1.0], 0, 0, P16, Q16)",
+      "answers": [
+        "n3_decimal_sum([3.0, 1.0], 0, 0, 40, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(3.0, R16, S16)",
+      "answers": [
+        "n3_decimal(3.0, 30, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 30, -1, T16, U16)",
+      "answers": [
+        "n3_decimal_add(0, 0, 30, -1, 30, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([1.0], 30, -1, V16, W16)",
+      "answers": [
+        "n3_decimal_sum([1.0], 30, -1, 40, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(1.0, X16, Y16)",
+      "answers": [
+        "n3_decimal(1.0, 10, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(30, -1, 10, -1, Z16, A17)",
+      "answers": [
+        "n3_decimal_add(30, -1, 10, -1, 40, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 40, -1, B17, C17)",
+      "answers": [
+        "n3_decimal_sum([], 40, -1, 40, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(40, -1, D17)",
+      "answers": [
+        "n3_decimal_value(40, -1, 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(4.0, E17)",
+      "answers": [
+        "n3_result(4.0, 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_quotient([4.0, 2], F17)",
+      "answers": [
+        "n3_math_quotient([4.0, 2], 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(4.0, G17)",
+      "answers": [
+        "n3_num(4.0, 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_quotient(4.0, 2, H17)",
+      "answers": [
+        "n3_quotient(4.0, 2, 2.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_asin(1.0, I17)",
+      "answers": [
+        "n3_math_asin(1.0, 1.5707963267948966)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.0, 2], J17)",
+      "answers": [
+        "n3_math_exponentiation([2.0, 2], 4.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_difference([4.0, 1], K17)",
+      "answers": [
+        "n3_math_difference([4.0, 1], 3.0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([3.0, 0.5], L17)",
+      "answers": [
+        "n3_math_exponentiation([3.0, 0.5], 1.7320508075688772)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(1.7320508075688772, M17)",
+      "answers": [
+        "n3_result(1.7320508075688772, 1.7320508075688772)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_sum([2.0, 1.7320508075688772], N17)",
+      "answers": [
+        "n3_math_sum([2.0, 1.7320508075688772], 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums([2.0, 1.7320508075688772], O17)",
+      "answers": [
+        "n3_nums([2.0, 1.7320508075688772], [2.0, 1.7320508075688772])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([2.0, 1.7320508075688772], P17)",
+      "answers": [
+        "n3_nums_([2.0, 1.7320508075688772], [2.0, 1.7320508075688772])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_nums_([1.7320508075688772], Q17)",
+      "answers": [
+        "n3_nums_([1.7320508075688772], [1.7320508075688772])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1.7320508075688772, R17)",
+      "answers": [
+        "n3_num(1.7320508075688772, 1.7320508075688772)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_kind([2.0, 1.7320508075688772], [2.0, 1.7320508075688772], S17)",
+      "answers": [
+        "n3_sum_kind([2.0, 1.7320508075688772], [2.0, 1.7320508075688772], 'decimal')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_integers([2.0, 1.7320508075688772])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_461, datatype(U17)), [2.0, 1.7320508075688772])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_member(literal(_463, datatype(W17)), [1.7320508075688772])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_sum_value('decimal', [2.0, 1.7320508075688772], X17)",
+      "answers": [
+        "n3_sum_value('decimal', [2.0, 1.7320508075688772], 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([2.0, 1.7320508075688772], 0, 0, Y17, Z17)",
+      "answers": [
+        "n3_decimal_sum([2.0, 1.7320508075688772], 0, 0, 37320508075688772, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(2.0, A18, B18)",
+      "answers": [
+        "n3_decimal(2.0, 20, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(0, 0, 20, -1, C18, D18)",
+      "answers": [
+        "n3_decimal_add(0, 0, 20, -1, 20, -1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([1.7320508075688772], 20, -1, E18, F18)",
+      "answers": [
+        "n3_decimal_sum([1.7320508075688772], 20, -1, 37320508075688772, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal(1.7320508075688772, G18, H18)",
+      "answers": [
+        "n3_decimal(1.7320508075688772, 17320508075688772, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_add(20, -1, 17320508075688772, -16, I18, J18)",
+      "answers": [
+        "n3_decimal_add(20, -1, 17320508075688772, -16, 37320508075688772, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_sum([], 37320508075688772, -16, K18, L18)",
+      "answers": [
+        "n3_decimal_sum([], 37320508075688772, -16, 37320508075688772, -16)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_decimal_value(37320508075688772, -16, M18)",
+      "answers": [
+        "n3_decimal_value(37320508075688772, -16, 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(3.732050807568877, N18)",
+      "answers": [
+        "n3_result(3.732050807568877, 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_exponentiation([2.718281828459045, O18], 3.732050807568877)",
+      "answers": [
+        "n3_math_exponentiation([2.718281828459045, 1.3169578969248166], 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(3.732050807568877, P18)",
+      "answers": [
+        "n3_num(3.732050807568877, 3.732050807568877)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), Q18)",
+      "answers": [
+        "rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_math_negation(1.3169578969248166, R18)",
+      "answers": [
+        "n3_math_negation(1.3169578969248166, -1.3169578969248166)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num(1.3169578969248166, S18)",
+      "answers": [
+        "n3_num(1.3169578969248166, 1.3169578969248166)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_result(-1.3169578969248166, T18)",
+      "answers": [
+        "n3_result(-1.3169578969248166, -1.3169578969248166)"
+      ]
+    }
+  ]
+}

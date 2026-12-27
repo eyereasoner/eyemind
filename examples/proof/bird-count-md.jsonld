@@ -61,8 +61,8 @@
       "uses": [
         "struct('$md:sighting', 'Orchard', 'Blue tit', 'Saturday', 2)",
         "struct('$md:sighting', 'Orchard', 'Blue tit', 'Sunday', 5)",
-        "is_int(5)",
-        "is_int(2)",
+        "is_number(5)",
+        "is_number(2)",
         "gt(5, 2)"
       ]
     },
@@ -117,8 +117,8 @@
       "uses": [
         "struct('$md:sighting', 'Courtyard', 'Robin', 'Saturday', 1)",
         "struct('$md:sighting', 'Courtyard', 'Robin', 'Sunday', 4)",
-        "is_int(4)",
-        "is_int(1)",
+        "is_number(4)",
+        "is_number(1)",
         "gt(4, 1)"
       ]
     },

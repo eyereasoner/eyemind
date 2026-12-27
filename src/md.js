@@ -6,13 +6,18 @@ import { checkProof, readProof } from './proof.js';
 import { readTerm } from './reader.js';
 import { statements } from './statement.js';
 import { EyemindError, Struct, Var, compareTerms } from './terms.js';
-import { write } from './writer.js';
+import { floatText, write } from './writer.js';
 
 const name = /^[A-Za-z][A-Za-z0-9_]*$/;
 const comparisons = new Map([['=', 'identical'], ['!=', 'not_identical'], ['<', 'lt'], ['<=', 'le'], ['>', 'gt'], ['>=', 'ge']]);
 // Between calculated integers, equality compares the results.
 const numeric = new Map([...comparisons, ['=', 'eq'], ['!=', 'ne']]);
-const arithmetic = new Map([['+', 'add'], ['-', 'sub'], ['*', 'mul']]);
+const arithmetic = new Map([['+', 'add'], ['-', 'sub'], ['*', 'mul'], ['/', 'div'], ['^', 'pow']]);
+const precedence = { add: 1, sub: 1, mul: 2, div: 2, pow: 3 };
+// The functions of a calculation: the LS name and the number of arguments.
+const functions = new Map([...['abs', 'sqrt', 'exp', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'degrees', 'radians', 'floor', 'round']
+  .map((name) => [name, [name, 1]]), ['ceiling', ['ceil', 1]], ['ln', ['log', 1]],
+...['log', 'atan2', 'min', 'max'].map((name) => [name, [name, 2]])]);
 const symbols = new Map([...comparisons, ...numeric, ...arithmetic].map(([symbol, predicate]) => [predicate, symbol]));
 const fail = ({ file, line }, message) => { throw new EyemindError(`${file}: line ${line}: Logic Markdown: ${message}`); };
 const call = (name, ...args) => new Struct(name, args);
@@ -22,16 +27,26 @@ function split(text, separator, at) {
 }
 
 // Text that needs no quotes, with runs of spaces read as one, as Markdown
-// shows them. Markup, a stray variable and a number that is not an integer
+// shows them. Markup, a stray variable and digits that are no number
 // have no plain reading, so they give null instead of a surprising string.
 function plain(text) {
   if (!/^[\p{L}\p{N}][^"`*<>[\]\\|\p{C}\p{Zl}\p{Zp}]*$/u.test(text)) return null;
-  if (/^[\d.,]+$/.test(text) || /^https?:\/\//i.test(text) || /\s\?[A-Za-z]/.test(text)) return null;
+  if (/^[\d.,]+$/.test(text) || /^https?:\/\//i.test(text) || /(?:^|[^\p{L}\p{N}])\?[A-Za-z]/u.test(text)) return null;
   return text.replace(/\p{Zs}+/gu, ' ');
 }
 
-function term(text, at, variables, labels) {
+// An integer is exact. A fraction or an exponent makes a decimal number, which
+// is a 64-bit float, as in JSON.
+const NUMBER = /-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/y;
+function number(text, at) {
   if (/^-?\d+$/.test(text)) return BigInt(text);
+  if (!Number.isFinite(Number(text))) fail(at, 'the number ' + text + ' is too large');
+  return Number(text);
+}
+
+function term(text, at, variables, labels) {
+  NUMBER.lastIndex = 0;
+  if (NUMBER.exec(text)?.[0] === text) return number(text, at);
   if (text.startsWith('"')) {
     try { return JSON.parse(text); } catch { fail(at, 'invalid quoted string'); }
   }
@@ -52,7 +67,7 @@ function term(text, at, variables, labels) {
   const string = plain(text);
   if (string !== null) return string;
   if (/^https?:\/\//i.test(text)) fail(at, 'write a web address as <' + text + '> or as a link with a label');
-  fail(at, 'expected text, a quoted string, a link, an integer or ?variable, found ' + (text || 'an empty field'));
+  fail(at, 'expected text, a quoted string, a link, a number or ?variable, found ' + (text || 'an empty field'));
 }
 
 function atom(text, at, variables, labels) {
@@ -61,25 +76,109 @@ function atom(text, at, variables, labels) {
   return { name: match[1], at, args: split(match[2], ',', at).map((value) => term(value, at, variables, labels)) };
 }
 
-// One side of a comparison: a value, or integers and variables joined by
-// spaced operators, * before + and -.
+// One side of a comparison: a value, or a calculation. A calculation has a
+// spaced operator or starts with a parenthesis or one of the functions.
+const calculates = new RegExp('^\\(|^(?:' + [...functions.keys()].join('|') + ')\\(|\\s[-+*/^]\\s');
 function operand(text, at, { variables, labels }) {
-  const parts = new RegExp('^(?:' + VALUES + ')$').test(text) ? [text] : text.split(/\s+([-+*/])\s+/);
-  if (parts.includes('/')) fail(at, 'there is no division, only +, - and *');
-  if (parts.length === 1 && /^-?\d+[-+*/]\d+$/.test(text)) fail(at, 'put spaces around an arithmetic operator, or quote the text ' + text);
-  const values = parts.map((part, i) => i % 2 ? part : term(part, at, variables, labels));
-  const calculated = parts.length > 1;
-  if (calculated && values.some((arg, i) => i % 2 === 0 && !(arg instanceof Var) && typeof arg !== 'bigint')) {
-    fail(at, 'arithmetic requires integers');
+  if (new RegExp('^(?:' + VALUES + ')$').test(text) || !calculates.test(text)) {
+    if (/^(?:\?\w+|\d+)[-+*/^](?:\?\w+|\d+)$/.test(text)) fail(at, 'put spaces around an arithmetic operator, or quote the text ' + text);
+    const value = term(text, at, variables, labels);
+    return { value, calculated: false, variables: new Set(value instanceof Var ? [value] : []) };
   }
-  const sum = [values[0]];
-  for (let i = 1; i < values.length; i += 2) {
-    if (values[i] === '*') sum.push(call('mul', sum.pop(), values[i + 1]));
-    else sum.push(values[i], values[i + 1]);
+  const used = new Set();
+  return { value: expression(text, at, used, (name) => term(name, at, variables, labels)), calculated: true, variables: used };
+}
+
+// Read a whole calculation by precedence: ^ from right to left, then * and /,
+// then + and -, both from left to right.
+function expression(text, at, used, variable) {
+  let index = 0, depth = 0;
+  const space = () => { while (/\s/.test(text[index] ?? '')) index++; };
+  const take = (mark) => {
+    space();
+    if (text[index] !== mark) fail(at, 'expected ' + mark + ' in the calculation, found ' + (text.slice(index) || 'its end'));
+    index++;
+  };
+  const operator = (marks) => {
+    const match = /^\s*([-+*/^])/.exec(text.slice(index));
+    if (!match || !marks.includes(match[1])) return null;
+    const end = index + match[0].length;
+    if (match[0].length === 1 || !/\s/.test(text[end] ?? '')) fail(at, 'put spaces around the arithmetic operator ' + match[1]);
+    index = end;
+    return arithmetic.get(match[1]);
+  };
+  const unit = () => {
+    space();
+    if (text[index] === '(') {
+      if (++depth > 100) fail(at, 'a calculation can nest at most 100 parentheses');
+      index++;
+      const value = sum();
+      take(')');
+      depth--;
+      return value;
+    }
+    NUMBER.lastIndex = index;
+    const digits = NUMBER.exec(text)?.[0];
+    if (digits) {
+      index += digits.length;
+      return number(digits, at);
+    }
+    const [word] = /^\??[A-Za-z]\w*/.exec(text.slice(index)) ?? [];
+    if (!word) fail(at, 'expected a number, ?variable or function in the calculation, found ' + (text.slice(index) || 'its end'));
+    index += word.length;
+    if (word.startsWith('?')) {
+      const value = variable(word);
+      used.add(value);
+      return value;
+    }
+    if (text[index] !== '(') {
+      if (word === 'pi' || word === 'e') return word;
+      fail(at, 'arithmetic requires numbers, found ' + word);
+    }
+    if (!functions.has(word)) fail(at, 'unknown function ' + word + '; the functions are ' + [...functions.keys()].join(', '));
+    if (++depth > 100) fail(at, 'a calculation can nest at most 100 parentheses');
+    const [name, count] = functions.get(word), args = [];
+    for (let i = 0; i < count; i++) {
+      take(i ? ',' : '(');
+      args.push(sum());
+    }
+    take(')');
+    depth--;
+    return call(name, ...args);
+  };
+  const power = () => {
+    space();
+    const negative = text[index] === '-';
+    const base = unit();
+    const name = operator('^');
+    if (name === null) return base;
+    // Mathematics reads -2 ^ 2 as -4, and other readers as 4.
+    if (negative) fail(at, 'put a negative base of ^ in parentheses');
+    if (++depth > 100) fail(at, 'a calculation can nest at most 100 powers');
+    const value = call(name, base, power());
+    depth--;
+    return value;
+  };
+  const chain = (next, marks) => {
+    let value = next();
+    for (let name; (name = operator(marks)) !== null;) value = call(name, value, next());
+    return value;
+  };
+  const sum = () => chain(() => chain(power, '*/'), '+-');
+  const value = sum();
+  space();
+  if (index < text.length) fail(at, 'the calculation ends before ' + text.slice(index));
+  return value;
+}
+
+// The first comparison operator outside values and parentheses, if any.
+function comparisonIn(text) {
+  let depth = 0;
+  for (const match of text.matchAll(new RegExp(VALUES + '|([()])|(!=|<=|>=|=|<|>)', 'g'))) {
+    if (match[1]) depth += match[1] === '(' ? 1 : -1;
+    else if (match[2] && depth === 0) return { symbol: match[2], index: match.index };
   }
-  let value = sum[0];
-  for (let i = 1; i < sum.length; i += 2) value = call(arithmetic.get(sum[i]), value, sum[i + 1]);
-  return { value, calculated, variables: new Set(values.filter((arg) => arg instanceof Var)) };
+  return null;
 }
 
 function condition(rule, text, at) {
@@ -90,13 +189,16 @@ function condition(rule, text, at) {
     if (rule.some.has(variable)) fail(at, some[1] + ' is already introduced by some');
     rule.some.set(variable, at);
   } else if (/^not\s+/.test(text)) rule.negative.push(atom(text.slice(3).trim(), at, variables, labels));
-  else if (/^[A-Za-z]\w*\s*\(/.test(text)) rule.positive.push(atom(text, at, variables, labels));
   else {
-    const found = [...text.matchAll(new RegExp(VALUES + '|(!=|<=|>=|=|<|>)', 'g'))].find((match) => match[1]);
+    const found = comparisonIn(text);
+    if (!found && /^[A-Za-z]\w*\s*\(/.test(text)) {
+      rule.positive.push(atom(text, at, variables, labels));
+      return;
+    }
     if (!found) fail(at, 'expected a relation or comparison');
-    const [left, right] = [text.slice(0, found.index), text.slice(found.index + found[1].length)]
-      .map((side) => operand(side.trim(), at, rule));
-    rule.tests.push({ symbol: found[1], left, right, at });
+    const { symbol, index } = found;
+    const [left, right] = [text.slice(0, index), text.slice(index + symbol.length)].map((side) => operand(side.trim(), at, rule));
+    rule.tests.push({ symbol, left, right, at });
   }
 }
 
@@ -114,13 +216,16 @@ function tests({ positive, tests, variables }) {
       if (!known.has(variable)) fail(at, label(variable) + ' needs a positive body relation or an earlier calculation');
     }
     if (assigned || left.calculated || right.calculated || (symbol !== '=' && symbol !== '!=')) {
-      // Arithmetic also recognizes constants such as pi. Text in Markdown
-      // always denotes a string, so only integers may reach it.
-      for (const { value } of [left, right]) {
-        if (typeof value === 'string' || value.name === 'iri' || value.name === '$local') fail(at, symbol + ' requires integers');
+      // Arithmetic also recognizes constants such as pi. A value in Markdown
+      // with that text is a string, so only numbers may reach it.
+      for (const { value, calculated } of [left, right]) {
+        if (!calculated && (typeof value === 'string' || value instanceof Struct)) fail(at, symbol + ' requires numbers');
       }
-      for (const variable of used) goals.push(call('is_int', variable));
-      goals.push(call(assigned ? 'is' : numeric.get(symbol), left.value, right.value));
+      for (const variable of used) goals.push(call('is_number', variable));
+      const goal = call(assigned ? 'is' : numeric.get(symbol), left.value, right.value);
+      // LS sets a goal with an unbound variable aside when it raises an error.
+      // Alone in once, an undefined calculation ends the run where it stands.
+      goals.push(assigned ? call('once', goal) : goal);
     } else goals.push(call(comparisons.get(symbol), left.value, right.value));
     if (assigned) {
       known.add(left.value);
@@ -267,7 +372,12 @@ export function compileMd(inputs) {
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
-  return { kind: 'md', program: new Program(sources), prefixes: {}, compiled: { outputs, witnesses, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
+  const program = new Program(sources);
+  program.locate = ({ id }, message) => {
+    const { file, line } = program.sources[id - 1];
+    return file + ': line ' + line + ': Logic Markdown: ' + message;
+  };
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
@@ -275,7 +385,7 @@ export function compileMd(inputs) {
 const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // Write text bare when the compiler reads it back as the same string, also
 // as an argument, where a comma would split it.
-const literal = (arg) => typeof arg === 'bigint' || (plain(arg) === arg && !arg.includes(',')) ? String(arg) : JSON.stringify(arg);
+const literal = (arg) => typeof arg === 'number' ? floatText(arg) : typeof arg === 'bigint' || (plain(arg) === arg && !arg.includes(',')) ? String(arg) : JSON.stringify(arg);
 const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
 
 // How one document shows its values. A thing introduced by some has no name,
@@ -338,12 +448,25 @@ function answers(result, loaded, show) {
 
 // Markdown for a premise, with its data escaped and its links live.
 function describe(goal, show) {
+  if (goal.name === 'once') return describe(goal.args[0], show);
   const inner = (arg) => describe(arg, show);
   if (!(goal instanceof Struct) || ['iri', '$local', 'skolem'].includes(goal.name)) return show(goal);
   if (goal.name === 'not') return 'not ' + inner(goal.args[0]);
   if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
-  return symbol ? goal.args.map(inner).join(' ' + escape(symbol) + ' ') : escape(write(goal));
+  if (goal.name in precedence) {
+    // Keep only the parentheses that the order of the operators needs.
+    const rank = precedence[goal.name], power = goal.name === 'pow';
+    const side = (arg, first) => {
+      const inside = arg instanceof Struct ? precedence[arg.name] ?? 4 : 4;
+      const wrap = inside < rank || (inside === rank && first === power) || (power && first && !(arg instanceof Struct) && arg < 0);
+      return wrap ? '(' + inner(arg) + ')' : inner(arg);
+    };
+    return side(goal.args[0], true) + ' ' + escape(symbol) + ' ' + side(goal.args[1], false);
+  }
+  if (symbol) return goal.args.map(inner).join(' ' + escape(symbol) + ' ');
+  const spelled = [...functions].find(([, [name, count]]) => name === goal.name && count === goal.args.length);
+  return spelled ? spelled[0] + '(' + goal.args.map(inner).join(', ') + ')' : escape(write(goal));
 }
 
 // Follow only the steps reachable from answers. A shared premise needs
@@ -365,7 +488,7 @@ export function explainMd(loaded, document) {
     if (!step?.uses.length) lines.push('- ' + label + ' is a given fact.');
     else {
       const source = loaded.program.sources[Number(step.by.args[0]) - 1];
-      const reasons = step.uses.filter((term) => term.name !== 'is_int').map((term) => describe(term, show));
+      const reasons = step.uses.filter((term) => term.name !== 'is_number').map((term) => describe(term, show));
       lines.push('- ' + label + ' follows from ' + reasons.join(' and ') + ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').');
       for (const premise of step.uses) if (premise.name.startsWith('$md:')) pending.push(premise);
     }

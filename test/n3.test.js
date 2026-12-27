@@ -26,6 +26,14 @@ const checkedReason = (text) => {
 };
 const P = '@prefix : <http://example.org/#>.\n';
 
+test('exponentiation gives the exponent in a backward rule, and awaits one that a later goal supplies', () => {
+  const M = P + '@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n';
+  assert.match(checkedReason(M + `{ 1 :f ?D } => { :r :is ?D }.
+{ ?A :f ?D } <= { (?A 1) math:sum ?F. (2 ?U) math:exponentiation ?F. ?U math:negation ?D }.`), /:r :is -1\.0 \./);
+  // Solving early would give 3.0, which does not match the integer 3.
+  assert.match(checkedReason(M + ':a :n 3. { (2 ?n) math:exponentiation 8. :a :n ?n } => { :r :is ?n }.'), /:r :is 3 \./);
+});
+
 // Clauses as plain data, without what terms remember of earlier searches.
 const stated = (sources) => JSON.parse(JSON.stringify(sources, (name, value) => (name === 'number' || name === 'numbering' ? undefined
   : typeof value === 'bigint' ? `${value}n` : Object.is(value, -0) ? '-0.0' : value)));

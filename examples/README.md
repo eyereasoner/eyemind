@@ -303,6 +303,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Pell solutions beyond machine-sized integers](https://eyereasoner.github.io/eyemind/examples/deck/pell-equation) (Logic Script) — Exact Pell solutions through step 50, checked against the defining equation
 - [Points-to analysis](https://eyereasoner.github.io/eyemind/examples/deck/pointer-analysis-pl) (Prolog) — Inclusion rules run to a fixpoint find which objects each pointer may reach through copies, a store and a load
 - [Polynomial Roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial) (Logic Script) — Complex roots of polynomials up to degree 4 by Cardan and Lagrange
+- [Powers of complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-n3) (Notation3) — Powers, an arcsine and an arccosine of complex numbers through their polar form
 - [Quadratic formula](https://eyereasoner.github.io/eyemind/examples/deck/quadratic-formula-pl) (Prolog) — The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back into its equation
 - [Reachable numbers in Logical English, with tabling](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le) (Logical English) — A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered
 - [Recover four data bits after one bit flips](https://eyereasoner.github.io/eyemind/examples/deck/hamming-code) (Logic Script) — Parity syndromes and correction of a single flipped bit in Hamming(7,4)
@@ -317,6 +318,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [The zeta function](https://eyereasoner.github.io/eyemind/examples/deck/zeta) (Logic Script) — Exact Bernoulli numbers give zeta at the negative and even integers, and Borwein's series over complex terms finds zeros on Riemann's critical line
 - [Type Inference](https://eyereasoner.github.io/eyemind/examples/deck/type-inference) (Logic Script) — Typing rules for a small expression language, run as a checker
 - [Vector similarity](https://eyereasoner.github.io/eyemind/examples/deck/vector-similarity-pl) (Prolog) — The dot product, lengths and cosine similarity of two vectors, computed with tabled list folds
+- [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md) (Logic Markdown) — Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine
 - [Zeros on the critical line](https://eyereasoner.github.io/eyemind/examples/deck/zeta-zeros) (Logic Script) — Exact interval arithmetic proves sign changes of Hardy's Z, so the first three zeros of zeta lie on Riemann's critical line
 
 ## People and places

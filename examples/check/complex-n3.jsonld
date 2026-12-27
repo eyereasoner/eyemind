@@ -1,0 +1,13 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 1,
+  "steps": 13,
+  "answers": [
+    "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))"
+  ],
+  "halted": false,
+  "failures": []
+}

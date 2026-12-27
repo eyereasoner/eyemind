@@ -56,17 +56,24 @@ export const tests = {
       .replace('[x] discount(Alice)', '[ ] discount(Alice)');
     const loaded = compile(source);
     assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Carol |\n');
-    assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires integers/);
+    assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires numbers/);
   },
 
   'Logic Markdown says how to repair values and arithmetic it does not read'() {
     const rule = (condition) => discount.replace('- ?age < 18', '- ' + condition);
     for (const [source, message] of [
-      [discount.replace('16 ', '1.5 '), /expected text, a quoted string, a link, an integer or \?variable, found 1\.5/],
+      [discount.replace('16 ', '1,5 '), /expected text, a quoted string, a link, a number or \?variable, found 1,5/],
       [discount.replace('Alice |', 'https://example.org/ |'), /write a web address as <https:\/\/example\.org\/>/],
-      [rule('?age / 2 < 9'), /there is no division/],
+      [rule('?age % 2 = 1'), /found \?age % 2/],
+      [rule('(?age + 1 < 9'), /expected a relation or comparison/],
+      [rule('root(?age) < 5 + 1'), /expected text/],
+      [rule('5 + root(?age) < 9'), /unknown function root; the functions are abs, sqrt/],
+      [rule('log(?age) < 2'), /expected , in the calculation/],
+      [rule('-2 ^ 2 < ?age'), /put a negative base of \^ in parentheses/],
+      [rule('?age + 1e999 < 9'), /too large/],
+      [rule('?age^2 < 9'), /put spaces around/],
       [rule('?age < 9+9'), /put spaces around/],
-      [rule('?age + young < 18'), /arithmetic requires integers/],
+      [rule('?age + young < 18'), /arithmetic requires numbers, found young/],
       [rule('?age < ?limit'), /\?limit needs a positive body relation or an earlier calculation/],
     ]) assert.throws(() => compile(source), message);
     const recursive = '## Facts\n### n\n| N |\n| --- |\n| 1 |\n## Rules\n### n(?y)\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
@@ -94,6 +101,24 @@ export const tests = {
     const loaded = compileMd(inputs);
     const answer = writeMd(run(loaded.program), loaded);
     assert.ok(answer.includes('| [Ada\\_L](https://example.org/a_b?x=1,2) | Tea | "\\[x\\](https://example.org/)" |'), answer);
+  },
+
+  'Logic Markdown writes a calculation back with the parentheses it needs and says where one is undefined'() {
+    const page = (condition, value = 4) => ['## Facts', '### n', '| N |', '| --- |', '| ' + value + ' |', '## Rules', '### r(?y)', '- n(?x)',
+      '- ?y = ' + condition, '## Questions', '- r(?y)'].join('\n');
+    for (const [source, shown] of [
+      ['(?x + 1) * 2 ^ 3 ^ 1', '40 = (4 + 1) \\* 2 ^ 3 ^ 1'],
+      ['?x - (2 - 1) - 1', '2 = 4 - (2 - 1) - 1'],
+      ['(2 ^ 3) ^ ?x / (1 * 2)', '2048.0 = (2 ^ 3) ^ 4 / (1 \\* 2)'],
+      ['(-1) ^ ?x + ln(1)', '1.0 = (-1) ^ 4 + ln(1)'],
+      ['ceiling(log(?x, 2) / pi)', '1 = ceiling(log(4, 2) / pi)'],
+    ]) {
+      const loaded = compile(page(source));
+      const text = explainMd(loaded, run(loaded.program, { proof: true }).proof);
+      assert.ok(text.includes(' and ' + shown + ' ('), text);
+    }
+    assert.throws(() => run(compile(page('ln(?x)', 0)).program), /^EyemindError: fare\.md: line 7: Logic Markdown: arithmetic: log math domain error$/);
+    assert.throws(() => compile(page('('.repeat(20000) + '?x' + ')'.repeat(20000))), /at most 100/);
   },
 
   'Logic Markdown explains introduced things under one number and rejects a proof that swaps them'() {

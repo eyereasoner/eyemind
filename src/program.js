@@ -116,6 +116,8 @@ function pushGoals(goal, out) {
 export class Program {
   constructor(sources, without = null) {
     this.sources = [...sources];
+    // (Clause, Message) => Message with the place in the document, if known.
+    this.locate = null;
     // Tabled relations are declared, not stated as clauses, so they take no
     // clause number.
     const declared = this.sources.filter((source) => source.kind === 'tabled');

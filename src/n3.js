@@ -851,7 +851,12 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
     const bound = new Set(kind === 'backward' ? headKeys : []);
     const known = (keys) => [...keys].every((key) => bound.has(key));
     const named = (keys) => `[${[...keys].filter((key) => ctx.names.has(key)).map((key) => ctx.names.get(key)).join(', ')}]`;
-    return bodyTriples.flatMap((x) => {
+    const suppliedLater = (keys, index) => bodyTriples.slice(index + 1).some((y) => {
+      if (!isPlainTriple(y) && TESTS.has(y.p.v)) return false;
+      const supplied = isPlainTriple(y) ? keysOfTriple(y) : keysOf(y.o);
+      return [...keys].some((key) => supplied.has(key));
+    });
+    return bodyTriples.flatMap((x, index) => {
       const compiled = goal(x, false);
       const p = x.p.t === 'iri' ? x.p.v : null;
       if (isPlainTriple(x)) {
@@ -863,6 +868,11 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
         if (known(keysOf(x.s))) keysOf(x.o, bound);
         else if (known(keysOf(x.o))) keysOf(x.s, bound);
         else alternatives = [keysOf(x.s), keysOf(x.o)];
+      } else if (p === `${MATH}exponentiation` && x.s.t === 'list' && x.s.items.length === 2 &&
+          known(keysOf(x.o, keysOf(x.s.items[0]))) && !suppliedLater(keysOf(x.s.items[1]), index)) {
+        // A base and a power also give the exponent. It is a float, so an
+        // exponent that a later goal supplies, such as 3, is awaited instead.
+        keysOf(x.s, bound);
       } else if (known(builtinInputs(x, outside(x)))) {
         builtinBinds(x, bound);
       } else {

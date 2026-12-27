@@ -40,7 +40,7 @@
       ],
       "uses": [
         "struct('$md:passenger', 'Alice', 16, 'true')",
-        "is_int(16)",
+        "is_number(16)",
         "lt(16, 18)"
       ]
     },
@@ -74,7 +74,7 @@
       ],
       "uses": [
         "struct('$md:passenger', 'Carol', 72, 'true')",
-        "is_int(72)",
+        "is_number(72)",
         "ge(72, 65)"
       ]
     },
