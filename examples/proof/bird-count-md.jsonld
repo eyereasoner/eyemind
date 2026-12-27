@@ -61,8 +61,8 @@
       "uses": [
         "struct('$md:sighting', 'Orchard', 'Blue tit', 'Saturday', 2)",
         "struct('$md:sighting', 'Orchard', 'Blue tit', 'Sunday', 5)",
-        "is_number(5)",
-        "is_number(2)",
+        "once(or(is_number(5), raise_error('arithmetic: ?after must be a number or a date')))",
+        "once(or(is_number(2), raise_error('arithmetic: ?before must be a number or a date')))",
         "gt(5, 2)"
       ]
     },
@@ -117,8 +117,8 @@
       "uses": [
         "struct('$md:sighting', 'Courtyard', 'Robin', 'Saturday', 1)",
         "struct('$md:sighting', 'Courtyard', 'Robin', 'Sunday', 4)",
-        "is_number(4)",
-        "is_number(1)",
+        "once(or(is_number(4), raise_error('arithmetic: ?after must be a number or a date')))",
+        "once(or(is_number(1), raise_error('arithmetic: ?before must be a number or a date')))",
         "gt(4, 1)"
       ]
     },

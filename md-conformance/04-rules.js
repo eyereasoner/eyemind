@@ -150,7 +150,7 @@ conformance("MD: unsafe comparison", [
   stdout([]),
 ])
 
-conformance("MD: multiplication before addition, over integers only", [
+conformance("MD: multiplication before addition", [
   spec("MD-SPEC.4"),
   args("p0.md"),
   file("p0.md", [
@@ -164,6 +164,7 @@ conformance("MD: multiplication before addition, over integers only", [
     "## Rules",
     "### total(?x, ?sum)",
     "- buy(?x, ?n, ?price)",
+    "- ?price != free",
     "- ?sum = 10 + ?n * ?price",
     "## Questions",
     "- total(?x, ?sum)",
@@ -186,6 +187,7 @@ conformance("MD: subtraction from left to right", [
     "## Rules",
     "### left(?x, ?rest)",
     "- buy(?x, ?n, ?price)",
+    "- ?price != free",
     "- ?rest = 10 - ?n - ?price",
     "## Questions",
     "- left(?x, ?rest)",
@@ -208,6 +210,7 @@ conformance("MD: a comparison of expressions and a later use of a result", [
     "## Rules",
     "### dear(?x, ?twice)",
     "- buy(?x, ?n, ?price)",
+    "- ?price != free",
     "- ?n * ?price > ?price + 5",
     "- ?cost = ?n * ?price",
     "- ?twice = ?cost * 2",
@@ -232,6 +235,7 @@ conformance("MD: an equality with an operator tests a known variable", [
     "## Rules",
     "### next(?x)",
     "- buy(?x, ?n, ?price)",
+    "- ?price != free",
     "- ?price = ?n + 1",
     "## Questions",
     "- next(?x)",
@@ -351,7 +355,7 @@ conformance("MD: arithmetic on text is refused", [
   stdout([]),
 ])
 
-conformance("MD: a quotient is a decimal", [
+conformance("MD: a quotient is an exact decimal when it ends", [
   spec("MD-SPEC.4"),
   args("p0.md"),
   file("p0.md", [
@@ -360,16 +364,341 @@ conformance("MD: a quotient is a decimal", [
     "| C0 |",
     "| --- |",
     "| 3 |",
-    "| 4 |",
+    "| 16 |",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
-    "- ?y = ?x / 2",
+    "- ?y = ?x / 8",
     "## Questions",
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 3 | 1.5 |", "| 4 | 2.0 |"]),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 3 | 0.375 |", "| 16 | 2 |"]),
+])
+
+conformance("MD: a quotient that does not end keeps 34 digits", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1 |",
+    "| 2 |",
+    "| 200 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x / 3",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 0.3333333333333333333333333333333333 |", "| 2 | 0.6666666666666666666666666666666667 |", "| 200 | 66.66666666666666666666666666666667 |"]),
+])
+
+conformance("MD: decimal sums, differences and products are exact", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 0.1 |",
+    "| 1.05 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x + 0.2 - 0.05 * 3",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.15 |", "| 1.05 | 1.1 |"]),
+])
+
+conformance("MD: a whole power of a decimal is exact", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| -0.5 |",
+    "| 1.1 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x ^ 3",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| -0.5 | -0.125 |", "| 1.1 | 1.331 |"]),
+])
+
+conformance("MD: a whole power has an integral exponent however it is written", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1.5 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x ^ 2.0",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1.5 | 2.25 |"]),
+])
+
+conformance("MD: a calculation with a float gives a float", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 0.1 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x + 2e-1",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.30000000000000004e0 |"]),
+])
+
+conformance("MD: a function beyond arithmetic gives a float", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2.25 |",
+    "| 9 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = sqrt(?x)",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2.25 | 1.5e0 |", "| 9 | 3.0e0 |"]),
+])
+
+conformance("MD: a decimal exponent gives a float", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2.25 |",
+    "| 4 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x ^ 0.5",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2.25 | 1.5e0 |", "| 4 | 2.0e0 |"]),
+])
+
+conformance("MD: exact numbers round to integers", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| -2.5 |",
+    "| 0.5 |",
+    "| 1.5 |",
+    "| 2.51 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = round(?x) + 10 * floor(?x) + 100 * ceiling(?x)",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| -2.5 | -232 |", "| 0.5 | 100 |", "| 1.5 | 212 |", "| 2.51 | 323 |"]),
+])
+
+conformance("MD: minimum and maximum of exact numbers", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1 |",
+    "| 1.5 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = max(?x, 1.25) - min(?x, 1.25)",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 0.25 |", "| 1.5 | 0.25 |"]),
+])
+
+conformance("MD: minimum with a float is a float", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1.25 |",
+    "| 2 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = min(?x, 15e-1)",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1.25 | 1.25e0 |", "| 2 | 1.5e0 |"]),
+])
+
+conformance("MD: decimals compare exactly", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 | C1 |",
+    "| --- | --- |",
+    "| 0.1 | 0.2 |",
+    "| 0.1 | 0.3 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x, ?y)",
+    "- ?x + ?y = 0.3",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.2 |"]),
+])
+
+conformance("MD: a float compares with a converted decimal", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1e-1 |",
+    "| 0.1 |",
+    "| 0.10000000000000000001 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x <= 1e-1",
+    "- ?x >= 1e-1",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 0.1 |", "| 0.10000000000000000001 |", "| 0.1e0 |"]),
+])
+
+conformance("MD: a calculated number matches a table", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 | C1 |",
+    "| --- | --- |",
+    "| 0.5 | 4 |",
+    "### size",
+    "| C0 | C1 |",
+    "| --- | --- |",
+    "| 2 | two |",
+    "| 2e0 | float two |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- product(?x, ?p)",
+    "- size(?p, ?y)",
+    "### product(?x, ?p)",
+    "- n(?x, ?k)",
+    "- ?p = ?x * ?k",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.5 | two |"]),
+])
+
+conformance("MD: zero to a negative power ends the run", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 0.0 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = ?x ^ -1",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: dividing a decimal by zero ends the run", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 0 |",
+    "## Rules",
+    "### r(?x, ?y)",
+    "- n(?x)",
+    "- ?y = 1.5 / ?x",
+    "## Questions",
+    "- r(?x, ?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
 ])
 
 conformance("MD: powers apply first and from right to left", [
@@ -492,7 +821,7 @@ conformance("MD: roots and logarithms", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 5.0 |", "| 9 | 6.0 |"]),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 5.0e0 |", "| 9 | 6.0e0 |"]),
 ])
 
 conformance("MD: functions nest and take calculations", [
@@ -533,7 +862,7 @@ conformance("MD: constants and angles", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 89.0 |"]),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 89.0e0 |"]),
 ])
 
 conformance("MD: rounding gives integers", [
@@ -574,7 +903,7 @@ conformance("MD: exponential of a logarithm of e", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0 | 2.0 |"]),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0 | 2.0e0 |"]),
 ])
 
 conformance("MD: a function on the left of a comparison", [
@@ -607,11 +936,11 @@ conformance("MD: a calculation compares numerical values and a plain equality co
     "| C0 |",
     "| --- |",
     "| 1 |",
-    "| 1.0 |",
+    "| 1e0 |",
     "## Rules",
     "### same(?x)",
     "- n(?x)",
-    "- ?x = 1",
+    "- ?x = 1.0",
     "### equal(?x)",
     "- n(?x)",
     "- ?x + 0 = 1",
@@ -620,7 +949,7 @@ conformance("MD: a calculation compares numerical values and a plain equality co
     "- equal(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### same(?x)", "", "| x |", "| --- |", "| 1 |", "", "### equal(?x)", "", "| x |", "| --- |", "| 1.0 |", "| 1 |"]),
+  stdout(["## Answers", "", "### same(?x)", "", "| x |", "| --- |", "| 1 |", "", "### equal(?x)", "", "| x |", "| --- |", "| 1.0e0 |", "| 1 |"]),
 ])
 
 conformance("MD: an earlier condition guards an undefined result", [
@@ -642,10 +971,10 @@ conformance("MD: an earlier condition guards an undefined result", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 2.0 |"]),
+  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 2 |"]),
 ])
 
-conformance("MD: text makes a function condition fail", [
+conformance("MD: text in a calculation ends the run", [
   spec("MD-SPEC.4"),
   args("p0.md"),
   file("p0.md", [
@@ -662,8 +991,9 @@ conformance("MD: text makes a function condition fail", [
     "## Questions",
     "- r(?x)",
   ]),
-  stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 1 |"]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
 ])
 
 conformance("MD: division by zero ends the run", [
@@ -1049,6 +1379,158 @@ conformance("MD: an undefined result ends the run before a later calculation", [
     "- ?z = ?y + 1",
     "## Questions",
     "- r(?x, ?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: text in an ordering ends the run", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| one |",
+    "| 1 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x < 5",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: an earlier condition excludes text", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| one |",
+    "| 1 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x != one",
+    "- ?x < 5",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 1 |"]),
+])
+
+conformance("MD: dates are ordered", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2025-12-31 |",
+    "| 2026-12-23 |",
+    "| 2026-12-24 |",
+    "| 2025-02-28 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x < 2026-12-24",
+    "- ?x >= 2025-12-31",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 2025-12-31 |", "| 2026-12-23 |"]),
+])
+
+conformance("MD: dates in two columns are compared", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 | C1 |",
+    "| --- | --- |",
+    "| 2026-09-30 | 2026-10-01 |",
+    "| 2026-10-01 | 2026-09-30 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x, ?y)",
+    "- ?x <= ?y",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 2026-09-30 |"]),
+])
+
+conformance("MD: a date and a number have no order", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2026-12-24 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x < 5",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: dates have no arithmetic", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2026-12-24 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?y = ?x + 1",
+    "## Questions",
+    "- r(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a written date has no arithmetic", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 1 |",
+    "## Rules",
+    "### r(?x)",
+    "- n(?x)",
+    "- ?x + 1 = 2026-12-24",
+    "## Questions",
+    "- r(?x)",
   ]),
   exit(1),
   stderr("nonempty"),

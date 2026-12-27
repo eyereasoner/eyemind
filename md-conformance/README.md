@@ -16,8 +16,8 @@ node md-conformance/run.js --command "eyemind"
 
 | File | Specification | Cases | Topic |
 | --- | --- | ---: | --- |
-| [02-documents.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/02-documents.js) | MD-SPEC.2 | 5 | Documents |
-| [03-facts.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/03-facts.js) | MD-SPEC.3 | 20 | Facts |
-| [04-rules.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/04-rules.js) | MD-SPEC.4 | 48 | Rules |
+| [02-documents.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/02-documents.js) | MD-SPEC.2 | 20 | Documents |
+| [03-facts.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/03-facts.js) | MD-SPEC.3 | 28 | Facts |
+| [04-rules.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/04-rules.js) | MD-SPEC.4 | 70 | Rules |
 | [05-answers.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/05-answers.js) | MD-SPEC.5 | 7 | Answers |
 | [06-expectations.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/06-expectations.js) | MD-SPEC.6 | 6 | Expectations |

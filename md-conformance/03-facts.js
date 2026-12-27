@@ -180,7 +180,7 @@ conformance("MD: a link differs from its label and address as text", [
   stdout(["## Answers", "", "### item(Ada)", "", "No.", "", "### item(\"https://example.org/a\")", "", "No.", "", "### item(<https://example.org/a>)", "", "Yes."]),
 ])
 
-conformance("MD: decimals are numbers apart from integers and text", [
+conformance("MD: equal exact numbers are one value and floats and text are others", [
   spec("MD-SPEC.3"),
   args("p0.md"),
   file("p0.md", [
@@ -198,7 +198,42 @@ conformance("MD: decimals are numbers apart from integers and text", [
     "- item(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### item(2.5)", "", "Yes.", "", "### item(?x)", "", "| x |", "| --- |", "| 2.0 |", "| 2 |", "| 2.5 |", "| \"2.0\" |"]),
+  stdout(["## Answers", "", "### item(2.5)", "", "Yes.", "", "### item(?x)", "", "| x |", "| --- |", "| 2 |", "| 2.5e0 |", "| 2.5 |", "| \"2.0\" |"]),
+])
+
+conformance("MD: a decimal keeps all its digits", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| 0.1234567890123456789012345678901234567890 |",
+    "| -0.50 |",
+    "| -0.0 |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| -0.5 |", "| 0 |", "| 0.123456789012345678901234567890123456789 |"]),
+])
+
+conformance("MD: a float beyond binary64 is refused", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| 1e999 |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
 ])
 
 conformance("MD: a decimal comma needs quotes", [
@@ -366,4 +401,112 @@ conformance("MD: a link into another file is refused", [
   exit(1),
   stderr("nonempty"),
   stdout([]),
+])
+
+conformance("MD: dates are values apart from strings", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2026-12-24 |",
+    "| \"2026-12-24\" |",
+    "| 2024-02-29 |",
+    "| 0099-01-01 |",
+    "## Questions",
+    "- n(2026-12-24)",
+    "- n(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### n(2026-12-24)", "", "Yes.", "", "### n(?x)", "", "| x |", "| --- |", "| \"2026-12-24\" |", "| 0099-01-01 |", "| 2024-02-29 |", "| 2026-12-24 |"]),
+])
+
+conformance("MD: a day that does not exist is refused", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 2026-02-29 |",
+    "## Questions",
+    "- n(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a leading zero needs quotes", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 0475 |",
+    "## Questions",
+    "- n(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a capital exponent needs quotes", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| 12E4 |",
+    "## Questions",
+    "- n(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: quoted codes keep their characters", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| \"0475\" |",
+    "| \"12E4\" |",
+    "| \"12e4\" |",
+    "| 0475 12 34 |",
+    "| 0.5 |",
+    "## Questions",
+    "- n(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### n(?x)", "", "| x |", "| --- |", "| 0.5 |", "| \"0475\" |", "| 0475 12 34 |", "| \"12E4\" |", "| \"12e4\" |"]),
+])
+
+conformance("MD: composed and decomposed letters are the same", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### n",
+    "| C0 |",
+    "| --- |",
+    "| Zoé |",
+    "## Questions",
+    "- n(Zoé)",
+    "- n(\"Zoé\")",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### n(Zoé)", "", "Yes.", "", "### n(\"Zoé\")", "", "Yes."]),
 ])

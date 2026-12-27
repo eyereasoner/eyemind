@@ -40,7 +40,7 @@
       ],
       "uses": [
         "struct('$md:passenger', 'Alice', 16, 'true')",
-        "is_number(16)",
+        "once(or(is_number(16), raise_error('arithmetic: ?age must be a number or a date')))",
         "lt(16, 18)"
       ]
     },
@@ -74,7 +74,7 @@
       ],
       "uses": [
         "struct('$md:passenger', 'Carol', 72, 'true')",
-        "is_number(72)",
+        "once(or(is_number(72), raise_error('arithmetic: ?age must be a number or a date')))",
         "ge(72, 65)"
       ]
     },

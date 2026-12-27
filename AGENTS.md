@@ -101,6 +101,7 @@ instead.
   - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
     `md-lines.js` reads lines, quoted fields and links for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
+    `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
     compiled statements for Datalog, Prolog, Logic Markdown and Logical English.

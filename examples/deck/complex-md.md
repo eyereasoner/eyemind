@@ -58,7 +58,7 @@ These numbers have whole parts, so their products are exact.
 | 3 + 4i | 3 | 4 |
 | minus 4 + 3i | -4 | 3 |
 
-These have decimals, and calculations with them are rounded.
+These have decimals. The last three are rounded values of e and of pi.
 
 ### decimal
 
@@ -68,6 +68,15 @@ These have decimals, and calculations with them are rounded.
 | e | 2.718281828459045 | 0 |
 | pi times i | 0 | 3.141592653589793 |
 | minus half pi | -1.5707963267948966 | 0 |
+
+Which powers do we expect?
+
+### claim
+
+| Base | Exponent | Result |
+| --- | --- | --- |
+| minus 1 | half | i |
+| e | pi times i | minus 1 |
 
 ## Rules
 
@@ -98,7 +107,8 @@ negative, because i times i is minus 1.
 
 - times(?root, ?root, ?of)
 
-In polar form a number has a length and an angle. Zero has no angle.
+In polar form a number has a length and an angle. Zero has no angle. Roots
+and angles are floats, which are rounded and end in an exponent.
 
 ### polar(?x, ?length, ?angle)
 
@@ -143,14 +153,15 @@ is at least 1. The rule keeps rounding from crossing those limits.
 - ?real = acos(?e)
 - ?imaginary = 0 - ln(?f + sqrt(?f ^ 2 - 1))
 
-Two rounded results agree when they differ by less than a billionth.
+A rounded result confirms a claim when it differs by less than a billionth.
 
-### isAbout(?x, ?y, ?z)
+### confirmed(?x, ?y, ?z)
 
+- claim(?x, ?y, ?z)
 - power(?x, ?y, ?real, ?imaginary)
 - number(?z, ?a, ?b)
-- abs(?real - ?a) < 1e-9
-- abs(?imaginary - ?b) < 1e-9
+- abs(?real - ?a) < 0.000000001
+- abs(?imaginary - ?b) < 0.000000001
 
 ## Questions
 
@@ -170,8 +181,8 @@ Two rounded results agree when they differ by less than a billionth.
 - [x] squareRoot(minus i, minus 1)
 - [x] times(i, 3 + 4i, minus 4 + 3i)
 - [ ] squareRoot(1, minus 1)
-- [x] isAbout(minus 1, half, i)
-- [x] isAbout(e, pi times i, minus 1)
+- [x] confirmed(minus 1, half, i)
+- [x] confirmed(e, pi times i, minus 1)
 ```
 
 ## What eyemind concludes
@@ -205,37 +216,37 @@ Two rounded results agree when they differ by less than a billionth.
 
 | real | imaginary |
 | --- | --- |
-| 6.123233995736766e-17 | 1.0 |
+| 6.123233995736766e-17 | 1.0e0 |
 
 ### power(e, pi times i, ?real, ?imaginary)
 
 | real | imaginary |
 | --- | --- |
-| -1.0 | 1.2246467991473532e-16 |
+| -1.0e0 | 1.2246467991473532e-16 |
 
 ### power(i, i, ?real, ?imaginary)
 
 | real | imaginary |
 | --- | --- |
-| 0.20787957635076193 | 0.0 |
+| 0.20787957635076193e0 | 0.0e0 |
 
 ### power(e, minus half pi, ?real, ?imaginary)
 
 | real | imaginary |
 | --- | --- |
-| 0.20787957635076193 | 0.0 |
+| 0.20787957635076193e0 | 0.0e0 |
 
 ### arcsine(2, ?real, ?imaginary)
 
 | real | imaginary |
 | --- | --- |
-| 1.5707963267948966 | 1.3169578969248166 |
+| 1.5707963267948966e0 | 1.3169578969248166e0 |
 
 ### arccosine(2, ?real, ?imaginary)
 
 | real | imaginary |
 | --- | --- |
-| 0.0 | -1.3169578969248166 |
+| 0.0e0 | -1.3169578969248166e0 |
 ```
 
 ## What the proof establishes
@@ -244,8 +255,8 @@ The verdict is **checked**. Both i and minus i square to minus 1. These products
 exact, and the roots are found among the nine whole numbers of the table. Multiplying
 by i four times leads from 1 to i, minus 1, minus i and back.
 
-The powers are rounded to 64-bit floating point. The first has a real part of
-6 × 10⁻¹⁷ and not 0, so the expectations ask for a difference below a billionth.
+The powers are floats, rounded to 64 bits. Their exponent, as in `1.0e0`, shows it. The first has a real part of
+6 × 10⁻¹⁷ and not 0, so the rule `confirmed` asks for a difference below a billionth.
 The power i to the i is the real number 0.2078…, the same as e to -π/2. The checker calculates every
 step again. It establishes these rounded results.
 

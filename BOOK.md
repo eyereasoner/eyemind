@@ -1895,6 +1895,14 @@ verifies the projected answers and the absence of mismatches. The
 ordinary prose around the tables and lists is for readers. Put examples
 that should stay inert in fenced code blocks.
 
+eyemind refuses a line that only looks like logic. A condition numbered
+`1.`, an indented bullet or a heading `## Rule` would otherwise be prose, and the
+answers would change without a word. The message says how to write it.
+
+A cell such as `2026-12-24` is a date. `?due < 2026-12-24` finds what comes before
+that day. Comparing a date with a number, or ordering text, stops the run,
+because no answer would look like a real no. A code such as `"0475"` needs quotes to keep its zero.
+
 A rule can calculate. The condition `?total = ?coach + ?ticket * ?children`
 gives `?total` a value from the integers before it. In
 [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md)
@@ -1902,9 +1910,14 @@ the outing with the cheapest coach turns out to be the most expensive.
 Put spaces around the operators `+`, `-`, `*`, `/` and `^`. A calculation
 cannot feed its own relation, because counting upwards would never stop.
 
-Whole numbers are exact, however large. A number such as `0.5` is a decimal,
-rounded to about sixteen digits as in most programs. A quotient is always a
-decimal. Count money in cents if every cent matters. The functions include
+Whole numbers and decimals are exact, however long. Add 0.1 and 0.2 and the
+answer is 0.3, so prices add up to the cent. Most programs would say
+0.30000000000000004, because they store such numbers in binary. A
+quotient such as 1 / 3 never ends and is rounded after 34 digits.
+Roots, logarithms and angles are floats, rounded to about sixteen digits. Their
+answers end in an exponent, as in `3.0e0`, so a rounded number is easy to
+recognize. The checker repeats every decimal step, which takes time. A page with a thousand
+prices can take several seconds to prove. The functions include
 `sqrt`, `exp`, `ln`, `log`, `sin`, `atan2`, `min` and `round`, and `pi` and `e`
 are known. In [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 they raise i to the power i. A logarithm of zero has no value, so it ends the

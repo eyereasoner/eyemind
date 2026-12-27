@@ -52,11 +52,34 @@ export const tests = {
   },
 
   'Logic Markdown keeps names out of arithmetic and compares large integers exactly'() {
-    const source = discount.replace('16 ', 'pi ').replace('72 ', '9007199254740993 ').replace('>= 65', '> 9007199254740992')
-      .replace('[x] discount(Alice)', '[ ] discount(Alice)');
+    assert.throws(() => run(compile(discount.replace('16 ', 'pi ')).program), /^EyemindError: fare\.md: line 21: Logic Markdown: arithmetic: \?age must be a number or a date$/);
+    const source = discount.replace('72 ', '9007199254740993 ').replace('>= 65', '> 9007199254740992');
     const loaded = compile(source);
-    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Carol |\n');
+    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Alice |\n| Carol |\n');
     assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires numbers/);
+  },
+
+  'Logic Markdown says how to repair lines that only look like logic'() {
+    for (const [source, message] of [
+      [discount.replace('- ?age < 18', '1. ?age < 18'), /line 24: Logic Markdown: start a list item with - and not with a number/],
+      [discount.replace('- ?age < 18', '-?age < 18'), /put a space after the - of a list item/],
+      [discount.replace('- ?age < 18', '    - ?age < 18'), /an indented line is not read; remove the indentation/],
+      [discount.replace('- ?age < 18', '- ?age <\n18'), /Logic Markdown/],
+      [discount.replace('- ?age < 18', '- ?age < 18\nor so'), /write a list item on one line/],
+      [discount.replace('## Expectations', '## Expectation'), /write the heading as ## Expectations/],
+      [discount.replace('16 ', '016 '), /quote the code "016", or write the number without leading zeros/],
+      [discount.replace('16 ', '2026-13-01 '), /there is no date 2026-13-01/],
+    ]) assert.throws(() => compile(source), message);
+  },
+
+  'Logic Markdown explains a comparison of dates and rejects a proof with another date'() {
+    const loaded = compile(['## Facts', '### due', '| Bill | Day |', '| --- | --- |', '| Water | 2026-12-01 |', '| Gas | 2027-01-15 |',
+      '## Rules', '### late(?bill)', '- due(?bill, ?day)', '- ?day < 2026-12-24', '## Questions', '- late(?bill)'].join('\n'));
+    const { proof } = run(loaded.program, { proof: true });
+    assert.match(explainMd(loaded, proof), /late\(Water\) follows from due\(Water, 2026-12-01\) and 2026-12-01 \\< 2026-12-24 \(fare\.md, line 8\)/);
+    const forged = proof.replaceAll("struct('$date', 2026, 12, 1)", "struct('$date', 2026, 11, 1)");
+    assert.notEqual(forged, proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
   },
 
   'Logic Markdown says how to repair values and arithmetic it does not read'() {
@@ -109,8 +132,9 @@ export const tests = {
     for (const [source, shown] of [
       ['(?x + 1) * 2 ^ 3 ^ 1', '40 = (4 + 1) \\* 2 ^ 3 ^ 1'],
       ['?x - (2 - 1) - 1', '2 = 4 - (2 - 1) - 1'],
-      ['(2 ^ 3) ^ ?x / (1 * 2)', '2048.0 = (2 ^ 3) ^ 4 / (1 \\* 2)'],
-      ['(-1) ^ ?x + ln(1)', '1.0 = (-1) ^ 4 + ln(1)'],
+      ['(2 ^ 3) ^ ?x / (1 * 2)', '2048 = (2 ^ 3) ^ 4 / (1 \\* 2)'],
+      ['(-1) ^ ?x + ln(1)', '1.0e0 = (-1) ^ 4 + ln(1)'],
+      ['(-0.5) ^ 2 * ?x + (?x - 1.5) / 2', '2.25 = (-0.5) ^ 2 \\* 4 + (4 - 1.5) / 2'],
       ['ceiling(log(?x, 2) / pi)', '1 = ceiling(log(4, 2) / pi)'],
     ]) {
       const loaded = compile(page(source));
@@ -119,6 +143,45 @@ export const tests = {
     }
     assert.throws(() => run(compile(page('ln(?x)', 0)).program), /^EyemindError: fare\.md: line 7: Logic Markdown: arithmetic: log math domain error$/);
     assert.throws(() => compile(page('('.repeat(20000) + '?x' + ')'.repeat(20000))), /at most 100/);
+  },
+
+  'Logic Markdown calculates exactly with random decimals and its proofs check'() {
+    // Fractions of BigInts decide what the results should be.
+    let seed = 20261227;
+    const random = (n) => (seed = (seed * 48271) % 2147483647) % n;
+    const value = () => [BigInt(random(200001) - 100000), random(5)];
+    const spell = ([c, s]) => {
+      const digits = String(c < 0n ? -c : c).padStart(s + 1, '0');
+      return (c < 0n ? '-' : '') + (s ? digits.slice(0, -s) + '.' + digits.slice(-s) : digits);
+    };
+    const shortest = (text) => text.includes('.') ? text.replace(/0+$/, '').replace(/\.$/, '') : text;
+    const rows = Array.from({ length: 60 }, () => [value(), value()]);
+    const page = ['## Facts', '### n', '| K | A | B |', '| --- | --- | --- |', ...rows.map(([a, b], k) => '| ' + [k, spell(a), spell(b)].join(' | ') + ' |'),
+      '## Rules', '### r(?k, ?s, ?d, ?p, ?f)', '- n(?k, ?a, ?b)', '- ?s = ?a + ?b', '- ?d = ?a - ?b', '- ?p = ?a * ?b', '- ?f = floor(?a)',
+      '### less(?k)', '- n(?k, ?a, ?b)', '- ?a < ?b', '## Questions', '- r(?k, ?s, ?d, ?p, ?f)', '- less(?k)'].join('\n');
+    const loaded = compile(page), result = run(loaded.program, { proof: true }), text = writeMd(result, loaded);
+    const zero = (t) => /^-?0*$/.test(t) ? '0' : t;
+    const [expected, less] = [[], []];
+    for (const [k, [[a, s], [b, t]]] of rows.entries()) {
+      const x = a * 10n ** BigInt(4 - s), y = b * 10n ** BigInt(4 - t);
+      const show = (c, scale) => zero(shortest(spell([c, scale])));
+      const unit = 10n ** BigInt(s), floor = a / unit - (a < 0n && a % unit ? 1n : 0n);
+      expected.push('| ' + [k, show(x + y, 4), show(x - y, 4), show(a * b, s + t), floor].join(' | ') + ' |');
+      if (x < y) less.push('| ' + k + ' |');
+    }
+    assert.deepEqual(text.split('\n').filter((line) => /^\| \d/.test(line)), [...expected, ...less]);
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    const [, sum] = /^\| 0 \| (\S+) /.exec(expected[0]);
+    const other = compile(page.replace(spell(rows[0][0]), '123456.5'));
+    assert.equal(checkProof(other.program, result.proof).valid, false, sum);
+  },
+
+  'Logic Markdown rejects a proof with another decimal total'() {
+    const loaded = compile(['## Facts', '### n', '| A |', '| --- |', '| 0.1 |', '## Rules', '### r(?y)', '- n(?x)', '- ?y = ?x + 0.2', '## Questions', '- r(?y)'].join('\n'));
+    const proof = run(loaded.program, { proof: true }).proof;
+    assert.equal(checkProof(loaded.program, proof).valid, true);
+    assert.ok(proof.includes('decimal(3, 1)'));
+    assert.equal(checkProof(loaded.program, proof.replaceAll('decimal(3, 1)', 'decimal(31, 2)')).valid, false);
   },
 
   'Logic Markdown explains introduced things under one number and rejects a proof that swaps them'() {

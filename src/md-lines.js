@@ -18,7 +18,7 @@ export function* markdownLines(text) {
         fence = new RegExp('^ {0,3}' + opening[1][0] + '{' + opening[1].length + ',}\\s*$');
         yield { line, kind: 'blank' };
       } else if (!content) yield { line, kind: 'blank' };
-      else if (/^(?: {4}|\t)/.test(raw)) yield { line, kind: 'code', text: raw.replace(/^(?: {4}|\t)/, '') };
+      else if (/^(?: {4}|\t)/.test(raw)) yield { line, kind: 'code', indented: true, text: raw.replace(/^(?: {4}|\t)/, '') };
       else yield { line, kind: 'text', text: content };
     }
   }

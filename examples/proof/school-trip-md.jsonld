@@ -65,10 +65,9 @@
       "uses": [
         "struct('$md:cost', 'Science museum', 492)",
         "struct('$md:group', 28, 500)",
-        "is_number(500)",
-        "is_number(492)",
+        "once(or(is_number(500), raise_error('arithmetic: ?budget must be a number')))",
+        "once(or(is_number(492), raise_error('arithmetic: ?total must be a number')))",
         "once(is(8, sub(500, 492)))",
-        "is_number(8)",
         "ge(8, 0)"
       ]
     },
@@ -105,9 +104,9 @@
       "uses": [
         "struct('$md:outing', 'Science museum', 240, 9)",
         "struct('$md:group', 28, 500)",
-        "is_number(240)",
-        "is_number(9)",
-        "is_number(28)",
+        "once(or(is_number(240), raise_error('arithmetic: ?coach must be a number')))",
+        "once(or(is_number(9), raise_error('arithmetic: ?ticket must be a number')))",
+        "once(or(is_number(28), raise_error('arithmetic: ?children must be a number')))",
         "once(is(492, add(240, mul(9, 28))))"
       ]
     },
@@ -162,10 +161,9 @@
       "uses": [
         "struct('$md:cost', 'City farm', 422)",
         "struct('$md:group', 28, 500)",
-        "is_number(500)",
-        "is_number(422)",
+        "once(or(is_number(500), raise_error('arithmetic: ?budget must be a number')))",
+        "once(or(is_number(422), raise_error('arithmetic: ?total must be a number')))",
         "once(is(78, sub(500, 422)))",
-        "is_number(78)",
         "ge(78, 0)"
       ]
     },
@@ -202,9 +200,9 @@
       "uses": [
         "struct('$md:outing', 'City farm', 310, 4)",
         "struct('$md:group', 28, 500)",
-        "is_number(310)",
-        "is_number(4)",
-        "is_number(28)",
+        "once(or(is_number(310), raise_error('arithmetic: ?coach must be a number')))",
+        "once(or(is_number(4), raise_error('arithmetic: ?ticket must be a number')))",
+        "once(or(is_number(28), raise_error('arithmetic: ?children must be a number')))",
         "once(is(422, add(310, mul(4, 28))))"
       ]
     },
@@ -241,9 +239,9 @@
       "uses": [
         "struct('$md:outing', 'Planetarium', 180, 14)",
         "struct('$md:group', 28, 500)",
-        "is_number(180)",
-        "is_number(14)",
-        "is_number(28)",
+        "once(or(is_number(180), raise_error('arithmetic: ?coach must be a number')))",
+        "once(or(is_number(14), raise_error('arithmetic: ?ticket must be a number')))",
+        "once(or(is_number(28), raise_error('arithmetic: ?children must be a number')))",
         "once(is(572, add(180, mul(14, 28))))"
       ]
     },
@@ -294,10 +292,9 @@
       "uses": [
         "struct('$md:cost', 'Planetarium', 572)",
         "struct('$md:group', 28, 500)",
-        "is_number(572)",
-        "is_number(500)",
+        "once(or(is_number(572), raise_error('arithmetic: ?total must be a number')))",
+        "once(or(is_number(500), raise_error('arithmetic: ?budget must be a number')))",
         "once(is(72, sub(572, 500)))",
-        "is_number(72)",
         "gt(72, 0)"
       ]
     },

@@ -117,11 +117,11 @@
         "struct('$md:train', 1712, 1728, 1734)",
         "struct('$md:bus', 'Express', 1735, 1750)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1734)",
-        "is_number(1735)",
+        "once(or(is_number(1734), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1735), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1734, 1735)",
-        "is_number(1750)",
-        "is_number(1800)",
+        "once(or(is_number(1750), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "le(1750, 1800)"
       ]
     },
@@ -163,11 +163,11 @@
         "struct('$md:train', 1705, 1720, 1726)",
         "struct('$md:bus', 'Local', 1728, 1756)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1726)",
-        "is_number(1728)",
+        "once(or(is_number(1726), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1728), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1726, 1728)",
-        "is_number(1756)",
-        "is_number(1800)",
+        "once(or(is_number(1756), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "le(1756, 1800)"
       ]
     },
@@ -209,11 +209,11 @@
         "struct('$md:train', 1705, 1720, 1726)",
         "struct('$md:bus', 'Express', 1735, 1750)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1726)",
-        "is_number(1735)",
+        "once(or(is_number(1726), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1735), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1726, 1735)",
-        "is_number(1750)",
-        "is_number(1800)",
+        "once(or(is_number(1750), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "le(1750, 1800)"
       ]
     },
@@ -266,8 +266,8 @@
       "uses": [
         "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
         "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)",
-        "is_number(1712)",
-        "is_number(1705)",
+        "once(or(is_number(1712), raise_error('arithmetic: ?later must be a number or a date')))",
+        "once(or(is_number(1705), raise_error('arithmetic: ?train must be a number or a date')))",
         "gt(1712, 1705)"
       ]
     },
@@ -330,8 +330,8 @@
       "uses": [
         "struct('$md:train', 1720, 1730, 1736)",
         "struct('$md:bus', 'Local', 1728, 1756)",
-        "is_number(1736)",
-        "is_number(1728)",
+        "once(or(is_number(1736), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1728), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "gt(1736, 1728)"
       ]
     },
@@ -394,8 +394,8 @@
       "uses": [
         "struct('$md:train', 1720, 1730, 1736)",
         "struct('$md:bus', 'Express', 1735, 1750)",
-        "is_number(1736)",
-        "is_number(1735)",
+        "once(or(is_number(1736), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1735), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "gt(1736, 1735)"
       ]
     },
@@ -463,11 +463,11 @@
         "struct('$md:train', 1720, 1730, 1736)",
         "struct('$md:bus', 'Riverside', 1740, 1803)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1736)",
-        "is_number(1740)",
+        "once(or(is_number(1736), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1740), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1736, 1740)",
-        "is_number(1803)",
-        "is_number(1800)",
+        "once(or(is_number(1803), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "gt(1803, 1800)"
       ]
     },
@@ -504,8 +504,8 @@
       "uses": [
         "struct('$md:train', 1712, 1728, 1734)",
         "struct('$md:bus', 'Local', 1728, 1756)",
-        "is_number(1734)",
-        "is_number(1728)",
+        "once(or(is_number(1734), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1728), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "gt(1734, 1728)"
       ]
     },
@@ -547,11 +547,11 @@
         "struct('$md:train', 1705, 1720, 1726)",
         "struct('$md:bus', 'Riverside', 1740, 1803)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1726)",
-        "is_number(1740)",
+        "once(or(is_number(1726), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1740), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1726, 1740)",
-        "is_number(1803)",
-        "is_number(1800)",
+        "once(or(is_number(1803), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "gt(1803, 1800)"
       ]
     },
@@ -593,11 +593,11 @@
         "struct('$md:train', 1712, 1728, 1734)",
         "struct('$md:bus', 'Riverside', 1740, 1803)",
         "struct('$md:pickupBy', 1800)",
-        "is_number(1734)",
-        "is_number(1740)",
+        "once(or(is_number(1734), raise_error('arithmetic: ?atStop must be a number or a date')))",
+        "once(or(is_number(1740), raise_error('arithmetic: ?leaves must be a number or a date')))",
         "le(1734, 1740)",
-        "is_number(1803)",
-        "is_number(1800)",
+        "once(or(is_number(1803), raise_error('arithmetic: ?atSchool must be a number or a date')))",
+        "once(or(is_number(1800), raise_error('arithmetic: ?closing must be a number or a date')))",
         "gt(1803, 1800)"
       ]
     },

@@ -60,13 +60,35 @@ ends the preceding section. Four exact level two titles open logical sections.
 
 A heading ends the current table or rule. A bullet starts with `-`, `+`
 or `*` and whitespace. Each heading, bullet or table row occupies one
-line. Ignore surrounding whitespace, blank lines, lines indented by four
-spaces or a tab, and other prose. A fence of three or more backticks or
+line. Ignore surrounding whitespace, blank lines, lines indented by at least four
+spaces or a tab, and other prose, except as stated below. A fence of three or more backticks or
 tildes with up to three leading spaces hides lines through a closing fence
 of at least as many of the same character. A line starting with `<!--`
 after trimming hides lines through the first line containing `-->`.
 Close each comment and fence in the same file. Examples in prose should
 use fences so they contribute no statements.
+
+A line that a reader takes for logic must not be ignored, because a missing condition
+or fact changes the answers. Reject the following lines outside fences and comments.
+
+- In a logical section:
+  - an indented line, as above, that starts with a list marker and whitespace or with a pipe,
+    or that directly follows a bullet;
+  - a line that starts with one to nine digits, a period or closing parenthesis, and whitespace;
+  - a line that starts with `-`, `+` or `*` directly followed by a Unicode letter, `?`, `(` or `[`,
+    unless it starts with `*` and has another `*`;
+  - a line of prose directly after a bullet, without a blank line, comment or fence between them.
+- In `## Facts`, a bullet, and a line of prose with a pipe outside values and code spans.
+- In the other three sections, a line that starts with a pipe.
+- A heading that resembles one of the four titles without being that level two heading. Headings below
+  level two inside a logical section are exempt.
+- A line of only `=` or only `-` directly after a line that resembles one of the four titles.
+
+A list marker is `-`, `+`, `*`, or one to nine digits with a period or closing parenthesis.
+A title resembles a reserved one when, in lower case and without periods, colons
+and whitespace at its end, it equals that title in lower case or the title without its final `s`. For `Questions` and
+`Expectations` it also does when both have at least six letters and at most two
+insertions, deletions or replacements of a letter turn one into the other.
 
 ## 3. Facts
 
@@ -79,7 +101,9 @@ A value has one of these forms.
 | Form | Example | Denotes |
 | --- | --- | --- |
 | Integer | `-12` | The exact integer. |
-| Decimal | `0.5`, `1.2e-3` | The nearest 64-bit floating-point number. |
+| Decimal | `0.5` | The exact decimal number. |
+| Float | `5e-1`, `1.2e-3` | The nearest 64-bit floating-point number. |
+| Date | `2026-12-24` | The day in the Gregorian calendar. |
 | Plain text | `Blue tit` | The string itself. |
 | Quoted string | `"16"` | The string of the JSON literal. |
 | Link | `[Ada](https://example.org/ada)` | The IRI in parentheses. |
@@ -87,15 +111,31 @@ A value has one of these forms.
 | Local link | `[the museum](#museum)` | The blank node with this name in its file. |
 
 An integer is a sequence of decimal digits with an optional minus sign. A decimal
-adds a fraction of a period and digits, an exponent of `e` or `E`, an optional sign
-and digits, or both in that order. It denotes the IEEE 754 binary64 number nearest to
-it, and must be finite. An integer and a decimal are different values, also
+adds a period and digits. A **float** is an integer or a decimal followed by `e`,
+an optional sign and digits. It denotes the IEEE 754 binary64 number nearest to it, and
+must be finite. Turtle and SPARQL tell the three kinds apart in the same way.
+
+Integers and decimals are the **exact numbers**. Two exact numbers that are numerically
+equal are the same value, so `2`, `2.0` and `2.00` match each other. RDF
+keeps such literals apart as terms. A float differs from every exact number as a value, also
 when they are numerically equal.
+
+Codes such as telephone numbers can look like numbers. Reject a number whose integer part has
+a zero before another digit, such as `0475`, and one with the exponent letter `E`, such as `12E4`. Quote
+a code, as in `"0475"`.
+
+A **date** has four digits for the year, two for the month and two for the day, separated
+by hyphens. It denotes the same day as an `xsd:date` without a time zone. Reject text of this form that names
+no day, such as `2026-02-30`, and the year `0000`. A date differs from every string and number.
+
+Strings and local names are compared in Unicode Normalization Form C, so an accented
+letter is the same whether it is written with one code point or two.
 Plain text starts with a Unicode letter or digit. It has no control character,
 line separator, double quote, backtick, asterisk, angle bracket, square
 bracket, backslash or pipe. It includes names, `true` and `false`. A run of
 space separators denotes one space, as in rendered Markdown. Reject text
-made only of digits, commas and periods unless it is a number, text that
+made only of digits, commas and periods unless it is a number, text with the form of a
+float or date that is refused above, text that
 starts with `http://` or `https://`, and text where `?` precedes an ASCII
 letter without a Unicode letter or digit before it. Such text needs quotes.
 
@@ -104,7 +144,7 @@ angle brackets, double quotes, backticks, backslashes or pipes. Write these
 characters percent-encoded. A link label is nonempty and has no square or
 angle brackets, double quotes, backticks, asterisks, backslashes or pipes.
 Two links denote the same value exactly when their IRIs have the same
-characters. A label only affects presentation. An IRI differs from every string.
+characters. So `https://example.org` and `https://example.org/` are different names, as in RDF. A label only affects presentation. An IRI differs from every string.
 
 A local link has the same kind of label, followed in parentheses by `#` and a
 nonempty local name. The name has no whitespace, `#`, parentheses, angle brackets,
@@ -147,8 +187,8 @@ the following parts. Other text in a calculation is an error.
 
 | Part | Meaning |
 | --- | --- |
-| Number, variable | An integer, a decimal or the number a variable denotes. |
-| `pi`, `e` | The binary64 numbers nearest to these constants. |
+| Number, variable | An integer, a decimal, a float or the number a variable denotes. |
+| `pi`, `e` | The floats nearest to these constants. |
 | `( )` | Grouping. |
 | `^` | Power. Applies first, from right to left. |
 | `*`, `/` | Product and quotient. Apply next, from left to right. |
@@ -191,16 +231,33 @@ only after its assignment. The head and negative atoms may always use it.
 
 Match all positive atoms, then assignments and comparisons, then negative atoms,
 in source order within each group. Equality `=` and inequality `!=` compare
-values including type, so `1` and `1.0` differ. Ordering `<`, `<=`, `>` and `>=` and
+values, so `1 = 1.0` holds and `1 = 1e0` does not. Ordering `<`, `<=`, `>` and `>=` and
 every comparison with a calculation require numbers on both sides and compare their
-numerical values. A string or link written there is an error. A variable bound to one makes the
-condition fail.
+numerical values. Ordering also compares two dates, the earlier one being smaller.
+There is no arithmetic on dates.
 
-Calculate as in LS Section 5. Sums, differences, products and powers with a
-nonnegative exponent are exact when their operands are integers. A quotient,
-a root, a transcendental function and every operation with a decimal give a decimal, rounded to
-binary64. For exact amounts, use integers in a small enough unit, such as cents.
-An undefined result, such as `1 / 0`, `ln(0)` or `sqrt(-1)`, and a result beyond the range
+A value of another kind is an error, also when a variable is bound to it as the condition is reached.
+So is comparing a date with a number by order. Such an error ends the run, because a condition that merely
+failed would look like a negative answer. An earlier condition in the
+rule, such as `?price != free`, can exclude such values.
+
+On exact numbers, `+`, `-`, `*`, `abs`, `min`, `max`, `floor`, `ceiling`, `round` and
+powers with an integral exponent of at least zero are exact, without a limit on
+the number of digits. A quotient of exact numbers is exact when it has a finite decimal
+expansion. Otherwise write it in lowest terms as P / Q, take the larger of 0 and
+34 + digits(Q) - digits(P) decimal places, where digits counts the decimal digits of the absolute value,
+and round to nearest with ties to even. This keeps at least 34 significant digits. A power with a
+negative integral exponent is the quotient of 1 and the power with the opposite exponent.
+
+Every other calculation is one on floats. This holds when an operand is a float, and always for
+a power of exact numbers with an exponent that is not integral, `sqrt`, `exp`, `ln`, `log`, `degrees`, `radians` and the
+trigonometric functions. Convert each exact operand to the nearest float and
+calculate as in LS Section 5. The result is a float, and an integer for `floor`,
+`ceiling` and `round`. A comparison of a float with an exact number converts the
+latter in the same way. An implementation may also accept an integer beyond the range of
+binary64 in a logarithm.
+
+An undefined result, such as `1 / 0`, `ln(0)` or `sqrt(-1)`, and a float beyond the range
 of binary64 are errors that end the run, also when a later condition would fail. An earlier condition in the
 rule can exclude such operands.
 A negative atom succeeds when the corresponding fact is absent.
@@ -220,9 +277,12 @@ A ground question returns `Yes.` or `No.`. Otherwise project the distinct
 matching tuples onto the variables in first occurrence order. Write
 `No answers.` for an empty result. For a nonempty result write a table
 with the variable names without question marks, a separator row of `---`
-cells and one row per tuple in lexicographic LS term order. Use outer
-pipes and one space on each side of every cell. Write integers in decimal
-and decimals as LS floats, which always have a fraction or an exponent.
+cells and one row per tuple in lexicographic order. Values follow the LS term order,
+with decimals placed among the numbers by their numerical value. Use outer
+pipes and one space on each side of every cell. Write an integer in decimal digits. Write
+a decimal with a period and without zeros at its end, so `2.50` becomes `2.5` and `2.0`
+becomes `2`. Write a float as an LS float and add `e0` when that has no exponent, as in
+`3.0e0`. Write a date as in Section 3. Each of them then reads back as the same value.
 Write a string bare when it is plain text by Section 3 with no run of
 spaces to shorten and no comma, and otherwise as a JSON string. A value
 copied from the rendered answer then reads the same in a question. Write an IRI as
@@ -238,7 +298,8 @@ and other data so a value cannot add a column, make a link or start HTML.
 Links in the text of a question remain links.
 
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
-`'$local'(File, Name)`, with the number of its input file counted from 1. A blank
+`'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
+`'$date'(Year, Month, Day)`. A blank
 node of an existential rule is the Skolem term of LS Section 8.2 for a head variable
 that the body leaves open. The translation prefixes relation names with
 `$md:` and numbers variables from `V0` within each rule and question. It emits all facts, then all rules,

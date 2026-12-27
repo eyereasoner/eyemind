@@ -1,16 +1,17 @@
 // Logic Markdown (MD-SPEC.md). Only reserved sections contribute clauses.
 // A rule's variables are local, and all its values come from positive atoms.
+import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
 import { readTerm } from './reader.js';
 import { statements } from './statement.js';
 import { EyemindError, Struct, Var, compareTerms } from './terms.js';
-import { floatText, write } from './writer.js';
+import { write } from './writer.js';
 
 const name = /^[A-Za-z][A-Za-z0-9_]*$/;
 const comparisons = new Map([['=', 'identical'], ['!=', 'not_identical'], ['<', 'lt'], ['<=', 'le'], ['>', 'gt'], ['>=', 'ge']]);
-// Between calculated integers, equality compares the results.
+// Between calculated numbers, equality compares the results.
 const numeric = new Map([...comparisons, ['=', 'eq'], ['!=', 'ne']]);
 const arithmetic = new Map([['+', 'add'], ['-', 'sub'], ['*', 'mul'], ['/', 'div'], ['^', 'pow']]);
 const precedence = { add: 1, sub: 1, mul: 2, div: 2, pow: 3 };
@@ -26,29 +27,35 @@ function split(text, separator, at) {
   return fields(text, separator) ?? fail(at, 'unterminated quoted string');
 }
 
+const SCIENTIFIC = /^-?\d+(?:\.\d+)?[eE][-+]?\d+$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 // Text that needs no quotes, with runs of spaces read as one, as Markdown
 // shows them. Markup, a stray variable and digits that are no number
 // have no plain reading, so they give null instead of a surprising string.
 function plain(text) {
   if (!/^[\p{L}\p{N}][^"`*<>[\]\\|\p{C}\p{Zl}\p{Zp}]*$/u.test(text)) return null;
-  if (/^[\d.,]+$/.test(text) || /^https?:\/\//i.test(text) || /(?:^|[^\p{L}\p{N}])\?[A-Za-z]/u.test(text)) return null;
-  return text.replace(/\p{Zs}+/gu, ' ');
+  if (/^[\d.,]+$/.test(text) || SCIENTIFIC.test(text) || DATE.test(text) || /^https?:\/\//i.test(text) || /(?:^|[^\p{L}\p{N}])\?[A-Za-z]/u.test(text)) return null;
+  return text.replace(/\p{Zs}+/gu, ' ').normalize();
 }
 
-// An integer is exact. A fraction or an exponent makes a decimal number, which
-// is a 64-bit float, as in JSON.
 const NUMBER = /-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/y;
 function number(text, at) {
-  if (/^-?\d+$/.test(text)) return BigInt(text);
-  if (!Number.isFinite(Number(text))) fail(at, 'the number ' + text + ' is too large');
-  return Number(text);
+  // A telephone number or a product code is no quantity. Reading one as a
+  // number would drop its zeros or change it altogether.
+  if (/^-?0\d/.test(text)) fail(at, 'quote the code "' + text + '", or write the number without leading zeros');
+  if (text.includes('E')) fail(at, 'quote the code "' + text + '", or write the number with a small e');
+  const value = readNumber(text);
+  if (typeof value === 'number' && !Number.isFinite(value)) fail(at, 'the number ' + text + ' is too large');
+  return value;
 }
 
 function term(text, at, variables, labels) {
   NUMBER.lastIndex = 0;
   if (NUMBER.exec(text)?.[0] === text) return number(text, at);
+  if (DATE.test(text)) return readDate(text) ?? fail(at, 'there is no date ' + text + '; quote it if it is something else');
   if (text.startsWith('"')) {
-    try { return JSON.parse(text); } catch { fail(at, 'invalid quoted string'); }
+    try { return JSON.parse(text).normalize(); } catch { fail(at, 'invalid quoted string'); }
   }
   if (text.startsWith('?') && name.test(text.slice(1))) {
     if (!variables) fail(at, 'a fact or expectation must be ground');
@@ -59,7 +66,7 @@ function term(text, at, variables, labels) {
   if (link) {
     // The address names the thing, and #name a thing of this file alone. The
     // first label only says how to show it.
-    const thing = link.href.startsWith('#') ? call('$local', at.number, link.href.slice(1)) : call('iri', link.href);
+    const thing = link.href.startsWith('#') ? call('$local', at.number, link.href.slice(1).normalize()) : call('iri', link.href);
     const key = write(thing);
     if (link.label && !labels.has(key)) labels.set(key, link.label);
     return thing;
@@ -203,11 +210,17 @@ function condition(rule, text, at) {
 }
 
 // Order the tests as written. An equality that starts with a new variable
-// calculates it, and later conditions and the head can use the result.
-function tests({ positive, tests, variables }) {
+// calculates it, and later conditions and the head can use the result. A
+// program with only integer calculations uses LS arithmetic as it is, and
+// one with decimals or floats the rules of md-decimal.js.
+function tests({ positive, tests, variables }, decimals) {
   const known = new Set(positive.flatMap((goal) => goal.args).filter((arg) => arg instanceof Var));
   const label = (variable) => [...variables].find(([, other]) => other === variable)[0];
-  const goals = [];
+  const goals = [], numbers = new Set();
+  // A value of the wrong kind ends the run. Failing instead would give no
+  // answer, which reads as a no.
+  const require = (kind, variable, what) =>
+    goals.push(call('once', call('or', call(kind, variable), call('raise_error', 'arithmetic: ' + label(variable) + ' must be ' + what))));
   let calculation = null;
   for (const { symbol, left, right, at } of tests) {
     const assigned = symbol === '=' && right.calculated && left.value instanceof Var && !known.has(left.value);
@@ -216,19 +229,32 @@ function tests({ positive, tests, variables }) {
       if (!known.has(variable)) fail(at, label(variable) + ' needs a positive body relation or an earlier calculation');
     }
     if (assigned || left.calculated || right.calculated || (symbol !== '=' && symbol !== '!=')) {
+      const calculated = left.calculated || right.calculated;
       // Arithmetic also recognizes constants such as pi. A value in Markdown
       // with that text is a string, so only numbers may reach it.
-      for (const { value, calculated } of [left, right]) {
-        if (!calculated && (typeof value === 'string' || value instanceof Struct)) fail(at, symbol + ' requires numbers');
+      for (const side of [left, right]) {
+        if (side.calculated || side.value instanceof Var || isNumber(side.value) || (isDate(side.value) && !calculated)) continue;
+        fail(at, symbol + (calculated ? ' requires numbers' : ' requires numbers or dates'));
       }
-      for (const variable of used) goals.push(call('is_number', variable));
-      const goal = call(assigned ? 'is' : numeric.get(symbol), left.value, right.value);
+      // One test per variable is enough, and a result is always a number.
+      for (const variable of used) {
+        if (numbers.has(variable)) continue;
+        if (decimals && !calculated) require('md:ordered', variable, 'a number or a date');
+        else {
+          require(decimals ? 'md:number' : 'is_number', variable, calculated ? 'a number' : 'a number or a date');
+          numbers.add(variable);
+        }
+      }
+      const operation = assigned ? 'is' : numeric.get(symbol);
+      const goal = !decimals ? call(operation, left.value, right.value) :
+        assigned ? call('md:is', left.value, markNative(right.value)) : call('md:compare', operation, markNative(left.value), markNative(right.value));
       // LS sets a goal with an unbound variable aside when it raises an error.
       // Alone in once, an undefined calculation ends the run where it stands.
       goals.push(assigned ? call('once', goal) : goal);
     } else goals.push(call(comparisons.get(symbol), left.value, right.value));
     if (assigned) {
       known.add(left.value);
+      numbers.add(left.value);
       calculation ??= at;
     }
   }
@@ -261,6 +287,44 @@ function checkCreation({ head, positive, negative }, at, what, rules) {
   }
 }
 
+const SECTIONS = ['Facts', 'Rules', 'Questions', 'Expectations'];
+
+// The section a title seems to mean, although it is not written as one.
+function resembles(title) {
+  const word = title.toLowerCase().replace(/[\s:.]+$/, '');
+  return SECTIONS.find((section) => {
+    const singular = section.toLowerCase().slice(0, -1);
+    return word === singular || word === singular + 's' || (singular.length > 5 && word.length > 5 && distance(word, singular + 's') <= 2);
+  });
+}
+
+// The number of letters to insert, delete or replace, from one word to another.
+function distance(from, to) {
+  let row = Array.from({ length: to.length + 1 }, (_, i) => i);
+  for (const [i, letter] of [...from.slice(0, 20)].entries()) {
+    const next = [i + 1];
+    for (let j = 0; j < to.length; j++) next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (letter === to[j] ? 0 : 1)));
+    row = next;
+  }
+  return row[to.length];
+}
+
+// Prose is free, but a line that a reader takes for a list item or a table row
+// must be one. A condition or fact that quietly disappears changes the
+// answers, and the proof would still check.
+function checkProse(text, at, section, { indented, bullet }) {
+  const item = /^(?:[-*+]|\d{1,9}[.)])\s+\S/.test(text), row = text.startsWith('|');
+  if (indented) {
+    if (item || row || bullet) fail(at, 'an indented line is not read; remove the indentation, or put an example in a code fence');
+    return;
+  }
+  if (/^\d{1,9}[.)]\s/.test(text)) fail(at, 'start a list item with - and not with a number');
+  if (/^[-+](?=[?\p{L}([])/u.test(text) || /^\*(?=[?\p{L}([])[^*]*$/u.test(text)) fail(at, 'put a space after the ' + text[0] + ' of a list item');
+  if (row) fail(at, 'a table belongs under ## Facts');
+  if (section === 'Facts' && fields(text.replace(/`[^`]*`/g, ''), '|')?.length > 1) fail(at, 'start and end a table row with |');
+  if (bullet) fail(at, 'write a list item on one line, and leave an empty line before other text');
+}
+
 function read(text, file, program) {
   const { labels } = program;
   const number = BigInt(++program.files);
@@ -270,15 +334,22 @@ function read(text, file, program) {
     if (rule && !rule.positive.length) fail(rule.head.at, 'a rule needs a positive relation');
     table = rule = null;
   };
-  for (const { line, kind, text: s } of markdownLines(text)) {
+  let previous = null;
+  for (const { line, kind, text: s, indented } of markdownLines(text)) {
     const at = { file, line, number };
     if (kind === 'unclosed') fail(at, 'unclosed code fence or comment');
+    const before = previous?.line === line - 1 ? previous : null;
+    previous = kind === 'text' ? { line, text: s, bullet: /^[-*+]\s+/.test(s) } : null;
+    if (section && indented) checkProse(s.trim(), at, section, { indented, bullet: before?.bullet });
     if (kind !== 'text') continue;
+    if (before && /^(?:=+|-+)$/.test(s) && resembles(before.text)) fail(at, 'write the heading as ## ' + resembles(before.text));
     const heading = /^(#{1,6})\s+(.+)$/.exec(s);
     if (heading) {
       finish();
       const title = heading[2].replace(/\s+#+$/, '');
-      if (heading[1].length <= 2) section = heading[1] === '##' ? title : null;
+      const meant = section && heading[1].length > 2 ? null : resembles(title);
+      if (meant && (heading[1] !== '##' || title !== meant)) fail(at, 'write the heading as ## ' + meant);
+      if (heading[1].length <= 2) section = heading[1] === '##' && SECTIONS.includes(title) ? title : null;
       else if (heading[1] === '###' && section === 'Facts') {
         if (!name.test(title)) fail(at, 'expected a table name');
         table = { name: title, at };
@@ -301,6 +372,7 @@ function read(text, file, program) {
       } else program.facts.push({ name: table.name, at, args: cells.map((cell) => term(cell, at, null, labels)) });
     } else if (/^[-*+]\s+/.test(s)) {
       const item = s.slice(1).trim();
+      if (section === 'Facts') fail(at, 'write facts as the rows of a table');
       if (section === 'Rules') {
         if (!rule) fail(at, 'give the rule head in a ### heading');
         condition(rule, item, at);
@@ -312,7 +384,7 @@ function read(text, file, program) {
         if (!box) fail(at, 'expected [x] or [ ] before a ground relation');
         program.checks.push({ goal: atom(box[2], at, null, labels), expected: box[1] !== ' ', text: item });
       }
-    }
+    } else if (section) checkProse(s, at, section, { bullet: before?.bullet });
   }
   finish();
 }
@@ -333,12 +405,15 @@ export function compileMd(inputs) {
     if (args.length !== arities.get(name)) fail(at, name + ' expects ' + arities.get(name) + ' arguments');
     return new Struct('$md:' + name, args);
   };
-  const { emit, clauses, sources } = statements();
+  const { emit, clauses, sources, stateHelpers } = statements();
+  const decimals = rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+    rules.some(({ head, positive, tests }) => [head, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+      tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
   const witnesses = new Map();
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
   for (const rule of rules) {
     const { head, variables, positive, negative } = rule;
-    const { goals, known, calculation } = tests(rule);
+    const { goals, known, calculation } = tests(rule, decimals);
     for (const [label, variable] of variables) {
       if (!known.has(variable) && !rule.some.has(variable)) fail(head.at, label + ' needs a positive body relation, a calculation or some ' + label);
     }
@@ -372,6 +447,7 @@ export function compileMd(inputs) {
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
+  if (decimals) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
   const program = new Program(sources);
   program.locate = ({ id }, message) => {
     const { file, line } = program.sources[id - 1];
@@ -385,7 +461,7 @@ export function compileMd(inputs) {
 const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // Write text bare when the compiler reads it back as the same string, also
 // as an argument, where a comma would split it.
-const literal = (arg) => typeof arg === 'number' ? floatText(arg) : typeof arg === 'bigint' || (plain(arg) === arg && !arg.includes(',')) ? String(arg) : JSON.stringify(arg);
+const literal = (arg) => isDate(arg) ? dateText(arg) : isNumber(arg) ? numberText(arg) : (plain(arg) === arg && !arg.includes(',')) ? arg : JSON.stringify(arg);
 const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
 
 // How one document shows its values. A thing introduced by some has no name,
@@ -397,7 +473,7 @@ function presenter({ compiled: { labels, witnesses, files } }) {
     if (thing.name === '$local') shared.set(thing.args[1], (shared.get(thing.args[1]) ?? 0) + 1);
   }
   return (arg) => {
-    if (!(arg instanceof Struct)) return escape(literal(arg));
+    if (!(arg instanceof Struct) || isDecimal(arg) || isDate(arg)) return escape(literal(arg));
     const key = write(arg);
     if (arg.name === 'iri') return linked(arg.args[0], labels.get(key));
     if (arg.name === '$local') {
@@ -420,6 +496,17 @@ const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), 
 });
 const row = (cells) => '| ' + cells.join(' | ') + ' |';
 
+// The order of answers: the LS order of terms, with decimals among the numbers.
+function compareAnswers(left, right) {
+  if (typeof left === 'string') return 0;
+  for (const [i, l] of left.args.entries()) {
+    const r = right.args[i];
+    const order = isNumber(l) && isNumber(r) ? compareNumeric(l, r) : isNumber(l) ? -1 : isNumber(r) ? 1 : compareTerms(l, r);
+    if (order) return order;
+  }
+  return 0;
+}
+
 export function writeMd(result, loaded) {
   return answers(result, loaded, presenter(loaded));
 }
@@ -440,7 +527,7 @@ function answers(result, loaded, show) {
     else if (!found.length) lines.push('No answers.');
     else {
       lines.push(row(columns), row(columns.map(() => '---')));
-      for (const answer of found.sort((a, b) => compareTerms(a, b))) lines.push(row(answer.args.map(show)));
+      for (const answer of found.sort(compareAnswers)) lines.push(row(answer.args.map(show)));
     }
   }
   return lines.join('\n') + '\n';
@@ -448,9 +535,11 @@ function answers(result, loaded, show) {
 
 // Markdown for a premise, with its data escaped and its links live.
 function describe(goal, show) {
-  if (goal.name === 'once') return describe(goal.args[0], show);
+  if (goal.name === 'once' || goal.name === 'md:native') return describe(goal.args[0], show);
+  if (goal.name === 'md:is') return describe(call('is', ...goal.args), show);
+  if (goal.name === 'md:compare') return describe(call(...goal.args), show);
   const inner = (arg) => describe(arg, show);
-  if (!(goal instanceof Struct) || ['iri', '$local', 'skolem'].includes(goal.name)) return show(goal);
+  if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'decimal', '$date'].includes(goal.name)) return show(goal);
   if (goal.name === 'not') return 'not ' + inner(goal.args[0]);
   if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
@@ -458,8 +547,9 @@ function describe(goal, show) {
     // Keep only the parentheses that the order of the operators needs.
     const rank = precedence[goal.name], power = goal.name === 'pow';
     const side = (arg, first) => {
+      if (arg.name === 'md:native') arg = arg.args[0];
       const inside = arg instanceof Struct ? precedence[arg.name] ?? 4 : 4;
-      const wrap = inside < rank || (inside === rank && first === power) || (power && first && !(arg instanceof Struct) && arg < 0);
+      const wrap = inside < rank || (inside === rank && first === power) || (power && first && isNumber(arg) && isNegative(arg));
       return wrap ? '(' + inner(arg) + ')' : inner(arg);
     };
     return side(goal.args[0], true) + ' ' + escape(symbol) + ' ' + side(goal.args[1], false);
@@ -488,7 +578,7 @@ export function explainMd(loaded, document) {
     if (!step?.uses.length) lines.push('- ' + label + ' is a given fact.');
     else {
       const source = loaded.program.sources[Number(step.by.args[0]) - 1];
-      const reasons = step.uses.filter((term) => term.name !== 'is_number').map((term) => describe(term, show));
+      const reasons = step.uses.filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
       lines.push('- ' + label + ' follows from ' + reasons.join(' and ') + ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').');
       for (const premise of step.uses) if (premise.name.startsWith('$md:')) pending.push(premise);
     }

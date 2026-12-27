@@ -4,7 +4,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 15,
-  "steps": 410,
+  "steps": 374,
   "answers": [
     "struct('$answer:0', 'i')",
     "struct('$answer:0', 'minus i')",
