@@ -2097,3 +2097,308 @@ conformance("MD: something certainly false is open", [
     "### open blue(?car)", "", "No answers.",
   ]),
 ])
+
+conformance("MD: a sum of unknown amounts stays within a limit", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### within(student)",
+    "- income(Ann) + income(Bob) <= 48000",
+    "## Questions",
+    "- certain within(?s)",
+    "- open within(?s)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### certain within(?s)",
+    "",
+    "| s |",
+    "| --- |",
+    "| student |",
+    "",
+    "### open within(?s)",
+    "",
+    "No answers.",
+  ]),
+])
+
+conformance("MD: a limit just below the sum is not certain", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### within(student)",
+    "- income(Ann) + income(Bob) <= 47999.99",
+    "## Questions",
+    "- certain within(?s)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### certain within(?s)",
+    "",
+    "No answers.",
+  ]),
+])
+
+conformance("MD: a strict limit at the sum is not certain", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### within(student)",
+    "- income(Ann) + income(Bob) < 48000",
+    "## Questions",
+    "- certain within(?s)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### certain within(?s)",
+    "",
+    "No answers.",
+  ]),
+])
+
+conformance("MD: the only amount that is left is shown", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### rich(?p)",
+    "- parent(?p)",
+    "- 2 * income(?p) < 48000",
+    "## Questions",
+    "- open rich(Ann)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### open rich(Ann)",
+    "",
+    "| open case |",
+    "| --- |",
+    "| income(Ann) = 24000, never rich(Ann) |",
+  ]),
+])
+
+conformance("MD: a value without an exact decimal is a fraction", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### 3 * income(?p) = 1",
+    "- parent(?p)",
+    "### rich(Ann)",
+    "- income(Ann) > 1",
+    "## Questions",
+    "- open rich(Ann)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### open rich(Ann)",
+    "",
+    "| open case |",
+    "| --- |",
+    "| income(Ann) = 1 / 3, never rich(Ann) |",
+  ]),
+])
+
+conformance("MD: an amount follows from an alternative", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### single(home) or income(Bob) >= 1000",
+    "### never single(home)",
+    "### enough(home)",
+    "- income(Ann) + income(Bob) >= 999.5",
+    "## Questions",
+    "- certain enough(?h)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### certain enough(?h)",
+    "",
+    "| h |",
+    "| --- |",
+    "| home |",
+  ]),
+])
+
+conformance("MD: amounts that cannot exist together contradict", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### income(Ann) > income(Bob)",
+    "### income(Bob) >= income(Ann)",
+    "### ok(it)",
+    "- income(Ann) >= 0",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(65),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "The facts and rules contradict each other, so no question has an answer.",
+  ]),
+])
+
+conformance("MD: a known number multiplies an unknown amount", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### rate(?p, 0.5)",
+    "- parent(?p)",
+    "### half(?p)",
+    "- rate(?p, ?r)",
+    "- ?r * income(?p) <= 12000",
+    "## Questions",
+    "- certain half(?p)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### certain half(?p)",
+    "",
+    "| p |",
+    "| --- |",
+    "| Ann |",
+    "| Bob |",
+  ]),
+])
+
+conformance("MD: a product of unknown amounts is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- income(Ann) * income(Bob) >= 0",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a division of an unknown amount is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- income(Ann) / 2 >= 0",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a denied comparison of unknown amounts is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- never income(Ann) > 3",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a float with an unknown amount is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- income(Ann) >= 1e0",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: an amount no rule head compares is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- incme(Ann) >= 0",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: an unequal amount as a condition is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### ok(it)",
+    "- income(Ann) != 3",
+    "## Questions",
+    "- certain ok(it)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: an amount named as a relation is refused", [
+  spec("MD-SPEC.4.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
+    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "### parent(?p) >= 1",
+    "- parent(?p)",
+    "## Questions",
+    "- parent(?p)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])

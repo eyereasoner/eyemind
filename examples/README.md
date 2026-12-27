@@ -215,6 +215,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Een treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le) (Logisch Nederlands) — Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
 - [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
+- [Five pigeons and four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md) (Logic Markdown) — Adding up unknown amounts proves that five pigeons crowd four holes, without trying the arrangements
 - [Five queens](https://eyereasoner.github.io/eyemind/examples/deck/five-queens-pl) (Prolog) — The library's numlist, permutation and nth1 with forall place five queens in all ten ways
 - [Four colours for the EU map](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Backward rules walk RDF lists of countries and colours and test neighbour triples under once and not, colouring the EU map as four-color does
 - [Four corners of a Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners) (Logic Script) — Two unknown choices make an inspection certain, and a question shows the case that leaves the paint test open

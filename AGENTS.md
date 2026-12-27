@@ -40,6 +40,7 @@ instead.
     guards and restraint order of restricted rules. `chains.js`: chain
     stratification for programs whose negations lie on a dependency cycle.
     `cases.js`: `or` and `never` in conclusions, `certain` and `open_case`, translated to ordinary clauses (LS-SPEC Section 6.5), also for Logic Markdown.
+    `amounts.js`: the cases of Logic Markdown with unknown amounts (MD-SPEC Section 4.2), decided by a simplex method in ordinary rules that proofs replay.
     `templates.js`: potential derived clauses, scopes and generator links.
     `builtins.js`, `arith.js`, `xml.js`: primitives, arithmetic, and XML content validation and documents;
     `float-math.js`: the elementary functions of floats, rounded once from 200-bit fixed point, the same on every host;

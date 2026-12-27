@@ -9,6 +9,7 @@
 import {
   Env, EyemindError, Struct, Var, compareText, flattenConjunction, freshTerm, isCallable, isGround, isTerm, key, listFromItems, properListItems, unify, variables,
 } from './terms.js';
+import { AMOUNT_HELPERS, isSum } from './amounts.js';
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { normalizeGoal, subgoals } from './goals.js';
 import { readTerm } from './reader.js';
@@ -116,7 +117,22 @@ implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:connec
 implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
 implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
 `;
-let helpers = null;
+// The helper clauses as sources, read once for programs with and without
+// unknown amounts.
+const read = new Map();
+function helperSources(amounts) {
+  if (!read.has(amounts)) {
+    read.set(amounts, (amounts ? AMOUNT_HELPERS : HELPERS).trim().split(/\n+/).flatMap((line) => {
+      const { name, args } = readTerm(line);
+      const goals = (body) => flattenConjunction(normalizeGoal(body));
+      if (name === 'implies') return { kind: 'forward', head: args[1], body: goals(args[0]) };
+      if (name === 'contradiction') return { kind: name, head: 'false', body: goals(args[0]) };
+      if (name === 'fact') return args.map((head) => ({ kind: name, head, body: [] }));
+      return { kind: 'backward', head: args[0], body: goals(args[1]) };
+    }));
+  }
+  return read.get(amounts);
+}
 
 function some(goal, test) {
   if (test(goal)) return true;
@@ -171,10 +187,10 @@ export function expandCases(sources) {
     return true;
   };
   for (const { body, heads: all } of rules) {
-    for (const part of all) for (const head of part) if (part.length > 1 || isNever(head)) add(head);
+    for (const part of all) for (const head of part) if (part.length > 1 || isNever(head) || isSum(head)) add(head);
     for (const goal of body) {
       const literal = isAsked(goal) ? goal.args[0] : goal;
-      if (denies(literal)) add(literal);
+      if (denies(literal) || isSum(literal)) add(literal);
     }
   }
   for (let changed = true; changed;) {
@@ -229,7 +245,7 @@ export function expandCases(sources) {
     // premises ground it when they bind its variables.
     const binding = new Set(body.filter((goal) => !isNever(goal) && !subgoals(goal) && !PRIMITIVE_KEYS.has(key(goal)))
       .flatMap((goal) => [...variables(goal).keys()]));
-    const grounded = (goal) => isNever(goal) && [...variables(goal).keys()].every((name) => binding.has(name));
+    const grounded = (goal) => (isNever(goal) || isSum(goal)) && [...variables(goal).keys()].every((name) => binding.has(name));
     const possible = body.filter((goal) => !(literals.includes(goal) && grounded(goal)))
       .map((goal) => (literals.includes(goal) ? st('cases:possible', atomOf(goal)) : goal));
     const against = literals.map(opposite);
@@ -248,11 +264,7 @@ export function expandCases(sources) {
   if (denials) {
     state('contradiction', 'false', [st('cases:denial', new Var('A')), st('cases:connected', new Var('A'), new Var('Cs')), st('cases:solve', new Var('Cs'), 'none')]);
   }
-  helpers ??= HELPERS.trim().split(/\n+/).map((line) => {
-    const { name, args: [head, body] } = readTerm(line);
-    return { kind: name === 'fact' ? 'fact' : 'backward', head, body: body ? flattenConjunction(normalizeGoal(body)) : [] };
-  });
-  for (const { kind, head, body } of helpers) state(kind, head, body);
+  for (const { kind, head, body } of helperSources(open.some(isSum))) state(kind, head, body);
   // Of a relation no case decides, the certain atoms are those that hold.
   const settled = new Map();
   for (const { heads: all } of rules) {

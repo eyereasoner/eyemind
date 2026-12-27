@@ -23,6 +23,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 - [3. Facts](#3-facts)
 - [4. Rules](#4-rules)
   - [4.1 Alternatives and cases](#41-alternatives-and-cases)
+  - [4.2 Unknown amounts](#42-unknown-amounts)
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
 
@@ -177,7 +178,7 @@ Every relation must have a table or rule head and one consistent arity.
 
 Each bullet below a rule head is a positive atom, `not` followed by
 whitespace and an atom, `some` followed by whitespace and a variable, a
-comparison between two expressions, or a form of [Section 4.1](#41-alternatives-and-cases).
+comparison between two expressions, or a form of [Section 4.1](#41-alternatives-and-cases) or [4.2](#42-unknown-amounts).
 An expression is a value, a variable or a **calculation**. The comparison operator
 is the first one outside quoted strings, links and parentheses. A bullet without
 one is an atom.
@@ -207,7 +208,7 @@ Whitespace surrounds each arithmetic operator. A minus sign directly before digi
 number is expected, belongs to the number. Such a number needs parentheses as the base of `^`.
 Implementations must accept 100 nested parentheses, function calls and powers, and may refuse more.
 
-There must be at least one positive atom, except as stated in Section 4.1.
+There must be at least one positive atom, except as stated in Sections 4.1 and 4.2.
 Repeated occurrences of a variable denote one value. Variables are local to the rule.
 
 An equality is an **assignment** when its left side is a variable that occurs in
@@ -327,6 +328,59 @@ with `certain L` as `certain(L)` and `open L` as `open_case(L, Case)`. An atom t
 rule can reach is neither certain nor open. When no case is left, the facts and
 rules contradict each other and the run ends as Section 5 describes. Without
 any of these forms, a document has a single case and none of this applies.
+
+### 4.2 Unknown amounts
+
+A comparison can be about amounts that no table gives. A question then asks
+what holds whatever they are.
+
+```markdown
+### income(?parent) >= 0
+
+- parent(?parent)
+
+### income(?parent) <= 24000
+
+- parent(?parent)
+
+### within(student)
+
+- income(Ann) + income(Bob) <= 49482.95
+```
+
+With both parents in the table `parent`, `certain within(student)` holds. With a
+limit of 45000 it does not, and `open within(student)` gives a case with an
+amount for each income.
+
+A name followed directly by `(` is an **unknown amount** when a comparison in a rule
+head uses it and it is not a function of Section 4. Its arguments are values
+and variables, as in an atom. It MUST NOT also be the name of a relation. Any rational
+number can be its value.
+
+| Form | Where | Meaning |
+| --- | --- | --- |
+| `S < T`, `S <= T`, `S > T`, `S >= T` | A rule head, an alternative, a condition | The comparison holds. |
+| `S = T` | A rule head by itself, a condition | Both `S <= T` and `S >= T` hold. |
+| `S != T` | A rule head, an alternative | `S < T` or `S > T` holds. |
+
+Each side is a calculation that adds and subtracts amounts, amounts multiplied by known
+numbers, and known numbers. Every variable MUST occur in a positive atom or an
+earlier calculation. The following are errors.
+
+- A product of two amounts, a division of an amount or a function of one.
+- A comparison of amounts after `never`, `not`, `certain` or `open`, or as a question or expectation.
+- A comparison without amounts in a rule head.
+- A float in a comparison of amounts.
+- A head that compares amounts in a rule with a condition `certain L` or `not certain L`, or with `some`.
+
+A rule whose head compares amounts needs no condition when it has no variables.
+A case decides every relation in the head of a rule with a condition about
+amounts, as in Section 4.1. A case also gives each amount a value, and it is a
+case only when all its comparisons hold for these values. The case that answers
+`open` lists the values of the amounts that its comparisons name, as
+`income(Ann) = 24000`, and leaves out the comparisons. A value that no
+decimal writes exactly is shown as a fraction such as `1 / 3`. Any case without the
+literal is a correct answer.
 
 ## 5. Answers
 

@@ -1,5 +1,6 @@
 // Logic Markdown (MD-SPEC.md). Only reserved sections contribute clauses.
 // A rule's variables are local, and all its values come from positive atoms.
+import { SUM_RULES, isSum } from './amounts.js';
 import { caseStatements, connectedStatements } from './cases.js';
 import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
@@ -106,6 +107,7 @@ function alternatives(text) {
 
 // What a question or an expectation asks: a relation, or about every case.
 function asked(text, at, variables, labels) {
+  if (comparisonIn(text)) fail(at, 'a question or expectation asks about a relation; conclude one from the comparison in a rule');
   if (alternatives(text).length > 1) fail(at, 'ask about one relation; or belongs in a rule head');
   const [, asks, rest] = /^(?:(certain|open)\s+(?=[A-Za-z]))?(.*)$/.exec(text);
   const goal = denial(rest, at, variables, labels);
@@ -116,19 +118,62 @@ function asked(text, at, variables, labels) {
 // One side of a comparison: a value, or a calculation. A calculation has a
 // spaced operator or starts with a parenthesis or one of the functions.
 const calculates = new RegExp('^\\(|^(?:' + [...functions.keys()].join('|') + ')\\(|\\s[-+*/^]\\s');
-function operand(text, at, { variables, labels }) {
-  if (new RegExp('^(?:' + VALUES + ')$').test(text) || !calculates.test(text)) {
+function operand(text, at, { variables, labels, amounts, unknown }) {
+  const [, word] = /^([A-Za-z]\w*)\(/.exec(text) ?? [];
+  if (!amounts.has(word) && (new RegExp('^(?:' + VALUES + ')$').test(text) || !calculates.test(text))) {
     if (/^(?:\?\w+|\d+)[-+*/^](?:\?\w+|\d+)$/.test(text)) fail(at, 'put spaces around an arithmetic operator, or quote the text ' + text);
     const value = term(text, at, variables, labels);
     return { value, calculated: false, variables: new Set(value instanceof Var ? [value] : []) };
   }
   const used = new Set();
-  return { value: expression(text, at, used, (name) => term(name, at, variables, labels)), calculated: true, variables: used };
+  const value = expression(text, at, used, (name) => term(name, at, variables, labels), (name, args) => {
+    if (!amounts.has(name)) return null;
+    const thing = call('$amount:' + name, ...split(args, ',', at).map((arg) => term(arg, at, variables, labels)));
+    if (amounts.get(name) !== null && amounts.get(name) !== thing.args.length) fail(at, 'inconsistent arity for ' + name);
+    amounts.set(name, thing.args.length);
+    unknown.push(thing);
+    return thing;
+  });
+  return { value, calculated: true, variables: used };
+}
+
+const isAmount = (term) => term instanceof Struct && term.name.startsWith('$amount:');
+const hasAmount = (term) => isAmount(term) || (term instanceof Struct && term.args.some(hasAmount));
+
+// A calculation as products of a known number and an unknown amount. The known
+// part is the product with '1'.
+function products(term, at) {
+  if (isAmount(term)) return [[1n, term]];
+  if (!hasAmount(term)) return [[term, '1']];
+  const [left, right] = term.args;
+  const times = (factor, parts) => parts.map(([known, amount]) => [multiplied(factor, known), amount]);
+  if (term.name === 'add') return [...products(left, at), ...products(right, at)];
+  if (term.name === 'sub') return [...products(left, at), ...times(-1n, products(right, at))];
+  if (term.name === 'mul' && hasAmount(left) && hasAmount(right)) fail(at, 'an unknown amount can be multiplied only by a known number');
+  if (term.name === 'mul') return hasAmount(left) ? times(right, products(left, at)) : times(left, products(right, at));
+  if (term.name === 'div') fail(at, 'an unknown amount cannot be divided; multiply the other side instead');
+  fail(at, 'an unknown amount can be added, subtracted and multiplied by a known number, and nothing else');
+}
+
+function multiplied(factor, known) {
+  if (known === 1n) return factor;
+  if (factor === 1n) return known;
+  if (typeof factor === 'bigint' && typeof known === 'bigint') return factor * known;
+  if (factor === -1n && isDecimal(known)) return call('decimal', -known.args[0], known.args[1]);
+  return call('mul', factor, known);
+}
+
+// The comparison in a head or condition, when it is about unknown amounts.
+function comparison(text, at, rule) {
+  const { symbol, index } = comparisonIn(text);
+  const before = rule.unknown.length;
+  const [left, right] = [text.slice(0, index), text.slice(index + symbol.length)].map((side) => operand(side.trim(), at, rule));
+  return { symbol, left, right, at, unknown: rule.unknown.length > before };
 }
 
 // Read a whole calculation by precedence: ^ from right to left, then * and /,
 // then + and -, both from left to right.
-function expression(text, at, used, variable) {
+function expression(text, at, used, variable, amount) {
   let index = 0, depth = 0;
   const space = () => { while (/\s/.test(text[index] ?? '')) index++; };
   const take = (mark) => {
@@ -172,6 +217,13 @@ function expression(text, at, used, variable) {
       if (word === 'pi' || word === 'e') return word;
       fail(at, 'arithmetic requires numbers, found ' + word);
     }
+    if (!functions.has(word)) {
+      const close = closing(text, index), thing = close < 0 ? null : amount(word, text.slice(index + 1, close));
+      if (thing) {
+        index = close + 1;
+        return thing;
+      }
+    }
     if (!functions.has(word)) fail(at, 'unknown function ' + word + '; the functions are ' + [...functions.keys()].join(', '));
     if (++depth > 100) fail(at, 'a calculation can nest at most 100 parentheses');
     const [name, count] = functions.get(word), args = [];
@@ -208,6 +260,16 @@ function expression(text, at, used, variable) {
   return value;
 }
 
+// Where the parenthesis at this position closes, outside values.
+function closing(text, start) {
+  let depth = 0;
+  for (const match of text.slice(start).matchAll(new RegExp(VALUES + '|([()])', 'g'))) {
+    if (match[1]) depth += match[1] === '(' ? 1 : -1;
+    if (match[1] && depth === 0) return start + match.index;
+  }
+  return -1;
+}
+
 // The first comparison operator outside values and parentheses, if any.
 function comparisonIn(text) {
   let depth = 0;
@@ -241,9 +303,9 @@ function condition(rule, text, at) {
       return;
     }
     if (!found) fail(at, 'expected a relation or comparison');
-    const { symbol, index } = found;
-    const [left, right] = [text.slice(0, index), text.slice(index + symbol.length)].map((side) => operand(side.trim(), at, rule));
-    rule.tests.push({ symbol, left, right, at });
+    const compared = comparison(text, at, rule);
+    if (compared.unknown && compared.symbol === '!=') fail(at, 'write one rule with < and one with > instead of != about an unknown amount');
+    (compared.unknown ? rule.sums : rule.tests).push(compared);
   }
 }
 
@@ -299,6 +361,38 @@ function tests({ positive, tests, variables }, decimals) {
   return { goals, known, calculation };
 }
 
+// The literals of a comparison about unknown amounts, with the goals that add
+// its products together. $sum(K, Terms) says that a sum is not negative, so
+// the strict comparisons are denials.
+function sums({ symbol, left, right, at }, { variables }, known, serial, goals) {
+  const label = (variable) => [...variables].find(([, other]) => other === variable)[0];
+  for (const side of [left, right]) {
+    for (const variable of side.variables) if (!known.has(variable)) fail(at, label(variable) + ' needs a positive body relation or an earlier calculation');
+    if (!side.calculated && !(side.value instanceof Var) && !isNumber(side.value)) fail(at, symbol + ' requires numbers');
+  }
+  const atom = (positive, negative) => {
+    const parts = products(call('sub', positive.value, negative.value), at).map(([known, amount]) => {
+      if (typeof known === 'number') fail(at, 'an unknown amount needs integers or decimals, not a float');
+      if (isNumber(known)) return call('of', known, amount);
+      const value = new Var('C' + serial.next++);
+      for (const variable of new Set([...left.variables, ...right.variables])) {
+        goals.push(call('once', call('or', call('md:number', variable), call('raise_error', 'arithmetic: ' + label(variable) + ' must be a number'))));
+      }
+      goals.push(call('once', call('md:is', value, markNative(known))));
+      return call('of', value, amount);
+    });
+    const result = [new Var('K' + serial.next), new Var('T' + serial.next++)];
+    goals.push(call('amounts:atom', call('products', ...parts, call('of', 0n, '1')), call('$sum', ...result)));
+    return call('$sum', ...result);
+  };
+  const never = (term) => call('never', term);
+  if (symbol === '>=') return [atom(left, right)];
+  if (symbol === '<=') return [atom(right, left)];
+  if (symbol === '>') return [never(atom(right, left))];
+  if (symbol === '<') return [never(atom(left, right))];
+  return symbol === '=' ? [atom(left, right), atom(right, left)] : [never(atom(left, right)), never(atom(right, left))];
+}
+
 // A thing that some introduces exists because the rule applies, so nothing in
 // the body can know it. It is of use only in the head.
 function introduced({ heads: [head], positive, negative, some, variables }, known, decided) {
@@ -330,13 +424,13 @@ function checkCreation({ heads, positive, negative }, at, what, rules) {
 // alternatives and denials, and all that follows from them.
 function openRelations({ rules, questions, checks }) {
   const open = new Set([...questions, ...checks].flatMap(({ goal }) => (goal.never ? [goal.name] : [])));
-  for (const { heads, positive, negative, denied } of rules) {
-    for (const goal of [...heads, ...positive, ...negative, ...denied]) if (goal.never || (heads.length > 1 && heads.includes(goal))) open.add(goal.name);
+  for (const { heads, bounds, positive, negative, denied } of rules) {
+    for (const goal of [...heads, ...positive, ...negative, ...denied]) if (goal.never || (heads.length + bounds.length > 1 && heads.includes(goal))) open.add(goal.name);
   }
   for (let size = -1; size < open.size;) {
     size = open.size;
-    for (const { heads, positive, denied } of rules) {
-      if (denied.length || positive.some((goal) => !goal.asks && open.has(goal.name))) heads.forEach((head) => open.add(head.name));
+    for (const { heads, positive, denied, sums } of rules) {
+      if (denied.length || sums.length || positive.some((goal) => !goal.asks && open.has(goal.name))) heads.forEach((head) => open.add(head.name));
     }
   }
   return open;
@@ -387,8 +481,8 @@ function read(text, file, program) {
   const finish = () => {
     if (table && !table.divider) fail(table.at, 'expected a header row and a separator row');
     // Alternatives and denials about named things need no condition.
-    if (rule && !rule.positive.length && (rule.conditions || (rule.heads.length === 1 && !rule.heads[0].never))) {
-      fail(rule.heads[0].at, 'a rule needs a positive relation');
+    if (rule && !rule.positive.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
+      fail(rule.at, 'a rule needs a positive relation');
     }
     table = rule = null;
   };
@@ -413,8 +507,18 @@ function read(text, file, program) {
         table = { name: title, at };
       } else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
-        const heads = alternatives(title).map((part) => denial(part, at, variables, labels));
-        rule = { heads, variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], some: new Map() };
+        rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], some: new Map(), amounts: program.amounts, unknown: [] };
+        const parts = alternatives(title);
+        for (const part of parts) {
+          if (!comparisonIn(part)) rule.heads.push(denial(part, at, variables, labels));
+          else {
+            if (/^never\s/.test(part)) fail(at, 'turn the comparison around instead of writing never');
+            const bound = comparison(part, at, rule);
+            if (!bound.unknown) fail(at, 'a comparison in a rule head is about an unknown amount such as income(?person)');
+            if (bound.symbol === '=' && parts.length > 1) fail(at, 'an alternative cannot be an equality; write one rule with >= and one with <=');
+            rule.bounds.push(bound);
+          }
+        }
         program.rules.push(rule);
       }
     } else if (section === 'Facts' && s.startsWith('|')) {
@@ -449,8 +553,27 @@ function read(text, file, program) {
   finish();
 }
 
+// The amounts nobody states: the names a comparison in a rule head uses.
+function amountNames(inputs) {
+  const names = new Map();
+  for (const [text] of inputs) {
+    let rules = false;
+    for (const { kind, text: line } of markdownLines(text)) {
+      const heading = kind === 'text' && /^(#{1,6})\s+(.+)$/.exec(line);
+      if (!heading) continue;
+      if (heading[1].length <= 2) rules = heading[1] === '##' && heading[2].replace(/\s+#+$/, '') === 'Rules';
+      else if (rules && heading[1] === '###') {
+        for (const part of alternatives(heading[2]).filter(comparisonIn)) {
+          for (const [, found] of part.matchAll(new RegExp(VALUES + '|([A-Za-z]\\w*)\\(', 'g'))) if (found && !functions.has(found)) names.set(found, null);
+        }
+      }
+    }
+  }
+  return names;
+}
+
 export function compileMd(inputs) {
-  const data = { tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
+  const data = { amounts: amountNames(inputs), tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
   const { tables, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
@@ -459,6 +582,10 @@ export function compileMd(inputs) {
     const count = columns ?? args.length;
     if (arities.has(name) && count !== arities.get(name)) fail(at, 'inconsistent arity for ' + name);
     arities.set(name, count);
+  }
+  for (const { unknown, at } of rules) {
+    const both = unknown.find((amount) => arities.has(amount.name.slice(8)));
+    if (both) fail(at, both.name.slice(8) + ' is a relation, so an unknown amount needs another name');
   }
   const open = openRelations(data);
   const relation = ({ name, args, at, never, asks }) => {
@@ -472,16 +599,20 @@ export function compileMd(inputs) {
     if (!goal.asks && open.has(goal.name)) fail(goal.at, 'a case decides ' + goal.name + ', so ' + instead);
   };
   const { emit, clauses, sources, stateHelpers } = statements();
-  const decimals = rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+  const amounts = data.amounts.size > 0;
+  const decimals = amounts || rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
     rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
   const witnesses = new Map();
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
   for (const rule of rules) {
-    const { heads: [head], heads, variables, positive, negative, denied } = rule;
+    const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
     const { goals, known, calculation } = tests(rule, decimals);
+    const serial = { next: 0 };
+    const compared = rule.sums.flatMap((item) => sums(item, rule, known, serial, goals));
+    const bounded = bounds.map((item) => sums(item, rule, known, serial, goals));
     for (const [label, variable] of variables) {
-      if (!known.has(variable) && !rule.some.has(variable)) fail(head.at, label + ' needs a positive body relation, a calculation or some ' + label);
+      if (!known.has(variable) && !rule.some.has(variable)) fail(at, label + ' needs a positive body relation, a calculation or some ' + label);
     }
     for (const [label, variable] of variables) {
       const goal = denied.find(({ args }) => args.includes(variable));
@@ -490,13 +621,18 @@ export function compileMd(inputs) {
     for (const goal of negative) settled(goal, 'write not certain ' + goal.name + '(...), or never ' + goal.name + '(...) where it is false');
     const about = [...positive, ...negative].find((goal) => goal.asks), concluded = heads.find((goal) => open.has(goal.name));
     if (about && concluded) fail(about.at, 'a condition with certain cannot lead to ' + concluded.name + ', which a case decides');
-    introduced(rule, known, concluded !== undefined);
+    if (about && bounds.length) fail(about.at, 'a condition with certain cannot lead to a comparison of unknown amounts, which a case decides');
+    introduced(rule, known, concluded !== undefined || bounds.length > 0);
     if (calculation) checkCreation(rule, calculation, 'a calculation', rules);
     if (rule.some.size) checkCreation(rule, rule.some.values().next().value, 'a new thing', rules);
     const body = positive.map(relation);
-    body.push(...denied.map(relation), ...goals, ...negative.map((goal) => call('not', relation(goal))));
-    const conclusion = heads.length > 1 ? call('or', ...heads.map(relation)) : relation(head);
-    emit(body.length ? 'forward' : 'fact', conclusion, body, head.at.line, head.at.file);
+    body.push(...denied.map(relation), ...goals, ...compared, ...negative.map((goal) => call('not', relation(goal))));
+    // An equality states two comparisons, and its opposite two alternatives.
+    const equality = bounds[0]?.symbol === '=';
+    const literals = [...heads.map(relation), ...bounded.flat()];
+    for (const conclusion of equality ? literals : [literals.length > 1 ? call('or', ...literals) : literals[0]]) {
+      emit(body.length ? 'forward' : 'fact', conclusion, body, at.line, at.file);
+    }
     // A variable of the head that the body leaves open receives a Skolem term
     // with this rule's number and the variable's name in LS.
     for (const [label, variable] of variables) {
@@ -532,8 +668,9 @@ export function compileMd(inputs) {
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
   if (decimals) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
+  if (amounts) stateHelpers('Logic Markdown unknown amounts', SUM_RULES);
   // Only a program that mentions cases asks for their translation.
-  if (open.size || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
+  if (open.size || amounts || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
     for (const source of sources) source.cases = true;
   }
   const program = new Program(sources);
@@ -631,6 +768,40 @@ function cell(arg, show) {
   return properListItems(arg).sort((left, right) => denied(left) - denied(right)).map((goal) => describe(goal, show)).join(', ');
 }
 
+// A comparison of sums as a reader writes it, with whole or decimal numbers
+// where these are exact and every amount on the side where it is added.
+function compared([constant, terms], strict, show) {
+  const items = terms instanceof Struct ? terms.args.map(({ args }) => args) : [];
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a < 0n ? -a : a);
+  const factor = items.reduce((result, [count]) => gcd(result, count), 0n) || 1n;
+  const exact = exactQuotient(constant, factor), scale = exact === null ? 1n : factor;
+  const side = (sign) => items.filter(([count]) => (sign > 0n ? count > 0n : count < 0n)).map(([count, amount]) => {
+    const times = sign * count / scale;
+    return (times === 1n ? '' : times + ' ' + escape('*') + ' ') + describe(amount, show);
+  });
+  const known = exact ?? constant, left = side(1n), right = side(-1n);
+  // The amounts come first: K - A >= 0 reads as A <= K.
+  const flip = !left.length && right.length > 0;
+  const number = (negated) => {
+    const value = negated ? multiplied(-1n, known) : known;
+    return show(value);
+  };
+  if (flip) return right.join(' + ') + ' ' + escape(strict ? '>' : '<=') + ' ' + number(false);
+  if (!isNumber(known) || known !== 0n) {
+    if (isNegative(known) || !right.length) right.push(number(true));
+    else left.push(number(false));
+  }
+  return (left.join(' + ') || '0') + ' ' + escape(strict ? '<' : '>=') + ' ' + (right.join(' + ') || '0');
+}
+
+// A quotient as an integer or decimal, or null when no decimal is exact.
+function exactQuotient(numerator, denominator) {
+  for (let scale = 0n, factor = 1n; scale <= 40n; scale++, factor *= 10n) {
+    if (numerator * factor % denominator === 0n) return scale ? call('decimal', numerator * factor / denominator, scale) : numerator / denominator;
+  }
+  return null;
+}
+
 // Markdown for a premise, with its data escaped and its links live.
 function describe(goal, show) {
   if (goal.name === 'once' || goal.name === 'md:native') return describe(goal.args[0], show);
@@ -643,6 +814,13 @@ function describe(goal, show) {
     const clause = properListItems(goal.args[1]), denied = clause.filter(({ name }) => name === 'never');
     const heads = denied.length < clause.length ? clause.filter((item) => !denied.includes(item)) : [denied.shift()];
     return heads.map(inner).join(' or ') + (denied.length ? ' if ' + denied.map(({ args: [atom] }) => inner(atom)).join(' and ') : '');
+  }
+  if (goal.name.startsWith('$amount:')) return escape(goal.name.slice(8)) + '(' + goal.args.map(inner).join(', ') + ')';
+  if (isSum(goal)) return compared(goal.args, false, show);
+  if (goal.name === 'never' && isSum(goal.args[0])) return compared(goal.args[0].args, true, show);
+  if (goal.name === '$equals') {
+    const [amount, { args: [numerator, denominator] }] = goal.args, exact = exactQuotient(numerator, denominator);
+    return inner(amount) + ' = ' + (exact === null ? numerator + ' / ' + denominator : show(exact));
   }
   if (goal.name === 'open_case') return 'open ' + inner(goal.args[0]);
   if (['not', 'never', 'certain'].includes(goal.name)) return goal.name + ' ' + inner(goal.args[0]);
@@ -706,7 +884,7 @@ export function explainMd(loaded, document) {
     else {
       const id = Number(step.by.args[0]);
       const source = program.sources[(program.byId.get(id).origin || id) - 1];
-      const uses = step.uses.filter((term) => !['cases:possible', 'true'].includes(term.name ?? term));
+      const uses = step.uses.filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
       const reasons = uses.filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
       const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
       lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);

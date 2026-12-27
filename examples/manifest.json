@@ -1678,6 +1678,11 @@
     "files": ["beetle-covered-md.md"]
   },
   {
+    "name": "pigeonhole-md",
+    "description": "Adding up unknown amounts proves that five pigeons crowd four holes, without trying the arrangements",
+    "files": ["pigeonhole-md.md"]
+  },
+  {
     "name": "beetle-conditional-md",
     "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
     "files": ["beetle-conditional-md.md"]

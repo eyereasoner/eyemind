@@ -2367,6 +2367,46 @@ The option `--explain` lists the statements that each certainty rests on. The
 cases](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases). The alternatives are
 translated to ordinary rules, and it replays those.
 
+#### Amounts nobody told us
+
+Sometimes the unknown is a number. A grant has an income limit of €49,482.95
+for the two parents together. We have not seen their tax papers, but we do know that
+neither earns more than €24,000. In Logic Markdown you state just that.
+
+```markdown
+### income(?parent) >= 0
+
+- parent(?parent)
+
+### income(?parent) <= 24000
+
+- parent(?parent)
+
+### within(student)
+
+- income(Ann) + income(Bob) <= 49482.95
+```
+
+The question `certain within(student)` has an answer, because twice 24,000 stays below
+the limit. Lower the limit to 45,000 and `open within(student)` comes up with two
+incomes that together exceed it. Nobody has to fill in a figure that makes
+no difference.
+
+Behind this is an old trick with inequalities. When several of them cannot
+all be true, you can always multiply some of them by suitable positive
+numbers and add them up to something absurd, such as "zero is at least one". This is known as
+[Farkas' lemma](https://en.wikipedia.org/wiki/Farkas%27_lemma). eyemind looks for that sum with
+exact integers, in rules that the checker replays like any others.
+
+Adding up can also replace trying. In
+[five pigeons and four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md)
+the shares of five pigeons add up to five, and four holes hold at most four.
+No arrangement needs to be tried.
+
+Amounts can be added, subtracted and multiplied by known numbers, but not by each
+other. They can be fractions, so a rule cannot say that an amount is
+a whole number. This notation belongs to Logic Markdown.
+
 #### What it cannot do
 
 Alternatives are about things with names. A rule cannot
