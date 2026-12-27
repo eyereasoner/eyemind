@@ -1,0 +1,738 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Local', 'I reach the stop after the bus leaves', 1736, 1728)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Express', 'I reach the stop after the bus leaves', 1736, 1735)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Riverside', 'I reach school after it closes', 1803, 1800)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 1712, 'Express', 1734, 1735, 1750)"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 1712, 'Express', 1734, 1735, 1750)",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1712"
+        },
+        {
+          "variable": "V1",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V2",
+          "value": "1734"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        },
+        {
+          "variable": "V4",
+          "value": "1750"
+        }
+      ],
+      "uses": [
+        "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1712"
+        },
+        {
+          "variable": "V1",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V2",
+          "value": "1734"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        },
+        {
+          "variable": "V4",
+          "value": "1750"
+        }
+      ],
+      "uses": [
+        "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)",
+        "not(struct('$md:canLeaveLater', 1712))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1712"
+        },
+        {
+          "variable": "V5",
+          "value": "1728"
+        },
+        {
+          "variable": "V2",
+          "value": "1734"
+        },
+        {
+          "variable": "V1",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        },
+        {
+          "variable": "V4",
+          "value": "1750"
+        },
+        {
+          "variable": "V6",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1712, 1728, 1734)",
+        "struct('$md:bus', 'Express', 1735, 1750)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1734)",
+        "is_int(1735)",
+        "le(1734, 1735)",
+        "is_int(1750)",
+        "is_int(1800)",
+        "le(1750, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1705"
+        },
+        {
+          "variable": "V5",
+          "value": "1720"
+        },
+        {
+          "variable": "V2",
+          "value": "1726"
+        },
+        {
+          "variable": "V1",
+          "value": "'Local'"
+        },
+        {
+          "variable": "V3",
+          "value": "1728"
+        },
+        {
+          "variable": "V4",
+          "value": "1756"
+        },
+        {
+          "variable": "V6",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1705, 1720, 1726)",
+        "struct('$md:bus', 'Local', 1728, 1756)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1726)",
+        "is_int(1728)",
+        "le(1726, 1728)",
+        "is_int(1756)",
+        "is_int(1800)",
+        "le(1756, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:inTime', 1705, 'Express', 1726, 1735, 1750)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1705"
+        },
+        {
+          "variable": "V5",
+          "value": "1720"
+        },
+        {
+          "variable": "V2",
+          "value": "1726"
+        },
+        {
+          "variable": "V1",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        },
+        {
+          "variable": "V4",
+          "value": "1750"
+        },
+        {
+          "variable": "V6",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1705, 1720, 1726)",
+        "struct('$md:bus', 'Express', 1735, 1750)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1726)",
+        "is_int(1735)",
+        "le(1726, 1735)",
+        "is_int(1750)",
+        "is_int(1800)",
+        "le(1750, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:canLeaveLater', 1705)",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1705"
+        },
+        {
+          "variable": "V1",
+          "value": "'Local'"
+        },
+        {
+          "variable": "V2",
+          "value": "1726"
+        },
+        {
+          "variable": "V3",
+          "value": "1728"
+        },
+        {
+          "variable": "V4",
+          "value": "1756"
+        },
+        {
+          "variable": "V5",
+          "value": "1712"
+        },
+        {
+          "variable": "V6",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V7",
+          "value": "1734"
+        },
+        {
+          "variable": "V8",
+          "value": "1735"
+        },
+        {
+          "variable": "V9",
+          "value": "1750"
+        }
+      ],
+      "uses": [
+        "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
+        "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)",
+        "is_int(1712)",
+        "is_int(1705)",
+        "gt(1712, 1705)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Local'"
+        },
+        {
+          "variable": "V1",
+          "value": "'I reach the stop after the bus leaves'"
+        },
+        {
+          "variable": "V2",
+          "value": "1736"
+        },
+        {
+          "variable": "V3",
+          "value": "1728"
+        }
+      ],
+      "uses": [
+        "struct('$md:whyNot', 1720, 'Local', 'I reach the stop after the bus leaves', 1736, 1728)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1720, 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1720"
+        },
+        {
+          "variable": "V4",
+          "value": "1730"
+        },
+        {
+          "variable": "V2",
+          "value": "1736"
+        },
+        {
+          "variable": "V1",
+          "value": "'Local'"
+        },
+        {
+          "variable": "V3",
+          "value": "1728"
+        },
+        {
+          "variable": "V5",
+          "value": "1756"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1720, 1730, 1736)",
+        "struct('$md:bus', 'Local', 1728, 1756)",
+        "is_int(1736)",
+        "is_int(1728)",
+        "gt(1736, 1728)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V1",
+          "value": "'I reach the stop after the bus leaves'"
+        },
+        {
+          "variable": "V2",
+          "value": "1736"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        }
+      ],
+      "uses": [
+        "struct('$md:whyNot', 1720, 'Express', 'I reach the stop after the bus leaves', 1736, 1735)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1720, 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1720"
+        },
+        {
+          "variable": "V4",
+          "value": "1730"
+        },
+        {
+          "variable": "V2",
+          "value": "1736"
+        },
+        {
+          "variable": "V1",
+          "value": "'Express'"
+        },
+        {
+          "variable": "V3",
+          "value": "1735"
+        },
+        {
+          "variable": "V5",
+          "value": "1750"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1720, 1730, 1736)",
+        "struct('$md:bus', 'Express', 1735, 1750)",
+        "is_int(1736)",
+        "is_int(1735)",
+        "gt(1736, 1735)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Riverside', 'I reach school after it closes', 1803, 1800)",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Riverside'"
+        },
+        {
+          "variable": "V1",
+          "value": "'I reach school after it closes'"
+        },
+        {
+          "variable": "V2",
+          "value": "1803"
+        },
+        {
+          "variable": "V3",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:whyNot', 1720, 'Riverside', 'I reach school after it closes', 1803, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1720, 'Riverside', 'I reach school after it closes', 1803, 1800)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1720"
+        },
+        {
+          "variable": "V4",
+          "value": "1730"
+        },
+        {
+          "variable": "V5",
+          "value": "1736"
+        },
+        {
+          "variable": "V1",
+          "value": "'Riverside'"
+        },
+        {
+          "variable": "V6",
+          "value": "1740"
+        },
+        {
+          "variable": "V2",
+          "value": "1803"
+        },
+        {
+          "variable": "V3",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1720, 1730, 1736)",
+        "struct('$md:bus', 'Riverside', 1740, 1803)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1736)",
+        "is_int(1740)",
+        "le(1736, 1740)",
+        "is_int(1803)",
+        "is_int(1800)",
+        "gt(1803, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1712, 'Local', 'I reach the stop after the bus leaves', 1734, 1728)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1712"
+        },
+        {
+          "variable": "V4",
+          "value": "1728"
+        },
+        {
+          "variable": "V2",
+          "value": "1734"
+        },
+        {
+          "variable": "V1",
+          "value": "'Local'"
+        },
+        {
+          "variable": "V3",
+          "value": "1728"
+        },
+        {
+          "variable": "V5",
+          "value": "1756"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1712, 1728, 1734)",
+        "struct('$md:bus', 'Local', 1728, 1756)",
+        "is_int(1734)",
+        "is_int(1728)",
+        "gt(1734, 1728)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1705, 'Riverside', 'I reach school after it closes', 1803, 1800)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1705"
+        },
+        {
+          "variable": "V4",
+          "value": "1720"
+        },
+        {
+          "variable": "V5",
+          "value": "1726"
+        },
+        {
+          "variable": "V1",
+          "value": "'Riverside'"
+        },
+        {
+          "variable": "V6",
+          "value": "1740"
+        },
+        {
+          "variable": "V2",
+          "value": "1803"
+        },
+        {
+          "variable": "V3",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1705, 1720, 1726)",
+        "struct('$md:bus', 'Riverside', 1740, 1803)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1726)",
+        "is_int(1740)",
+        "le(1726, 1740)",
+        "is_int(1803)",
+        "is_int(1800)",
+        "gt(1803, 1800)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:whyNot', 1712, 'Riverside', 'I reach school after it closes', 1803, 1800)",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "1712"
+        },
+        {
+          "variable": "V4",
+          "value": "1728"
+        },
+        {
+          "variable": "V5",
+          "value": "1734"
+        },
+        {
+          "variable": "V1",
+          "value": "'Riverside'"
+        },
+        {
+          "variable": "V6",
+          "value": "1740"
+        },
+        {
+          "variable": "V2",
+          "value": "1803"
+        },
+        {
+          "variable": "V3",
+          "value": "1800"
+        }
+      ],
+      "uses": [
+        "struct('$md:train', 1712, 1728, 1734)",
+        "struct('$md:bus', 'Riverside', 1740, 1803)",
+        "struct('$md:pickupBy', 1800)",
+        "is_int(1734)",
+        "is_int(1740)",
+        "le(1734, 1740)",
+        "is_int(1803)",
+        "is_int(1800)",
+        "gt(1803, 1800)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A, B, C, D, E)",
+      "facts": [
+        "struct('$answer:0', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:take', A, B, C, D, E)",
+      "facts": [
+        "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:inTime', A, B, C, D, E)",
+      "facts": [
+        "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
+        "struct('$md:inTime', 1705, 'Express', 1726, 1735, 1750)",
+        "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:canLeaveLater', A)",
+      "facts": [
+        "struct('$md:canLeaveLater', 1705)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:1', A, B, C, D)",
+      "facts": [
+        "struct('$answer:1', 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+        "struct('$answer:1', 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+        "struct('$answer:1', 'Riverside', 'I reach school after it closes', 1803, 1800)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:whyNot', A, B, C, D, E)",
+      "facts": [
+        "struct('$md:whyNot', 1712, 'Local', 'I reach the stop after the bus leaves', 1734, 1728)",
+        "struct('$md:whyNot', 1720, 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+        "struct('$md:whyNot', 1720, 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+        "struct('$md:whyNot', 1705, 'Riverside', 'I reach school after it closes', 1803, 1800)",
+        "struct('$md:whyNot', 1712, 'Riverside', 'I reach school after it closes', 1803, 1800)",
+        "struct('$md:whyNot', 1720, 'Riverside', 'I reach school after it closes', 1803, 1800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A, B, C, D, E)",
+      "answers": [
+        "struct('$answer:0', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:take', F, G, H, I, J)",
+      "answers": [
+        "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:inTime', K, L, M, N, O)",
+      "answers": [
+        "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
+        "struct('$md:inTime', 1705, 'Express', 1726, 1735, 1750)",
+        "struct('$md:inTime', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:canLeaveLater', 1705)",
+      "answers": [
+        "struct('$md:canLeaveLater', 1705)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:canLeaveLater', 1712)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:1', P, Q, R, S)",
+      "answers": [
+        "struct('$answer:1', 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+        "struct('$answer:1', 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+        "struct('$answer:1', 'Riverside', 'I reach school after it closes', 1803, 1800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:whyNot', 1720, T, U, V, W)",
+      "answers": [
+        "struct('$md:whyNot', 1720, 'Local', 'I reach the stop after the bus leaves', 1736, 1728)",
+        "struct('$md:whyNot', 1720, 'Express', 'I reach the stop after the bus leaves', 1736, 1735)",
+        "struct('$md:whyNot', 1720, 'Riverside', 'I reach school after it closes', 1803, 1800)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)",
+      "answers": [
+        "struct('$md:inTime', 1705, 'Local', 1726, 1728, 1756)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:take', 1705, 'Local', 1726, 1728, 1756)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)",
+      "answers": [
+        "struct('$md:take', 1712, 'Express', 1734, 1735, 1750)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:inTime', 1720, 'Express', 1736, 1735, 1750)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:inTime', 1720, 'Riverside', 1736, 1740, 1803)",
+      "answers": []
+    }
+  ]
+}

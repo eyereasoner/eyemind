@@ -19,6 +19,22 @@ export const tests = {
     }
   },
 
+  'pickup-md explains the missed bus and changes trains when the Express waits one minute'() {
+    const source = readFileSync(new URL('../examples/pickup-md.md', import.meta.url), 'utf8');
+    const explain = (text) => {
+      const loaded = compile(text);
+      return explainMd(loaded, run(loaded.program, { proof: true }).proof);
+    };
+    const original = explain(source);
+    assert.ok(original.includes('| Express | "I reach the stop after the bus leaves" | 1736 | 1735 |'));
+    assert.ok(original.includes('| Riverside | "I reach school after it closes" | 1803 | 1800 |'));
+    const delayed = source.replace('| Express | 1735 |', '| Express | 1736 |');
+    assert.throws(() => explain(delayed), /unmet expectation .*take\(1712/);
+    const revised = explain(delayed.split('## Expectations')[0]);
+    assert.ok(revised.includes('| 1720 | Express | 1736 | 1736 | 1750 |'));
+    assert.ok(!revised.includes('whyNot(1720, Express,'));
+  },
+
   'Logic Markdown expectations apply to both the run and its saved proof'() {
     const loaded = compile(discount);
     const { proof } = run(loaded.program, { proof: true });

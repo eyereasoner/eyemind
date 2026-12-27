@@ -1902,6 +1902,11 @@ for recursion, [a day of track repairs](https://eyereasoner.github.io/eyemind/ex
 for negation or [two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md)
 to match two rows by garden and species.
 
+[Can I get there before the doors close?](https://eyereasoner.github.io/eyemind/examples/deck/pickup-md)
+follows a parent from work to after-school care. The train reaches the
+station before the bus leaves. Is there time to walk to the stop?
+Choose `--explain` to see which connection slips away by one minute.
+
 Open the [bird count in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md).
 The input opens as a page. Choose **Edit source** to change a count, then
 **Preview** to read the revised table. **Run** uses the source in either view.

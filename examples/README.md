@@ -206,6 +206,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [A day of track repairs](https://eyereasoner.github.io/eyemind/examples/deck/routes-md) (Logic Markdown) — Trace a journey around a loop while avoiding a closed station
 - [Alternatives](https://eyereasoner.github.io/eyemind/examples/deck/alternatives) (Logic Script) — Alternative routes, disjunction and once
 - [Anagram groups](https://eyereasoner.github.io/eyemind/examples/deck/anagram-groups-pl) (Prolog) — Sorted letters as a key and setof group the words that are anagrams of one another
+- [Can I get there before the doors close?](https://eyereasoner.github.io/eyemind/examples/deck/pickup-md) (Logic Markdown) — Find the latest train a parent can take and still reach after-school care by six
 - [Consumable resources](https://eyereasoner.github.io/eyemind/examples/deck/linear-logic-resources-pl) (Prolog) — A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
 - [Dijkstra's shortest route](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-n3) (Notation3) — Dijkstra's shortest route over a sorted queue of routes, written as N3 backward rules

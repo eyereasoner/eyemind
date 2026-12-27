@@ -1790,6 +1790,11 @@
     "description": "Compare bird counts by species and garden across two days"
   },
   {
+    "name": "pickup-md",
+    "files": ["pickup-md.md"],
+    "description": "Find the latest train a parent can take and still reach after-school care by six"
+  },
+  {
     "name": "socrates-dl",
     "files": [
       "socrates-dl.dl"
