@@ -2279,8 +2279,9 @@ A heading with `or` says that at least one of several things holds. Both may.
 The question `certain` asks what holds whichever way the choice turns out, and
 the Beetle is certainly beautiful. The question `open` asks for the opposite,
 a case in which something does not hold. Its answer describes a beautiful blue
-car that is not green. Remove one of the two rules about beauty, and beauty is
-open as well.
+car that is not green. Something that is certainly false is open too, since
+every case leaves it out. Remove one of the two rules about beauty, and beauty
+is open as well.
 
 The same program in [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
 concludes `or(green(X), blue(X))` and asks `certain(beautiful(X))` and
@@ -2375,8 +2376,9 @@ elsewhere only through `certain` and `open`. A condition with `certain` cannot
 in turn decide a case. An atom that no rule can reach gets no answer.
 
 Each split can double the work, so a
-puzzle with many entangled choices can reach the bound on inferences, or a
-proof too large to certify, and eyemind then reports an error and no answer.
+puzzle with many entangled choices can reach the bound on inferences. eyemind
+then reports an error and no answer. A proof can also grow too large to
+certify, and then only the proof is refused.
 Placing five pigeons in four holes already takes a proof of 12 MB. A proof for 256 cars
 takes 6 MB. Among the input languages only Logic Script and Logic
 Markdown have a notation for alternatives in conclusions, and

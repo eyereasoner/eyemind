@@ -127,3 +127,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-cycle-md.md
 
 Remove the rule from bright to visible. The loop cannot replace that
 missing link, and visible is no longer certain.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

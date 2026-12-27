@@ -246,3 +246,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-conditional-md.md
 Swap thickness and adhesion between the two finishes of the truck. Each
 finish still calls for two checks, but neither gives a complete pair. Only
 the truck’s inspection is no longer certain.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

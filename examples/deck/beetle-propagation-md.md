@@ -120,3 +120,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-propagation-md.md
 
 Add a rule that makes a blue car matte as well. The matte finish is now
 certain.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

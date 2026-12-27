@@ -166,3 +166,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-corners-md.md
 
 Remove the rule for a blue and matte car. The inspection is no longer
 certain. Ask `open inspect(?car)` to see which car escapes it.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

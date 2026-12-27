@@ -121,3 +121,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-interaction-md.md
 Let the second choice be red or striped instead of green or striped. The
 two choices lose their common alternative, and nothing is certain about the
 inspection or its account.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

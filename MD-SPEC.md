@@ -306,8 +306,9 @@ quoted strings, links and parentheses. The words `never`, `certain` and `open`
 have this meaning only before whitespace and a name, so `open(?door)` is an ordinary atom.
 Conditions, questions and expectations have no `or`.
 
-`not` tests that a fact is absent and `never` states that it is false. An atom that is
-neither certain nor certainly false is open.
+`not` tests that a fact is absent and `never` states that it is false. `open`
+answers for every atom that can hold and is not certain, also for one that is
+certainly false. Ask `certain never A` to tell the two apart.
 
 A case **decides** a relation when an `or` or `never` names it, in a rule or after
 `certain` or `open`, or when it is in the head of a rule with a condition `never A` or with a plain

@@ -126,3 +126,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-resolution-md.md
 
 Delete the statement with `never`. The colour and the quality are both open
 again.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

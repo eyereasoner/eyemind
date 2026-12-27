@@ -130,3 +130,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-covered-md.md
 
 Delete just the rule for a blue and glossy car. That car escapes the
 inspection, and the question is open again.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

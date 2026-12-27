@@ -2070,3 +2070,30 @@ conformance("MD: reject an alternative without a relation", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("MD: something certainly false is open", [
+  spec("MD-SPEC.4.1"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### car",
+    "| C |",
+    "| --- |",
+    "| beetle |",
+    "## Rules",
+    "### green(?c) or blue(?c)",
+    "- car(?c)",
+    "### never green(beetle)",
+    "## Questions",
+    "- open green(?car)",
+    "- certain never green(?car)",
+    "- open blue(?car)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers", "", "### open green(?car)", "",
+    "| car | open case |", "| --- | --- |", "| beetle | blue(beetle), never green(beetle) |", "",
+    "### certain never green(?car)", "", "| car |", "| --- |", "| beetle |", "",
+    "### open blue(?car)", "", "No answers.",
+  ]),
+])

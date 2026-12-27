@@ -123,3 +123,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-general-md.md
 
 Remove the rule from nice to beautiful. Visibility is still certain, and
 beauty no longer is.
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

@@ -378,8 +378,8 @@ essential when information from many sources is combined.
 Can a mechanic sign an inspection order before she knows the colour of
 the car? A Volkswagen Beetle is green or blue. In Logic Markdown and Logic
 Script a rule can conclude just that. The heading
-`### green(?car) or blue(?car)` says that one of the two holds and not which. If green requires
-inspection and blue does too, the question `certain inspect(?car)` has the
+`### green(?car) or blue(?car)` says that at least one of the two holds and
+not which. If green requires inspection and blue does too, the question `certain inspect(?car)` has the
 answer yes. We can sign the order and leave the colour blank. In a
 [fleet of 64 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-md)
 eyemind repeats the argument for each car. It never has to assemble

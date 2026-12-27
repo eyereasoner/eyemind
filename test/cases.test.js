@@ -269,5 +269,16 @@ query(certain(clash(X)))`;
     assert.ok(text.includes('by considering every case'));
     assert.ok(text.includes("because green('beetle') or blue('beetle')"));
     assert.ok(!text.includes('cases:'));
+    // A contradiction between the statements is explained by them as well.
+    const statement = (type, name, ...args) => ({ '@type': type, then: { call: name, args } });
+    const p = { call: 'p', args: ['a'] }, q = { call: 'q', args: ['a'] };
+    const clash = loadInputs([[JSON.stringify({
+      '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program',
+      statements: [statement('Fact', 'or', p, q), statement('Fact', 'never', p), statement('Fact', 'never', q)],
+    }), 'clash.jsonld']]);
+    const reasons = explainLsJson(clash, run(clash.program, { proof: true }).proof);
+    assert.match(reasons, /^Answer 'false' \[1\]\n {2}by considering every case\n/);
+    for (const reason of ["p('a') or q('a')", "never(p('a'))", "never(q('a'))"]) assert.ok(reasons.includes(`because ${reason} [`), reason);
+    assert.ok(!reasons.includes('cases:'));
   },
 };

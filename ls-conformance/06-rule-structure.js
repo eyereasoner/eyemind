@@ -1416,3 +1416,20 @@ conformance('certainty cannot feed an alternative it depends on', [
   stdout([
   ]),
 ])
+
+conformance('an atom that is certainly false is open', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "or", "args": [{"call": "green", "args": ["a"]}, {"call": "blue", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "never", "args": [{"call": "green", "args": ["a"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "open_case", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}], "then": {"call": "open_case", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}},',
+    '  {"@type": "Query", "and": [{"call": "open_case", "args": [{"call": "blue", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}], "then": {"call": "open_case", "args": [{"call": "blue", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "open_case(green('a'), [blue('a'), never(green('a'))])",
+  ]),
+])

@@ -2,7 +2,7 @@
 // clauses. Forward steps supply their own premises. For a backward answer
 // recover one matching body from the certificate, with the original call's
 // bindings: asking with the answer already bound could change a control.
-import { caseStatements, isCaseWork } from './cases.js';
+import { caseStatements, connectedStatements, isCaseWork } from './cases.js';
 import { Reliance, Settler, Unsettled } from './closure.js';
 import { freshClause, variant } from './common.js';
 import { checkProof, readProof } from './proof.js';
@@ -50,6 +50,9 @@ export function explainLsJson({ program, compiled }, document) {
     if (isTerm(goal, 'cases:clause', 2) && step && program.byId.get(Number(step.by.args[0]))?.origin === 0) {
       return support(properListItems(goal.args[1])[0]);
     }
+    // Statements that leave no case are the reason for their contradiction.
+    const connected = goal === 'false' && step?.uses.find((use) => isTerm(use, 'cases:connected', 2));
+    if (connected) return { id: null, uses: connectedStatements(connected), cases: true };
     if (step) return { id: step.by instanceof Struct && step.by.name === 'clause' ? Number(step.by.args[0]) : null, uses: step.uses.filter((use) => !isCaseWork(use)) };
     if (program.hasCases && (isTerm(goal, 'certain', 1) || isTerm(goal, 'open_case', 2))) {
       const [asked] = goal.args;

@@ -116,3 +116,6 @@ node bin/eyemind.js --prove-and-check examples/beetle-limit-md.md
 Add the fourth rule, for a blue and glossy car. The inspection becomes
 certain, as in
 [all four corners](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered-md).
+
+The expectations on the page describe the original, so one of them now
+fails and stops the run. Delete that section to see the new answers.

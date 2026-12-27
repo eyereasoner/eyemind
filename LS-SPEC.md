@@ -1162,7 +1162,8 @@ means an atom or compound used as a goal.
 | `open_case(L, Case)` | A goal | `L` does not hold in the case `Case`, a list of literals in the standard order. |
 
 `never(A)` states that `A` is false, while `not(A)` succeeds when `A` cannot
-be derived. An atom that is neither certain nor certainly false is open.
+be derived. `open_case` answers for every atom that can hold and is not
+certain, also for one that is certainly false: every case then leaves it out.
 
 **When it applies.** This section applies to a Logic Script program in which
 some head is an `or` term with two or more arguments or `never(A)` with `A`
