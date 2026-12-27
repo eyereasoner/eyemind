@@ -1,0 +1,116 @@
+// Proofs and check reports in Logic Markdown: they hold exactly the LS proof,
+// and no line of them can say anything else than the program does. The example
+// tests read back and check the saved proof of every example.
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkProof, compileMd, mdToProof, proofToMd, run } from '../src/index.js';
+import { loadCases } from '../md-conformance/run.js';
+import { readTerms } from '../src/reader.js';
+import { write } from '../src/writer.js';
+import { cli } from './helpers.js';
+
+const LIMITS = { proof: true, maxInferences: 100_000_000 };
+const example = (name) => [readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8'), name];
+const proved = (inputs) => {
+  const loaded = compileMd(inputs);
+  return { loaded, proof: run(loaded.program, LIMITS).proof };
+};
+
+// The statements of a proof, its claims in any order: a Logic Markdown proof
+// lists them by question.
+function statements(proof) {
+  const all = readTerms(proof).map(([term]) => write(term)), claims = all.findIndex((text) => /^(?:step|derived|called)\(/.test(text));
+  return claims < 0 ? all.sort() : [...all.slice(0, claims).sort(), ...all.slice(claims)];
+}
+
+function roundTrip(inputs, name) {
+  const { loaded, proof } = proved(inputs), document = proofToMd(loaded, proof), back = mdToProof(loaded, document);
+  assert.deepEqual(statements(back), statements(proof), name);
+  assert.ok(checkProof(loaded.program, back).valid, name);
+  return document;
+}
+
+const discount = example('discount-md.md');
+
+const CASES = '## Rules\n\n### green(car) or blue(car)\n\n### bright(?c)\n\n- green(?c)\n\n## Questions\n\n- certain bright(car)\n- open blue(car)\n';
+
+export const tests = {
+  'the Logic Markdown proof of every conformance case holds its whole LS proof'() {
+    for (const item of loadCases().filter(({ exit }) => exit === 0 || exit === 65)) {
+      roundTrip(item.args.split(' ').map((path) => [item.files[path], path]), item.name);
+    }
+  },
+
+  'a step reads as its rule with the values filled in'() {
+    const document = roundTrip([discount], 'discount');
+    assert.ok(document.includes('### discount(Alice)\n\nClause 5, line 21:\n\n| ?person | ?age |\n| --- | --- |\n| Alice | 16 |\n\n- passenger(Alice, 16, true)\n'), document);
+    assert.ok(!document.includes('`'), document);
+  },
+
+  'values that look like notation read back as themselves'() {
+    const strange = ['discount(Alice)', 'never p(x)', 'question 1(x)', '`x`', 'a|b', 'a, b', '?x', '[x]', '\\', '"', 'x\ny', '16', '2026-12-28', 'some x(y)', 'a = 1', '<b>', '# x', 'x \\| y', 'income(A) <= 3', 'amount:x(a)', 'cases:x(a)', '(', 'a)', '\u2028', 'é'];
+    const rows = strange.map((text) => `| ${JSON.stringify(text).replace(/\|/g, '\\u007c')} |`).join('\n');
+    const document = roundTrip([[`## Facts\n\n### p\n\n| X |\n| --- |\n${rows}\n\n## Rules\n\n### q(?x)\n\n- p(?x)\n\n## Questions\n\n- q(?x)\n`, 'strange.md']], 'strange');
+    assert.equal(document.split('## Steps')[0].split('\n').filter((line) => line.startsWith('| ')).length, strange.length + 2);
+  },
+
+  'no line of a Logic Markdown proof can be changed'() {
+    for (const inputs of [[discount], [example('existential-rules-md.md')], [[CASES, 'cases.md']]]) {
+      const { loaded, proof } = proved(inputs), lines = proofToMd(loaded, proof).split('\n');
+      const accepted = (changed) => {
+        try {
+          return checkProof(loaded.program, mdToProof(loaded, changed.join('\n'))).valid;
+        } catch (error) {
+          assert.equal(error.name, 'EyemindError', error.stack);
+          return false;
+        }
+      };
+      assert.ok(accepted(lines));
+      const step = Math.ceil(lines.length / 80);
+      for (let i = 0; i < lines.length; i += step) {
+        const without = lines.toSpliced(i, 1);
+        assert.ok(!accepted(without), `without line ${i + 1}: ${lines[i]}`);
+        assert.ok(!accepted(lines.with(i, lines[i] + 'x')), `line ${i + 1} longer: ${lines[i]}`);
+        const word = /[A-Za-z]{3,}/.exec(lines[i]);
+        if (word) assert.ok(!accepted(lines.with(i, lines[i].replace(word[0], 'Zoe'))), `another word in line ${i + 1}: ${lines[i]}`);
+        // Another name for a variable says the same.
+        const digit = /(?<![?\w])\d/.exec(lines[i]);
+        if (digit) assert.ok(!accepted(lines.with(i, lines[i].replace(digit[0], String((Number(digit[0]) + 1) % 10)))), `another number in line ${i + 1}: ${lines[i]}`);
+      }
+    }
+  },
+
+  'the command writes and checks proofs in Logic Markdown'() {
+    const path = 'examples/discount-md.md', source = discount[0];
+    const written = cli(['--proof', '--to', 'md', path]);
+    assert.equal(written.code, 0, written.stderr);
+    const folder = mkdtempSync(join(tmpdir(), 'eyemind-md-proof-'));
+    const saved = (name, text) => {
+      writeFileSync(join(folder, name), text);
+      return join(folder, name);
+    };
+    try {
+      commands(path, source, written, saved);
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
+  },
+};
+
+function commands(path, source, written, saved) {
+  const proof = saved('proof.md', written.stdout);
+  const checked = cli(['--check-proof', proof, '--to', 'md', path]);
+  assert.equal(checked.code, 0, checked.stdout + checked.stderr);
+  assert.ok(checked.stdout.startsWith('# Proof check\n\nThe proof is **checked**.'), checked.stdout);
+  assert.equal(cli(['--prove-and-check', '--to', 'md', path]).stdout, checked.stdout);
+  assert.match(cli(['--check-proof', proof, path]).stdout, /verdict\('checked'\)/);
+  const forged = cli(['--check-proof', saved('forged.md', written.stdout.replace('- 16 \\< 18', '- 16 \\< 21')), '--to', 'md', path]);
+  assert.equal(forged.code, 2);
+  assert.match(forged.stdout, /\*\*not valid\*\*[^]*expected - 16 \\< 18, found - 16 \\< 21/);
+  const stricter = cli(['--check-proof', proof, saved('other.md', source.replace('?age < 18', '?age < 16'))]);
+  assert.equal(stricter.code, 2);
+  assert.match(cli(['--proof', '--to', 'md', 'examples/age.jsonld']).stderr, /Logic Markdown \(\.md\) inputs/);
+  assert.match(cli(['--prove-and-check', '--json', '--to', 'md', path]).stderr, /use one of them/);
+}

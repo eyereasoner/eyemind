@@ -2,7 +2,7 @@
 
 *Trace Alice's descendants across two branches of a family.*
 
-[family-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/family-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-md)
+[family-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/family-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-md)
 
 ## The question
 
@@ -87,7 +87,7 @@ so the answer to the second question is No. The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/family-md.md
 node bin/eyemind.js --explain examples/family-md.md
-node bin/eyemind.js --prove-and-check examples/family-md.md
+node bin/eyemind.js --prove-and-check --to md examples/family-md.md
 ```
 
 Change the second question to `ancestor(Cleo, Finn)`. The first table stays the same and the second answer becomes Yes.

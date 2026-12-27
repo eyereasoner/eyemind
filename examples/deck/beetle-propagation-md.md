@@ -2,7 +2,7 @@
 
 *A colour choice implies a new choice between two finishes without settling either one.*
 
-[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
+[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
 
 ## The question
 
@@ -115,7 +115,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-propagation-md.md
 node bin/eyemind.js --explain examples/beetle-propagation-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-propagation-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-propagation-md.md
 ```
 
 Add a rule that makes a blue car matte as well. The matte finish is now

@@ -2,7 +2,7 @@
 
 *A loop passes on a guarantee while an unrelated loop establishes no property.*
 
-[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
+[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
 
 ## The question
 
@@ -122,7 +122,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-cycle-md.md
 node bin/eyemind.js --explain examples/beetle-cycle-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-cycle-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-cycle-md.md
 ```
 
 Remove the rule from bright to visible. The loop cannot replace that

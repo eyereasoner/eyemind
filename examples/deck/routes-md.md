@@ -2,7 +2,7 @@
 
 *Trace a journey around a loop while avoiding a closed station.*
 
-[routes-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/routes-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/routes-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/routes-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/routes-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=routes-md)
+[routes-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/routes-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/routes-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/routes-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/routes-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=routes-md)
 
 ## The question
 
@@ -96,7 +96,7 @@ route to Hill goes through Museum, so the second answer is No. The verdict is **
 ```sh
 node bin/eyemind.js examples/routes-md.md
 node bin/eyemind.js --explain examples/routes-md.md
-node bin/eyemind.js --prove-and-check examples/routes-md.md
+node bin/eyemind.js --prove-and-check --to md examples/routes-md.md
 ```
 
 Remove the row for Museum from the closed table. Both unchecked expectations now need a tick. Run again to see five reachable stops.

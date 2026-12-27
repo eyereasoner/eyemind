@@ -2,7 +2,7 @@
 
 *Each of 64 cars needs inspection regardless of its colour, with a separate choice per car.*
 
-[beetle-independent-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-independent-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-independent-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-independent-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-independent-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-independent-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent)
+[beetle-independent-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-independent-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-independent-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-independent-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-independent-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-independent-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent)
 
 ## The question
 
@@ -157,7 +157,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-independent-md.md
 node bin/eyemind.js --explain examples/beetle-independent-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-independent-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-independent-md.md
 ```
 
 Keep only the first three rows of the table and delete the two expectations

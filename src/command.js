@@ -104,7 +104,7 @@ Output formats
                       yaml-ld, cbor-ld, jelly
   Other conclusions   eyemind, n3, le, pl, dl, md
   SELECT and ASK      sparql-json, sparql-xml (SELECT also takes csv, tsv)
-  Proofs and reports  ls-jsonld, cbor-ld
+  Proofs and reports  ls-jsonld, cbor-ld, and md for Logic Markdown
 
 Default output
   Logic Script        json-ld
@@ -405,7 +405,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (format === 'ls-jsonld' && (!(printProgram || options.proof || proveAndCheck || proofFile !== null) || streamMessages)) {
       throw new UsageError('--to ls-jsonld writes a program, a proof or a check report as Logic Script; use it with --program, --proof, --prove-and-check or --check-proof');
     }
-    if (['ls-jsonld', 'cbor-ld'].includes(format) && asJson) throw new UsageError(`--json and --to ${format} both choose the format of the check report; use one of them`);
+    if ((['ls-jsonld', 'cbor-ld'].includes(format) || (format === 'md' && (proofFile !== null || proveAndCheck))) && asJson) throw new UsageError(`--json and --to ${format} both choose the format of the check report; use one of them`);
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
@@ -443,6 +443,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       }
     }
     const report = (checked) => (format === 'cbor-ld' ? cborld(reportToLsJson(checked)) : format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked), null, 2)}\n`
+      : format === 'md' ? optional.mdProofs.reportToMd(loaded, checked)
       : asJson ? `${JSON.stringify(publicReport(checked), null, 2)}\n` : checkReport(checked));
     const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
     const updateIO = sources.size ? { ...io, loadUpdateDocument(iri) {
@@ -456,6 +457,19 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (reviewLe) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
       return 0;
+    }
+    const proving = proofFile !== null || options.proof || proveAndCheck;
+    if (format === 'md' && proving && (loaded.kind !== 'md' || goals.length)) {
+      throw new UsageError('--to md writes the proof or check report of the questions of Logic Markdown (.md) inputs; leave it out for other inputs and for --goal');
+    }
+    // A Logic Markdown proof is read with the program it is about, whose lines it shows.
+    if (document !== null && loaded.kind === 'md' && optional.mdProofs.isMdProof(document)) {
+      try {
+        document = optional.mdProofs.mdToProof(loaded, document);
+      } catch (error) {
+        if (!(error instanceof EyemindError)) throw error;
+        [document, unreadable] = ['', error.message];
+      }
     }
     // An LS credential request writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
@@ -536,7 +550,8 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return result.haltCode;
     }
     // Answers to goals are eyemind terms unless an output format is asked.
-    const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
+    const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n`
+      : format === 'md' ? optional.mdProofs.proofToMd(loaded, result.proof) : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
     if (!options.proof && result.haltCode !== null && written === '') stderr("eyemind: reasoning halted on 'false'\n");

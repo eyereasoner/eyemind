@@ -2,7 +2,7 @@
 
 *An explicit exclusion eliminates blue and then pretty, leaving green and nice.*
 
-[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
+[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
 
 ## The question
 
@@ -121,7 +121,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-resolution-md.md
 node bin/eyemind.js --explain examples/beetle-resolution-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-resolution-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-resolution-md.md
 ```
 
 Delete the statement with `never`. The colour and the quality are both open

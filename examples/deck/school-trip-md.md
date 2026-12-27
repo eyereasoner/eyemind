@@ -2,7 +2,7 @@
 
 *The cost of each school trip is calculated from a coach and tickets, and compared with the budget.*
 
-[school-trip-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/school-trip-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/school-trip-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/school-trip-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/school-trip-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=school-trip-md)
+[school-trip-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/school-trip-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/school-trip-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/school-trip-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/school-trip-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=school-trip-md)
 
 ## The question
 
@@ -116,7 +116,7 @@ museum costs 240 + 9 × 28 = 492 euros and leaves 8. The planetarium needs
 ```sh
 node bin/eyemind.js examples/school-trip-md.md
 node bin/eyemind.js --explain examples/school-trip-md.md
-node bin/eyemind.js --prove-and-check examples/school-trip-md.md
+node bin/eyemind.js --prove-and-check --to md examples/school-trip-md.md
 ```
 
 Two more children join. Change 28 to 30 and remove the Expectations section.

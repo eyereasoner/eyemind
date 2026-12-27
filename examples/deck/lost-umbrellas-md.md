@@ -2,7 +2,7 @@
 
 *Links to names on the page tell two black umbrellas apart and match them with their owners.*
 
-[lost-umbrellas-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/lost-umbrellas-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lost-umbrellas-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lost-umbrellas-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lost-umbrellas-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=lost-umbrellas-md)
+[lost-umbrellas-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/lost-umbrellas-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lost-umbrellas-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lost-umbrellas-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lost-umbrellas-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=lost-umbrellas-md)
 
 ## The question
 
@@ -133,7 +133,7 @@ after `#` decide what they are about.
 ```sh
 node bin/eyemind.js examples/lost-umbrellas-md.md
 node bin/eyemind.js --explain examples/lost-umbrellas-md.md
-node bin/eyemind.js --prove-and-check examples/lost-umbrellas-md.md
+node bin/eyemind.js --prove-and-check --to md examples/lost-umbrellas-md.md
 ```
 
 Change the place in Lea's row from library to station. Omar's claim is now

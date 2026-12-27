@@ -2,7 +2,7 @@
 
 *Rules give each person a parent, each customer one invoice and two colleagues a shared meeting, all unnamed.*
 
-[existential-rules-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules-md)
+[existential-rules-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules-md)
 
 ## The question
 
@@ -170,7 +170,7 @@ things differently.
 ```sh
 node bin/eyemind.js examples/existential-rules-md.md
 node bin/eyemind.js --explain examples/existential-rules-md.md
-node bin/eyemind.js --prove-and-check examples/existential-rules-md.md
+node bin/eyemind.js --prove-and-check --to md examples/existential-rules-md.md
 ```
 
 Add the row `| Carl |` to `person`. Carl gets a parent and keeps the single invoice.

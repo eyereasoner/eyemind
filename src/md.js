@@ -52,7 +52,7 @@ function number(text, at) {
   return value;
 }
 
-function term(text, at, variables, labels) {
+export function term(text, at, variables, labels) {
   NUMBER.lastIndex = 0;
   if (NUMBER.exec(text)?.[0] === text) return number(text, at);
   if (DATE.test(text)) return readDate(text) ?? fail(at, 'there is no date ' + text + '; quote it if it is something else');
@@ -603,7 +603,9 @@ export function compileMd(inputs) {
   const decimals = amounts || rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
     rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
-  const witnesses = new Map();
+  const witnesses = new Map(), names = new Map();
+  // The names a statement gives the variables of its clause, for its proofs.
+  const named = (variables) => names.set(sources.length, new Map([...variables].map(([label, variable]) => [variable.name, label])));
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
   for (const rule of rules) {
     const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
@@ -632,6 +634,7 @@ export function compileMd(inputs) {
     const literals = [...heads.map(relation), ...bounded.flat()];
     for (const conclusion of equality ? literals : [literals.length > 1 ? call('or', ...literals) : literals[0]]) {
       emit(body.length ? 'forward' : 'fact', conclusion, body, at.line, at.file);
+      named(variables);
     }
     // A variable of the head that the body leaves open receives a Skolem term
     // with this rule's number and the variable's name in LS.
@@ -655,6 +658,7 @@ export function compileMd(inputs) {
     }
     const answer = shown.length ? new Struct(key, shown) : key;
     emit('forward', answer, [pattern], goal.at.line, goal.at.file);
+    named(variables);
     emit('query', answer, [], null, null);
     outputs.set(key, { text, columns });
   }
@@ -678,16 +682,16 @@ export function compileMd(inputs) {
     const { file, line } = program.sources[id - 1];
     return file + ': line ' + line + ': Logic Markdown: ' + message;
   };
-  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
 // Protect the table structure and literal text in rendered Markdown.
-const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
+export const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // Write text bare when the compiler reads it back as the same string, also
 // as an argument, where a comma would split it.
-const literal = (arg) => isDate(arg) ? dateText(arg) : isNumber(arg) ? numberText(arg) : (plain(arg) === arg && !arg.includes(',')) ? arg : JSON.stringify(arg);
-const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
+export const literal = (arg) => isDate(arg) ? dateText(arg) : isNumber(arg) ? numberText(arg) : (plain(arg) === arg && !arg.includes(',')) ? arg : JSON.stringify(arg);
+export const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
 
 // How one document shows its values. A thing introduced by some has no name,
 // so it is numbered in order of appearance, in emphasis that no value can have.
@@ -715,11 +719,11 @@ function presenter({ compiled: { labels, witnesses, files } }) {
   };
 }
 // A question keeps its own wording, so its links stay links.
-const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), (part) => {
+export const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), (part) => {
   const link = linkParts(part);
   return link ? linked(link.href, link.label) : escape(part);
 });
-const row = (cells) => '| ' + cells.join(' | ') + ' |';
+export const row = (cells) => '| ' + cells.join(' | ') + ' |';
 
 // The order of answers: the LS order of terms, with decimals among the numbers.
 function compareAnswers(left, right) {
@@ -802,12 +806,13 @@ function exactQuotient(numerator, denominator) {
   return null;
 }
 
-// Markdown for a premise, with its data escaped and its links live.
-function describe(goal, show) {
-  if (goal.name === 'once' || goal.name === 'md:native') return describe(goal.args[0], show);
-  if (goal.name === 'md:is') return describe(call('is', ...goal.args), show);
-  if (goal.name === 'md:compare') return describe(call(...goal.args), show);
-  const inner = (arg) => describe(arg, show);
+// Markdown for a premise, with its data escaped and its links live. A goal
+// that Logic Markdown cannot write is shown by other.
+export function describe(goal, show, other = (goal) => escape(write(goal))) {
+  if (goal.name === 'once' || goal.name === 'md:native') return describe(goal.args[0], show, other);
+  if (goal.name === 'md:is') return describe(call('is', ...goal.args), show, other);
+  if (goal.name === 'md:compare') return describe(call(...goal.args), show, other);
+  const inner = (arg) => describe(arg, show, other);
   if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'decimal', '$date'].includes(goal.name)) return show(goal);
   if (goal.name === 'cases:clause') {
     // Of the literals of which one holds, the denied atoms read as conditions.
@@ -839,7 +844,7 @@ function describe(goal, show) {
   }
   if (symbol) return goal.args.map(inner).join(' ' + escape(symbol) + ' ');
   const spelled = [...functions].find(([, [name, count]]) => name === goal.name && count === goal.args.length);
-  return spelled ? spelled[0] + '(' + goal.args.map(inner).join(', ') + ')' : escape(write(goal));
+  return spelled ? spelled[0] + '(' + goal.args.map(inner).join(', ') + ')' : other(goal);
 }
 
 // Follow only the steps reachable from answers. A shared premise needs

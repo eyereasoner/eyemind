@@ -37,7 +37,7 @@ import { apply } from '../src/arith.js';
 import { loadInputs } from '../src/formats.js';
 import { SrlError } from '../src/srl.js';
 import { compareText, identity } from '../src/terms.js';
-import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
+import { artifactKinds, loadExample, readManifest, savedProof, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, program, random, throwsMatching } from './helpers.js';
 
 const SCALE = Math.max(1, Number(process.env.EYEMIND_PROPERTY_SCALE) || 1);
@@ -1365,13 +1365,12 @@ const proofSamples = new Set([
   'family-recursion-n3', 'report-n3', 'distances-srl', 'inventory-srl',
   'family', 'derived-rule', 'named-graph', 'nixon-diamond',
   'staffing-rq', 'unknown-facts-en-le', 'train-network-en-le', 'socrates-pl',
-  'people-shacl', 'handicap-card',
+  'people-shacl', 'handicap-card', 'existential-rules-md',
 ]);
 const allProofs = process.env.EYEMIND_PROOF_FORGERIES_ALL === '1';
 for (const entry of readManifest()) {
   if ((!allProofs && !proofSamples.has(entry.name)) || !artifactKinds(entry).includes('proof')) continue;
-  const path = artifactPath('proof', entry);
-  const text = lsJsonToProof(readFileSync(path, 'utf8'));
+  const text = savedProof(entry);
   // Proofs over 200 KB are too slow to mutate many times.
   if (text.length <= 200000) {
     const count = text.length <= 12000 ? 30 : text.length <= 40000 ? 15 : text.length <= 100000 ? 8 : 4;

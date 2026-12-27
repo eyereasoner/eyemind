@@ -2,7 +2,7 @@
 
 *Three vehicles need inspection, even when two checks must be combined within a single case.*
 
-[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
+[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
 
 ## The question
 
@@ -240,7 +240,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-conditional-md.md
 node bin/eyemind.js --explain examples/beetle-conditional-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-conditional-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-conditional-md.md
 ```
 
 Swap thickness and adhesion between the two finishes of the truck. Each

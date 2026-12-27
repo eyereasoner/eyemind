@@ -2,8 +2,8 @@
 // check report, its saved proof checks from disk, and a tampered one does not.
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { checkProof, lsJsonToProof, publicReport, readTerms, run, write } from '../src/index.js';
-import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofText, readManifest, sourceFiles } from '../tools/corpus.js';
+import { checkProof, publicReport, readTerms, run, write } from '../src/index.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofFormat, proofText, readManifest, savedProof, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
@@ -53,18 +53,20 @@ function checkOutput(entry) {
 }
 
 function checkProofOf(entry) {
-  assert.equal(proofText(provedOf(entry)), read(artifactPath('proof', entry)), CHANGED('proof'));
+  assert.equal(proofText(stateOf(entry).loaded, provedOf(entry)), read(artifactPath('proof', entry)), CHANGED('proof'));
 }
 
 function checkCheck(entry) {
   try {
-    const { program } = stateOf(entry);
+    const { loaded, program } = stateOf(entry);
     const proved = provedOf(entry);
-    const saved = lsJsonToProof(read(artifactPath('proof', entry)));
-    assert.equal(checkText(proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
+    const saved = savedProof(entry, loaded);
+    assert.equal(checkText(loaded, proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
     // The saved proof, checked from scratch, gives the same report.
     const again = checkProof(program, saved);
-    assert.deepEqual(publicReport(again), publicReport(proved.proofReport));
+    // A Logic Markdown proof lists the answers by question.
+    const ordered = (report) => ({ ...publicReport(report), answers: proofFormat(entry) === 'md' ? [...report.answers].sort() : report.answers });
+    assert.deepEqual(ordered(again), ordered(proved.proofReport));
     if (Buffer.byteLength(saved) <= LARGE) assert.ok(!checkProof(program, `${saved}\nunjustified_example_claim()\n`).valid);
   } finally {
     // The last of the three: what they shared, a large proof among it, goes.
@@ -91,14 +93,14 @@ export const tests = {
   },
 
   'the command line on examples'() {
-    for (const name of ['socrates', 'graphs', 'integrity', 'annotation-n3', 'distances-srl', 'socrates', 'family', 'report-n3', 'fuse-n3', 'family-owl2rl', 'people-shacl']) {
+    for (const name of ['socrates', 'graphs', 'integrity', 'annotation-n3', 'distances-srl', 'socrates', 'family', 'report-n3', 'fuse-n3', 'family-owl2rl', 'people-shacl', 'discount-md']) {
       const entry = MANIFEST.find((item) => item.name === name);
       const sources = inputs(entry);
       const ran = cli(sources);
       assert.equal(ran.code, entry.halt_code ?? 0, ran.stderr);
       assert.equal(ran.stdout, read(artifactPath('output', entry)));
-      assert.equal(cli(['--proof', '--to', 'ls-jsonld', ...sources]).stdout, read(artifactPath('proof', entry)));
-      const checked = cli(['--to', 'ls-jsonld', '--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
+      assert.equal(cli(['--proof', '--to', proofFormat(entry), ...sources]).stdout, read(artifactPath('proof', entry)));
+      const checked = cli(['--to', proofFormat(entry), '--check-proof', relative(ROOT, artifactPath('proof', entry)), ...sources]);
       assert.equal(checked.code, 0, checked.stderr);
       assert.equal(checked.stdout, read(artifactPath('check', entry)));
     }
@@ -131,12 +133,17 @@ for (const entry of MANIFEST) {
   const format = outputExtension(entry);
   if (checkedFormats.has(format)) continue;
   checkedFormats.add(format);
-  tests[`examples/check/${entry.name}.jsonld checked answers agree with the proof and conclusions`] = () => {
-    const { answers } = JSON.parse(read(artifactPath('check', entry)));
-    const claims = readTerms(lsJsonToProof(read(artifactPath('proof', entry)))).map(([term]) => term)
+  tests[`examples/check/${basename(artifactPath('check', entry))} checked answers agree with the proof and conclusions`] = () => {
+    const claims = readTerms(savedProof(entry)).map(([term]) => term)
       .filter((term) => !['step', 'derived', 'called'].includes(term.name));
-    assert.deepEqual(answers, claims.map((term) => write(term)));
     const output = read(artifactPath('output', entry));
+    if (proofFormat(entry) === 'md') {
+      assert.equal(outputText(loadExampleInputs(entry), { answers: claims.map((term) => write(term)) }), output);
+      assert.ok(read(artifactPath('check', entry)).includes(`\n\n${output}\n`));
+      return;
+    }
+    const { answers } = JSON.parse(read(artifactPath('check', entry)));
+    assert.deepEqual(answers, claims.map((term) => write(term)));
     if (artifactPath('output', entry).endsWith('.js')) {
       assert.deepEqual(answers, readTerms(output).map(([term]) => write(term)));
     } else {

@@ -16,7 +16,7 @@ import { tripleToEyemind } from '../src/n3-writer.js';
 import { parseRdfMessages } from '../src/messages.js';
 import { parseRdf, writeRdf } from '../src/rdf.js';
 import { isomorphic } from './helpers.js';
-import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
+import { artifactKinds, artifactPath, loadExample, proofFormat, readManifest, savedProof, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 
 const MANIFEST = readManifest();
@@ -26,7 +26,12 @@ const deck = (name) => read(`deck/${name}.md`);
 const terms = (text) => readTerms(text).map(([term]) => term);
 // The answers of a check report: what comes before its final verdict.
 const before = (text) => text.slice(0, text.lastIndexOf('\nverdict('));
-const report = (name) => documentTerms(read(`check/${name}.jsonld`));
+function report(name) {
+  const entry = MANIFEST.find((item) => item.name === name);
+  if (proofFormat(entry) !== 'md') return documentTerms(read(`check/${name}.jsonld`));
+  // A Logic Markdown report shows its verdict in its first sentence.
+  return `\nverdict('${/^# Proof check\n\nThe proof is \*\*(\w+)\*\*/.exec(read(`check/${name}.md`))[1]}')\n`;
+}
 const output = (name) => terms(before(report(name)));
 // A streamed example's saved output as Turtle, message after message; a
 // Jelly output is decoded first.
@@ -537,7 +542,8 @@ for (const entry of MANIFEST) {
     const profiles = [...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
       ...(entry.tabling ? ['--tabling'] : [])];
     const standard = new Set([[], ['--stats'], ['--proof'], ['-p'], ['--prove-and-check'], ['-c'],
-      ['--check-proof', `examples/proof/${name}.jsonld`]].map((mode) => commandKey([...mode, ...profiles, ...inputs])));
+      ['--check-proof', `examples/proof/${name}.jsonld`],
+      ...(proofFormat(entry) === 'md' ? [['--proof', '--to', 'md'], ['--prove-and-check', '--to', 'md'], ['--check-proof', `examples/proof/${name}.md`, '--to', 'md']] : [])].map((mode) => commandKey([...mode, ...profiles, ...inputs])));
     const compiled = new Set();
     for (const line of commands) {
       const clean = line.replace(/[ \t]+#.*$/, '').replace(/; echo "exit code: \$\?"$/, '').trim();
@@ -635,7 +641,7 @@ for (const entry of MANIFEST) {
               }
             }
           } else if (proof) {
-            const saved = lsJsonToProof(readFileSync(artifactPath('proof', entry), 'utf8'));
+            const saved = savedProof(entry);
             const records = (text) => readTerms(text).map(([term]) => write(term));
             assert.deepEqual(records(result.stdout), records(saved));
           }

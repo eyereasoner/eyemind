@@ -629,6 +629,13 @@
         updateOptions();
       }
 
+      // Logic Markdown has its proofs and check reports in Logic Markdown.
+      function writesMarkdownProof() {
+        const mode = byId('mode').value;
+        return ['--proof', '--prove-and-check', '--check-proof'].includes(mode) && isMarkdown(source.name) &&
+          !(source.companions ?? []).length && !byId('goal').value.trim() && !(byId('json').checked && mode !== '--proof');
+      }
+
       function argumentsForRun() {
         const args = [];
         const mode = byId('mode').value;
@@ -639,6 +646,7 @@
         if (mode === '--check-proof' || mode === '--prove-and-check') {
           if (byId('json').checked) args.push('--json');
         }
+        if (writesMarkdownProof()) args.push('--to', 'md');
         if (byId('stats').checked && mode !== '--check-proof') args.push('--stats');
         for (const id of logicFlags) if (byId(id).checked && (id !== 'tabling' || tablingApplies())) args.push('--' + id);
         const goal = byId('goal').value.trim();
@@ -964,7 +972,7 @@
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
         const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
-        const markdown = isMarkdown(name) && (defaultOutput || mode === '--explain');
+        const markdown = isMarkdown(name) && (defaultOutput || mode === '--explain' || writesMarkdownProof());
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
@@ -985,7 +993,8 @@
           if (defaultOutput && /\.rq$/i.test(name)) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
           if (mode === '--explain') outputName = isMarkdown(name) ? 'explanation.md' : 'explanation.txt';
-          if (markdown && report.exitCode === 0) outputView.load(true);
+          if (writesMarkdownProof()) outputName = mode === '--proof' ? 'proof.md' : 'check.md';
+          if (markdown && (report.exitCode === 0 || output.getValue())) outputView.load(true);
           messages.textContent = report.stderr;
           messages.hidden = !report.stderr;
           // An error in the program names its line: mark it in the input.

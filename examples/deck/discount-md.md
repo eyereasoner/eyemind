@@ -2,7 +2,7 @@
 
 *Use a passenger table and check who qualifies for a discount.*
 
-[discount-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/discount-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/discount-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/discount-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/discount-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=discount-md)
+[discount-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/discount-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/discount-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/discount-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/discount-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=discount-md)
 
 ## The question
 
@@ -86,7 +86,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/discount-md.md
 node bin/eyemind.js --explain examples/discount-md.md
-node bin/eyemind.js --prove-and-check examples/discount-md.md
+node bin/eyemind.js --prove-and-check --to md examples/discount-md.md
 ```
 
 Give David a valid ticket. The unchecked box for David now fails. Check it

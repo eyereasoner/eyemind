@@ -2,7 +2,7 @@
 
 *A car is green or blue, and proof by cases shows that the beetle is beautiful.*
 
-[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
+[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
 ## The question
 
@@ -98,7 +98,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-md.md
 node bin/eyemind.js --explain examples/beetle-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-md.md
 ```
 
 Remove the rule that makes a blue car beautiful. Green alone no longer

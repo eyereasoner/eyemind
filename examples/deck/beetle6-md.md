@@ -2,7 +2,7 @@
 
 *Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice.*
 
-[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
 ## The question
 
@@ -117,7 +117,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle6-md.md
 node bin/eyemind.js --explain examples/beetle6-md.md
-node bin/eyemind.js --prove-and-check examples/beetle6-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle6-md.md
 ```
 
 Remove the rule with `never`. Neither elimination can start, and the

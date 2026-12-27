@@ -17,7 +17,7 @@ function exampleFiles(name) {
 
 export const tests = {
   'every saved JSON-LD example proof round-trips through canonical proof terms'() {
-    const proofs = readdirSync(join(ROOT, 'examples', 'proof'));
+    const proofs = readdirSync(join(ROOT, 'examples', 'proof')).filter((name) => name.endsWith('.jsonld'));
     assert.ok(proofs.length > 100);
     for (const name of proofs) {
       const document = readFileSync(join(ROOT, 'examples', 'proof', name), 'utf8');

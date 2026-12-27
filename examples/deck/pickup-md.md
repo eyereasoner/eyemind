@@ -2,7 +2,7 @@
 
 *The train arrives at 17:30. The Express leaves at 17:35. Can I catch it?*
 
-[pickup-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pickup-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pickup-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pickup-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pickup-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md)
+[pickup-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pickup-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pickup-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pickup-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pickup-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md)
 
 ## The question
 
@@ -151,7 +151,7 @@ the times in the tables, including the walk.
 
 ```sh
 node bin/eyemind.js --explain examples/pickup-md.md
-node bin/eyemind.js --prove-and-check examples/pickup-md.md
+node bin/eyemind.js --prove-and-check --to md examples/pickup-md.md
 ```
 
 In the playground, choose **Edit source**. Change the Express departure

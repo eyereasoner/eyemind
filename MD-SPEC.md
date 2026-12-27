@@ -26,6 +26,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
   - [4.2 Unknown amounts](#42-unknown-amounts)
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
+- [7. Proofs](#7-proofs)
 
 ---
 
@@ -437,3 +438,46 @@ about unlisted values. It cannot supply a fact.
 After the questions, compile each test to a query that raises an error on
 a mismatch and otherwise has no solutions. A mismatch fails the run.
 A valid proof must also establish that these queries have no answers.
+
+## 7. Proofs
+
+A proof of a Logic Markdown program can itself be a Logic Markdown document. It
+holds the statements of the Logic Script proof, so checking it means the same.
+
+```markdown
+### discount(Alice)
+
+Clause 5, line 21:
+
+| ?person | ?age |
+| --- | --- |
+| Alice | 16 |
+
+- passenger(Alice, 16, true)
+- ?age must be a number or a date
+- 16 \< 18
+```
+
+The document starts with the line `# Proof in Logic Markdown` and has these
+sections, of which the last three are left out when empty.
+
+| Section | Contents |
+| --- | --- |
+| `## Answers` | The claims, under their questions as in Section 5. Claims of a contradiction are a list. |
+| `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, a table with the value of each variable, and the conditions with these values. |
+| `## Derived facts` | Each listing, with the pattern as heading and its facts in a table. |
+| `## Calls` | Each call table in the same form. `Yes.` and `No.` answer a call without variables. |
+
+`question N(...)` is an answer to the Nth question, and `some x(...)` is the thing
+that a rule introduces for `some ?x` from the values in parentheses. Relations with a
+colon in their name, such as `cases:solve`, belong to the rules that
+implement Sections 4.1 and 4.2. A term without a notation here is written as Logic Script
+text in a code span.
+
+A reader takes the claims, values, calls and listings from the document, and the
+conclusions and conditions of a step from the clause it cites in the program.
+The document written again from these MUST be the document that was read, except for line
+endings. Otherwise it is invalid. So each condition that a proof shows is one that the
+program states, with the values that the checker uses.
+
+Sections with these headings contribute no clauses to a program.

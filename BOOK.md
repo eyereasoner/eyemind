@@ -1895,6 +1895,36 @@ verifies the projected answers and the absence of mismatches. The
 ordinary prose around the tables and lists is for readers. Put examples
 that should stay inert in fenced code blocks.
 
+The proof itself can be Logic Markdown too:
+
+```sh
+eyemind --proof --to md fare.md > fare-proof.md
+eyemind --check-proof fare-proof.md --to md fare.md
+```
+
+Each step in it looks like the rule it uses, with the values filled in:
+
+```markdown
+### discount(Alice)
+
+Clause 5, line 21:
+
+| ?person | ?age |
+| --- | --- |
+| Alice | 16 |
+
+- passenger(Alice, 16, true)
+- ?age must be a number or a date
+- 16 \< 18
+```
+
+Someone who can read the rules can read the proof, and the checker reads that same
+document. It compares each step with the rule at that line, so changing `18` to
+`21` in the proof makes the check fail. The check report is Logic Markdown as well.
+A proof with alternatives or unknown amounts also shows the bookkeeping of the cases,
+which is much longer and harder to follow. For those, `--explain` gives the
+short version.
+
 eyemind refuses a line that only looks like logic. A condition numbered
 `1.`, an indented bullet or a heading `## Rule` would otherwise be prose, and the
 answers would change without a word. The message says how to write it.
@@ -3637,7 +3667,7 @@ clauses of the exported program.
 | Logic Script terms | `eyemind` |
 | Answers in the input language | `n3`, `le`, `pl`, `dl`, each for the matching input. Logical English keeps the document's language. |
 | SELECT and ASK | `sparql-json`, `sparql-xml`. SELECT also accepts `csv` and `tsv`. |
-| Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. |
+| Proofs and check reports | `ls-jsonld` for the Logic Script JSON-LD vocabulary or `cbor-ld` for its binary serialization. For Logic Markdown inputs also `md`. |
 
 #### Default output
 
@@ -3883,6 +3913,8 @@ and any credentials as `[text, filename]` pairs.
 | Format the check report | `checkReport(report)` |
 | Write a proof as JSON-LD | `proofToLsJson(document)` |
 | Recognize a JSON-LD proof | `isLsJsonProof(text)` |
+| Write a Logic Markdown proof as Logic Markdown | `proofToMd(loaded, proof)` |
+| Read that proof back for `checkProof` | `mdToProof(loaded, text)` |
 | Recover proof text from JSON-LD | `lsJsonToProof(text)` |
 | Write the check report as JSON-LD | `reportToLsJson(report)` |
 

@@ -3,6 +3,10 @@ markdown: kramdown
 kramdown:
   input: GFM
   auto_ids: true
+# Proofs in Logic Markdown are data. The workflow copies them as they are.
+exclude:
+  - examples/proof/*.md
+  - examples/check/*.md
 # Each document's first heading becomes the masthead title in the shared
 # layout, so it is rendered once, beside the logo.
 titles_from_headings:

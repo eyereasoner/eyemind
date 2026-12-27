@@ -2,7 +2,7 @@
 
 *Two unknown choices make an inspection certain, and a question shows the case that leaves the paint test open.*
 
-[beetle-corners-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-corners-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-corners-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-corners-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-corners-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-corners-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners)
+[beetle-corners-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-corners-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-corners-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-corners-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-corners-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-corners-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners)
 
 ## The question
 
@@ -161,7 +161,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-corners-md.md
 node bin/eyemind.js --explain examples/beetle-corners-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-corners-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-corners-md.md
 ```
 
 Remove the rule for a blue and matte car. The inspection is no longer

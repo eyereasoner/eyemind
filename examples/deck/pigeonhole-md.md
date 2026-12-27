@@ -2,7 +2,7 @@
 
 *Adding up unknown amounts proves that five pigeons crowd four holes, without trying the arrangements.*
 
-[pigeonhole-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pigeonhole-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pigeonhole-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pigeonhole-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pigeonhole-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pigeonhole-md)
+[pigeonhole-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pigeonhole-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pigeonhole-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pigeonhole-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pigeonhole-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pigeonhole-md)
 
 ## The question
 
@@ -114,7 +114,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/pigeonhole-md.md
 node bin/eyemind.js --explain examples/pigeonhole-md.md
-node bin/eyemind.js --prove-and-check examples/pigeonhole-md.md
+node bin/eyemind.js --prove-and-check --to md examples/pigeonhole-md.md
 ```
 
 Send Eva away: delete the row with Eva and ` + share(Eva, ?hole)` in the last

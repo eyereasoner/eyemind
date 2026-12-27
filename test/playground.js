@@ -592,8 +592,8 @@ export const tests = [
     assert.ok((await p.output()).includes('discount(Alice) follows from passenger(Alice, 16, true)'));
     await p.select('mode', '--prove-and-check');
     await p.run();
-    assert.match(await p.output(), /verdict\('checked'\)/);
-    assert.ok(await page.evaluate("document.getElementById('output-preview').hidden && document.getElementById('output').offsetWidth > 0"));
+    assert.match(await p.output(), /The proof is \*\*checked\*\*/);
+    assert.ok(await page.evaluate("[...document.querySelectorAll('#output-preview li')].some((item) => item.textContent.startsWith('Every step was repeated'))"));
   }],
 
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
@@ -642,8 +642,32 @@ export const tests = [
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
       await p.select('mode', '--prove-and-check');
       await p.run();
-      assert.equal(await p.output(), documentTerms(readFileSync(artifactPath('check', entry), 'utf8')));
+      const saved = readFileSync(artifactPath('check', entry), 'utf8');
+      assert.equal(await p.output(), name.endsWith('-md') ? saved : documentTerms(saved));
     }
+  }],
+
+  ['a Logic Markdown proof is written, shown and checked as Logic Markdown', async (page, base) => {
+    const p = driver(page), entry = manifest.find((example) => example.name === 'discount-md');
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=discount-md`, width, width === 390);
+      await p.select('mode', '--proof');
+      assert.match(await page.evaluate("document.getElementById('command').textContent"), /--proof --to md /);
+      await p.run();
+      const document = await p.output();
+      assert.equal(document, readFileSync(artifactPath('proof', entry), 'utf8'));
+      assert.equal(await page.evaluate("document.getElementById('output-preview').hidden"), false);
+      await p.select('mode', '--check-proof');
+      await p.type('proof-input', document);
+      await p.run();
+      assert.match(await p.status(), /^Done · exit 0/);
+      assert.equal(await p.output(), readFileSync(artifactPath('check', entry), 'utf8'));
+      await p.type('proof-input', document.replace('- 16 \\< 18', '- 16 \\< 21'));
+      await p.run();
+      assert.match(await p.status(), /^Proof not valid · exit 2/);
+      assert.match(await p.output(), /expected - 16 \\< 18, found - 16 \\< 21/);
+    }
+    await p.select('mode', '');
   }],
 
   ['Logic Script examples run with their referenced documents', async (page, base) => {

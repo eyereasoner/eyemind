@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { proofToLsJson, reportToLsJson, run } from '../src/index.js';
+import { lsJsonToProof, mdToProof, proofToLsJson, proofToMd, reportToLsJson, run } from '../src/index.js';
+import { reportToMd } from '../src/md-proofs.js';
 import { COMPILED_LIMITS } from '../src/engine.js';
 import { RDF_PROFILES, defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
@@ -74,9 +75,11 @@ export const outputExtension = (entry) => entry.output ??
 // examples/ itself, not a data file under examples/data/.
 export const isProgramFile = (file) => /\.jsonld$/.test(file) || /^[^/]+\.jsonld$/.test(file);
 const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-jsonld|rq|ru|le|pl|dl|md)$/.test(file) || isProgramFile(file));
-// Saved proofs and check reports use the same JSON-LD format as --to ls-jsonld.
+// Saved proofs and check reports are written with --to ls-jsonld, and those
+// of Logic Markdown with --to md.
+export const proofFormat = (entry) => (outputExtension(entry) === 'md' ? 'md' : 'ls-jsonld');
 export function artifactPath(kind, entry) {
-  const extension = kind === 'output' ? outputExtension(entry) : 'jsonld';
+  const extension = kind === 'output' ? outputExtension(entry) : proofFormat(entry) === 'md' ? 'md' : 'jsonld';
   const stem = kind === 'output' && extension === 'le' ? basename(nativeSource(entry), '.le') : entry.name;
   return join(ROOT, kind, `${stem}.${extension}`);
 }
@@ -130,8 +133,13 @@ export function cliOutput(entry) {
   return out.map((chunk) => typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('latin1')).join('');
 }
 
-export const proofText = (proved) => `${JSON.stringify(proofToLsJson(proved.proof), null, 2)}\n`;
-export const checkText = (report) => `${JSON.stringify(reportToLsJson(report), null, 2)}\n`;
+export const proofText = (loaded, proved) => (loaded.kind === 'md' ? proofToMd(loaded, proved.proof) : `${JSON.stringify(proofToLsJson(proved.proof), null, 2)}\n`);
+export const checkText = (loaded, report) => (loaded.kind === 'md' ? reportToMd(loaded, report) : `${JSON.stringify(reportToLsJson(report), null, 2)}\n`);
+// The LS proof document that an example's saved proof holds.
+export function savedProof(entry, loaded = null) {
+  const text = readFileSync(artifactPath('proof', entry), 'utf8');
+  return proofFormat(entry) === 'md' ? mdToProof(loaded ?? loadExampleInputs(entry), text) : lsJsonToProof(text);
+}
 
 export function evaluate(entry) {
   if (artifactKinds(entry).length === 1) return { output: cliOutput(entry) };
@@ -140,5 +148,5 @@ export function evaluate(entry) {
   const limits = exampleLimits(loaded);
   const output = run(program, limits);
   const proved = certify(entry, program, output, limits);
-  return { output: outputText(loaded, output), proof: proofText(proved), check: checkText(proved.proofReport) };
+  return { output: outputText(loaded, output), proof: proofText(loaded, proved), check: checkText(loaded, proved.proofReport) };
 }

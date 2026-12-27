@@ -101,6 +101,7 @@ instead.
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
   - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
+    `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
     `md-lines.js` reads lines, quoted fields and links for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
     `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
@@ -202,7 +203,7 @@ instead.
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
   use the input format’s default (`.jsonld` for a Logic Script input file, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
-  report); proofs and check reports are `.jsonld` for every example. Every file is named after the example, and the
+  report); proofs and check reports are `.jsonld`, and `.md` for Logic Markdown. Every file is named after the example, and the
   name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
@@ -213,7 +214,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  Logic Markdown uses `name-md.md` for programs and answers and `name-md.jsonld` for proofs and checks.
+  Logic Markdown uses `name-md.md` for programs, answers, proofs and checks.
   Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it

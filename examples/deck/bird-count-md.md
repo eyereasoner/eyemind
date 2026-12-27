@@ -2,7 +2,7 @@
 
 *Compare bird counts by species and garden across two days.*
 
-[bird-count-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/bird-count-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bird-count-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bird-count-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bird-count-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md)
+[bird-count-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/bird-count-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bird-count-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bird-count-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bird-count-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md)
 
 ## The question
 
@@ -84,7 +84,7 @@ count fell from three to one. The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/bird-count-md.md
 node bin/eyemind.js --explain examples/bird-count-md.md
-node bin/eyemind.js --prove-and-check examples/bird-count-md.md
+node bin/eyemind.js --prove-and-check --to md examples/bird-count-md.md
 ```
 
 Add `| Courtyard | Blue tit | Sunday | 7 |` to the table and look for the new comparison.

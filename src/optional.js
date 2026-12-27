@@ -15,6 +15,7 @@ const PARTS = {
   owl2rl: () => import('./owl2rl.js'),
   dl: () => import('./dl.js'),
   md: () => import('./md.js'),
+  mdProofs: () => import('./md-proofs.js'),
   pl: () => import('./pl.js'),
   rdfLogic: () => import('./rdf-logic.js'),
   sparql: () => import('./sparql.js'),

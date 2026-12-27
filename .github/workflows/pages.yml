@@ -29,6 +29,10 @@ jobs:
         run: |
           cp -R _site "$RUNNER_TEMP/site"
           cp examples/*-md.md "$RUNNER_TEMP/site/examples/"
+          for kind in proof check; do
+            mkdir -p "$RUNNER_TEMP/site/examples/$kind"
+            cp "examples/$kind/"*-md.md "$RUNNER_TEMP/site/examples/$kind/"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site

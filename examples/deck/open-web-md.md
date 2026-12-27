@@ -2,7 +2,7 @@
 
 *Links name the projects in two tables, and recursion finds what rests on the work of Aaron Swartz.*
 
-[open-web-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/open-web-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/open-web-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/open-web-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/open-web-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=open-web-md)
+[open-web-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/open-web-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/open-web-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/open-web-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/open-web-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=open-web-md)
 
 ## The question
 
@@ -125,7 +125,7 @@ that a reader can check them against.
 ```sh
 node bin/eyemind.js examples/open-web-md.md
 node bin/eyemind.js --explain examples/open-web-md.md
-node bin/eyemind.js --prove-and-check examples/open-web-md.md
+node bin/eyemind.js --prove-and-check --to md examples/open-web-md.md
 ```
 
 Add a row to `buildsOn` for a project of your own. Give it a link and see

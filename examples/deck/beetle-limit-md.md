@@ -2,7 +2,7 @@
 
 *Three of the four combinations lead to an inspection, and the open case names the car that escapes.*
 
-[beetle-limit-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-limit-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-limit-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-limit-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-limit-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-limit-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
+[beetle-limit-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-limit-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-limit-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-limit-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-limit-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-limit-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
 
 ## The question
 
@@ -110,7 +110,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-limit-md.md
 node bin/eyemind.js --explain examples/beetle-limit-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-limit-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-limit-md.md
 ```
 
 Add the fourth rule, for a blue and glossy car. The inspection becomes

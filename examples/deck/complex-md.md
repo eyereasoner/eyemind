@@ -2,7 +2,7 @@
 
 *Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine.*
 
-[complex-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/complex-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complex-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complex-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complex-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=complex-md)
+[complex-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/complex-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/complex-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/complex-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/complex-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=complex-md)
 
 ## The question
 
@@ -265,7 +265,7 @@ step again. It establishes these rounded results.
 ```sh
 node bin/eyemind.js examples/complex-md.md
 node bin/eyemind.js --explain examples/complex-md.md
-node bin/eyemind.js --prove-and-check examples/complex-md.md
+node bin/eyemind.js --prove-and-check --to md examples/complex-md.md
 ```
 
 Add the row `| 1 + i | 1 | 1 |` and the row `| 2i | 0 | 2 |` to `whole`. Then ask

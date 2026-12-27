@@ -2,7 +2,7 @@
 
 *Every combination of colour and finish leads to an inspection, which is certain although both stay open.*
 
-[beetle-covered-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-covered-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-covered-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-covered-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-covered-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-covered-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered)
+[beetle-covered-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-covered-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-covered-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-covered-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-covered-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-covered-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered)
 
 ## The question
 
@@ -125,7 +125,7 @@ The verdict is **checked**.
 ```sh
 node bin/eyemind.js examples/beetle-covered-md.md
 node bin/eyemind.js --explain examples/beetle-covered-md.md
-node bin/eyemind.js --prove-and-check examples/beetle-covered-md.md
+node bin/eyemind.js --prove-and-check --to md examples/beetle-covered-md.md
 ```
 
 Delete just the rule for a blue and glossy car. That car escapes the
