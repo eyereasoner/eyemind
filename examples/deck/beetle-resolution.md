@@ -1,6 +1,6 @@
 # Beetle and explicit exclusions
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution.jsonld) · [Shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution) · [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-md)
 
 ## The question
 
@@ -15,31 +15,52 @@ Here that step applies to colours and then to qualities.
 
 ## What we tell eyemind
 
-Blue and pretty each imply beautiful. The fact denying beauty rules
-both out. Green follows from green or blue. Its fork gives nice or
-pretty. Only nice remains possible in that pair.
-
-The program below supplies the facts and questions. The second file
-contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+Blue and pretty each imply beautiful, and a statement with `never` says that
+the Beetle is not beautiful. That is more than leaving beauty out. It rules
+out whatever would lead there. A green car is nice or pretty.
 
 ```json
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "An explicit exclusion eliminates blue and then pretty, leaving green and nice. Run with shared/binary-cases.jsonld.",
+  "comment": ["An explicit exclusion eliminates blue and then pretty, leaving green and nice.", "Rules conclude alternatives with or and falsehood with never, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "green", "nice", "pretty"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "beautiful"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "pretty", "beautiful"]}},
-    {"@type": "Fact", "then": {"call": "holds", "args": ["beetle", {"call": "denied", "args": ["beautiful"]}]}},
+    {"@type": "Fact", "then": {"call": "car", "args": ["beetle"]}},
+
     {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "nice", "args": [{"@id": "var:Car"}]}, {"call": "pretty", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "Two properties would make the car beautiful, and it is not.",
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "beautiful", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "pretty", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "beautiful", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Fact",
+      "then": {"call": "never", "args": [{"call": "beautiful", "args": ["beetle"]}]}
+    },
+
+    {
+      "comment": "What holds in every case?",
       "@type": "Query",
-      "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
     }
   ]
 }
@@ -50,25 +71,29 @@ contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK
 The checked answer terms
 
 ```js
-holds('beetle', denied('beautiful'))
-holds('beetle', denied('blue'))
-holds('beetle', denied('pretty'))
-holds('beetle', 'green')
-holds('beetle', 'nice')
+certain(green('beetle'))
+certain(nice('beetle'))
+certain(never(blue('beetle')))
+certain(never(pretty('beetle')))
+certain(never(beautiful('beetle')))
+certain(car('beetle'))
 ```
 
 ## What the proof establishes
 
-The negative facts have explicit support. The failure to establish
-beauty alone would give no reason to reject either blue or pretty.
+Blue and pretty would both make the car beautiful, so neither holds. Not blue
+leaves green, and green without pretty leaves nice. Without the denial, the
+lack of a proof of beauty would rule out nothing.
 
-The verdict is **checked** for the questions under these rules.
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-resolution.jsonld examples/shared/binary-cases.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-resolution.jsonld examples/shared/binary-cases.jsonld
+node bin/eyemind.js examples/beetle-resolution.jsonld
+node bin/eyemind.js --explain examples/beetle-resolution.jsonld
+node bin/eyemind.js --prove-and-check examples/beetle-resolution.jsonld
 ```
 
-Delete the denial of beauty. The query now has no single property to return.
+Delete the statement with `never`. The colour and the quality are both open
+again.

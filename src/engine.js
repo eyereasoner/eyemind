@@ -1,5 +1,6 @@
 // Backward resolution, forward fixpoints and proof recording.
 import { PRIMITIVE_KEYS, STATE_TESTS, decide, isWhenGround, primitive } from './builtins.js';
+import { isCaseWork } from './cases.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
 import { Facts } from './facts.js';
 import { goalTerm, subgoals } from './goals.js';
@@ -1675,6 +1676,7 @@ function reason(program, goalInputs, options) {
     }
   } else {
     for (const node of solver.derived) {
+      if (program.hasCases && isCaseWork(node.goal)) continue;
       roots.push(node);
       claims.push(node.goal);
     }
@@ -1749,6 +1751,11 @@ export function unusedClauses(program, options = {}) {
   const result = run(program, { ...settings, proof: true });
   const used = new Set(result.clausesUsed);
   const behind = new Set(result.clausesBehindBoundaries);
+  // A rule about cases also counts by the clause made from it.
+  for (const { id, origin } of program.clauses) {
+    if (origin && used.has(id)) used.add(origin);
+    if (origin && behind.has(id)) behind.add(origin);
+  }
   const conclusions = (outcome) => JSON.stringify([[...outcome.answers].sort(), outcome.haltCode]);
   const baseline = conclusions(result);
   function matters(clause) {
@@ -1761,7 +1768,7 @@ export function unusedClauses(program, options = {}) {
   }
   const lines = [];
   for (const clause of program.clauses) {
-    if (used.has(clause.id) || (behind.has(clause.id) && matters(clause))) continue;
+    if ((clause.origin !== null && clause.origin !== clause.id) || used.has(clause.id) || (behind.has(clause.id) && matters(clause))) continue;
     const written = new Struct('unused', [new Struct('line', [BigInt(clause.line ?? 0)]), clauseDisplay(clause)]);
     lines.push(`${write(written)}\n`);
   }

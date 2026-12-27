@@ -1,9 +1,19 @@
 ## Answers
 
-### either(beetle, green, inspect)
+### certain accounted\_for(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### open green(?car)
 
-No answers.
+| car | open case |
+| --- | --- |
+| beetle | accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle) |
+
+### open inspect(?car)
+
+| car | open case |
+| --- | --- |
+| beetle | accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle) |

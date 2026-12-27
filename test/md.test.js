@@ -35,6 +35,44 @@ export const tests = {
     assert.ok(!revised.includes('whyNot(1720, Express,'));
   },
 
+  'refusals about cases say what to write instead'() {
+    const car = '## Facts\n### car\n| C |\n| --- |\n| beetle |\n## Rules\n### green(?c) or blue(?c)\n- car(?c)\n';
+    for (const [text, message] of [
+      ['### r(?c)\n- car(?c)\n- not green(?c)\n## Questions\n- r(?c)', 'a case decides green'],
+      ['## Questions\n- green(?c)', 'ask certain green(?c) or open green(?c)'],
+      ['### seen(?c)\n- green(?c)\n### seen(?c)\n- blue(?c)\n## Questions\n- seen(?c)', 'a case decides seen'],
+      ['## Questions\n- open green(?c)\n## Expectations\n- [ ] green(beetle)', 'expect certain or open'],
+      ['### r(?c)\n- green(?c) or blue(?c)\n## Questions\n- certain r(?c)', 'or belongs in a rule head'],
+      ['## Questions\n- certain green(?c) or blue(?c)', 'or belongs in a rule head'],
+      ['## Questions\n- never green(?c)', 'ask certain never green(?c)'],
+      ['### r(?c)\n- car(?c)\n- open green(?c)\n## Questions\n- r(?c)', 'open asks a question'],
+      ['### r(?c)\n- car(?c)\n- never p(?d)\n### p(?c)\n- car(?c)\n## Questions\n- certain r(?c)', '?d needs a positive body relation'],
+      ['### owner(?c, ?x) or lost(?c)\n- car(?c)\n- some ?x\n## Questions\n- certain lost(?c)', 'some cannot introduce a thing'],
+      ['### green(?c)\n- certain blue(?c)\n## Questions\n- certain green(?c)', 'cannot lead to green'],
+      ['### r(beetle)\n## Questions\n- r(beetle)', 'a rule needs a positive relation'],
+      ['### r(beetle) or\n## Questions\n- certain r(beetle)', 'expected a relation'],
+    ]) assert.throws(() => compile(car + text), (error) => error.message.includes(message), text);
+  },
+
+  'an explanation of a certainty names the statements of every case'() {
+    const path = 'examples/beetle-corners-md.md';
+    const loaded = compileMd([[readFileSync(new URL('../' + path, import.meta.url), 'utf8'), path]]);
+    const text = explainMd(loaded, run(loaded.program, { proof: true }).proof);
+    assert.ok(text.includes('- certain new(beetle) in every case, given old(beetle) or new(beetle); rusty(beetle) if old(beetle); never rusty(beetle).'));
+    assert.match(text, /^- old\(beetle\) or new\(beetle\) follows from car\(beetle\) \(examples\/beetle-corners-md\.md, line \d+\)\.$/m);
+    assert.match(text, /^- open paint\\_test\(beetle\) in the case glossy\(beetle\), /m);
+    assert.ok(text.includes('- never rusty(beetle) is a given fact.'));
+    assert.ok(!text.includes('cases:'));
+  },
+
+  'a contradiction explains which statements leave no case'() {
+    const loaded = compile('## Rules\n### p(a) or q(a)\n### never p(a)\n### never q(a)\n## Questions\n- certain p(a)\n');
+    const { proof, haltCode } = run(loaded.program, { proof: true });
+    assert.equal(haltCode, 65);
+    assert.ok(checkProof(loaded.program, proof).valid);
+    assert.match(explainMd(loaded, proof), /contradict each other[^]*- No case is left, given (?=.*never p\(a\))(?=.*never q\(a\)).*p\(a\) or q\(a\)/);
+  },
+
   'Logic Markdown expectations apply to both the run and its saved proof'() {
     const loaded = compile(discount);
     const { proof } = run(loaded.program, { proof: true });

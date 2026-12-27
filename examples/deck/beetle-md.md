@@ -2,7 +2,7 @@
 
 *A car is green or blue, and proof by cases shows that the beetle is beautiful.*
 
-[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3)
+[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
 ## The question
 
@@ -18,9 +18,9 @@ which makes the rule visible in a single split.
 
 ## What we tell eyemind
 
-The car gets one row per colour in the table `leads`. The rule for
-`holds` asks both alternatives to lead to the same property. It never
-asks which colour the car has.
+The rule `green(?car) or blue(?car)` keeps both possibilities open. Each
+colour has a rule that makes the car beautiful. The question asks what is
+certain without asking which colour the car has.
 
 ```markdown
 <!-- A car is green or blue, and proof by cases shows that the beetle is
@@ -40,50 +40,58 @@ and leave the colour open?
 | --- |
 | beetle |
 
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | beautiful |
-| beetle | blue | beautiful |
-
 ## Rules
 
-### either(?car, green, blue)
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
 
 - car(?car)
 
-### holds(?car, ?property)
+Each colour is enough.
 
-- either(?car, ?first, ?second)
-- leads(?car, ?first, ?property)
-- leads(?car, ?second, ?property)
+### beautiful(?car)
+
+- green(?car)
+
+### beautiful(?car)
+
+- blue(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain beautiful(?car)
+- open green(?car)
 
 ## Expectations
 
-- [x] holds(beetle, beautiful)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
+- [x] certain beautiful(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### holds(?vehicle, ?property)
+### certain beautiful(?car)
 
-| vehicle | property |
+| car |
+| --- |
+| beetle |
+
+### open green(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | beautiful |
+| beetle | beautiful(beetle), blue(beetle), never green(beetle) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. Beauty follows from the choice and both rows
-of `leads`. The two empty boxes confirm that neither colour was derived.
+Beauty holds in every case. The two empty boxes confirm that neither colour
+is certain, and the second answer describes a beautiful car that is not green.
+
+The verdict is **checked**.
 
 ## Try it
 
@@ -93,5 +101,5 @@ node bin/eyemind.js --explain examples/beetle-md.md
 node bin/eyemind.js --prove-and-check examples/beetle-md.md
 ```
 
-Remove the row that leads from blue to beautiful. Green alone no longer
+Remove the rule that makes a blue car beautiful. Green alone no longer
 covers both cases, so the first expectation fails.

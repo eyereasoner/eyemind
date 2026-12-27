@@ -26,8 +26,8 @@
   },
   {
     "file": "06-rule-structure.js",
-    "spec": "LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.6.4, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.10.2, LS-SPEC.11.3, LS-SPEC.11.4, README.unused-clauses",
-    "topic": "Dependencies and stratification, inline rule templates, source rule inspection and chain stratification"
+    "spec": "LS-SPEC.4.2, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.6.4, LS-SPEC.6.5, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.10.2, LS-SPEC.11.3, LS-SPEC.11.4, README.unused-clauses",
+    "topic": "Dependencies and stratification, inline rule templates, source rule inspection, chain stratification, and alternatives and cases"
   },
   {
     "file": "07-semantics.js",

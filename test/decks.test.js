@@ -576,6 +576,15 @@ for (const entry of MANIFEST) {
           assert.equal(result.code, 0, result.stderr);
           assert.equal(result.stderr, '');
           const lines = new Set(result.stdout.split('\n'));
+          if (artifactPath('output', entry).endsWith('.jsonld')) {
+            // Logic Script explains each answer term under a line of its own.
+            const answers = readFileSync(artifactPath('output', entry), 'utf8').matchAll(/"@value": (".*")/g);
+            for (const [, value] of answers) {
+              const head = `Answer ${JSON.parse(value)} [`;
+              assert.ok([...lines].some((line) => line.startsWith(head)), `${name}: the explanation leaves out ${head}`);
+            }
+            continue;
+          }
           for (const line of readFileSync(artifactPath('output', entry), 'utf8').split('\n').filter(Boolean)) {
             if (line.startsWith('% not as expected')) continue;
             assert.ok(lines.has(line) || (line.endsWith('.') && lines.has(line.slice(0, -1))), `${name}: the explanation leaves out ${line}`);

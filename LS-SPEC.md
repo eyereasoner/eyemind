@@ -58,6 +58,7 @@ provides executable tests for a selection of those requirements.
   - [6.2 Inline rule templates](#62-inline-rule-templates)
   - [6.3 Source rule inspection](#63-source-rule-inspection)
   - [6.4 Chain stratification](#64-chain-stratification)
+  - [6.5 Alternatives and cases](#65-alternatives-and-cases)
 - [7. Semantics](#7-semantics)
   - [7.1 Herbrand interpretation](#71-herbrand-interpretation)
   - [7.2 Variables and witnesses](#72-variables-and-witnesses)
@@ -573,7 +574,9 @@ A clause MUST be rejected when:
 - a head uses `step/4`, `derived/2` or `called/2`, reserved for proof
   documents, or explicitly states the reserved predicate `activated/2`;
 - a head is a primitive or control, except the head `'true'` of a query or
-  `'false'` of a contradiction; `implies` MUST NOT conclude either atom;
+  `'false'` of a contradiction, and alternatives
+  ([Section 6.5](#65-alternatives-and-cases)); `implies` MUST NOT conclude
+  either atom;
 - a body goal is not a variable, atom or compound, or is an empty or
   non-proper list in a goal position.
 
@@ -1132,6 +1135,166 @@ is chain-stratified: every chain from the second rule that could make
 `rdf(P, 'type', 'Student')` true satisfies a contradiction's body. Without
 any one of the three contradictions it is not.
 
+### 6.5 Alternatives and cases
+
+A rule can conclude that one of several atoms holds without saying which,
+and that an atom is false. A question can then ask what holds whichever way
+the alternatives turn out.
+
+```js
+fact(car('beetle'))
+implies(car(X), or(green(X), blue(X)))
+implies(green(X), inspect(X))
+implies(blue(X), inspect(X))
+query(certain(inspect(X)))              // certain(inspect('beetle'))
+query(open_case(green(X), Case))        // [blue('beetle'), inspect('beetle'), never(green('beetle'))]
+```
+
+**Forms.** A **literal** is an atom `A` other than a list, control,
+primitive or `never/1` term, or its denial `never(A)`. *Atom* in this section
+means an atom or compound used as a goal.
+
+| Form | Where | Meaning |
+| --- | --- | --- |
+| `or(L1, ..., Ln)`, `n >= 2` | The only head of a `fact` or `implies` | At least one of the literals holds. Nested `or` terms are one list of alternatives. |
+| `never(A)` | A head, a premise or an alternative | `A` is false. |
+| `certain(L)` | A goal | `L` holds in every case. |
+| `open_case(L, Case)` | A goal | `L` does not hold in the case `Case`, a list of literals in the standard order. |
+
+`never(A)` states that `A` is false, while `not(A)` succeeds when `A` cannot
+be derived. An atom that is neither certain nor certainly false is open.
+
+**When it applies.** This section applies to a Logic Script program in which
+some head is an `or` term with two or more arguments or `never(A)` with `A`
+an atom, or some goal is `certain/1` or `open_case/2`. A program without such
+heads that concludes `certain/1` or `open_case/2` itself is an ordinary
+program. Relations of these names that another input language states keep
+their ordinary meaning.
+
+**Open relations.** The relation of an atom is all atoms with its name and
+arity. For `rdf(S, P, O)` and `rdf(S, P, O, G)` with a ground `iri/1` term as
+`P` it is only those with that `P`, and when that is `rdf:type` and `O` is a
+ground `iri/1` term, only those with that `O` too. The open relations are the
+least set that contains
+
+- the relation of every atom that an `or` head, a `never` head, a premise
+  `never(A)`, `certain(never(A))` or `open_case(never(A), Case)` names;
+- the relation of every head of a forward rule with a premise that unifies
+  with an atom of an open relation;
+- the relation of every head, premise and question that unifies with an atom
+  of an open relation.
+
+**Constraints.** The program MUST be rejected when
+
+- an alternative or denied atom is not a literal as defined above;
+- `or` occurs beside other heads, or as a head of another statement than
+  `fact` and `implies`;
+- a head is `certain/1` or `open_case/2`, or a rule template, or a goal
+  inspects rules, or a stated relation has a name beginning with `cases:`;
+- an atom of an open relation, or its denial, is a goal of a `query`, or a
+  head or goal of an `implied_by` or `restricted` statement, or occurs inside
+  a control other than a conjunction;
+- a premise is `never(V)` with `V` a variable;
+- a head of a rule that concludes or uses an open relation has a variable
+  that no premise has.
+
+**Meaning.** The forward rules are grounded over the atoms that can hold.
+Each instance gives a clause, a set of literals of which at least one holds:
+the opposites of its open premises with its alternatives, or with its one
+head, or with none for a `contradiction`. A derived atom or denial of an open
+relation gives a clause of one literal. An atom **can hold** when it occurs in
+such a clause; an instance needs its open premises to be atoms that can hold,
+except a `never` premise whose variables occur in a premise that is an atom
+other than a primitive. A **case** is a set of literals, without an atom and
+its denial, that contains a literal of every clause.
+
+`certain(L)` holds for each literal `L` of an atom that can hold when no case
+contains its opposite, and for each atom that holds of a relation that is not
+open. `open_case(L, Case)` holds otherwise, for one such case, given by the
+rules below; literals that `Case` does not name can go either way. When the
+clauses have no case at all, the run concludes `'false'` and halts
+([Section 8.5](#85-contradictions)), so a contradiction never makes everything
+certain. An atom no rule can reach has no answer to either question.
+
+Deciding a case can take time exponential in the number of connected
+alternatives. A processor that reaches a bound of
+[Section 8.3](#83-resource-bounds) MUST report it and MUST NOT answer as if
+the question were open.
+
+**Translation.** The program that is reasoned with, and whose clauses proofs
+cite, has these clauses in order. *Opposite* maps `A` to `never(A)` and back.
+
+1. The stated clauses, except that a clause with an `or` head is replaced in
+   place by its companion.
+2. The companion of each other forward rule that has an open premise, in
+   statement order.
+3. For each open relation, in the order of the canonical text
+   ([Section 9](#9-document-syntax-and-canonical-text)) of its atom with the
+   variable `Ai` as argument `i` where it is not fixed, the companions of `implies(A, A)` and `implies(never(A), never(A))`
+   as clauses of one literal.
+4. When a companion was made whose clause has only denials, the clause
+   `contradiction(struct('cases:denial', A), struct('cases:connected', A, Cs), struct('cases:solve', Cs, 'none'))`.
+5. The helper clauses below.
+6. For each relation that is not open and is a head, `implied_by(certain(P), P)`,
+   with `P` its atom written so, in the same order.
+
+The companion of a rule is a forward rule. Its premises are those of the
+rule, with an open premise `A` or `never(A)` replaced by
+`struct('cases:possible', A)`, or left out where the paragraph on meaning
+does not need it, and `'true'` when none remain. For its clause
+`C = [L1, ..., Ln]`, the alternatives before the opposites of the open
+premises in order, it concludes, for each distinct atom `A` of `C`,
+`struct('cases:possible', A)` and `struct('cases:clause', A, C)`, and when
+`C` has only denials also `struct('cases:denial', A)` for the first. A rule
+with several heads has one such clause per head.
+
+```js
+implied_by(struct('cases:member', X, [X, ..._]), 'true')
+implied_by(struct('cases:member', X, [_, ...T]), struct('cases:member', X, T))
+fact(struct('cases:without', [], _, []))
+implied_by(struct('cases:without', [L, ...C], L, D), struct('cases:without', C, L, D))
+implied_by(struct('cases:without', [K, ...C], L, [K, ...D]), [not(identical(K, L)), struct('cases:without', C, L, D)])
+fact(struct('cases:assume', [], _, _, []))
+implied_by(struct('cases:assume', [C, ...Cs], L, M, Ds), [once(struct('cases:member', L, C)), struct('cases:assume', Cs, L, M, Ds)])
+implied_by(struct('cases:assume', [C, ...Cs], L, M, [D, ...Ds]), [not(struct('cases:member', L, C)), struct('cases:without', C, M, D), struct('cases:assume', Cs, L, M, Ds)])
+implied_by(struct('cases:opposite', never(A), A), 'true')
+implied_by(struct('cases:opposite', A, never(A)), not(functor(A, 'never', 1)))
+fact(struct('cases:solve', [], struct('cases:open', [])))
+implied_by(struct('cases:solve', [C, ...Cs], R), [once(struct('cases:next', [C, ...Cs], N)), struct('cases:step', N, [C, ...Cs], R)])
+implied_by(struct('cases:next', Cs, 'empty'), struct('cases:member', [], Cs))
+implied_by(struct('cases:next', Cs, struct('cases:unit', L)), struct('cases:member', [L], Cs))
+fact(struct('cases:next', [[L, ..._], ..._], struct('cases:split', L)))
+fact(struct('cases:step', 'empty', _, 'none'))
+implied_by(struct('cases:step', struct('cases:unit', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, R)])
+implied_by(struct('cases:step', struct('cases:split', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, S), struct('cases:otherwise', S, Cs, L, M, R)])
+implied_by(struct('cases:branch', Cs, L, M, R), [struct('cases:assume', Cs, L, M, Ds), struct('cases:solve', Ds, S), struct('cases:record', S, L, R)])
+fact(struct('cases:record', 'none', _, 'none'))
+fact(struct('cases:record', struct('cases:open', Ls), L, struct('cases:open', [L, ...Ls])))
+fact(struct('cases:otherwise', struct('cases:open', Ls), _, _, _, struct('cases:open', Ls)))
+implied_by(struct('cases:otherwise', 'none', Cs, L, M, R), struct('cases:branch', Cs, M, L, R))
+
+implied_by(struct('cases:connected', A, Cs), struct('cases:reach', [A], [], Cs))
+fact(struct('cases:reach', [], _, []))
+implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [once(struct('cases:member', A, Seen)), struct('cases:reach', As, Seen, Cs)])
+implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [not(struct('cases:member', A, Seen)), findall_sorted(C, struct('cases:clause', A, C), Found), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest), struct('cases:reach', Bs, [A, ...Seen], Rest)])
+fact(struct('cases:collect', [], _, As, As, Rest, Rest))
+implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, Cs, Rest), [once(struct('cases:known', C, Seen)), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest)])
+implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, [C, ...Cs], Rest), [not(struct('cases:known', C, Seen)), struct('cases:atoms', C, As, Next), struct('cases:collect', Found, Seen, Next, Bs, Cs, Rest)])
+implied_by(struct('cases:known', C, Seen), [struct('cases:member', L, C), struct('cases:atom', L, A), struct('cases:member', A, Seen)])
+fact(struct('cases:atoms', [], As, As))
+implied_by(struct('cases:atoms', [L, ...C], As, [A, ...Bs]), [struct('cases:atom', L, A), struct('cases:atoms', C, As, Bs)])
+implied_by(struct('cases:atom', never(A), A), 'true')
+implied_by(struct('cases:atom', A, A), not(functor(A, 'never', 1)))
+
+implied_by(certain(A), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
+implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], 'none')])
+implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
+implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
+```
+
+A proof is checked against the translated program, so
+[Section 11](#11-proof-checking) needs no rule of its own for cases.
+
 ## 7. Semantics
 
 ### 7.1 Herbrand interpretation
@@ -1560,6 +1723,9 @@ Select the first applicable row.
 | The run received external goals | Reported instances of those goals |
 | A forward rule has a head `'true'` | Reported instances in order of first report. There MAY be none. |
 | Otherwise | All derived facts in derivation order |
+
+Derived facts of the relations [Section 6.5](#65-alternatives-and-cases)
+adds, whose names begin with `cases:`, are not conclusions.
 
 Rule instances are not facts and cannot be queried as enabling predicates.
 
@@ -2928,6 +3094,11 @@ takes a goal.
 | `call` | Solves its goal, which can be a variable bound to one. |
 | `when_ground` | Takes a `list` of terms and a goal, and solves the goal once one of the terms is ground. |
 | `findall`, `findall_sorted` | Collect the instances of a template from a goal into a list, keeping repeats. |
+
+In the `then` of a `Fact` or `Rule`, a `call` of `or` with two or more
+arguments states alternatives, and `never` with one argument a denial;
+`certain` and `open_case` ask about them
+([Section 6.5](#65-alternatives-and-cases)).
 
 Primitive calls, such as `is`, `gt`, `identical` and `regex_match`, keep
 the argument and binding requirements of [Section 4.3](#43-primitives).

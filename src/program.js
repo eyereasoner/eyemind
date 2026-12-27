@@ -1,6 +1,7 @@
 // A program: its clauses, validated, indexed and stratified.
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { containsTemplate, expandTemplates } from './templates.js';
+import { expandCases } from './cases.js';
 import { chainStrata } from './chains.js';
 import { subgoals } from './goals.js';
 import { hasInspection, inspectionTerm } from './inspection.js';
@@ -32,6 +33,7 @@ export class Clause {
     this.line = line;
     this.captures = captures;
     this.parentId = null;
+    this.origin = null; // of a clause cases.js adds: the clause it is made from, or 0
     this.restricted = false;
     this.guard = null;
     this.statedBody = body;
@@ -122,9 +124,11 @@ export class Program {
     // clause number.
     const declared = this.sources.filter((source) => source.kind === 'tabled');
     this.tabled = new Set(declared.map(tabledKey));
-    const expanded = expandTemplates(declared.length ? this.sources.filter((source) => source.kind !== 'tabled') : this.sources);
+    const stated = declared.length ? this.sources.filter((source) => source.kind !== 'tabled') : this.sources;
+    const expanded = expandTemplates(expandCases(stated));
     this.hasTemplates = expanded.some((source) => source.parentId !== undefined);
     this.maxClauseId = expanded.length;
+    this.hasCases = expanded.some((source) => source.origin === 0);
     this.clauses = [];
     this.byId = new Map();
     this.groups = new Map();
@@ -139,7 +143,8 @@ export class Program {
     for (let index = 0; index < count; index++) {
       const source = expanded[index];
       const ordinal = index + 1;
-      if (ordinal === without) continue;
+      // A rule about cases is left out with the clause made from it.
+      if (ordinal === without || (without !== null && source.origin === without)) continue;
       const forward = Object.hasOwn(FORWARD_KINDS, source.kind);
       const body = [];
       for (const goal of source.body) pushGoals(goal, body);
@@ -187,6 +192,7 @@ export class Program {
       clause.guard = guard;
       clause.statedBody = guard === null ? body : body.slice(0, stated);
       clause.parentId = source.parentId ?? null;
+      clause.origin = source.origin ?? null;
       // A restricted rule does not fire where its conclusion already holds.
       clause.restricted = source.kind === 'restricted';
       clause.prefixLength = source.prefixLength ?? 0;

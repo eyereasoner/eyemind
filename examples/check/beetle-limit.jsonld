@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 4,
+  "claims": 2,
+  "steps": 18,
   "answers": [
-    "ls_result(unresolved('beetle', 'inspect'))"
+    "certain(car('beetle'))",
+    "open_case(inspect('beetle'), [blue('beetle'), glossy('beetle'), never(green('beetle')), never(inspect('beetle')), never(matte('beetle'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

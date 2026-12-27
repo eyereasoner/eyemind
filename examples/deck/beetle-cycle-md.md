@@ -2,7 +2,7 @@
 
 *A loop passes on a guarantee while an unrelated loop establishes no property.*
 
-[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle-n3)
+[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
 
 ## The question
 
@@ -16,14 +16,13 @@ why revisiting a link need not add a new fact.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-Two loops occur in the table `leads`. Green and bright imply each other,
-and so do large and heavy. Only the first loop is reached from a colour.
+Green implies bright and bright implies green. Bright and blue each imply
+visible. A second loop connects large and heavy, and nothing else leads to
+either one.
 
 ```markdown
 <!-- A loop passes on a guarantee while an unrelated loop establishes no
-     property.
-     Run with shared/binary-cases.md. -->
+     property. -->
 
 # Beetle and a loop
 
@@ -32,59 +31,99 @@ other. Which loop has evidence behind it?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | bright |
-| beetle | bright | green |
-| beetle | bright | visible |
-| beetle | blue | visible |
-| beetle | large | heavy |
-| beetle | heavy | large |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+This loop is reached from a colour.
+
+### bright(?car)
+
+- green(?car)
+
+### green(?car)
+
+- bright(?car)
+
+### visible(?car)
+
+- bright(?car)
+
+### visible(?car)
+
+- blue(?car)
+
+Nothing leads into this loop.
+
+### heavy(?car)
+
+- large(?car)
+
+### large(?car)
+
+- heavy(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain visible(?car)
+- certain heavy(?car)
+- open bright(?car)
 
 ## Expectations
 
-- [x] holds(beetle, visible)
-- [ ] holds(beetle, bright)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, large)
-- [ ] holds(beetle, heavy)
+- [x] certain visible(beetle)
+- [ ] certain bright(beetle)
+- [ ] certain green(beetle)
+- [ ] certain large(beetle)
+- [ ] certain heavy(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### holds(?vehicle, ?property)
+### certain visible(?car)
 
-| vehicle | property |
+| car |
+| --- |
+| beetle |
+
+### certain heavy(?car)
+
+No answers.
+
+### open bright(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | visible |
+| beetle | blue(beetle), visible(beetle), never bright(beetle), never green(beetle) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. Green reaches visible through bright and blue
-reaches it directly. Large and heavy support only each other, which
-establishes neither.
+Green reaches visible through bright and blue reaches it directly. Large
+and heavy support only each other. No rule can establish either one, so
+`certain` has no answer about them. Bright is open, since a blue
+car need not be bright.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-cycle-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle-cycle-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle-cycle-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle-cycle-md.md
+node bin/eyemind.js --explain examples/beetle-cycle-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-cycle-md.md
 ```
 
-Add a table `holds` with the row `| beetle | large |`. The second loop
-now has a starting fact and heavy follows. The boxes for large and heavy fail.
+Remove the rule from bright to visible. The loop cannot replace that
+missing link, and visible is no longer certain.

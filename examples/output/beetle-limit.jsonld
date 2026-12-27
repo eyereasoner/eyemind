@@ -6,7 +6,18 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "unresolved('beetle', 'inspect')"
+        "@value": "certain(car('beetle'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "open_case(inspect('beetle'), [blue('beetle'), glossy('beetle'), never(green('beetle')), never(inspect('beetle')), never(matte('beetle'))])"
       }
     ]
   }

@@ -1,47 +1,56 @@
-<!-- Two independent choices cover all four routes to inspection but binary
-     propagation misses the conclusion.
-     Run with shared/binary-cases.md. -->
+<!-- Three of the four combinations lead to an inspection, and the open case
+     names the car that escapes. -->
 
-# Beetle and the missing conclusion
+# Beetle and the missing corner
 
-All four combinations require inspection. Can the basic rules put the four
-rows together?
+Three of the four combinations of colour and finish require an inspection.
+Is that enough to require one now?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
-| beetle | matte | glossy |
-
-### joint
-
-| Vehicle | If | And | Then |
-| --- | --- | --- | --- |
-| beetle | green | matte | inspect |
-| beetle | green | glossy | inspect |
-| beetle | blue | matte | inspect |
-| beetle | blue | glossy | inspect |
+| Vehicle |
+| --- |
+| beetle |
 
 ## Rules
 
-### unresolved(?car, inspect)
+One of the two holds, and nobody says which.
 
-- either(?car, green, blue)
-- not holds(?car, inspect)
-- not denied(?car, inspect)
+### green(?car) or blue(?car)
+
+- car(?car)
+
+### matte(?car) or glossy(?car)
+
+- car(?car)
+
+There is no rule for a blue and glossy car.
+
+### inspect(?car)
+
+- green(?car)
+- matte(?car)
+
+### inspect(?car)
+
+- green(?car)
+- glossy(?car)
+
+### inspect(?car)
+
+- blue(?car)
+- matte(?car)
 
 ## Questions
 
-- unresolved(beetle, inspect)
-- holds(?vehicle, ?property)
+- certain inspect(?car)
+- open inspect(?car)
 
 ## Expectations
 
-- [ ] holds(beetle, inspect)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, matte)
-- [x] unresolved(beetle, inspect)
-- [ ] denied(beetle, inspect)
+- [x] open inspect(beetle)
+- [ ] certain inspect(beetle)
+- [ ] certain green(beetle)
+- [ ] certain matte(beetle)

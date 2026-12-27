@@ -118,3 +118,53 @@ conformance("MD: a link in an expectation", [
   stderr("empty"),
   stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| [Ada](https://example.org/a) |"]),
 ])
+
+conformance("MD: expectations about every case", [
+  spec("MD-SPEC.6"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### car",
+    "| C |",
+    "| --- |",
+    "| beetle |",
+    "## Rules",
+    "### green(?c) or blue(?c)",
+    "- car(?c)",
+    "### seen(?c)",
+    "- green(?c)",
+    "### seen(?c)",
+    "- blue(?c)",
+    "## Questions",
+    "- certain seen(beetle)",
+    "## Expectations",
+    "- [x] certain seen(beetle)",
+    "- [ ] certain green(beetle)",
+    "- [x] open green(beetle)",
+    "- [ ] open seen(beetle)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### certain seen(beetle)", "", "Yes."]),
+])
+
+conformance("MD: an expected certainty that is open fails", [
+  spec("MD-SPEC.6"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### car",
+    "| C |",
+    "| --- |",
+    "| beetle |",
+    "## Rules",
+    "### green(?c) or blue(?c)",
+    "- car(?c)",
+    "## Questions",
+    "- open green(beetle)",
+    "## Expectations",
+    "- [x] certain green(beetle)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])

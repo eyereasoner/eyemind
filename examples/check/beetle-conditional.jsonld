@@ -4,14 +4,15 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 5,
-  "steps": 124,
+  "steps": 94,
   "answers": [
-    "leads('beetle', 'green', 'paint_test')",
-    "leads('beetle', 'blue', 'coating_test')",
-    "holds('truck', 'inspect')",
-    "holds('beetle', 'inspect')",
-    "holds('van', 'inspect')"
+    "certain(inspect('beetle'))",
+    "certain(inspect('van'))",
+    "certain(inspect('truck'))",
+    "open_case(coating_test('beetle'), [green('beetle'), inspect('beetle'), matte('beetle'), never(blue('beetle')), never(coating_test('beetle')), paint_test('beetle')])",
+    "open_case(coating_test('van'), [green('van'), inspect('van'), matte('van'), never(blue('van')), never(coating_test('van')), never(glossy('van')), paint_test('van')])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

@@ -1,12 +1,11 @@
-<!-- Ruling out beautiful cars eliminates blue and pretty in succession, so the
-     beetle must be green and nice.
-     See https://en.wikipedia.org/wiki/Disjunctive_syllogism
-     Run with shared/binary-cases.md. -->
+<!-- Ruling out beautiful cars eliminates blue and pretty in succession, so
+     the beetle must be green and nice.
+     See https://en.wikipedia.org/wiki/Disjunctive_syllogism -->
 
 # Beetle with impossible alternatives
 
-A car cannot be beautiful here. Can we use that information twice, first
-to settle the colour and then to settle a property of that colour?
+A car is never beautiful here. Can we use that information twice, first to
+settle the colour and then to settle a property of that colour?
 
 ## Facts
 
@@ -16,37 +15,42 @@ to settle the colour and then to settle a property of that colour?
 | --- |
 | beetle |
 
-### fork
-
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | nice | pretty |
-
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | blue | beautiful |
-| beetle | pretty | beautiful |
-
 ## Rules
 
-### either(?car, green, blue)
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
 
 - car(?car)
 
-### denied(?car, beautiful)
+### nice(?car) or pretty(?car)
+
+- green(?car)
+
+Two properties would make a car beautiful, and no car is.
+
+### beautiful(?car)
+
+- blue(?car)
+
+### beautiful(?car)
+
+- pretty(?car)
+
+### never beautiful(?car)
 
 - car(?car)
 
 ## Questions
 
-- holds(beetle, nice)
-- holds(?vehicle, ?property)
+- certain nice(?car)
+- certain green(?car)
+- certain never pretty(?car)
 
 ## Expectations
 
-- [x] holds(beetle, nice)
-- [x] holds(beetle, green)
-- [ ] holds(beetle, blue)
-- [ ] holds(beetle, pretty)
+- [x] certain nice(beetle)
+- [x] certain green(beetle)
+- [x] certain never pretty(beetle)
+- [ ] certain blue(beetle)
+- [ ] certain pretty(beetle)

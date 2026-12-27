@@ -2,7 +2,7 @@
 
 *An explicit exclusion eliminates blue and then pretty, leaving green and nice.*
 
-[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-n3)
+[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
 
 ## The question
 
@@ -17,94 +17,112 @@ Here that step applies to colours and then to qualities.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-The table `denied` rules out beauty. This is a statement in its own
-right, separate from the absence of a row.
+Blue and pretty each imply beautiful, and a statement with `never` says that
+the Beetle is not beautiful. That is more than leaving beauty out. It rules
+out whatever would lead there. A green car is nice or pretty.
 
 ```markdown
 <!-- An explicit exclusion eliminates blue and then pretty, leaving green and
-     nice.
-     Run with shared/binary-cases.md. -->
+     nice. -->
 
 # Beetle and explicit exclusions
 
-The last table explicitly rules out beauty. Which other properties does
-that rule out, and which does it establish?
+This car is never beautiful. Which other properties does that rule out, and
+which does it establish?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### fork
+## Rules
 
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | nice | pretty |
+One of the two holds, and nobody says which.
 
-### leads
+### green(?car) or blue(?car)
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | blue | beautiful |
-| beetle | pretty | beautiful |
+- car(?car)
 
-### denied
+### nice(?car) or pretty(?car)
 
-| Vehicle | Ruled out |
-| --- | --- |
-| beetle | beautiful |
+- green(?car)
+
+Two properties would make the car beautiful, and it is not.
+
+### beautiful(?car)
+
+- blue(?car)
+
+### beautiful(?car)
+
+- pretty(?car)
+
+### never beautiful(beetle)
 
 ## Questions
 
-- holds(?vehicle, ?property)
-- denied(?vehicle, ?property)
+- certain green(?car)
+- certain nice(?car)
+- certain never blue(?car)
+- certain never pretty(?car)
 
 ## Expectations
 
-- [x] holds(beetle, green)
-- [x] holds(beetle, nice)
-- [ ] holds(beetle, beautiful)
-- [ ] holds(beetle, pretty)
-- [ ] holds(beetle, blue)
-- [x] denied(beetle, blue)
-- [x] denied(beetle, pretty)
+- [x] certain green(beetle)
+- [x] certain nice(beetle)
+- [x] certain never blue(beetle)
+- [x] certain never pretty(beetle)
+- [ ] certain beautiful(beetle)
+- [ ] certain pretty(beetle)
+- [ ] certain blue(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### holds(?vehicle, ?property)
+### certain green(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | green |
-| beetle | nice |
+| car |
+| --- |
+| beetle |
 
-### denied(?vehicle, ?property)
+### certain nice(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | beautiful |
-| beetle | blue |
-| beetle | pretty |
+| car |
+| --- |
+| beetle |
+
+### certain never blue(?car)
+
+| car |
+| --- |
+| beetle |
+
+### certain never pretty(?car)
+
+| car |
+| --- |
+| beetle |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. Blue and pretty would both imply beauty, so
-both are denied. That leaves green, and then nice.
+Blue and pretty would both make the car beautiful, so neither holds. Not blue
+leaves green, and green without pretty leaves nice. Without the denial, the
+lack of a proof of beauty would rule out nothing.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-resolution-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle-resolution-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle-resolution-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle-resolution-md.md
+node bin/eyemind.js --explain examples/beetle-resolution-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-resolution-md.md
 ```
 
-Delete the row of `denied` and keep its header. The colour and the quality
-are both open again, and the first expectation fails.
+Delete the statement with `never`. The colour and the quality are both open
+again.

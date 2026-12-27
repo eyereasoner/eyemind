@@ -3,11 +3,15 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 12,
+  "claims": 4,
+  "steps": 15,
   "answers": [
-    "either('beetle', 'matte', 'glossy')"
+    "certain(varnished('beetle'))",
+    "certain(car('beetle'))",
+    "open_case(matte('beetle'), [blue('beetle'), glossy('beetle'), never(green('beetle')), never(matte('beetle')), varnished('beetle')])",
+    "open_case(glossy('beetle'), [green('beetle'), matte('beetle'), never(blue('beetle')), never(glossy('beetle')), varnished('beetle')])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

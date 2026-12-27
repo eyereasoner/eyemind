@@ -2,7 +2,7 @@
 
 *Two alternatives share green, so the car must be green or eligible for an inspection.*
 
-[beetle-interaction-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction-n3)
+[beetle-interaction-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction)
 
 ## The question
 
@@ -11,78 +11,113 @@ Can two alternatives together imply a third pair?
 ## Historical background
 
 The case analysis found in Gentzen’s 1935 natural deduction is
-described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/). Here the same case occurs in two premises, which
-allows a short argument without listing combinations of colours and patterns.
+described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/). Here the same case occurs in two premises,
+which allows a short argument about colours and patterns.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-Both rows of `either` mention green. The row of `joint` needs blue
-and striped together.
+The car is green or blue, and green or striped. Blue and striped together
+require an inspection. We call a car accounted for when it is green or
+inspected, and ask whether this one is.
 
 ```markdown
 <!-- Two alternatives share green, so the car must be green or eligible for an
-     inspection.
-     Run with shared/binary-cases.md. -->
+     inspection. -->
 
 # Beetle and a shared alternative
 
-If the car is not green, what must the two rows agree on? Read the answer
-as an inclusive choice.
+If the car is not green, what must the two choices agree on? Read each of
+them as an inclusive choice.
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
-| beetle | green | striped |
+| Vehicle |
+| --- |
+| beetle |
 
-### joint
+## Rules
 
-| Vehicle | If | And | Then |
-| --- | --- | --- | --- |
-| beetle | blue | striped | inspect |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+### green(?car) or striped(?car)
+
+- car(?car)
+
+A blue car with stripes needs an inspection.
+
+### inspect(?car)
+
+- blue(?car)
+- striped(?car)
+
+A green car and an inspected one are both accounted for.
+
+### accounted_for(?car)
+
+- green(?car)
+
+### accounted_for(?car)
+
+- inspect(?car)
 
 ## Questions
 
-- either(beetle, green, inspect)
-- holds(?vehicle, ?property)
+- certain accounted_for(?car)
+- open green(?car)
+- open inspect(?car)
 
 ## Expectations
 
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, inspect)
-- [ ] holds(beetle, striped)
-- [x] either(beetle, green, inspect)
+- [x] certain accounted_for(beetle)
+- [ ] certain green(beetle)
+- [ ] certain inspect(beetle)
+- [ ] certain striped(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### either(beetle, green, inspect)
+### certain accounted\_for(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### open green(?car)
 
-No answers.
+| car | open case |
+| --- | --- |
+| beetle | accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle) |
+
+### open inspect(?car)
+
+| car | open case |
+| --- | --- |
+| beetle | accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. If the car is not green, it is both blue and
-striped, which calls for an inspection. The answer is a pair. Neither
-half of it is established alone.
+The car is accounted for either way. If it is not green, it is both blue and
+striped, and the inspection follows. The inspection alone stays open, because a
+green car can satisfy both choices without stripes.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-interaction-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle-interaction-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle-interaction-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle-interaction-md.md
+node bin/eyemind.js --explain examples/beetle-interaction-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-interaction-md.md
 ```
 
-Delete the row with striped from `either`. The remaining pair cannot
-establish the first answer, and its expectation fails.
+Let the second choice be red or striped instead of green or striped. The
+two choices lose their common alternative, and nothing is certain about the
+inspection or its account.

@@ -3,11 +3,14 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 34,
+  "claims": 3,
+  "steps": 14,
   "answers": [
-    "holds('beetle', 'visible')"
+    "certain(visible('beetle'))",
+    "certain(car('beetle'))",
+    "open_case(bright('beetle'), [blue('beetle'), never(bright('beetle')), never(green('beetle')), visible('beetle')])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

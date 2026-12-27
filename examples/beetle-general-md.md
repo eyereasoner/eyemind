@@ -1,6 +1,5 @@
 <!-- Both colours guarantee beauty and visibility through different chains of
-     properties.
-     Run with shared/binary-cases.md. -->
+     properties. -->
 
 # Beetle and two guarantees
 
@@ -9,30 +8,52 @@ an extra step?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | nice |
-| beetle | nice | beautiful |
-| beetle | blue | beautiful |
-| beetle | green | visible |
-| beetle | blue | visible |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+Green reaches beauty through nice, and blue reaches it directly.
+
+### nice(?car)
+
+- green(?car)
+
+### beautiful(?car)
+
+- nice(?car)
+
+### beautiful(?car)
+
+- blue(?car)
+
+### visible(?car)
+
+- green(?car)
+
+### visible(?car)
+
+- blue(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain beautiful(?car)
+- certain visible(?car)
+- open nice(?car)
 
 ## Expectations
 
-- [x] holds(beetle, beautiful)
-- [x] holds(beetle, visible)
-- [ ] holds(beetle, nice)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
+- [x] certain beautiful(beetle)
+- [x] certain visible(beetle)
+- [ ] certain nice(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)

@@ -1,0 +1,87 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": ["The Beetle is green or blue, and matte or glossy, and nobody knows which. Every combination of the two needs an inspection.", "It concludes what holds in every case, the inspection included, and shows a case without the paint test.", "Rules conclude alternatives with or and falsehood with never, and certain and open_case ask what holds in every case."],
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": {"call": "car", "args": ["beetle"]}
+    },
+
+    {
+      "comment": "At least one of the alternatives holds. The rules never say which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [
+        {"call": "green", "args": [{"@id": "var:Car"}]},
+        {"call": "blue", "args": [{"@id": "var:Car"}]}
+      ]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [
+        {"call": "matte", "args": [{"@id": "var:Car"}]},
+        {"call": "glossy", "args": [{"@id": "var:Car"}]}
+      ]}
+    },
+
+    {
+      "comment": "The four corners of the table each need an inspection. Two of them get there by a paint test.",
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "paint_test", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "A denial says that something is false, which the absence of a fact does not.",
+      "@type": "Fact",
+      "then": {"call": "never", "args": [{"call": "rusty", "args": ["beetle"]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "old", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "rusty", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [
+        {"call": "old", "args": [{"@id": "var:Car"}]},
+        {"call": "new", "args": [{"@id": "var:Car"}]}
+      ]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves the paint test open?",
+      "@type": "Query",
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
+    },
+    {
+      "@type": "Query",
+      "and": [{"call": "open_case", "args": [{"call": "paint_test", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "paint_test", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
+    }
+  ]
+}

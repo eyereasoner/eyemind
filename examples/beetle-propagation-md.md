@@ -1,6 +1,5 @@
-<!-- A colour choice implies a new choice between two finishes without settling
-     either one.
-     Run with shared/binary-cases.md. -->
+<!-- A colour choice implies a new choice between two finishes without
+     settling either one. -->
 
 # Beetle and two finishes
 
@@ -9,28 +8,50 @@ we say about the finish?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | matte |
-| beetle | blue | glossy |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+Each colour comes with its own finish.
+
+### matte(?car)
+
+- green(?car)
+
+### glossy(?car)
+
+- blue(?car)
+
+Either finish makes the car varnished.
+
+### varnished(?car)
+
+- matte(?car)
+
+### varnished(?car)
+
+- glossy(?car)
 
 ## Questions
 
-- either(beetle, matte, glossy)
-- holds(?vehicle, ?property)
+- certain varnished(?car)
+- open matte(?car)
+- open glossy(?car)
 
 ## Expectations
 
-- [ ] holds(beetle, matte)
-- [ ] holds(beetle, glossy)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
-- [x] either(beetle, matte, glossy)
+- [x] certain varnished(beetle)
+- [ ] certain matte(beetle)
+- [ ] certain glossy(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)

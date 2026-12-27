@@ -3,15 +3,15 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 5,
-  "steps": 20,
+  "claims": 4,
+  "steps": 54,
   "answers": [
-    "struct('$answer:0', 'beetle', 'green')",
-    "struct('$answer:1', 'beetle', 'blue')",
-    "struct('$answer:1', 'beetle', 'pretty')",
-    "struct('$answer:1', 'beetle', 'beautiful')",
-    "struct('$answer:0', 'beetle', 'nice')"
+    "struct('$answer:0', 'beetle')",
+    "struct('$answer:1', 'beetle')",
+    "struct('$answer:2', 'beetle')",
+    "struct('$answer:3', 'beetle')"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

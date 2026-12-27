@@ -4,6 +4,7 @@
 // record. These searches start from the original calls, before any final
 // substitution, so they see the bindings a run saw.
 import { PRIMITIVE_KEYS, isWhenGround, primitive, waits } from './builtins.js';
+import { isCaseWork } from './cases.js';
 import { Settler, markUsed, plainGenerators } from './closure.js';
 import { freshClause, isInstance, sameVariant, text, variant } from './common.js';
 import { goalTerm } from './goals.js';
@@ -25,7 +26,7 @@ export function callQuestions(program, goals, claims) {
     questions = program.forward.filter((clause) => clause.heads.includes('true'))
       .map((clause) => conjunction(clause.body));
     if (!questions.length) questions = program.forward.flatMap((clause) => clause.plainHeads)
-      .filter((head) => head !== 'true' && head !== 'false');
+      .filter((head) => head !== 'true' && head !== 'false' && !(program.hasCases && isCaseWork(head)));
   }
   const seen = new Set();
   return questions.filter((question) => {

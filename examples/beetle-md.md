@@ -15,31 +15,31 @@ and leave the colour open?
 | --- |
 | beetle |
 
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | beautiful |
-| beetle | blue | beautiful |
-
 ## Rules
 
-### either(?car, green, blue)
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
 
 - car(?car)
 
-### holds(?car, ?property)
+Each colour is enough.
 
-- either(?car, ?first, ?second)
-- leads(?car, ?first, ?property)
-- leads(?car, ?second, ?property)
+### beautiful(?car)
+
+- green(?car)
+
+### beautiful(?car)
+
+- blue(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain beautiful(?car)
+- open green(?car)
 
 ## Expectations
 
-- [x] holds(beetle, beautiful)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
+- [x] certain beautiful(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)

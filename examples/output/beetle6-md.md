@@ -1,12 +1,19 @@
 ## Answers
 
-### holds(beetle, nice)
+### certain nice(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### certain green(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | green |
-| beetle | nice |
+| car |
+| --- |
+| beetle |
+
+### certain never pretty(?car)
+
+| car |
+| --- |
+| beetle |

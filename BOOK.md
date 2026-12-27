@@ -1956,6 +1956,11 @@ does the same for orders and meetings. A new thing cannot feed its own
 relation. If every parent were a person and every person had a parent, the
 family tree would never end.
 
+A heading can also leave a question open. `### green(?car) or blue(?car)` says that
+one of the two holds, and `### never rusty(?car)` that something is false. The
+questions `certain beautiful(?car)` and `open green(?car)` then ask about every
+case together. [Section 8.1](#81-either-way) shows how.
+
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 adds a second age band and a ticket check. Try
 [three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md)
@@ -1981,7 +1986,7 @@ Comments stay hidden. Documents over 200,000 characters open in source
 view so you can choose when to render them.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
-defines the exact headings, values, blank nodes, calculations, existential rules, recursion and negation.
+defines the exact headings, values, blank nodes, calculations, existential rules, alternatives, recursion and negation.
 Give this mode only `.md` files. It has no RDF input or message streaming.
 Use the Questions section to ask a different question. The command rejects
 `--goal` here because it would bypass the expectations.
@@ -2247,248 +2252,141 @@ either way. People reason like this without noticing. For a program that
 deals in facts it is less obvious, because "green or blue" is neither
 the fact that the Beetle is green nor the fact that it is blue.
 
+In [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-md) you write it as you would say it.
+
+```markdown
+## Rules
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+### beautiful(?car)
+
+- green(?car)
+
+### beautiful(?car)
+
+- blue(?car)
+
+## Questions
+
+- certain beautiful(?car)
+- open green(?car)
+```
+
+A heading with `or` says that at least one of several things holds. Both may.
+The question `certain` asks what holds whichever way the choice turns out, and
+the Beetle is certainly beautiful. The question `open` asks for the opposite,
+a case in which something does not hold. Its answer describes a beautiful blue
+car that is not green. Remove one of the two rules about beauty, and beauty is
+open as well.
+
+The same program in [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
+concludes `or(green(X), blue(X))` and asks `certain(beautiful(X))` and
+`open_case(green(X), Case)`. The Beetle examples exist in both languages.
+
+#### Two ways to say no
+
+`not` means that something cannot be derived, and `never` that it is
+false. The difference matters as soon as something is unknown. We cannot
+derive that the Beetle is green, and yet it may well be.
+
+A statement with `never` works like any other. In
+[explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-md)
+blue and pretty would each make the car beautiful, and the page says
+`never beautiful(beetle)`. So the car is not blue, which makes it green. A
+green car is nice or pretty, and it is not pretty, so it is nice. One denial
+has settled two choices, travelling backwards through the rules. Take the
+denial away and nothing is settled. The mere lack of a proof of beauty
+rules out nothing.
+
+If the statements leave no case at all, they contradict each other. The run
+then halts and says so, instead of calling everything certain.
+
+#### The car that escapes
+
+Now suppose the Beetle is green or blue, and matte or glossy. Three of the four
+combinations require an inspection. Must we inspect it? In
+[the missing corner](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit-md)
+`certain inspect(?car)` has no answer, and `open inspect(?car)` tells us why.
+Its case is a blue and glossy car, just the one that no rule mentions. Add that
+rule, as in [all four corners](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered-md),
+and the inspection is certain although we still know neither the colour nor
+the finish.
+
+An open case is often the more useful answer. It is a question to ask the owner, or a
+gap in the rules that nobody had noticed.
+
+#### Following a choice further
+
+A choice can lead to another choice. In
+[nested alternatives](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-md)
+green opens a tree with eight ends, and all of them lead to beauty. In
+[two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation-md)
+each colour brings its own finish. Neither finish is certain, but the car is
+certainly varnished, because both finishes are varnish. To ask about "one or the
+other", give the two a common name in this way. A [loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle-md)
+can pass a property on but cannot serve as its own evidence.
+
+[Conditional choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-md)
+puts a van and a truck beside the Beetle. The van needs a paint test in two of its
+four combinations and a coating test in the other two. No test is certain, but the
+inspection that both call for is. The truck needs two checks together, and
+each finish has its own pair. Swap one check between the finishes, and both
+finishes still call for two checks, but no longer for a complete pair. The
+inspection of the truck is then open.
+
+#### How it is decided
+
 One could draw up every possible world and see what holds in all of them.
 Even if we give each car exactly one colour, twenty independent cars
-already allow more than a million combinations. The
-[Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
-examples do something simpler. They keep both alternatives together in one
-sentence, as a single fact about two colours, and a rule says that whatever
-follows from each of the two follows from the choice. Nobody ever has to
-guess. The examples also rule one alternative out when it is impossible, and
-pass a guarantee up a tree of eight cases. Remove the beauty of a single
-leaf, and the rules can no longer conclude that the Beetle is beautiful,
-because one case is left open.
+already allow more than a million combinations.
 
-All twelve Beetle problems also run in Logic Markdown, where
-[one choice](https://eyereasoner.github.io/eyemind/examples/deck/beetle-md)
-is two small tables and a rule, and in Notation3. Start with
-[one choice](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3),
-[explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-n3)
-or [nested choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-n3).
-In `:beetle :either (:green :blue) .` the list keeps both colours
-together. The meaning of `:either` comes from the
-[shared N3 rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.n3).
-They use `(:denied :blue)` for an explicit denial. A query written
-with `log:query` selects which triples to report.
+eyemind works as we would with a pencil. To show that the inspection is certain,
+suppose that it is not needed, follow every statement that leaves only one
+possibility, and split into two cases when none does. If all of them fail,
+the supposition was wrong. A case that survives is the open one. Only
+statements connected to the question take part, so 256 cars are 256 small
+puzzles and not one large one.
 
-#### One set of rules for many questions
-
-What changes if we ask about visibility as well as beauty? The original
-rule mentions beauty by name. In [two guarantees](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
-we put the links between properties into facts. A single set of
-[shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld)
-now follows both chains. Run the two files together from a checkout.
-
-```sh
-node bin/eyemind.js --prove-and-check examples/beetle-general.jsonld examples/shared/binary-cases.jsonld
-```
-
-The first file gives the situation and asks the questions. The second
-is an ordinary Logic Script program. To reuse it, keep the subject S
-the same across facts that should interact. Choose atoms for properties.
-A literal is a property P or its explicit denial `denied(P)`. Use a
-single layer of denial. The following table uses LS term notation for
-the calls in the JSON-LD files.
-
-| Statement | Meaning for subject S |
-| --- | --- |
-| `holds(S, L)` | Literal L is established. |
-| `either(S, L, M)` | At least one of the two literals holds. Both may hold. |
-| `leads(S, P, Q)` | Property P implies property Q. |
-| `fork(S, P, Q, R)` | P implies Q or R. |
-| `joint(S, P, Q, R)` | P and Q together imply R. |
-| `conflict(S, P)` | Both P and its denial were established. |
-| `case_target(S, D)` | Follow joint conditions to D for this subject. |
-
-A conflict is reported when queried. It does not make every property
-follow. Failure to find P supplies no denial either. The
-[explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
-example starts with a denial of beauty. Without it the car's colour
-remains open.
-
-#### Inside the proof of beauty
-
-There are two kinds of rule at work here. The statement
-`:beetle :leads (:green :beautiful) .` expresses a rule about the car.
-To eyemind it is an ordinary fact. A second rule can therefore ask
-what green leads to, just as it could ask who owns the car. That is
-how we build a small reasoning system inside the reasoner.
-
-Open the [N3 program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-n3.n3)
-beside its [saved proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-n3.jsonld).
-The program supplies the two links to beauty. The following three
-rules come from its companion file. Read `?S` as the subject and
-`?P` as the property we are about to eliminate.
-
-```n3
-{ ?S :leads (?P ?Q) } => { ?S :either ((:denied ?P) ?Q) } .
-{ ?S :either (?P ?A) . ?S :either ((:denied ?P) ?B) } => { ?S :either (?A ?B) } .
-{ ?S :either (?A ?A) } => { ?S :holds ?A } .
-```
-
-The first rule rewrites an implication as a choice. If green implies
-beautiful, either the car is not green or it is beautiful. The second
-rule uses the same `?P` twice, once on its own and once inside a denial.
-Start with green or blue. Put green in place of `?P`, blue in place
-of `?A` and beautiful in place of `?B`. That leaves blue or beautiful.
-The same rule can now eliminate blue. Here are the steps along that
-path, written as triples with the program's prefix.
-
-```n3
-:beetle :either (:green :blue) .
-:beetle :either (:blue :beautiful) .
-:beetle :either (:beautiful :beautiful) .
-:beetle :holds :beautiful .
-```
-
-The repeated word in the third line is the point. The last rule
-matches only when the two positions agree. In the proof, look for
-the step with `clause(8)`. Its `bindings` give the Beetle and beauty,
-and the `uses` field points back to the repeated pair. The checker replays
-that step against the compiled rule. It needs no special instruction
-for what counts as a valid argument about colours.
-
-The move that cancels opposite occurrences of a property is called
-[*resolution*](https://plato.stanford.edu/entries/reasoning-automated/).
-The [two finishes](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
-example repeats the move and returns matte or glossy. Those two
-positions differ, so the pair survives as the answer.
-
-A fork passes a guarantee back to its starting property when both
-arms imply it. A [loop](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
-can pass on a guarantee but cannot serve as its own evidence. A joint
-rule can also combine two pairs with a [shared alternative](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction).
-Given A or B and A or C, either A holds or both B and C hold. If
-those two together imply D, we obtain A or D.
-
-#### What the bound buys and what it costs
-
-With n properties per subject there are at most 2n different literals
-and (2n)² ordered pairs of them. The binary rules add only such pairs,
-single literals and conflict reports. Once a pair is known, deriving
-it again adds nothing to the store. Many different paths can still
-lead to that pair, and matching the premises takes work.
-
-In the fleet, each of 256 cars has its own pair. The same `?S` occurs
-on both sides of the resolution step, so car 7 cannot supply half an
-argument about car 8. We can count the steps in the two saved proofs.
+We can count that in the saved proofs of a [fleet of 64 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent).
 
 | Fleet program | Inspection claims | Steps per car | Total steps |
 | --- | ---: | ---: | ---: |
-| [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) | 256 | 15 | 3,840 |
-| [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-n3) | 256 | 16 | 4,096 |
+| [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) | 64 | 10 | 640 |
+| [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-md) | 64 | 17 | 1,088 |
 
-Why the extra step? The Logic Script query asks for the established
-fact directly. The compiled N3 query also records a `result` for each
-matching triple. The step count grows in proportion to the number of
-cars here because each car repeats the same independent argument.
-It measures neither elapsed time nor the size of the proof in bytes.
+The steps grow in proportion to the cars because each car repeats the same
+argument. Logic Markdown takes more of them for the tables of its answers. The
+count measures neither elapsed time nor the size of the proof in bytes.
 
-Now suppose the Beetle is green or blue, and matte or glossy. Every
-combination of a colour and a finish requires inspection. Whichever
-colour we start with, both finishes lead to inspection. We can see that
-inspection must follow. But the two pairs have no common alternative,
-and the shared rules never assume a colour temporarily to try both
-finishes. In [the missing conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
-the answer is `unresolved`. The checker verifies the absence of both
-a conclusion and its denial in the closure of these rules. Separately,
-a test enumerates the nine satisfying assignments and confirms that
-every one requires inspection. A checked proof of the program's answers
-does not establish that its inference rules cover all classical reasoning.
+The option `--explain` lists the statements that each certainty rests on. The
+[proof checker has no rules of its own for
+cases](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases). The alternatives are
+translated to ordinary rules, and it replays those.
 
-#### Recovering the missing conclusion
+#### What it cannot do
 
-Keep the facts and questions fixed. Run the following commands from
-a checkout. The first uses just the binary rules. The second adds
-the rules for covered cases.
+Alternatives are about things with names. A rule cannot
+conclude that a car has *some* unknown owner or another. A relation that a case
+decides can be used in facts, forward rules and contradictions, and
+elsewhere only through `certain` and `open`. A condition with `certain` cannot
+in turn decide a case. An atom that no rule can reach gets no answer.
 
-```sh
-node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shared/binary-cases.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-limit.jsonld examples/shared/binary-cases.jsonld examples/shared/covered-cases.jsonld
-```
+Each split can double the work, so a
+puzzle with many entangled choices can reach the bound on inferences, or a
+proof too large to certify, and eyemind then reports an error and no answer.
+Placing five pigeons in four holes already takes a proof of 12 MB. A proof for 256 cars
+takes 6 MB. Among the input languages only Logic Script and Logic
+Markdown have a notation for alternatives in conclusions, and
+credential programs refuse them.
 
-Both runs end with `verdict('checked')`. Look above the verdict.
-The first answer contains `unresolved('beetle', 'inspect')`. The
-second is `holds('beetle', 'inspect')`. Try checking either proof
-against the other program and the checker rejects it. A regression
-test makes that exchange in both directions.
-
-The [extra rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.jsonld)
-let us read the requirements one row at a time. Take green as the
-condition for the first row. Whether the finish is matte or glossy,
-a green car needs inspection. We have learned something useful even
-though the colour is still unknown. We can record
-`leads('beetle', 'green', 'inspect')`. The same reasoning works for blue.
-Now the original rules finish the argument. See
-[a recovered conclusion](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered).
-
-More generally, suppose A together with B implies D, and A together
-with C also implies D. We can conclude that A implies D if B or C
-is known. It even suffices for A itself to imply B or C. The
-[conditional choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
-example uses this second form. Each colour has its own finishes and
-its own test. Only inspection follows unconditionally.
-
-The extra rules reverse the two premises of each joint condition and
-derive at most n² distinct implications per subject for n properties.
-
-#### Following different tests to the same conclusion
-
-The same example puts a van beside the Beetle. Green matte and blue
-glossy require a paint test. Green glossy and blue matte require a
-coating test. No row or column has a common immediate result. But
-the inspector cares whether the van needs inspection. Can we read
-the table again with that question in mind?
-
-We add `case_target('van', 'inspect')` and
-[the rules for joint effects](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/joint-effects.jsonld).
-Take the green matte cell. Its two conditions imply a paint test.
-If the binary rules have established that a paint test implies
-inspection, we can record that green and matte together imply
-inspection. The implication can span several links. Once all four
-cells say inspection, the existing rules finish the argument. We
-still know neither the colour nor which test the van needs.
-
-The target selects which consequences to follow. It supplies no
-evidence for them. For one target the rules add at most one result
-per ordered pair of premises already present for that subject. With
-n properties that gives at most n² new joint conditions, without
-listing possible worlds. Matching the rules can take more work than
-counting those facts.
-
-#### When two checks count together
-
-The third vehicle is a truck. A blue truck needs inspection. A green
-one can be matte or glossy. Green and matte together call for a texture
-check. They also call for a thickness check. Only the two checks
-together require inspection. Can we use both while the colour and
-finish are still unknown?
-
-Yes. Both checks follow from the same pair of premises about the same
-truck. The second rule records inspection under that pair of premises.
-For green and glossy the checks are shine and adhesion. The same rule
-applies again. We can now conclude that green implies inspection, and
-blue already does. The proof leaves the colour and finish open.
-
-Try exchanging the thickness and adhesion checks between finishes.
-All four checks still appear in the program, but a matte truck may
-now need only texture and adhesion. Combining checks from different
-finishes would give a false guarantee.
-
-We can also name intermediate targets. In one test texture and
-thickness together imply a surface review, and that review together
-with a density check implies inspection. Asking the rules to follow
-only inspection leaves this case open. Naming the review as a second
-target lets the same rule work twice. Each extra target has the same
-bound on new joint conditions.
-
-Try the [three vehicles in N3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-n3).
-The last file supplies the two rules that follow a target. Omit it
-and only the Beetle keeps its inspection guarantee.
-
-```sh
-node bin/eyemind.js --prove-and-check examples/beetle-conditional-n3.n3 examples/shared/binary-cases.n3 examples/shared/covered-cases.n3 examples/shared/joint-effects.n3
-```
+[Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
+states its Beetle examples in another way. They keep both alternatives together in one
+sentence, as a single fact about two colours, and a rule says that whatever
+follows from each of the two follows from the choice. That rule is part of the
+program, so its author decides how far the reasoning about choices goes.
 
 ### 8.2 Probabilities without rounding
 
@@ -2596,7 +2494,11 @@ Stanisław Jaśkowski and Gerhard Gentzen independently published systems
 of natural deduction in the 1930s. In modern notation their tradition
 gives us *disjunction elimination*. If one of two cases must hold, and
 each case establishes the same conclusion, that conclusion holds.
-[Natural deduction, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/)
+In 1961 Martin Davis, George Logemann and Donald Loveland had a machine
+follow forced choices first and split into cases only when it must, as
+`certain` does.
+[Natural deduction, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/) ·
+[DPLL algorithm](https://en.wikipedia.org/wiki/DPLL_algorithm)
 
 In 1638 Galileo Galilei published his last book, *Two New Sciences*. One of
 the two was the strength of materials: when does a beam break? The

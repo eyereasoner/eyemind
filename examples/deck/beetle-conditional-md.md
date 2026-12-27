@@ -2,7 +2,7 @@
 
 *Three vehicles need inspection, even when two checks must be combined within a single case.*
 
-[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [covered-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.md) · [joint-effects.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/joint-effects.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-n3)
+[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
 
 ## The question
 
@@ -21,128 +21,228 @@ as the premise of an implication.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-Two more documents compare the finishes for one colour
-([covered-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.md)) and combine intermediate results
-([joint-effects.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/joint-effects.md)). The table `caseTarget` names the
-result to look for. A cell such as `paint test` is ordinary text.
+Every vehicle is green or blue. The Beetle is a compact car, and its colour
+decides which finishes there are and which test it needs. Each test calls
+for an inspection.
+
+For the van, the two tests alternate. Read across either row or down
+either column and you will find both tests.
+
+| Van | Matte | Glossy |
+| --- | --- | --- |
+| Green | Paint test | Coating test |
+| Blue | Coating test | Paint test |
+
+A blue truck always needs inspection. A green truck can be matte or
+glossy. Matte calls for texture and thickness checks, glossy for shine
+and adhesion checks. Each complete pair requires inspection. Neither
+check alone suffices.
 
 ```markdown
 <!-- Three vehicles need inspection, even when two checks must be combined
-     within a single case.
-     Run with shared/binary-cases.md shared/covered-cases.md shared/joint-effects.md. -->
+     within a single case. -->
 
 # Beetle and conditional choices
 
-The Beetle needs one test per colour. The van needs different tests in
-adjacent cells of its colour and finish table. The truck needs two checks
-together. Which vehicles must we inspect?
+The compact Beetle needs one test per colour. The van needs different tests
+in adjacent cells of its colour and finish table. The truck needs two
+checks together. Which vehicles must we inspect?
 
 ## Facts
 
-### either
+### kind
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
-| van | green | blue |
-| van | matte | glossy |
-| truck | green | blue |
-
-### fork
-
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | matte | glossy |
-| beetle | blue | metallic | pearl |
-| truck | green | matte | glossy |
-
-### joint
-
-| Vehicle | If | And | Then |
-| --- | --- | --- | --- |
-| beetle | green | matte | paint test |
-| beetle | glossy | green | paint test |
-| beetle | blue | metallic | coating test |
-| beetle | blue | pearl | coating test |
-| van | green | matte | paint test |
-| van | green | glossy | coating test |
-| van | blue | matte | coating test |
-| van | blue | glossy | paint test |
-| truck | green | matte | texture |
-| truck | matte | green | thickness |
-| truck | texture | thickness | inspect |
-| truck | green | glossy | shine |
-| truck | glossy | green | adhesion |
-| truck | shine | adhesion | inspect |
-
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | paint test | inspect |
-| beetle | coating test | inspect |
-| van | paint test | inspect |
-| van | coating test | inspect |
-| truck | blue | inspect |
-
-### caseTarget
-
-| Vehicle | Target |
+| Vehicle | Kind |
 | --- | --- |
-| van | inspect |
-| truck | inspect |
+| beetle | compact |
+| van | van |
+| truck | truck |
+
+## Rules
+
+One of the two holds, and nobody says which.
+
+### green(?vehicle) or blue(?vehicle)
+
+- kind(?vehicle, ?kind)
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, van)
+
+The finishes of a compact car depend on its colour, and so does the test.
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+
+### metallic(?vehicle) or pearl(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+- matte(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+- metallic(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+- pearl(?vehicle)
+
+For a van the two tests alternate.
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, van)
+- green(?vehicle)
+- matte(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, van)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, van)
+- blue(?vehicle)
+- matte(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, van)
+- blue(?vehicle)
+- glossy(?vehicle)
+
+Each of these tests calls for an inspection.
+
+### inspect(?vehicle)
+
+- paint_test(?vehicle)
+
+### inspect(?vehicle)
+
+- coating_test(?vehicle)
+
+A truck needs two checks at once, unless it is blue.
+
+### inspect(?vehicle)
+
+- kind(?vehicle, truck)
+- blue(?vehicle)
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+
+### texture(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- matte(?vehicle)
+
+### thickness(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- matte(?vehicle)
+
+### inspect(?vehicle)
+
+- texture(?vehicle)
+- thickness(?vehicle)
+
+### shine(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### adhesion(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### inspect(?vehicle)
+
+- shine(?vehicle)
+- adhesion(?vehicle)
 
 ## Questions
 
-- leads(beetle, green, paint test)
-- leads(beetle, blue, coating test)
-- holds(?vehicle, ?property)
+- certain inspect(?vehicle)
+- open coating_test(?vehicle)
 
 ## Expectations
 
-- [x] holds(beetle, inspect)
-- [ ] holds(beetle, paint test)
-- [ ] holds(beetle, coating test)
-- [x] holds(van, inspect)
-- [x] holds(truck, inspect)
-- [ ] holds(truck, texture)
-- [ ] holds(van, coating test)
+- [x] certain inspect(beetle)
+- [x] certain inspect(van)
+- [x] certain inspect(truck)
+- [ ] certain paint_test(beetle)
+- [ ] certain coating_test(beetle)
+- [ ] certain texture(truck)
+- [ ] certain coating_test(van)
 ```
 
 ## What eyemind concludes
 
 ```text
-### leads(beetle, green, paint test)
+### certain inspect(?vehicle)
 
-Yes.
+| vehicle |
+| --- |
+| beetle |
+| truck |
+| van |
 
-### leads(beetle, blue, coating test)
+### open coating\_test(?vehicle)
 
-Yes.
-
-### holds(?vehicle, ?property)
-
-| vehicle | property |
+| vehicle | open case |
 | --- | --- |
-| beetle | inspect |
-| truck | inspect |
-| van | inspect |
+| beetle | green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle) |
+| van | green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. The Beetle has one test per colour. The van's
-test changes with colour and finish, and every combination has one. The
-truck needs two checks at once, and both occur under the same conditions.
+All three inspections are certain. Naming a specific test would go beyond
+the evidence. A green and matte car needs no coating test, whether it is the
+Beetle or the van. The truck has no coating test in any rule, so it does
+not appear there.
+
+For the truck, both checks of a pair follow from the same colour and finish.
+In every case with a green truck one complete pair is present.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-conditional-md.md examples/shared/binary-cases.md examples/shared/covered-cases.md examples/shared/joint-effects.md
-node bin/eyemind.js --explain examples/beetle-conditional-md.md examples/shared/binary-cases.md examples/shared/covered-cases.md examples/shared/joint-effects.md
-node bin/eyemind.js --prove-and-check examples/beetle-conditional-md.md examples/shared/binary-cases.md examples/shared/covered-cases.md examples/shared/joint-effects.md
+node bin/eyemind.js examples/beetle-conditional-md.md
+node bin/eyemind.js --explain examples/beetle-conditional-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-conditional-md.md
 ```
 
-Delete the row that gives the truck thickness for matte and green. Only
-the truck loses its inspection guarantee, and its expectation fails.
+Swap thickness and adhesion between the two finishes of the truck. Each
+finish still calls for two checks, but neither gives a complete pair. Only
+the truck’s inspection is no longer certain.

@@ -1,4 +1,0 @@
-@prefix : <https://example.org/beetle#> .
-
-:beetle :holds :beautiful .
-:beetle :holds :visible .

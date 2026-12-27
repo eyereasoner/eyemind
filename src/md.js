@@ -1,12 +1,13 @@
 // Logic Markdown (MD-SPEC.md). Only reserved sections contribute clauses.
 // A rule's variables are local, and all its values come from positive atoms.
+import { caseStatements, connectedStatements } from './cases.js';
 import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
 import { readTerm } from './reader.js';
 import { statements } from './statement.js';
-import { EyemindError, Struct, Var, compareTerms } from './terms.js';
+import { EyemindError, Struct, Var, compareTerms, properListItems } from './terms.js';
 import { write } from './writer.js';
 
 const name = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -81,6 +82,35 @@ function atom(text, at, variables, labels) {
   const match = /^([A-Za-z]\w*)\s*\((.*)\)$/.exec(text);
   if (!match) fail(at, 'expected a relation such as parent(Alice, ?child)');
   return { name: match[1], at, args: split(match[2], ',', at).map((value) => term(value, at, variables, labels)) };
+}
+
+// An atom, or with never its denial.
+function denial(text, at, variables, labels) {
+  const never = /^never\s+(?=[A-Za-z])/.exec(text);
+  return { ...atom(never ? text.slice(never[0].length) : text, at, variables, labels), never: never !== null };
+}
+
+// The parts between the words or outside values and parentheses.
+function alternatives(text) {
+  const parts = [];
+  let depth = 0, start = 0;
+  for (const match of text.matchAll(new RegExp(VALUES + '|([()])|(\\s+or\\s+)', 'g'))) {
+    if (match[1]) depth += match[1] === '(' ? 1 : -1;
+    else if (match[2] && depth === 0) {
+      parts.push(text.slice(start, match.index));
+      start = match.index + match[0].length;
+    }
+  }
+  return [...parts, text.slice(start)];
+}
+
+// What a question or an expectation asks: a relation, or about every case.
+function asked(text, at, variables, labels) {
+  if (alternatives(text).length > 1) fail(at, 'ask about one relation; or belongs in a rule head');
+  const [, asks, rest] = /^(?:(certain|open)\s+(?=[A-Za-z]))?(.*)$/.exec(text);
+  const goal = denial(rest, at, variables, labels);
+  if (goal.never && !asks) fail(at, 'ask certain ' + text + ' or open ' + text);
+  return { ...goal, asks };
 }
 
 // One side of a comparison: a value, or a calculation. A calculation has a
@@ -195,9 +225,17 @@ function condition(rule, text, at) {
     const variable = term(some[1], at, variables, labels);
     if (rule.some.has(variable)) fail(at, some[1] + ' is already introduced by some');
     rule.some.set(variable, at);
-  } else if (/^not\s+/.test(text)) rule.negative.push(atom(text.slice(3).trim(), at, variables, labels));
-  else {
+    return;
+  }
+  const [, not, certain, rest] = /^(not\s+)?(certain\s+(?=[A-Za-z]))?(.*)$/.exec(text);
+  if (/^open\s+[A-Za-z]/.test(rest)) fail(at, 'open asks a question; a condition can use certain or not certain');
+  if (not || certain || /^never\s+[A-Za-z]/.test(rest)) {
+    const goal = { ...denial(rest, at, variables, labels), asks: certain && 'certain' };
+    if (not && goal.never && !certain) fail(at, 'write not certain ' + rest + ', or the relation without not and never');
+    (not ? rule.negative : certain ? rule.positive : rule.denied).push(goal);
+  } else {
     const found = comparisonIn(text);
+    if (!found && alternatives(text).length > 1) fail(at, 'or belongs in a rule head; write one rule for each alternative condition');
     if (!found && /^[A-Za-z]\w*\s*\(/.test(text)) {
       rule.positive.push(atom(text, at, variables, labels));
       return;
@@ -263,8 +301,9 @@ function tests({ positive, tests, variables }, decimals) {
 
 // A thing that some introduces exists because the rule applies, so nothing in
 // the body can know it. It is of use only in the head.
-function introduced({ head, positive, negative, some, variables }, known) {
+function introduced({ heads: [head], positive, negative, some, variables }, known, decided) {
   for (const [variable, at] of some) {
+    if (decided) fail(at, 'some cannot introduce a thing in a conclusion that a case decides');
     const label = [...variables].find(([, other]) => other === variable)[0];
     if (known.has(variable) || [...positive, ...negative].some((goal) => goal.args.includes(variable))) {
       fail(at, 'some ' + label + ' introduces a new thing, so no other condition can use ' + label);
@@ -275,16 +314,32 @@ function introduced({ head, positive, negative, some, variables }, known) {
 
 // Recursion through a calculation or a new thing could go on forever. Every
 // other rule only recombines values, so refusing these keeps each run finite.
-function checkCreation({ head, positive, negative }, at, what, rules) {
+function checkCreation({ heads, positive, negative }, at, what, rules) {
   const pending = [...positive, ...negative].map((goal) => goal.name), seen = new Set();
   for (const relation of pending) {
-    if (relation === head.name) fail(at, what + ' cannot depend on its own result through ' + head.name);
+    if (heads.some((head) => head.name === relation)) fail(at, what + ' cannot depend on its own result through ' + relation);
     if (seen.has(relation)) continue;
     seen.add(relation);
     for (const rule of rules) {
-      if (rule.head.name === relation) pending.push(...[...rule.positive, ...rule.negative].map((goal) => goal.name));
+      if (rule.heads.some((head) => head.name === relation)) pending.push(...[...rule.positive, ...rule.negative].map((goal) => goal.name));
     }
   }
+}
+
+// The relations that a case decides (LS-SPEC Section 6.5): those of
+// alternatives and denials, and all that follows from them.
+function openRelations({ rules, questions, checks }) {
+  const open = new Set([...questions, ...checks].flatMap(({ goal }) => (goal.never ? [goal.name] : [])));
+  for (const { heads, positive, negative, denied } of rules) {
+    for (const goal of [...heads, ...positive, ...negative, ...denied]) if (goal.never || (heads.length > 1 && heads.includes(goal))) open.add(goal.name);
+  }
+  for (let size = -1; size < open.size;) {
+    size = open.size;
+    for (const { heads, positive, denied } of rules) {
+      if (denied.length || positive.some((goal) => !goal.asks && open.has(goal.name))) heads.forEach((head) => open.add(head.name));
+    }
+  }
+  return open;
 }
 
 const SECTIONS = ['Facts', 'Rules', 'Questions', 'Expectations'];
@@ -331,7 +386,10 @@ function read(text, file, program) {
   let section, table, rule;
   const finish = () => {
     if (table && !table.divider) fail(table.at, 'expected a header row and a separator row');
-    if (rule && !rule.positive.length) fail(rule.head.at, 'a rule needs a positive relation');
+    // Alternatives and denials about named things need no condition.
+    if (rule && !rule.positive.length && (rule.conditions || (rule.heads.length === 1 && !rule.heads[0].never))) {
+      fail(rule.heads[0].at, 'a rule needs a positive relation');
+    }
     table = rule = null;
   };
   let previous = null;
@@ -355,7 +413,8 @@ function read(text, file, program) {
         table = { name: title, at };
       } else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
-        rule = { head: atom(title, at, variables, labels), variables, labels, positive: [], negative: [], tests: [], some: new Map() };
+        const heads = alternatives(title).map((part) => denial(part, at, variables, labels));
+        rule = { heads, variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], some: new Map() };
         program.rules.push(rule);
       }
     } else if (section === 'Facts' && s.startsWith('|')) {
@@ -375,14 +434,15 @@ function read(text, file, program) {
       if (section === 'Facts') fail(at, 'write facts as the rows of a table');
       if (section === 'Rules') {
         if (!rule) fail(at, 'give the rule head in a ### heading');
+        rule.conditions++;
         condition(rule, item, at);
       } else if (section === 'Questions') {
         const variables = new Map();
-        program.questions.push({ goal: atom(item, at, variables, labels), variables, text: item });
+        program.questions.push({ goal: asked(item, at, variables, labels), variables, text: item });
       } else if (section === 'Expectations') {
         const box = /^\[([ xX])\]\s+(.+)$/.exec(item);
         if (!box) fail(at, 'expected [x] or [ ] before a ground relation');
-        program.checks.push({ goal: atom(box[2], at, null, labels), expected: box[1] !== ' ', text: item });
+        program.checks.push({ goal: asked(box[2], at, null, labels), expected: box[1] !== ' ', text: item });
       }
     } else if (section) checkProse(s, at, section, { bullet: before?.bullet });
   }
@@ -395,34 +455,48 @@ export function compileMd(inputs) {
   const { tables, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
   const arities = new Map();
-  for (const { name, columns, args, at } of [...tables, ...rules.map((rule) => rule.head)]) {
+  for (const { name, columns, args, at } of [...tables, ...rules.flatMap((rule) => rule.heads)]) {
     const count = columns ?? args.length;
     if (arities.has(name) && count !== arities.get(name)) fail(at, 'inconsistent arity for ' + name);
     arities.set(name, count);
   }
-  const relation = ({ name, args, at }) => {
+  const open = openRelations(data);
+  const relation = ({ name, args, at, never, asks }) => {
     if (!arities.has(name)) fail(at, 'unknown relation ' + name);
     if (args.length !== arities.get(name)) fail(at, name + ' expects ' + arities.get(name) + ' arguments');
-    return new Struct('$md:' + name, args);
+    const stated = new Struct('$md:' + name, args), about = never ? call('never', stated) : stated;
+    return asks === 'certain' ? call('certain', about) : about;
+  };
+  // Absence says nothing about what a case decides.
+  const settled = (goal, instead) => {
+    if (!goal.asks && open.has(goal.name)) fail(goal.at, 'a case decides ' + goal.name + ', so ' + instead);
   };
   const { emit, clauses, sources, stateHelpers } = statements();
   const decimals = rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
-    rules.some(({ head, positive, tests }) => [head, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+    rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
   const witnesses = new Map();
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
   for (const rule of rules) {
-    const { head, variables, positive, negative } = rule;
+    const { heads: [head], heads, variables, positive, negative, denied } = rule;
     const { goals, known, calculation } = tests(rule, decimals);
     for (const [label, variable] of variables) {
       if (!known.has(variable) && !rule.some.has(variable)) fail(head.at, label + ' needs a positive body relation, a calculation or some ' + label);
     }
-    introduced(rule, known);
+    for (const [label, variable] of variables) {
+      const goal = denied.find(({ args }) => args.includes(variable));
+      if (goal && !positive.some(({ args }) => args.includes(variable))) fail(goal.at, label + ' needs a positive body relation besides never');
+    }
+    for (const goal of negative) settled(goal, 'write not certain ' + goal.name + '(...), or never ' + goal.name + '(...) where it is false');
+    const about = [...positive, ...negative].find((goal) => goal.asks), concluded = heads.find((goal) => open.has(goal.name));
+    if (about && concluded) fail(about.at, 'a condition with certain cannot lead to ' + concluded.name + ', which a case decides');
+    introduced(rule, known, concluded !== undefined);
     if (calculation) checkCreation(rule, calculation, 'a calculation', rules);
     if (rule.some.size) checkCreation(rule, rule.some.values().next().value, 'a new thing', rules);
     const body = positive.map(relation);
-    body.push(...goals, ...negative.map((goal) => call('not', relation(goal))));
-    emit('forward', relation(head), body, head.at.line, head.at.file);
+    body.push(...denied.map(relation), ...goals, ...negative.map((goal) => call('not', relation(goal))));
+    const conclusion = heads.length > 1 ? call('or', ...heads.map(relation)) : relation(head);
+    emit(body.length ? 'forward' : 'fact', conclusion, body, head.at.line, head.at.file);
     // A variable of the head that the body leaves open receives a Skolem term
     // with this rule's number and the variable's name in LS.
     for (const [label, variable] of variables) {
@@ -434,20 +508,34 @@ export function compileMd(inputs) {
   const outputs = new Map();
   for (const { goal, variables, text } of questions) {
     const key = '$answer:' + outputs.size;
-    const answer = variables.size ? new Struct(key, [...variables.values()]) : key;
-    emit('forward', answer, [relation(goal)], goal.at.line, goal.at.file);
+    settled(goal, 'ask certain ' + text + ' or open ' + text);
+    const shown = [...variables.values()], columns = [...variables.keys()].map((v) => v.slice(1));
+    let pattern = relation(goal);
+    if (goal.asks === 'open') {
+      // The case is a column of its own, with a name no variable can have.
+      shown.push(new Var('V' + variables.size));
+      columns.push('open case');
+      pattern = call('open_case', pattern, shown.at(-1));
+    }
+    const answer = shown.length ? new Struct(key, shown) : key;
+    emit('forward', answer, [pattern], goal.at.line, goal.at.file);
     emit('query', answer, [], null, null);
-    outputs.set(key, { text, columns: [...variables.keys()].map((v) => v.slice(1)) });
+    outputs.set(key, { text, columns });
   }
   // A satisfied check has no solutions. A mismatch raises an error during
   // evaluation of the original questions, including in the proof checker.
   for (const { goal, expected, text } of checks) {
-    const pattern = relation(goal);
+    settled(goal, 'expect certain or open');
+    const pattern = goal.asks === 'open' ? call('open_case', relation(goal), new Var('_')) : relation(goal);
     const mismatch = expected ? call('not', pattern) : pattern;
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
   if (decimals) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
+  // Only a program that mentions cases asks for their translation.
+  if (open.size || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
+    for (const source of sources) source.cases = true;
+  }
   const program = new Program(sources);
   program.locate = ({ id }, message) => {
     const { file, line } = program.sources[id - 1];
@@ -512,6 +600,9 @@ export function writeMd(result, loaded) {
 }
 
 function answers(result, loaded, show) {
+  if (result.answers.includes("'false'")) {
+    return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n';
+  }
   const rows = new Map([...loaded.compiled.outputs.keys()].map((key) => [key, []]));
   for (const text of result.answers) {
     const answer = readTerm(text);
@@ -527,10 +618,17 @@ function answers(result, loaded, show) {
     else if (!found.length) lines.push('No answers.');
     else {
       lines.push(row(columns), row(columns.map(() => '---')));
-      for (const answer of found.sort(compareAnswers)) lines.push(row(answer.args.map(show)));
+      for (const answer of found.sort(compareAnswers)) lines.push(row(answer.args.map((arg) => cell(arg, show))));
     }
   }
   return lines.join('\n') + '\n';
+}
+
+// A value, or in the column of an open case its literals, the denials last.
+function cell(arg, show) {
+  if (!(arg instanceof Struct && arg.name === '.')) return show(arg);
+  const denied = (goal) => goal.name === 'never';
+  return properListItems(arg).sort((left, right) => denied(left) - denied(right)).map((goal) => describe(goal, show)).join(', ');
 }
 
 // Markdown for a premise, with its data escaped and its links live.
@@ -540,7 +638,14 @@ function describe(goal, show) {
   if (goal.name === 'md:compare') return describe(call(...goal.args), show);
   const inner = (arg) => describe(arg, show);
   if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'decimal', '$date'].includes(goal.name)) return show(goal);
-  if (goal.name === 'not') return 'not ' + inner(goal.args[0]);
+  if (goal.name === 'cases:clause') {
+    // Of the literals of which one holds, the denied atoms read as conditions.
+    const clause = properListItems(goal.args[1]), denied = clause.filter(({ name }) => name === 'never');
+    const heads = denied.length < clause.length ? clause.filter((item) => !denied.includes(item)) : [denied.shift()];
+    return heads.map(inner).join(' or ') + (denied.length ? ' if ' + denied.map(({ args: [atom] }) => inner(atom)).join(' and ') : '');
+  }
+  if (goal.name === 'open_case') return 'open ' + inner(goal.args[0]);
+  if (['not', 'never', 'certain'].includes(goal.name)) return goal.name + ' ' + inner(goal.args[0]);
   if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
   if (goal.name in precedence) {
@@ -564,23 +669,48 @@ function describe(goal, show) {
 export function explainMd(loaded, document) {
   const report = checkProof(loaded.program, document);
   if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
-  const { claims, stepOf } = readProof(document);
-  const show = presenter(loaded);
+  const { claims, certificate, stepOf } = readProof(document);
+  const { program } = loaded, show = presenter(loaded);
   const lines = [answers(report, loaded, show).trimEnd(), '', '## Evidence', ''];
-  const pending = claims.flatMap((claim) => stepOf(claim).uses);
+  const pending = claims.includes('false') ? [] : claims.flatMap((claim) => stepOf(claim).uses);
   const shown = new Set();
+  const given = (statements) => statements.map((term) => describe(term, show)).join('; ');
+  // A single literal of a case that holds is explained as that literal.
+  const plainly = (goal) => {
+    const by = goal.name === 'cases:clause' && stepOf(goal)?.by;
+    return by && program.byId.get(Number(by.args[0])).origin === 0 ? properListItems(goal.args[1])[0] : goal;
+  };
+  if (claims.includes('false')) {
+    const statements = connectedStatements(stepOf('false').uses.find(({ name }) => name === 'cases:connected')).map(plainly);
+    lines.push('- No case is left, given ' + given(statements) + '.');
+    pending.push(...statements);
+  }
   for (const goal of pending) {
     const key = write(goal);
     if (shown.has(key)) continue;
     shown.add(key);
-    const step = stepOf(goal);
     const label = describe(goal, show);
+    if (goal.name === 'certain' || goal.name === 'open_case') {
+      const [about] = goal.args;
+      const statements = caseStatements(certificate, about.name === 'never' ? about.args[0] : about)?.map(plainly);
+      if (!statements) lines.push('- ' + label + ' because it holds without alternatives.');
+      else if (goal.name === 'certain') lines.push('- ' + label + ' in every case, given ' + given(statements) + '.');
+      else lines.push('- ' + label + ' in the case ' + cell(goal.args[1], show) + ', given ' + given(statements) + '.');
+      pending.push(...(statements ?? [about]));
+      continue;
+    }
+    const step = stepOf(goal);
+    // A contradiction can stop the run before the proof records this step.
+    if (!step && goal.name === 'cases:clause') continue;
     if (!step?.uses.length) lines.push('- ' + label + ' is a given fact.');
     else {
-      const source = loaded.program.sources[Number(step.by.args[0]) - 1];
-      const reasons = step.uses.filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
-      lines.push('- ' + label + ' follows from ' + reasons.join(' and ') + ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').');
-      for (const premise of step.uses) if (premise.name.startsWith('$md:')) pending.push(premise);
+      const id = Number(step.by.args[0]);
+      const source = program.sources[(program.byId.get(id).origin || id) - 1];
+      const uses = step.uses.filter((term) => !['cases:possible', 'true'].includes(term.name ?? term));
+      const reasons = uses.filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
+      const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
+      lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);
+      for (const premise of uses) if (premise.name.startsWith('$md:') || ['never', 'certain'].includes(premise.name)) pending.push(premise);
     }
   }
   if (!claims.length) lines.push('No question has a matching fact.');

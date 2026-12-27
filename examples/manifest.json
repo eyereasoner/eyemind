@@ -6,177 +6,43 @@
   },
   {
     "name": "beetle-general",
-    "description": "Both colours guarantee beauty and visibility through different chains of properties",
-    "files": [
-      "beetle-general.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "Both colours guarantee beauty and visibility through different chains of properties"
   },
   {
     "name": "beetle-propagation",
-    "description": "A colour choice implies a new choice between two finishes without settling either one",
-    "files": [
-      "beetle-propagation.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "A colour choice implies a new choice between two finishes without settling either one"
   },
   {
     "name": "beetle-resolution",
-    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice",
-    "files": [
-      "beetle-resolution.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice"
   },
   {
     "name": "beetle-cycle",
-    "description": "A loop passes on a guarantee while an unrelated loop establishes no property",
-    "files": [
-      "beetle-cycle.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "A loop passes on a guarantee while an unrelated loop establishes no property"
   },
   {
     "name": "beetle-interaction",
-    "description": "Two alternatives share green, so the car must be green or eligible for an inspection",
-    "files": [
-      "beetle-interaction.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "Two alternatives share green, so the car must be green or eligible for an inspection"
   },
   {
     "name": "beetle-limit",
-    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion",
-    "files": [
-      "beetle-limit.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "Three of the four combinations lead to an inspection, and the open case names the car that escapes"
   },
   {
     "name": "beetle-covered",
-    "description": "Each colour guarantees inspection across both finishes, resolving the original open question",
-    "files": [
-      "beetle-covered.jsonld",
-      "shared/binary-cases.jsonld",
-      "shared/covered-cases.jsonld"
-    ]
+    "description": "Every combination of colour and finish leads to an inspection, which is certain although both stay open"
   },
   {
     "name": "beetle-conditional",
-    "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
-    "files": [
-      "beetle-conditional.jsonld",
-      "shared/binary-cases.jsonld",
-      "shared/covered-cases.jsonld",
-      "shared/joint-effects.jsonld"
-    ]
+    "description": "Three vehicles need inspection, even when two checks must be combined within a single case"
   },
   {
     "name": "beetle-independent",
-    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car",
-    "files": [
-      "beetle-independent.jsonld",
-      "shared/binary-cases.jsonld"
-    ]
+    "description": "Each of 64 cars needs inspection regardless of its colour, with a separate choice per car"
   },
   {
-    "name": "beetle-general-n3",
-    "description": "Both colours guarantee beauty and visibility through different chains of properties",
-    "files": [
-      "beetle-general-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-propagation-n3",
-    "description": "A colour choice implies a new choice between two finishes without settling either one",
-    "files": [
-      "beetle-propagation-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-resolution-n3",
-    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice",
-    "files": [
-      "beetle-resolution-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-cycle-n3",
-    "description": "A loop passes on a guarantee while an unrelated loop establishes no property",
-    "files": [
-      "beetle-cycle-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-interaction-n3",
-    "description": "Two alternatives share green, so the car must be green or eligible for an inspection",
-    "files": [
-      "beetle-interaction-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-limit-n3",
-    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion",
-    "files": [
-      "beetle-limit-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-covered-n3",
-    "description": "Each colour guarantees inspection across both finishes, resolving the original open question",
-    "files": [
-      "beetle-covered-n3.n3",
-      "shared/binary-cases.n3",
-      "shared/covered-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-conditional-n3",
-    "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
-    "files": [
-      "beetle-conditional-n3.n3",
-      "shared/binary-cases.n3",
-      "shared/covered-cases.n3",
-      "shared/joint-effects.n3"
-    ]
-  },
-  {
-    "name": "beetle-independent-n3",
-    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car",
-    "files": [
-      "beetle-independent-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle-n3",
-    "description": "A car is green or blue, and proof by cases shows that the beetle is beautiful",
-    "files": [
-      "beetle-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle6-n3",
-    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice",
-    "files": [
-      "beetle6-n3.n3",
-      "shared/binary-cases.n3"
-    ]
-  },
-  {
-    "name": "beetle12-n3",
-    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful",
-    "files": [
-      "beetle12-n3.n3",
-      "shared/binary-cases.n3"
-    ]
+    "name": "beetle-corners",
+    "description": "Two unknown choices make an inspection certain, and a question shows the case that leaves the paint test open"
   },
   {
     "name": "trusted-reports",
@@ -1778,48 +1644,53 @@
   },
   {
     "name": "beetle-general-md",
-    "files": ["beetle-general-md.md", "shared/binary-cases.md"],
-    "description": "Both colours guarantee beauty and visibility through different chains of properties"
+    "description": "Both colours guarantee beauty and visibility through different chains of properties",
+    "files": ["beetle-general-md.md"]
   },
   {
     "name": "beetle-propagation-md",
-    "files": ["beetle-propagation-md.md", "shared/binary-cases.md"],
-    "description": "A colour choice implies a new choice between two finishes without settling either one"
+    "description": "A colour choice implies a new choice between two finishes without settling either one",
+    "files": ["beetle-propagation-md.md"]
   },
   {
     "name": "beetle-resolution-md",
-    "files": ["beetle-resolution-md.md", "shared/binary-cases.md"],
-    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice"
+    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice",
+    "files": ["beetle-resolution-md.md"]
   },
   {
     "name": "beetle-cycle-md",
-    "files": ["beetle-cycle-md.md", "shared/binary-cases.md"],
-    "description": "A loop passes on a guarantee while an unrelated loop establishes no property"
+    "description": "A loop passes on a guarantee while an unrelated loop establishes no property",
+    "files": ["beetle-cycle-md.md"]
   },
   {
     "name": "beetle-interaction-md",
-    "files": ["beetle-interaction-md.md", "shared/binary-cases.md"],
-    "description": "Two alternatives share green, so the car must be green or eligible for an inspection"
+    "description": "Two alternatives share green, so the car must be green or eligible for an inspection",
+    "files": ["beetle-interaction-md.md"]
   },
   {
     "name": "beetle-limit-md",
-    "files": ["beetle-limit-md.md", "shared/binary-cases.md"],
-    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion"
+    "description": "Three of the four combinations lead to an inspection, and the open case names the car that escapes",
+    "files": ["beetle-limit-md.md"]
   },
   {
     "name": "beetle-covered-md",
-    "files": ["beetle-covered-md.md", "shared/binary-cases.md", "shared/covered-cases.md"],
-    "description": "Each colour guarantees inspection across both finishes, resolving the original open question"
+    "description": "Every combination of colour and finish leads to an inspection, which is certain although both stay open",
+    "files": ["beetle-covered-md.md"]
   },
   {
     "name": "beetle-conditional-md",
-    "files": ["beetle-conditional-md.md", "shared/binary-cases.md", "shared/covered-cases.md", "shared/joint-effects.md"],
-    "description": "Three vehicles need inspection, even when two checks must be combined within a single case"
+    "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
+    "files": ["beetle-conditional-md.md"]
   },
   {
     "name": "beetle-independent-md",
-    "files": ["beetle-independent-md.md", "shared/binary-cases.md"],
-    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car"
+    "description": "Each of 64 cars needs inspection regardless of its colour, with a separate choice per car",
+    "files": ["beetle-independent-md.md"]
+  },
+  {
+    "name": "beetle-corners-md",
+    "description": "Two unknown choices make an inspection certain, and a question shows the case that leaves the paint test open",
+    "files": ["beetle-corners-md.md"]
   },
   {
     "name": "beetle-md",
@@ -1828,13 +1699,13 @@
   },
   {
     "name": "beetle6-md",
-    "files": ["beetle6-md.md", "shared/binary-cases.md"],
-    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice"
+    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice",
+    "files": ["beetle6-md.md"]
   },
   {
     "name": "beetle12-md",
-    "files": ["beetle12-md.md", "shared/binary-cases.md"],
-    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful"
+    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful",
+    "files": ["beetle12-md.md"]
   },
   {
     "name": "open-web-md",

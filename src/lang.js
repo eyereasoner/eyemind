@@ -19,6 +19,7 @@
 // any other name a predicate, which builds a compound when called and stands
 // for the atom of its name when not.
 import { PRIMITIVE_KEYS } from './builtins.js';
+import { statesCases } from './cases.js';
 import { run } from './engine.js';
 import { normalizeGoal } from './goals.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
@@ -193,6 +194,7 @@ class Builder {
       pending.push(...term.args);
     }
     const source = new Source(kind, head, body, line);
+    if (statesCases(head, body)) source.cases = true;
     this.sources.push(source);
     return source;
   }

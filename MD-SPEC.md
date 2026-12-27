@@ -13,7 +13,7 @@ as Logic Script (LS). A table supplies facts, a list supplies the conditions
 of a rule and a task list tests the results. The rest of the document can
 explain the policy. What the reader sees is what the program says. Text
 needs no quotes, and a link names a thing on the web or a blank node of its page.
-Rules can calculate, and existential rules can say that something exists. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
+Rules can calculate, existential rules can say that something exists, and a heading with `or` keeps several possibilities open. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance/).
 
 ## Table of Contents
@@ -22,6 +22,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 - [2. Documents](#2-documents)
 - [3. Facts](#3-facts)
 - [4. Rules](#4-rules)
+  - [4.1 Alternatives and cases](#41-alternatives-and-cases)
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
 
@@ -54,9 +55,9 @@ ends the preceding section. Four exact level two titles open logical sections.
 | Heading | Meaning |
 | --- | --- |
 | `## Facts` | Each level three heading names a table. |
-| `## Rules` | Each level three heading gives one rule head. |
+| `## Rules` | Each level three heading gives one rule head, or alternatives. |
 | `## Questions` | Each bullet asks one question. |
-| `## Expectations` | Each bullet tests one ground atom. |
+| `## Expectations` | Each bullet tests one ground question. |
 
 A heading ends the current table or rule. A bullet starts with `-`, `+`
 or `*` and whitespace. Each heading, bullet or table row occupies one
@@ -175,8 +176,8 @@ separate arguments. Whitespace around arguments is optional.
 Every relation must have a table or rule head and one consistent arity.
 
 Each bullet below a rule head is a positive atom, `not` followed by
-whitespace and an atom, `some` followed by whitespace and a variable, or a
-comparison between two expressions.
+whitespace and an atom, `some` followed by whitespace and a variable, a
+comparison between two expressions, or a form of [Section 4.1](#41-alternatives-and-cases).
 An expression is a value, a variable or a **calculation**. The comparison operator
 is the first one outside quoted strings, links and parentheses. A bullet without
 one is an atom.
@@ -206,7 +207,7 @@ Whitespace surrounds each arithmetic operator. A minus sign directly before digi
 number is expected, belongs to the number. Such a number needs parentheses as the base of `^`.
 Implementations must accept 100 nested parentheses, function calls and powers, and may refuse more.
 
-There must be at least one positive atom.
+There must be at least one positive atom, except as stated in Section 4.1.
 Repeated occurrences of a variable denote one value. Variables are local to the rule.
 
 An equality is an **assignment** when its left side is a variable that occurs in
@@ -268,9 +269,67 @@ the bodies of its rules, directly or through other rules. Reject a rule with an
 assignment or an existential variable when a relation in its body is or depends on the relation of its
 head. Recursion therefore introduces no new values, the chase terminates and every evaluation is finite.
 
+### 4.1 Alternatives and cases
+
+A rule can say that at least one of several atoms holds without saying which,
+and that an atom is false. A question can then ask what holds whichever way
+the alternatives turn out.
+
+```markdown
+## Rules
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+### never rusty(beetle)
+
+## Questions
+
+- certain inspect(?car)
+- open inspect(?car)
+```
+
+A **literal** is an atom, or `never` followed by whitespace and an atom, its
+**denial**. A **case** settles the alternatives in a way that every rule and fact allows.
+
+| Form | Where | Meaning |
+| --- | --- | --- |
+| `L1 or L2` | A rule head, with two or more literals | At least one of them holds. More than one may. |
+| `never A` | A rule head, an alternative, a condition | `A` is false. |
+| `certain L` | A condition, a question, an expectation | `L` holds in every case. |
+| `not certain L` | A condition | `L` is not certain. |
+| `open L` | A question, an expectation | Some case leaves out `L`. |
+
+Whitespace surrounds the word `or`. It separates alternatives outside
+quoted strings, links and parentheses. The words `never`, `certain` and `open`
+have this meaning only before whitespace and a name, so `open(?door)` is an ordinary atom.
+Conditions, questions and expectations have no `or`.
+
+`not` tests that a fact is absent and `never` states that it is false. An atom that is
+neither certain nor certainly false is open.
+
+A case **decides** a relation when an `or` or `never` names it, in a rule or after
+`certain` or `open`, or when it is in the head of a rule with a condition `never A` or with a plain
+atom of a relation that a case decides. The following hold for such relations.
+
+- A condition `not`, a question or an expectation must not name one without `certain` or `open`.
+- A rule with a condition `certain L` or `not certain L` must not have one in its head.
+- A rule with `some` must not have one in its head.
+
+A condition `certain L` counts as a positive atom. Each variable of a
+condition `never A` must occur in a positive atom. A rule without
+conditions is allowed when its head has alternatives or a denial and no variables.
+
+The meaning is that of [LS Section 6.5](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases),
+with `certain L` as `certain(L)` and `open L` as `open_case(L, Case)`. An atom that no
+rule can reach is neither certain nor open. When no case is left, the facts and
+rules contradict each other and the run ends as Section 5 describes. Without
+any of these forms, a document has a single case and none of this applies.
+
 ## 5. Answers
 
-Each question is one atom. Return a Markdown document headed `## Answers`.
+Each question is one atom, or `certain` or `open` with a literal. Return a Markdown document headed `## Answers`.
 In order, write a level three heading with the question text and then the
 answer, separating blocks by one blank line. End with a newline.
 A ground question returns `Yes.` or `No.`. Otherwise project the distinct
@@ -279,7 +338,10 @@ matching tuples onto the variables in first occurrence order. Write
 with the variable names without question marks, a separator row of `---`
 cells and one row per tuple in lexicographic order. Values follow the LS term order,
 with decimals placed among the numbers by their numerical value. Use outer
-pipes and one space on each side of every cell. Write an integer in decimal digits. Write
+pipes and one space on each side of every cell. The answer to an `open` question is always
+a table or `No answers.`. Its last column, `open case`, gives for each tuple the literals of
+one case without the literal asked about, separated by a comma and a space. Atoms come
+before denials, each in LS term order. Literals that it does not name can go either way. Write an integer in decimal digits. Write
 a decimal with a period and without zeros at its end, so `2.50` becomes `2.5` and `2.0`
 becomes `2`. Write a float as an LS float and add `e0` when that has no exponent, as in
 `3.0e0`. Write a date as in Section 3. Each of them then reads back as the same value.
@@ -297,6 +359,9 @@ no value of Section 3, so such a blank node cannot be mistaken for text. Escape 
 and other data so a value cannot add a column, make a link or start HTML.
 Links in the text of a question remain links.
 
+When no case is left, the document has the sentence `The facts and rules contradict each other,
+so no question has an answer.` on one line in place of the questions, and the exit status is 65.
+
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
 `'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
 `'$date'(Year, Month, Day)`. A blank
@@ -304,14 +369,14 @@ node of an existential rule is the Skolem term of LS Section 8.2 for a head vari
 that the body leaves open. The translation prefixes relation names with
 `$md:` and numbers variables from `V0` within each rule and question. It emits all facts, then all rules,
 then one projection rule and query per question. Projection predicates
-are `$answer:0`, `$answer:1` and so on. A ground projection is a nullary atom.
+are `$answer:0`, `$answer:1` and so on. The case of an `open` question is their last argument. A ground projection is a nullary atom.
 The proof checks these projections before presentation and sorting.
 
 ## 6. Expectations
 
 Each bullet begins with `[x]`, `[X]` or `[ ]` and whitespace followed by a
-ground atom. A checked box requires membership in the final relation.
-An unchecked box requires absence from that relation. The test says nothing
+ground question. A checked box requires a positive answer, which for an atom is membership in the final relation.
+An unchecked box requires that there is none. The test says nothing
 about unlisted values. It cannot supply a fact.
 
 After the questions, compile each test to a query that raises an error on

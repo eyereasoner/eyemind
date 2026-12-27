@@ -1,7 +1,6 @@
 <!-- Recursive proof by cases covers blue and all eight leaves of the green
      branch to show that the beetle is beautiful.
-     See https://en.wikipedia.org/wiki/Disjunction_elimination
-     Run with shared/binary-cases.md. -->
+     See https://en.wikipedia.org/wiki/Disjunction_elimination -->
 
 # Beetle with nested alternatives
 
@@ -16,45 +15,90 @@ path lead to beauty?
 | --- |
 | beetle |
 
-### fork
-
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | nice | pretty |
-| beetle | pretty | pretty1 | pretty2 |
-| beetle | nice | nice1 | nice2 |
-| beetle | pretty1 | pretty11 | pretty12 |
-| beetle | pretty2 | pretty21 | pretty22 |
-| beetle | nice1 | nice11 | nice12 |
-| beetle | nice2 | nice21 | nice22 |
-
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | pretty11 | beautiful |
-| beetle | pretty12 | beautiful |
-| beetle | pretty21 | beautiful |
-| beetle | pretty22 | beautiful |
-| beetle | nice11 | beautiful |
-| beetle | nice12 | beautiful |
-| beetle | nice21 | beautiful |
-| beetle | nice22 | beautiful |
-| beetle | blue | beautiful |
-
 ## Rules
 
-### either(?car, green, blue)
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
 
 - car(?car)
 
+Green splits in two, each half splits again, and so on.
+
+### nice(?car) or pretty(?car)
+
+- green(?car)
+
+### nice1(?car) or nice2(?car)
+
+- nice(?car)
+
+### nice11(?car) or nice12(?car)
+
+- nice1(?car)
+
+### nice21(?car) or nice22(?car)
+
+- nice2(?car)
+
+### pretty1(?car) or pretty2(?car)
+
+- pretty(?car)
+
+### pretty11(?car) or pretty12(?car)
+
+- pretty1(?car)
+
+### pretty21(?car) or pretty22(?car)
+
+- pretty2(?car)
+
+Every end of the tree is beautiful, and so is blue.
+
+### beautiful(?car)
+
+- nice11(?car)
+
+### beautiful(?car)
+
+- nice12(?car)
+
+### beautiful(?car)
+
+- nice21(?car)
+
+### beautiful(?car)
+
+- nice22(?car)
+
+### beautiful(?car)
+
+- pretty11(?car)
+
+### beautiful(?car)
+
+- pretty12(?car)
+
+### beautiful(?car)
+
+- pretty21(?car)
+
+### beautiful(?car)
+
+- pretty22(?car)
+
+### beautiful(?car)
+
+- blue(?car)
+
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain beautiful(?car)
+- open nice(?car)
 
 ## Expectations
 
-- [x] holds(beetle, beautiful)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, nice)
-- [ ] holds(beetle, pretty)
+- [x] certain beautiful(beetle)
+- [ ] certain green(beetle)
+- [ ] certain nice(beetle)
+- [ ] certain pretty(beetle)

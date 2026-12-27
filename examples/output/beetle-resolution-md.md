@@ -1,16 +1,25 @@
 ## Answers
 
-### holds(?vehicle, ?property)
+### certain green(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | green |
-| beetle | nice |
+| car |
+| --- |
+| beetle |
 
-### denied(?vehicle, ?property)
+### certain nice(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | beautiful |
-| beetle | blue |
-| beetle | pretty |
+| car |
+| --- |
+| beetle |
+
+### certain never blue(?car)
+
+| car |
+| --- |
+| beetle |
+
+### certain never pretty(?car)
+
+| car |
+| --- |
+| beetle |

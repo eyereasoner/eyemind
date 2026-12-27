@@ -1,6 +1,5 @@
 <!-- A loop passes on a guarantee while an unrelated loop establishes no
-     property.
-     Run with shared/binary-cases.md. -->
+     property. -->
 
 # Beetle and a loop
 
@@ -9,31 +8,58 @@ other. Which loop has evidence behind it?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | bright |
-| beetle | bright | green |
-| beetle | bright | visible |
-| beetle | blue | visible |
-| beetle | large | heavy |
-| beetle | heavy | large |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+This loop is reached from a colour.
+
+### bright(?car)
+
+- green(?car)
+
+### green(?car)
+
+- bright(?car)
+
+### visible(?car)
+
+- bright(?car)
+
+### visible(?car)
+
+- blue(?car)
+
+Nothing leads into this loop.
+
+### heavy(?car)
+
+- large(?car)
+
+### large(?car)
+
+- heavy(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain visible(?car)
+- certain heavy(?car)
+- open bright(?car)
 
 ## Expectations
 
-- [x] holds(beetle, visible)
-- [ ] holds(beetle, bright)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, large)
-- [ ] holds(beetle, heavy)
+- [x] certain visible(beetle)
+- [ ] certain bright(beetle)
+- [ ] certain green(beetle)
+- [ ] certain large(beetle)
+- [ ] certain heavy(beetle)

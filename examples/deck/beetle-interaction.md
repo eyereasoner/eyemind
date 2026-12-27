@@ -1,6 +1,6 @@
 # Beetle and a shared alternative
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction.jsonld) · [Shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction) · [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction-md)
 
 ## The question
 
@@ -9,41 +9,70 @@ Can two alternatives together imply a third pair?
 ## Historical background
 
 The case analysis found in Gentzen’s 1935 natural deduction is
-described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/). Here the same case occurs in two premises, which
-allows a short argument without listing combinations of colours and patterns.
+described in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/). Here the same case occurs in two premises,
+which allows a short argument about colours and patterns.
 
 ## What we tell eyemind
 
-The car is green or blue, and green or striped. Blue and striped
-together require inspection. If green holds, the requested pair is
-already true. Otherwise both blue and striped hold, so inspection follows.
-
-The program below supplies the facts and questions. The second file
-contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+The car is green or blue, and green or striped. Blue and striped together
+require an inspection. We call a car accounted for when it is green or
+inspected, and ask whether this one is.
 
 ```json
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "Two alternatives share green, so the car must be green or eligible for an inspection. Run with shared/binary-cases.jsonld.",
+  "comment": ["Two alternatives share green, so the car must be green or eligible for an inspection.", "Rules conclude alternatives with or, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "striped"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "striped", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "car", "args": ["beetle"]}},
+
     {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "striped", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "A blue car with stripes needs an inspection.",
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "striped", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "A green car and an inspected one are both accounted for.",
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "accounted_for", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "inspect", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "accounted_for", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves a question open?",
       "@type": "Query",
-      "and": [
-        {"call": "either", "args": ["beetle", "green", "inspect"]}
-      ],
-      "then": {"call": "either", "args": ["beetle", "green", "inspect"]}
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
     },
     {
       "@type": "Query",
-      "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "and": [{"call": "open_case", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
+    },
+    {
+      "@type": "Query",
+      "and": [{"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
     }
   ]
 }
@@ -54,21 +83,28 @@ contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK
 The checked answer terms
 
 ```js
-either('beetle', 'green', 'inspect')
+certain(accounted_for('beetle'))
+certain(car('beetle'))
+open_case(green('beetle'), [accounted_for('beetle'), blue('beetle'), inspect('beetle'), never(green('beetle')), striped('beetle')])
+open_case(inspect('beetle'), [accounted_for('beetle'), green('beetle'), never(blue('beetle')), never(inspect('beetle'))])
 ```
 
 ## What the proof establishes
 
-The result is green or inspect. Inspection alone need not follow
-because a green car can satisfy both premises without being striped.
+The car is accounted for either way. If it is not green, it is both blue and
+striped, and the inspection follows. The inspection alone stays open, because a
+green car can satisfy both choices without stripes.
 
-The verdict is **checked** for the questions under these rules.
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-interaction.jsonld examples/shared/binary-cases.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-interaction.jsonld examples/shared/binary-cases.jsonld
+node bin/eyemind.js examples/beetle-interaction.jsonld
+node bin/eyemind.js --explain examples/beetle-interaction.jsonld
+node bin/eyemind.js --prove-and-check examples/beetle-interaction.jsonld
 ```
 
-Replace green with red in the second pair. The two pairs lose their common alternative.
+Let the second choice be red or striped instead of green or striped. The
+two choices lose their common alternative, and nothing is certain about the
+inspection or its account.

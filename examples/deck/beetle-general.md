@@ -1,6 +1,6 @@
 # Beetle and two guarantees
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general.jsonld) · [Shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general) · [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general-md)
 
 ## The question
 
@@ -15,32 +15,63 @@ even have different lengths.
 
 ## What we tell eyemind
 
-Green implies nice, which implies beautiful. Blue implies beautiful
-directly. Both colours imply visible. The question asks for every
-property that holds. The shared rules mention none of these properties.
-
-The program below supplies the facts and questions. The second file
-contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+One rule says that every car is green or blue. Green implies nice, which
+implies beautiful. Blue implies beautiful directly, and both colours imply
+visible. The question `certain` asks what holds whichever colour it is.
 
 ```json
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "Both colours guarantee beauty and visibility through different chains of properties. Run with shared/binary-cases.jsonld.",
+  "comment": ["Both colours guarantee beauty and visibility through different chains of properties.", "Rules conclude alternatives with or, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "green", "nice"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "nice", "beautiful"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "beautiful"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "green", "visible"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "visible"]}},
+    {"@type": "Fact", "then": {"call": "car", "args": ["beetle"]}},
+
+    {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "Green reaches beauty through nice, and blue reaches it directly.",
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "nice", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "nice", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "beautiful", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "beautiful", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "visible", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "visible", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves a question open?",
+      "@type": "Query",
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
+    },
     {
       "@type": "Query",
-      "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "and": [{"call": "open_case", "args": [{"call": "nice", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "nice", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
     }
   ]
 }
@@ -51,22 +82,27 @@ contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK
 The checked answer terms
 
 ```js
-holds('beetle', 'beautiful')
-holds('beetle', 'visible')
+certain(beautiful('beetle'))
+certain(visible('beetle'))
+certain(car('beetle'))
+open_case(nice('beetle'), [beautiful('beetle'), blue('beetle'), never(green('beetle')), never(nice('beetle')), visible('beetle')])
 ```
 
 ## What the proof establishes
 
-Both routes end at beautiful, and both colours lead to visible. Green
-and blue remain alternatives. Nice needs green, so it too stays open.
+Both routes end at beautiful, and both colours lead to visible. Nice needs
+green, so it stays open, and the last answer shows why. A blue car is
+beautiful and visible without being nice.
 
-The verdict is **checked** for the questions under these rules.
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-general.jsonld examples/shared/binary-cases.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-general.jsonld examples/shared/binary-cases.jsonld
+node bin/eyemind.js examples/beetle-general.jsonld
+node bin/eyemind.js --explain examples/beetle-general.jsonld
+node bin/eyemind.js --prove-and-check examples/beetle-general.jsonld
 ```
 
-Remove the link from nice to beautiful. Visibility still follows.
+Remove the rule from nice to beautiful. Visibility is still certain, and
+beauty no longer is.

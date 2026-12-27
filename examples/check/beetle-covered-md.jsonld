@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 27,
+  "claims": 2,
+  "steps": 42,
   "answers": [
-    "struct('$answer:1', 'beetle', 'inspect')"
+    "struct('$answer:0', 'beetle')",
+    "struct('$answer:2', 'beetle', [struct('$md:blue', 'beetle'), struct('$md:inspect', 'beetle'), struct('$md:matte', 'beetle'), never(struct('$md:green', 'beetle'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

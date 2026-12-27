@@ -3,11 +3,15 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 6,
+  "claims": 4,
+  "steps": 16,
   "answers": [
-    "either('beetle', 'green', 'inspect')"
+    "certain(accounted_for('beetle'))",
+    "certain(car('beetle'))",
+    "open_case(green('beetle'), [accounted_for('beetle'), blue('beetle'), inspect('beetle'), never(green('beetle')), striped('beetle')])",
+    "open_case(inspect('beetle'), [accounted_for('beetle'), green('beetle'), never(blue('beetle')), never(inspect('beetle'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

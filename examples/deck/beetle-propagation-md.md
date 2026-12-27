@@ -2,7 +2,7 @@
 
 *A colour choice implies a new choice between two finishes without settling either one.*
 
-[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation-n3)
+[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
 
 ## The question
 
@@ -11,19 +11,18 @@ What can we say about the finish if green means matte and blue means glossy?
 ## Historical background
 
 J. A. Robinson described machine deduction by resolution in 1965.
-The example uses the ground rule in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/) twice, passing from a pair
-of colours to a pair of finishes.
+The survey [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/) explains his rule. Here two implications turn a pair of
+colours into a pair of finishes.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-Each colour leads to its own finish. The rules replace one alternative
-at a time, which turns the pair of colours into a pair of finishes.
+Green implies matte and blue implies glossy. Neither finish is certain, but
+one of them must hold. To ask about the two together, give what they have
+in common a name. A matte car is varnished and so is a glossy one.
 
 ```markdown
-<!-- A colour choice implies a new choice between two finishes without settling
-     either one.
-     Run with shared/binary-cases.md. -->
+<!-- A colour choice implies a new choice between two finishes without
+     settling either one. -->
 
 # Beetle and two finishes
 
@@ -32,58 +31,92 @@ we say about the finish?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | matte |
-| beetle | blue | glossy |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+Each colour comes with its own finish.
+
+### matte(?car)
+
+- green(?car)
+
+### glossy(?car)
+
+- blue(?car)
+
+Either finish makes the car varnished.
+
+### varnished(?car)
+
+- matte(?car)
+
+### varnished(?car)
+
+- glossy(?car)
 
 ## Questions
 
-- either(beetle, matte, glossy)
-- holds(?vehicle, ?property)
+- certain varnished(?car)
+- open matte(?car)
+- open glossy(?car)
 
 ## Expectations
 
-- [ ] holds(beetle, matte)
-- [ ] holds(beetle, glossy)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
-- [x] either(beetle, matte, glossy)
+- [x] certain varnished(beetle)
+- [ ] certain matte(beetle)
+- [ ] certain glossy(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### either(beetle, matte, glossy)
+### certain varnished(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### open matte(?car)
 
-No answers.
+| car | open case |
+| --- | --- |
+| beetle | blue(beetle), glossy(beetle), varnished(beetle), never green(beetle), never matte(beetle) |
+
+### open glossy(?car)
+
+| car | open case |
+| --- | --- |
+| beetle | green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. The finish is matte or glossy. The empty boxes
-confirm that the rules settled neither finish and neither colour.
+The car is certainly varnished. Each finish alone is open, and for each the
+answer describes a car without it. The matte one is green and the glossy one
+is blue.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-propagation-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle-propagation-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle-propagation-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle-propagation-md.md
+node bin/eyemind.js --explain examples/beetle-propagation-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-propagation-md.md
 ```
 
-Add a table `holds` with the row `| beetle | green |`. The answer now
-lists green and matte. The two boxes that expected neither fail until
-you check them.
+Add a rule that makes a blue car matte as well. The matte finish is now
+certain.

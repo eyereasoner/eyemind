@@ -1,5 +1,0 @@
-@prefix : <https://example.org/beetle#> .
-
-:beetle :holds :green .
-:beetle :nice true .
-:beetle :holds :nice .

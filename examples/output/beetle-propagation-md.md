@@ -1,9 +1,19 @@
 ## Answers
 
-### either(beetle, matte, glossy)
+### certain varnished(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### open matte(?car)
 
-No answers.
+| car | open case |
+| --- | --- |
+| beetle | blue(beetle), glossy(beetle), varnished(beetle), never green(beetle), never matte(beetle) |
+
+### open glossy(?car)
+
+| car | open case |
+| --- | --- |
+| beetle | green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle) |

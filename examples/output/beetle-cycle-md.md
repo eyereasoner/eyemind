@@ -1,7 +1,17 @@
 ## Answers
 
-### holds(?vehicle, ?property)
+### certain visible(?car)
 
-| vehicle | property |
+| car |
+| --- |
+| beetle |
+
+### certain heavy(?car)
+
+No answers.
+
+### open bright(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | visible |
+| beetle | blue(beetle), visible(beetle), never bright(beetle), never green(beetle) |

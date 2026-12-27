@@ -1,4 +1,4 @@
-// LS-SPEC 6. Rule Structure. Dependencies and stratification, inline rule templates, source rule inspection and chain stratification.
+// LS-SPEC 6. Rule Structure. Dependencies and stratification, inline rule templates, source rule inspection, chain stratification, and alternatives and cases.
 
 // 6.1 Dependencies and stratification.
 conformance('negation and collection wait for an enabled template to finish', [
@@ -1106,5 +1106,313 @@ conformance('a contradiction a chain-stratified program relies on still halts it
     "rdf('c1', 'staff', 'ann')",
     "rdf('c1', 'staff', 'tim')",
     "'false'",
+  ]),
+])
+
+// 6.5 Alternatives and cases.
+conformance('what each alternative gives is certain, and no alternative is', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "blue", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(inspect('a'))",
+  ]),
+])
+
+conformance('two independent alternatives are split together', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "matte", "args": [{"@id": "var:X"}]}, {"call": "glossy", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "matte", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "glossy", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "blue", "args": [{"@id": "var:X"}]}, {"call": "matte", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "blue", "args": [{"@id": "var:X"}]}, {"call": "glossy", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(inspect('a'))",
+  ]),
+])
+
+conformance('a case without a rule leaves the question open', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}], "then": {"call": "inspect", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}], "then": {"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "open_case(inspect('a'), [blue('a'), never(green('a')), never(inspect('a'))])",
+  ]),
+])
+
+conformance('a denial excludes an alternative through a rule', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}], "then": {"call": "bright", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Fact", "then": {"call": "never", "args": [{"call": "bright", "args": ["a"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "blue", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "never", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}]}], "then": {"call": "certain", "args": [{"call": "never", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(blue('a'))",
+    "certain(never(green('a')))",
+  ]),
+])
+
+conformance('three alternatives and a denied one', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "or", "args": [{"call": "p", "args": ["a"]}, {"call": "q", "args": ["a"]}, {"call": "never", "args": [{"call": "r", "args": ["a"]}]}]}},',
+    '  {"@type": "Fact", "then": {"call": "r", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "s", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "q", "args": [{"@id": "var:X"}]}], "then": {"call": "s", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "s", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "s", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(s('a'))",
+  ]),
+])
+
+conformance('a contradiction rule excludes a case', [
+  spec('LS-SPEC.6.5, LS-SPEC.8.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Fact", "then": {"call": "wet", "args": ["a"]}},',
+    '  {"@type": "Contradiction", "and": [{"call": "blue", "args": [{"@id": "var:X"}]}, {"call": "wet", "args": [{"@id": "var:X"}]}]},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(green('a'))",
+  ]),
+])
+
+conformance('alternatives that are all denied halt the run', [
+  spec('LS-SPEC.6.5, LS-SPEC.8.5'),
+  args('--to eyemind program.jsonld'),
+  exit(65),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "never", "args": [{"call": "green", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "never", "args": [{"call": "blue", "args": ["a"]}]}},',
+    '  {"@type": "Fact", "then": {"call": "or", "args": [{"call": "green", "args": ["a"]}, {"call": "blue", "args": ["a"]}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    "// Halted: a contradiction() holds; the facts derived until then, ending with 'false'.",
+    "'false'",
+  ]),
+])
+
+conformance('an atom and its denial halt the run', [
+  spec('LS-SPEC.6.5, LS-SPEC.8.5'),
+  args('--to eyemind program.jsonld'),
+  exit(65),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "p", "args": ["a"]}},',
+    '  {"@type": "Fact", "then": {"call": "never", "args": [{"call": "p", "args": ["a"]}]}}',
+    ']}',
+  ]),
+  stdout([
+    "// Halted: a contradiction() holds; the facts derived until then, ending with 'false'.",
+    "'false'",
+  ]),
+])
+
+conformance('absence is not denial', [
+  spec('LS-SPEC.6.5, LS-SPEC.4.2'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}]}], "then": {"call": "unsure", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "unsure", "args": [{"@id": "var:X"}]}], "then": {"call": "unsure", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "never", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}]}], "then": {"call": "certain", "args": [{"call": "never", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "unsure('a')",
+  ]),
+])
+
+conformance('a denied premise gives an alternative', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}, {"call": "never", "args": [{"call": "old", "args": [{"@id": "var:X"}]}]}], "then": {"call": "new", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "old", "args": [{"@id": "var:X"}]}], "then": {"call": "sold", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "new", "args": [{"@id": "var:X"}]}], "then": {"call": "sold", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "sold", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "sold", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(sold('a'))",
+  ]),
+])
+
+conformance('what holds of a relation no case decides is certain', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "certain", "args": [{"call": "car", "args": [{"@id": "var:X"}]}]}], "then": {"call": "certain", "args": [{"call": "car", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "open_case", "args": [{"call": "car", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}], "then": {"call": "open_case", "args": [{"call": "car", "args": [{"@id": "var:X"}]}, {"@id": "var:C"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "certain(car('a'))",
+  ]),
+])
+
+conformance('conclusions leave out the relations that decide cases', [
+  spec('LS-SPEC.6.5, LS-SPEC.8.6'),
+  args('--to eyemind program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "vehicle", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    "vehicle('a')",
+  ]),
+])
+
+conformance('a query on an open relation is rejected', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Query", "and": [{"call": "green", "args": [{"@id": "var:X"}]}], "then": {"call": "green", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+  ]),
+])
+
+conformance('negation as absence of an open relation is rejected', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}, {"call": "not", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+  ]),
+])
+
+conformance('a backward rule cannot use an open relation', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "green", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
+  ]),
+])
+
+conformance('alternatives beside another head are rejected', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": [{"call": "or", "args": [{"call": "p", "args": [{"@id": "var:X"}]}, {"call": "q", "args": [{"@id": "var:X"}]}]}, {"call": "r", "args": [{"@id": "var:X"}]}]}',
+    ']}',
+  ]),
+  stdout([
+  ]),
+])
+
+conformance('a rule cannot conclude certainty', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}}',
+    ']}',
+  ]),
+  stdout([
+  ]),
+])
+
+conformance('certainty cannot feed an alternative it depends on', [
+  spec('LS-SPEC.6.5'),
+  args('--to eyemind program.jsonld'),
+  exit(1),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "car", "args": ["a"]}},',
+    '  {"@type": "Rule", "and": [{"call": "car", "args": [{"@id": "var:X"}]}], "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:X"}]}, {"call": "blue", "args": [{"@id": "var:X"}]}]}},',
+    '  {"@type": "Rule", "and": [{"call": "certain", "args": [{"call": "green", "args": [{"@id": "var:X"}]}]}], "then": {"call": "blue", "args": [{"@id": "var:X"}]}}',
+    ']}',
+  ]),
+  stdout([
   ]),
 ])

@@ -1,11 +1,17 @@
 ## Answers
 
-### unresolved(beetle, inspect)
+### certain inspect(?car)
 
-No.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### open inspect(?car)
 
-| vehicle | property |
+No answers.
+
+### open green(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | inspect |
+| beetle | blue(beetle), inspect(beetle), matte(beetle), never green(beetle) |

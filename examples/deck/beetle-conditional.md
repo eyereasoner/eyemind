@@ -1,6 +1,6 @@
 # Beetle and conditional choices
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional.jsonld) · [Pairs](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld) · [Covered cases](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/covered-cases.jsonld) · [Joint effects](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/joint-effects.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional) · [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-md)
 
 ## The question
 
@@ -19,11 +19,9 @@ as the premise of an implication.
 
 ## What we tell eyemind
 
-If green, the car is matte or glossy. Both finishes on a green car
-require a paint test. If blue, the car is metallic or pearl, and
-either finish on a blue car requires a coating test. Each test
-requires inspection. One joint condition lists the finish first
-because both orders express the same conjunction.
+Every vehicle is green or blue. The Beetle is a compact car, and its colour
+decides which finishes there are and which test it needs. Each test calls
+for an inspection.
 
 For the van, the two tests alternate. Read across either row or down
 either column and you will find both tests.
@@ -32,10 +30,6 @@ either column and you will find both tests.
 | --- | --- | --- |
 | Green | Paint test | Coating test |
 | Blue | Coating test | Paint test |
-
-We name inspection as the consequence to look for with
-`case_target('van', 'inspect')`. That tells the rules where to look.
-They still have to establish that each test leads there.
 
 A blue truck always needs inspection. A green truck can be matte or
 glossy. Matte calls for texture and thickness checks, glossy for shine
@@ -46,60 +40,143 @@ check alone suffices.
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "The Beetle needs a test determined by colour. The van needs a test determined by colour and finish together. The truck can require two checks together. All three vehicles need inspection. Run with shared/binary-cases.jsonld, shared/covered-cases.jsonld and shared/joint-effects.jsonld.",
+  "comment": ["Three vehicles need inspection, even when two checks must be combined within a single case.", "Rules conclude alternatives with or, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "green", "matte", "glossy"]}},
-    {"@type": "Fact", "then": {"call": "fork", "args": ["beetle", "blue", "metallic", "pearl"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "matte", "paint_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "glossy", "green", "paint_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "metallic", "coating_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "pearl", "coating_test"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "paint_test", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "coating_test", "inspect"]}},
-
-    {"@type": "Fact", "then": {"call": "either", "args": ["van", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "either", "args": ["van", "matte", "glossy"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "green", "matte", "paint_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "green", "glossy", "coating_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "blue", "matte", "coating_test"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["van", "blue", "glossy", "paint_test"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["van", "paint_test", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["van", "coating_test", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "case_target", "args": ["van", "inspect"]}},
-
-    {"@type": "Fact", "then": {"call": "either", "args": ["truck", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["truck", "blue", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "fork", "args": ["truck", "green", "matte", "glossy"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "green", "matte", "texture"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "matte", "green", "thickness"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "texture", "thickness", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "green", "glossy", "shine"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "glossy", "green", "adhesion"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["truck", "shine", "adhesion", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "case_target", "args": ["truck", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "kind", "args": ["beetle", "compact"]}},
+    {"@type": "Fact", "then": {"call": "kind", "args": ["van", "van"]}},
+    {"@type": "Fact", "then": {"call": "kind", "args": ["truck", "truck"]}},
 
     {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, {"@id": "var:Kind"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "van"]}],
+      "then": {"call": "or", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "The finishes of a compact car depend on its colour, and so does the test.",
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "metallic", "args": [{"@id": "var:Car"}]}, {"call": "pearl", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "metallic", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "coating_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "compact"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "pearl", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "coating_test", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "For a van the two tests alternate.",
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "van"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "van"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "coating_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "van"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "coating_test", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "van"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "paint_test", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "Each of these tests calls for an inspection.",
+      "@type": "Rule",
+      "and": [{"call": "paint_test", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "coating_test", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "A truck needs two checks at once, unless it is blue.",
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "texture", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "thickness", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "texture", "args": [{"@id": "var:Car"}]}, {"call": "thickness", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "shine", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "kind", "args": [{"@id": "var:Car"}, "truck"]}, {"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "adhesion", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "shine", "args": [{"@id": "var:Car"}]}, {"call": "adhesion", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves a question open?",
       "@type": "Query",
-      "and": [
-        {"call": "leads", "args": ["beetle", "green", "paint_test"]}
-      ],
-      "then": {"call": "leads", "args": ["beetle", "green", "paint_test"]}
+      "and": [{"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}]}],
+      "then": {"call": "certain", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}]}
     },
     {
       "@type": "Query",
-      "and": [
-        {"call": "leads", "args": ["beetle", "blue", "coating_test"]}
-      ],
-      "then": {"call": "leads", "args": ["beetle", "blue", "coating_test"]}
-    },
-    {
-      "@type": "Query",
-      "and": [
-        {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": [{"@id": "var:S"}, {"@id": "var:P"}]}
+      "and": [{"call": "open_case", "args": [{"call": "coating_test", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "coating_test", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
     }
   ]
 }
@@ -107,45 +184,36 @@ check alone suffices.
 
 ## What eyemind concludes
 
+The checked answer terms
+
 ```js
-leads('beetle', 'green', 'paint_test')
-leads('beetle', 'blue', 'coating_test')
-holds('truck', 'inspect')
-holds('beetle', 'inspect')
-holds('van', 'inspect')
+certain(inspect('beetle'))
+certain(inspect('van'))
+certain(inspect('truck'))
+open_case(coating_test('beetle'), [green('beetle'), inspect('beetle'), matte('beetle'), never(blue('beetle')), never(coating_test('beetle')), paint_test('beetle')])
+open_case(coating_test('van'), [green('van'), inspect('van'), matte('van'), never(blue('van')), never(coating_test('van')), never(glossy('van')), paint_test('van')])
 ```
 
 ## What the proof establishes
 
-The first two answers say what a colour would imply. Only inspection
-follows unconditionally. Reporting a specific test would go beyond
-the evidence.
+All three inspections are certain. Naming a specific test would go beyond
+the evidence. A green and matte car needs no coating test, whether it is the
+Beetle or the van. The truck has no coating test in any rule, so it does
+not appear there.
 
-For the van, green and matte together imply a paint test. A paint
-test implies inspection. So green and matte together imply inspection.
-Repeating that step for the other three cells gives a table with
-inspection in every cell. The same row argument now works for the van.
+For the truck, both checks of a pair follow from the same colour and finish.
+In every case with a green truck one complete pair is present.
 
-For the truck, texture and thickness follow under exactly the same
-conditions, green and matte. So their combined consequence, inspection,
-also follows under those conditions. Shine and adhesion do the same
-for green and glossy. That covers green, and blue is covered already.
-
-The verdict is **checked**. The three companion files supply the
-[shared rules](https://eyereasoner.github.io/eyemind/BOOK#81-either-way) used in the proof.
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-conditional.jsonld examples/shared/binary-cases.jsonld examples/shared/covered-cases.jsonld examples/shared/joint-effects.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-conditional.jsonld examples/shared/binary-cases.jsonld examples/shared/covered-cases.jsonld examples/shared/joint-effects.jsonld
+node bin/eyemind.js examples/beetle-conditional.jsonld
+node bin/eyemind.js --explain examples/beetle-conditional.jsonld
+node bin/eyemind.js --prove-and-check examples/beetle-conditional.jsonld
 ```
 
-Omit the last file. The Beetle still needs inspection, but the van and
-truck drop out of the answers. Put the file back and remove
-just the van’s link from the coating test to inspection. Now a green
-glossy van gives a concrete reason why we cannot guarantee inspection.
-
-For the truck, swap thickness and adhesion in the finish rules alone.
-Each finish still calls for two checks, but neither gives a complete
-pair. The truck’s inspection disappears.
+Swap thickness and adhesion between the two finishes of the truck. Each
+finish still calls for two checks, but neither gives a complete pair. Only
+the truck’s inspection is no longer certain.

@@ -1,29 +1,50 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion. Run with shared/binary-cases.jsonld.",
+  "comment": ["Three of the four combinations lead to an inspection, and the open case names the car that escapes.", "Rules conclude alternatives with or, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "matte", "glossy"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "matte", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "green", "glossy", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "matte", "inspect"]}},
-    {"@type": "Fact", "then": {"call": "joint", "args": ["beetle", "blue", "glossy", "inspect"]}},
+    {"@type": "Fact", "then": {"call": "car", "args": ["beetle"]}},
+
     {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "There is no rule for a blue and glossy car.",
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}, {"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "inspect", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves a question open?",
       "@type": "Query",
-      "and": [
-        {"call": "not", "args": [{"call": "holds", "args": ["beetle", "inspect"]}]},
-        {"call": "not", "args": [{"call": "holds", "args": ["beetle", {"call": "denied", "args": ["inspect"]}]}]}
-      ],
-      "then": {"call": "unresolved", "args": ["beetle", "inspect"]}
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
     },
     {
       "@type": "Query",
-      "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "and": [{"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "inspect", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
     }
   ]
 }

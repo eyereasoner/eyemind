@@ -6,7 +6,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "leads('beetle', 'green', 'paint_test')"
+        "@value": "certain(inspect('beetle'))"
       }
     ]
   },
@@ -17,7 +17,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "leads('beetle', 'blue', 'coating_test')"
+        "@value": "certain(inspect('van'))"
       }
     ]
   },
@@ -28,7 +28,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds('truck', 'inspect')"
+        "@value": "certain(inspect('truck'))"
       }
     ]
   },
@@ -39,7 +39,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds('beetle', 'inspect')"
+        "@value": "open_case(coating_test('beetle'), [green('beetle'), inspect('beetle'), matte('beetle'), never(blue('beetle')), never(coating_test('beetle')), paint_test('beetle')])"
       }
     ]
   },
@@ -50,7 +50,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds('van', 'inspect')"
+        "@value": "open_case(coating_test('van'), [green('van'), inspect('van'), matte('van'), never(blue('van')), never(coating_test('van')), never(glossy('van')), paint_test('van')])"
       }
     ]
   }

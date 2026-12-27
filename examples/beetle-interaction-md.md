@@ -1,35 +1,57 @@
 <!-- Two alternatives share green, so the car must be green or eligible for an
-     inspection.
-     Run with shared/binary-cases.md. -->
+     inspection. -->
 
 # Beetle and a shared alternative
 
-If the car is not green, what must the two rows agree on? Read the answer
-as an inclusive choice.
+If the car is not green, what must the two choices agree on? Read each of
+them as an inclusive choice.
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
-| beetle | green | striped |
+| Vehicle |
+| --- |
+| beetle |
 
-### joint
+## Rules
 
-| Vehicle | If | And | Then |
-| --- | --- | --- | --- |
-| beetle | blue | striped | inspect |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+### green(?car) or striped(?car)
+
+- car(?car)
+
+A blue car with stripes needs an inspection.
+
+### inspect(?car)
+
+- blue(?car)
+- striped(?car)
+
+A green car and an inspected one are both accounted for.
+
+### accounted_for(?car)
+
+- green(?car)
+
+### accounted_for(?car)
+
+- inspect(?car)
 
 ## Questions
 
-- either(beetle, green, inspect)
-- holds(?vehicle, ?property)
+- certain accounted_for(?car)
+- open green(?car)
+- open inspect(?car)
 
 ## Expectations
 
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, inspect)
-- [ ] holds(beetle, striped)
-- [x] either(beetle, green, inspect)
+- [x] certain accounted_for(beetle)
+- [ ] certain green(beetle)
+- [ ] certain inspect(beetle)
+- [ ] certain striped(beetle)

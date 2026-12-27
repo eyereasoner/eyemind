@@ -583,6 +583,7 @@ const INPUTS = {
 export function credentialRequest(program, config, inputs = [], file = '<program>') {
   check(program instanceof Program && program.sources.every(({ kind }) => ['fact', 'backward', 'query'].includes(kind)),
     'use only facts, backward rules and a query');
+  check(!program.hasCases, 'alternatives are not supported here: use neither or in conclusions, never, certain nor open_case');
   const kind = config?.['@type'];
   check(typeof kind === 'string' && Object.hasOwn(FIELDS, kind), `${file}: expected ${CREDENTIAL_STATEMENTS.slice(0, -1).join(', ')} or ${CREDENTIAL_STATEMENTS.at(-1)}`);
   for (const field of Object.keys(config)) {

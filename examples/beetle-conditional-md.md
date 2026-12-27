@@ -1,80 +1,163 @@
 <!-- Three vehicles need inspection, even when two checks must be combined
-     within a single case.
-     Run with shared/binary-cases.md shared/covered-cases.md shared/joint-effects.md. -->
+     within a single case. -->
 
 # Beetle and conditional choices
 
-The Beetle needs one test per colour. The van needs different tests in
-adjacent cells of its colour and finish table. The truck needs two checks
-together. Which vehicles must we inspect?
+The compact Beetle needs one test per colour. The van needs different tests
+in adjacent cells of its colour and finish table. The truck needs two
+checks together. Which vehicles must we inspect?
 
 ## Facts
 
-### either
+### kind
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
-| van | green | blue |
-| van | matte | glossy |
-| truck | green | blue |
-
-### fork
-
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | matte | glossy |
-| beetle | blue | metallic | pearl |
-| truck | green | matte | glossy |
-
-### joint
-
-| Vehicle | If | And | Then |
-| --- | --- | --- | --- |
-| beetle | green | matte | paint test |
-| beetle | glossy | green | paint test |
-| beetle | blue | metallic | coating test |
-| beetle | blue | pearl | coating test |
-| van | green | matte | paint test |
-| van | green | glossy | coating test |
-| van | blue | matte | coating test |
-| van | blue | glossy | paint test |
-| truck | green | matte | texture |
-| truck | matte | green | thickness |
-| truck | texture | thickness | inspect |
-| truck | green | glossy | shine |
-| truck | glossy | green | adhesion |
-| truck | shine | adhesion | inspect |
-
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | paint test | inspect |
-| beetle | coating test | inspect |
-| van | paint test | inspect |
-| van | coating test | inspect |
-| truck | blue | inspect |
-
-### caseTarget
-
-| Vehicle | Target |
+| Vehicle | Kind |
 | --- | --- |
-| van | inspect |
-| truck | inspect |
+| beetle | compact |
+| van | van |
+| truck | truck |
+
+## Rules
+
+One of the two holds, and nobody says which.
+
+### green(?vehicle) or blue(?vehicle)
+
+- kind(?vehicle, ?kind)
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, van)
+
+The finishes of a compact car depend on its colour, and so does the test.
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+
+### metallic(?vehicle) or pearl(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+- matte(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, compact)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+- metallic(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, compact)
+- blue(?vehicle)
+- pearl(?vehicle)
+
+For a van the two tests alternate.
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, van)
+- green(?vehicle)
+- matte(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, van)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### coating_test(?vehicle)
+
+- kind(?vehicle, van)
+- blue(?vehicle)
+- matte(?vehicle)
+
+### paint_test(?vehicle)
+
+- kind(?vehicle, van)
+- blue(?vehicle)
+- glossy(?vehicle)
+
+Each of these tests calls for an inspection.
+
+### inspect(?vehicle)
+
+- paint_test(?vehicle)
+
+### inspect(?vehicle)
+
+- coating_test(?vehicle)
+
+A truck needs two checks at once, unless it is blue.
+
+### inspect(?vehicle)
+
+- kind(?vehicle, truck)
+- blue(?vehicle)
+
+### matte(?vehicle) or glossy(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+
+### texture(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- matte(?vehicle)
+
+### thickness(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- matte(?vehicle)
+
+### inspect(?vehicle)
+
+- texture(?vehicle)
+- thickness(?vehicle)
+
+### shine(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### adhesion(?vehicle)
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- glossy(?vehicle)
+
+### inspect(?vehicle)
+
+- shine(?vehicle)
+- adhesion(?vehicle)
 
 ## Questions
 
-- leads(beetle, green, paint test)
-- leads(beetle, blue, coating test)
-- holds(?vehicle, ?property)
+- certain inspect(?vehicle)
+- open coating_test(?vehicle)
 
 ## Expectations
 
-- [x] holds(beetle, inspect)
-- [ ] holds(beetle, paint test)
-- [ ] holds(beetle, coating test)
-- [x] holds(van, inspect)
-- [x] holds(truck, inspect)
-- [ ] holds(truck, texture)
-- [ ] holds(van, coating test)
+- [x] certain inspect(beetle)
+- [x] certain inspect(van)
+- [x] certain inspect(truck)
+- [ ] certain paint_test(beetle)
+- [ ] certain coating_test(beetle)
+- [ ] certain texture(truck)
+- [ ] certain coating_test(van)

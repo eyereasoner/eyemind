@@ -1,17 +1,16 @@
 ## Answers
 
-### leads(beetle, green, paint test)
+### certain inspect(?vehicle)
 
-Yes.
+| vehicle |
+| --- |
+| beetle |
+| truck |
+| van |
 
-### leads(beetle, blue, coating test)
+### open coating\_test(?vehicle)
 
-Yes.
-
-### holds(?vehicle, ?property)
-
-| vehicle | property |
+| vehicle | open case |
 | --- | --- |
-| beetle | inspect |
-| truck | inspect |
-| van | inspect |
+| beetle | green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle) |
+| van | green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van) |

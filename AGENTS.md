@@ -19,7 +19,7 @@ to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS,
 with links as IRIs, `#name` links as blank nodes of one file, `some ?x` for existential
-rules, exact integers, decimals and mathematical functions.
+rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -39,6 +39,7 @@ instead.
   - `program.js`: clause validation, indexing and stratification, and the
     guards and restraint order of restricted rules. `chains.js`: chain
     stratification for programs whose negations lie on a dependency cycle.
+    `cases.js`: `or` and `never` in conclusions, `certain` and `open_case`, translated to ordinary clauses (LS-SPEC Section 6.5), also for Logic Markdown.
     `templates.js`: potential derived clauses, scopes and generator links.
     `builtins.js`, `arith.js`, `xml.js`: primitives, arithmetic, and XML content validation and documents;
     `float-math.js`: the elementary functions of floats, rounded once from 200-bit fixed point, the same on every host;
@@ -184,13 +185,9 @@ instead.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
   their description and halt code. An entry can list its
   source files in order; one that lists none is the Logic Script file
-  `NAME.jsonld`, a JSON-LD document of type `Program`. Companion programs
-  in `examples/shared/` can be reused by several entries. The Beetle cases
-  in Logic Script load `shared/binary-cases.jsonld` after their own program.
-  The covered and conditional examples add `shared/covered-cases.jsonld`.
-  The conditional example also uses `shared/joint-effects.jsonld` for the van and truck.
-  The twelve Beetle N3 programs use the corresponding companions in
-  `shared/` with the `.n3` extension, and the twelve in Logic Markdown those with `.md`.
+  `NAME.jsonld`, a JSON-LD document of type `Program`. The Beetle
+  examples state their choices with `or` and `never` in Logic Script and Logic Markdown, with
+  the same rules in both, as `test/cases.test.js` checks.
   RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
@@ -204,7 +201,7 @@ instead.
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
   use the input format’s default (`.jsonld` for a Logic Script input file, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
-  report); proofs and check reports are `.jsonld` for every example. Every file except a shared companion is named after the example, and the
+  report); proofs and check reports are `.jsonld` for every example. Every file is named after the example, and the
   name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,

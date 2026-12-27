@@ -1,6 +1,6 @@
 # Beetle and two finishes
 
-[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation.jsonld) · [Shared rules](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation)
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation.jsonld) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation.jsonld) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation) · [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation-md)
 
 ## The question
 
@@ -9,42 +9,70 @@ What can we say about the finish if green means matte and blue means glossy?
 ## Historical background
 
 J. A. Robinson described machine deduction by resolution in 1965.
-The example uses the ground rule in [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/) twice, passing from a pair
-of colours to a pair of finishes.
+The survey [Automated Reasoning](https://plato.stanford.edu/entries/reasoning-automated/) explains his rule. Here two implications turn a pair of
+colours into a pair of finishes.
 
 ## What we tell eyemind
 
-Read each implication as a pair. Green implies matte means either
-green is excluded or the finish is matte. Resolve this against green
-or blue to obtain matte or blue. The other implication replaces blue
-with glossy.
-
-The program below supplies the facts and questions. The second file
-contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK#81-either-way).
+Green implies matte and blue implies glossy. Neither finish is certain, but
+one of them must hold. To ask about the two together, give what they have
+in common a name. A matte car is varnished and so is a glossy one.
 
 ```json
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Program",
-  "comment": "A colour choice implies a new choice between two finishes without settling either one. Run with shared/binary-cases.jsonld.",
+  "comment": ["A colour choice implies a new choice between two finishes without settling either one.", "Rules conclude alternatives with or, and certain asks what holds in every case."],
 
   "statements": [
-    {"@type": "Fact", "then": {"call": "either", "args": ["beetle", "green", "blue"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "green", "matte"]}},
-    {"@type": "Fact", "then": {"call": "leads", "args": ["beetle", "blue", "glossy"]}},
+    {"@type": "Fact", "then": {"call": "car", "args": ["beetle"]}},
+
     {
+      "comment": "One of the two holds, and nobody says which.",
+      "@type": "Rule",
+      "and": [{"call": "car", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "or", "args": [{"call": "green", "args": [{"@id": "var:Car"}]}, {"call": "blue", "args": [{"@id": "var:Car"}]}]}
+    },
+
+    {
+      "comment": "Each colour comes with its own finish.",
+      "@type": "Rule",
+      "and": [{"call": "green", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "matte", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "blue", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "glossy", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "Either finish makes the car varnished.",
+      "@type": "Rule",
+      "and": [{"call": "matte", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "varnished", "args": [{"@id": "var:Car"}]}
+    },
+    {
+      "@type": "Rule",
+      "and": [{"call": "glossy", "args": [{"@id": "var:Car"}]}],
+      "then": {"call": "varnished", "args": [{"@id": "var:Car"}]}
+    },
+
+    {
+      "comment": "What holds in every case, and which case leaves a question open?",
       "@type": "Query",
-      "and": [
-        {"call": "either", "args": ["beetle", "matte", "glossy"]}
-      ],
-      "then": {"call": "either", "args": ["beetle", "matte", "glossy"]}
+      "and": [{"call": "certain", "args": [{"@id": "var:What"}]}],
+      "then": {"call": "certain", "args": [{"@id": "var:What"}]}
     },
     {
       "@type": "Query",
-      "and": [
-        {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
-      ],
-      "then": {"call": "holds", "args": ["beetle", {"@id": "var:P"}]}
+      "and": [{"call": "open_case", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "matte", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
+    },
+    {
+      "@type": "Query",
+      "and": [{"call": "open_case", "args": [{"call": "glossy", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}],
+      "then": {"call": "open_case", "args": [{"call": "glossy", "args": [{"@id": "var:Car"}]}, {"@id": "var:Case"}]}
     }
   ]
 }
@@ -55,22 +83,27 @@ contains the [shared rules for pairs](https://eyereasoner.github.io/eyemind/BOOK
 The checked answer terms
 
 ```js
-either('beetle', 'matte', 'glossy')
+certain(varnished('beetle'))
+certain(car('beetle'))
+open_case(matte('beetle'), [blue('beetle'), glossy('beetle'), never(green('beetle')), never(matte('beetle')), varnished('beetle')])
+open_case(glossy('beetle'), [green('beetle'), matte('beetle'), never(blue('beetle')), never(glossy('beetle')), varnished('beetle')])
 ```
 
 ## What the proof establishes
 
-The pair is established. The second query asks for individual properties
-and has no answers. Either finish could occur alone, and the rules
-allow both.
+The car is certainly varnished. Each finish alone is open, and for each the
+answer describes a car without it. The matte one is green and the glossy one
+is blue.
 
-The verdict is **checked** for the questions under these rules.
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-propagation.jsonld examples/shared/binary-cases.jsonld
-node bin/eyemind.js --prove-and-check examples/beetle-propagation.jsonld examples/shared/binary-cases.jsonld
+node bin/eyemind.js examples/beetle-propagation.jsonld
+node bin/eyemind.js --explain examples/beetle-propagation.jsonld
+node bin/eyemind.js --prove-and-check examples/beetle-propagation.jsonld
 ```
 
-Change glossy to matte in the implication. The individual finish matte now follows.
+Add a rule that makes a blue car matte as well. The matte finish is now
+certain.

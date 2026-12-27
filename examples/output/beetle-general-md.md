@@ -1,8 +1,19 @@
 ## Answers
 
-### holds(?vehicle, ?property)
+### certain beautiful(?car)
 
-| vehicle | property |
+| car |
+| --- |
+| beetle |
+
+### certain visible(?car)
+
+| car |
+| --- |
+| beetle |
+
+### open nice(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | beautiful |
-| beetle | visible |
+| beetle | beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle) |

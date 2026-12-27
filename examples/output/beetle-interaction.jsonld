@@ -6,7 +6,40 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "either('beetle', 'green', 'inspect')"
+        "@value": "certain(accounted_for('beetle'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "certain(car('beetle'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "open_case(green('beetle'), [accounted_for('beetle'), blue('beetle'), inspect('beetle'), never(green('beetle')), striped('beetle')])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "open_case(inspect('beetle'), [accounted_for('beetle'), green('beetle'), never(blue('beetle')), never(inspect('beetle'))])"
       }
     ]
   }

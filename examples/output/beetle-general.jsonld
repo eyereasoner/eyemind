@@ -6,7 +6,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds('beetle', 'beautiful')"
+        "@value": "certain(beautiful('beetle'))"
       }
     ]
   },
@@ -17,7 +17,29 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds('beetle', 'visible')"
+        "@value": "certain(visible('beetle'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "certain(car('beetle'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "open_case(nice('beetle'), [beautiful('beetle'), blue('beetle'), never(green('beetle')), never(nice('beetle')), visible('beetle')])"
       }
     ]
   }

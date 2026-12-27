@@ -1,50 +1,56 @@
 <!-- An explicit exclusion eliminates blue and then pretty, leaving green and
-     nice.
-     Run with shared/binary-cases.md. -->
+     nice. -->
 
 # Beetle and explicit exclusions
 
-The last table explicitly rules out beauty. Which other properties does
-that rule out, and which does it establish?
+This car is never beautiful. Which other properties does that rule out, and
+which does it establish?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### fork
+## Rules
 
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | nice | pretty |
+One of the two holds, and nobody says which.
 
-### leads
+### green(?car) or blue(?car)
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | blue | beautiful |
-| beetle | pretty | beautiful |
+- car(?car)
 
-### denied
+### nice(?car) or pretty(?car)
 
-| Vehicle | Ruled out |
-| --- | --- |
-| beetle | beautiful |
+- green(?car)
+
+Two properties would make the car beautiful, and it is not.
+
+### beautiful(?car)
+
+- blue(?car)
+
+### beautiful(?car)
+
+- pretty(?car)
+
+### never beautiful(beetle)
 
 ## Questions
 
-- holds(?vehicle, ?property)
-- denied(?vehicle, ?property)
+- certain green(?car)
+- certain nice(?car)
+- certain never blue(?car)
+- certain never pretty(?car)
 
 ## Expectations
 
-- [x] holds(beetle, green)
-- [x] holds(beetle, nice)
-- [ ] holds(beetle, beautiful)
-- [ ] holds(beetle, pretty)
-- [ ] holds(beetle, blue)
-- [x] denied(beetle, blue)
-- [x] denied(beetle, pretty)
+- [x] certain green(beetle)
+- [x] certain nice(beetle)
+- [x] certain never blue(beetle)
+- [x] certain never pretty(beetle)
+- [ ] certain beautiful(beetle)
+- [ ] certain pretty(beetle)
+- [ ] certain blue(beetle)

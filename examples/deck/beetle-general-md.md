@@ -2,7 +2,7 @@
 
 *Both colours guarantee beauty and visibility through different chains of properties.*
 
-[beetle-general-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general-n3)
+[beetle-general-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
 
 ## The question
 
@@ -17,14 +17,13 @@ even have different lengths.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-This page needs only tables and a question. Green reaches beauty
-through nice, and blue reaches it directly.
+One rule says that every car is green or blue. Green implies nice, which
+implies beautiful. Blue implies beautiful directly, and both colours imply
+visible. The question `certain` asks what holds whichever colour it is.
 
 ```markdown
 <!-- Both colours guarantee beauty and visibility through different chains of
-     properties.
-     Run with shared/binary-cases.md. -->
+     properties. -->
 
 # Beetle and two guarantees
 
@@ -33,58 +32,94 @@ an extra step?
 
 ## Facts
 
-### either
+### car
 
-| Vehicle | First alternative | Second alternative |
-| --- | --- | --- |
-| beetle | green | blue |
+| Vehicle |
+| --- |
+| beetle |
 
-### leads
+## Rules
 
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | green | nice |
-| beetle | nice | beautiful |
-| beetle | blue | beautiful |
-| beetle | green | visible |
-| beetle | blue | visible |
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
+
+- car(?car)
+
+Green reaches beauty through nice, and blue reaches it directly.
+
+### nice(?car)
+
+- green(?car)
+
+### beautiful(?car)
+
+- nice(?car)
+
+### beautiful(?car)
+
+- blue(?car)
+
+### visible(?car)
+
+- green(?car)
+
+### visible(?car)
+
+- blue(?car)
 
 ## Questions
 
-- holds(?vehicle, ?property)
+- certain beautiful(?car)
+- certain visible(?car)
+- open nice(?car)
 
 ## Expectations
 
-- [x] holds(beetle, beautiful)
-- [x] holds(beetle, visible)
-- [ ] holds(beetle, nice)
-- [ ] holds(beetle, green)
-- [ ] holds(beetle, blue)
+- [x] certain beautiful(beetle)
+- [x] certain visible(beetle)
+- [ ] certain nice(beetle)
+- [ ] certain green(beetle)
+- [ ] certain blue(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### holds(?vehicle, ?property)
+### certain beautiful(?car)
 
-| vehicle | property |
+| car |
+| --- |
+| beetle |
+
+### certain visible(?car)
+
+| car |
+| --- |
+| beetle |
+
+### open nice(?car)
+
+| car | open case |
 | --- | --- |
-| beetle | beautiful |
-| beetle | visible |
+| beetle | beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle) |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. Beauty and visibility hold for either colour.
-Nice holds only if the car is green, so it stays out of the answer.
+Both routes end at beautiful, and both colours lead to visible. Nice needs
+green, so it stays open, and the last answer shows why. A blue car is
+beautiful and visible without being nice.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle-general-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle-general-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle-general-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle-general-md.md
+node bin/eyemind.js --explain examples/beetle-general-md.md
+node bin/eyemind.js --prove-and-check examples/beetle-general-md.md
 ```
 
-Remove the row that leads from nice to beautiful. Visibility survives,
-and the expectation for beauty fails.
+Remove the rule from nice to beautiful. Visibility is still certain, and
+beauty no longer is.

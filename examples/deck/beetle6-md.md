@@ -2,7 +2,7 @@
 
 *Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice.*
 
-[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-n3)
+[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
 ## The question
 
@@ -20,21 +20,19 @@ consequences before the program eliminates either alternative.
 
 ## What we tell eyemind
 
-The shared document [binary-cases.md](https://github.com/eyereasoner/eyemind/blob/main/examples/shared/binary-cases.md) holds the general rules.
-Here one rule says that every car is green or blue and another
-that no car is beautiful. The relation `denied` records what is ruled out.
-A missing row would not be enough to rule anything out.
+A heading with `never` says that something is false. No car is beautiful, so
+whatever would make it beautiful is false as well. A missing fact would not
+be enough to rule anything out.
 
 ```markdown
-<!-- Ruling out beautiful cars eliminates blue and pretty in succession, so the
-     beetle must be green and nice.
-     See https://en.wikipedia.org/wiki/Disjunctive_syllogism
-     Run with shared/binary-cases.md. -->
+<!-- Ruling out beautiful cars eliminates blue and pretty in succession, so
+     the beetle must be green and nice.
+     See https://en.wikipedia.org/wiki/Disjunctive_syllogism -->
 
 # Beetle with impossible alternatives
 
-A car cannot be beautiful here. Can we use that information twice, first
-to settle the colour and then to settle a property of that colour?
+A car is never beautiful here. Can we use that information twice, first to
+settle the colour and then to settle a property of that colour?
 
 ## Facts
 
@@ -44,70 +42,83 @@ to settle the colour and then to settle a property of that colour?
 | --- |
 | beetle |
 
-### fork
-
-| Vehicle | If | First alternative | Second alternative |
-| --- | --- | --- | --- |
-| beetle | green | nice | pretty |
-
-### leads
-
-| Vehicle | If | Then |
-| --- | --- | --- |
-| beetle | blue | beautiful |
-| beetle | pretty | beautiful |
-
 ## Rules
 
-### either(?car, green, blue)
+One of the two holds, and nobody says which.
+
+### green(?car) or blue(?car)
 
 - car(?car)
 
-### denied(?car, beautiful)
+### nice(?car) or pretty(?car)
+
+- green(?car)
+
+Two properties would make a car beautiful, and no car is.
+
+### beautiful(?car)
+
+- blue(?car)
+
+### beautiful(?car)
+
+- pretty(?car)
+
+### never beautiful(?car)
 
 - car(?car)
 
 ## Questions
 
-- holds(beetle, nice)
-- holds(?vehicle, ?property)
+- certain nice(?car)
+- certain green(?car)
+- certain never pretty(?car)
 
 ## Expectations
 
-- [x] holds(beetle, nice)
-- [x] holds(beetle, green)
-- [ ] holds(beetle, blue)
-- [ ] holds(beetle, pretty)
+- [x] certain nice(beetle)
+- [x] certain green(beetle)
+- [x] certain never pretty(beetle)
+- [ ] certain blue(beetle)
+- [ ] certain pretty(beetle)
 ```
 
 ## What eyemind concludes
 
 ```text
-### holds(beetle, nice)
+### certain nice(?car)
 
-Yes.
+| car |
+| --- |
+| beetle |
 
-### holds(?vehicle, ?property)
+### certain green(?car)
 
-| vehicle | property |
-| --- | --- |
-| beetle | green |
-| beetle | nice |
+| car |
+| --- |
+| beetle |
+
+### certain never pretty(?car)
+
+| car |
+| --- |
+| beetle |
 ```
 
 ## What the proof establishes
 
-The verdict is **checked**. Denying beauty rules out blue, so the Beetle
-is green. Green opens the choice between nice and pretty, and the same
-denial rules out pretty. Nice remains.
+Denying beauty rules out blue, so the Beetle is green. Green opens the choice
+between nice and pretty, and the same denial rules out pretty. Nice remains.
+
+The verdict is **checked**.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/beetle6-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --explain examples/beetle6-md.md examples/shared/binary-cases.md
-node bin/eyemind.js --prove-and-check examples/beetle6-md.md examples/shared/binary-cases.md
+node bin/eyemind.js examples/beetle6-md.md
+node bin/eyemind.js --explain examples/beetle6-md.md
+node bin/eyemind.js --prove-and-check examples/beetle6-md.md
 ```
 
-Remove the rule for `denied`. Neither elimination can start, and the
+Remove the rule with `never`. Neither elimination can start, and the
 expectations for nice and green fail.

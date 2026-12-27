@@ -6,7 +6,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(2, 'inspect')"
+        "@value": "certain(inspect(2))"
       }
     ]
   },
@@ -17,117 +17,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(10, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer100",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(100, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer101",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(101, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer102",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(102, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer103",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(103, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer104",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(104, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer105",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(105, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer106",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(106, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer107",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(107, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer108",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(108, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer109",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(109, 'inspect')"
+        "@value": "certain(inspect(10))"
       }
     ]
   },
@@ -138,117 +28,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(11, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer110",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(110, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer111",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(111, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer112",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(112, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer113",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(113, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer114",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(114, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer115",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(115, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer116",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(116, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer117",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(117, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer118",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(118, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer119",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(119, 'inspect')"
+        "@value": "certain(inspect(11))"
       }
     ]
   },
@@ -259,117 +39,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(12, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer120",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(120, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer121",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(121, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer122",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(122, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer123",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(123, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer124",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(124, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer125",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(125, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer126",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(126, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer127",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(127, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer128",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(128, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer129",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(129, 'inspect')"
+        "@value": "certain(inspect(12))"
       }
     ]
   },
@@ -380,117 +50,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(13, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer130",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(130, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer131",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(131, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer132",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(132, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer133",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(133, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer134",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(134, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer135",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(135, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer136",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(136, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer137",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(137, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer138",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(138, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer139",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(139, 'inspect')"
+        "@value": "certain(inspect(13))"
       }
     ]
   },
@@ -501,117 +61,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(14, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer140",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(140, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer141",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(141, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer142",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(142, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer143",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(143, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer144",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(144, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer145",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(145, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer146",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(146, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer147",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(147, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer148",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(148, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer149",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(149, 'inspect')"
+        "@value": "certain(inspect(14))"
       }
     ]
   },
@@ -622,117 +72,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(15, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer150",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(150, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer151",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(151, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer152",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(152, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer153",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(153, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer154",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(154, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer155",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(155, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer156",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(156, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer157",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(157, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer158",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(158, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer159",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(159, 'inspect')"
+        "@value": "certain(inspect(15))"
       }
     ]
   },
@@ -743,117 +83,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(16, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer160",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(160, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer161",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(161, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer162",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(162, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer163",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(163, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer164",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(164, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer165",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(165, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer166",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(166, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer167",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(167, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer168",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(168, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer169",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(169, 'inspect')"
+        "@value": "certain(inspect(16))"
       }
     ]
   },
@@ -864,117 +94,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(17, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer170",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(170, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer171",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(171, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer172",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(172, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer173",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(173, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer174",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(174, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer175",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(175, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer176",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(176, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer177",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(177, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer178",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(178, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer179",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(179, 'inspect')"
+        "@value": "certain(inspect(17))"
       }
     ]
   },
@@ -985,117 +105,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(18, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer180",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(180, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer181",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(181, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer182",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(182, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer183",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(183, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer184",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(184, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer185",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(185, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer186",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(186, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer187",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(187, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer188",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(188, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer189",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(189, 'inspect')"
+        "@value": "certain(inspect(18))"
       }
     ]
   },
@@ -1106,117 +116,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(19, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer190",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(190, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer191",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(191, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer192",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(192, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer193",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(193, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer194",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(194, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer195",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(195, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer196",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(196, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer197",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(197, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer198",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(198, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer199",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(199, 'inspect')"
+        "@value": "certain(inspect(19))"
       }
     ]
   },
@@ -1227,7 +127,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(1, 'inspect')"
+        "@value": "certain(inspect(1))"
       }
     ]
   },
@@ -1238,117 +138,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(20, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer200",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(200, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer201",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(201, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer202",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(202, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer203",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(203, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer204",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(204, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer205",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(205, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer206",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(206, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer207",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(207, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer208",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(208, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer209",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(209, 'inspect')"
+        "@value": "certain(inspect(20))"
       }
     ]
   },
@@ -1359,117 +149,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(21, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer210",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(210, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer211",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(211, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer212",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(212, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer213",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(213, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer214",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(214, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer215",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(215, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer216",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(216, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer217",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(217, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer218",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(218, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer219",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(219, 'inspect')"
+        "@value": "certain(inspect(21))"
       }
     ]
   },
@@ -1480,117 +160,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(22, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer220",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(220, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer221",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(221, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer222",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(222, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer223",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(223, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer224",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(224, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer225",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(225, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer226",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(226, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer227",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(227, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer228",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(228, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer229",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(229, 'inspect')"
+        "@value": "certain(inspect(22))"
       }
     ]
   },
@@ -1601,117 +171,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(23, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer230",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(230, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer231",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(231, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer232",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(232, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer233",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(233, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer234",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(234, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer235",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(235, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer236",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(236, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer237",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(237, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer238",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(238, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer239",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(239, 'inspect')"
+        "@value": "certain(inspect(23))"
       }
     ]
   },
@@ -1722,117 +182,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(24, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer240",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(240, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer241",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(241, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer242",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(242, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer243",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(243, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer244",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(244, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer245",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(245, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer246",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(246, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer247",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(247, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer248",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(248, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer249",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(249, 'inspect')"
+        "@value": "certain(inspect(24))"
       }
     ]
   },
@@ -1843,84 +193,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(25, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer250",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(250, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer251",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(251, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer252",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(252, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer253",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(253, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer254",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(254, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer255",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(255, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer256",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(256, 'inspect')"
+        "@value": "certain(inspect(25))"
       }
     ]
   },
@@ -1931,7 +204,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(26, 'inspect')"
+        "@value": "certain(inspect(26))"
       }
     ]
   },
@@ -1942,7 +215,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(27, 'inspect')"
+        "@value": "certain(inspect(27))"
       }
     ]
   },
@@ -1953,7 +226,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(28, 'inspect')"
+        "@value": "certain(inspect(28))"
       }
     ]
   },
@@ -1964,7 +237,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(29, 'inspect')"
+        "@value": "certain(inspect(29))"
       }
     ]
   },
@@ -1975,7 +248,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(3, 'inspect')"
+        "@value": "certain(inspect(3))"
       }
     ]
   },
@@ -1986,7 +259,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(30, 'inspect')"
+        "@value": "certain(inspect(30))"
       }
     ]
   },
@@ -1997,7 +270,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(31, 'inspect')"
+        "@value": "certain(inspect(31))"
       }
     ]
   },
@@ -2008,7 +281,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(32, 'inspect')"
+        "@value": "certain(inspect(32))"
       }
     ]
   },
@@ -2019,7 +292,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(33, 'inspect')"
+        "@value": "certain(inspect(33))"
       }
     ]
   },
@@ -2030,7 +303,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(34, 'inspect')"
+        "@value": "certain(inspect(34))"
       }
     ]
   },
@@ -2041,7 +314,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(35, 'inspect')"
+        "@value": "certain(inspect(35))"
       }
     ]
   },
@@ -2052,7 +325,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(36, 'inspect')"
+        "@value": "certain(inspect(36))"
       }
     ]
   },
@@ -2063,7 +336,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(37, 'inspect')"
+        "@value": "certain(inspect(37))"
       }
     ]
   },
@@ -2074,7 +347,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(38, 'inspect')"
+        "@value": "certain(inspect(38))"
       }
     ]
   },
@@ -2085,7 +358,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(39, 'inspect')"
+        "@value": "certain(inspect(39))"
       }
     ]
   },
@@ -2096,7 +369,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(4, 'inspect')"
+        "@value": "certain(inspect(4))"
       }
     ]
   },
@@ -2107,7 +380,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(40, 'inspect')"
+        "@value": "certain(inspect(40))"
       }
     ]
   },
@@ -2118,7 +391,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(41, 'inspect')"
+        "@value": "certain(inspect(41))"
       }
     ]
   },
@@ -2129,7 +402,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(42, 'inspect')"
+        "@value": "certain(inspect(42))"
       }
     ]
   },
@@ -2140,7 +413,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(43, 'inspect')"
+        "@value": "certain(inspect(43))"
       }
     ]
   },
@@ -2151,7 +424,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(44, 'inspect')"
+        "@value": "certain(inspect(44))"
       }
     ]
   },
@@ -2162,7 +435,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(45, 'inspect')"
+        "@value": "certain(inspect(45))"
       }
     ]
   },
@@ -2173,7 +446,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(46, 'inspect')"
+        "@value": "certain(inspect(46))"
       }
     ]
   },
@@ -2184,7 +457,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(47, 'inspect')"
+        "@value": "certain(inspect(47))"
       }
     ]
   },
@@ -2195,7 +468,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(48, 'inspect')"
+        "@value": "certain(inspect(48))"
       }
     ]
   },
@@ -2206,7 +479,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(49, 'inspect')"
+        "@value": "certain(inspect(49))"
       }
     ]
   },
@@ -2217,7 +490,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(5, 'inspect')"
+        "@value": "certain(inspect(5))"
       }
     ]
   },
@@ -2228,7 +501,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(50, 'inspect')"
+        "@value": "certain(inspect(50))"
       }
     ]
   },
@@ -2239,7 +512,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(51, 'inspect')"
+        "@value": "certain(inspect(51))"
       }
     ]
   },
@@ -2250,7 +523,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(52, 'inspect')"
+        "@value": "certain(inspect(52))"
       }
     ]
   },
@@ -2261,7 +534,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(53, 'inspect')"
+        "@value": "certain(inspect(53))"
       }
     ]
   },
@@ -2272,7 +545,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(54, 'inspect')"
+        "@value": "certain(inspect(54))"
       }
     ]
   },
@@ -2283,7 +556,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(55, 'inspect')"
+        "@value": "certain(inspect(55))"
       }
     ]
   },
@@ -2294,7 +567,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(56, 'inspect')"
+        "@value": "certain(inspect(56))"
       }
     ]
   },
@@ -2305,7 +578,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(57, 'inspect')"
+        "@value": "certain(inspect(57))"
       }
     ]
   },
@@ -2316,7 +589,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(58, 'inspect')"
+        "@value": "certain(inspect(58))"
       }
     ]
   },
@@ -2327,7 +600,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(59, 'inspect')"
+        "@value": "certain(inspect(59))"
       }
     ]
   },
@@ -2338,7 +611,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(6, 'inspect')"
+        "@value": "certain(inspect(6))"
       }
     ]
   },
@@ -2349,7 +622,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(60, 'inspect')"
+        "@value": "certain(inspect(60))"
       }
     ]
   },
@@ -2360,7 +633,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(61, 'inspect')"
+        "@value": "certain(inspect(61))"
       }
     ]
   },
@@ -2371,7 +644,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(62, 'inspect')"
+        "@value": "certain(inspect(62))"
       }
     ]
   },
@@ -2382,7 +655,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(63, 'inspect')"
+        "@value": "certain(inspect(63))"
       }
     ]
   },
@@ -2393,62 +666,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(64, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer65",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(65, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer66",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(66, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer67",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(67, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer68",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(68, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer69",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(69, 'inspect')"
+        "@value": "certain(inspect(64))"
       }
     ]
   },
@@ -2459,117 +677,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(7, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer70",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(70, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer71",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(71, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer72",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(72, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer73",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(73, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer74",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(74, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer75",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(75, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer76",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(76, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer77",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(77, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer78",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(78, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer79",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(79, 'inspect')"
+        "@value": "certain(inspect(7))"
       }
     ]
   },
@@ -2580,117 +688,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(8, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer80",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(80, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer81",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(81, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer82",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(82, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer83",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(83, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer84",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(84, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer85",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(85, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer86",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(86, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer87",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(87, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer88",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(88, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer89",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(89, 'inspect')"
+        "@value": "certain(inspect(8))"
       }
     ]
   },
@@ -2701,117 +699,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "holds(9, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer90",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(90, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer91",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(91, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer92",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(92, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer93",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(93, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer94",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(94, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer95",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(95, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer96",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(96, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer97",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(97, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer98",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(98, 'inspect')"
-      }
-    ]
-  },
-  {
-    "@id": "_:answer99",
-    "@type": [
-      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
-    ],
-    "https://eyereasoner.github.io/eyemind/logic-script#term": [
-      {
-        "@value": "holds(99, 'inspect')"
+        "@value": "certain(inspect(9))"
       }
     ]
   }
