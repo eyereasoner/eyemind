@@ -240,10 +240,10 @@ function resolveNode(node, env) {
   return root;
 }
 
-// The source clauses a set of proof nodes rests on.
-export function clausesUsed(nodes, used = new Set()) {
+// The source clauses a set of proof nodes rests on. Answers of one search share
+// nodes, which a caller that passes the same seen set visits once.
+export function clausesUsed(nodes, used = new Set(), seen = new Set()) {
   const pending = [...nodes];
-  const seen = new Set();
   while (pending.length) {
     const node = pending.pop();
     if (seen.has(node)) continue;
@@ -610,6 +610,7 @@ export class Solver {
       const items = [];
       const scoped = [];
       const uses = recording ? new Set() : null;
+      const seen = recording ? new Set() : null;
       const mark = env.mark();
       const base = this.base;
       // A collection gathers from complete tables only.
@@ -624,7 +625,7 @@ export class Solver {
               if (names.has(name)) scoped.push(names.get(name));
             }
           }
-          if (recording) clausesUsed(nodes, uses);
+          if (recording) clausesUsed(nodes, uses, seen);
         }
       } finally {
         this.base = base;
