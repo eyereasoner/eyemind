@@ -2,7 +2,7 @@
 
 ```text
 Title:      Prolog Input with Set Semantics
-Version:    eyemind 1.2.8
+Version:    eyemind 1.2.9
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
