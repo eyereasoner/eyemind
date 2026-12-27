@@ -10,6 +10,6 @@
 
 | bus | reason | arrival | deadline |
 | --- | --- | --- | --- |
-| Express | "I reach the stop after the bus leaves" | 1736 | 1735 |
-| Local | "I reach the stop after the bus leaves" | 1736 | 1728 |
-| Riverside | "I reach school after it closes" | 1803 | 1800 |
+| Express | I reach the stop after the bus leaves | 1736 | 1735 |
+| Local | I reach the stop after the bus leaves | 1736 | 1728 |
+| Riverside | I reach school after it closes | 1803 | 1800 |

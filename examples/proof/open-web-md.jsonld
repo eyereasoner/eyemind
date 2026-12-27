@@ -1,0 +1,438 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://daringfireball.net/projects/markdown/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://web.resource.org/rss/1.0/spec'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://www.w3.org/RDF/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://creativecommons.org/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://spec.commonmark.org/0.31.2/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://www.w3.org/TR/json-ld11/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://github.github.com/gfm/'))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'))"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://daringfireball.net/projects/markdown/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://daringfireball.net/projects/markdown/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        },
+        {
+          "variable": "V0",
+          "value": "iri('https://daringfireball.net/projects/markdown/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://spec.commonmark.org/0.31.2/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:contributed', iri('http://www.aaronsw.com/'), iri('https://daringfireball.net/projects/markdown/'), iri('https://spec.commonmark.org/0.31.2/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://web.resource.org/rss/1.0/spec'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://web.resource.org/rss/1.0/spec')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://web.resource.org/rss/1.0/spec'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://web.resource.org/rss/1.0/spec'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        },
+        {
+          "variable": "V0",
+          "value": "iri('https://web.resource.org/rss/1.0/spec')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://web.resource.org/rss/1.0/spec')"
+        }
+      ],
+      "uses": [
+        "struct('$md:contributed', iri('http://www.aaronsw.com/'), iri('https://web.resource.org/rss/1.0/spec'), iri('https://web.resource.org/rss/1.0/spec'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://www.w3.org/RDF/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://www.w3.org/RDF/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        },
+        {
+          "variable": "V0",
+          "value": "iri('https://www.w3.org/RDF/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://www.w3.org/2001/sw/RDFCore/members.html')"
+        }
+      ],
+      "uses": [
+        "struct('$md:contributed', iri('http://www.aaronsw.com/'), iri('https://www.w3.org/RDF/'), iri('https://www.w3.org/2001/sw/RDFCore/members.html'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://creativecommons.org/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://creativecommons.org/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://creativecommons.org/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://creativecommons.org/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        },
+        {
+          "variable": "V0",
+          "value": "iri('https://creativecommons.org/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://creativecommons.org/2013/01/12/remembering-aaron-swartz/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:contributed', iri('http://www.aaronsw.com/'), iri('https://creativecommons.org/'), iri('https://creativecommons.org/2013/01/12/remembering-aaron-swartz/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://spec.commonmark.org/0.31.2/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://spec.commonmark.org/0.31.2/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://spec.commonmark.org/0.31.2/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://daringfireball.net/projects/markdown/')"
+        },
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:buildsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('https://daringfireball.net/projects/markdown/'))",
+        "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://www.w3.org/TR/json-ld11/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://www.w3.org/TR/json-ld11/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://www.w3.org/TR/json-ld11/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://www.w3.org/RDF/')"
+        },
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:buildsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('https://www.w3.org/RDF/'))",
+        "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://github.github.com/gfm/'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://github.github.com/gfm/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://github.github.com/gfm/')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://spec.commonmark.org/0.31.2/')"
+        },
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:buildsOn', iri('https://github.github.com/gfm/'), iri('https://spec.commonmark.org/0.31.2/'))",
+        "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://eyereasoner.github.io/eyemind/MD-SPEC')"
+        }
+      ],
+      "uses": [
+        "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "iri('https://eyereasoner.github.io/eyemind/MD-SPEC')"
+        },
+        {
+          "variable": "V2",
+          "value": "iri('https://github.github.com/gfm/')"
+        },
+        {
+          "variable": "V1",
+          "value": "iri('http://www.aaronsw.com/')"
+        }
+      ],
+      "uses": [
+        "struct('$md:buildsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('https://github.github.com/gfm/'))",
+        "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A)",
+      "facts": [
+        "struct('$answer:0', iri('https://daringfireball.net/projects/markdown/'))",
+        "struct('$answer:0', iri('https://web.resource.org/rss/1.0/spec'))",
+        "struct('$answer:0', iri('https://www.w3.org/RDF/'))",
+        "struct('$answer:0', iri('https://creativecommons.org/'))",
+        "struct('$answer:0', iri('https://spec.commonmark.org/0.31.2/'))",
+        "struct('$answer:0', iri('https://www.w3.org/TR/json-ld11/'))",
+        "struct('$answer:0', iri('https://github.github.com/gfm/'))",
+        "struct('$answer:0', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:restsOn', A, B)",
+      "facts": [
+        "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://web.resource.org/rss/1.0/spec'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://creativecommons.org/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A)",
+      "answers": [
+        "struct('$answer:0', iri('https://daringfireball.net/projects/markdown/'))",
+        "struct('$answer:0', iri('https://web.resource.org/rss/1.0/spec'))",
+        "struct('$answer:0', iri('https://www.w3.org/RDF/'))",
+        "struct('$answer:0', iri('https://creativecommons.org/'))",
+        "struct('$answer:0', iri('https://spec.commonmark.org/0.31.2/'))",
+        "struct('$answer:0', iri('https://www.w3.org/TR/json-ld11/'))",
+        "struct('$answer:0', iri('https://github.github.com/gfm/'))",
+        "struct('$answer:0', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', B, iri('http://www.aaronsw.com/'))",
+      "answers": [
+        "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://web.resource.org/rss/1.0/spec'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://creativecommons.org/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))",
+        "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://html.spec.whatwg.org/multipage/'), C)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), C)",
+      "answers": [
+        "struct('$md:restsOn', iri('https://daringfireball.net/projects/markdown/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), C)",
+      "answers": [
+        "struct('$md:restsOn', iri('https://spec.commonmark.org/0.31.2/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://github.github.com/gfm/'), C)",
+      "answers": [
+        "struct('$md:restsOn', iri('https://github.github.com/gfm/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), C)",
+      "answers": [
+        "struct('$md:restsOn', iri('https://www.w3.org/RDF/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))",
+      "answers": [
+        "struct('$md:restsOn', iri('https://eyereasoner.github.io/eyemind/MD-SPEC'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))",
+      "answers": [
+        "struct('$md:restsOn', iri('https://www.w3.org/TR/json-ld11/'), iri('http://www.aaronsw.com/'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:restsOn', iri('https://html.spec.whatwg.org/multipage/'), iri('http://www.aaronsw.com/'))",
+      "answers": []
+    }
+  ]
+}

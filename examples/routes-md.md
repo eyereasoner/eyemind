@@ -15,7 +15,7 @@ Each train runs in the direction shown.
 | Depot | Market |
 | Market | Park |
 | Park | Market |
-| Park | "East Pier" |
+| Park | East Pier |
 | Market | Museum |
 | Museum | Hill |
 
@@ -48,6 +48,6 @@ Each train runs in the direction shown.
 
 ## Expectations
 
-- [x] reachable("East Pier")
+- [x] reachable(East Pier)
 - [ ] reachable(Museum)
 - [ ] reachable(Hill)

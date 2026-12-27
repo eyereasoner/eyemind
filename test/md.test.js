@@ -26,8 +26,8 @@ export const tests = {
       return explainMd(loaded, run(loaded.program, { proof: true }).proof);
     };
     const original = explain(source);
-    assert.ok(original.includes('| Express | "I reach the stop after the bus leaves" | 1736 | 1735 |'));
-    assert.ok(original.includes('| Riverside | "I reach school after it closes" | 1803 | 1800 |'));
+    assert.ok(original.includes('| Express | I reach the stop after the bus leaves | 1736 | 1735 |'));
+    assert.ok(original.includes('| Riverside | I reach school after it closes | 1803 | 1800 |'));
     const delayed = source.replace('| Express | 1735 |', '| Express | 1736 |');
     assert.throws(() => explain(delayed), /unmet expectation .*take\(1712/);
     const revised = explain(delayed.split('## Expectations')[0]);
@@ -57,6 +57,43 @@ export const tests = {
     const loaded = compile(source);
     assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Carol |\n');
     assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires integers/);
+  },
+
+  'Logic Markdown says how to repair values and arithmetic it does not read'() {
+    const rule = (condition) => discount.replace('- ?age < 18', '- ' + condition);
+    for (const [source, message] of [
+      [discount.replace('16 ', '1.5 '), /expected text, a quoted string, a link, an integer or \?variable, found 1\.5/],
+      [discount.replace('Alice |', 'https://example.org/ |'), /write a web address as <https:\/\/example\.org\/>/],
+      [rule('?age / 2 < 9'), /there is no division/],
+      [rule('?age < 9+9'), /put spaces around/],
+      [rule('?age + young < 18'), /arithmetic requires integers/],
+      [rule('?age < ?limit'), /\?limit needs a positive body relation or an earlier calculation/],
+    ]) assert.throws(() => compile(source), message);
+    const recursive = '## Facts\n### n\n| N |\n| --- |\n| 1 |\n## Rules\n### n(?y)\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
+    assert.throws(() => compile(recursive), /line 9: .*cannot depend on its own result through n/);
+    // A recursive rule can still compare expressions, which adds no value.
+    assert.ok(run(compile(recursive.replace('?y = ?x + 1', '?x + 1 > 1').replace('n(?y)', 'n(?x)')).program));
+  },
+
+  'Logic Markdown explains calculations and rejects a proof with another total'() {
+    const loaded = compile(readFileSync(new URL('../examples/school-trip-md.md', import.meta.url), 'utf8'));
+    const { proof } = run(loaded.program, { proof: true });
+    assert.ok(explainMd(loaded, proof).includes('cost(Science museum, 492) follows from outing(Science museum, 240, 9) and group(28, 500) and 492 = 240 + 9 \\* 28'));
+    assert.equal(checkProof(loaded.program, proof.replaceAll('492', '491')).valid, false);
+  },
+
+  'Logic Markdown joins links of two authors by address and keeps their labels apart from data'() {
+    const page = (rows) => ['## Facts', ...rows].join('\n');
+    const first = page(['### likes', '| Who | What |', '| --- | --- |', '| [Ada_L](https://example.org/a_(b) | Tea |']);
+    assert.throws(() => compile(first + '\n## Questions\n- likes(?a, ?b)'), /expected text/);
+    const inputs = [
+      [page(['### likes', '| Who | What |', '| --- | --- |', '| [Ada_L](https://example.org/a_b?x=1,2) | Tea |']), 'one.md'],
+      [page(['### lives', '| Who | Where |', '| --- | --- |', '| [Countess](https://example.org/a_b?x=1,2) | "[x](https://example.org/)" |']) +
+        '\n## Rules\n### both(?who, ?what, ?where)\n- likes(?who, ?what)\n- lives(?who, ?where)\n## Questions\n- both(?who, ?what, ?where)', 'two.md'],
+    ];
+    const loaded = compileMd(inputs);
+    const answer = writeMd(run(loaded.program), loaded);
+    assert.ok(answer.includes('| [Ada\\_L](https://example.org/a_b?x=1,2) | Tea | "\\[x\\](https://example.org/)" |'), answer);
   },
 
   'Logic Markdown quotes data, preserves question order and never executes fenced text'() {

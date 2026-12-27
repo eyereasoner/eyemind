@@ -4,7 +4,7 @@
 
 | stop |
 | --- |
-| "East Pier" |
+| East Pier |
 | Market |
 | Park |
 

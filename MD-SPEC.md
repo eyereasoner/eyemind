@@ -11,7 +11,9 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 Logic Markdown gives a small set of Markdown constructs a precise reading
 as Logic Script (LS). A table supplies facts, a list supplies the conditions
 of a rule and a task list tests the results. The rest of the document can
-explain the policy. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
+explain the policy. What the reader sees is what the program says. Text
+needs no quotes, a link names the thing at its address, and rules can calculate
+with integers. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance/).
 
 ## Table of Contents
@@ -30,8 +32,9 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 This specification defines a line-oriented subset for UTF-8 `.md` files.
 It uses the appearance of tables and task lists in
 [GitHub Flavored Markdown](https://github.github.com/gfm/). It reads the
-source directly. It does not interpret HTML, execute code, follow links,
-parse natural language or process inline Markdown formatting.
+source directly. It does not interpret HTML, execute code, retrieve links or
+parse natural language. Within values it reads links and refuses other inline
+Markdown formatting.
 
 A processor must reject malformed logical constructs and unmet expectations.
 A successful evaluation must return the complete answers below or report a
@@ -68,10 +71,34 @@ use fences so they contribute no statements.
 ## 3. Facts
 
 A name starts with an ASCII letter followed by ASCII letters, digits or
-underscores. Case matters. A value is a name, a double-quoted JSON string
-or an exact decimal integer with optional minus sign. Names denote their
-own strings, including `true` and `false`. A variable is `?` followed by
-a name. Variables occur only in rules and questions.
+underscores. Case matters. Relations and variables have names. A variable
+is `?` followed by a name. Variables occur only in rules and questions.
+
+A value has one of these forms.
+
+| Form | Example | Denotes |
+| --- | --- | --- |
+| Integer | `-12` | The exact integer. |
+| Plain text | `Blue tit` | The string itself. |
+| Quoted string | `"16"` | The string of the JSON literal. |
+| Link | `[Ada](https://example.org/ada)` | The IRI in parentheses. |
+| Address | `<https://example.org/ada>` | The IRI in angle brackets. |
+
+An integer is a sequence of decimal digits with an optional minus sign.
+Plain text starts with a Unicode letter or digit. It has no control character,
+line separator, double quote, backtick, asterisk, angle bracket, square
+bracket, backslash or pipe. It includes names, `true` and `false`. A run of
+space separators denotes one space, as in rendered Markdown. Reject text
+made only of digits, commas and periods unless it is an integer, text that
+starts with `http://` or `https://`, and text where whitespace, `?` and an
+ASCII letter follow each other. Such text needs quotes.
+
+An IRI starts with `http://` or `https://` and has no whitespace, parentheses,
+angle brackets, double quotes, backticks, backslashes or pipes. Write these
+characters percent-encoded. A link label is nonempty and has no square or
+angle brackets, double quotes, backticks, asterisks, backslashes or pipes.
+Two links denote the same value exactly when their IRIs have the same
+characters. A label only affects presentation. An IRI differs from every string.
 
 A table begins with a name in a level three heading. Rows begin and end
 with a pipe. Split cells at pipes outside quoted strings and trim each cell.
@@ -84,24 +111,37 @@ a fact has no effect.
 ## 4. Rules
 
 An atom is a name followed by one or more comma-separated values or
-variables in parentheses. Whitespace around arguments is optional.
+variables in parentheses. Commas inside quoted strings and links do not
+separate arguments. Whitespace around arguments is optional.
 Every relation must have a table or rule head and one consistent arity.
 
 Each bullet below a rule head is a positive atom, `not` followed by
-whitespace and an atom, or a comparison between two values or variables.
-There must be at least one positive atom. Every variable must occur in a
-positive atom of the same rule. Repeated occurrences denote one value.
-Variables are local to the rule.
+whitespace and an atom, or a comparison between two expressions.
+An expression is a value, a variable, or integers and variables joined by
+`+`, `-` and `*`. Whitespace surrounds each operator. Multiplication comes
+first and operators of equal rank apply from left to right. There are no
+parentheses and no division. There must be at least one positive atom.
+Repeated occurrences of a variable denote one value. Variables are local to the rule.
 
-Match all positive atoms, then comparisons, then negative atoms, in
-source order within each group. Equality `=` and inequality `!=` compare
-values including type. Ordering `<`, `<=`, `>` and `>=` requires integers.
-A string literal there is an error. A variable bound to a string fails
-the order test.
+An equality is a calculation when its left side is a variable that occurs in
+no positive atom and no earlier calculation of the rule, and its right side has an
+operator. It gives the variable the result. Every other variable of the
+rule must occur in a positive atom. A comparison may use a calculated variable
+only after its calculation. The head and negative atoms may always use it.
+
+Match all positive atoms, then calculations and comparisons, then negative atoms,
+in source order within each group. Equality `=` and inequality `!=` compare
+values including type. Ordering `<`, `<=`, `>` and `>=` and every comparison
+or calculation with an operator require integers on both sides. A string or
+IRI written there is an error. A variable bound to one makes the
+condition fail. Arithmetic is exact.
 A negative atom succeeds when the corresponding fact is absent.
 Conclude the head when all conditions hold. Multiple rules give alternatives.
 Use the forward evaluation and stratification of LS Sections 6–8, including
-its rejection of unstratifiable programs. Recursion introduces no new values.
+its rejection of unstratifiable programs. A relation depends on the relations in
+the bodies of its rules, directly or through other rules. Reject a rule with a
+calculation when a relation in its body is or depends on the relation of its
+head. Recursion therefore introduces no new values.
 
 ## 5. Answers
 
@@ -113,11 +153,16 @@ matching tuples onto the variables in first occurrence order. Write
 `No answers.` for an empty result. For a nonempty result write a table
 with the variable names without question marks, a separator row of `---`
 cells and one row per tuple in lexicographic LS term order. Use outer
-pipes and one space on each side of every cell. Write integers in decimal,
-names bare and other strings as JSON strings. Escape Markdown punctuation
-in headings and data so a value cannot add a column or start HTML.
+pipes and one space on each side of every cell. Write integers in decimal.
+Write a string bare when it is plain text by Section 3 with no run of
+spaces to shorten and no comma, and otherwise as a JSON string. A value
+copied from the rendered answer then reads the same in a question. Write an IRI as
+a link with the first label given to it in input order, or in angle
+brackets when it has none. Escape Markdown punctuation in headings, labels
+and other data so a value cannot add a column, make a link or start HTML.
+Links in the text of a question remain links.
 
-The LS translation prefixes relation names with `$md:` and numbers variables
+The LS translation represents an IRI as `iri(Text)`. It prefixes relation names with `$md:` and numbers variables
 from `V0` within each rule and question. It emits all facts, then all rules,
 then one projection rule and query per question. Projection predicates
 are `$answer:0`, `$answer:1` and so on. A ground projection is a nullary atom.

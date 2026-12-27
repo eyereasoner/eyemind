@@ -17,7 +17,8 @@ LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
-Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS.
+Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS,
+with links as IRIs and exact integer arithmetic.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -97,7 +98,7 @@ instead.
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
   - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
-    `md-lines.js` reads lines and quoted fields for the compiler and `md-preview.js`,
+    `md-lines.js` reads lines, quoted fields and links for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
@@ -187,7 +188,7 @@ instead.
   The covered and conditional examples add `shared/covered-cases.jsonld`.
   The conditional example also uses `shared/joint-effects.jsonld` for the van and truck.
   The twelve Beetle N3 programs use the corresponding companions in
-  `shared/` with the `.n3` extension.
+  `shared/` with the `.n3` extension, and the twelve in Logic Markdown those with `.md`.
   RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named

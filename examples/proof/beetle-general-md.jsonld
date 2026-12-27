@@ -1,0 +1,916 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'beetle', 'visible')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'beetle', 'beautiful')"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'beetle', 'visible')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:holds', 'beetle', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:holds', 'beetle', 'visible')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'green'"
+        },
+        {
+          "variable": "V3",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'blue')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')",
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'green', 'blue')",
+      "by": "clause(1)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'green', 'visible')",
+      "by": "clause(5)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'blue', 'visible')",
+      "by": "clause(6)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'beetle', 'beautiful')",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:holds', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:holds', 'beetle', 'beautiful')",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'blue', 'green')",
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'blue', 'green')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'green'"
+        },
+        {
+          "variable": "V1",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'blue', 'beautiful')",
+      "by": "clause(4)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'green', 'beautiful')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V1",
+          "value": "'green'"
+        },
+        {
+          "variable": "V3",
+          "value": "'nice'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:leads', 'beetle', 'green', 'nice')",
+        "struct('$md:leads', 'beetle', 'nice', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'green', 'nice')",
+      "by": "clause(2)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:leads', 'beetle', 'nice', 'beautiful')",
+      "by": "clause(3)",
+      "bindings": [],
+      "uses": []
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'beautiful', 'green')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V2",
+          "value": "'green'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'blue', 'green')",
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'visible', 'green')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V2",
+          "value": "'green'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'blue', 'green')",
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'nice', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V1",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'blue')",
+        "struct('$md:leads', 'beetle', 'green', 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'visible', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'blue')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'green', 'beautiful')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "V1",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'beautiful', 'green')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'green', 'visible')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'visible'"
+        },
+        {
+          "variable": "V1",
+          "value": "'green'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'visible', 'green')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'blue', 'nice')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'nice'"
+        },
+        {
+          "variable": "V1",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'nice', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'blue', 'visible')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'visible'"
+        },
+        {
+          "variable": "V1",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'visible', 'blue')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'beautiful', 'blue')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'nice'"
+        },
+        {
+          "variable": "V2",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'nice', 'blue')",
+        "struct('$md:leads', 'beetle', 'nice', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'beautiful', 'beautiful')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'nice', 'beautiful')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "V1",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'visible', 'beautiful')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'beautiful', 'visible')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'visible'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'visible')",
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'nice', 'visible')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'visible'"
+        },
+        {
+          "variable": "V1",
+          "value": "'nice'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'visible')",
+        "struct('$md:leads', 'beetle', 'green', 'nice')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'visible', 'visible')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'green'"
+        },
+        {
+          "variable": "V2",
+          "value": "'visible'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'green', 'visible')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'beautiful', 'nice')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V2",
+          "value": "'nice'"
+        },
+        {
+          "variable": "V1",
+          "value": "'beautiful'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'blue', 'nice')",
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'visible', 'nice')",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V3",
+          "value": "'blue'"
+        },
+        {
+          "variable": "V2",
+          "value": "'nice'"
+        },
+        {
+          "variable": "V1",
+          "value": "'visible'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'blue', 'nice')",
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:either', 'beetle', 'blue', 'beautiful')",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'beetle'"
+        },
+        {
+          "variable": "V2",
+          "value": "'beautiful'"
+        },
+        {
+          "variable": "V1",
+          "value": "'blue'"
+        }
+      ],
+      "uses": [
+        "struct('$md:either', 'beetle', 'beautiful', 'blue')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A, B)",
+      "facts": [
+        "struct('$answer:0', 'beetle', 'visible')",
+        "struct('$answer:0', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:holds', A, B)",
+      "facts": [
+        "struct('$md:holds', 'beetle', 'visible')",
+        "struct('$md:holds', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:either', A, B, C)",
+      "facts": [
+        "struct('$md:either', 'beetle', 'blue', 'green')",
+        "struct('$md:either', 'beetle', 'beautiful', 'green')",
+        "struct('$md:either', 'beetle', 'visible', 'green')",
+        "struct('$md:either', 'beetle', 'nice', 'blue')",
+        "struct('$md:either', 'beetle', 'visible', 'blue')",
+        "struct('$md:either', 'beetle', 'green', 'beautiful')",
+        "struct('$md:either', 'beetle', 'green', 'visible')",
+        "struct('$md:either', 'beetle', 'blue', 'nice')",
+        "struct('$md:either', 'beetle', 'blue', 'visible')",
+        "struct('$md:either', 'beetle', 'beautiful', 'blue')",
+        "struct('$md:either', 'beetle', 'beautiful', 'beautiful')",
+        "struct('$md:either', 'beetle', 'nice', 'beautiful')",
+        "struct('$md:either', 'beetle', 'visible', 'beautiful')",
+        "struct('$md:either', 'beetle', 'beautiful', 'visible')",
+        "struct('$md:either', 'beetle', 'nice', 'visible')",
+        "struct('$md:either', 'beetle', 'visible', 'visible')",
+        "struct('$md:either', 'beetle', 'beautiful', 'nice')",
+        "struct('$md:either', 'beetle', 'visible', 'nice')",
+        "struct('$md:either', 'beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:leads', A, B, C)",
+      "facts": [
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:denied', A, B)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A, B)",
+      "answers": [
+        "struct('$answer:0', 'beetle', 'visible')",
+        "struct('$answer:0', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', C, D)",
+      "answers": [
+        "struct('$md:holds', 'beetle', 'visible')",
+        "struct('$md:holds', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:either', E, F, G)",
+      "answers": [
+        "struct('$md:either', 'beetle', 'blue', 'green')",
+        "struct('$md:either', 'beetle', 'beautiful', 'green')",
+        "struct('$md:either', 'beetle', 'visible', 'green')",
+        "struct('$md:either', 'beetle', 'nice', 'blue')",
+        "struct('$md:either', 'beetle', 'visible', 'blue')",
+        "struct('$md:either', 'beetle', 'green', 'beautiful')",
+        "struct('$md:either', 'beetle', 'green', 'visible')",
+        "struct('$md:either', 'beetle', 'blue', 'nice')",
+        "struct('$md:either', 'beetle', 'blue', 'visible')",
+        "struct('$md:either', 'beetle', 'beautiful', 'blue')",
+        "struct('$md:either', 'beetle', 'beautiful', 'beautiful')",
+        "struct('$md:either', 'beetle', 'nice', 'beautiful')",
+        "struct('$md:either', 'beetle', 'visible', 'beautiful')",
+        "struct('$md:either', 'beetle', 'beautiful', 'visible')",
+        "struct('$md:either', 'beetle', 'nice', 'visible')",
+        "struct('$md:either', 'beetle', 'visible', 'visible')",
+        "struct('$md:either', 'beetle', 'beautiful', 'nice')",
+        "struct('$md:either', 'beetle', 'visible', 'nice')",
+        "struct('$md:either', 'beetle', 'blue', 'beautiful')",
+        "struct('$md:either', 'beetle', 'green', 'blue')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'blue', H)",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'green', 'beautiful')",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'green', 'visible')",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'beautiful', H)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'visible', H)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'nice', H)",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'nice', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'blue', 'beautiful')",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'green', H)",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'nice')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'beautiful', 'beautiful')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'beautiful', 'nice')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'beautiful', 'visible')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'visible', 'beautiful')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'visible', 'nice')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'visible', 'visible')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'nice', 'beautiful')",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'nice', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'nice', 'visible')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'blue', 'nice')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', 'beetle', 'blue', 'visible')",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:either', I, J, J)",
+      "answers": [
+        "struct('$md:either', 'beetle', 'beautiful', 'beautiful')",
+        "struct('$md:either', 'beetle', 'visible', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:denied', K, L)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:leads', M, N, O)",
+      "answers": [
+        "struct('$md:leads', 'beetle', 'green', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'nice')",
+        "struct('$md:leads', 'beetle', 'nice', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'blue', 'beautiful')",
+        "struct('$md:leads', 'beetle', 'green', 'visible')",
+        "struct('$md:leads', 'beetle', 'blue', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', 'beetle', 'beautiful')",
+      "answers": [
+        "struct('$md:holds', 'beetle', 'beautiful')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', 'beetle', 'visible')",
+      "answers": [
+        "struct('$md:holds', 'beetle', 'visible')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', 'beetle', 'nice')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', 'beetle', 'green')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:holds', 'beetle', 'blue')",
+      "answers": []
+    }
+  ]
+}

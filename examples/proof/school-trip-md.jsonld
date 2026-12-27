@@ -1,0 +1,404 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Science museum', 492, 8)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'City farm', 422, 78)"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Planetarium', 72)"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Science museum', 492, 8)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Science museum'"
+        },
+        {
+          "variable": "V1",
+          "value": "492"
+        },
+        {
+          "variable": "V2",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$md:affordable', 'Science museum', 492, 8)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:affordable', 'Science museum', 492, 8)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Science museum'"
+        },
+        {
+          "variable": "V1",
+          "value": "492"
+        },
+        {
+          "variable": "V3",
+          "value": "28"
+        },
+        {
+          "variable": "V4",
+          "value": "500"
+        },
+        {
+          "variable": "V2",
+          "value": "8"
+        }
+      ],
+      "uses": [
+        "struct('$md:cost', 'Science museum', 492)",
+        "struct('$md:group', 28, 500)",
+        "is_int(500)",
+        "is_int(492)",
+        "is(8, sub(500, 492))",
+        "is_int(8)",
+        "ge(8, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:cost', 'Science museum', 492)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Science museum'"
+        },
+        {
+          "variable": "V2",
+          "value": "240"
+        },
+        {
+          "variable": "V3",
+          "value": "9"
+        },
+        {
+          "variable": "V4",
+          "value": "28"
+        },
+        {
+          "variable": "V5",
+          "value": "500"
+        },
+        {
+          "variable": "V1",
+          "value": "492"
+        }
+      ],
+      "uses": [
+        "struct('$md:outing', 'Science museum', 240, 9)",
+        "struct('$md:group', 28, 500)",
+        "is_int(240)",
+        "is_int(9)",
+        "is_int(28)",
+        "is(492, add(240, mul(9, 28)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'City farm', 422, 78)",
+      "by": "clause(8)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'City farm'"
+        },
+        {
+          "variable": "V1",
+          "value": "422"
+        },
+        {
+          "variable": "V2",
+          "value": "78"
+        }
+      ],
+      "uses": [
+        "struct('$md:affordable', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:affordable', 'City farm', 422, 78)",
+      "by": "clause(6)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'City farm'"
+        },
+        {
+          "variable": "V1",
+          "value": "422"
+        },
+        {
+          "variable": "V3",
+          "value": "28"
+        },
+        {
+          "variable": "V4",
+          "value": "500"
+        },
+        {
+          "variable": "V2",
+          "value": "78"
+        }
+      ],
+      "uses": [
+        "struct('$md:cost', 'City farm', 422)",
+        "struct('$md:group', 28, 500)",
+        "is_int(500)",
+        "is_int(422)",
+        "is(78, sub(500, 422))",
+        "is_int(78)",
+        "ge(78, 0)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:cost', 'City farm', 422)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'City farm'"
+        },
+        {
+          "variable": "V2",
+          "value": "310"
+        },
+        {
+          "variable": "V3",
+          "value": "4"
+        },
+        {
+          "variable": "V4",
+          "value": "28"
+        },
+        {
+          "variable": "V5",
+          "value": "500"
+        },
+        {
+          "variable": "V1",
+          "value": "422"
+        }
+      ],
+      "uses": [
+        "struct('$md:outing', 'City farm', 310, 4)",
+        "struct('$md:group', 28, 500)",
+        "is_int(310)",
+        "is_int(4)",
+        "is_int(28)",
+        "is(422, add(310, mul(4, 28)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:cost', 'Planetarium', 572)",
+      "by": "clause(5)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Planetarium'"
+        },
+        {
+          "variable": "V2",
+          "value": "180"
+        },
+        {
+          "variable": "V3",
+          "value": "14"
+        },
+        {
+          "variable": "V4",
+          "value": "28"
+        },
+        {
+          "variable": "V5",
+          "value": "500"
+        },
+        {
+          "variable": "V1",
+          "value": "572"
+        }
+      ],
+      "uses": [
+        "struct('$md:outing', 'Planetarium', 180, 14)",
+        "struct('$md:group', 28, 500)",
+        "is_int(180)",
+        "is_int(14)",
+        "is_int(28)",
+        "is(572, add(180, mul(14, 28)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Planetarium', 72)",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Planetarium'"
+        },
+        {
+          "variable": "V1",
+          "value": "72"
+        }
+      ],
+      "uses": [
+        "struct('$md:tooExpensive', 'Planetarium', 72)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:tooExpensive', 'Planetarium', 72)",
+      "by": "clause(7)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Planetarium'"
+        },
+        {
+          "variable": "V2",
+          "value": "572"
+        },
+        {
+          "variable": "V3",
+          "value": "28"
+        },
+        {
+          "variable": "V4",
+          "value": "500"
+        },
+        {
+          "variable": "V1",
+          "value": "72"
+        }
+      ],
+      "uses": [
+        "struct('$md:cost', 'Planetarium', 572)",
+        "struct('$md:group', 28, 500)",
+        "is_int(572)",
+        "is_int(500)",
+        "is(72, sub(572, 500))",
+        "is_int(72)",
+        "gt(72, 0)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A, B, C)",
+      "facts": [
+        "struct('$answer:0', 'Science museum', 492, 8)",
+        "struct('$answer:0', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:affordable', A, B, C)",
+      "facts": [
+        "struct('$md:affordable', 'Science museum', 492, 8)",
+        "struct('$md:affordable', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:cost', A, B)",
+      "facts": [
+        "struct('$md:cost', 'Science museum', 492)",
+        "struct('$md:cost', 'City farm', 422)",
+        "struct('$md:cost', 'Planetarium', 572)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:1', A, B)",
+      "facts": [
+        "struct('$answer:1', 'Planetarium', 72)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:tooExpensive', A, B)",
+      "facts": [
+        "struct('$md:tooExpensive', 'Planetarium', 72)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A, B, C)",
+      "answers": [
+        "struct('$answer:0', 'Science museum', 492, 8)",
+        "struct('$answer:0', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:affordable', D, E, F)",
+      "answers": [
+        "struct('$md:affordable', 'Science museum', 492, 8)",
+        "struct('$md:affordable', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:cost', G, H)",
+      "answers": [
+        "struct('$md:cost', 'Science museum', 492)",
+        "struct('$md:cost', 'City farm', 422)",
+        "struct('$md:cost', 'Planetarium', 572)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:1', I, J)",
+      "answers": [
+        "struct('$answer:1', 'Planetarium', 72)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:tooExpensive', K, L)",
+      "answers": [
+        "struct('$md:tooExpensive', 'Planetarium', 72)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:affordable', 'City farm', 422, 78)",
+      "answers": [
+        "struct('$md:affordable', 'City farm', 422, 78)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:affordable', 'Science museum', 492, 8)",
+      "answers": [
+        "struct('$md:affordable', 'Science museum', 492, 8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:tooExpensive', 'Planetarium', 72)",
+      "answers": [
+        "struct('$md:tooExpensive', 'Planetarium', 72)"
+      ]
+    }
+  ]
+}

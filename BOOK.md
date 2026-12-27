@@ -1882,7 +1882,7 @@ Run `eyemind fare.md`. The answer is a Markdown table with one column,
 `person`, and one row, Alice. A question mark introduces a variable.
 The first bullet binds both variables from a row and the second tests
 the age. Another heading with the same rule head gives a second way to
-qualify. For a name with spaces use a double-quoted string.
+qualify. A name with spaces, such as `Blue tit`, needs no quotes.
 
 Change Alice's age to 18. The first checkbox now fails. A check can
 catch an error in the policy without adding a single passenger to the
@@ -1894,6 +1894,21 @@ and where the rule lives. With `--proof` and `--check-proof`, the checker
 verifies the projected answers and the absence of mismatches. The
 ordinary prose around the tables and lists is for readers. Put examples
 that should stay inert in fenced code blocks.
+
+A rule can calculate. The condition `?total = ?coach + ?ticket * ?children`
+gives `?total` a value from the integers before it. In
+[Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md)
+the outing with the cheapest coach turns out to be the most expensive.
+Put spaces around `+`, `-` and `*`. There is no division. A calculation
+cannot feed its own relation, because counting upwards would never stop.
+
+A name can also be a link. Write `[Ada](https://example.org/ada)` in a cell
+and the address says who is meant, while the label says what to show. If
+another author writes `[A. Lovelace](https://example.org/ada)`, the two rows
+are about one person. eyemind compares the addresses and never opens them.
+[What rests on this work?](https://eyereasoner.github.io/eyemind/examples/deck/open-web-md)
+uses links to follow Markdown and RDF to what others built on them.
+Every row cites a page and every answer is a list of links.
 
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 adds a second age band and a ticket check. Try
@@ -1920,7 +1935,7 @@ Comments stay hidden. Documents over 200,000 characters open in source
 view so you can choose when to render them.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
-defines the exact headings, comparison operators, recursion and negation.
+defines the exact headings, values, arithmetic, recursion and negation.
 Give this mode only `.md` files. It has no RDF input or message streaming.
 Use the Questions section to ask a different question. The command rejects
 `--goal` here because it would bypass the expectations.
@@ -1985,6 +2000,13 @@ that helped shape Markdown’s syntax. Swartz also wrote `html2text`,
 which takes the return trip from HTML to Markdown. You can see the value
 of that focus on readability in the fare example. Open the source in a
 text editor and you can still tell who should get a discount.
+
+Swartz worked on both halves of this idea. As a member of the W3C's
+[RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html)
+and the author of the [media type for RDF/XML](https://www.rfc-editor.org/rfc/rfc3870),
+Swartz helped give data on the web a common form, in which addresses name
+things. In Logic Markdown a link in a table does the same. The page stays
+readable as text, and its names mean the same thing on another page.
 
 # Part III — Puzzles and models
 
@@ -2191,7 +2213,9 @@ pass a guarantee up a tree of eight cases. Remove the beauty of a single
 leaf, and the rules can no longer conclude that the Beetle is beautiful,
 because one case is left open.
 
-All twelve Beetle problems also run in Notation3. Start with
+All twelve Beetle problems also run in Logic Markdown, where
+[one choice](https://eyereasoner.github.io/eyemind/examples/deck/beetle-md)
+is two small tables and a rule, and in Notation3. Start with
 [one choice](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3),
 [explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-n3)
 or [nested choices](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-n3).

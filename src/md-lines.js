@@ -25,19 +25,32 @@ export function* markdownLines(text) {
   if (fence || comment) yield { line: lines.length, kind: 'unclosed' };
 }
 
-// Split only outside JSON strings, including in a table cell.
+// Quoted strings, links and web addresses in angle brackets are one value,
+// whatever separators or operators they contain. A link needs a plain label.
+const quoted = '"(?:[^"\\\\]|\\\\.)*"';
+const address = 'https?://[^\\s()<>"|\\\\`]+';
+const link = '\\[[^\\[\\]"|*<>\\\\`]+\\]\\(' + address + '\\)|<' + address + '>';
+export const VALUES = quoted + '|' + link;
+
+// The label and address of a link, or null for other text.
+export function linkParts(text) {
+  if (!new RegExp('^(?:' + link + ')$').test(text)) return null;
+  if (text.startsWith('<')) return { label: null, href: text.slice(1, -1) };
+  const end = text.indexOf('](');
+  return { label: text.slice(1, end).trim(), href: text.slice(end + 2, -1) };
+}
+
+// Split only outside those values, including in a table cell. A lone quote
+// has no closing partner, so the text has no fields.
 export function fields(text, separator) {
   const values = [];
-  let quoted = false, start = 0;
-  for (let i = 0; i < text.length; i++) {
-    if (quoted && text[i] === '\\') i++;
-    else if (text[i] === '"') quoted = !quoted;
-    else if (!quoted && text[i] === separator) {
-      values.push(text.slice(start, i).trim());
-      start = i + 1;
-    }
+  let start = 0;
+  for (const { 0: token, index } of text.matchAll(new RegExp(VALUES + '|["|,]', 'g'))) {
+    if (token === '"') return null;
+    if (token !== separator) continue;
+    values.push(text.slice(start, index).trim());
+    start = index + 1;
   }
-  if (quoted) return null;
   values.push(text.slice(start).trim());
   return values;
 }

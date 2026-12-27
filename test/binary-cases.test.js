@@ -64,9 +64,21 @@ function n3Answer(answer) {
 }
 
 export const tests = {
+  'all Beetle Logic Markdown answers list the properties that Notation3 establishes'() {
+    const ports = JSON.parse(read('manifest.json')).filter(({ name }) => /^beetle.*-md$/.test(name));
+    assert.equal(ports.length, 12);
+    for (const { name } of ports) {
+      const [, table = ''] = read(`output/${name}.md`).split('### holds(?vehicle, ?property)\n');
+      const actual = [...table.split('###')[0].matchAll(/^\| (\w+) \| ([\w ]+) \|$/gm)].slice(1)
+        .map(([, car, property]) => `${/^\d/.test(car) ? `(:car ${car})` : ':' + car} :holds :${property} .`);
+      const expected = read(`output/${name.slice(0, -3)}-n3.n3`).split('\n').filter((line) => / :holds :\w+ \.$/.test(line));
+      assert.deepEqual(actual.sort(), expected.sort(), name);
+    }
+  },
+
   'all Beetle N3 answers match their Logic Script or Logical English counterparts'() {
     const originals = JSON.parse(read('manifest.json')).filter(({ name, translation_of }) =>
-      name.startsWith('beetle') && !translation_of && !name.endsWith('-n3'));
+      name.startsWith('beetle') && !translation_of && !/-(n3|md)$/.test(name));
     for (const { name } of originals) {
       const stem = name.replace(/-en-le$/, '');
       const actual = read(`output/${stem}-n3.n3`).trim().split('\n');

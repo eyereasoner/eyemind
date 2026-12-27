@@ -554,6 +554,20 @@ export const tests = [
     assert.ok(await page.evaluate("document.getElementById('input-preview').hidden && document.getElementById('output-preview').hidden"));
   }],
 
+  ['Logic Markdown links in tables, rules, answers and evidence open the pages they name', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=open-web-md`, 390, true);
+    const links = (selector) => page.evaluate(`[...document.querySelectorAll('${selector} a')].map((a) => [a.textContent, a.href])`);
+    assert.deepEqual((await links('#input-preview tbody'))[0], ['Aaron Swartz', 'http://www.aaronsw.com/']);
+    assert.ok((await links('#input-preview .task')).some(([label]) => label === 'HTML'));
+    await p.select('mode', '--explain');
+    await p.run();
+    assert.deepEqual(await links('#output-preview h3'), [['Aaron Swartz', 'http://www.aaronsw.com/']]);
+    assert.equal((await links('#output-preview tbody')).length, 8);
+    assert.ok((await links('#output-preview li')).some(([label]) => label === 'RSS 1.0'));
+    assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  }],
+
   ['Logic Markdown shows the discount table and explains a checked answer', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=discount-md`);
@@ -609,7 +623,7 @@ export const tests = [
   ['the Beetle examples load their shared Logic Script and N3 rules in the browser', async (page, base) => {
     const p = driver(page);
     for (const name of ['beetle-interaction', 'beetle-limit', 'beetle-covered', 'beetle-conditional',
-      'beetle12-n3', 'beetle-limit-n3', 'beetle-covered-n3', 'beetle-conditional-n3']) {
+      'beetle12-n3', 'beetle-limit-n3', 'beetle-covered-n3', 'beetle-conditional-n3', 'beetle-conditional-md']) {
       const entry = manifest.find((example) => example.name === name);
       await p.open(`${base}#example=${name}`);
       const source = await page.evaluate("document.getElementById('input-source').textContent");

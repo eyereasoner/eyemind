@@ -1770,6 +1770,76 @@
     "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
+    "name": "beetle-general-md",
+    "files": ["beetle-general-md.md", "shared/binary-cases.md"],
+    "description": "Both colours guarantee beauty and visibility through different chains of properties"
+  },
+  {
+    "name": "beetle-propagation-md",
+    "files": ["beetle-propagation-md.md", "shared/binary-cases.md"],
+    "description": "A colour choice implies a new choice between two finishes without settling either one"
+  },
+  {
+    "name": "beetle-resolution-md",
+    "files": ["beetle-resolution-md.md", "shared/binary-cases.md"],
+    "description": "An explicit exclusion eliminates blue and then pretty, leaving green and nice"
+  },
+  {
+    "name": "beetle-cycle-md",
+    "files": ["beetle-cycle-md.md", "shared/binary-cases.md"],
+    "description": "A loop passes on a guarantee while an unrelated loop establishes no property"
+  },
+  {
+    "name": "beetle-interaction-md",
+    "files": ["beetle-interaction-md.md", "shared/binary-cases.md"],
+    "description": "Two alternatives share green, so the car must be green or eligible for an inspection"
+  },
+  {
+    "name": "beetle-limit-md",
+    "files": ["beetle-limit-md.md", "shared/binary-cases.md"],
+    "description": "Two independent choices cover all four routes to inspection but binary propagation misses the conclusion"
+  },
+  {
+    "name": "beetle-covered-md",
+    "files": ["beetle-covered-md.md", "shared/binary-cases.md", "shared/covered-cases.md"],
+    "description": "Each colour guarantees inspection across both finishes, resolving the original open question"
+  },
+  {
+    "name": "beetle-conditional-md",
+    "files": ["beetle-conditional-md.md", "shared/binary-cases.md", "shared/covered-cases.md", "shared/joint-effects.md"],
+    "description": "Three vehicles need inspection, even when two checks must be combined within a single case"
+  },
+  {
+    "name": "beetle-independent-md",
+    "files": ["beetle-independent-md.md", "shared/binary-cases.md"],
+    "description": "Each of 256 cars needs inspection regardless of its colour, with a separate pair per car"
+  },
+  {
+    "name": "beetle-md",
+    "files": ["beetle-md.md"],
+    "description": "A car is green or blue, and proof by cases shows that the beetle is beautiful"
+  },
+  {
+    "name": "beetle6-md",
+    "files": ["beetle6-md.md", "shared/binary-cases.md"],
+    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice"
+  },
+  {
+    "name": "beetle12-md",
+    "files": ["beetle12-md.md", "shared/binary-cases.md"],
+    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful"
+  },
+  {
+    "name": "open-web-md",
+    "files": ["open-web-md.md"],
+    "description": "Links name the projects in two tables, and recursion finds what rests on the work of Aaron Swartz"
+  },
+  {
+    "name": "school-trip-md",
+    "files": ["school-trip-md.md"],
+    "description": "The cost of each school trip is calculated from a coach and tickets, and compared with the budget"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a passenger table and check who qualifies for a discount"

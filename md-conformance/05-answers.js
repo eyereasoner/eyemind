@@ -69,3 +69,39 @@ conformance("MD: numeric sorting", [
   stderr("empty"),
   stdout(["## Answers", "", "### member(?who)", "", "| who |", "| --- |", "| 2 |", "| 10 |"]),
 ])
+
+conformance("MD: quotes where a string would read differently", [
+  spec("MD-SPEC.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| \"16\" |",
+    "| \"a  b\" |",
+    "| \"Ghent, Belgium\" |",
+    "| Ghent |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| \"16\" |", "| Ghent |", "| \"Ghent, Belgium\" |", "| \"a  b\" |"]),
+])
+
+conformance("MD: a link without a label and quoted link syntax", [
+  spec("MD-SPEC.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| <https://example.org/a> |",
+    "| \"[x](https://example.org/a)\" |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| \"\\[x\\](https://example.org/a)\" |", "| <https://example.org/a> |"]),
+])

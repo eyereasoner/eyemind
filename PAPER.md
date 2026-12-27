@@ -291,6 +291,9 @@ or depend on side effects.
 on Markdown’s aim of keeping the source readable as plain text.
 [John Gruber credits Aaron Swartz](https://daringfireball.net/projects/markdown/)
 with helping shape Markdown’s syntax through his ideas, feedback and testing.
+A link in a table names the thing at its address, as RDF does, so pages by
+different authors can speak about the same thing. Rules can calculate with
+exact integers.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),

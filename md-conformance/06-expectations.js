@@ -99,3 +99,22 @@ conformance("MD: a box is required", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("MD: a link in an expectation", [
+  spec("MD-SPEC.6"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| [Ada](https://example.org/a) |",
+    "## Questions",
+    "- item(?x)",
+    "## Expectations",
+    "- [x] item([her](https://example.org/a))",
+    "- [ ] item(Ada)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| [Ada](https://example.org/a) |"]),
+])

@@ -1,0 +1,14 @@
+## Answers
+
+### restsOn(?work, [Aaron Swartz](http://www.aaronsw.com/))
+
+| work |
+| --- |
+| [Creative Commons](https://creativecommons.org/) |
+| [Markdown](https://daringfireball.net/projects/markdown/) |
+| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
+| [CommonMark](https://spec.commonmark.org/0.31.2/) |
+| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
+| [RDF](https://www.w3.org/RDF/) |
+| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
