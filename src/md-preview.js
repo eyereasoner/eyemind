@@ -9,7 +9,13 @@ function element(parent, tag, text = '') {
   return node;
 }
 
+// A link to #name stands for a thing of its file. The playground keeps its own
+// state in the address after #, so show such a name without navigating.
 function anchor(parent, label, href) {
+  if (!/^https?:/.test(href)) {
+    element(parent, 'span', label).title = href;
+    return;
+  }
   const link = element(parent, 'a', label);
   link.href = href;
   link.rel = 'noopener noreferrer';
@@ -31,14 +37,15 @@ function literal(node, text) {
 }
 
 // In answers every punctuation mark of the data is escaped, so an unescaped
-// link is one that writeMd wrote.
+// link or emphasis is one that writeMd wrote.
 function answer(node, text) {
-  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\((https?:\/\/[^\s()]+)\)|<(https?:\/\/[^\s<>]+)>/g;
+  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\(((?:https?:\/\/|[^\s()#]*#)[^\s()]+)\)|<(https?:\/\/[^\s<>]+)>|\*((?:[^\\*]|\\.)+)\*/g;
   let index = 0;
   for (const match of text.matchAll(spans)) {
     node.append(text.slice(index, match.index));
-    const [full, mark, label, href, bare] = match;
+    const [full, mark, label, href, bare, unnamed] = match;
     if (mark) node.append(mark);
+    else if (unnamed) element(node, 'em', unnamed.replace(/\\(.)/g, '$1'));
     else anchor(node, bare ?? label.replace(/\\(.)/g, '$1'), bare ?? href);
     index = match.index + full.length;
   }
@@ -48,7 +55,7 @@ function answer(node, text) {
 // In prose
 // support code, emphasis and explicit web links without loading resources.
 function prose(node, text) {
-  const spans = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const spans = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\[\]]+)\]\(((?:https?:\/\/|#)[^\s)]+)\)/g;
   let index = 0;
   for (const match of text.matchAll(spans)) {
     node.append(text.slice(index, match.index));

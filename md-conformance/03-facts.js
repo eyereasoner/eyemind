@@ -264,3 +264,85 @@ conformance("MD: a missing comma before a variable is refused", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("MD: a local link names one thing in its file", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### box",
+    "| C0 | C1 |",
+    "| --- | --- |",
+    "| [red box](#b1) | Pen |",
+    "| [the box](#b1) | Ink |",
+    "| [red box](#b2) | Cap |",
+    "## Questions",
+    "- box([it](#b1), ?what)",
+    "- box(\"#b1\", ?what)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### box([it](#b1), ?what)", "", "| what |", "| --- |", "| Ink |", "| Pen |", "", "### box(\"#b1\", ?what)", "", "No answers."]),
+])
+
+conformance("MD: a local name in two files names two things", [
+  spec("MD-SPEC.3"),
+  args("p0.md p1.md"),
+  file("p0.md", [
+    "## Facts",
+    "### left",
+    "| C0 |",
+    "| --- |",
+    "| [box](#b) |",
+    "## Questions",
+    "- both(?x)",
+    "- left(?x)",
+    "- right(?x)",
+  ]),
+  file("p1.md", [
+    "## Facts",
+    "### right",
+    "| C0 |",
+    "| --- |",
+    "| [box](#b) |",
+    "## Rules",
+    "### both(?x)",
+    "- left(?x)",
+    "- right(?x)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### both(?x)", "", "No answers.", "", "### left(?x)", "", "| x |", "| --- |", "| [box](p0.md#b) |", "", "### right(?x)", "", "| x |", "| --- |", "| [box](p1.md#b) |"]),
+])
+
+conformance("MD: an empty local name is refused", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| [box](#) |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a link into another file is refused", [
+  spec("MD-SPEC.3"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### item",
+    "| C0 |",
+    "| --- |",
+    "| [box](p1.md#b) |",
+    "## Questions",
+    "- item(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])

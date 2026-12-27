@@ -29,7 +29,8 @@ export function* markdownLines(text) {
 // whatever separators or operators they contain. A link needs a plain label.
 const quoted = '"(?:[^"\\\\]|\\\\.)*"';
 const address = 'https?://[^\\s()<>"|\\\\`]+';
-const link = '\\[[^\\[\\]"|*<>\\\\`]+\\]\\(' + address + '\\)|<' + address + '>';
+const local = '#[^\\s()<>"|\\\\`#]+';
+const link = '\\[[^\\[\\]"|*<>\\\\`]+\\]\\((?:' + address + '|' + local + ')\\)|<' + address + '>';
 export const VALUES = quoted + '|' + link;
 
 // The label and address of a link, or null for other text.

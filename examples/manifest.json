@@ -1840,6 +1840,16 @@
     "description": "The cost of each school trip is calculated from a coach and tickets, and compared with the budget"
   },
   {
+    "name": "existential-rules-md",
+    "files": ["existential-rules-md.md"],
+    "description": "Rules give each person a parent, each customer one invoice and two colleagues a shared meeting, all unnamed"
+  },
+  {
+    "name": "lost-umbrellas-md",
+    "files": ["lost-umbrellas-md.md"],
+    "description": "Links to names on the page tell two black umbrellas apart and match them with their owners"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a passenger table and check who qualifies for a discount"

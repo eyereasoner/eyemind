@@ -42,9 +42,12 @@ function term(text, at, variables, labels) {
   }
   const link = linkParts(text);
   if (link) {
-    // The address names the thing. The first label only says how to show it.
-    if (link.label && !labels.has(link.href)) labels.set(link.href, link.label);
-    return call('iri', link.href);
+    // The address names the thing, and #name a thing of this file alone. The
+    // first label only says how to show it.
+    const thing = link.href.startsWith('#') ? call('$local', at.number, link.href.slice(1)) : call('iri', link.href);
+    const key = write(thing);
+    if (link.label && !labels.has(key)) labels.set(key, link.label);
+    return thing;
   }
   const string = plain(text);
   if (string !== null) return string;
@@ -81,7 +84,12 @@ function operand(text, at, { variables, labels }) {
 
 function condition(rule, text, at) {
   const { variables, labels } = rule;
-  if (/^not\s+/.test(text)) rule.negative.push(atom(text.slice(3).trim(), at, variables, labels));
+  const some = /^some\s+(\?.*)$/.exec(text);
+  if (some) {
+    const variable = term(some[1], at, variables, labels);
+    if (rule.some.has(variable)) fail(at, some[1] + ' is already introduced by some');
+    rule.some.set(variable, at);
+  } else if (/^not\s+/.test(text)) rule.negative.push(atom(text.slice(3).trim(), at, variables, labels));
   else if (/^[A-Za-z]\w*\s*\(/.test(text)) rule.positive.push(atom(text, at, variables, labels));
   else {
     const found = [...text.matchAll(new RegExp(VALUES + '|(!=|<=|>=|=|<|>)', 'g'))].find((match) => match[1]);
@@ -109,7 +117,7 @@ function tests({ positive, tests, variables }) {
       // Arithmetic also recognizes constants such as pi. Text in Markdown
       // always denotes a string, so only integers may reach it.
       for (const { value } of [left, right]) {
-        if (typeof value === 'string' || value.name === 'iri') fail(at, symbol + ' requires integers');
+        if (typeof value === 'string' || value.name === 'iri' || value.name === '$local') fail(at, symbol + ' requires integers');
       }
       for (const variable of used) goals.push(call('is_int', variable));
       goals.push(call(assigned ? 'is' : numeric.get(symbol), left.value, right.value));
@@ -122,12 +130,24 @@ function tests({ positive, tests, variables }) {
   return { goals, known, calculation };
 }
 
-// A recursive calculation could produce new integers forever. Every other
-// rule only recombines values, so refusing these keeps each run finite.
-function checkCalculation({ head, positive, negative }, at, rules) {
+// A thing that some introduces exists because the rule applies, so nothing in
+// the body can know it. It is of use only in the head.
+function introduced({ head, positive, negative, some, variables }, known) {
+  for (const [variable, at] of some) {
+    const label = [...variables].find(([, other]) => other === variable)[0];
+    if (known.has(variable) || [...positive, ...negative].some((goal) => goal.args.includes(variable))) {
+      fail(at, 'some ' + label + ' introduces a new thing, so no other condition can use ' + label);
+    }
+    if (!head.args.includes(variable)) fail(at, 'some ' + label + ' needs ' + label + ' in the rule head');
+  }
+}
+
+// Recursion through a calculation or a new thing could go on forever. Every
+// other rule only recombines values, so refusing these keeps each run finite.
+function checkCreation({ head, positive, negative }, at, what, rules) {
   const pending = [...positive, ...negative].map((goal) => goal.name), seen = new Set();
   for (const relation of pending) {
-    if (relation === head.name) fail(at, 'a calculation cannot depend on its own result through ' + head.name);
+    if (relation === head.name) fail(at, what + ' cannot depend on its own result through ' + head.name);
     if (seen.has(relation)) continue;
     seen.add(relation);
     for (const rule of rules) {
@@ -138,6 +158,7 @@ function checkCalculation({ head, positive, negative }, at, rules) {
 
 function read(text, file, program) {
   const { labels } = program;
+  const number = BigInt(++program.files);
   let section, table, rule;
   const finish = () => {
     if (table && !table.divider) fail(table.at, 'expected a header row and a separator row');
@@ -145,7 +166,7 @@ function read(text, file, program) {
     table = rule = null;
   };
   for (const { line, kind, text: s } of markdownLines(text)) {
-    const at = { file, line };
+    const at = { file, line, number };
     if (kind === 'unclosed') fail(at, 'unclosed code fence or comment');
     if (kind !== 'text') continue;
     const heading = /^(#{1,6})\s+(.+)$/.exec(s);
@@ -158,7 +179,7 @@ function read(text, file, program) {
         table = { name: title, at };
       } else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
-        rule = { head: atom(title, at, variables, labels), variables, labels, positive: [], negative: [], tests: [] };
+        rule = { head: atom(title, at, variables, labels), variables, labels, positive: [], negative: [], tests: [], some: new Map() };
         program.rules.push(rule);
       }
     } else if (section === 'Facts' && s.startsWith('|')) {
@@ -192,7 +213,7 @@ function read(text, file, program) {
 }
 
 export function compileMd(inputs) {
-  const data = { tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map() };
+  const data = { tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
   const { tables, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
@@ -208,17 +229,25 @@ export function compileMd(inputs) {
     return new Struct('$md:' + name, args);
   };
   const { emit, clauses, sources } = statements();
+  const witnesses = new Map();
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
   for (const rule of rules) {
     const { head, variables, positive, negative } = rule;
     const { goals, known, calculation } = tests(rule);
     for (const [label, variable] of variables) {
-      if (!known.has(variable)) fail(head.at, label + ' needs a positive body relation or a calculation');
+      if (!known.has(variable) && !rule.some.has(variable)) fail(head.at, label + ' needs a positive body relation, a calculation or some ' + label);
     }
-    if (calculation) checkCalculation(rule, calculation, rules);
+    introduced(rule, known);
+    if (calculation) checkCreation(rule, calculation, 'a calculation', rules);
+    if (rule.some.size) checkCreation(rule, rule.some.values().next().value, 'a new thing', rules);
     const body = positive.map(relation);
     body.push(...goals, ...negative.map((goal) => call('not', relation(goal))));
     emit('forward', relation(head), body, head.at.line, head.at.file);
+    // A variable of the head that the body leaves open receives a Skolem term
+    // with this rule's number and the variable's name in LS.
+    for (const [label, variable] of variables) {
+      if (rule.some.has(variable)) witnesses.set(sources.length + ' ' + variable.name, label.slice(1));
+    }
   }
   // Project once per question. Independent names keep overlapping questions
   // separate even when their answers have the same values.
@@ -238,7 +267,7 @@ export function compileMd(inputs) {
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
-  return { kind: 'md', program: new Program(sources), prefixes: {}, compiled: { outputs, labels: data.labels },
+  return { kind: 'md', program: new Program(sources), prefixes: {}, compiled: { outputs, witnesses, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
@@ -248,7 +277,32 @@ const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // as an argument, where a comma would split it.
 const literal = (arg) => typeof arg === 'bigint' || (plain(arg) === arg && !arg.includes(',')) ? String(arg) : JSON.stringify(arg);
 const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
-const value = (arg, labels) => arg.name === 'iri' ? linked(arg.args[0], labels.get(arg.args[0])) : escape(literal(arg));
+
+// How one document shows its values. A thing introduced by some has no name,
+// so it is numbered in order of appearance, in emphasis that no value can have.
+function presenter({ compiled: { labels, witnesses, files } }) {
+  const shared = new Map(), numbers = new Map(), counts = new Map();
+  for (const key of labels.keys()) {
+    const thing = readTerm(key);
+    if (thing.name === '$local') shared.set(thing.args[1], (shared.get(thing.args[1]) ?? 0) + 1);
+  }
+  return (arg) => {
+    if (!(arg instanceof Struct)) return escape(literal(arg));
+    const key = write(arg);
+    if (arg.name === 'iri') return linked(arg.args[0], labels.get(key));
+    if (arg.name === '$local') {
+      // The same #name in two files is two things, told apart by file.
+      const file = shared.get(arg.args[1]) > 1 ? encodeURI(files[Number(arg.args[0]) - 1]).replace(/[()#?|]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()) : '';
+      return linked(file + '#' + arg.args[1], labels.get(key));
+    }
+    if (!numbers.has(key)) {
+      const name = witnesses.get(arg.args[0] + ' ' + arg.args[1]);
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+      numbers.set(key, '*' + escape(name) + ' ' + counts.get(name) + '*');
+    }
+    return numbers.get(key);
+  };
+}
 // A question keeps its own wording, so its links stay links.
 const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), (part) => {
   const link = linkParts(part);
@@ -257,6 +311,10 @@ const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), 
 const row = (cells) => '| ' + cells.join(' | ') + ' |';
 
 export function writeMd(result, loaded) {
+  return answers(result, loaded, presenter(loaded));
+}
+
+function answers(result, loaded, show) {
   const rows = new Map([...loaded.compiled.outputs.keys()].map((key) => [key, []]));
   for (const text of result.answers) {
     const answer = readTerm(text);
@@ -266,26 +324,26 @@ export function writeMd(result, loaded) {
   }
   const lines = ['## Answers'];
   for (const [key, { text, columns }] of loaded.compiled.outputs) {
-    const answers = rows.get(key);
+    const found = rows.get(key);
     lines.push('', '### ' + question(text), '');
-    if (!columns.length) lines.push(answers.length ? 'Yes.' : 'No.');
-    else if (!answers.length) lines.push('No answers.');
+    if (!columns.length) lines.push(found.length ? 'Yes.' : 'No.');
+    else if (!found.length) lines.push('No answers.');
     else {
       lines.push(row(columns), row(columns.map(() => '---')));
-      for (const answer of answers.sort((a, b) => compareTerms(a, b))) lines.push(row(answer.args.map((arg) => value(arg, loaded.compiled.labels))));
+      for (const answer of found.sort((a, b) => compareTerms(a, b))) lines.push(row(answer.args.map(show)));
     }
   }
   return lines.join('\n') + '\n';
 }
 
 // Markdown for a premise, with its data escaped and its links live.
-function describe(goal, labels) {
-  const show = (arg) => describe(arg, labels);
-  if (!(goal instanceof Struct) || goal.name === 'iri') return value(goal, labels);
-  if (goal.name === 'not') return 'not ' + show(goal.args[0]);
-  if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(show).join(', ') + ')';
+function describe(goal, show) {
+  const inner = (arg) => describe(arg, show);
+  if (!(goal instanceof Struct) || ['iri', '$local', 'skolem'].includes(goal.name)) return show(goal);
+  if (goal.name === 'not') return 'not ' + inner(goal.args[0]);
+  if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
-  return symbol ? goal.args.map(show).join(' ' + escape(symbol) + ' ') : escape(write(goal));
+  return symbol ? goal.args.map(inner).join(' ' + escape(symbol) + ' ') : escape(write(goal));
 }
 
 // Follow only the steps reachable from answers. A shared premise needs
@@ -294,7 +352,8 @@ export function explainMd(loaded, document) {
   const report = checkProof(loaded.program, document);
   if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
   const { claims, stepOf } = readProof(document);
-  const lines = [writeMd(report, loaded).trimEnd(), '', '## Evidence', ''];
+  const show = presenter(loaded);
+  const lines = [answers(report, loaded, show).trimEnd(), '', '## Evidence', ''];
   const pending = claims.flatMap((claim) => stepOf(claim).uses);
   const shown = new Set();
   for (const goal of pending) {
@@ -302,11 +361,11 @@ export function explainMd(loaded, document) {
     if (shown.has(key)) continue;
     shown.add(key);
     const step = stepOf(goal);
-    const label = describe(goal, loaded.compiled.labels);
+    const label = describe(goal, show);
     if (!step?.uses.length) lines.push('- ' + label + ' is a given fact.');
     else {
       const source = loaded.program.sources[Number(step.by.args[0]) - 1];
-      const reasons = step.uses.filter((term) => term.name !== 'is_int').map((term) => describe(term, loaded.compiled.labels));
+      const reasons = step.uses.filter((term) => term.name !== 'is_int').map((term) => describe(term, show));
       lines.push('- ' + label + ' follows from ' + reasons.join(' and ') + ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').');
       for (const premise of step.uses) if (premise.name.startsWith('$md:')) pending.push(premise);
     }

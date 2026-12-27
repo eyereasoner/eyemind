@@ -120,7 +120,8 @@ export const tests = {
 
   'every link of the book to the site, an example or itself resolves'() {
     const examples = new Set(JSON.parse(read('examples/manifest.json')).map(({ name }) => name));
-    const text = book().replace(/^```[\s\S]*?^```/gm, '');
+    // A link shown as code is an example of a link.
+    const text = book().replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]+`/g, '');
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (target.endsWith('.svg')) continue;
       const where = `BOOK.md: ${target}`;

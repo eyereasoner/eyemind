@@ -1,0 +1,141 @@
+# Whose umbrella is this? in Logic Markdown
+
+*Links to names on the page tell two black umbrellas apart and match them with their owners.*
+
+[lost-umbrellas-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/lost-umbrellas-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lost-umbrellas-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lost-umbrellas-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lost-umbrellas-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=lost-umbrellas-md)
+
+## The question
+
+Two black umbrellas came in on the same day. Nora, Omar and Lea each lost one.
+Who can collect theirs, and where does somebody have to look closer?
+
+## Historical background
+
+The first modern [lost and found office](https://en.wikipedia.org/wiki/Lost_and_found)
+opened in Paris in 1805, when Napoleon had the prefect of police collect the objects
+found in the streets. An office like that needs a way to tell similar objects apart.
+RDF has the same need for things without a web address. Its
+[blank node identifiers](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes)
+are local to a document. A local link follows that idea with a label people
+can read.
+
+## What we tell eyemind
+
+The first column holds links such as `#umbrella-1`. The name belongs to this
+file. The rules compare kind, colour and place, and the answer still says
+which umbrella is meant. Two people for one item make it disputed.
+
+```markdown
+<!-- Two black umbrellas wait at a lost property office. Neither has a web
+     address or a number. A link to #name gives each a name in this file, and
+     the rules match them with the people who lost one. -->
+
+# Whose umbrella is this?
+
+Two **black umbrellas** came in today. They look the same in a table, so
+each one needs a name of its own.
+
+## Facts
+
+A link that starts with `#` names a thing on this page.
+
+### found
+
+| Item | Kind | Colour | Place |
+| --- | --- | --- | --- |
+| [umbrella with a wooden handle](#umbrella-1) | umbrella | black | bus 5 |
+| [umbrella with a torn edge](#umbrella-2) | umbrella | black | library |
+| [scarf](#scarf) | scarf | red | library |
+
+### lost
+
+| Person | Kind | Colour | Place |
+| --- | --- | --- | --- |
+| Nora | umbrella | black | bus 5 |
+| Omar | umbrella | black | library |
+| Lea | umbrella | black | library |
+
+## Rules
+
+### candidate(?item, ?person)
+
+- found(?item, ?kind, ?colour, ?place)
+- lost(?person, ?kind, ?colour, ?place)
+
+Two candidates for one item means that somebody has to look closer.
+
+### disputed(?item)
+
+- candidate(?item, ?one)
+- candidate(?item, ?other)
+- ?one != ?other
+
+### handBack(?item, ?person)
+
+- candidate(?item, ?person)
+- not disputed(?item)
+
+### claimed(?item)
+
+- candidate(?item, ?person)
+
+### keep(?item)
+
+- found(?item, ?kind, ?colour, ?place)
+- not claimed(?item)
+
+## Questions
+
+- handBack(?item, ?person)
+- disputed(?item)
+- keep(?item)
+
+## Expectations
+
+A name on this page is the same thing under any label.
+
+- [x] handBack([the first umbrella](#umbrella-1), Nora)
+- [x] disputed([the second umbrella](#umbrella-2))
+- [ ] handBack([the second umbrella](#umbrella-2), Omar)
+```
+
+## What eyemind concludes
+
+```text
+### handBack(?item, ?person)
+
+| item | person |
+| --- | --- |
+| [umbrella with a wooden handle](#umbrella-1) | Nora |
+
+### disputed(?item)
+
+| item |
+| --- |
+| [umbrella with a torn edge](#umbrella-2) |
+
+### keep(?item)
+
+| item |
+| --- |
+| [scarf](#scarf) |
+```
+
+## What the proof establishes
+
+The verdict is **checked**. Only Nora lost an umbrella on bus 5. Omar and Lea
+both match the one from the library, so it stays at the desk. Nobody asked for
+the scarf. The expectations use other labels for the umbrellas. The names
+after `#` decide what they are about.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/lost-umbrellas-md.md
+node bin/eyemind.js --explain examples/lost-umbrellas-md.md
+node bin/eyemind.js --prove-and-check examples/lost-umbrellas-md.md
+```
+
+Change the place in Lea's row from library to station. Omar's claim is now
+the only one for the second umbrella. The last two expectations fail, because
+they describe the old situation.

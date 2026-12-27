@@ -120,6 +120,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) (Logic Script) — A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL RL) — Class membership follows the subclass hierarchy in SPARQL RL
+- [Somebody's parent, somebody's invoice](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules-md) (Logic Markdown) — Rules give each person a parent, each customer one invoice and two colleagues a shared meeting, all unnamed
 - [Summarizing player scores](https://eyereasoner.github.io/eyemind/examples/deck/aggregation-pl) (Prolog) — aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart
 - [Supplied and minted fathers](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase) (Logic Script) — A father IRI minted from a SHA-256 digest only for a human without a supplied father keeps Bob and gives Ann one father
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
@@ -345,6 +346,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL) — A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team
 - [Three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md) (Logic Markdown) — Trace Alice's descendants across two branches of a family
 - [Validate a directory](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl) (RDF) — SHACL reports a missing name and an underage directory entry with standard validation results
+- [Whose umbrella is this?](https://eyereasoner.github.io/eyemind/examples/deck/lost-umbrellas-md) (Logic Markdown) — Links to names on the page tell two black umbrellas apart and match them with their owners
 
 ## Linked data and evidence
 

@@ -105,3 +105,23 @@ conformance("MD: a link without a label and quoted link syntax", [
   stderr("empty"),
   stdout(["## Answers", "", "### item(?x)", "", "| x |", "| --- |", "| \"\\[x\\](https://example.org/a)\" |", "| <https://example.org/a> |"]),
 ])
+
+conformance("MD: text that looks like an introduced thing stays apart", [
+  spec("MD-SPEC.5"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "### person",
+    "| C0 |",
+    "| --- |",
+    "| \"*p 1*\" |",
+    "## Rules",
+    "### has(?x, ?p)",
+    "- person(?x)",
+    "- some ?p",
+    "## Questions",
+    "- has(?x, ?p)",
+  ]),
+  stderr("empty"),
+  stdout(["## Answers", "", "### has(?x, ?p)", "", "| x | p |", "| --- | --- |", "| \"\\*p 1\\*\" | *p 1* |"]),
+])

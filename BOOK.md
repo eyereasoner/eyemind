@@ -1910,6 +1910,30 @@ are about one person. eyemind compares the addresses and never opens them.
 uses links to follow Markdown and RDF to what others built on them.
 Every row cites a page and every answer is a list of links.
 
+Most things have no web address. A link such as `[scarf](#scarf)` names a
+thing on this page alone. The `#scarf` in another file is another scarf. In
+[Whose umbrella is this?](https://eyereasoner.github.io/eyemind/examples/deck/lost-umbrellas-md)
+two black umbrellas would be hard to tell apart in a table, and their
+local names keep them separate.
+
+Sometimes we know that something exists and nothing more. The condition
+`some ?parent` gives each person a parent without saying who it is.
+
+```markdown
+### hasParent(?child, ?parent)
+
+- person(?child)
+- some ?parent
+```
+
+The answer shows `*parent 1*` for Ann and `*parent 2*` for Bob. The number is
+only a label in that answer. Underneath is a Skolem term built from the
+rule and the child, so the same child always gets the same parent.
+[Somebody's parent, somebody's invoice](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules-md)
+does the same for orders and meetings. A new thing cannot feed its own
+relation. If every parent were a person and every person had a parent, the
+family tree would never end.
+
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 adds a second age band and a ticket check. Try
 [three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md)

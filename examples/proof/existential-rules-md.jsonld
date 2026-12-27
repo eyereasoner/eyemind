@@ -1,0 +1,645 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Ann', skolem(9, 'V1', ['Ann']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Bob', skolem(9, 'V1', ['Bob']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Dan', 'Eve')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:0', 'Fay', 'Eve')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Dan', 'Fay')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:1', 'Fay', 'Dan')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:2', 'Carl', skolem(12, 'V1', ['Carl']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:2', 'Dora', skolem(12, 'V1', ['Dora']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:3', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('$answer:3', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Ann', skolem(9, 'V1', ['Ann']))",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(9, 'V1', ['Ann'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Ann', skolem(9, 'V1', ['Ann']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:hasParent', 'Ann', skolem(9, 'V1', ['Ann']))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(9, 'V1', ['Ann'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:person', 'Ann')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Bob', skolem(9, 'V1', ['Bob']))",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Bob'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(9, 'V1', ['Bob'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Bob', skolem(9, 'V1', ['Bob']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:hasParent', 'Bob', skolem(9, 'V1', ['Bob']))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Bob'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(9, 'V1', ['Bob'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:person', 'Bob')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Dan', 'Eve')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dan'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eve'"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Dan', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:hasParent', 'Dan', 'Eve')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dan'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eve'"
+        }
+      ],
+      "uses": [
+        "struct('$md:knownParent', 'Dan', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:0', 'Fay', 'Eve')",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Fay'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eve'"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:hasParent', 'Fay', 'Eve')",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Fay'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Eve'"
+        }
+      ],
+      "uses": [
+        "struct('$md:knownParent', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Dan', 'Fay')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dan'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Fay'"
+        }
+      ],
+      "uses": [
+        "struct('$md:sibling', 'Dan', 'Fay')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:sibling', 'Dan', 'Fay')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dan'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Eve'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Fay'"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Dan', 'Eve')",
+        "struct('$md:hasParent', 'Fay', 'Eve')",
+        "not_identical('Dan', 'Fay')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:1', 'Fay', 'Dan')",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Fay'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Dan'"
+        }
+      ],
+      "uses": [
+        "struct('$md:sibling', 'Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:sibling', 'Fay', 'Dan')",
+      "by": "clause(11)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Fay'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Eve'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Dan'"
+        }
+      ],
+      "uses": [
+        "struct('$md:hasParent', 'Fay', 'Eve')",
+        "struct('$md:hasParent', 'Dan', 'Eve')",
+        "not_identical('Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:2', 'Carl', skolem(12, 'V1', ['Carl']))",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Carl'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(12, 'V1', ['Carl'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:invoice', 'Carl', skolem(12, 'V1', ['Carl']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:invoice', 'Carl', skolem(12, 'V1', ['Carl']))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Carl'"
+        },
+        {
+          "variable": "V2",
+          "value": "'lamp'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(12, 'V1', ['Carl'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:ordered', 'Carl', 'lamp')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:2', 'Dora', skolem(12, 'V1', ['Dora']))",
+      "by": "clause(20)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(12, 'V1', ['Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:invoice', 'Dora', skolem(12, 'V1', ['Dora']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:invoice', 'Dora', skolem(12, 'V1', ['Dora']))",
+      "by": "clause(12)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V2",
+          "value": "'chair'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(12, 'V1', ['Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:ordered', 'Dora', 'chair')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:3', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(13, 'V2', ['Ann', 'Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:attends', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:attends', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+      "by": "clause(14)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V2",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(13, 'V2', ['Ann', 'Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:meeting', 'Ann', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:meeting', 'Ann', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))",
+      "by": "clause(13)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V1",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V2",
+          "value": "skolem(13, 'V2', ['Ann', 'Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:colleague', 'Ann', 'Dora')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$answer:3', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))",
+      "by": "clause(22)",
+      "bindings": [
+        {
+          "variable": "V0",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(13, 'V2', ['Ann', 'Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:attends', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('$md:attends', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "V2",
+          "value": "'Ann'"
+        },
+        {
+          "variable": "V0",
+          "value": "'Dora'"
+        },
+        {
+          "variable": "V1",
+          "value": "skolem(13, 'V2', ['Ann', 'Dora'])"
+        }
+      ],
+      "uses": [
+        "struct('$md:meeting', 'Ann', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:0', A, B)",
+      "facts": [
+        "struct('$answer:0', 'Ann', skolem(9, 'V1', ['Ann']))",
+        "struct('$answer:0', 'Bob', skolem(9, 'V1', ['Bob']))",
+        "struct('$answer:0', 'Dan', 'Eve')",
+        "struct('$answer:0', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:hasParent', A, B)",
+      "facts": [
+        "struct('$md:hasParent', 'Ann', skolem(9, 'V1', ['Ann']))",
+        "struct('$md:hasParent', 'Bob', skolem(9, 'V1', ['Bob']))",
+        "struct('$md:hasParent', 'Dan', 'Eve')",
+        "struct('$md:hasParent', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:1', A, B)",
+      "facts": [
+        "struct('$answer:1', 'Dan', 'Fay')",
+        "struct('$answer:1', 'Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:sibling', A, B)",
+      "facts": [
+        "struct('$md:sibling', 'Dan', 'Fay')",
+        "struct('$md:sibling', 'Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:2', A, B)",
+      "facts": [
+        "struct('$answer:2', 'Carl', skolem(12, 'V1', ['Carl']))",
+        "struct('$answer:2', 'Dora', skolem(12, 'V1', ['Dora']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:invoice', A, B)",
+      "facts": [
+        "struct('$md:invoice', 'Carl', skolem(12, 'V1', ['Carl']))",
+        "struct('$md:invoice', 'Dora', skolem(12, 'V1', ['Dora']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$answer:3', A, B)",
+      "facts": [
+        "struct('$answer:3', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+        "struct('$answer:3', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:attends', A, B)",
+      "facts": [
+        "struct('$md:attends', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+        "struct('$md:attends', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('$md:meeting', A, B, C)",
+      "facts": [
+        "struct('$md:meeting', 'Ann', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:0', A, B)",
+      "answers": [
+        "struct('$answer:0', 'Ann', skolem(9, 'V1', ['Ann']))",
+        "struct('$answer:0', 'Bob', skolem(9, 'V1', ['Bob']))",
+        "struct('$answer:0', 'Dan', 'Eve')",
+        "struct('$answer:0', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:hasParent', C, D)",
+      "answers": [
+        "struct('$md:hasParent', 'Ann', skolem(9, 'V1', ['Ann']))",
+        "struct('$md:hasParent', 'Bob', skolem(9, 'V1', ['Bob']))",
+        "struct('$md:hasParent', 'Dan', 'Eve')",
+        "struct('$md:hasParent', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:1', E, F)",
+      "answers": [
+        "struct('$answer:1', 'Dan', 'Fay')",
+        "struct('$answer:1', 'Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:sibling', G, H)",
+      "answers": [
+        "struct('$md:sibling', 'Dan', 'Fay')",
+        "struct('$md:sibling', 'Fay', 'Dan')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:hasParent', I, skolem(9, 'V1', ['Ann']))",
+      "answers": [
+        "struct('$md:hasParent', 'Ann', skolem(9, 'V1', ['Ann']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:hasParent', I, skolem(9, 'V1', ['Bob']))",
+      "answers": [
+        "struct('$md:hasParent', 'Bob', skolem(9, 'V1', ['Bob']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:hasParent', I, 'Eve')",
+      "answers": [
+        "struct('$md:hasParent', 'Dan', 'Eve')",
+        "struct('$md:hasParent', 'Fay', 'Eve')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:2', J, K)",
+      "answers": [
+        "struct('$answer:2', 'Carl', skolem(12, 'V1', ['Carl']))",
+        "struct('$answer:2', 'Dora', skolem(12, 'V1', ['Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:invoice', L, M)",
+      "answers": [
+        "struct('$md:invoice', 'Carl', skolem(12, 'V1', ['Carl']))",
+        "struct('$md:invoice', 'Dora', skolem(12, 'V1', ['Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$answer:3', N, O)",
+      "answers": [
+        "struct('$answer:3', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+        "struct('$answer:3', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:attends', P, Q)",
+      "answers": [
+        "struct('$md:attends', 'Ann', skolem(13, 'V2', ['Ann', 'Dora']))",
+        "struct('$md:attends', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:meeting', R, S, T)",
+      "answers": [
+        "struct('$md:meeting', 'Ann', 'Dora', skolem(13, 'V2', ['Ann', 'Dora']))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:sibling', 'Dan', 'Fay')",
+      "answers": [
+        "struct('$md:sibling', 'Dan', 'Fay')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:sibling', 'Ann', 'Bob')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('$md:hasParent', 'Ann', 'Eve')",
+      "answers": []
+    }
+  ]
+}

@@ -305,7 +305,8 @@ ${query.replace('NAME', 'total')} total ${result}.`;
         headings.map(([, hashes, title]) => [hashes.length, title, slug(title)]), path,
       );
       const anchors = new Set([...spec.matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) => slug(title)));
-      for (const [, anchor] of spec.matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(anchor), `${path}: #${anchor} names no heading`);
+      // A link shown as code is an example of a link.
+      for (const [, anchor] of spec.replace(/`[^`\n]+`/g, '').matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(anchor), `${path}: #${anchor} names no heading`);
     }
 
     // Prose outside headings, code blocks and code spans: a section or an

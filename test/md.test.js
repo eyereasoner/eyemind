@@ -96,6 +96,28 @@ export const tests = {
     assert.ok(answer.includes('| [Ada\\_L](https://example.org/a_b?x=1,2) | Tea | "\\[x\\](https://example.org/)" |'), answer);
   },
 
+  'Logic Markdown explains introduced things under one number and rejects a proof that swaps them'() {
+    const loaded = compile(readFileSync(new URL('../examples/existential-rules-md.md', import.meta.url), 'utf8'));
+    const { proof } = run(loaded.program, { proof: true });
+    const text = explainMd(loaded, proof);
+    assert.ok(text.includes('| Dora | *meeting 1* |'));
+    assert.ok(text.includes('attends(Dora, *meeting 1*) follows from meeting(Ann, Dora, *meeting 1*)'));
+    // Give Bob the parent that was introduced for Ann.
+    const forged = proof.replace(/(skolem\(\d+, 'V1', \[)'Bob'/g, "$1'Ann'");
+    assert.notEqual(forged, proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+  },
+
+  'Logic Markdown says why it refuses an introduced thing'() {
+    const rule = (...conditions) => ['## Facts', '### person', '| N |', '| --- |', '| Ann |', '## Rules', '### has(?p, ?q)',
+      ...conditions.map((text) => '- ' + text), '## Questions', '- has(?p, ?q)'].join('\n');
+    assert.throws(() => compile(rule('person(?p)')), /\?q needs a positive body relation, a calculation or some \?q/);
+    assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?q')), /line 10: .*already introduced by some/);
+    assert.throws(() => compile(rule('person(?p)', 'person(?q)', 'some ?q')), /no other condition can use \?q/);
+    assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?r')), /some \?r needs \?r in the rule head/);
+    assert.throws(() => compile(rule('person(?p)', 'has(?p, ?r)', 'some ?q')), /a new thing cannot depend on its own result through has/);
+  },
+
   'Logic Markdown quotes data, preserves question order and never executes fenced text'() {
     const source = [
       '```js', 'throw Error("unreachable")', '## Questions', '- hidden(?x)', '```',

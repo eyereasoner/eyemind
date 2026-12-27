@@ -568,6 +568,19 @@ export const tests = [
     assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
   }],
 
+  ['Logic Markdown shows local and introduced things without leaving the page', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=lost-umbrellas-md`);
+    assert.equal(await page.evaluate("document.querySelector('#input-preview tbody td span').title"), '#umbrella-1');
+    assert.equal(await page.evaluate("document.querySelectorAll('#input-preview a').length"), 0);
+    await p.run();
+    assert.equal(await page.evaluate("document.querySelector('#output-preview td').textContent"), 'umbrella with a wooden handle');
+    await p.open(`${base}#example=existential-rules-md`, 390, true);
+    await p.run();
+    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('#output-preview em')].map((node) => node.textContent)"),
+      ['parent 1', 'parent 2', 'invoice 1', 'invoice 2', 'meeting 1', 'meeting 1']);
+  }],
+
   ['Logic Markdown shows the discount table and explains a checked answer', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=discount-md`);

@@ -1,0 +1,180 @@
+# Somebody's parent, somebody's invoice in Logic Markdown
+
+*Rules give each person a parent, each customer one invoice and two colleagues a shared meeting, all unnamed.*
+
+[existential-rules-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules-md.jsonld) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules-md.jsonld) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules-md)
+
+## The question
+
+Every person has a parent, and every customer who ordered has an invoice.
+How can a rule say so when nobody has named the parent or the invoice?
+
+## Historical background
+
+The chase grew out of work on database dependencies. Maier, Mendelzon and
+Sagiv used it to test what follows when dependencies constrain the rows a
+database may contain. Rules that require another object have a similar
+constructive reading. Applying the rule supplies a witness, as with the
+parents and invoices here.
+[Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
+
+## What we tell eyemind
+
+The condition `some ?parent` introduces a thing without a name. Which thing
+it is depends on the rule and on the other values in its head. For the
+invoice that is only the customer, so the lamp and the desk share one.
+The meeting gets its own relation first. Two more rules then let both
+colleagues attend it.
+
+```markdown
+<!-- A rule can say that something exists without knowing what it is. Each
+     person has a parent, each customer one invoice, and two colleagues share
+     a meeting. The condition some introduces the unnamed thing. -->
+
+# Somebody's parent, somebody's invoice
+
+Ann has a parent. We do not know who. Can we reason about **somebody we
+cannot name** without mixing them up with anybody else?
+
+## Facts
+
+### person
+
+| Name |
+| --- |
+| Ann |
+| Bob |
+
+### knownParent
+
+| Child | Parent |
+| --- | --- |
+| Dan | Eve |
+| Fay | Eve |
+
+### ordered
+
+| Customer | Product |
+| --- | --- |
+| Carl | lamp |
+| Carl | desk |
+| Dora | chair |
+
+### colleague
+
+| One | Other |
+| --- | --- |
+| Ann | Dora |
+
+## Rules
+
+Every person has some parent. The parents of Ann and Bob are different things.
+
+### hasParent(?child, ?parent)
+
+- person(?child)
+- some ?parent
+
+### hasParent(?child, ?parent)
+
+- knownParent(?child, ?parent)
+
+### sibling(?one, ?other)
+
+- hasParent(?one, ?parent)
+- hasParent(?other, ?parent)
+- ?one != ?other
+
+The invoice depends on the customer alone. Carl orders twice and gets one.
+
+### invoice(?customer, ?invoice)
+
+- ordered(?customer, ?product)
+- some ?invoice
+
+An unnamed thing can take part in further rules like any other.
+
+### meeting(?one, ?other, ?meeting)
+
+- colleague(?one, ?other)
+- some ?meeting
+
+### attends(?person, ?meeting)
+
+- meeting(?person, ?other, ?meeting)
+
+### attends(?person, ?meeting)
+
+- meeting(?other, ?person, ?meeting)
+
+## Questions
+
+- hasParent(?child, ?parent)
+- sibling(?one, ?other)
+- invoice(?customer, ?invoice)
+- attends(?person, ?meeting)
+
+## Expectations
+
+- [x] sibling(Dan, Fay)
+- [ ] sibling(Ann, Bob)
+- [ ] hasParent(Ann, Eve)
+```
+
+## What eyemind concludes
+
+```text
+### hasParent(?child, ?parent)
+
+| child | parent |
+| --- | --- |
+| Ann | *parent 1* |
+| Bob | *parent 2* |
+| Dan | Eve |
+| Fay | Eve |
+
+### sibling(?one, ?other)
+
+| one | other |
+| --- | --- |
+| Dan | Fay |
+| Fay | Dan |
+
+### invoice(?customer, ?invoice)
+
+| customer | invoice |
+| --- | --- |
+| Carl | *invoice 1* |
+| Dora | *invoice 2* |
+
+### attends(?person, ?meeting)
+
+| person | meeting |
+| --- | --- |
+| Ann | *meeting 1* |
+| Dora | *meeting 1* |
+```
+
+## What the proof establishes
+
+The verdict is **checked**. The checker rebuilds each unnamed thing from its
+rule and the values in the head. Ann and Bob have different parents, so
+nothing makes them siblings. Dan and Fay share Eve. The two rows for
+`meeting 1` are about one meeting.
+
+The numbers belong to this answer. Another question can number the same
+things differently.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/existential-rules-md.md
+node bin/eyemind.js --explain examples/existential-rules-md.md
+node bin/eyemind.js --prove-and-check examples/existential-rules-md.md
+```
+
+Add the row `| Carl |` to `person`. Carl gets a parent and keeps the single invoice.
+
+Then add a rule `person(?parent)` with the condition `hasParent(?child, ?parent)`.
+Every new parent would now need a parent. eyemind refuses the program and
+names the line with `some`.
