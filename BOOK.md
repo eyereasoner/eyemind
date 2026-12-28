@@ -195,7 +195,8 @@ The [catalog](https://eyereasoner.github.io/eyemind/examples/) opens each
 example in the playground. You can edit the program, check a saved proof,
 look for unused clauses or process a log of RDF messages one at a time.
 The [browser conformance suites](https://eyereasoner.github.io/eyemind/playground/conformance)
-let you run individual cases for Logic Script, Logical English, Prolog, Datalog and Logic Markdown.
+let you run individual cases for Logic Script, Logical English, Prolog, Datalog,
+Logic Markdown and Notation3.
 
 The playground runs the reasoner in your own browser. **Share link** copies
 a link that contains your program, its options and a loaded proof, so a
@@ -342,26 +343,11 @@ therefore looks only at combinations with something new in them: a
 connection found a moment ago, and the roads that continue from it. On a
 large map that saves a great deal of work.
 
-Suppose we ask which towns we can reach from Ghent. The first time
-eyemind looks up derived connections by departure town, it builds an
-index in the order it found them. If a later round discovers more
-connections, the next lookup adds just those to the index. Looking up
-connections by destination uses a separate index, built when needed.
-
-Now ask whether we can get from Ghent to Liège. With both towns known,
-eyemind can look up a derived connection directly by the number it
-gave the fact. The entry gives the connection's place in the list,
-so a rule can tell whether it has seen that connection before.
-
 On a busy map there might be a hundred towns through which we can
-reach Liège. Consider a rule that joins two connections to make a
-third. When it works in written order and only the destination is
-left to fill in, eyemind can remember the destinations it has already
-reached from Ghent in this search. Once it finds Liège by way of
-Brussels, it can skip Liège on the list of destinations from Leuven.
-The first route still supplies the proof. If the rule also reports
-the town along the way, the two routes give different answers and
-eyemind keeps both.
+reach Liège. One of them is enough to know that we can get there, and
+the first route found supplies the proof, so eyemind can often skip the
+others. If the rule also reports the town along the way, each route
+gives a different answer and eyemind keeps them all.
 
 Does it matter in which order the rules are applied? As long as rules
 only add conclusions, it does not. A new fact never makes an earlier
@@ -416,11 +402,11 @@ write arithmetic as terms instead, `is(Y, add(X, 1))` and `gt(X, 1)`, and
 if you write `X + 1` the program stops with a message telling you what to
 write. In return, integers are exact at any size, a number is a float only
 when you write `float(N)`, and integers and floats are never silently
-converted into each other. Logical English, Notation3 and SPARQL use exact decimals,
-so 0.1 plus 0.2 is exactly 0.3. eyemind computes `exp`, logarithms,
-trigonometric functions and `pow` of floats itself rather than asking the
-computer's math library, so a float result is the same on every computer and
-a saved proof checks on any of them.
+converted into each other. Logical English, Logic Markdown, Notation3 and
+SPARQL use exact decimals, so 0.1 plus 0.2 is exactly 0.3. eyemind computes
+`exp`, logarithms, trigonometric functions and `pow` of floats itself rather
+than asking the computer's math library, so a float result is the same on
+every computer and a saved proof checks on any of them.
 
 ### 1.4 Words, text and data
 
@@ -443,9 +429,7 @@ compound term apart into its name and arguments.
 
 A term is ground when it contains no unbound variables. For example,
 `is_ground(pair('ann', _))` fails. Negation allows that anonymous variable
-because it asks whether any value would work. For larger terms, eyemind
-tracks the parts it has checked so it can skip repeated work. A check
-that depends on a binding must be repeated after backtracking.
+because it asks whether any value would work.
 
 Data that you don't trust can be read without being run. `facts_from`
 and its JSON-LD spelling `FactsFrom` read terms as facts. Use them to read
@@ -868,16 +852,6 @@ certify a result, for instance because it rests on `compare/3` over terms
 that are not ground, eyemind refuses to give a proof rather than hand you
 one that has not been checked.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
-
-Logic Script lets `0.0` and `-0.0` unify. If a rule has already bound a
-variable to `0.0`, it can use a derived fact containing `-0.0`. The proof
-cites the fact with its original sign, and the checker keeps the rule's
-existing binding when it reconstructs the conclusion.
-
-When two questions consult the same chain of call tables, the checker
-reuses its summary of that chain. It walks the dependencies with an
-explicit stack so a long chain can be checked without nesting one
-JavaScript call per table.
 
 ### 3.3 Questions, halts and limits
 
@@ -1747,7 +1721,7 @@ check_result(2, true).
 In this Prolog, relations are **sets**: if an answer can be derived in two
 ways, it is still reported once. The order of the clauses can affect how
 answers are found and whether a search finishes. The subset includes lists
-and records, exact arithmetic, negation with `\+`, `aggregate_all/3`,
+and records, exact integer arithmetic, negation with `\+`, `aggregate_all/3`,
 `findall/3`, grammar rules with `-->`, and a library with `append/3`,
 `member/2`, `between/3` and other familiar predicates.
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
@@ -2060,7 +2034,7 @@ The input opens as a page. Choose **Edit source** to change a count, then
 **Preview** to read the revised table. **Run** uses the source in either view.
 The output shows the answer tables and, with `--explain`, the evidence.
 **View source** shows the Markdown behind the result. **Save output** saves
-that same text. Proofs and check reports keep their own text format.
+that same text. A proof and its check report open as pages too.
 
 The preview shows headings, paragraphs, tables, lists, checkboxes and code.
 It supports emphasis and web links in prose and treats HTML as text.
@@ -2508,15 +2482,9 @@ puzzle with many entangled choices can reach the bound on inferences. eyemind
 then reports an error and no answer. A proof can also grow too large to
 certify, and then only the proof is refused.
 Placing five pigeons in four holes already takes a proof of 12 MB. A proof for 256 cars
-takes 6 MB. Among the input languages only Logic Script, Logic
-Markdown and Notation3 have a notation for alternatives in conclusions, and
-credential programs refuse them.
-
-[Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
-states its Beetle examples in another way. They keep both alternatives together in one
-sentence, as a single fact about two colours, and a rule says that whatever
-follows from each of the two follows from the choice. That rule is part of the
-program, so its author decides how far the reasoning about choices goes.
+takes 6 MB. Among the input languages, Logic Script, Logic Markdown,
+Notation3 and Logical English have a notation for alternatives in
+conclusions. Credential programs refuse them.
 
 ### 8.2 Probabilities without rounding
 
@@ -4471,9 +4439,9 @@ through `npm test`.
 
 The example tests compare each example's saved conclusions and proof, and
 check every saved proof. Bundled proofs and check reports are saved as
-JSON-LD documents. After an intentional change to an example,
-regenerate its files with `node tools/update-examples.js [NAME ...]` and
-review the differences.
+JSON-LD documents, and as Logic Markdown for the Logic Markdown examples.
+After an intentional change to an example, regenerate its files with
+`node tools/update-examples.js [NAME ...]` and review the differences.
 
 ### 21.2 Upstream suites and benchmarks
 

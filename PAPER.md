@@ -266,9 +266,9 @@ and so tells the reader exactly what remains to be confirmed.
 
 The same care applies to numbers. Computers usually represent decimal
 fractions approximately, so that 0.1 plus 0.2 comes out slightly different
-from 0.3. Logical English and SPARQL in eyemind calculate such decimals
-exactly, and whole numbers are exact at any size. An amount of money in a
-proof is the amount one would find on paper.
+from 0.3. Logical English, Logic Markdown, Notation3 and SPARQL in eyemind
+calculate such decimals exactly, and whole numbers are exact at any size. An
+amount of money in a proof is the amount one would find on paper.
 
 ## 6. One reasoner, many languages
 

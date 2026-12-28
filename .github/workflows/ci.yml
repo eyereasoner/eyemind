@@ -33,7 +33,7 @@ jobs:
           node-version: ${{ matrix.node }}
       # The upstream test suites, kept between runs so that a run needs no
       # network: the key changes when npm run sync records new revisions.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             .cache/w3c
