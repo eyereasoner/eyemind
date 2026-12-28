@@ -191,7 +191,7 @@ it is certain that car64 needs an inspection.
 ## What the proof establishes
 
 Every car requires inspection, and no colour is chosen. The report counts
-1,152 steps for 64 claims, eighteen per car. Only statements connected
+576 steps for 64 claims, nine per car. Only statements connected
 to a car take part in the question about it. Choosing exactly one colour per car would
 already give 2⁶⁴ combinations, and an inclusive or also permits both.
 

@@ -23,7 +23,7 @@ Verde divide-se em agradável e bonito, cada um com quatro ramos terminais. Azul
 é certo que o Carocha é belo.
 
 % consulta caso aberto
-está em aberto se o Carocha é agradável, como em [nunca é o caso que o Carocha é agradável, o Carocha é agradável11, o Carocha é agradável21, o Carocha é belo, o Carocha é bonito, o Carocha é bonito1, o Carocha é bonito11, o Carocha é bonito21, o Carocha é verde].
+está em aberto se o Carocha é agradável, como em [nunca é o caso que o Carocha é agradável, o Carocha é belo, o Carocha é bonito, o Carocha é bonito1, o Carocha é bonito11, o Carocha é bonito21, o Carocha é verde].
 ```
 
 ## O que a prova estabelece

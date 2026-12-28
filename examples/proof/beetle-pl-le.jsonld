@@ -96,7 +96,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
+      "fact": "struct('cases:clause', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
       "by": "clause(9)",
       "bindings": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
+      "fact": "struct('cases:clause', never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
       "by": "clause(10)",
       "bindings": [
         {
@@ -152,9 +152,9 @@
         "struct('cases:clause', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
         "struct('cases:clause', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
         "struct('cases:clause', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
-        "struct('cases:clause', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
+        "struct('cases:clause', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
         "struct('cases:clause', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-        "struct('cases:clause', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
+        "struct('cases:clause', never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
       ]
     },
     {
@@ -185,26 +185,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('jest_piękny', 'Garbus'), D)",
+      "goal": "struct('cases:relevant', struct('jest_piękny', 'Garbus'), D)",
       "answers": [
-        "struct('cases:connected', struct('jest_piękny', 'Garbus'), [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
+        "struct('cases:relevant', struct('jest_piękny', 'Garbus'), [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('jest_piękny', 'Garbus')], [], E)",
+      "goal": "struct('cases:gather', [struct('jest_piękny', 'Garbus')], [never(struct('jest_piękny', 'Garbus'))], E)",
       "answers": [
-        "struct('cases:reach', [struct('jest_piękny', 'Garbus')], [], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
+        "struct('cases:gather', [struct('jest_piękny', 'Garbus')], [never(struct('jest_piękny', 'Garbus'))], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [])",
+      "goal": "struct('amounts:upto', 1, F)",
+      "answers": [
+        "struct('amounts:upto', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', struct('jest_piękny', 'Garbus'), G)",
+      "answers": [
+        "struct('cases:helps', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
+        "struct('cases:helps', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('jest_piękny', 'Garbus'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('jest_piękny', 'Garbus'), F)",
+      "goal": "struct('cases:clause', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('jest_piękny', 'Garbus'), H)",
       "answers": [
         "struct('cases:clause', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
         "struct('cases:clause', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
@@ -212,367 +232,194 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [], [], G, H, I)",
+      "goal": "struct('amounts:upto', 2, I)",
       "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], ...J], J)"
+        "struct('amounts:upto', 2, 1)",
+        "struct('amounts:upto', 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [])",
+      "goal": "struct('cases:settled', never(jest_zielony('Garbus')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', K, [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-      "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-        "struct('cases:member', never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', L, [never(jest_niebieski('Garbus'))])",
-      "answers": [
-        "struct('cases:member', never(jest_niebieski('Garbus')), [never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', M, [])",
+      "goal": "struct('cases:clause', never(jest_zielony('Garbus')), [never(jest_zielony('Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('jest_piękny', 'Garbus'), N)",
+      "goal": "struct('cases:clause', jest_zielony('Garbus'), _9)",
       "answers": [
-        "struct('cases:atom', struct('jest_piękny', 'Garbus'), struct('jest_piękny', 'Garbus'))"
+        "struct('cases:clause', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(jest_niebieski('Garbus')), N)",
-      "answers": [
-        "struct('cases:atom', never(jest_niebieski('Garbus')), jest_niebieski('Garbus'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [])",
+      "goal": "struct('cases:settled', never(jest_niebieski('Garbus')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [], O)",
-      "answers": [
-        "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(jest_niebieski('Garbus'))], [], P)",
-      "answers": [
-        "struct('cases:atoms', [never(jest_niebieski('Garbus'))], [], [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [], Q)",
-      "answers": [
-        "struct('cases:atoms', [], [], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], R, S, T)",
-      "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], ...U], U)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [])",
+      "goal": "struct('cases:clause', never(jest_niebieski('Garbus')), [never(jest_niebieski('Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', V, [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
+      "goal": "struct('cases:clause', jest_niebieski('Garbus'), _9)",
       "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
-        "struct('cases:member', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
+        "struct('cases:clause', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', W, [never(jest_zielony('Garbus'))])",
+      "goal": "struct('cases:further', [jest_niebieski('Garbus'), jest_zielony('Garbus')], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], K)",
       "answers": [
-        "struct('cases:member', never(jest_zielony('Garbus')), [never(jest_zielony('Garbus'))])"
+        "struct('cases:further', [jest_niebieski('Garbus'), jest_zielony('Garbus')], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(jest_zielony('Garbus')), X)",
+      "goal": "struct('cases:gather', [jest_niebieski('Garbus'), jest_zielony('Garbus')], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus')], L)",
       "answers": [
-        "struct('cases:atom', never(jest_zielony('Garbus')), jest_zielony('Garbus'))"
+        "struct('cases:gather', [jest_niebieski('Garbus'), jest_zielony('Garbus')], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [])",
+      "goal": "struct('cases:helps', jest_niebieski('Garbus'), M)",
+      "answers": [
+        "struct('cases:helps', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', jest_niebieski('Garbus'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], Y)",
-      "answers": [
-        "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], Z)",
-      "answers": [
-        "struct('cases:atoms', [never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], A1)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], B1, C1, D1)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], E1, E1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus')], F1)",
-      "answers": [
-        "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus')], G1)",
-      "answers": [
-        "struct('cases:reach', [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('cases:clause', jest_niebieski('Garbus'), [jest_niebieski('Garbus')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', jest_zielony('Garbus'), H1)",
+      "goal": "struct('cases:clause', jest_niebieski('Garbus'), N)",
       "answers": [
-        "struct('cases:clause', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-        "struct('cases:clause', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
+        "struct('cases:clause', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], I1, J1, K1)",
-      "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')], ...L1], L1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], M1, N1, O1)",
-      "answers": [
-        "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')], ...P1], P1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('cases:settled', jest_zielony('Garbus'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', Q1, [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', R1, [jest_niebieski('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', jest_zielony('Garbus'), S1)",
-      "answers": [
-        "struct('cases:atom', jest_zielony('Garbus'), jest_zielony('Garbus'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', jest_niebieski('Garbus'), S1)",
-      "answers": [
-        "struct('cases:atom', jest_niebieski('Garbus'), jest_niebieski('Garbus'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('cases:clause', jest_zielony('Garbus'), [jest_zielony('Garbus')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], T1)",
+      "goal": "struct('cases:clause', never(jest_zielony('Garbus')), _14)",
       "answers": [
-        "struct('cases:atoms', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
+        "struct('cases:clause', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], U1)",
+      "goal": "struct('cases:helps', jest_zielony('Garbus'), M)",
       "answers": [
-        "struct('cases:atoms', [jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')])"
+        "struct('cases:helps', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('jest_piękny', 'Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], V1, W1, X1)",
+      "goal": "struct('cases:clause', jest_zielony('Garbus'), P)",
       "answers": [
-        "struct('cases:collect', [], [struct('jest_piękny', 'Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], Y1, Y1)"
+        "struct('cases:clause', jest_zielony('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], Z1)",
+      "goal": "struct('cases:clause', never(jest_niebieski('Garbus')), _16)",
       "answers": [
-        "struct('cases:reach', [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [])"
+        "struct('cases:clause', never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('amounts:upto', 4, R)",
       "answers": [
-        "struct('cases:member', jest_zielony('Garbus'), [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
+        "struct('amounts:upto', 4, 1)",
+        "struct('amounts:upto', 4, 2)",
+        "struct('amounts:upto', 4, 3)",
+        "struct('amounts:upto', 4, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], A2)",
+      "goal": "struct('amounts:upto', 3, S)",
       "answers": [
-        "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [])"
+        "struct('amounts:upto', 3, 1)",
+        "struct('amounts:upto', 3, 2)",
+        "struct('amounts:upto', 3, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('cases:further', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], T)",
+      "answers": [
+        "struct('cases:further', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:gather', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], U)",
+      "answers": [
+        "struct('cases:gather', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(jest_niebieski('Garbus')), V)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', jest_niebieski('Garbus'), B2)",
+      "goal": "struct('cases:clause', never(jest_niebieski('Garbus')), W)",
       "answers": [
-        "struct('cases:clause', jest_niebieski('Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-        "struct('cases:clause', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
+        "struct('cases:clause', never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], C2, D2, E2)",
+      "goal": "struct('cases:clause', never(struct('jest_piękny', 'Garbus')), _23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(jest_zielony('Garbus')), V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', never(jest_zielony('Garbus')), Y)",
       "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], F2, F2)"
+        "struct('cases:clause', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
+      "goal": "struct('amounts:upto', 0, Z)",
+      "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
+      "goal": "struct('cases:further', [], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus'), never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [], A1)",
       "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], G2, H2, I2)",
-      "answers": [
-        "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], J2, J2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], K2, L2, M2)",
-      "answers": [
-        "struct('cases:collect', [], [jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], N2, N2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], O2)",
-      "answers": [
-        "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_niebieski('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], P2)",
-      "answers": [
-        "struct('cases:reach', [jest_niebieski('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], Q2)",
-      "answers": [
-        "struct('cases:reach', [], [jest_niebieski('Garbus'), jest_zielony('Garbus'), struct('jest_piękny', 'Garbus')], [])"
+        "struct('cases:further', [], [never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus'), never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], [], [])"
       ]
     },
     {
@@ -584,1151 +431,280 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], R2)",
+      "goal": "struct('cases:search', set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')",
       "answers": [
-        "struct('cases:next', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:unit', never(struct('jest_piękny', 'Garbus'))))",
-        "struct('cases:next', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:split', never(struct('jest_piękny', 'Garbus'))))"
+        "struct('cases:search', set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
+      "goal": "struct('cases:step', [never(struct('jest_piękny', 'Garbus'))], set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')",
+      "answers": [
+        "struct('cases:step', [never(struct('jest_piękny', 'Garbus'))], set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('jest_piękny', 'Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
+      "goal": "struct('cases:branch', [never(struct('jest_piękny', 'Garbus'))], set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')",
+      "answers": [
+        "struct('cases:branch', [never(struct('jest_piękny', 'Garbus'))], set(c(never(struct('jest_piękny', 'Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))), c(struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), B1)",
+      "answers": [
+        "struct('cases:search', set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), C1)",
+      "answers": [
+        "struct('cases:step', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [S2], [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
+      "goal": "struct('cases:branch', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), D1)",
       "answers": [
-        "struct('cases:member', [never(struct('jest_piękny', 'Garbus'))], [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
+        "struct('cases:branch', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], set(c(never(jest_niebieski('Garbus'))), c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [T2], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [U2], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [V2], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [W2], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('jest_piękny', 'Garbus'))), [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], 'none')",
+      "goal": "struct('cases:search', set('c'), E1)",
       "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('jest_piękny', 'Garbus'))), [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], 'none')"
+        "struct('cases:search', set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('jest_piękny', 'Garbus')), X2)",
+      "goal": "struct('cases:step', [], set('c'), F1)",
       "answers": [
-        "struct('cases:opposite', never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'))"
+        "struct('cases:step', [], set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), 'none')",
+      "goal": "struct('cases:record', 'none', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], G1)",
       "answers": [
-        "struct('cases:branch', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), 'none')"
+        "struct('cases:record', 'none', [never(jest_niebieski('Garbus')), never(jest_zielony('Garbus'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), Y2)",
+      "goal": "struct('cases:record', 'none', [never(struct('jest_piękny', 'Garbus'))], 'none')",
       "answers": [
-        "struct('cases:assume', [[never(struct('jest_piękny', 'Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
+        "struct('cases:record', 'none', [never(struct('jest_piękny', 'Garbus'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [never(struct('jest_piękny', 'Garbus'))])",
-      "answers": [
-        "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [never(struct('jest_piękny', 'Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), Z2)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], struct('jest_piękny', 'Garbus'), A3)",
-      "answers": [
-        "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], struct('jest_piękny', 'Garbus'), [never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(jest_niebieski('Garbus'))], struct('jest_piękny', 'Garbus'), B3)",
-      "answers": [
-        "struct('cases:without', [never(jest_niebieski('Garbus'))], struct('jest_piękny', 'Garbus'), [never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('jest_piękny', 'Garbus'), C3)",
-      "answers": [
-        "struct('cases:without', [], struct('jest_piękny', 'Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), D3)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [never(jest_zielony('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], struct('jest_piękny', 'Garbus'), E3)",
-      "answers": [
-        "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], struct('jest_piękny', 'Garbus'), [never(jest_zielony('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(jest_zielony('Garbus'))], struct('jest_piękny', 'Garbus'), F3)",
-      "answers": [
-        "struct('cases:without', [never(jest_zielony('Garbus'))], struct('jest_piękny', 'Garbus'), [never(jest_zielony('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), G3)",
-      "answers": [
-        "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('jest_piękny', 'Garbus')), [jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], struct('jest_piękny', 'Garbus'), H3)",
-      "answers": [
-        "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], struct('jest_piękny', 'Garbus'), [jest_zielony('Garbus'), jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_niebieski('Garbus')], struct('jest_piękny', 'Garbus'), I3)",
-      "answers": [
-        "struct('cases:without', [jest_niebieski('Garbus')], struct('jest_piękny', 'Garbus'), [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), J3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('jest_piękny', 'Garbus')), struct('jest_piękny', 'Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], K3)",
-      "answers": [
-        "struct('cases:solve', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], L3)",
-      "answers": [
-        "struct('cases:next', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:unit', never(jest_niebieski('Garbus'))))",
-        "struct('cases:next', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:unit', never(jest_zielony('Garbus'))))",
-        "struct('cases:next', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:split', never(jest_niebieski('Garbus'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [M3], [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": [
-        "struct('cases:member', [never(jest_niebieski('Garbus'))], [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-        "struct('cases:member', [never(jest_zielony('Garbus'))], [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N3], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])",
-      "answers": [
-        "struct('cases:member', [never(jest_zielony('Garbus'))], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(jest_niebieski('Garbus'))), [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], O3)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(jest_niebieski('Garbus'))), [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(jest_niebieski('Garbus')), P3)",
-      "answers": [
-        "struct('cases:opposite', never(jest_niebieski('Garbus')), jest_niebieski('Garbus'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), Q3)",
-      "answers": [
-        "struct('cases:branch', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), R3)",
-      "answers": [
-        "struct('cases:assume', [[never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_niebieski('Garbus')), [never(jest_niebieski('Garbus'))])",
-      "answers": [
-        "struct('cases:member', never(jest_niebieski('Garbus')), [never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_niebieski('Garbus')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), S3)",
-      "answers": [
-        "struct('cases:assume', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_niebieski('Garbus')), [never(jest_zielony('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(jest_zielony('Garbus'))], jest_niebieski('Garbus'), T3)",
-      "answers": [
-        "struct('cases:without', [never(jest_zielony('Garbus'))], jest_niebieski('Garbus'), [never(jest_zielony('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], jest_niebieski('Garbus'), U3)",
-      "answers": [
-        "struct('cases:without', [], jest_niebieski('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), V3)",
-      "answers": [
-        "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), [[jest_zielony('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_niebieski('Garbus')), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_niebieski('Garbus')), [jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], jest_niebieski('Garbus'), W3)",
-      "answers": [
-        "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], jest_niebieski('Garbus'), [jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_niebieski('Garbus')], jest_niebieski('Garbus'), X3)",
-      "answers": [
-        "struct('cases:without', [jest_niebieski('Garbus')], jest_niebieski('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), Y3)",
-      "answers": [
-        "struct('cases:assume', [], never(jest_niebieski('Garbus')), jest_niebieski('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], Z3)",
-      "answers": [
-        "struct('cases:solve', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], A4)",
-      "answers": [
-        "struct('cases:next', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], struct('cases:unit', never(jest_zielony('Garbus'))))",
-        "struct('cases:next', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], struct('cases:unit', jest_zielony('Garbus')))",
-        "struct('cases:next', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], struct('cases:split', never(jest_zielony('Garbus'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[jest_zielony('Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B4], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])",
-      "answers": [
-        "struct('cases:member', [never(jest_zielony('Garbus'))], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])",
-        "struct('cases:member', [jest_zielony('Garbus')], [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C4], [[jest_zielony('Garbus')]])",
-      "answers": [
-        "struct('cases:member', [jest_zielony('Garbus')], [[jest_zielony('Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(jest_zielony('Garbus'))), [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], D4)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(jest_zielony('Garbus'))), [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(jest_zielony('Garbus')), E4)",
-      "answers": [
-        "struct('cases:opposite', never(jest_zielony('Garbus')), jest_zielony('Garbus'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), F4)",
-      "answers": [
-        "struct('cases:branch', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), G4)",
-      "answers": [
-        "struct('cases:assume', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [never(jest_zielony('Garbus'))])",
-      "answers": [
-        "struct('cases:member', never(jest_zielony('Garbus')), [never(jest_zielony('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), H4)",
-      "answers": [
-        "struct('cases:assume', [[jest_zielony('Garbus')]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [jest_zielony('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_zielony('Garbus')], jest_zielony('Garbus'), I4)",
-      "answers": [
-        "struct('cases:without', [jest_zielony('Garbus')], jest_zielony('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], jest_zielony('Garbus'), J4)",
-      "answers": [
-        "struct('cases:without', [], jest_zielony('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(jest_zielony('Garbus')), jest_zielony('Garbus'), K4)",
-      "answers": [
-        "struct('cases:assume', [], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[]], L4)",
-      "answers": [
-        "struct('cases:solve', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[]], M4)",
-      "answers": [
-        "struct('cases:next', [[]], 'empty')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[]])",
-      "answers": [
-        "struct('cases:member', [], [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N4], [[]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', 'empty', [[]], O4)",
-      "answers": [
-        "struct('cases:step', 'empty', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:possible', jest_zielony(P4))",
+      "goal": "struct('cases:possible', jest_zielony(H1))",
       "answers": [
         "struct('cases:possible', jest_zielony('Garbus'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:possible', jest_niebieski(Q4))",
+      "goal": "struct('cases:possible', jest_niebieski(I1))",
       "answers": [
         "struct('cases:possible', jest_niebieski('Garbus'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('jest_piękny', R4)",
+      "goal": "struct('jest_piękny', J1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'otwarty przypadek', S4, T4)",
+      "goal": "struct('le:answer', 'otwarty przypadek', K1, L1)",
       "answers": [
         "struct('le:answer', 'otwarty przypadek', 'Garbus', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "open_case(jest_zielony(U4), V4)",
+      "goal": "open_case(jest_zielony(M1), N1)",
       "answers": [
         "open_case(jest_zielony('Garbus'), [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', jest_zielony('Garbus'), W4)",
+      "goal": "struct('cases:relevant', jest_zielony('Garbus'), O1)",
       "answers": [
-        "struct('cases:connected', jest_zielony('Garbus'), [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
+        "struct('cases:relevant', jest_zielony('Garbus'), [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_zielony('Garbus')], [], X4)",
+      "goal": "struct('cases:gather', [jest_zielony('Garbus')], [never(jest_zielony('Garbus'))], P1)",
       "answers": [
-        "struct('cases:reach', [jest_zielony('Garbus')], [], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
+        "struct('cases:gather', [jest_zielony('Garbus')], [never(jest_zielony('Garbus'))], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [], [], Y4, Z4, A5)",
+      "goal": "struct('cases:further', [never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus')), jest_zielony('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], Q1)",
       "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [], [], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], ...B5], B5)"
+        "struct('cases:further', [never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus')), jest_zielony('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [[jest_zielony('Garbus'), jest_niebieski('Garbus')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [], C5)",
+      "goal": "struct('cases:gather', [never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus')), jest_zielony('Garbus')], R1)",
       "answers": [
-        "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:gather', [never(jest_niebieski('Garbus'))], [never(jest_zielony('Garbus')), jest_zielony('Garbus')], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(jest_zielony('Garbus'))], [], D5)",
+      "goal": "struct('cases:further', [], [never(jest_zielony('Garbus')), jest_zielony('Garbus'), never(jest_niebieski('Garbus'))], [], S1)",
       "answers": [
-        "struct('cases:atoms', [never(jest_zielony('Garbus'))], [], [jest_zielony('Garbus')])"
+        "struct('cases:further', [], [never(jest_zielony('Garbus')), jest_zielony('Garbus'), never(jest_niebieski('Garbus'))], [], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], E5, F5, G5)",
+      "goal": "struct('cases:solve', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:open', T1))",
       "answers": [
-        "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [[jest_zielony('Garbus'), jest_niebieski('Garbus')], ...H5], H5)"
+        "struct('cases:solve', [[never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [])",
+      "goal": "struct('cases:search', set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', U1))",
+      "answers": [
+        "struct('cases:search', set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(jest_zielony('Garbus'))], set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', V1))",
+      "answers": [
+        "struct('cases:step', [never(jest_zielony('Garbus'))], set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(jest_zielony('Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], I5)",
+      "goal": "struct('cases:branch', [never(jest_zielony('Garbus'))], set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', W1))",
       "answers": [
-        "struct('cases:atoms', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:branch', [never(jest_zielony('Garbus'))], set(c(never(jest_zielony('Garbus'))), c(jest_zielony('Garbus'), jest_niebieski('Garbus'))), struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], J5)",
+      "goal": "struct('cases:search', set(c(jest_niebieski('Garbus'))), X1)",
       "answers": [
-        "struct('cases:atoms', [jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:search', set(c(jest_niebieski('Garbus'))), struct('cases:open', [jest_niebieski('Garbus')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], K5)",
+      "goal": "struct('cases:step', [jest_niebieski('Garbus')], set(c(jest_niebieski('Garbus'))), Y1)",
       "answers": [
-        "struct('cases:atoms', [], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:step', [jest_niebieski('Garbus')], set(c(jest_niebieski('Garbus'))), struct('cases:open', [jest_niebieski('Garbus')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], L5, M5, N5)",
-      "answers": [
-        "struct('cases:collect', [], [], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], O5, O5)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus')], P5)",
-      "answers": [
-        "struct('cases:reach', [jest_zielony('Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_zielony('Garbus'), [jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus')], Q5)",
-      "answers": [
-        "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_zielony('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [jest_zielony('Garbus')])",
+      "goal": "struct('cases:clash', [jest_niebieski('Garbus')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], R5, S5, T5)",
+      "goal": "struct('cases:branch', [jest_niebieski('Garbus')], set(c(jest_niebieski('Garbus'))), Z1)",
       "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], ...U5], U5)"
+        "struct('cases:branch', [jest_niebieski('Garbus')], set(c(jest_niebieski('Garbus'))), struct('cases:open', [jest_niebieski('Garbus')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_zielony('Garbus')])",
+      "goal": "struct('cases:search', 'set', A2)",
+      "answers": [
+        "struct('cases:search', 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [], 'set', B2)",
+      "answers": [
+        "struct('cases:step', [], 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', []), [jest_niebieski('Garbus')], C2)",
+      "answers": [
+        "struct('cases:record', struct('cases:open', []), [jest_niebieski('Garbus')], struct('cases:open', [jest_niebieski('Garbus')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', [jest_niebieski('Garbus')]), [never(jest_zielony('Garbus'))], struct('cases:open', D2))",
+      "answers": [
+        "struct('cases:record', struct('cases:open', [jest_niebieski('Garbus')]), [never(jest_zielony('Garbus'))], struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:shown', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')], E2)",
+      "answers": [
+        "struct('cases:shown', [never(jest_zielony('Garbus')), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', never(struct('jest_piękny', 'Garbus')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_zielony('Garbus')])",
+      "goal": "struct('cases:clause', never(struct('jest_piękny', 'Garbus')), [never(struct('jest_piękny', 'Garbus'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], V5)",
+      "goal": "struct('cases:completed', [struct('jest_piękny', 'Garbus')], [never(jest_zielony('Garbus')), jest_niebieski('Garbus')], F2)",
       "answers": [
-        "struct('cases:atoms', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:completed', [struct('jest_piękny', 'Garbus')], [never(jest_zielony('Garbus')), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], W5)",
+      "goal": "struct('cases:shown', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus')), jest_niebieski('Garbus')], G2)",
       "answers": [
-        "struct('cases:atoms', [never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')])"
+        "struct('cases:shown', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus')), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], X5, Y5, Z5)",
-      "answers": [
-        "struct('cases:collect', [[jest_zielony('Garbus'), jest_niebieski('Garbus')]], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], A6, A6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:known', [jest_zielony('Garbus'), jest_niebieski('Garbus')], [jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], B6, C6, D6)",
-      "answers": [
-        "struct('cases:collect', [], [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], E6, E6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus')], F6)",
-      "answers": [
-        "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus')])",
+      "goal": "struct('cases:clause', never(struct('jest_piękny', 'Garbus')), H2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], G6, H6, I6)",
+      "goal": "struct('cases:completed', [], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus')), jest_niebieski('Garbus')], I2)",
       "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], J6, J6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], [jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], K6, L6, M6)",
-      "answers": [
-        "struct('cases:collect', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))]], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], N6, N6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:known', [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_zielony('Garbus'), [jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], O6, P6, Q6)",
-      "answers": [
-        "struct('cases:collect', [], [jest_niebieski('Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], R6, R6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], S6)",
-      "answers": [
-        "struct('cases:reach', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], T6)",
-      "answers": [
-        "struct('cases:reach', [struct('jest_piękny', 'Garbus'), jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], U6)",
-      "answers": [
-        "struct('cases:reach', [jest_zielony('Garbus')], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], V6)",
-      "answers": [
-        "struct('cases:reach', [], [struct('jest_piękny', 'Garbus'), jest_niebieski('Garbus'), jest_zielony('Garbus')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', W6))",
-      "answers": [
-        "struct('cases:solve', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], X6)",
-      "answers": [
-        "struct('cases:next', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:unit', never(jest_zielony('Garbus'))))",
-        "struct('cases:next', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:split', never(jest_zielony('Garbus'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Y6], [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": [
-        "struct('cases:member', [never(jest_zielony('Garbus'))], [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Z6], [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A7], [[jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B7], [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(jest_zielony('Garbus'))), [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', C7))",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(jest_zielony('Garbus'))), [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), struct('cases:open', D7))",
-      "answers": [
-        "struct('cases:branch', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), struct('cases:open', [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), E7)",
-      "answers": [
-        "struct('cases:assume', [[never(jest_zielony('Garbus'))], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), F7)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))], [jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])",
-      "answers": [
-        "struct('cases:member', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), G7)",
-      "answers": [
-        "struct('cases:assume', [[jest_zielony('Garbus'), jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [jest_zielony('Garbus'), jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [jest_niebieski('Garbus')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], jest_zielony('Garbus'), H7)",
-      "answers": [
-        "struct('cases:without', [jest_zielony('Garbus'), jest_niebieski('Garbus')], jest_zielony('Garbus'), [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [jest_niebieski('Garbus')], jest_zielony('Garbus'), I7)",
-      "answers": [
-        "struct('cases:without', [jest_niebieski('Garbus')], jest_zielony('Garbus'), [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), J7)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], never(jest_zielony('Garbus')), jest_zielony('Garbus'), [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(jest_zielony('Garbus')), [never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], jest_zielony('Garbus'), K7)",
-      "answers": [
-        "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], jest_zielony('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(jest_niebieski('Garbus'))], jest_zielony('Garbus'), L7)",
-      "answers": [
-        "struct('cases:without', [never(jest_niebieski('Garbus'))], jest_zielony('Garbus'), [never(jest_niebieski('Garbus'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], M7)",
-      "answers": [
-        "struct('cases:solve', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], N7)",
-      "answers": [
-        "struct('cases:next', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:unit', jest_niebieski('Garbus')))",
-        "struct('cases:next', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:split', jest_niebieski('Garbus')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [O7], [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])",
-      "answers": [
-        "struct('cases:member', [jest_niebieski('Garbus')], [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', jest_niebieski('Garbus')), [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], P7)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', jest_niebieski('Garbus')), [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], struct('cases:open', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', jest_niebieski('Garbus'), Q7)",
-      "answers": [
-        "struct('cases:opposite', jest_niebieski('Garbus'), never(jest_niebieski('Garbus')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), R7)",
-      "answers": [
-        "struct('cases:branch', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), struct('cases:open', [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), S7)",
-      "answers": [
-        "struct('cases:assume', [[jest_niebieski('Garbus')], [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), [[struct('jest_piękny', 'Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), T7)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))]], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), [[struct('jest_piękny', 'Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', jest_niebieski('Garbus'), [never(jest_niebieski('Garbus'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], never(jest_niebieski('Garbus')), U7)",
-      "answers": [
-        "struct('cases:without', [struct('jest_piękny', 'Garbus'), never(jest_niebieski('Garbus'))], never(jest_niebieski('Garbus')), [struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(jest_niebieski('Garbus'))], never(jest_niebieski('Garbus')), V7)",
-      "answers": [
-        "struct('cases:without', [never(jest_niebieski('Garbus'))], never(jest_niebieski('Garbus')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], never(jest_niebieski('Garbus')), W7)",
-      "answers": [
-        "struct('cases:without', [], never(jest_niebieski('Garbus')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), X7)",
-      "answers": [
-        "struct('cases:assume', [], jest_niebieski('Garbus'), never(jest_niebieski('Garbus')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('jest_piękny', 'Garbus')]], Y7)",
-      "answers": [
-        "struct('cases:solve', [[struct('jest_piękny', 'Garbus')]], struct('cases:open', [struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('jest_piękny', 'Garbus')]], Z7)",
-      "answers": [
-        "struct('cases:next', [[struct('jest_piękny', 'Garbus')]], struct('cases:unit', struct('jest_piękny', 'Garbus')))",
-        "struct('cases:next', [[struct('jest_piękny', 'Garbus')]], struct('cases:split', struct('jest_piękny', 'Garbus')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('jest_piękny', 'Garbus')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A8], [[struct('jest_piękny', 'Garbus')]])",
-      "answers": [
-        "struct('cases:member', [struct('jest_piękny', 'Garbus')], [[struct('jest_piękny', 'Garbus')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('jest_piękny', 'Garbus')), [[struct('jest_piękny', 'Garbus')]], B8)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('jest_piękny', 'Garbus')), [[struct('jest_piękny', 'Garbus')]], struct('cases:open', [struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('jest_piękny', 'Garbus'), C8)",
-      "answers": [
-        "struct('cases:opposite', struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('jest_piękny', 'Garbus')]], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), D8)",
-      "answers": [
-        "struct('cases:branch', [[struct('jest_piękny', 'Garbus')]], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), struct('cases:open', [struct('jest_piękny', 'Garbus')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('jest_piękny', 'Garbus')]], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), E8)",
-      "answers": [
-        "struct('cases:assume', [[struct('jest_piękny', 'Garbus')]], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), F8)",
-      "answers": [
-        "struct('cases:assume', [], struct('jest_piękny', 'Garbus'), never(struct('jest_piękny', 'Garbus')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [], G8)",
-      "answers": [
-        "struct('cases:solve', [], struct('cases:open', []))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', H8, [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', never(jest_zielony('Garbus')), [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])",
-        "struct('cases:member', jest_niebieski('Garbus'), [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])",
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [never(jest_zielony('Garbus')), jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', I8, [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', jest_niebieski('Garbus'), [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])",
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', J8, [struct('jest_piękny', 'Garbus')])",
-      "answers": [
-        "struct('cases:member', struct('jest_piękny', 'Garbus'), [struct('jest_piękny', 'Garbus')])"
+        "struct('cases:completed', [], [struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus')), jest_niebieski('Garbus')], [jest_niebieski('Garbus'), struct('jest_piękny', 'Garbus'), never(jest_zielony('Garbus'))])"
       ]
     }
   ]

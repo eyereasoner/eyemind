@@ -14,7 +14,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 | car | open case |
 | --- | --- |
-| beetle | beautiful(beetle), green(beetle), nice11(beetle), nice21(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle) |
+| beetle | beautiful(beetle), green(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle) |
 
 ## What was checked
 

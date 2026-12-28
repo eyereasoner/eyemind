@@ -1,0 +1,49 @@
+# An archive permits research on its dataset and prohibits marketing. Some
+# requests say only that their purpose is one of two.
+# It decides what is certain anyway: academic or commercial research is allowed,
+# direct marketing or advertising prohibited. For a survey that is research or
+# marketing it shows the case that stands in the way of each decision.
+# Shows an ODRL policy with a purpose constraint, evaluated by cases with
+# log:or, log:never, log:certain and log:openCase.
+
+@prefix : <https://example.org/unclear-purpose#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix eval: <https://eyereasoner.github.io/eyemind/odrl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix list: <http://www.w3.org/2000/10/swap/list#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# A purpose falls under itself and under every broader category.
+{ ?request :purposeIn ?purposes . ?purposes list:member ?purpose } => { ?purpose :under ?purpose } .
+{ ?purpose :under ?category . ?category skos:broader ?broader } => { ?purpose :under ?broader } .
+
+# What each rule of the policy says about a request with a given purpose.
+{ ?policy odrl:permission ?rule } => { ?rule :states eval:Allowed } .
+{ ?policy odrl:prohibition ?rule } => { ?rule :states eval:Prohibited } .
+{
+  ?rule :states ?decision ; odrl:action ?action ; odrl:target ?target ; odrl:constraint ?constraint .
+  ?constraint odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ; odrl:rightOperand ?category .
+  ?request odrl:action ?action ; odrl:target ?target ; :purposeIn ?purposes .
+  ?purposes list:member ?purpose .
+  ?purpose :under ?category .
+} => { (?request ?purpose) :ruled ?decision } .
+
+# The decision for that purpose. A prohibition wins over a permission.
+{ (?request ?purpose) :ruled eval:Prohibited } => { (?request ?purpose) :gives eval:Prohibited } .
+{ (?request ?purpose) :ruled eval:Allowed . ?SCOPE log:notIncludes { (?request ?purpose) :ruled eval:Prohibited } } => { (?request ?purpose) :gives eval:Allowed } .
+
+# A request has its one purpose, or exactly one of two.
+{ ?request :purposeIn ?purposes . ?purposes list:length 1 ; list:member ?purpose } => { ?request odrl:purpose ?purpose } .
+{ ?request :purposeIn ?purposes . ?purposes list:length 2 . (?purposes 0) list:memberAt ?one . (?purposes 1) list:memberAt ?two } => { ?request :eitherOf (?one ?two) } .
+{ ?request :eitherOf (?one ?two) } => { { ?request odrl:purpose ?one } log:or { ?request odrl:purpose ?two } } .
+{ ?request :eitherOf (?one ?two) } => { { ?request odrl:purpose ?one, ?two } log:never true } .
+
+# In each case the purpose settles the decision, and there is only one.
+{ ?request odrl:purpose ?purpose . (?request ?purpose) :gives ?decision } => { ?request eval:decision ?decision } .
+{ ?request :purposeIn ?purposes } => { { ?request eval:decision eval:Allowed, eval:Prohibited } log:never true } .
+
+# A decision that holds in every case is final. For another request, each
+# possible decision comes with a case without it.
+{ { ?request eval:decision ?decision } log:certain true } => { ?request :final ?decision } .
+{ ?request :final ?decision } log:query { ?request eval:decision ?decision } .
+{ { ?request eval:decision ?decision } log:openCase ?case . ?SCOPE log:notIncludes { ?request :final ?any } } log:query { { ?request eval:decision ?decision } log:openCase ?case } .

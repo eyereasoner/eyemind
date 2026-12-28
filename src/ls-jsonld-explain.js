@@ -56,7 +56,7 @@ export function explainLsJson({ program, compiled }, document) {
     if (step) return { id: step.by instanceof Struct && step.by.name === 'clause' ? Number(step.by.args[0]) : null, uses: step.uses.filter((use) => !isCaseWork(use)) };
     if (program.hasCases && (isTerm(goal, 'certain', 1) || isTerm(goal, 'open_case', 2))) {
       const [asked] = goal.args;
-      const uses = caseStatements(certificate, isTerm(asked, 'never', 1) ? asked.args[0] : asked);
+      const uses = caseStatements(certificate, asked);
       return uses ? { id: null, uses, cases: true } : { id: null, uses: [goal.args[0]] };
     }
     const original = calls.get(variant(goal)) ?? goal;

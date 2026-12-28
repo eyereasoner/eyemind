@@ -28,7 +28,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/logic-script#term": [
       {
-        "@value": "open_case(green('beetle'), [blue('beetle'), inspect('beetle'), matte('beetle'), never(green('beetle'))])"
+        "@value": "open_case(green('beetle'), [blue('beetle'), never(green('beetle'))])"
       }
     ]
   }

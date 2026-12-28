@@ -161,8 +161,7 @@ class Explainer {
   // conditions of the rule or fact that states it. A sentence no case decides
   // rests on what derives it.
   cases(asked) {
-    const about = asked.name === 'never' ? asked.args[0] : asked;
-    const statements = caseStatements(this.certificate, about);
+    const statements = caseStatements(this.certificate, asked);
     if (!statements) return this.derivation(asked);
     const writer = new Writer(this.compiled, new Env(), new Map(), this.dutch, { head: 'true', body: [] });
     return statements.map((statement) => {

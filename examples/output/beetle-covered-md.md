@@ -14,4 +14,4 @@ No answers.
 
 | car | open case |
 | --- | --- |
-| beetle | blue(beetle), inspect(beetle), matte(beetle), never green(beetle) |
+| beetle | blue(beetle), never green(beetle) |

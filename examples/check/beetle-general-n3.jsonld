@@ -10,7 +10,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
-  "steps": 49,
+  "steps": 47,
   "answers": [
     "result(:beetle, rdf:type, :Beautiful)",
     "result(:beetle, rdf:type, :Visible)",

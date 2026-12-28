@@ -7,7 +7,7 @@
   "steps": 58,
   "answers": [
     "struct('le:answer', 'schön', 'der Käfer')",
-    "struct('le:answer', 'offener Fall', 'der Käfer', [struct('ist_grün', 'der Käfer'), struct('ist_hübsch', 'der Käfer'), struct('ist_hübsch1', 'der Käfer'), struct('ist_hübsch11', 'der Käfer'), struct('ist_hübsch21', 'der Käfer'), ist_nett11('der Käfer'), ist_nett21('der Käfer'), struct('ist_schön', 'der Käfer'), never(ist_nett('der Käfer'))])"
+    "struct('le:answer', 'offener Fall', 'der Käfer', [struct('ist_grün', 'der Käfer'), struct('ist_hübsch', 'der Käfer'), struct('ist_hübsch1', 'der Käfer'), struct('ist_hübsch11', 'der Käfer'), struct('ist_hübsch21', 'der Käfer'), struct('ist_schön', 'der Käfer'), never(ist_nett('der Käfer'))])"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

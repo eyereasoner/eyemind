@@ -148,6 +148,23 @@ conformance("N3: a collection can be taken apart, and one described by triples i
   ]),
 ])
 
+conformance("N3: the rest of a list is never the list itself, also beside a list described by triples", [
+  spec("N3-SPEC.3.1"),
+  args("a.n3"),
+  file("a.n3", [
+    "@prefix : <http://example.org/>.",
+    ":s :l (1 2), (2). :t :l _:c. _:c rdf:first 7; rdf:rest rdf:nil.",
+    "{ (1 2) list:rest (1 2) } => { :itself :is true }.",
+    "{ :s :l ?a, ?b. ?a list:rest ?b } => { ?a :rest ?b }.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "@prefix : <http://example.org/> .",
+    "",
+    "(1 2) :rest (2) .",
+  ]),
+])
+
 conformance("N3: literals, formulas and collections can stand anywhere", [
   spec("N3-SPEC.3.1"),
   args("a.n3"),

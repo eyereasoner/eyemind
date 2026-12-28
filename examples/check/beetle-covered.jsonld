@@ -8,7 +8,7 @@
   "answers": [
     "certain(inspect('beetle'))",
     "certain(car('beetle'))",
-    "open_case(green('beetle'), [blue('beetle'), inspect('beetle'), matte('beetle'), never(green('beetle'))])"
+    "open_case(green('beetle'), [blue('beetle'), never(green('beetle'))])"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

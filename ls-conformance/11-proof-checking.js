@@ -2016,13 +2016,33 @@ conformance('a listing the check does not consult fails', [
   ]),
 ])
 
-conformance('an order resting on a backward rule over derived facts cannot be established', [
+conformance('an order through a backward rule over derived facts is that of the facts known in each round', [
+  spec('LS-SPEC.11.3'),
+  args('--to eyemind --goal "all(L)" program.jsonld'),
+  file('program.jsonld', [
+    '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
+    '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
+    '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "p", "args": [{"@id": "var:X"}]}], "then": {"call": "r", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "Rule", "and": [{"call": "r", "args": [{"@id": "var:X"}]}], "then": {"call": "q", "args": [{"@id": "var:X"}]}},',
+    '  {"@type": "BackwardRule", "and": [{"call": "findall", "args": [{"@id": "var:X"}, {"call": "q", "args": [{"@id": "var:X"}]}, {"@id": "var:L"}]}], "then": {"call": "all", "args": [{"@id": "var:L"}]}}',
+    ']}',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'all([2, 1])',
+  ]),
+])
+
+conformance('an order through a tabled relation over derived facts cannot be established', [
   spec('LS-SPEC.11.3'),
   args('--to eyemind --proof --goal "all(L)" program.jsonld'),
   exit(1),
   stderr('nonempty'),
   file('program.jsonld', [
     '{"@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld", "@type": "Program", "statements": [',
+    '  {"@type": "Tabled", "call": "r", "arity": 1},',
     '  {"@type": "Fact", "then": {"call": "s", "args": [2]}},',
     '  {"@type": "Fact", "then": {"call": "s", "args": [1]}},',
     '  {"@type": "Rule", "and": [{"call": "s", "args": [{"@id": "var:X"}]}], "then": {"call": "p", "args": [{"@id": "var:X"}]}},',

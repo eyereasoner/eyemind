@@ -10,10 +10,10 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 2,
-  "steps": 124,
+  "steps": 82,
   "answers": [
     "result(:beetle, rdf:type, :Beautiful)",
-    "result(graph([rdf(:beetle, rdf:type, :Nice)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Nice)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Beautiful), rdf(:beetle, rdf:type, :Green), rdf(:beetle, rdf:type, :Nice11), rdf(:beetle, rdf:type, :Nice21), rdf(:beetle, rdf:type, :Pretty), rdf(:beetle, rdf:type, :Pretty1), rdf(:beetle, rdf:type, :Pretty11), rdf(:beetle, rdf:type, :Pretty21)]))"
+    "result(graph([rdf(:beetle, rdf:type, :Nice)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Nice)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Beautiful), rdf(:beetle, rdf:type, :Green), rdf(:beetle, rdf:type, :Pretty), rdf(:beetle, rdf:type, :Pretty1), rdf(:beetle, rdf:type, :Pretty11), rdf(:beetle, rdf:type, :Pretty21)]))"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

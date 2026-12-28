@@ -252,7 +252,10 @@ function forgeExample(entry, text, count) {
     // document once, retaining all mutation trials.
     if (seen.has(document)) return;
     seen.add(document);
-    tried++;
+    // A proof with only variables renamed is no forgery: it may check, and the
+    // share of rejections does not count it.
+    const renamed = terms.length === example.terms.length && terms.every((term, i) => variant(term) === variant(example.terms[i]));
+    if (!renamed) tried++;
     // The same forgery as a LS in JSON-LD proof must check exactly as it does here.
     let viaLsJson;
     try {
@@ -270,12 +273,12 @@ function forgeExample(entry, text, count) {
       if (error instanceof assert.AssertionError) throw error;
       assert.ok(error instanceof EyemindError, `${error.stack}\n${document}`);
       assert.equal(viaLsJson, false, `its LS in JSON-LD proof was checked\n${document}`);
-      rejected++;
+      if (!renamed) rejected++;
       return;
     }
     assert.equal(viaLsJson, report.valid, `its LS in JSON-LD proof checks differently\n${document}`);
     if (!report.valid) {
-      rejected++;
+      if (!renamed) rejected++;
       return;
     }
     // A checked proof's claims are every answer of the original questions,
@@ -456,8 +459,7 @@ function ruleRanks({ facts, rules }) {
 // LS-SPEC Section 8.2: stratum by stratum, rounds until one adds nothing,
 // each rule in clause order finding all its solutions, its body searched
 // left to right over the facts in the order derived, before publishing them.
-function derivationOrder(generated) {
-  const ranks = ruleRanks(generated);
+function derivationOrder(generated, ranks = ruleRanks(generated)) {
   const derived = { f0: [], f1: [] };
   const seen = new Set();
   const tuples = (name) => (name.startsWith('e')
@@ -1044,8 +1046,21 @@ implies(implied_by(H, B), backward_rule(H, B))`);
     let ordered = 0;
     forSeeds(100, (r) => {
       const generated = randomProgram(r);
-      const source = programText(generated);
-      const order = derivationOrder(generated);
+      // Calling a relation through backward rules, which are searched in place
+      // while the rounds are recomputed, changes no order beyond that of the
+      // strata: such a call depends on every rule and fact of the relation.
+      const through = (goal) => (r.chance(0.4) ? [`${goal[0]}_${r.chance(0.5) ? 'far' : 'near'}`, goal[1]] : goal);
+      const rules = generated.rules.map((rule) => (rule.kind === 'implies'
+        ? { ...rule, body: rule.body.map(through), negated: rule.negated.map(through) } : rule));
+      const helpers = ['e0(X, Y)', 'e1(X)', 'f0(X, Y)', 'f1(X)'].map((atom) => {
+        const [near, far] = ['near', 'far'].map((suffix) => atom.replace('(', `_${suffix}(`));
+        return `implied_by(${near}, ${atom})\nimplied_by(${far}, [${near}, once(${near})])\n`;
+      });
+      const whole = ([name, args]) => (name.includes('_') ? [name.slice(0, 2), RULE_VARIABLES.slice(0, args.length)] : [name, args]);
+      const ranked = ruleRanks({ ...generated, rules: rules.map((rule) => ({ ...rule, body: rule.body.map(whole), negated: rule.negated.map(whole) })) });
+      const forward = generated.rules.filter((rule) => rule.kind === 'implies');
+      const order = derivationOrder(generated, new Map([...ranked.values()].map((rank, i) => [forward[i], rank])));
+      const source = programText({ ...generated, rules }) + helpers.join('');
       const loaded = program(source);
       const goals = ['findall(X, f1(X), L)', 'findall([X, Y], f0(X, Y), L)'];
       const result = run(loaded, { goals, proof: true });

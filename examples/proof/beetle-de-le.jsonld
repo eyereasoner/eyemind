@@ -96,7 +96,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
+      "fact": "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
       "by": "clause(9)",
       "bindings": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
+      "fact": "struct('cases:clause', never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
       "by": "clause(10)",
       "bindings": [
         {
@@ -152,9 +152,9 @@
         "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
         "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
         "struct('cases:clause', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
-        "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
+        "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
         "struct('cases:clause', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-        "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
+        "struct('cases:clause', never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
       ]
     },
     {
@@ -185,26 +185,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('ist_schön', 'der Käfer'), D)",
+      "goal": "struct('cases:relevant', struct('ist_schön', 'der Käfer'), D)",
       "answers": [
-        "struct('cases:connected', struct('ist_schön', 'der Käfer'), [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
+        "struct('cases:relevant', struct('ist_schön', 'der Käfer'), [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_schön', 'der Käfer')], [], E)",
+      "goal": "struct('cases:gather', [struct('ist_schön', 'der Käfer')], [never(struct('ist_schön', 'der Käfer'))], E)",
       "answers": [
-        "struct('cases:reach', [struct('ist_schön', 'der Käfer')], [], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
+        "struct('cases:gather', [struct('ist_schön', 'der Käfer')], [never(struct('ist_schön', 'der Käfer'))], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [])",
+      "goal": "struct('amounts:upto', 1, F)",
+      "answers": [
+        "struct('amounts:upto', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', struct('ist_schön', 'der Käfer'), G)",
+      "answers": [
+        "struct('cases:helps', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
+        "struct('cases:helps', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('ist_schön', 'der Käfer'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('ist_schön', 'der Käfer'), F)",
+      "goal": "struct('cases:clause', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('ist_schön', 'der Käfer'), H)",
       "answers": [
         "struct('cases:clause', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
         "struct('cases:clause', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
@@ -212,367 +232,194 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [], G, H, I)",
+      "goal": "struct('amounts:upto', 2, I)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], ...J], J)"
+        "struct('amounts:upto', 2, 1)",
+        "struct('amounts:upto', 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [])",
+      "goal": "struct('cases:settled', never(struct('ist_grün', 'der Käfer')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', K, [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-        "struct('cases:member', never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', L, [never(ist_blau('der Käfer'))])",
-      "answers": [
-        "struct('cases:member', never(ist_blau('der Käfer')), [never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', M, [])",
+      "goal": "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), [never(struct('ist_grün', 'der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('ist_schön', 'der Käfer'), N)",
+      "goal": "struct('cases:clause', struct('ist_grün', 'der Käfer'), _9)",
       "answers": [
-        "struct('cases:atom', struct('ist_schön', 'der Käfer'), struct('ist_schön', 'der Käfer'))"
+        "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(ist_blau('der Käfer')), N)",
-      "answers": [
-        "struct('cases:atom', never(ist_blau('der Käfer')), ist_blau('der Käfer'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [])",
+      "goal": "struct('cases:settled', never(ist_blau('der Käfer')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [], O)",
-      "answers": [
-        "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(ist_blau('der Käfer'))], [], P)",
-      "answers": [
-        "struct('cases:atoms', [never(ist_blau('der Käfer'))], [], [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [], Q)",
-      "answers": [
-        "struct('cases:atoms', [], [], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], R, S, T)",
-      "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], ...U], U)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [])",
+      "goal": "struct('cases:clause', never(ist_blau('der Käfer')), [never(ist_blau('der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', V, [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
+      "goal": "struct('cases:clause', ist_blau('der Käfer'), _9)",
       "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
-        "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
+        "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', W, [never(struct('ist_grün', 'der Käfer'))])",
+      "goal": "struct('cases:further', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer')], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], K)",
       "answers": [
-        "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [never(struct('ist_grün', 'der Käfer'))])"
+        "struct('cases:further', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer')], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(struct('ist_grün', 'der Käfer')), X)",
+      "goal": "struct('cases:gather', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer')], L)",
       "answers": [
-        "struct('cases:atom', never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'))"
+        "struct('cases:gather', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [])",
+      "goal": "struct('cases:helps', ist_blau('der Käfer'), M)",
+      "answers": [
+        "struct('cases:helps', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', ist_blau('der Käfer'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], Y)",
-      "answers": [
-        "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], Z)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], A1)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], B1, C1, D1)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], E1, E1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer')], F1)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer')], G1)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:clause', ist_blau('der Käfer'), [ist_blau('der Käfer')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('ist_grün', 'der Käfer'), H1)",
+      "goal": "struct('cases:clause', ist_blau('der Käfer'), N)",
       "answers": [
-        "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-        "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
+        "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], I1, J1, K1)",
-      "answers": [
-        "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], ...L1], L1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:settled', struct('ist_grün', 'der Käfer'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', M1, [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-        "struct('cases:member', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', N1, [ist_blau('der Käfer')])",
-      "answers": [
-        "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('ist_grün', 'der Käfer'), O1)",
-      "answers": [
-        "struct('cases:atom', struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', ist_blau('der Käfer'), O1)",
-      "answers": [
-        "struct('cases:atom', ist_blau('der Käfer'), ist_blau('der Käfer'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], P1)",
+      "goal": "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), _14)",
       "answers": [
-        "struct('cases:atoms', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
+        "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], Q1)",
+      "goal": "struct('cases:helps', struct('ist_grün', 'der Käfer'), M)",
       "answers": [
-        "struct('cases:atoms', [ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')])"
+        "struct('cases:helps', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_schön', 'der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], R1, S1, T1)",
+      "goal": "struct('cases:clause', struct('ist_grün', 'der Käfer'), P)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_schön', 'der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], U1, U1)"
+        "struct('cases:clause', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:clause', never(ist_blau('der Käfer')), _16)",
       "answers": [
-        "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer')])"
+        "struct('cases:clause', never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('ist_schön', 'der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], V1, W1, X1)",
+      "goal": "struct('amounts:upto', 4, R)",
       "answers": [
-        "struct('cases:collect', [], [struct('ist_schön', 'der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], Y1, Y1)"
+        "struct('amounts:upto', 4, 1)",
+        "struct('amounts:upto', 4, 2)",
+        "struct('amounts:upto', 4, 3)",
+        "struct('amounts:upto', 4, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], Z1)",
+      "goal": "struct('amounts:upto', 3, S)",
       "answers": [
-        "struct('cases:reach', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [])"
+        "struct('amounts:upto', 3, 1)",
+        "struct('amounts:upto', 3, 2)",
+        "struct('amounts:upto', 3, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:further', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], T)",
       "answers": [
-        "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
+        "struct('cases:further', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], A2)",
+      "goal": "struct('cases:gather', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], U)",
       "answers": [
-        "struct('cases:reach', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [])"
+        "struct('cases:gather', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer')], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
+      "goal": "struct('cases:helps', never(ist_blau('der Käfer')), V)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', ist_blau('der Käfer'), B2)",
+      "goal": "struct('cases:clause', never(ist_blau('der Käfer')), W)",
       "answers": [
-        "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-        "struct('cases:clause', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
+        "struct('cases:clause', never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], C2, D2, E2)",
+      "goal": "struct('cases:clause', never(struct('ist_schön', 'der Käfer')), _23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(struct('ist_grün', 'der Käfer')), V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), Y)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], F2, F2)"
+        "struct('cases:clause', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
+      "goal": "struct('amounts:upto', 0, Z)",
+      "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], G2, H2, I2)",
+      "goal": "struct('cases:further', [], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [], A1)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], J2, J2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], K2, L2, M2)",
-      "answers": [
-        "struct('cases:collect', [], [struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], N2, N2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], O2)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], P2)",
-      "answers": [
-        "struct('cases:reach', [ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], Q2)",
-      "answers": [
-        "struct('cases:reach', [], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_schön', 'der Käfer')], [])"
+        "struct('cases:further', [], [never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], [], [])"
       ]
     },
     {
@@ -584,1151 +431,280 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], R2)",
+      "goal": "struct('cases:search', set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')",
       "answers": [
-        "struct('cases:next', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:unit', never(struct('ist_schön', 'der Käfer'))))",
-        "struct('cases:next', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:split', never(struct('ist_schön', 'der Käfer'))))"
+        "struct('cases:search', set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
+      "goal": "struct('cases:step', [never(struct('ist_schön', 'der Käfer'))], set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')",
+      "answers": [
+        "struct('cases:step', [never(struct('ist_schön', 'der Käfer'))], set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('ist_schön', 'der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
+      "goal": "struct('cases:branch', [never(struct('ist_schön', 'der Käfer'))], set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')",
+      "answers": [
+        "struct('cases:branch', [never(struct('ist_schön', 'der Käfer'))], set(c(never(struct('ist_schön', 'der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))), c(struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), B1)",
+      "answers": [
+        "struct('cases:search', set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), C1)",
+      "answers": [
+        "struct('cases:step', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [S2], [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
+      "goal": "struct('cases:branch', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), D1)",
       "answers": [
-        "struct('cases:member', [never(struct('ist_schön', 'der Käfer'))], [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
+        "struct('cases:branch', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], set(c(never(ist_blau('der Käfer'))), c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [T2], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [U2], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [V2], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [W2], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('ist_schön', 'der Käfer'))), [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], 'none')",
+      "goal": "struct('cases:search', set('c'), E1)",
       "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('ist_schön', 'der Käfer'))), [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], 'none')"
+        "struct('cases:search', set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('ist_schön', 'der Käfer')), X2)",
+      "goal": "struct('cases:step', [], set('c'), F1)",
       "answers": [
-        "struct('cases:opposite', never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'))"
+        "struct('cases:step', [], set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), 'none')",
+      "goal": "struct('cases:record', 'none', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], G1)",
       "answers": [
-        "struct('cases:branch', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), 'none')"
+        "struct('cases:record', 'none', [never(ist_blau('der Käfer')), never(struct('ist_grün', 'der Käfer'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), Y2)",
+      "goal": "struct('cases:record', 'none', [never(struct('ist_schön', 'der Käfer'))], 'none')",
       "answers": [
-        "struct('cases:assume', [[never(struct('ist_schön', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
+        "struct('cases:record', 'none', [never(struct('ist_schön', 'der Käfer'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [never(struct('ist_schön', 'der Käfer'))])",
-      "answers": [
-        "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [never(struct('ist_schön', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), Z2)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], struct('ist_schön', 'der Käfer'), A3)",
-      "answers": [
-        "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], struct('ist_schön', 'der Käfer'), [never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(ist_blau('der Käfer'))], struct('ist_schön', 'der Käfer'), B3)",
-      "answers": [
-        "struct('cases:without', [never(ist_blau('der Käfer'))], struct('ist_schön', 'der Käfer'), [never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('ist_schön', 'der Käfer'), C3)",
-      "answers": [
-        "struct('cases:without', [], struct('ist_schön', 'der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), D3)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [never(struct('ist_grün', 'der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], struct('ist_schön', 'der Käfer'), E3)",
-      "answers": [
-        "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], struct('ist_schön', 'der Käfer'), [never(struct('ist_grün', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('ist_grün', 'der Käfer'))], struct('ist_schön', 'der Käfer'), F3)",
-      "answers": [
-        "struct('cases:without', [never(struct('ist_grün', 'der Käfer'))], struct('ist_schön', 'der Käfer'), [never(struct('ist_grün', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), G3)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_schön', 'der Käfer')), [ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], struct('ist_schön', 'der Käfer'), H3)",
-      "answers": [
-        "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], struct('ist_schön', 'der Käfer'), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [ist_blau('der Käfer')], struct('ist_schön', 'der Käfer'), I3)",
-      "answers": [
-        "struct('cases:without', [ist_blau('der Käfer')], struct('ist_schön', 'der Käfer'), [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), J3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('ist_schön', 'der Käfer')), struct('ist_schön', 'der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], K3)",
-      "answers": [
-        "struct('cases:solve', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], L3)",
-      "answers": [
-        "struct('cases:next', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:unit', never(ist_blau('der Käfer'))))",
-        "struct('cases:next', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:unit', never(struct('ist_grün', 'der Käfer'))))",
-        "struct('cases:next', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:split', never(ist_blau('der Käfer'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [M3], [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": [
-        "struct('cases:member', [never(ist_blau('der Käfer'))], [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-        "struct('cases:member', [never(struct('ist_grün', 'der Käfer'))], [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N3], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('ist_grün', 'der Käfer'))], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(ist_blau('der Käfer'))), [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], O3)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(ist_blau('der Käfer'))), [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(ist_blau('der Käfer')), P3)",
-      "answers": [
-        "struct('cases:opposite', never(ist_blau('der Käfer')), ist_blau('der Käfer'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), Q3)",
-      "answers": [
-        "struct('cases:branch', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), R3)",
-      "answers": [
-        "struct('cases:assume', [[never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(ist_blau('der Käfer')), [never(ist_blau('der Käfer'))])",
-      "answers": [
-        "struct('cases:member', never(ist_blau('der Käfer')), [never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(ist_blau('der Käfer')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), S3)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(ist_blau('der Käfer')), [never(struct('ist_grün', 'der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('ist_grün', 'der Käfer'))], ist_blau('der Käfer'), T3)",
-      "answers": [
-        "struct('cases:without', [never(struct('ist_grün', 'der Käfer'))], ist_blau('der Käfer'), [never(struct('ist_grün', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], ist_blau('der Käfer'), U3)",
-      "answers": [
-        "struct('cases:without', [], ist_blau('der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), V3)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], never(ist_blau('der Käfer')), ist_blau('der Käfer'), [[struct('ist_grün', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(ist_blau('der Käfer')), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(ist_blau('der Käfer')), [ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], ist_blau('der Käfer'), W3)",
-      "answers": [
-        "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [ist_blau('der Käfer')], ist_blau('der Käfer'), X3)",
-      "answers": [
-        "struct('cases:without', [ist_blau('der Käfer')], ist_blau('der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(ist_blau('der Käfer')), ist_blau('der Käfer'), Y3)",
-      "answers": [
-        "struct('cases:assume', [], never(ist_blau('der Käfer')), ist_blau('der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], Z3)",
-      "answers": [
-        "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], A4)",
-      "answers": [
-        "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], struct('cases:unit', never(struct('ist_grün', 'der Käfer'))))",
-        "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], struct('cases:unit', struct('ist_grün', 'der Käfer')))",
-        "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], struct('cases:split', never(struct('ist_grün', 'der Käfer'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_grün', 'der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B4], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('ist_grün', 'der Käfer'))], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])",
-        "struct('cases:member', [struct('ist_grün', 'der Käfer')], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C4], [[struct('ist_grün', 'der Käfer')]])",
-      "answers": [
-        "struct('cases:member', [struct('ist_grün', 'der Käfer')], [[struct('ist_grün', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('ist_grün', 'der Käfer'))), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], D4)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('ist_grün', 'der Käfer'))), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('ist_grün', 'der Käfer')), E4)",
-      "answers": [
-        "struct('cases:opposite', never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), F4)",
-      "answers": [
-        "struct('cases:branch', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), G4)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [never(struct('ist_grün', 'der Käfer'))])",
-      "answers": [
-        "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [never(struct('ist_grün', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), H4)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_grün', 'der Käfer')]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_grün', 'der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_grün', 'der Käfer')], struct('ist_grün', 'der Käfer'), I4)",
-      "answers": [
-        "struct('cases:without', [struct('ist_grün', 'der Käfer')], struct('ist_grün', 'der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('ist_grün', 'der Käfer'), J4)",
-      "answers": [
-        "struct('cases:without', [], struct('ist_grün', 'der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), K4)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[]], L4)",
-      "answers": [
-        "struct('cases:solve', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[]], M4)",
-      "answers": [
-        "struct('cases:next', [[]], 'empty')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[]])",
-      "answers": [
-        "struct('cases:member', [], [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N4], [[]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', 'empty', [[]], O4)",
-      "answers": [
-        "struct('cases:step', 'empty', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:possible', struct('ist_grün', P4))",
+      "goal": "struct('cases:possible', struct('ist_grün', H1))",
       "answers": [
         "struct('cases:possible', struct('ist_grün', 'der Käfer'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:possible', ist_blau(Q4))",
+      "goal": "struct('cases:possible', ist_blau(I1))",
       "answers": [
         "struct('cases:possible', ist_blau('der Käfer'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('ist_schön', R4)",
+      "goal": "struct('ist_schön', J1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'offener Fall', S4, T4)",
+      "goal": "struct('le:answer', 'offener Fall', K1, L1)",
       "answers": [
         "struct('le:answer', 'offener Fall', 'der Käfer', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "open_case(struct('ist_grün', U4), V4)",
+      "goal": "open_case(struct('ist_grün', M1), N1)",
       "answers": [
         "open_case(struct('ist_grün', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('ist_grün', 'der Käfer'), W4)",
+      "goal": "struct('cases:relevant', struct('ist_grün', 'der Käfer'), O1)",
       "answers": [
-        "struct('cases:connected', struct('ist_grün', 'der Käfer'), [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
+        "struct('cases:relevant', struct('ist_grün', 'der Käfer'), [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_grün', 'der Käfer')], [], X4)",
+      "goal": "struct('cases:gather', [struct('ist_grün', 'der Käfer')], [never(struct('ist_grün', 'der Käfer'))], P1)",
       "answers": [
-        "struct('cases:reach', [struct('ist_grün', 'der Käfer')], [], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
+        "struct('cases:gather', [struct('ist_grün', 'der Käfer')], [never(struct('ist_grün', 'der Käfer'))], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [], Y4, Z4, A5)",
+      "goal": "struct('cases:further', [never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], Q1)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], ...B5], B5)"
+        "struct('cases:further', [never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer')], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [])",
+      "goal": "struct('cases:gather', [never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer')], R1)",
+      "answers": [
+        "struct('cases:gather', [never(ist_blau('der Käfer'))], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:further', [], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), never(ist_blau('der Käfer'))], [], S1)",
+      "answers": [
+        "struct('cases:further', [], [never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), never(ist_blau('der Käfer'))], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:open', T1))",
+      "answers": [
+        "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')]], struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', U1))",
+      "answers": [
+        "struct('cases:search', set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(struct('ist_grün', 'der Käfer'))], set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', V1))",
+      "answers": [
+        "struct('cases:step', [never(struct('ist_grün', 'der Käfer'))], set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('ist_grün', 'der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [], C5)",
+      "goal": "struct('cases:branch', [never(struct('ist_grün', 'der Käfer'))], set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', W1))",
       "answers": [
-        "struct('cases:atoms', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
+        "struct('cases:branch', [never(struct('ist_grün', 'der Käfer'))], set(c(never(struct('ist_grün', 'der Käfer'))), c(struct('ist_grün', 'der Käfer'), ist_blau('der Käfer'))), struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [ist_blau('der Käfer')], [], D5)",
+      "goal": "struct('cases:search', set(c(ist_blau('der Käfer'))), X1)",
       "answers": [
-        "struct('cases:atoms', [ist_blau('der Käfer')], [], [ist_blau('der Käfer')])"
+        "struct('cases:search', set(c(ist_blau('der Käfer'))), struct('cases:open', [ist_blau('der Käfer')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], E5, F5, G5)",
+      "goal": "struct('cases:step', [ist_blau('der Käfer')], set(c(ist_blau('der Käfer'))), Y1)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], ...H5], H5)"
+        "struct('cases:step', [ist_blau('der Käfer')], set(c(ist_blau('der Käfer'))), struct('cases:open', [ist_blau('der Käfer')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], I5)",
-      "answers": [
-        "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], J5)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], K5)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], L5, M5, N5)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], O5, O5)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer')], P5)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer')], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_grün', 'der Käfer')])",
+      "goal": "struct('cases:clash', [ist_blau('der Käfer')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], Q5, R5, S5)",
+      "goal": "struct('cases:branch', [ist_blau('der Käfer')], set(c(ist_blau('der Käfer'))), Z1)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], ...T5], T5)"
+        "struct('cases:branch', [ist_blau('der Käfer')], set(c(ist_blau('der Käfer'))), struct('cases:open', [ist_blau('der Käfer')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer')])",
+      "goal": "struct('cases:search', 'set', A2)",
+      "answers": [
+        "struct('cases:search', 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [], 'set', B2)",
+      "answers": [
+        "struct('cases:step', [], 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', []), [ist_blau('der Käfer')], C2)",
+      "answers": [
+        "struct('cases:record', struct('cases:open', []), [ist_blau('der Käfer')], struct('cases:open', [ist_blau('der Käfer')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', [ist_blau('der Käfer')]), [never(struct('ist_grün', 'der Käfer'))], struct('cases:open', D2))",
+      "answers": [
+        "struct('cases:record', struct('cases:open', [ist_blau('der Käfer')]), [never(struct('ist_grün', 'der Käfer'))], struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:shown', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], E2)",
+      "answers": [
+        "struct('cases:shown', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', never(struct('ist_schön', 'der Käfer')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [struct('ist_grün', 'der Käfer')])",
+      "goal": "struct('cases:clause', never(struct('ist_schön', 'der Käfer')), [never(struct('ist_schön', 'der Käfer'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], U5)",
+      "goal": "struct('cases:completed', [struct('ist_schön', 'der Käfer')], [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], F2)",
       "answers": [
-        "struct('cases:atoms', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
+        "struct('cases:completed', [struct('ist_schön', 'der Käfer')], [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], V5)",
+      "goal": "struct('cases:shown', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], G2)",
       "answers": [
-        "struct('cases:atoms', [never(ist_blau('der Käfer'))], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
+        "struct('cases:shown', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], W5)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_grün', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], X5, Y5, Z5)",
-      "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))]], [struct('ist_grün', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], A6, A6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('ist_grün', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], B6, C6, D6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('ist_grün', 'der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], E6, E6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], F6)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_schön', 'der Käfer'), ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], G6)",
-      "answers": [
-        "struct('cases:reach', [ist_blau('der Käfer'), struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
+      "goal": "struct('cases:clause', never(struct('ist_schön', 'der Käfer')), H2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], H6, I6, J6)",
+      "goal": "struct('cases:completed', [], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], I2)",
       "answers": [
-        "struct('cases:collect', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], K6, K6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:known', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], L6, M6, N6)",
-      "answers": [
-        "struct('cases:collect', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], O6, O6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:known', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], P6, Q6, R6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], S6, S6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], T6)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_grün', 'der Käfer'), struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('ist_grün', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_grün', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], U6)",
-      "answers": [
-        "struct('cases:reach', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], V6)",
-      "answers": [
-        "struct('cases:reach', [ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], W6)",
-      "answers": [
-        "struct('cases:reach', [], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), struct('ist_grün', 'der Käfer')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', X6))",
-      "answers": [
-        "struct('cases:solve', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], Y6)",
-      "answers": [
-        "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:unit', never(struct('ist_grün', 'der Käfer'))))",
-        "struct('cases:next', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:split', never(struct('ist_grün', 'der Käfer'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Z6], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": [
-        "struct('cases:member', [never(struct('ist_grün', 'der Käfer'))], [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A7], [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B7], [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C7], [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('ist_grün', 'der Käfer'))), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', D7))",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('ist_grün', 'der Käfer'))), [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), struct('cases:open', E7))",
-      "answers": [
-        "struct('cases:branch', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), struct('cases:open', [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), F7)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('ist_grün', 'der Käfer'))], [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), G7)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [ist_blau('der Käfer')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], struct('ist_grün', 'der Käfer'), H7)",
-      "answers": [
-        "struct('cases:without', [struct('ist_grün', 'der Käfer'), ist_blau('der Käfer')], struct('ist_grün', 'der Käfer'), [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [ist_blau('der Käfer')], struct('ist_grün', 'der Käfer'), I7)",
-      "answers": [
-        "struct('cases:without', [ist_blau('der Käfer')], struct('ist_grün', 'der Käfer'), [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), J7)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])",
-      "answers": [
-        "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), K7)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], never(struct('ist_grün', 'der Käfer')), struct('ist_grün', 'der Käfer'), [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], struct('ist_grün', 'der Käfer'), L7)",
-      "answers": [
-        "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], struct('ist_grün', 'der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(ist_blau('der Käfer'))], struct('ist_grün', 'der Käfer'), M7)",
-      "answers": [
-        "struct('cases:without', [never(ist_blau('der Käfer'))], struct('ist_grün', 'der Käfer'), [never(ist_blau('der Käfer'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], N7)",
-      "answers": [
-        "struct('cases:solve', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], O7)",
-      "answers": [
-        "struct('cases:next', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:unit', ist_blau('der Käfer')))",
-        "struct('cases:next', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:split', ist_blau('der Käfer')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [P7], [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])",
-      "answers": [
-        "struct('cases:member', [ist_blau('der Käfer')], [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', ist_blau('der Käfer')), [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], Q7)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', ist_blau('der Käfer')), [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], struct('cases:open', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', ist_blau('der Käfer'), R7)",
-      "answers": [
-        "struct('cases:opposite', ist_blau('der Käfer'), never(ist_blau('der Käfer')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), S7)",
-      "answers": [
-        "struct('cases:branch', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), struct('cases:open', [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), T7)",
-      "answers": [
-        "struct('cases:assume', [[ist_blau('der Käfer')], [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), [[struct('ist_schön', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer')])",
-      "answers": [
-        "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), U7)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))]], ist_blau('der Käfer'), never(ist_blau('der Käfer')), [[struct('ist_schön', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', ist_blau('der Käfer'), [never(ist_blau('der Käfer'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], never(ist_blau('der Käfer')), V7)",
-      "answers": [
-        "struct('cases:without', [struct('ist_schön', 'der Käfer'), never(ist_blau('der Käfer'))], never(ist_blau('der Käfer')), [struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(ist_blau('der Käfer'))], never(ist_blau('der Käfer')), W7)",
-      "answers": [
-        "struct('cases:without', [never(ist_blau('der Käfer'))], never(ist_blau('der Käfer')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], never(ist_blau('der Käfer')), X7)",
-      "answers": [
-        "struct('cases:without', [], never(ist_blau('der Käfer')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], ist_blau('der Käfer'), never(ist_blau('der Käfer')), Y7)",
-      "answers": [
-        "struct('cases:assume', [], ist_blau('der Käfer'), never(ist_blau('der Käfer')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('ist_schön', 'der Käfer')]], Z7)",
-      "answers": [
-        "struct('cases:solve', [[struct('ist_schön', 'der Käfer')]], struct('cases:open', [struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('ist_schön', 'der Käfer')]], A8)",
-      "answers": [
-        "struct('cases:next', [[struct('ist_schön', 'der Käfer')]], struct('cases:unit', struct('ist_schön', 'der Käfer')))",
-        "struct('cases:next', [[struct('ist_schön', 'der Käfer')]], struct('cases:split', struct('ist_schön', 'der Käfer')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('ist_schön', 'der Käfer')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B8], [[struct('ist_schön', 'der Käfer')]])",
-      "answers": [
-        "struct('cases:member', [struct('ist_schön', 'der Käfer')], [[struct('ist_schön', 'der Käfer')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('ist_schön', 'der Käfer')), [[struct('ist_schön', 'der Käfer')]], C8)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('ist_schön', 'der Käfer')), [[struct('ist_schön', 'der Käfer')]], struct('cases:open', [struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('ist_schön', 'der Käfer'), D8)",
-      "answers": [
-        "struct('cases:opposite', struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('ist_schön', 'der Käfer')]], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), E8)",
-      "answers": [
-        "struct('cases:branch', [[struct('ist_schön', 'der Käfer')]], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), struct('cases:open', [struct('ist_schön', 'der Käfer')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('ist_schön', 'der Käfer')]], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), F8)",
-      "answers": [
-        "struct('cases:assume', [[struct('ist_schön', 'der Käfer')]], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), G8)",
-      "answers": [
-        "struct('cases:assume', [], struct('ist_schön', 'der Käfer'), never(struct('ist_schön', 'der Käfer')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [], H8)",
-      "answers": [
-        "struct('cases:solve', [], struct('cases:open', []))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', I8, [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', never(struct('ist_grün', 'der Käfer')), [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])",
-        "struct('cases:member', ist_blau('der Käfer'), [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])",
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', J8, [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', ist_blau('der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])",
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', K8, [struct('ist_schön', 'der Käfer')])",
-      "answers": [
-        "struct('cases:member', struct('ist_schön', 'der Käfer'), [struct('ist_schön', 'der Käfer')])"
+        "struct('cases:completed', [], [struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer')), ist_blau('der Käfer')], [ist_blau('der Käfer'), struct('ist_schön', 'der Käfer'), never(struct('ist_grün', 'der Käfer'))])"
       ]
     }
   ]

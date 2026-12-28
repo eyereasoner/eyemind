@@ -96,7 +96,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', is_groen('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
+      "fact": "struct('cases:clause', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
       "by": "clause(9)",
       "bindings": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', is_blauw('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
+      "fact": "struct('cases:clause', never(is_blauw('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
       "by": "clause(10)",
       "bindings": [
         {
@@ -152,9 +152,9 @@
         "struct('cases:clause', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])",
         "struct('cases:clause', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])",
         "struct('cases:clause', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
-        "struct('cases:clause', is_groen('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
+        "struct('cases:clause', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
         "struct('cases:clause', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-        "struct('cases:clause', is_blauw('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
+        "struct('cases:clause', never(is_blauw('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
       ]
     },
     {
@@ -185,26 +185,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', is_mooi('de Kever'), D)",
+      "goal": "struct('cases:relevant', is_mooi('de Kever'), D)",
       "answers": [
-        "struct('cases:connected', is_mooi('de Kever'), [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
+        "struct('cases:relevant', is_mooi('de Kever'), [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_mooi('de Kever')], [], E)",
+      "goal": "struct('cases:gather', [is_mooi('de Kever')], [never(is_mooi('de Kever'))], E)",
       "answers": [
-        "struct('cases:reach', [is_mooi('de Kever')], [], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
+        "struct('cases:gather', [is_mooi('de Kever')], [never(is_mooi('de Kever'))], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [])",
+      "goal": "struct('amounts:upto', 1, F)",
+      "answers": [
+        "struct('amounts:upto', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', is_mooi('de Kever'), G)",
+      "answers": [
+        "struct('cases:helps', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
+        "struct('cases:helps', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', is_mooi('de Kever'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', is_mooi('de Kever'), F)",
+      "goal": "struct('cases:clause', is_mooi('de Kever'), [is_mooi('de Kever')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', is_mooi('de Kever'), H)",
       "answers": [
         "struct('cases:clause', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
         "struct('cases:clause', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
@@ -212,367 +232,194 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [], G, H, I)",
+      "goal": "struct('amounts:upto', 2, I)",
       "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], ...J], J)"
+        "struct('amounts:upto', 2, 1)",
+        "struct('amounts:upto', 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [])",
+      "goal": "struct('cases:settled', never(is_groen('de Kever')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', K, [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-        "struct('cases:member', never(is_blauw('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', L, [never(is_blauw('de Kever'))])",
-      "answers": [
-        "struct('cases:member', never(is_blauw('de Kever')), [never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', M, [])",
+      "goal": "struct('cases:clause', never(is_groen('de Kever')), [never(is_groen('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', is_mooi('de Kever'), N)",
+      "goal": "struct('cases:clause', is_groen('de Kever'), _9)",
       "answers": [
-        "struct('cases:atom', is_mooi('de Kever'), is_mooi('de Kever'))"
+        "struct('cases:clause', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(is_blauw('de Kever')), N)",
-      "answers": [
-        "struct('cases:atom', never(is_blauw('de Kever')), is_blauw('de Kever'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [])",
+      "goal": "struct('cases:settled', never(is_blauw('de Kever')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [], O)",
-      "answers": [
-        "struct('cases:atoms', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [], [is_mooi('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(is_blauw('de Kever'))], [], P)",
-      "answers": [
-        "struct('cases:atoms', [never(is_blauw('de Kever'))], [], [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [], Q)",
-      "answers": [
-        "struct('cases:atoms', [], [], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [is_mooi('de Kever'), is_blauw('de Kever')], R, S, T)",
-      "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [[is_mooi('de Kever'), never(is_groen('de Kever'))], ...U], U)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_groen('de Kever'))], [])",
+      "goal": "struct('cases:clause', never(is_blauw('de Kever')), [never(is_blauw('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', V, [is_mooi('de Kever'), never(is_groen('de Kever'))])",
+      "goal": "struct('cases:clause', is_blauw('de Kever'), _9)",
       "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
-        "struct('cases:member', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])"
+        "struct('cases:clause', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', W, [never(is_groen('de Kever'))])",
+      "goal": "struct('cases:further', [is_blauw('de Kever'), is_groen('de Kever')], [never(is_mooi('de Kever')), is_mooi('de Kever')], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], K)",
       "answers": [
-        "struct('cases:member', never(is_groen('de Kever')), [never(is_groen('de Kever'))])"
+        "struct('cases:further', [is_blauw('de Kever'), is_groen('de Kever')], [never(is_mooi('de Kever')), is_mooi('de Kever')], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(is_groen('de Kever')), X)",
+      "goal": "struct('cases:gather', [is_blauw('de Kever'), is_groen('de Kever')], [never(is_mooi('de Kever')), is_mooi('de Kever')], L)",
       "answers": [
-        "struct('cases:atom', never(is_groen('de Kever')), is_groen('de Kever'))"
+        "struct('cases:gather', [is_blauw('de Kever'), is_groen('de Kever')], [never(is_mooi('de Kever')), is_mooi('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [])",
+      "goal": "struct('cases:helps', is_blauw('de Kever'), M)",
+      "answers": [
+        "struct('cases:helps', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', is_blauw('de Kever'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), is_blauw('de Kever')], Y)",
-      "answers": [
-        "struct('cases:atoms', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(is_groen('de Kever'))], [is_mooi('de Kever'), is_blauw('de Kever')], Z)",
-      "answers": [
-        "struct('cases:atoms', [never(is_groen('de Kever'))], [is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [is_mooi('de Kever'), is_blauw('de Kever')], A1)",
-      "answers": [
-        "struct('cases:atoms', [], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], B1, C1, D1)",
-      "answers": [
-        "struct('cases:collect', [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], E1, E1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever')], F1)",
-      "answers": [
-        "struct('cases:reach', [is_mooi('de Kever'), is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever')], G1)",
-      "answers": [
-        "struct('cases:reach', [is_groen('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [is_mooi('de Kever')])",
+      "goal": "struct('cases:clause', is_blauw('de Kever'), [is_blauw('de Kever')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', is_groen('de Kever'), H1)",
+      "goal": "struct('cases:clause', is_blauw('de Kever'), N)",
       "answers": [
-        "struct('cases:clause', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])",
-        "struct('cases:clause', is_groen('de Kever'), [is_mooi('de Kever'), never(is_groen('de Kever'))])"
+        "struct('cases:clause', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], I1, J1, K1)",
-      "answers": [
-        "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')], ...L1], L1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever')])",
+      "goal": "struct('cases:settled', is_groen('de Kever'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', M1, [is_groen('de Kever'), is_blauw('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])",
-        "struct('cases:member', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', N1, [is_blauw('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', is_groen('de Kever'), O1)",
-      "answers": [
-        "struct('cases:atom', is_groen('de Kever'), is_groen('de Kever'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', is_blauw('de Kever'), O1)",
-      "answers": [
-        "struct('cases:atom', is_blauw('de Kever'), is_blauw('de Kever'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_mooi('de Kever')])",
+      "goal": "struct('cases:clause', is_groen('de Kever'), [is_groen('de Kever')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], P1)",
+      "goal": "struct('cases:clause', never(is_groen('de Kever')), _14)",
       "answers": [
-        "struct('cases:atoms', [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')])"
+        "struct('cases:clause', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], Q1)",
+      "goal": "struct('cases:helps', is_groen('de Kever'), M)",
       "answers": [
-        "struct('cases:atoms', [is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')])"
+        "struct('cases:helps', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_mooi('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], R1, S1, T1)",
+      "goal": "struct('cases:clause', is_groen('de Kever'), P)",
       "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_mooi('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], U1, U1)"
+        "struct('cases:clause', is_groen('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever')])",
+      "goal": "struct('cases:clause', never(is_blauw('de Kever')), _16)",
       "answers": [
-        "struct('cases:known', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever')])"
+        "struct('cases:clause', never(is_blauw('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [is_mooi('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], V1, W1, X1)",
+      "goal": "struct('amounts:upto', 4, R)",
       "answers": [
-        "struct('cases:collect', [], [is_mooi('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], Y1, Y1)"
+        "struct('amounts:upto', 4, 1)",
+        "struct('amounts:upto', 4, 2)",
+        "struct('amounts:upto', 4, 3)",
+        "struct('amounts:upto', 4, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')], Z1)",
+      "goal": "struct('amounts:upto', 3, S)",
       "answers": [
-        "struct('cases:reach', [is_groen('de Kever'), is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')], [])"
+        "struct('amounts:upto', 3, 1)",
+        "struct('amounts:upto', 3, 2)",
+        "struct('amounts:upto', 3, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [is_groen('de Kever'), is_mooi('de Kever')])",
+      "goal": "struct('cases:further', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]], T)",
       "answers": [
-        "struct('cases:member', is_groen('de Kever'), [is_groen('de Kever'), is_mooi('de Kever')])"
+        "struct('cases:further', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]], [[is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')], A2)",
+      "goal": "struct('cases:gather', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever')], U)",
       "answers": [
-        "struct('cases:reach', [is_blauw('de Kever'), is_mooi('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')], [])"
+        "struct('cases:gather', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever')], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_groen('de Kever'), is_mooi('de Kever')])",
+      "goal": "struct('cases:helps', never(is_blauw('de Kever')), V)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', is_blauw('de Kever'), B2)",
+      "goal": "struct('cases:clause', never(is_blauw('de Kever')), W)",
       "answers": [
-        "struct('cases:clause', is_blauw('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])",
-        "struct('cases:clause', is_blauw('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
+        "struct('cases:clause', never(is_blauw('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], C2, D2, E2)",
+      "goal": "struct('cases:clause', never(is_mooi('de Kever')), _23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(is_groen('de Kever')), V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', never(is_groen('de Kever')), Y)",
       "answers": [
-        "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], F2, F2)"
+        "struct('cases:clause', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_mooi('de Kever')])"
-      ]
+      "goal": "struct('amounts:upto', 0, Z)",
+      "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], G2, H2, I2)",
+      "goal": "struct('cases:further', [], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), never(is_blauw('de Kever')), never(is_groen('de Kever'))], [], A1)",
       "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], J2, J2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_groen('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_groen('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [is_groen('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_groen('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], K2, L2, M2)",
-      "answers": [
-        "struct('cases:collect', [], [is_groen('de Kever'), is_mooi('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever')], N2, N2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_mooi('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], O2)",
-      "answers": [
-        "struct('cases:reach', [is_mooi('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_blauw('de Kever')], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], P2)",
-      "answers": [
-        "struct('cases:reach', [is_blauw('de Kever')], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], Q2)",
-      "answers": [
-        "struct('cases:reach', [], [is_blauw('de Kever'), is_groen('de Kever'), is_mooi('de Kever')], [])"
+        "struct('cases:further', [], [never(is_mooi('de Kever')), is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), never(is_blauw('de Kever')), never(is_groen('de Kever'))], [], [])"
       ]
     },
     {
@@ -584,1151 +431,280 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], R2)",
+      "goal": "struct('cases:search', set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')",
       "answers": [
-        "struct('cases:next', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:unit', never(is_mooi('de Kever'))))",
-        "struct('cases:next', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:split', never(is_mooi('de Kever'))))"
+        "struct('cases:search', set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
+      "goal": "struct('cases:step', [never(is_mooi('de Kever'))], set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')",
+      "answers": [
+        "struct('cases:step', [never(is_mooi('de Kever'))], set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(is_mooi('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
+      "goal": "struct('cases:branch', [never(is_mooi('de Kever'))], set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')",
+      "answers": [
+        "struct('cases:branch', [never(is_mooi('de Kever'))], set(c(never(is_mooi('de Kever'))), c(is_mooi('de Kever'), never(is_blauw('de Kever'))), c(is_mooi('de Kever'), never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), B1)",
+      "answers": [
+        "struct('cases:search', set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), C1)",
+      "answers": [
+        "struct('cases:step', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(is_blauw('de Kever')), never(is_groen('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [S2], [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
+      "goal": "struct('cases:branch', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), D1)",
       "answers": [
-        "struct('cases:member', [never(is_mooi('de Kever'))], [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
+        "struct('cases:branch', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], set(c(never(is_blauw('de Kever'))), c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [T2], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [U2], [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [V2], [[is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [W2], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(is_mooi('de Kever'))), [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], 'none')",
+      "goal": "struct('cases:search', set('c'), E1)",
       "answers": [
-        "struct('cases:step', struct('cases:unit', never(is_mooi('de Kever'))), [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], 'none')"
+        "struct('cases:search', set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(is_mooi('de Kever')), X2)",
+      "goal": "struct('cases:step', [], set('c'), F1)",
       "answers": [
-        "struct('cases:opposite', never(is_mooi('de Kever')), is_mooi('de Kever'))"
+        "struct('cases:step', [], set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), 'none')",
+      "goal": "struct('cases:record', 'none', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], G1)",
       "answers": [
-        "struct('cases:branch', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), 'none')"
+        "struct('cases:record', 'none', [never(is_blauw('de Kever')), never(is_groen('de Kever'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), Y2)",
+      "goal": "struct('cases:record', 'none', [never(is_mooi('de Kever'))], 'none')",
       "answers": [
-        "struct('cases:assume', [[never(is_mooi('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
+        "struct('cases:record', 'none', [never(is_mooi('de Kever'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [never(is_mooi('de Kever'))])",
-      "answers": [
-        "struct('cases:member', never(is_mooi('de Kever')), [never(is_mooi('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), Z2)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], is_mooi('de Kever'), A3)",
-      "answers": [
-        "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], is_mooi('de Kever'), [never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(is_blauw('de Kever'))], is_mooi('de Kever'), B3)",
-      "answers": [
-        "struct('cases:without', [never(is_blauw('de Kever'))], is_mooi('de Kever'), [never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], is_mooi('de Kever'), C3)",
-      "answers": [
-        "struct('cases:without', [], is_mooi('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), D3)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [never(is_groen('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_mooi('de Kever'), never(is_groen('de Kever'))], is_mooi('de Kever'), E3)",
-      "answers": [
-        "struct('cases:without', [is_mooi('de Kever'), never(is_groen('de Kever'))], is_mooi('de Kever'), [never(is_groen('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(is_groen('de Kever'))], is_mooi('de Kever'), F3)",
-      "answers": [
-        "struct('cases:without', [never(is_groen('de Kever'))], is_mooi('de Kever'), [never(is_groen('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), G3)",
-      "answers": [
-        "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')]], never(is_mooi('de Kever')), is_mooi('de Kever'), [[is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [is_groen('de Kever'), is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_mooi('de Kever')), [is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_mooi('de Kever'), H3)",
-      "answers": [
-        "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_mooi('de Kever'), [is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_blauw('de Kever')], is_mooi('de Kever'), I3)",
-      "answers": [
-        "struct('cases:without', [is_blauw('de Kever')], is_mooi('de Kever'), [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(is_mooi('de Kever')), is_mooi('de Kever'), J3)",
-      "answers": [
-        "struct('cases:assume', [], never(is_mooi('de Kever')), is_mooi('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], K3)",
-      "answers": [
-        "struct('cases:solve', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], L3)",
-      "answers": [
-        "struct('cases:next', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:unit', never(is_blauw('de Kever'))))",
-        "struct('cases:next', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:unit', never(is_groen('de Kever'))))",
-        "struct('cases:next', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:split', never(is_blauw('de Kever'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [M3], [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": [
-        "struct('cases:member', [never(is_blauw('de Kever'))], [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-        "struct('cases:member', [never(is_groen('de Kever'))], [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N3], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])",
-      "answers": [
-        "struct('cases:member', [never(is_groen('de Kever'))], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(is_blauw('de Kever'))), [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], O3)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(is_blauw('de Kever'))), [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(is_blauw('de Kever')), P3)",
-      "answers": [
-        "struct('cases:opposite', never(is_blauw('de Kever')), is_blauw('de Kever'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), Q3)",
-      "answers": [
-        "struct('cases:branch', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), R3)",
-      "answers": [
-        "struct('cases:assume', [[never(is_blauw('de Kever'))], [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), [[never(is_groen('de Kever'))], [is_groen('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_blauw('de Kever')), [never(is_blauw('de Kever'))])",
-      "answers": [
-        "struct('cases:member', never(is_blauw('de Kever')), [never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_blauw('de Kever')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), S3)",
-      "answers": [
-        "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), [[never(is_groen('de Kever'))], [is_groen('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_blauw('de Kever')), [never(is_groen('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(is_groen('de Kever'))], is_blauw('de Kever'), T3)",
-      "answers": [
-        "struct('cases:without', [never(is_groen('de Kever'))], is_blauw('de Kever'), [never(is_groen('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], is_blauw('de Kever'), U3)",
-      "answers": [
-        "struct('cases:without', [], is_blauw('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), V3)",
-      "answers": [
-        "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')]], never(is_blauw('de Kever')), is_blauw('de Kever'), [[is_groen('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_blauw('de Kever')), [is_groen('de Kever'), is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_blauw('de Kever')), [is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_blauw('de Kever'), W3)",
-      "answers": [
-        "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_blauw('de Kever'), [is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_blauw('de Kever')], is_blauw('de Kever'), X3)",
-      "answers": [
-        "struct('cases:without', [is_blauw('de Kever')], is_blauw('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(is_blauw('de Kever')), is_blauw('de Kever'), Y3)",
-      "answers": [
-        "struct('cases:assume', [], never(is_blauw('de Kever')), is_blauw('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], Z3)",
-      "answers": [
-        "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], A4)",
-      "answers": [
-        "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], struct('cases:unit', never(is_groen('de Kever'))))",
-        "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], struct('cases:unit', is_groen('de Kever')))",
-        "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], struct('cases:split', never(is_groen('de Kever'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(is_groen('de Kever'))], [is_groen('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_groen('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B4], [[never(is_groen('de Kever'))], [is_groen('de Kever')]])",
-      "answers": [
-        "struct('cases:member', [never(is_groen('de Kever'))], [[never(is_groen('de Kever'))], [is_groen('de Kever')]])",
-        "struct('cases:member', [is_groen('de Kever')], [[never(is_groen('de Kever'))], [is_groen('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C4], [[is_groen('de Kever')]])",
-      "answers": [
-        "struct('cases:member', [is_groen('de Kever')], [[is_groen('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(is_groen('de Kever'))), [[never(is_groen('de Kever'))], [is_groen('de Kever')]], D4)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(is_groen('de Kever'))), [[never(is_groen('de Kever'))], [is_groen('de Kever')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(is_groen('de Kever')), E4)",
-      "answers": [
-        "struct('cases:opposite', never(is_groen('de Kever')), is_groen('de Kever'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), F4)",
-      "answers": [
-        "struct('cases:branch', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), G4)",
-      "answers": [
-        "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [never(is_groen('de Kever'))])",
-      "answers": [
-        "struct('cases:member', never(is_groen('de Kever')), [never(is_groen('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), H4)",
-      "answers": [
-        "struct('cases:assume', [[is_groen('de Kever')]], never(is_groen('de Kever')), is_groen('de Kever'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [is_groen('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_groen('de Kever')], is_groen('de Kever'), I4)",
-      "answers": [
-        "struct('cases:without', [is_groen('de Kever')], is_groen('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], is_groen('de Kever'), J4)",
-      "answers": [
-        "struct('cases:without', [], is_groen('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(is_groen('de Kever')), is_groen('de Kever'), K4)",
-      "answers": [
-        "struct('cases:assume', [], never(is_groen('de Kever')), is_groen('de Kever'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[]], L4)",
-      "answers": [
-        "struct('cases:solve', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[]], M4)",
-      "answers": [
-        "struct('cases:next', [[]], 'empty')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[]])",
-      "answers": [
-        "struct('cases:member', [], [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N4], [[]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', 'empty', [[]], O4)",
-      "answers": [
-        "struct('cases:step', 'empty', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:possible', is_groen(P4))",
+      "goal": "struct('cases:possible', is_groen(H1))",
       "answers": [
         "struct('cases:possible', is_groen('de Kever'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:possible', is_blauw(Q4))",
+      "goal": "struct('cases:possible', is_blauw(I1))",
       "answers": [
         "struct('cases:possible', is_blauw('de Kever'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "is_mooi(R4)",
+      "goal": "is_mooi(J1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'open geval', S4, T4)",
+      "goal": "struct('le:answer', 'open geval', K1, L1)",
       "answers": [
         "struct('le:answer', 'open geval', 'de Kever', [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "open_case(is_groen(U4), V4)",
+      "goal": "open_case(is_groen(M1), N1)",
       "answers": [
         "open_case(is_groen('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', is_groen('de Kever'), W4)",
+      "goal": "struct('cases:relevant', is_groen('de Kever'), O1)",
       "answers": [
-        "struct('cases:connected', is_groen('de Kever'), [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
+        "struct('cases:relevant', is_groen('de Kever'), [[is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_groen('de Kever')], [], X4)",
+      "goal": "struct('cases:gather', [is_groen('de Kever')], [never(is_groen('de Kever'))], P1)",
       "answers": [
-        "struct('cases:reach', [is_groen('de Kever')], [], [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
+        "struct('cases:gather', [is_groen('de Kever')], [never(is_groen('de Kever'))], [[is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [], Y4, Z4, A5)",
+      "goal": "struct('cases:further', [never(is_blauw('de Kever'))], [never(is_groen('de Kever')), is_groen('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]], Q1)",
       "answers": [
-        "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], ...B5], B5)"
+        "struct('cases:further', [never(is_blauw('de Kever'))], [never(is_groen('de Kever')), is_groen('de Kever')], [[is_groen('de Kever'), is_blauw('de Kever')]], [[is_groen('de Kever'), is_blauw('de Kever')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [])",
+      "goal": "struct('cases:gather', [never(is_blauw('de Kever'))], [never(is_groen('de Kever')), is_groen('de Kever')], R1)",
+      "answers": [
+        "struct('cases:gather', [never(is_blauw('de Kever'))], [never(is_groen('de Kever')), is_groen('de Kever')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:further', [], [never(is_groen('de Kever')), is_groen('de Kever'), never(is_blauw('de Kever'))], [], S1)",
+      "answers": [
+        "struct('cases:further', [], [never(is_groen('de Kever')), is_groen('de Kever'), never(is_blauw('de Kever'))], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:open', T1))",
+      "answers": [
+        "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')]], struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', U1))",
+      "answers": [
+        "struct('cases:search', set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(is_groen('de Kever'))], set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', V1))",
+      "answers": [
+        "struct('cases:step', [never(is_groen('de Kever'))], set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(is_groen('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_groen('de Kever'), is_blauw('de Kever')], [], C5)",
+      "goal": "struct('cases:branch', [never(is_groen('de Kever'))], set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', W1))",
       "answers": [
-        "struct('cases:atoms', [is_groen('de Kever'), is_blauw('de Kever')], [], [is_groen('de Kever'), is_blauw('de Kever')])"
+        "struct('cases:branch', [never(is_groen('de Kever'))], set(c(never(is_groen('de Kever'))), c(is_groen('de Kever'), is_blauw('de Kever'))), struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_blauw('de Kever')], [], D5)",
+      "goal": "struct('cases:search', set(c(is_blauw('de Kever'))), X1)",
       "answers": [
-        "struct('cases:atoms', [is_blauw('de Kever')], [], [is_blauw('de Kever')])"
+        "struct('cases:search', set(c(is_blauw('de Kever'))), struct('cases:open', [is_blauw('de Kever')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [is_groen('de Kever'), is_blauw('de Kever')], E5, F5, G5)",
+      "goal": "struct('cases:step', [is_blauw('de Kever')], set(c(is_blauw('de Kever'))), Y1)",
       "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [[is_mooi('de Kever'), never(is_groen('de Kever'))], ...H5], H5)"
+        "struct('cases:step', [is_blauw('de Kever')], set(c(is_blauw('de Kever'))), struct('cases:open', [is_blauw('de Kever')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], I5)",
-      "answers": [
-        "struct('cases:atoms', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], J5)",
-      "answers": [
-        "struct('cases:atoms', [never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [is_groen('de Kever'), is_blauw('de Kever')], K5)",
-      "answers": [
-        "struct('cases:atoms', [], [is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], L5, M5, N5)",
-      "answers": [
-        "struct('cases:collect', [], [], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], O5, O5)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever')], P5)",
-      "answers": [
-        "struct('cases:reach', [is_mooi('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever')], [[is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [is_groen('de Kever')])",
+      "goal": "struct('cases:clash', [is_blauw('de Kever')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], Q5, R5, S5)",
+      "goal": "struct('cases:branch', [is_blauw('de Kever')], set(c(is_blauw('de Kever'))), Z1)",
       "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [[is_mooi('de Kever'), never(is_blauw('de Kever'))], ...T5], T5)"
+        "struct('cases:branch', [is_blauw('de Kever')], set(c(is_blauw('de Kever'))), struct('cases:open', [is_blauw('de Kever')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_groen('de Kever')])",
+      "goal": "struct('cases:search', 'set', A2)",
+      "answers": [
+        "struct('cases:search', 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [], 'set', B2)",
+      "answers": [
+        "struct('cases:step', [], 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', []), [is_blauw('de Kever')], C2)",
+      "answers": [
+        "struct('cases:record', struct('cases:open', []), [is_blauw('de Kever')], struct('cases:open', [is_blauw('de Kever')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', [is_blauw('de Kever')]), [never(is_groen('de Kever'))], struct('cases:open', D2))",
+      "answers": [
+        "struct('cases:record', struct('cases:open', [is_blauw('de Kever')]), [never(is_groen('de Kever'))], struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:shown', [never(is_groen('de Kever')), is_blauw('de Kever')], E2)",
+      "answers": [
+        "struct('cases:shown', [never(is_groen('de Kever')), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', never(is_mooi('de Kever')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_groen('de Kever')])",
+      "goal": "struct('cases:clause', never(is_mooi('de Kever')), [never(is_mooi('de Kever'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], U5)",
+      "goal": "struct('cases:completed', [is_mooi('de Kever')], [never(is_groen('de Kever')), is_blauw('de Kever')], F2)",
       "answers": [
-        "struct('cases:atoms', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')])"
+        "struct('cases:completed', [is_mooi('de Kever')], [never(is_groen('de Kever')), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(is_blauw('de Kever'))], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], V5)",
+      "goal": "struct('cases:shown', [is_mooi('de Kever'), never(is_groen('de Kever')), is_blauw('de Kever')], G2)",
       "answers": [
-        "struct('cases:atoms', [never(is_blauw('de Kever'))], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')])"
+        "struct('cases:shown', [is_mooi('de Kever'), never(is_groen('de Kever')), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], W5)",
-      "answers": [
-        "struct('cases:atoms', [], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_groen('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], X5, Y5, Z5)",
-      "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_groen('de Kever'))]], [is_groen('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], A6, A6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:known', [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_groen('de Kever'), [is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [is_groen('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], B6, C6, D6)",
-      "answers": [
-        "struct('cases:collect', [], [is_groen('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], E6, E6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')], F6)",
-      "answers": [
-        "struct('cases:reach', [is_mooi('de Kever'), is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')], G6)",
-      "answers": [
-        "struct('cases:reach', [is_blauw('de Kever'), is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_mooi('de Kever'), is_groen('de Kever')])",
+      "goal": "struct('cases:clause', never(is_mooi('de Kever')), H2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], H6, I6, J6)",
+      "goal": "struct('cases:completed', [], [is_mooi('de Kever'), never(is_groen('de Kever')), is_blauw('de Kever')], I2)",
       "answers": [
-        "struct('cases:collect', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], K6, K6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:known', [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_groen('de Kever'), [is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], L6, M6, N6)",
-      "answers": [
-        "struct('cases:collect', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], O6, O6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:known', [is_mooi('de Kever'), never(is_blauw('de Kever'))], [is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], P6, Q6, R6)",
-      "answers": [
-        "struct('cases:collect', [], [is_mooi('de Kever'), is_groen('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], S6, S6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], T6)",
-      "answers": [
-        "struct('cases:reach', [is_groen('de Kever'), is_groen('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_groen('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_groen('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_groen('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], U6)",
-      "answers": [
-        "struct('cases:reach', [is_groen('de Kever'), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], V6)",
-      "answers": [
-        "struct('cases:reach', [is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], W6)",
-      "answers": [
-        "struct('cases:reach', [], [is_blauw('de Kever'), is_mooi('de Kever'), is_groen('de Kever')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', X6))",
-      "answers": [
-        "struct('cases:solve', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], Y6)",
-      "answers": [
-        "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:unit', never(is_groen('de Kever'))))",
-        "struct('cases:next', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:split', never(is_groen('de Kever'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Z6], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": [
-        "struct('cases:member', [never(is_groen('de Kever'))], [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A7], [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B7], [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C7], [[is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(is_groen('de Kever'))), [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', D7))",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(is_groen('de Kever'))), [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), struct('cases:open', E7))",
-      "answers": [
-        "struct('cases:branch', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), struct('cases:open', [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), F7)",
-      "answers": [
-        "struct('cases:assume', [[never(is_groen('de Kever'))], [is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), G7)",
-      "answers": [
-        "struct('cases:assume', [[is_groen('de Kever'), is_blauw('de Kever')], [is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [is_groen('de Kever'), is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [is_blauw('de Kever')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_groen('de Kever'), H7)",
-      "answers": [
-        "struct('cases:without', [is_groen('de Kever'), is_blauw('de Kever')], is_groen('de Kever'), [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_blauw('de Kever')], is_groen('de Kever'), I7)",
-      "answers": [
-        "struct('cases:without', [is_blauw('de Kever')], is_groen('de Kever'), [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), J7)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever'), never(is_groen('de Kever'))], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), [[is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])",
-      "answers": [
-        "struct('cases:member', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_groen('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), K7)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], never(is_groen('de Kever')), is_groen('de Kever'), [[is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(is_groen('de Kever')), [never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], is_groen('de Kever'), L7)",
-      "answers": [
-        "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], is_groen('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(is_blauw('de Kever'))], is_groen('de Kever'), M7)",
-      "answers": [
-        "struct('cases:without', [never(is_blauw('de Kever'))], is_groen('de Kever'), [never(is_blauw('de Kever'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], N7)",
-      "answers": [
-        "struct('cases:solve', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', [is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], O7)",
-      "answers": [
-        "struct('cases:next', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:unit', is_blauw('de Kever')))",
-        "struct('cases:next', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:split', is_blauw('de Kever')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [P7], [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])",
-      "answers": [
-        "struct('cases:member', [is_blauw('de Kever')], [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', is_blauw('de Kever')), [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], Q7)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', is_blauw('de Kever')), [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], struct('cases:open', [is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', is_blauw('de Kever'), R7)",
-      "answers": [
-        "struct('cases:opposite', is_blauw('de Kever'), never(is_blauw('de Kever')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), S7)",
-      "answers": [
-        "struct('cases:branch', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), struct('cases:open', [is_blauw('de Kever'), is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), T7)",
-      "answers": [
-        "struct('cases:assume', [[is_blauw('de Kever')], [is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), [[is_mooi('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), U7)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever'), never(is_blauw('de Kever'))]], is_blauw('de Kever'), never(is_blauw('de Kever')), [[is_mooi('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [is_mooi('de Kever'), never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', is_blauw('de Kever'), [never(is_blauw('de Kever'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], never(is_blauw('de Kever')), V7)",
-      "answers": [
-        "struct('cases:without', [is_mooi('de Kever'), never(is_blauw('de Kever'))], never(is_blauw('de Kever')), [is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(is_blauw('de Kever'))], never(is_blauw('de Kever')), W7)",
-      "answers": [
-        "struct('cases:without', [never(is_blauw('de Kever'))], never(is_blauw('de Kever')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], never(is_blauw('de Kever')), X7)",
-      "answers": [
-        "struct('cases:without', [], never(is_blauw('de Kever')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], is_blauw('de Kever'), never(is_blauw('de Kever')), Y7)",
-      "answers": [
-        "struct('cases:assume', [], is_blauw('de Kever'), never(is_blauw('de Kever')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[is_mooi('de Kever')]], Z7)",
-      "answers": [
-        "struct('cases:solve', [[is_mooi('de Kever')]], struct('cases:open', [is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[is_mooi('de Kever')]], A8)",
-      "answers": [
-        "struct('cases:next', [[is_mooi('de Kever')]], struct('cases:unit', is_mooi('de Kever')))",
-        "struct('cases:next', [[is_mooi('de Kever')]], struct('cases:split', is_mooi('de Kever')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[is_mooi('de Kever')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B8], [[is_mooi('de Kever')]])",
-      "answers": [
-        "struct('cases:member', [is_mooi('de Kever')], [[is_mooi('de Kever')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', is_mooi('de Kever')), [[is_mooi('de Kever')]], C8)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', is_mooi('de Kever')), [[is_mooi('de Kever')]], struct('cases:open', [is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', is_mooi('de Kever'), D8)",
-      "answers": [
-        "struct('cases:opposite', is_mooi('de Kever'), never(is_mooi('de Kever')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[is_mooi('de Kever')]], is_mooi('de Kever'), never(is_mooi('de Kever')), E8)",
-      "answers": [
-        "struct('cases:branch', [[is_mooi('de Kever')]], is_mooi('de Kever'), never(is_mooi('de Kever')), struct('cases:open', [is_mooi('de Kever')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[is_mooi('de Kever')]], is_mooi('de Kever'), never(is_mooi('de Kever')), F8)",
-      "answers": [
-        "struct('cases:assume', [[is_mooi('de Kever')]], is_mooi('de Kever'), never(is_mooi('de Kever')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], is_mooi('de Kever'), never(is_mooi('de Kever')), G8)",
-      "answers": [
-        "struct('cases:assume', [], is_mooi('de Kever'), never(is_mooi('de Kever')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [], H8)",
-      "answers": [
-        "struct('cases:solve', [], struct('cases:open', []))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', I8, [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', never(is_groen('de Kever')), [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')])",
-        "struct('cases:member', is_blauw('de Kever'), [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')])",
-        "struct('cases:member', is_mooi('de Kever'), [never(is_groen('de Kever')), is_blauw('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', J8, [is_blauw('de Kever'), is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_blauw('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever')])",
-        "struct('cases:member', is_mooi('de Kever'), [is_blauw('de Kever'), is_mooi('de Kever')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', K8, [is_mooi('de Kever')])",
-      "answers": [
-        "struct('cases:member', is_mooi('de Kever'), [is_mooi('de Kever')])"
+        "struct('cases:completed', [], [is_mooi('de Kever'), never(is_groen('de Kever')), is_blauw('de Kever')], [is_blauw('de Kever'), is_mooi('de Kever'), never(is_groen('de Kever'))])"
       ]
     }
   ]

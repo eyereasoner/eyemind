@@ -23,7 +23,7 @@ Grün verzweigt sich in nett und hübsch mit je vier Endzweigen. Blau und alle a
 es steht fest, dass der Käfer schön ist.
 
 % Abfrage offener Fall
-es ist offen, ob der Käfer nett ist, wie in [der Käfer ist grün, der Käfer ist hübsch, der Käfer ist hübsch1, der Käfer ist hübsch11, der Käfer ist hübsch21, der Käfer ist nett11, der Käfer ist nett21, der Käfer ist schön, es ist nie der Fall, dass der Käfer nett ist].
+es ist offen, ob der Käfer nett ist, wie in [der Käfer ist grün, der Käfer ist hübsch, der Käfer ist hübsch1, der Käfer ist hübsch11, der Käfer ist hübsch21, der Käfer ist schön, es ist nie der Fall, dass der Käfer nett ist].
 ```
 
 ## Was der Beweis zeigt

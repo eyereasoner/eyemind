@@ -23,7 +23,7 @@ Verte se divise en sympathique et jolie, avec quatre cas terminaux chacun. Bleue
 il est certain que la Coccinelle est belle.
 
 % requête cas ouvert
-il reste à savoir si la Coccinelle est sympathique, comme dans [la Coccinelle est belle, la Coccinelle est jolie, la Coccinelle est jolie1, la Coccinelle est jolie11, la Coccinelle est jolie21, la Coccinelle est sympathique11, la Coccinelle est sympathique21, la Coccinelle est verte, il n'est jamais vrai que la Coccinelle est sympathique].
+il reste à savoir si la Coccinelle est sympathique, comme dans [la Coccinelle est belle, la Coccinelle est jolie, la Coccinelle est jolie1, la Coccinelle est jolie11, la Coccinelle est jolie21, la Coccinelle est verte, il n'est jamais vrai que la Coccinelle est sympathique].
 ```
 
 ## Ce que la preuve établit

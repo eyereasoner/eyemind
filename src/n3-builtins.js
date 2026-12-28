@@ -183,6 +183,10 @@ implied_by(n3_contains(A, B), once(atom_concat(_, R, A), atom_concat(B, _, R)))`
 fact(n3_append([], L, L))
 implied_by(n3_append([H, ...T], L, [H, ...R]), n3_append(T, L, R))`,
   },
+  n3_in_range: {
+    text: `
+implied_by(n3_in_range(I, L, F), once(or(and(ge(I, 0), lt(I, L), unify(F, 'yes')), unify(F, 'no'))))`,
+  },
   n3_member: {
     text: `
 implied_by(n3_member(X, [X, ..._]), 'true')
@@ -542,17 +546,15 @@ def(`${STRING}charAt`, 'n3_string_charAt', `
 implied_by(n3_string_charAt([S, I0], O), [n3_str(S, A), n3_num(I0, N), n3_trunc(N, I), atom_chars(A, Cs), n3_char_at(Cs, I, C), n3_str_result(C, O)])
 implied_by(n3_char_at(Cs, I, C), [n3_length(Cs, L), n3_in_range(I, L, F), n3_char_at_(F, Cs, I, C)])
 implied_by(n3_char_at_('yes', Cs, I, C), n3_take(I, Cs, _, [C, ..._]))
-implied_by(n3_char_at_('no', _, _, ''), 'true')
-implied_by(n3_in_range(I, L, F), once(or(and(ge(I, 0), lt(I, L), unify(F, 'yes')), unify(F, 'no'))))`,
-['n3_str', 'n3_num', 'n3_str_result', 'n3_length', 'n3_digits']);
+implied_by(n3_char_at_('no', _, _, ''), 'true')`,
+['n3_in_range', 'n3_str', 'n3_num', 'n3_str_result', 'n3_length', 'n3_digits']);
 def(`${STRING}setCharAt`, 'n3_string_setCharAt', `
 implied_by(n3_string_setCharAt([S, I0, C0], O), [n3_str(S, A), n3_num(I0, N), n3_trunc(N, I), n3_str(C0, C), atom_chars(A, Cs), atom_chars(C, Ds), n3_length(Cs, L), n3_in_range(I, L, F), n3_set_at(F, Cs, I, Ds, Out), atom_chars(T, Out), n3_str_result(T, O)])
 implied_by(n3_set_at('no', Cs, _, _, Cs), 'true')
 implied_by(n3_set_at('yes', Cs, I, Ds, Out), [n3_take(I, Cs, Pre, [_, ...Post]), n3_first_char(Ds, Fs), n3_append(Fs, Post, Rest), n3_append(Pre, Rest, Out)])
 fact(n3_first_char([], []))
-implied_by(n3_first_char([D, ..._], [D]), 'true')
-implied_by(n3_in_range(I, L, F), once(or(and(ge(I, 0), lt(I, L), unify(F, 'yes')), unify(F, 'no'))))`,
-['n3_str', 'n3_num', 'n3_str_result', 'n3_length', 'n3_digits', 'n3_append']);
+implied_by(n3_first_char([D, ..._], [D]), 'true')`,
+['n3_in_range', 'n3_str', 'n3_num', 'n3_str_result', 'n3_length', 'n3_digits', 'n3_append']);
 
 def(`${STRING}format`, 'n3_string_format', `
 implied_by(n3_string_format([F, ...Args], O), [n3_str(F, A), atom_chars(A, Cs), n3_format(Cs, Args, Out), atom_chars(T, Out), n3_str_result(T, O)])`, ['n3_str', 'n3_str_result', 'n3_format']);

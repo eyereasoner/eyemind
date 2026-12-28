@@ -95,7 +95,7 @@ The checked answer terms
 ```js
 certain(inspect('beetle'))
 certain(car('beetle'))
-open_case(green('beetle'), [blue('beetle'), inspect('beetle'), matte('beetle'), never(green('beetle'))])
+open_case(green('beetle'), [blue('beetle'), never(green('beetle'))])
 ```
 
 ## What the proof establishes

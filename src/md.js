@@ -875,7 +875,7 @@ export function explainMd(loaded, document) {
     const label = describe(goal, show);
     if (goal.name === 'certain' || goal.name === 'open_case') {
       const [about] = goal.args;
-      const statements = caseStatements(certificate, about.name === 'never' ? about.args[0] : about)?.map(plainly);
+      const statements = caseStatements(certificate, about)?.map(plainly);
       if (!statements) lines.push('- ' + label + ' because it holds without alternatives.');
       else if (goal.name === 'certain') lines.push('- ' + label + ' in every case, given ' + given(statements) + '.');
       else lines.push('- ' + label + ' in the case ' + cell(goal.args[1], show) + ', given ' + given(statements) + '.');

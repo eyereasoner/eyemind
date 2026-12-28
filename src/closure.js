@@ -45,6 +45,11 @@ export class Unsettled extends Error {}
 // A listing whose facts are not in the order the run derived them.
 class Unordered extends Error {}
 
+// While rounds are recomputed, how many calls are searched in place, and how
+// deep. A call beyond that leaves the order unestablished.
+const IN_PLACE_LIMIT = 500000;
+const IN_PLACE_DEPTH = 1000;
+
 // An expansion allocates a set only for a dependency it records.
 const NO_DEPENDENCIES = new Set();
 
@@ -456,10 +461,13 @@ export class Settler {
         env.undo(mark);
       }
     } else if (this.state !== null && this.state.has(goalKey)) {
-      yield* this.prefix(goal, env, goalKey);
+      yield* this.prefix(goal, env, goalKey, reliance);
     } else if (this.factsOnly(goalKey)) {
       // Facts alone are scanned where they stand, with no table needed.
       yield* this.expand(goal, env, reliance);
+    } else if (this.state !== null && this.growing(goalKey)) {
+      // No table holds the answers at this point of the rounds: search here.
+      yield* this.searchInPlace(() => this.expand(goal, env, reliance));
     } else {
       const call = copyResolved(goal, env);
       const callKey = this.variant(call);
@@ -488,6 +496,21 @@ export class Settler {
     env.undo(mark);
   }
 
+  // The listed facts that can match a call, in listing order.
+  matching(entry, call, env) {
+    let facts = entry.facts;
+    for (const [position, index] of entry.positions.entries()) {
+      // Only use buckets that leave no potentially matching facts out.
+      if (index === null || index[1].length) continue;
+      const argument = indexKey(call.args[position], env);
+      if (argument === undefined) continue;
+      const candidates = bucketEntries(index[0].get(argument));
+      if (candidates.length < facts.length) facts = candidates;
+      if (!facts.length) break;
+    }
+    return facts;
+  }
+
   // A call expanded one level, as a search would: the derived facts of its
   // relation in the order derived, then the program's facts and backward
   // rules in clause order, each rule's body solved in its place.
@@ -497,17 +520,7 @@ export class Settler {
     if (this.derivedKeys.has(goalKey)) {
       const entry = this.listing(goalKey);
       reliance.add('listings', goalKey);
-      let facts = entry.facts;
-      for (const [position, index] of entry.positions.entries()) {
-        // Only use buckets that leave no potentially matching facts out.
-        if (index === null || index[1].length) continue;
-        const argument = indexKey(call.args[position], env);
-        if (argument === undefined) continue;
-        const candidates = bucketEntries(index[0].get(argument));
-        if (candidates.length < facts.length) facts = candidates;
-        if (!facts.length) break;
-      }
-      for (const fact of facts) {
+      for (const fact of this.matching(entry, call, env)) {
         // A derived pattern is freshened at every use.
         const ground = entry.ground || isGround(fact);
         if (!ground) reliance.inspected = true;
@@ -819,15 +832,23 @@ export class Settler {
   // restricted firing must hold again in the final facts. Other relations
   // derive nothing these relations read, so these are the run's own rounds
   // for them. Not established: templates, chain strata, inspection,
-  // relations with backward rules or tabled calls, and calls whose search
-  // can reach a derived relation.
+  // tabled relations that read derived facts, and searches in place beyond a bound.
   recompute(goalKey) {
     const program = this.program;
     if (program.layered || program.hasTemplates || program.inspectionEnabled) throw new Unsettled();
     const relations = new Set([goalKey]);
     const rules = new Set();
-    for (const pending = [goalKey]; pending.length;) {
+    const pending = [goalKey];
+    const add = (relation) => {
+      if (relations.has(relation)) return;
+      relations.add(relation);
+      pending.push(relation);
+    };
+    while (pending.length) {
       const relation = pending.pop();
+      const below = this.derivedBelow(relation);
+      if (below === null) throw new Unsettled();
+      below.forEach(add);
       for (const rule of program.forward) {
         if (rules.has(rule) || !rule.plainHeads.some((head) => isCallable(head) && key(head) === relation)) continue;
         if (rule.parentId !== null || rule.templates.length || rule.captures !== null) throw new Unsettled();
@@ -835,22 +856,18 @@ export class Settler {
         const read = new Set(rule.plainHeads.filter((head) => isCallable(head)).map((head) => key(head)));
         for (const goal of rule.body) calledKeys(goal, read);
         for (const item of read) {
-          if (this.derivedKeys.has(item)) {
-            if (!relations.has(item)) {
-              relations.add(item);
-              pending.push(item);
-            }
-          } else if (this.readsDerived(item)) {
-            // Its table holds the answers of the whole run, not of a point in it.
-            throw new Unsettled();
-          }
+          const reached = this.derivedBelow(item);
+          if (reached === null) throw new Unsettled();
+          reached.forEach(add);
         }
       }
     }
     for (const relation of relations) {
-      if (program.tabled.has(relation) || (program.groups.get(relation) || []).some((clause) => clause.body.length || clause.parentId !== null)) throw new Unsettled();
+      if (program.tabled.has(relation) || (program.groups.get(relation) || []).some((clause) => clause.parentId !== null)) throw new Unsettled();
     }
     const listed = new Map([...relations].map((relation) => [relation, this.listing(relation)]));
+    this.inPlace = 0;
+    this.placed = 0;
     if ([...listed.values()].some((entry) => !entry.ground)) throw new Unsettled();
     const failed = (failure) => ({ ordered: false, consulted: [], failure, relations: [...relations] });
     const counts = new Map([...relations].map((relation) => [relation, 0]));
@@ -946,56 +963,82 @@ export class Settler {
     return { ordered: true, consulted, failure: null, relations: [...relations] };
   }
 
-  // Whether a search of a relation can reach a relation forward rules
-  // conclude, through the bodies of its clauses, or calls a variable.
-  readsDerived(goalKey) {
+  // While rounds are recomputed: whether a search of a relation can read a
+  // derived relation that has facts still to come. Its table, of the whole
+  // run, then says nothing of this point. Once all of them are derived, the
+  // table holds what the run found here.
+  growing(goalKey) {
+    const reached = this.derivedBelow(goalKey);
+    if (reached === null) throw new Unsettled();
+    for (const relation of reached) if (this.state.get(relation) < this.listing(relation).facts.length) return true;
+    return false;
+  }
+
+  // The relations forward rules conclude that a search of a backward relation
+  // can reach through the bodies of its clauses; null when it calls a
+  // variable, or a tabled relation from which it reaches one.
+  derivedBelow(goalKey) {
     const reads = this.reads ??= new Map();
     if (reads.has(goalKey)) return reads.get(goalKey);
     const seen = new Set([goalKey]);
     const pending = [goalKey];
-    let found = false;
-    while (pending.length && !found) {
+    let found = new Set(), tabled = false;
+    while (pending.length) {
       const item = pending.pop();
-      if (this.derivedKeys.has(item)) {
-        found = true;
-        break;
-      }
-      for (const clause of this.program.groups.get(item) || []) {
-        let called;
-        try {
-          called = new Set();
-          for (const goal of clause.body) calledKeys(goal, called);
-        } catch (error) {
-          if (!(error instanceof Unsettled)) throw error;
-          found = true;
-          break;
-        }
+      if (this.program.tabled.has(item)) tabled = true;
+      if (this.derivedKeys.has(item)) found.add(item);
+      try {
+        const called = new Set();
+        for (const clause of this.program.groups.get(item) || []) for (const goal of clause.body) calledKeys(goal, called);
         for (const next of called) {
           if (seen.has(next)) continue;
           seen.add(next);
           pending.push(next);
         }
+      } catch (error) {
+        if (!(error instanceof Unsettled)) throw error;
+        found = null;
+        break;
       }
     }
+    if (tabled && found?.size) found = null;
     reads.set(goalKey, found);
     return found;
   }
 
   // A goal of a relation whose rounds are being recomputed, answered as the
   // search at that point of the run answers it: the facts derived so far, in
-  // the order derived, then the program's facts in clause order.
-  * prefix(goal, env, goalKey) {
+  // the order derived, then the program's facts and backward rules in clause
+  // order, a rule's body searched in place.
+  * prefix(goal, env, goalKey, reliance) {
     const mark = env.mark();
-    const facts = this.listings.get(goalKey).facts;
+    const entry = this.listings.get(goalKey);
     const count = this.state.get(goalKey);
-    for (let i = 0; i < count; i++) {
-      if (unify(goal, facts[i], env)) yield;
+    const facts = this.matching(entry, goal, env);
+    if (facts !== entry.facts) entry.places ??= new Map(entry.facts.map((fact, i) => [fact, i]));
+    for (const [i, fact] of facts.entries()) {
+      if ((facts === entry.facts ? i : entry.places.get(fact)) >= count) break;
+      if (unify(goal, fact, env)) yield;
       env.undo(mark);
     }
-    for (const clause of this.program.groups.get(goalKey) || []) {
-      const [head] = freshClause(clause, `clause${++this.serial}`);
-      if (unify(goal, head, env)) yield;
+    for (const clause of this.program.candidates(goal, env, goalKey)) {
+      const [head, body] = freshClause(clause, `clause${++this.serial}`);
+      if (unify(goal, head, env)) {
+        if (!body.length) yield;
+        else yield* this.searchInPlace(() => this.solveAll(body, 0, env, reliance));
+      }
       env.undo(mark);
+    }
+  }
+
+  // A search made while rounds are recomputed, within the bounds on them.
+  * searchInPlace(search) {
+    if (++this.inPlace > IN_PLACE_LIMIT || this.placed >= IN_PLACE_DEPTH) throw new Unsettled();
+    this.placed++;
+    try {
+      yield* search();
+    } finally {
+      this.placed--;
     }
   }
 

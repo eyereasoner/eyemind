@@ -9,7 +9,7 @@
 import {
   Env, EyemindError, Struct, Var, compareText, flattenConjunction, freshTerm, isCallable, isGround, isTerm, key, listFromItems, properListItems, unify, variables,
 } from './terms.js';
-import { AMOUNT_HELPERS, isSum } from './amounts.js';
+import { AMOUNT_HELPERS, against, distinct, each, isSum, lacks } from './amounts.js';
 import { PRIMITIVE_KEYS } from './builtins.js';
 import { normalizeGoal, subgoals } from './goals.js';
 import { readTerm } from './reader.js';
@@ -37,21 +37,23 @@ export function statesCases(head, body) {
   return flattenConjunction(head).some((item) => isSplit(item) || denies(item)) || body.some((goal) => some(goal, isAsked));
 }
 
-// The statements a case analysis in a proof rests on: the clauses connected
-// to the atom it asks about, each named by its first atom.
-export function caseStatements(certificate, atom) {
-  const text = write(atom);
+// The statements a case analysis in a proof rests on: the clauses that
+// matter for the literal it asks about, each named by its first literal.
+export function caseStatements(certificate, literal) {
+  const asked = write(literal), atom = write(atomOf(literal));
   for (const [id, answers] of certificate.calls) {
     const call = certificate.callTerms.get(id);
-    if (!isTerm(call, 'cases:connected', 2) || write(call.args[0]) !== text || !answers.length) continue;
+    const about = isTerm(call, 'cases:relevant', 2) ? asked : isTerm(call, 'cases:connected', 2) ? atom : null;
+    if (about === null || write(call.args[0]) !== about || !answers.length) continue;
     return connectedStatements(answers[0]);
   }
   return null;
 }
 
-// The same, of the answer cases:connected(Atom, Clauses).
+// The same, of the answer cases:relevant(Literal, Clauses), or of
+// cases:connected(Atom, Clauses) for a contradiction or unknown amounts.
 export const connectedStatements = ({ args: [, clauses] }) =>
-  properListItems(clauses).map((clause) => st('cases:clause', atomOf(properListItems(clause)[0]), clause));
+  properListItems(clauses).map((clause) => st('cases:clause', properListItems(clause)[0], clause));
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 
@@ -70,53 +72,51 @@ function meets(left, right) {
     key(left) === key(right) && unify(freshTerm(left, 'l'), freshTerm(right, 'r'), new Env());
 }
 
-// The splitting, in ordinary backward rules. A set of clauses is a list of
-// lists of literals. It has no case left when one of them is empty, and a
-// clause of one literal decides it. The search is deterministic, so one
-// answer tells both whether there is a case and which.
+// The clauses that matter for a question, and their splitting, in ordinary
+// backward rules. To refute a literal, a clause can only help when it holds
+// the opposite of a literal already met, so the clauses are gathered round by
+// round along opposites, up to the literals that are settled: those that hold
+// as a clause of their own, in every case. The splitting settles all clauses
+// of one literal at once. A set of clauses is set(c(L, ...), ...), and one
+// goal handles a whole round, so that a proof writes the set once for each.
+// The search is deterministic: one answer tells whether there is a case, and
+// which. A case that is shown is completed with the literals that follow from
+// it one clause at a time, which every whole case with these literals has.
 export const HELPERS = `
-implied_by(struct('cases:member', X, [X, ..._]), 'true')
-implied_by(struct('cases:member', X, [_, ...T]), struct('cases:member', X, T))
-fact(struct('cases:without', [], _, []))
-implied_by(struct('cases:without', [L, ...C], L, D), struct('cases:without', C, L, D))
-implied_by(struct('cases:without', [K, ...C], L, [K, ...D]), [not(identical(K, L)), struct('cases:without', C, L, D)])
-fact(struct('cases:assume', [], _, _, []))
-implied_by(struct('cases:assume', [C, ...Cs], L, M, Ds), [once(struct('cases:member', L, C)), struct('cases:assume', Cs, L, M, Ds)])
-implied_by(struct('cases:assume', [C, ...Cs], L, M, [D, ...Ds]), [not(struct('cases:member', L, C)), struct('cases:without', C, M, D), struct('cases:assume', Cs, L, M, Ds)])
-implied_by(struct('cases:opposite', never(A), A), 'true')
-implied_by(struct('cases:opposite', A, never(A)), not(functor(A, 'never', 1)))
-fact(struct('cases:solve', [], struct('cases:open', [])))
-implied_by(struct('cases:solve', [C, ...Cs], R), [once(struct('cases:next', [C, ...Cs], N)), struct('cases:step', N, [C, ...Cs], R)])
-implied_by(struct('cases:next', Cs, 'empty'), struct('cases:member', [], Cs))
-implied_by(struct('cases:next', Cs, struct('cases:unit', L)), struct('cases:member', [L], Cs))
-fact(struct('cases:next', [[L, ..._], ..._], struct('cases:split', L)))
-fact(struct('cases:step', 'empty', _, 'none'))
-implied_by(struct('cases:step', struct('cases:unit', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, R)])
-implied_by(struct('cases:step', struct('cases:split', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, S), struct('cases:otherwise', S, Cs, L, M, R)])
-implied_by(struct('cases:branch', Cs, L, M, R), [struct('cases:assume', Cs, L, M, Ds), struct('cases:solve', Ds, S), struct('cases:record', S, L, R)])
+implied_by(struct('amounts:upto', N, I), [gt(N, 1), is(M, sub(N, 1)), struct('amounts:upto', M, I)])
+implied_by(struct('amounts:upto', N, N), gt(N, 0))
+implied_by(struct('cases:settled', L), struct('cases:clause', L, [L]))
+implied_by(struct('cases:helps', L, [L]), once(struct('cases:settled', L)))
+implied_by(struct('cases:helps', L, C), [not(struct('cases:settled', L)), struct('cases:clause', L, C), univ(D, ['c', ...C]), findall(1, [${each('D', 'I', 'K')}, not_identical(K, L), or(struct('cases:settled', K), [${against('K', 'M')}, not(struct('cases:clause', M, _))])], [])])
+
+implied_by(struct('cases:connected', A, Cs), struct('cases:gather', [never(A)], [], Cs))
+implied_by(struct('cases:relevant', L, Cs), [${against('L', 'M')}, struct('cases:gather', [L], [M], Cs)])
+implied_by(struct('cases:gather', Ls, Seen, Cs), [univ(All, ['all', ...Ls]), univ(Old, ['old', ...Seen]), findall_sorted(C, [${each('All', 'I', 'L')}, struct('cases:helps', L, C), univ(D, ['c', ...C]), findall(1, [${each('D', 'J', 'K')}, ${each('Old', 'H', 'S')}, identical(K, S)], [])], Cs0), ${distinct('Cs0', 'New')}, univ(Set, ['set', ...New]), findall(L, or([${each('Old', 'I', 'L')}], [${each('All', 'I', 'L')}]), Next), univ(Met, ['met', ...Next]), findall_sorted(M, [${each('Set', 'I', 'C')}, univ(D, ['c', ...C]), ${each('D', 'J', 'K')}, ${against('K', 'M')}, ${lacks('Met', 'M')}], Ms0), ${distinct('Ms0', 'Ms')}, struct('cases:further', Ms, Next, New, Cs)])
+fact(struct('cases:further', [], _, New, New))
+implied_by(struct('cases:further', [L, ...Ls], Seen, New, Cs), [struct('cases:gather', [L, ...Ls], Seen, Rest), univ(Set, ['set', ...New]), univ(More, ['more', ...Rest]), findall(C, or([${each('Set', 'I', 'C')}], [${each('More', 'I', 'C')}]), Cs)])
+
+implied_by(struct('cases:solve', Cs, R), [univ(All, ['all', ...Cs]), findall(D, [${each('All', 'I', 'C')}, univ(D, ['c', ...C])], Ds), univ(Set, ['set', ...Ds]), struct('cases:search', Set, R)])
+implied_by(struct('cases:search', Set, R), [findall_sorted(L, [${each('Set', 'I', 'C')}, functor(C, _, 1), arg(1, C, L)], Us0), ${distinct('Us0', 'Us')}, struct('cases:step', Us, Set, R)])
+fact(struct('cases:step', [], 'set', struct('cases:open', [])))
+implied_by(struct('cases:step', [], Set, R), [functor(Set, _, N), gt(N, 0), ${lacks('Set', "'c'")}, arg(1, Set, C), arg(1, C, L), struct('cases:branch', [L], Set, S), struct('cases:otherwise', S, L, Set, R)])
+implied_by(struct('cases:step', Us, Set, 'none'), or([not_identical(Us, []), struct('cases:clash', Us)], once([${each('Set', 'I', 'C')}, identical(C, 'c')])))
+implied_by(struct('cases:step', [U, ...Us], Set, R), [${lacks('Set', "'c'")}, not(struct('cases:clash', [U, ...Us])), struct('cases:branch', [U, ...Us], Set, R)])
+implied_by(struct('cases:clash', Us), once([univ(All, ['all', ...Us]), ${each('All', 'I', 'never(A)')}, ${each('All', 'J', 'B')}, identical(A, B)]))
+fact(struct('cases:otherwise', struct('cases:open', Ls), _, _, struct('cases:open', Ls)))
+implied_by(struct('cases:otherwise', 'none', L, Set, R), [${against('L', 'M')}, struct('cases:branch', [M], Set, R)])
+implied_by(struct('cases:branch', Us, Set, R), [univ(All, ['all', ...Us]), findall(D, [${each('Set', 'I', 'C')}, findall(1, [${each('C', 'J', 'L')}, ${each('All', 'H', 'U')}, identical(L, U)], []), findall(L, [${each('C', 'J', 'L')}, ${against('L', 'M')}, ${lacks('All', 'M')}], Ls), univ(D, ['c', ...Ls])], Ds), univ(Rest, ['set', ...Ds]), struct('cases:search', Rest, S), struct('cases:record', S, Us, R)])
 fact(struct('cases:record', 'none', _, 'none'))
-fact(struct('cases:record', struct('cases:open', Ls), L, struct('cases:open', [L, ...Ls])))
-fact(struct('cases:otherwise', struct('cases:open', Ls), _, _, _, struct('cases:open', Ls)))
-implied_by(struct('cases:otherwise', 'none', Cs, L, M, R), struct('cases:branch', Cs, M, L, R))
+implied_by(struct('cases:record', struct('cases:open', Ls), Us, struct('cases:open', Ms)), [univ(All, ['all', ...Us]), univ(Old, ['old', ...Ls]), findall(L, or([${each('All', 'I', 'L')}], [${each('Old', 'I', 'L')}]), Ms)])
 
-implied_by(struct('cases:connected', A, Cs), struct('cases:reach', [A], [], Cs))
-fact(struct('cases:reach', [], _, []))
-implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [once(struct('cases:member', A, Seen)), struct('cases:reach', As, Seen, Cs)])
-implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [not(struct('cases:member', A, Seen)), findall_sorted(C, struct('cases:clause', A, C), Found), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest), struct('cases:reach', Bs, [A, ...Seen], Rest)])
-fact(struct('cases:collect', [], _, As, As, Rest, Rest))
-implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, Cs, Rest), [once(struct('cases:known', C, Seen)), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest)])
-implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, [C, ...Cs], Rest), [not(struct('cases:known', C, Seen)), struct('cases:atoms', C, As, Next), struct('cases:collect', Found, Seen, Next, Bs, Cs, Rest)])
-implied_by(struct('cases:known', C, Seen), [struct('cases:member', L, C), struct('cases:atom', L, A), struct('cases:member', A, Seen)])
-fact(struct('cases:atoms', [], As, As))
-implied_by(struct('cases:atoms', [L, ...C], As, [A, ...Bs]), [struct('cases:atom', L, A), struct('cases:atoms', C, As, Bs)])
-implied_by(struct('cases:atom', never(A), A), 'true')
-implied_by(struct('cases:atom', A, A), not(functor(A, 'never', 1)))
-
-implied_by(certain(A), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
-implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], 'none')])
-implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
-implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
+implied_by(certain(A), [struct('cases:possible', A), struct('cases:relevant', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
+implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:relevant', never(A), Cs), struct('cases:solve', [[A], ...Cs], 'none')])
+implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:relevant', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), struct('cases:shown', Ls, Case)])
+implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:relevant', never(A), Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), struct('cases:shown', Ls, Case)])
+implied_by(struct('cases:shown', Ls, Case), [univ(Old, ['old', ...Ls]), findall_sorted(K, [${each('Old', 'I', 'L')}, ${against('L', 'M')}, struct('cases:clause', M, C), univ(D, ['c', ...C]), ${each('D', 'J', 'K')}, ${lacks('Old', 'K')}, findall(1, [${each('D', 'H', 'N')}, not_identical(N, K), ${against('N', 'P')}, ${lacks('Old', 'P')}, not(struct('cases:settled', P))], [])], Ks0), ${distinct('Ks0', 'Ks')}, struct('cases:completed', Ks, Ls, Case)])
+implied_by(struct('cases:completed', [], Ls, Case), [univ(All, ['all', ...Ls]), findall_sorted(L, [${each('All', 'I', 'L')}], Case)])
+implied_by(struct('cases:completed', [K, ...Ks], Ls, Case), [univ(New, ['new', K, ...Ks]), univ(Old, ['old', ...Ls]), findall(L, or([${each('New', 'I', 'L')}], [${each('Old', 'I', 'L')}]), Ms), struct('cases:shown', Ms, Case)])
 `;
+
 // The helper clauses as sources, read once for programs with and without
 // unknown amounts.
 const read = new Map();
@@ -209,20 +209,17 @@ export function expandCases(sources) {
   const state = (kind, head, body, line = null, file = null) => added.push({ kind, head, body, line, file, origin: 0 });
   let denials = false;
   // The conclusions that record one clause of literals: its atoms can hold,
-  // and each of them leads to the clause.
+  // and each literal leads to the clause.
   const recorded = (literals) => {
-    const clause = listFromItems(literals), result = [], seen = new Set();
+    const clause = listFromItems(literals), result = new Map();
     for (const literal of literals) {
-      const atom = atomOf(literal);
-      if (seen.has(write(atom))) continue;
-      seen.add(write(atom));
-      result.push(st('cases:possible', atom), st('cases:clause', atom, clause));
+      for (const term of [st('cases:possible', atomOf(literal)), st('cases:clause', literal, clause)]) result.set(write(term), term);
     }
     if (literals.every(isNever)) {
       denials = true;
-      result.push(st('cases:denial', atomOf(literals[0])));
+      result.set('denial', st('cases:denial', atomOf(literals[0])));
     }
-    return result;
+    return [...result.values()];
   };
   const conjoined = (terms) => terms.reduce((left, right) => st('and', left, right));
   const stated = rules.map(({ source, body, heads: all }, index) => {

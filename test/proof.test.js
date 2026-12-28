@@ -249,9 +249,17 @@ export const tests = {
     const first = run(program('fact(a(2), a(1))\nimplies(a(X), b(X))\nimplies(once(b(X)), first(X))'), { proof: true });
     assert.deepEqual(first.answers, ['b(2)', 'b(1)', 'first(2)']);
     assert.ok(first.proofReport.valid);
-    // A backward rule over derived facts answers with the facts of the whole
-    // run, not of the round that consults it, so that order is not certified.
-    throwsMatching(() => run(program('fact(s(2), s(1))\nimplies(s(X), p(X))\nimplied_by(r(X), p(X))\nimplies(r(X), q(X))\n' +
+    // A backward rule over derived facts is searched in place, over the facts
+    // of the round that consults it, so its order is certified too.
+    const through = program('fact(s(2), s(1))\nimplies(s(X), p(X))\nimplied_by(r(X), p(X))\nimplies(r(X), q(X))\nimplies(findall(X, q(X), L), all(L))');
+    const helped = run(through, { proof: true });
+    assert.ok(helped.answers.includes('all([2, 1])'));
+    assert.ok(helped.proofReport.valid);
+    const turned = helped.proof.replaceAll('[q(2), q(1)]', '[q(1), q(2)]').replaceAll('[2, 1]', '[1, 2]');
+    assert.notEqual(turned, helped.proof);
+    invalid(turned, /derived facts of q\/1 are not in the order derived/, through);
+    // Reaching the derived facts through a tabled relation is not certified.
+    throwsMatching(() => run(program("tabled('r', 1)\nfact(s(2), s(1))\nimplies(s(X), p(X))\nimplied_by(r(X), p(X))\nimplies(r(X), q(X))\n" +
       'implies(findall(X, q(X), L), all(L))'), { proof: true }), /cannot certify/);
     // With one answer, the order cannot matter.
     assert.ok(run(program('fact(a(1))\nimplies(a(X), b(X))\nimplies(findall(X, b(X), L), all(L))'), { proof: true }).proofReport.valid);

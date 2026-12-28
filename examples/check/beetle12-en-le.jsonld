@@ -7,7 +7,7 @@
   "steps": 58,
   "answers": [
     "struct('le:answer', 'beautiful', 'beetle')",
-    "struct('le:answer', 'nice', 'beetle', [is_beautiful('beetle'), is_green('beetle'), is_nice11('beetle'), is_nice21('beetle'), is_pretty('beetle'), is_pretty1('beetle'), is_pretty11('beetle'), is_pretty21('beetle'), never(is_nice('beetle'))])"
+    "struct('le:answer', 'nice', 'beetle', [is_beautiful('beetle'), is_green('beetle'), is_pretty('beetle'), is_pretty1('beetle'), is_pretty11('beetle'), is_pretty21('beetle'), never(is_nice('beetle'))])"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

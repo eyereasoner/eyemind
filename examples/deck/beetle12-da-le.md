@@ -23,7 +23,7 @@ Grøn forgrener sig i rar og nydelig med fire slutgrene hver. Blå og de otte sl
 det er sikkert at Boblen er smuk.
 
 % forespørgsel åbent tilfælde
-det er åbent om Boblen er rar, som i [Boblen er grøn, Boblen er nydelig, Boblen er nydelig1, Boblen er nydelig11, Boblen er nydelig21, Boblen er rar11, Boblen er rar21, Boblen er smuk, det er aldrig tilfældet at Boblen er rar].
+det er åbent om Boblen er rar, som i [Boblen er grøn, Boblen er nydelig, Boblen er nydelig1, Boblen er nydelig11, Boblen er nydelig21, Boblen er smuk, det er aldrig tilfældet at Boblen er rar].
 ```
 
 ## Hvad beviset viser

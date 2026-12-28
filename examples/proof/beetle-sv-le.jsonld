@@ -96,7 +96,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
+      "fact": "struct('cases:clause', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
       "by": "clause(9)",
       "bindings": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
+      "fact": "struct('cases:clause', never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
       "by": "clause(10)",
       "bindings": [
         {
@@ -152,9 +152,9 @@
         "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
         "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
         "struct('cases:clause', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
-        "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
+        "struct('cases:clause', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
         "struct('cases:clause', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-        "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
+        "struct('cases:clause', never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
       ]
     },
     {
@@ -185,26 +185,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('är_vacker', 'Bubblan'), D)",
+      "goal": "struct('cases:relevant', struct('är_vacker', 'Bubblan'), D)",
       "answers": [
-        "struct('cases:connected', struct('är_vacker', 'Bubblan'), [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
+        "struct('cases:relevant', struct('är_vacker', 'Bubblan'), [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_vacker', 'Bubblan')], [], E)",
+      "goal": "struct('cases:gather', [struct('är_vacker', 'Bubblan')], [never(struct('är_vacker', 'Bubblan'))], E)",
       "answers": [
-        "struct('cases:reach', [struct('är_vacker', 'Bubblan')], [], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
+        "struct('cases:gather', [struct('är_vacker', 'Bubblan')], [never(struct('är_vacker', 'Bubblan'))], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [])",
+      "goal": "struct('amounts:upto', 1, F)",
+      "answers": [
+        "struct('amounts:upto', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', struct('är_vacker', 'Bubblan'), G)",
+      "answers": [
+        "struct('cases:helps', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
+        "struct('cases:helps', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('är_vacker', 'Bubblan'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('är_vacker', 'Bubblan'), F)",
+      "goal": "struct('cases:clause', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('är_vacker', 'Bubblan'), H)",
       "answers": [
         "struct('cases:clause', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
         "struct('cases:clause', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
@@ -212,367 +232,194 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [], G, H, I)",
+      "goal": "struct('amounts:upto', 2, I)",
       "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], ...J], J)"
+        "struct('amounts:upto', 2, 1)",
+        "struct('amounts:upto', 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [])",
+      "goal": "struct('cases:settled', never(struct('är_grön', 'Bubblan')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', K, [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-        "struct('cases:member', never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', L, [never(struct('är_blå', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', never(struct('är_blå', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', M, [])",
+      "goal": "struct('cases:clause', never(struct('är_grön', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('är_vacker', 'Bubblan'), N)",
+      "goal": "struct('cases:clause', struct('är_grön', 'Bubblan'), _9)",
       "answers": [
-        "struct('cases:atom', struct('är_vacker', 'Bubblan'), struct('är_vacker', 'Bubblan'))"
+        "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(struct('är_blå', 'Bubblan')), N)",
-      "answers": [
-        "struct('cases:atom', never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [])",
+      "goal": "struct('cases:settled', never(struct('är_blå', 'Bubblan')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [], O)",
-      "answers": [
-        "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('är_blå', 'Bubblan'))], [], P)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('är_blå', 'Bubblan'))], [], [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [], Q)",
-      "answers": [
-        "struct('cases:atoms', [], [], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], R, S, T)",
-      "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], ...U], U)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [])",
+      "goal": "struct('cases:clause', never(struct('är_blå', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', V, [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
+      "goal": "struct('cases:clause', struct('är_blå', 'Bubblan'), _9)",
       "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
-        "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])"
+        "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', W, [never(struct('är_grön', 'Bubblan'))])",
+      "goal": "struct('cases:further', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], K)",
       "answers": [
-        "struct('cases:member', never(struct('är_grön', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])"
+        "struct('cases:further', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(struct('är_grön', 'Bubblan')), X)",
+      "goal": "struct('cases:gather', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan')], L)",
       "answers": [
-        "struct('cases:atom', never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'))"
+        "struct('cases:gather', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [])",
+      "goal": "struct('cases:helps', struct('är_blå', 'Bubblan'), M)",
+      "answers": [
+        "struct('cases:helps', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('är_blå', 'Bubblan'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], Y)",
-      "answers": [
-        "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], Z)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], A1)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], B1, C1, D1)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], E1, E1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan')], F1)",
-      "answers": [
-        "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan')], G1)",
-      "answers": [
-        "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('är_grön', 'Bubblan'), H1)",
+      "goal": "struct('cases:clause', struct('är_blå', 'Bubblan'), N)",
       "answers": [
-        "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-        "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])"
+        "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], I1, J1, K1)",
-      "answers": [
-        "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], ...L1], L1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:settled', struct('är_grön', 'Bubblan'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', M1, [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', N1, [struct('är_blå', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('är_grön', 'Bubblan'), O1)",
-      "answers": [
-        "struct('cases:atom', struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('är_blå', 'Bubblan'), O1)",
-      "answers": [
-        "struct('cases:atom', struct('är_blå', 'Bubblan'), struct('är_blå', 'Bubblan'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], P1)",
+      "goal": "struct('cases:clause', never(struct('är_grön', 'Bubblan')), _14)",
       "answers": [
-        "struct('cases:atoms', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+        "struct('cases:clause', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], Q1)",
+      "goal": "struct('cases:helps', struct('är_grön', 'Bubblan'), M)",
       "answers": [
-        "struct('cases:atoms', [struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+        "struct('cases:helps', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_vacker', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], R1, S1, T1)",
+      "goal": "struct('cases:clause', struct('är_grön', 'Bubblan'), P)",
       "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_vacker', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], U1, U1)"
+        "struct('cases:clause', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:clause', never(struct('är_blå', 'Bubblan')), _16)",
       "answers": [
-        "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan')])"
+        "struct('cases:clause', never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('är_vacker', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], V1, W1, X1)",
+      "goal": "struct('amounts:upto', 4, R)",
       "answers": [
-        "struct('cases:collect', [], [struct('är_vacker', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], Y1, Y1)"
+        "struct('amounts:upto', 4, 1)",
+        "struct('amounts:upto', 4, 2)",
+        "struct('amounts:upto', 4, 3)",
+        "struct('amounts:upto', 4, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], Z1)",
+      "goal": "struct('amounts:upto', 3, S)",
       "answers": [
-        "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [])"
+        "struct('amounts:upto', 3, 1)",
+        "struct('amounts:upto', 3, 2)",
+        "struct('amounts:upto', 3, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:further', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], T)",
       "answers": [
-        "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
+        "struct('cases:further', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], A2)",
+      "goal": "struct('cases:gather', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], U)",
       "answers": [
-        "struct('cases:reach', [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [])"
+        "struct('cases:gather', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
+      "goal": "struct('cases:helps', never(struct('är_blå', 'Bubblan')), V)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('är_blå', 'Bubblan'), B2)",
+      "goal": "struct('cases:clause', never(struct('är_blå', 'Bubblan')), W)",
       "answers": [
-        "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-        "struct('cases:clause', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
+        "struct('cases:clause', never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], C2, D2, E2)",
+      "goal": "struct('cases:clause', never(struct('är_vacker', 'Bubblan')), _23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(struct('är_grön', 'Bubblan')), V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', never(struct('är_grön', 'Bubblan')), Y)",
       "answers": [
-        "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], F2, F2)"
+        "struct('cases:clause', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
+      "goal": "struct('amounts:upto', 0, Z)",
+      "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], G2, H2, I2)",
+      "goal": "struct('cases:further', [], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [], A1)",
       "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], J2, J2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], K2, L2, M2)",
-      "answers": [
-        "struct('cases:collect', [], [struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], N2, N2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], O2)",
-      "answers": [
-        "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], P2)",
-      "answers": [
-        "struct('cases:reach', [struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], Q2)",
-      "answers": [
-        "struct('cases:reach', [], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_vacker', 'Bubblan')], [])"
+        "struct('cases:further', [], [never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], [], [])"
       ]
     },
     {
@@ -584,1151 +431,280 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], R2)",
+      "goal": "struct('cases:search', set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')",
       "answers": [
-        "struct('cases:next', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:unit', never(struct('är_vacker', 'Bubblan'))))",
-        "struct('cases:next', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:split', never(struct('är_vacker', 'Bubblan'))))"
+        "struct('cases:search', set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
+      "goal": "struct('cases:step', [never(struct('är_vacker', 'Bubblan'))], set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')",
+      "answers": [
+        "struct('cases:step', [never(struct('är_vacker', 'Bubblan'))], set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('är_vacker', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
+      "goal": "struct('cases:branch', [never(struct('är_vacker', 'Bubblan'))], set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')",
+      "answers": [
+        "struct('cases:branch', [never(struct('är_vacker', 'Bubblan'))], set(c(never(struct('är_vacker', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))), c(struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), B1)",
+      "answers": [
+        "struct('cases:search', set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), C1)",
+      "answers": [
+        "struct('cases:step', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [S2], [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
+      "goal": "struct('cases:branch', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), D1)",
       "answers": [
-        "struct('cases:member', [never(struct('är_vacker', 'Bubblan'))], [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
+        "struct('cases:branch', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_blå', 'Bubblan'))), c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [T2], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [U2], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [V2], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [W2], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('är_vacker', 'Bubblan'))), [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], 'none')",
+      "goal": "struct('cases:search', set('c'), E1)",
       "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('är_vacker', 'Bubblan'))), [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], 'none')"
+        "struct('cases:search', set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('är_vacker', 'Bubblan')), X2)",
+      "goal": "struct('cases:step', [], set('c'), F1)",
       "answers": [
-        "struct('cases:opposite', never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'))"
+        "struct('cases:step', [], set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), 'none')",
+      "goal": "struct('cases:record', 'none', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], G1)",
       "answers": [
-        "struct('cases:branch', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), 'none')"
+        "struct('cases:record', 'none', [never(struct('är_blå', 'Bubblan')), never(struct('är_grön', 'Bubblan'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), Y2)",
+      "goal": "struct('cases:record', 'none', [never(struct('är_vacker', 'Bubblan'))], 'none')",
       "answers": [
-        "struct('cases:assume', [[never(struct('är_vacker', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
+        "struct('cases:record', 'none', [never(struct('är_vacker', 'Bubblan'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [never(struct('är_vacker', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [never(struct('är_vacker', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), Z2)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], struct('är_vacker', 'Bubblan'), A3)",
-      "answers": [
-        "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], struct('är_vacker', 'Bubblan'), [never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], struct('är_vacker', 'Bubblan'), B3)",
-      "answers": [
-        "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], struct('är_vacker', 'Bubblan'), [never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('är_vacker', 'Bubblan'), C3)",
-      "answers": [
-        "struct('cases:without', [], struct('är_vacker', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), D3)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], struct('är_vacker', 'Bubblan'), E3)",
-      "answers": [
-        "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], struct('är_vacker', 'Bubblan'), [never(struct('är_grön', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('är_grön', 'Bubblan'))], struct('är_vacker', 'Bubblan'), F3)",
-      "answers": [
-        "struct('cases:without', [never(struct('är_grön', 'Bubblan'))], struct('är_vacker', 'Bubblan'), [never(struct('är_grön', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), G3)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_vacker', 'Bubblan')), [struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_vacker', 'Bubblan'), H3)",
-      "answers": [
-        "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_vacker', 'Bubblan'), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_vacker', 'Bubblan'), I3)",
-      "answers": [
-        "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_vacker', 'Bubblan'), [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), J3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('är_vacker', 'Bubblan')), struct('är_vacker', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], K3)",
-      "answers": [
-        "struct('cases:solve', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], L3)",
-      "answers": [
-        "struct('cases:next', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:unit', never(struct('är_blå', 'Bubblan'))))",
-        "struct('cases:next', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:unit', never(struct('är_grön', 'Bubblan'))))",
-        "struct('cases:next', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:split', never(struct('är_blå', 'Bubblan'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [M3], [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('är_blå', 'Bubblan'))], [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-        "struct('cases:member', [never(struct('är_grön', 'Bubblan'))], [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N3], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('är_grön', 'Bubblan'))], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('är_blå', 'Bubblan'))), [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], O3)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('är_blå', 'Bubblan'))), [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('är_blå', 'Bubblan')), P3)",
-      "answers": [
-        "struct('cases:opposite', never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), Q3)",
-      "answers": [
-        "struct('cases:branch', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), R3)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_blå', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', never(struct('är_blå', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_blå', 'Bubblan')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), S3)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_blå', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('är_grön', 'Bubblan'))], struct('är_blå', 'Bubblan'), T3)",
-      "answers": [
-        "struct('cases:without', [never(struct('är_grön', 'Bubblan'))], struct('är_blå', 'Bubblan'), [never(struct('är_grön', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('är_blå', 'Bubblan'), U3)",
-      "answers": [
-        "struct('cases:without', [], struct('är_blå', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), V3)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), [[struct('är_grön', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_blå', 'Bubblan')), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_blå', 'Bubblan')), [struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_blå', 'Bubblan'), W3)",
-      "answers": [
-        "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_blå', 'Bubblan'), X3)",
-      "answers": [
-        "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_blå', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), Y3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('är_blå', 'Bubblan')), struct('är_blå', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], Z3)",
-      "answers": [
-        "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], A4)",
-      "answers": [
-        "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], struct('cases:unit', never(struct('är_grön', 'Bubblan'))))",
-        "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], struct('cases:unit', struct('är_grön', 'Bubblan')))",
-        "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], struct('cases:split', never(struct('är_grön', 'Bubblan'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_grön', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B4], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('är_grön', 'Bubblan'))], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])",
-        "struct('cases:member', [struct('är_grön', 'Bubblan')], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C4], [[struct('är_grön', 'Bubblan')]])",
-      "answers": [
-        "struct('cases:member', [struct('är_grön', 'Bubblan')], [[struct('är_grön', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('är_grön', 'Bubblan'))), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], D4)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('är_grön', 'Bubblan'))), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('är_grön', 'Bubblan')), E4)",
-      "answers": [
-        "struct('cases:opposite', never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), F4)",
-      "answers": [
-        "struct('cases:branch', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), G4)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', never(struct('är_grön', 'Bubblan')), [never(struct('är_grön', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), H4)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_grön', 'Bubblan')]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_grön', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_grön', 'Bubblan')], struct('är_grön', 'Bubblan'), I4)",
-      "answers": [
-        "struct('cases:without', [struct('är_grön', 'Bubblan')], struct('är_grön', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('är_grön', 'Bubblan'), J4)",
-      "answers": [
-        "struct('cases:without', [], struct('är_grön', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), K4)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[]], L4)",
-      "answers": [
-        "struct('cases:solve', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[]], M4)",
-      "answers": [
-        "struct('cases:next', [[]], 'empty')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[]])",
-      "answers": [
-        "struct('cases:member', [], [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N4], [[]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', 'empty', [[]], O4)",
-      "answers": [
-        "struct('cases:step', 'empty', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:possible', struct('är_grön', P4))",
+      "goal": "struct('cases:possible', struct('är_grön', H1))",
       "answers": [
         "struct('cases:possible', struct('är_grön', 'Bubblan'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:possible', struct('är_blå', Q4))",
+      "goal": "struct('cases:possible', struct('är_blå', I1))",
       "answers": [
         "struct('cases:possible', struct('är_blå', 'Bubblan'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('är_vacker', R4)",
+      "goal": "struct('är_vacker', J1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'öppet fall', S4, T4)",
+      "goal": "struct('le:answer', 'öppet fall', K1, L1)",
       "answers": [
         "struct('le:answer', 'öppet fall', 'Bubblan', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "open_case(struct('är_grön', U4), V4)",
+      "goal": "open_case(struct('är_grön', M1), N1)",
       "answers": [
         "open_case(struct('är_grön', 'Bubblan'), [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('är_grön', 'Bubblan'), W4)",
+      "goal": "struct('cases:relevant', struct('är_grön', 'Bubblan'), O1)",
       "answers": [
-        "struct('cases:connected', struct('är_grön', 'Bubblan'), [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
+        "struct('cases:relevant', struct('är_grön', 'Bubblan'), [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_grön', 'Bubblan')], [], X4)",
+      "goal": "struct('cases:gather', [struct('är_grön', 'Bubblan')], [never(struct('är_grön', 'Bubblan'))], P1)",
       "answers": [
-        "struct('cases:reach', [struct('är_grön', 'Bubblan')], [], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
+        "struct('cases:gather', [struct('är_grön', 'Bubblan')], [never(struct('är_grön', 'Bubblan'))], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [], Y4, Z4, A5)",
+      "goal": "struct('cases:further', [never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], Q1)",
       "answers": [
-        "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], ...B5], B5)"
+        "struct('cases:further', [never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan')], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [])",
+      "goal": "struct('cases:gather', [never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan')], R1)",
+      "answers": [
+        "struct('cases:gather', [never(struct('är_blå', 'Bubblan'))], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:further', [], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [], S1)",
+      "answers": [
+        "struct('cases:further', [], [never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:open', T1))",
+      "answers": [
+        "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')]], struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', U1))",
+      "answers": [
+        "struct('cases:search', set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', V1))",
+      "answers": [
+        "struct('cases:step', [never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('är_grön', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [], C5)",
+      "goal": "struct('cases:branch', [never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', W1))",
       "answers": [
-        "struct('cases:atoms', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+        "struct('cases:branch', [never(struct('är_grön', 'Bubblan'))], set(c(never(struct('är_grön', 'Bubblan'))), c(struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan'))), struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_blå', 'Bubblan')], [], D5)",
+      "goal": "struct('cases:search', set(c(struct('är_blå', 'Bubblan'))), X1)",
       "answers": [
-        "struct('cases:atoms', [struct('är_blå', 'Bubblan')], [], [struct('är_blå', 'Bubblan')])"
+        "struct('cases:search', set(c(struct('är_blå', 'Bubblan'))), struct('cases:open', [struct('är_blå', 'Bubblan')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], E5, F5, G5)",
+      "goal": "struct('cases:step', [struct('är_blå', 'Bubblan')], set(c(struct('är_blå', 'Bubblan'))), Y1)",
       "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], ...H5], H5)"
+        "struct('cases:step', [struct('är_blå', 'Bubblan')], set(c(struct('är_blå', 'Bubblan'))), struct('cases:open', [struct('är_blå', 'Bubblan')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], I5)",
-      "answers": [
-        "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], J5)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], K5)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], L5, M5, N5)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], O5, O5)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan')], P5)",
-      "answers": [
-        "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_grön', 'Bubblan')])",
+      "goal": "struct('cases:clash', [struct('är_blå', 'Bubblan')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], Q5, R5, S5)",
+      "goal": "struct('cases:branch', [struct('är_blå', 'Bubblan')], set(c(struct('är_blå', 'Bubblan'))), Z1)",
       "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], ...T5], T5)"
+        "struct('cases:branch', [struct('är_blå', 'Bubblan')], set(c(struct('är_blå', 'Bubblan'))), struct('cases:open', [struct('är_blå', 'Bubblan')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan')])",
+      "goal": "struct('cases:search', 'set', A2)",
+      "answers": [
+        "struct('cases:search', 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [], 'set', B2)",
+      "answers": [
+        "struct('cases:step', [], 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', []), [struct('är_blå', 'Bubblan')], C2)",
+      "answers": [
+        "struct('cases:record', struct('cases:open', []), [struct('är_blå', 'Bubblan')], struct('cases:open', [struct('är_blå', 'Bubblan')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', [struct('är_blå', 'Bubblan')]), [never(struct('är_grön', 'Bubblan'))], struct('cases:open', D2))",
+      "answers": [
+        "struct('cases:record', struct('cases:open', [struct('är_blå', 'Bubblan')]), [never(struct('är_grön', 'Bubblan'))], struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:shown', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], E2)",
+      "answers": [
+        "struct('cases:shown', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', never(struct('är_vacker', 'Bubblan')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_grön', 'Bubblan')])",
+      "goal": "struct('cases:clause', never(struct('är_vacker', 'Bubblan')), [never(struct('är_vacker', 'Bubblan'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], U5)",
+      "goal": "struct('cases:completed', [struct('är_vacker', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], F2)",
       "answers": [
-        "struct('cases:atoms', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+        "struct('cases:completed', [struct('är_vacker', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], V5)",
+      "goal": "struct('cases:shown', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], G2)",
       "answers": [
-        "struct('cases:atoms', [never(struct('är_blå', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
+        "struct('cases:shown', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], W5)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_grön', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], X5, Y5, Z5)",
-      "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))]], [struct('är_grön', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], A6, A6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('är_grön', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], B6, C6, D6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('är_grön', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], E6, E6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], F6)",
-      "answers": [
-        "struct('cases:reach', [struct('är_vacker', 'Bubblan'), struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], G6)",
-      "answers": [
-        "struct('cases:reach', [struct('är_blå', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
+      "goal": "struct('cases:clause', never(struct('är_vacker', 'Bubblan')), H2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], H6, I6, J6)",
+      "goal": "struct('cases:completed', [], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], I2)",
       "answers": [
-        "struct('cases:collect', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], K6, K6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:known', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], L6, M6, N6)",
-      "answers": [
-        "struct('cases:collect', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], O6, O6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:known', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], P6, Q6, R6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], S6, S6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], T6)",
-      "answers": [
-        "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_grön', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], U6)",
-      "answers": [
-        "struct('cases:reach', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], V6)",
-      "answers": [
-        "struct('cases:reach', [struct('är_blå', 'Bubblan')], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], W6)",
-      "answers": [
-        "struct('cases:reach', [], [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan'), struct('är_grön', 'Bubblan')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', X6))",
-      "answers": [
-        "struct('cases:solve', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], Y6)",
-      "answers": [
-        "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:unit', never(struct('är_grön', 'Bubblan'))))",
-        "struct('cases:next', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:split', never(struct('är_grön', 'Bubblan'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Z6], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": [
-        "struct('cases:member', [never(struct('är_grön', 'Bubblan'))], [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A7], [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B7], [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C7], [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('är_grön', 'Bubblan'))), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', D7))",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('är_grön', 'Bubblan'))), [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), struct('cases:open', E7))",
-      "answers": [
-        "struct('cases:branch', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), struct('cases:open', [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), F7)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('är_grön', 'Bubblan'))], [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), G7)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_blå', 'Bubblan')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_grön', 'Bubblan'), H7)",
-      "answers": [
-        "struct('cases:without', [struct('är_grön', 'Bubblan'), struct('är_blå', 'Bubblan')], struct('är_grön', 'Bubblan'), [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_grön', 'Bubblan'), I7)",
-      "answers": [
-        "struct('cases:without', [struct('är_blå', 'Bubblan')], struct('är_grön', 'Bubblan'), [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), J7)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])",
-      "answers": [
-        "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), K7)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], never(struct('är_grön', 'Bubblan')), struct('är_grön', 'Bubblan'), [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('är_grön', 'Bubblan')), [never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], struct('är_grön', 'Bubblan'), L7)",
-      "answers": [
-        "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], struct('är_grön', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], struct('är_grön', 'Bubblan'), M7)",
-      "answers": [
-        "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], struct('är_grön', 'Bubblan'), [never(struct('är_blå', 'Bubblan'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], N7)",
-      "answers": [
-        "struct('cases:solve', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], O7)",
-      "answers": [
-        "struct('cases:next', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:unit', struct('är_blå', 'Bubblan')))",
-        "struct('cases:next', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:split', struct('är_blå', 'Bubblan')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [P7], [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])",
-      "answers": [
-        "struct('cases:member', [struct('är_blå', 'Bubblan')], [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('är_blå', 'Bubblan')), [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], Q7)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('är_blå', 'Bubblan')), [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('cases:open', [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('är_blå', 'Bubblan'), R7)",
-      "answers": [
-        "struct('cases:opposite', struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), S7)",
-      "answers": [
-        "struct('cases:branch', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), struct('cases:open', [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), T7)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_blå', 'Bubblan')], [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), [[struct('är_vacker', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), U7)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))]], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), [[struct('är_vacker', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('är_blå', 'Bubblan'), [never(struct('är_blå', 'Bubblan'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], never(struct('är_blå', 'Bubblan')), V7)",
-      "answers": [
-        "struct('cases:without', [struct('är_vacker', 'Bubblan'), never(struct('är_blå', 'Bubblan'))], never(struct('är_blå', 'Bubblan')), [struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], never(struct('är_blå', 'Bubblan')), W7)",
-      "answers": [
-        "struct('cases:without', [never(struct('är_blå', 'Bubblan'))], never(struct('är_blå', 'Bubblan')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], never(struct('är_blå', 'Bubblan')), X7)",
-      "answers": [
-        "struct('cases:without', [], never(struct('är_blå', 'Bubblan')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), Y7)",
-      "answers": [
-        "struct('cases:assume', [], struct('är_blå', 'Bubblan'), never(struct('är_blå', 'Bubblan')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('är_vacker', 'Bubblan')]], Z7)",
-      "answers": [
-        "struct('cases:solve', [[struct('är_vacker', 'Bubblan')]], struct('cases:open', [struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('är_vacker', 'Bubblan')]], A8)",
-      "answers": [
-        "struct('cases:next', [[struct('är_vacker', 'Bubblan')]], struct('cases:unit', struct('är_vacker', 'Bubblan')))",
-        "struct('cases:next', [[struct('är_vacker', 'Bubblan')]], struct('cases:split', struct('är_vacker', 'Bubblan')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('är_vacker', 'Bubblan')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B8], [[struct('är_vacker', 'Bubblan')]])",
-      "answers": [
-        "struct('cases:member', [struct('är_vacker', 'Bubblan')], [[struct('är_vacker', 'Bubblan')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('är_vacker', 'Bubblan')), [[struct('är_vacker', 'Bubblan')]], C8)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('är_vacker', 'Bubblan')), [[struct('är_vacker', 'Bubblan')]], struct('cases:open', [struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('är_vacker', 'Bubblan'), D8)",
-      "answers": [
-        "struct('cases:opposite', struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('är_vacker', 'Bubblan')]], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), E8)",
-      "answers": [
-        "struct('cases:branch', [[struct('är_vacker', 'Bubblan')]], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), struct('cases:open', [struct('är_vacker', 'Bubblan')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('är_vacker', 'Bubblan')]], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), F8)",
-      "answers": [
-        "struct('cases:assume', [[struct('är_vacker', 'Bubblan')]], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), G8)",
-      "answers": [
-        "struct('cases:assume', [], struct('är_vacker', 'Bubblan'), never(struct('är_vacker', 'Bubblan')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [], H8)",
-      "answers": [
-        "struct('cases:solve', [], struct('cases:open', []))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', I8, [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', never(struct('är_grön', 'Bubblan')), [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', J8, [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_blå', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])",
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', K8, [struct('är_vacker', 'Bubblan')])",
-      "answers": [
-        "struct('cases:member', struct('är_vacker', 'Bubblan'), [struct('är_vacker', 'Bubblan')])"
+        "struct('cases:completed', [], [struct('är_vacker', 'Bubblan'), never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan')], [never(struct('är_grön', 'Bubblan')), struct('är_blå', 'Bubblan'), struct('är_vacker', 'Bubblan')])"
       ]
     }
   ]

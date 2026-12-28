@@ -23,7 +23,7 @@ Zielony rozgałęzia się na sympatyczny i ładny, z czterema liśćmi dla każd
 jest pewne że Garbus jest piękny.
 
 % zapytanie otwarty przypadek
-pozostaje otwarte czy Garbus jest sympatyczny, jak w [Garbus jest piękny, Garbus jest sympatyczny11, Garbus jest sympatyczny21, Garbus jest zielony, Garbus jest ładny, Garbus jest ładny1, Garbus jest ładny11, Garbus jest ładny21, nigdy nie jest prawdą że Garbus jest sympatyczny].
+pozostaje otwarte czy Garbus jest sympatyczny, jak w [Garbus jest piękny, Garbus jest zielony, Garbus jest ładny, Garbus jest ładny1, Garbus jest ładny11, Garbus jest ładny21, nigdy nie jest prawdą że Garbus jest sympatyczny].
 ```
 
 ## Co ustala dowód

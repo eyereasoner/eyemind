@@ -72,7 +72,7 @@ the tree each have a rule for beauty, and so does blue.
 @prefix log: <http://www.w3.org/2000/10/swap/log#> .
 
 :beetle a :Beautiful .
-{ :beetle a :Nice } log:openCase { { :beetle a :Nice } log:never true. :beetle a :Beautiful. :beetle a :Green. :beetle a :Nice11. :beetle a :Nice21. :beetle a :Pretty. :beetle a :Pretty1. :beetle a :Pretty11. :beetle a :Pretty21 } .
+{ :beetle a :Nice } log:openCase { { :beetle a :Nice } log:never true. :beetle a :Beautiful. :beetle a :Green. :beetle a :Pretty. :beetle a :Pretty1. :beetle a :Pretty11. :beetle a :Pretty21 } .
 ```
 
 ## What the proof establishes

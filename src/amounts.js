@@ -15,12 +15,12 @@ export const isSum = (term) => term instanceof Struct && term.name === '$sum' &&
 // The goals that visit each argument of a compound term. Counting positions
 // keeps the steps small, where walking a list would repeat its tails.
 let serial = 0;
-const each = (term, index, value) => {
+export const each = (term, index, value) => {
   const arity = `Arity${++serial}`;
   return `functor(${term}, _, ${arity}), struct('amounts:upto', ${arity}, ${index}), arg(${index}, ${term}, ${value})`;
 };
 // A sorted collection keeps repeats, so keep the items unlike the one before.
-const distinct = (list, result) => {
+export const distinct = (list, result) => {
   const [all, i, h, item, before] = ['All', 'I', 'H', 'Item', 'Before'].map((name) => `${name}${++serial}`);
   return `univ(${all}, ['all', ...${list}]), findall(${item}, [${each(all, i, item)}, once(or(eq(${i}, 1), [is(${h}, sub(${i}, 1)), arg(${h}, ${all}, ${before}), not_identical(${item}, ${before})]))], ${result})`;
 };
@@ -41,8 +41,8 @@ implied_by(struct('amounts:atom', Raw, ${sum('K', 'Terms')}), [findall_sorted(M,
 
 // Goals over literals: the opposite of one, and that a compound term has none
 // identical to it.
-const against = (literal, result) => `once(or(unify(${literal}, never(${result})), [not_unify(${literal}, never(_)), unify(${result}, never(${literal}))]))`;
-const lacks = (term, literal) => {
+export const against = (literal, result) => `once(or(unify(${literal}, never(${result})), [not_unify(${literal}, never(_)), unify(${result}, never(${literal}))]))`;
+export const lacks = (term, literal) => {
   const [i, item] = [`I${++serial}`, `Item${serial}`];
   return `findall(1, [${each(term, i, item)}, identical(${item}, ${literal})], [])`;
 };
@@ -54,6 +54,7 @@ const lacks = (term, literal) => {
 // K + C1 * Q1 + ... >= 0, or > 0 when S > 0: adding multiples of rows adds S too.
 export const AMOUNT_HELPERS = `
 implies([struct('cases:clause', ${sum('K', 'T')}, C), ${each('T', 'I', product('_', 'Q'))}], struct('cases:clause', Q, C))
+implies([struct('cases:clause', never(${sum('K', 'T')}), C), ${each('T', 'I', product('_', 'Q'))}], struct('cases:clause', Q, C))
 implies([struct('cases:possible', ${sum('K', 'T')}), ${each('T', 'I', product('_', 'Q'))}], struct('cases:bounds', Q, ${sum('K', 'T')}))
 contradiction([struct('cases:possible', ${sum('K', 'T')}), findall(B, [${each('T', 'I', product('_', 'Q'))}, struct('cases:bounds', Q, B), compare('<', B, ${sum('K', 'T')})], []), struct('cases:connected', ${sum('K', 'T')}, Cs), struct('cases:solve', Cs, 'none')])
 implied_by(certain(A), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
@@ -62,8 +63,8 @@ implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:conne
 implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ps)), struct('cases:shown', Ps, Case)])
 implied_by(struct('cases:shown', Ps, Case), [univ(All, ['all', ...Ps]), findall_sorted(L, [${each('All', 'I', 'P')}, univ(Part, ['part', ...P]), ${each('Part', 'J', 'L')}, not_unify(L, ${sum('_', '_')}), not_unify(L, never(${sum('_', '_')}))], Case)])
 
-implied_by(struct('cases:connected', A, Cs), [findall_sorted(C, struct('cases:clause', A, C), Cs0), ${distinct('Cs0', 'Start')}, struct('cases:grow', Start, Cs)])
-implied_by(struct('cases:grow', Cs, Ds), [univ(All, ['all', ...Cs]), findall_sorted(A, [${each('All', 'I', 'C')}, univ(Parts, ['c', ...C]), ${each('Parts', 'J', 'L')}, once(or(unify(L, never(B)), unify(L, B))), or(unify(A, B), [unify(B, ${sum('_', 'T')}), ${each('T', 'H', product('_', 'A'))}])], As0), ${distinct('As0', 'As')}, univ(Atoms, ['atoms', ...As]), findall_sorted(C, [${each('Atoms', 'I', 'A')}, struct('cases:clause', A, C)], Next0), ${distinct('Next0', 'Next')}, once(or([identical(Next, Cs), unify(Ds, Cs)], struct('cases:grow', Next, Ds)))])
+implied_by(struct('cases:connected', A, Cs), [findall_sorted(C, or(struct('cases:clause', A, C), struct('cases:clause', never(A), C)), Cs0), ${distinct('Cs0', 'Start')}, struct('cases:grow', Start, Cs)])
+implied_by(struct('cases:grow', Cs, Ds), [univ(All, ['all', ...Cs]), findall_sorted(A, [${each('All', 'I', 'C')}, univ(Parts, ['c', ...C]), ${each('Parts', 'J', 'L')}, once(or(unify(L, never(B)), unify(L, B))), or(unify(A, B), [unify(B, ${sum('_', 'T')}), ${each('T', 'H', product('_', 'A'))}])], As0), ${distinct('As0', 'As')}, univ(Atoms, ['atoms', ...As]), findall_sorted(C, [${each('Atoms', 'I', 'A')}, or(struct('cases:clause', A, C), struct('cases:clause', never(A), C))], Next0), ${distinct('Next0', 'Next')}, once(or([identical(Next, Cs), unify(Ds, Cs)], struct('cases:grow', Next, Ds)))])
 
 implied_by(struct('cases:solve', Cs, R), [univ(All, ['all', ...Cs]), findall(D, [${each('All', 'I', 'C')}, univ(D, ['c', ...C])], Ds), univ(Set, ['set', ...Ds]), struct('cases:search', Set, [], R)])
 implied_by(struct('cases:search', Set, Sums, R), [findall_sorted(L, [${each('Set', 'I', 'C')}, functor(C, _, 1), arg(1, C, L)], Us0), ${distinct('Us0', 'Us')}, struct('cases:step', Us, Set, Sums, R)])

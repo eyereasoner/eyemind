@@ -7,7 +7,7 @@
   "steps": 21,
   "answers": [
     "struct('le:answer', 'inspection', 'beetle')",
-    "struct('le:answer', 'green', 'beetle', [is_blue('beetle'), is_matte('beetle'), needs_an_inspection('beetle'), never(is_green('beetle'))])"
+    "struct('le:answer', 'green', 'beetle', [is_blue('beetle'), never(is_green('beetle'))])"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

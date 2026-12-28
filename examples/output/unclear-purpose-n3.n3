@@ -1,0 +1,11 @@
+@prefix : <https://example.org/unclear-purpose#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix eval: <https://eyereasoner.github.io/eyemind/odrl#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:thesis eval:decision eval:Allowed .
+:sponsored eval:decision eval:Allowed .
+:mailing eval:decision eval:Prohibited .
+{ :survey eval:decision eval:Allowed } log:openCase { { :survey odrl:purpose dpv:CommercialResearch } log:never true. { :survey eval:decision eval:Allowed } log:never true. :survey odrl:purpose dpv:DirectMarketing. :survey eval:decision eval:Prohibited } .
+{ :survey eval:decision eval:Prohibited } log:openCase { { :survey odrl:purpose dpv:DirectMarketing } log:never true. { :survey eval:decision eval:Prohibited } log:never true. :survey odrl:purpose dpv:CommercialResearch. :survey eval:decision eval:Allowed } .

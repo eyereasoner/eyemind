@@ -10,7 +10,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
-  "steps": 48,
+  "steps": 52,
   "answers": [
     "result(:beetle, rdf:type, :Varnished)",
     "result(graph([rdf(:beetle, rdf:type, :Matte)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Green)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:beetle, rdf:type, :Matte)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Blue), rdf(:beetle, rdf:type, :Glossy), rdf(:beetle, rdf:type, :Varnished)]))",

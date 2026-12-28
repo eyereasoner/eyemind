@@ -101,9 +101,9 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
     ...[...tabled].map((p) => `implied_by(rdf(S, iri(${q(p)}), O), n3_tabled(S, iri(${q(p)}), O))`)]);
   if (views) rules.push([
     `implied_by(rdf([H, ..._], iri('${RDF}first'), H), 'true')`,
-    `implied_by(rdf([_, ...T], iri('${RDF}rest'), R), n3_list_rest(T, R))`,
-    'fact(n3_list_rest([], []))',
-    `implied_by(n3_list_rest([H, ...T], [H, ...T]), 'true')`,
+    `implied_by(rdf([_, ...T], iri('${RDF}rest'), R), n3_view_rest(T, R))`,
+    'fact(n3_view_rest([], []))',
+    `implied_by(n3_view_rest([H, ...T], [H, ...T]), 'true')`,
   ]);
   // Patterns read from data need the same Unicode adaptation as patterns
   // written directly in a premise. Keep the data itself unchanged.

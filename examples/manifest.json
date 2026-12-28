@@ -1758,6 +1758,14 @@
     "files": ["beetle-conditional-md.md"]
   },
   {
+    "name": "unclear-purpose-n3",
+    "files": [
+      "data/unclear-purpose-n3.ttl",
+      "unclear-purpose-n3.n3"
+    ],
+    "description": "An archive's ODRL policy decides requests whose purpose is one of two, and shows the open cases of a request it cannot decide"
+  },
+  {
     "name": "beetle-conditional-n3",
     "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
     "files": ["beetle-conditional-n3.n3"]

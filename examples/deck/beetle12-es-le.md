@@ -23,7 +23,7 @@ Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azu
 es seguro que el Escarabajo es bello.
 
 % consulta caso abierto
-queda abierto si el Escarabajo es agradable, como en [el Escarabajo es agradable11, el Escarabajo es agradable21, el Escarabajo es bello, el Escarabajo es bonito, el Escarabajo es bonito1, el Escarabajo es bonito11, el Escarabajo es bonito21, el Escarabajo es verde, nunca es el caso que el Escarabajo es agradable].
+queda abierto si el Escarabajo es agradable, como en [el Escarabajo es bello, el Escarabajo es bonito, el Escarabajo es bonito1, el Escarabajo es bonito11, el Escarabajo es bonito21, el Escarabajo es verde, nunca es el caso que el Escarabajo es agradable].
 ```
 
 ## Qué establece la prueba

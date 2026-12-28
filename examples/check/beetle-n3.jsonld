@@ -10,7 +10,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 2,
-  "steps": 25,
+  "steps": 27,
   "answers": [
     "result(:beetle, rdf:type, :Beautiful)",
     "result(graph([rdf(:beetle, rdf:type, :Green)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Green)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Beautiful), rdf(:beetle, rdf:type, :Blue)]))"

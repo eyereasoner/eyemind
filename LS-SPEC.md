@@ -1213,8 +1213,9 @@ its denial, that contains a literal of every clause.
 `certain(L)` holds for each literal `L` of an atom that can hold when no case
 contains its opposite, and for each atom that holds of a relation that is not
 open. `open_case(L, Case)` holds otherwise, for one such case, given by the
-rules below; literals that `Case` does not name can go either way. When the
-clauses have no case at all, the run concludes `'false'` and halts
+rules below. `Case` names the literals that matter for `L`, and those that
+follow from them one clause at a time. It is part of at least one whole case,
+and what it does not name has no bearing on `L`. When the clauses have no case at all, the run concludes `'false'` and halts
 ([Section 8.5](#85-contradictions)), so a contradiction never makes everything
 certain. An atom no rule can reach has no answer to either question.
 
@@ -1245,54 +1246,53 @@ rule, with an open premise `A` or `never(A)` replaced by
 `struct('cases:possible', A)`, or left out where the paragraph on meaning
 does not need it, and `'true'` when none remain. For its clause
 `C = [L1, ..., Ln]`, the alternatives before the opposites of the open
-premises in order, it concludes, for each distinct atom `A` of `C`,
-`struct('cases:possible', A)` and `struct('cases:clause', A, C)`, and when
-`C` has only denials also `struct('cases:denial', A)` for the first. A rule
+premises in order, it concludes, for each literal `L` of `C` in order, with
+`A` its atom, `struct('cases:possible', A)` and `struct('cases:clause', L, C)`,
+each distinct conclusion once, and when `C` has only denials also
+`struct('cases:denial', A)` for the first. A rule
 with several heads has one such clause per head.
 
 ```js
-implied_by(struct('cases:member', X, [X, ..._]), 'true')
-implied_by(struct('cases:member', X, [_, ...T]), struct('cases:member', X, T))
-fact(struct('cases:without', [], _, []))
-implied_by(struct('cases:without', [L, ...C], L, D), struct('cases:without', C, L, D))
-implied_by(struct('cases:without', [K, ...C], L, [K, ...D]), [not(identical(K, L)), struct('cases:without', C, L, D)])
-fact(struct('cases:assume', [], _, _, []))
-implied_by(struct('cases:assume', [C, ...Cs], L, M, Ds), [once(struct('cases:member', L, C)), struct('cases:assume', Cs, L, M, Ds)])
-implied_by(struct('cases:assume', [C, ...Cs], L, M, [D, ...Ds]), [not(struct('cases:member', L, C)), struct('cases:without', C, M, D), struct('cases:assume', Cs, L, M, Ds)])
-implied_by(struct('cases:opposite', never(A), A), 'true')
-implied_by(struct('cases:opposite', A, never(A)), not(functor(A, 'never', 1)))
-fact(struct('cases:solve', [], struct('cases:open', [])))
-implied_by(struct('cases:solve', [C, ...Cs], R), [once(struct('cases:next', [C, ...Cs], N)), struct('cases:step', N, [C, ...Cs], R)])
-implied_by(struct('cases:next', Cs, 'empty'), struct('cases:member', [], Cs))
-implied_by(struct('cases:next', Cs, struct('cases:unit', L)), struct('cases:member', [L], Cs))
-fact(struct('cases:next', [[L, ..._], ..._], struct('cases:split', L)))
-fact(struct('cases:step', 'empty', _, 'none'))
-implied_by(struct('cases:step', struct('cases:unit', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, R)])
-implied_by(struct('cases:step', struct('cases:split', L), Cs, R), [struct('cases:opposite', L, M), struct('cases:branch', Cs, L, M, S), struct('cases:otherwise', S, Cs, L, M, R)])
-implied_by(struct('cases:branch', Cs, L, M, R), [struct('cases:assume', Cs, L, M, Ds), struct('cases:solve', Ds, S), struct('cases:record', S, L, R)])
+implied_by(struct('amounts:upto', N, I), [gt(N, 1), is(M, sub(N, 1)), struct('amounts:upto', M, I)])
+implied_by(struct('amounts:upto', N, N), gt(N, 0))
+implied_by(struct('cases:settled', L), struct('cases:clause', L, [L]))
+implied_by(struct('cases:helps', L, [L]), once(struct('cases:settled', L)))
+implied_by(struct('cases:helps', L, C), [not(struct('cases:settled', L)), struct('cases:clause', L, C), univ(D, ['c', ...C]), findall(1, [functor(D, _, Arity89), struct('amounts:upto', Arity89, I), arg(I, D, K), not_identical(K, L), or(struct('cases:settled', K), [once(or(unify(K, never(M)), [not_unify(K, never(_)), unify(M, never(K))])), not(struct('cases:clause', M, _))])], [])])
+
+implied_by(struct('cases:connected', A, Cs), struct('cases:gather', [never(A)], [], Cs))
+implied_by(struct('cases:relevant', L, Cs), [once(or(unify(L, never(M)), [not_unify(L, never(_)), unify(M, never(L))])), struct('cases:gather', [L], [M], Cs)])
+implied_by(struct('cases:gather', Ls, Seen, Cs), [univ(All, ['all', ...Ls]), univ(Old, ['old', ...Seen]), findall_sorted(C, [functor(All, _, Arity90), struct('amounts:upto', Arity90, I), arg(I, All, L), struct('cases:helps', L, C), univ(D, ['c', ...C]), findall(1, [functor(D, _, Arity91), struct('amounts:upto', Arity91, J), arg(J, D, K), functor(Old, _, Arity92), struct('amounts:upto', Arity92, H), arg(H, Old, S), identical(K, S)], [])], Cs0), univ(All93, ['all', ...Cs0]), findall(Item96, [functor(All93, _, Arity98), struct('amounts:upto', Arity98, I94), arg(I94, All93, Item96), once(or(eq(I94, 1), [is(H95, sub(I94, 1)), arg(H95, All93, Before97), not_identical(Item96, Before97)]))], New), univ(Set, ['set', ...New]), findall(L, or([functor(Old, _, Arity99), struct('amounts:upto', Arity99, I), arg(I, Old, L)], [functor(All, _, Arity100), struct('amounts:upto', Arity100, I), arg(I, All, L)]), Next), univ(Met, ['met', ...Next]), findall_sorted(M, [functor(Set, _, Arity101), struct('amounts:upto', Arity101, I), arg(I, Set, C), univ(D, ['c', ...C]), functor(D, _, Arity102), struct('amounts:upto', Arity102, J), arg(J, D, K), once(or(unify(K, never(M)), [not_unify(K, never(_)), unify(M, never(K))])), findall(1, [functor(Met, _, Arity104), struct('amounts:upto', Arity104, I103), arg(I103, Met, Item103), identical(Item103, M)], [])], Ms0), univ(All105, ['all', ...Ms0]), findall(Item108, [functor(All105, _, Arity110), struct('amounts:upto', Arity110, I106), arg(I106, All105, Item108), once(or(eq(I106, 1), [is(H107, sub(I106, 1)), arg(H107, All105, Before109), not_identical(Item108, Before109)]))], Ms), struct('cases:further', Ms, Next, New, Cs)])
+fact(struct('cases:further', [], _, New, New))
+implied_by(struct('cases:further', [L, ...Ls], Seen, New, Cs), [struct('cases:gather', [L, ...Ls], Seen, Rest), univ(Set, ['set', ...New]), univ(More, ['more', ...Rest]), findall(C, or([functor(Set, _, Arity111), struct('amounts:upto', Arity111, I), arg(I, Set, C)], [functor(More, _, Arity112), struct('amounts:upto', Arity112, I), arg(I, More, C)]), Cs)])
+
+implied_by(struct('cases:solve', Cs, R), [univ(All, ['all', ...Cs]), findall(D, [functor(All, _, Arity113), struct('amounts:upto', Arity113, I), arg(I, All, C), univ(D, ['c', ...C])], Ds), univ(Set, ['set', ...Ds]), struct('cases:search', Set, R)])
+implied_by(struct('cases:search', Set, R), [findall_sorted(L, [functor(Set, _, Arity114), struct('amounts:upto', Arity114, I), arg(I, Set, C), functor(C, _, 1), arg(1, C, L)], Us0), univ(All115, ['all', ...Us0]), findall(Item118, [functor(All115, _, Arity120), struct('amounts:upto', Arity120, I116), arg(I116, All115, Item118), once(or(eq(I116, 1), [is(H117, sub(I116, 1)), arg(H117, All115, Before119), not_identical(Item118, Before119)]))], Us), struct('cases:step', Us, Set, R)])
+fact(struct('cases:step', [], 'set', struct('cases:open', [])))
+implied_by(struct('cases:step', [], Set, R), [functor(Set, _, N), gt(N, 0), findall(1, [functor(Set, _, Arity122), struct('amounts:upto', Arity122, I121), arg(I121, Set, Item121), identical(Item121, 'c')], []), arg(1, Set, C), arg(1, C, L), struct('cases:branch', [L], Set, S), struct('cases:otherwise', S, L, Set, R)])
+implied_by(struct('cases:step', Us, Set, 'none'), or([not_identical(Us, []), struct('cases:clash', Us)], once([functor(Set, _, Arity123), struct('amounts:upto', Arity123, I), arg(I, Set, C), identical(C, 'c')])))
+implied_by(struct('cases:step', [U, ...Us], Set, R), [findall(1, [functor(Set, _, Arity125), struct('amounts:upto', Arity125, I124), arg(I124, Set, Item124), identical(Item124, 'c')], []), not(struct('cases:clash', [U, ...Us])), struct('cases:branch', [U, ...Us], Set, R)])
+implied_by(struct('cases:clash', Us), once([univ(All, ['all', ...Us]), functor(All, _, Arity126), struct('amounts:upto', Arity126, I), arg(I, All, never(A)), functor(All, _, Arity127), struct('amounts:upto', Arity127, J), arg(J, All, B), identical(A, B)]))
+fact(struct('cases:otherwise', struct('cases:open', Ls), _, _, struct('cases:open', Ls)))
+implied_by(struct('cases:otherwise', 'none', L, Set, R), [once(or(unify(L, never(M)), [not_unify(L, never(_)), unify(M, never(L))])), struct('cases:branch', [M], Set, R)])
+implied_by(struct('cases:branch', Us, Set, R), [univ(All, ['all', ...Us]), findall(D, [functor(Set, _, Arity128), struct('amounts:upto', Arity128, I), arg(I, Set, C), findall(1, [functor(C, _, Arity129), struct('amounts:upto', Arity129, J), arg(J, C, L), functor(All, _, Arity130), struct('amounts:upto', Arity130, H), arg(H, All, U), identical(L, U)], []), findall(L, [functor(C, _, Arity131), struct('amounts:upto', Arity131, J), arg(J, C, L), once(or(unify(L, never(M)), [not_unify(L, never(_)), unify(M, never(L))])), findall(1, [functor(All, _, Arity133), struct('amounts:upto', Arity133, I132), arg(I132, All, Item132), identical(Item132, M)], [])], Ls), univ(D, ['c', ...Ls])], Ds), univ(Rest, ['set', ...Ds]), struct('cases:search', Rest, S), struct('cases:record', S, Us, R)])
 fact(struct('cases:record', 'none', _, 'none'))
-fact(struct('cases:record', struct('cases:open', Ls), L, struct('cases:open', [L, ...Ls])))
-fact(struct('cases:otherwise', struct('cases:open', Ls), _, _, _, struct('cases:open', Ls)))
-implied_by(struct('cases:otherwise', 'none', Cs, L, M, R), struct('cases:branch', Cs, M, L, R))
+implied_by(struct('cases:record', struct('cases:open', Ls), Us, struct('cases:open', Ms)), [univ(All, ['all', ...Us]), univ(Old, ['old', ...Ls]), findall(L, or([functor(All, _, Arity134), struct('amounts:upto', Arity134, I), arg(I, All, L)], [functor(Old, _, Arity135), struct('amounts:upto', Arity135, I), arg(I, Old, L)]), Ms)])
 
-implied_by(struct('cases:connected', A, Cs), struct('cases:reach', [A], [], Cs))
-fact(struct('cases:reach', [], _, []))
-implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [once(struct('cases:member', A, Seen)), struct('cases:reach', As, Seen, Cs)])
-implied_by(struct('cases:reach', [A, ...As], Seen, Cs), [not(struct('cases:member', A, Seen)), findall_sorted(C, struct('cases:clause', A, C), Found), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest), struct('cases:reach', Bs, [A, ...Seen], Rest)])
-fact(struct('cases:collect', [], _, As, As, Rest, Rest))
-implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, Cs, Rest), [once(struct('cases:known', C, Seen)), struct('cases:collect', Found, Seen, As, Bs, Cs, Rest)])
-implied_by(struct('cases:collect', [C, ...Found], Seen, As, Bs, [C, ...Cs], Rest), [not(struct('cases:known', C, Seen)), struct('cases:atoms', C, As, Next), struct('cases:collect', Found, Seen, Next, Bs, Cs, Rest)])
-implied_by(struct('cases:known', C, Seen), [struct('cases:member', L, C), struct('cases:atom', L, A), struct('cases:member', A, Seen)])
-fact(struct('cases:atoms', [], As, As))
-implied_by(struct('cases:atoms', [L, ...C], As, [A, ...Bs]), [struct('cases:atom', L, A), struct('cases:atoms', C, As, Bs)])
-implied_by(struct('cases:atom', never(A), A), 'true')
-implied_by(struct('cases:atom', A, A), not(functor(A, 'never', 1)))
-
-implied_by(certain(A), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
-implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], 'none')])
-implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
-implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:connected', A, Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), findall_sorted(L, struct('cases:member', L, Ls), Case)])
+implied_by(certain(A), [struct('cases:possible', A), struct('cases:relevant', A, Cs), struct('cases:solve', [[never(A)], ...Cs], 'none')])
+implied_by(certain(never(A)), [struct('cases:possible', A), struct('cases:relevant', never(A), Cs), struct('cases:solve', [[A], ...Cs], 'none')])
+implied_by(open_case(A, Case), [struct('cases:possible', A), struct('cases:relevant', A, Cs), struct('cases:solve', [[never(A)], ...Cs], struct('cases:open', Ls)), struct('cases:shown', Ls, Case)])
+implied_by(open_case(never(A), Case), [struct('cases:possible', A), struct('cases:relevant', never(A), Cs), struct('cases:solve', [[A], ...Cs], struct('cases:open', Ls)), struct('cases:shown', Ls, Case)])
+implied_by(struct('cases:shown', Ls, Case), [univ(Old, ['old', ...Ls]), findall_sorted(K, [functor(Old, _, Arity136), struct('amounts:upto', Arity136, I), arg(I, Old, L), once(or(unify(L, never(M)), [not_unify(L, never(_)), unify(M, never(L))])), struct('cases:clause', M, C), univ(D, ['c', ...C]), functor(D, _, Arity137), struct('amounts:upto', Arity137, J), arg(J, D, K), findall(1, [functor(Old, _, Arity139), struct('amounts:upto', Arity139, I138), arg(I138, Old, Item138), identical(Item138, K)], []), findall(1, [functor(D, _, Arity140), struct('amounts:upto', Arity140, H), arg(H, D, N), not_identical(N, K), once(or(unify(N, never(P)), [not_unify(N, never(_)), unify(P, never(N))])), findall(1, [functor(Old, _, Arity142), struct('amounts:upto', Arity142, I141), arg(I141, Old, Item141), identical(Item141, P)], []), not(struct('cases:settled', P))], [])], Ks0), univ(All143, ['all', ...Ks0]), findall(Item146, [functor(All143, _, Arity148), struct('amounts:upto', Arity148, I144), arg(I144, All143, Item146), once(or(eq(I144, 1), [is(H145, sub(I144, 1)), arg(H145, All143, Before147), not_identical(Item146, Before147)]))], Ks), struct('cases:completed', Ks, Ls, Case)])
+implied_by(struct('cases:completed', [], Ls, Case), [univ(All, ['all', ...Ls]), findall_sorted(L, [functor(All, _, Arity149), struct('amounts:upto', Arity149, I), arg(I, All, L)], Case)])
+implied_by(struct('cases:completed', [K, ...Ks], Ls, Case), [univ(New, ['new', K, ...Ks]), univ(Old, ['old', ...Ls]), findall(L, or([functor(New, _, Arity150), struct('amounts:upto', Arity150, I), arg(I, New, L)], [functor(Old, _, Arity151), struct('amounts:upto', Arity151, I), arg(I, Old, L)]), Ms), struct('cases:shown', Ms, Case)])
 ```
+
+To refute a literal, a clause can only help when it contains the opposite of
+a literal already met, so `cases:gather` collects the clauses round by round
+along opposites. It leaves out a clause that contains a literal settled by a
+clause of its own, or one whose opposite no clause contains, since the case
+can always satisfy it. `cases:solve` then settles all clauses of one literal
+at once, and splits on the first literal of the first clause when none remain.
 
 A proof is checked against the translated program, so
 [Section 11](#11-proof-checking) needs no rule of its own for cases.
@@ -2163,8 +2163,9 @@ Support and closure do not show the order in which forward facts were
 published, so that order is shown by recomputing the rounds that published
 them. The **cone** of a relation that forward rules conclude is the
 smallest set of such relations that holds it and every such relation that
-a forward rule concluding a member concludes or calls in its body, inside
-controls included. A listing has **certified order** when the forward
+a forward rule concluding a member concludes, or that its body reaches: by
+calling it, inside controls included, or by calling a relation whose clauses
+reach it. The backward rules of a member count as such clauses. A listing has **certified order** when the forward
 evaluation of its relation's cone, recomputed as follows, derives exactly
 the facts of the cone's listings, each listing in its order:
 
@@ -2179,8 +2180,12 @@ the facts of the cone's listings, each listing in its order:
 - A rule searches its body ([Section 8.1](#81-goal-search)) over the facts
   derived before it in its round. A goal of a member is answered by the
   facts of its listing derived so far, in listing order, then by the
-  program's facts of its relation, in clause order; any other goal as
-  this section answers it from the certificate.
+  program's facts and backward rules of its relation, in clause order, each
+  rule's body searched in its place. A goal of another relation that reaches
+  a member with listed facts still to be derived is searched in its place
+  too, since its call table holds the answers of the whole run rather than of
+  that point. Any other goal is answered from the certificate, as this
+  section says.
 - All of a rule's solutions are found before any is published. Each
   solution's heads, its witnesses bound to their Skolem terms, are taken
   in stated order; a head that is no member, or is identical to a fact
@@ -2203,12 +2208,12 @@ No other forward rule concludes a fact these rules read, so these are the
 run's own rounds for the cone. Its listings, and the call tables the
 recomputation consults, are consulted by the search that needs the order.
 The order cannot be established when the program has rule templates, chain
-strata or inspection goals; when a member is tabled, has a backward rule,
-or has a listed fact that is not ground; when a body calls a variable; or
-when a body calls a relation, other than a member, whose clauses call,
-directly or through other clauses, a variable or a relation forward rules
-conclude: its call table holds the answers of the whole run rather than of
-that point.
+strata or inspection goals; when a member is tabled or has a listed fact that
+is not ground; when a body calls a variable, directly or through the clauses
+of the relations it calls; or when it reaches a member through a tabled
+relation. A checker MAY bound the searches made in place, as
+[Section 8.3](#83-resource-bounds) bounds a run; beyond its bound the order is
+not established.
 
 For example, with `fact(s(2), s(1))`, `implies(s(X), p(X))` and
 `implied_by(all(L), findall(X, p(X), L))`, the question `all(L)` is

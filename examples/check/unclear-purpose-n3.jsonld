@@ -1,0 +1,26 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/unclear-purpose#",
+    "eval": "https://eyereasoner.github.io/eyemind/odrl#",
+    "log": "http://www.w3.org/2000/10/swap/log#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dpv": "https://w3id.org/dpv#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 170,
+  "answers": [
+    "result(:thesis, eval:decision, eval:Allowed)",
+    "result(:sponsored, eval:decision, eval:Allowed)",
+    "result(:mailing, eval:decision, eval:Prohibited)",
+    "result(graph([rdf(:survey, eval:decision, eval:Allowed)]), log:openCase, graph([rdf(graph([rdf(:survey, odrl:purpose, dpv:CommercialResearch)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:survey, eval:decision, eval:Allowed)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:survey, odrl:purpose, dpv:DirectMarketing), rdf(:survey, eval:decision, eval:Prohibited)]))",
+    "result(graph([rdf(:survey, eval:decision, eval:Prohibited)]), log:openCase, graph([rdf(graph([rdf(:survey, odrl:purpose, dpv:DirectMarketing)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:survey, eval:decision, eval:Prohibited)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:survey, odrl:purpose, dpv:CommercialResearch), rdf(:survey, eval:decision, eval:Allowed)]))"
+  ],
+  "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
+  "failures": []
+}

@@ -62,7 +62,7 @@ Every cell in the table gives the same requirement.
 @prefix log: <http://www.w3.org/2000/10/swap/log#> .
 
 :beetle a :Inspect .
-{ :beetle a :Green } log:openCase { { :beetle a :Green } log:never true. :beetle a :Blue. :beetle a :Inspect. :beetle a :Matte } .
+{ :beetle a :Green } log:openCase { { :beetle a :Green } log:never true. :beetle a :Blue } .
 ```
 
 ## What the proof establishes

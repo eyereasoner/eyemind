@@ -23,7 +23,7 @@ Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindt
 het staat vast dat de Kever mooi is.
 
 % vraag open geval
-het is open of de Kever leuk is, zoals in [de Kever is aardig, de Kever is aardig1, de Kever is aardig11, de Kever is aardig21, de Kever is groen, de Kever is leuk11, de Kever is leuk21, de Kever is mooi, het is nooit zo dat de Kever leuk is].
+het is open of de Kever leuk is, zoals in [de Kever is aardig, de Kever is aardig1, de Kever is aardig11, de Kever is aardig21, de Kever is groen, de Kever is mooi, het is nooit zo dat de Kever leuk is].
 ```
 
 ## Wat het bewijs vaststelt

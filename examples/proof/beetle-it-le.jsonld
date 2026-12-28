@@ -96,7 +96,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
+      "fact": "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
       "by": "clause(9)",
       "bindings": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Step",
-      "fact": "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
+      "fact": "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
       "by": "clause(10)",
       "bindings": [
         {
@@ -152,9 +152,9 @@
         "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
         "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
         "struct('cases:clause', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
-        "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
+        "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
         "struct('cases:clause', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-        "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
+        "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
       ]
     },
     {
@@ -185,26 +185,46 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('è_bello', 'il Maggiolino'), D)",
+      "goal": "struct('cases:relevant', struct('è_bello', 'il Maggiolino'), D)",
       "answers": [
-        "struct('cases:connected', struct('è_bello', 'il Maggiolino'), [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
+        "struct('cases:relevant', struct('è_bello', 'il Maggiolino'), [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_bello', 'il Maggiolino')], [], E)",
+      "goal": "struct('cases:gather', [struct('è_bello', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino'))], E)",
       "answers": [
-        "struct('cases:reach', [struct('è_bello', 'il Maggiolino')], [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
+        "struct('cases:gather', [struct('è_bello', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino'))], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [])",
+      "goal": "struct('amounts:upto', 1, F)",
+      "answers": [
+        "struct('amounts:upto', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', struct('è_bello', 'il Maggiolino'), G)",
+      "answers": [
+        "struct('cases:helps', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
+        "struct('cases:helps', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('è_bello', 'il Maggiolino'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('è_bello', 'il Maggiolino'), F)",
+      "goal": "struct('cases:clause', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('è_bello', 'il Maggiolino'), H)",
       "answers": [
         "struct('cases:clause', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
         "struct('cases:clause', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
@@ -212,367 +232,194 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [], [], G, H, I)",
+      "goal": "struct('amounts:upto', 2, I)",
       "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], ...J], J)"
+        "struct('amounts:upto', 2, 1)",
+        "struct('amounts:upto', 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [])",
+      "goal": "struct('cases:settled', never(struct('è_verde', 'il Maggiolino')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', K, [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-        "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', L, [never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', M, [])",
+      "goal": "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('è_bello', 'il Maggiolino'), N)",
+      "goal": "struct('cases:clause', struct('è_verde', 'il Maggiolino'), _9)",
       "answers": [
-        "struct('cases:atom', struct('è_bello', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'))"
+        "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(struct('è_blu', 'il Maggiolino')), N)",
-      "answers": [
-        "struct('cases:atom', never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [])",
+      "goal": "struct('cases:settled', never(struct('è_blu', 'il Maggiolino')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [], O)",
-      "answers": [
-        "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('è_blu', 'il Maggiolino'))], [], P)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('è_blu', 'il Maggiolino'))], [], [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [], Q)",
-      "answers": [
-        "struct('cases:atoms', [], [], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], R, S, T)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], ...U], U)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [])",
+      "goal": "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', V, [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
+      "goal": "struct('cases:clause', struct('è_blu', 'il Maggiolino'), _9)",
       "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
-        "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])"
+        "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', W, [never(struct('è_verde', 'il Maggiolino'))])",
+      "goal": "struct('cases:further', [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], K)",
       "answers": [
-        "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])"
+        "struct('cases:further', [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atom', never(struct('è_verde', 'il Maggiolino')), X)",
+      "goal": "struct('cases:gather', [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino')], L)",
       "answers": [
-        "struct('cases:atom', never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'))"
+        "struct('cases:gather', [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [])",
+      "goal": "struct('cases:helps', struct('è_blu', 'il Maggiolino'), M)",
+      "answers": [
+        "struct('cases:helps', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', struct('è_blu', 'il Maggiolino'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], Y)",
-      "answers": [
-        "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], Z)",
-      "answers": [
-        "struct('cases:atoms', [never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], A1)",
-      "answers": [
-        "struct('cases:atoms', [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], B1, C1, D1)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], E1, E1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino')], F1)",
-      "answers": [
-        "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino')], G1)",
-      "answers": [
-        "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('è_verde', 'il Maggiolino'), H1)",
+      "goal": "struct('cases:clause', struct('è_blu', 'il Maggiolino'), N)",
       "answers": [
-        "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-        "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])"
+        "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], I1, J1, K1)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], ...L1], L1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], M1, N1, O1)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], ...P1], P1)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('cases:settled', struct('è_verde', 'il Maggiolino'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', Q1, [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', R1, [struct('è_blu', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('è_verde', 'il Maggiolino'), S1)",
-      "answers": [
-        "struct('cases:atom', struct('è_verde', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:atom', struct('è_blu', 'il Maggiolino'), S1)",
-      "answers": [
-        "struct('cases:atom', struct('è_blu', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], T1)",
+      "goal": "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), _14)",
       "answers": [
-        "struct('cases:atoms', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
+        "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], U1)",
+      "goal": "struct('cases:helps', struct('è_verde', 'il Maggiolino'), M)",
       "answers": [
-        "struct('cases:atoms', [struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
+        "struct('cases:helps', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('è_bello', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], V1, W1, X1)",
+      "goal": "struct('cases:clause', struct('è_verde', 'il Maggiolino'), P)",
       "answers": [
-        "struct('cases:collect', [], [struct('è_bello', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], Y1, Y1)"
+        "struct('cases:clause', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], Z1)",
+      "goal": "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), _16)",
       "answers": [
-        "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [])"
+        "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('amounts:upto', 4, R)",
       "answers": [
-        "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
+        "struct('amounts:upto', 4, 1)",
+        "struct('amounts:upto', 4, 2)",
+        "struct('amounts:upto', 4, 3)",
+        "struct('amounts:upto', 4, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], A2)",
+      "goal": "struct('amounts:upto', 3, S)",
       "answers": [
-        "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [])"
+        "struct('amounts:upto', 3, 1)",
+        "struct('amounts:upto', 3, 2)",
+        "struct('amounts:upto', 3, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('cases:further', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], T)",
+      "answers": [
+        "struct('cases:further', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:gather', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], U)",
+      "answers": [
+        "struct('cases:gather', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(struct('è_blu', 'il Maggiolino')), V)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:clause', struct('è_blu', 'il Maggiolino'), B2)",
+      "goal": "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), W)",
       "answers": [
-        "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-        "struct('cases:clause', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
+        "struct('cases:clause', never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], C2, D2, E2)",
+      "goal": "struct('cases:clause', never(struct('è_bello', 'il Maggiolino')), _23)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:helps', never(struct('è_verde', 'il Maggiolino')), V)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), Y)",
       "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], F2, F2)"
+        "struct('cases:clause', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
+      "goal": "struct('amounts:upto', 0, Z)",
+      "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
+      "goal": "struct('cases:further', [], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [], A1)",
       "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], G2, H2, I2)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], J2, J2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], K2, L2, M2)",
-      "answers": [
-        "struct('cases:collect', [], [struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], N2, N2)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], O2)",
-      "answers": [
-        "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_blu', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], P2)",
-      "answers": [
-        "struct('cases:reach', [struct('è_blu', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], Q2)",
-      "answers": [
-        "struct('cases:reach', [], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')], [])"
+        "struct('cases:further', [], [never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], [], [])"
       ]
     },
     {
@@ -584,1151 +431,280 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], R2)",
+      "goal": "struct('cases:search', set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')",
       "answers": [
-        "struct('cases:next', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:unit', never(struct('è_bello', 'il Maggiolino'))))",
-        "struct('cases:next', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:split', never(struct('è_bello', 'il Maggiolino'))))"
+        "struct('cases:search', set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
+      "goal": "struct('cases:step', [never(struct('è_bello', 'il Maggiolino'))], set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')",
+      "answers": [
+        "struct('cases:step', [never(struct('è_bello', 'il Maggiolino'))], set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('è_bello', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
+      "goal": "struct('cases:branch', [never(struct('è_bello', 'il Maggiolino'))], set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')",
+      "answers": [
+        "struct('cases:branch', [never(struct('è_bello', 'il Maggiolino'))], set(c(never(struct('è_bello', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))), c(struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:search', set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), B1)",
+      "answers": [
+        "struct('cases:search', set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), C1)",
+      "answers": [
+        "struct('cases:step', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [S2], [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
+      "goal": "struct('cases:branch', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), D1)",
       "answers": [
-        "struct('cases:member', [never(struct('è_bello', 'il Maggiolino'))], [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
+        "struct('cases:branch', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_blu', 'il Maggiolino'))), c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', [T2], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [U2], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [V2], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [W2], [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('è_bello', 'il Maggiolino'))), [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], 'none')",
+      "goal": "struct('cases:search', set('c'), E1)",
       "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('è_bello', 'il Maggiolino'))), [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], 'none')"
+        "struct('cases:search', set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('è_bello', 'il Maggiolino')), X2)",
+      "goal": "struct('cases:step', [], set('c'), F1)",
       "answers": [
-        "struct('cases:opposite', never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'))"
+        "struct('cases:step', [], set('c'), 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), 'none')",
+      "goal": "struct('cases:record', 'none', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], G1)",
       "answers": [
-        "struct('cases:branch', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), 'none')"
+        "struct('cases:record', 'none', [never(struct('è_blu', 'il Maggiolino')), never(struct('è_verde', 'il Maggiolino'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), Y2)",
+      "goal": "struct('cases:record', 'none', [never(struct('è_bello', 'il Maggiolino'))], 'none')",
       "answers": [
-        "struct('cases:assume', [[never(struct('è_bello', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
+        "struct('cases:record', 'none', [never(struct('è_bello', 'il Maggiolino'))], 'none')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [never(struct('è_bello', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [never(struct('è_bello', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), Z2)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), A3)",
-      "answers": [
-        "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), [never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), B3)",
-      "answers": [
-        "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), [never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('è_bello', 'il Maggiolino'), C3)",
-      "answers": [
-        "struct('cases:without', [], struct('è_bello', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), D3)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), E3)",
-      "answers": [
-        "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('è_verde', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), F3)",
-      "answers": [
-        "struct('cases:without', [never(struct('è_verde', 'il Maggiolino'))], struct('è_bello', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), G3)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_bello', 'il Maggiolino')), [struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_bello', 'il Maggiolino'), H3)",
-      "answers": [
-        "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_bello', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_bello', 'il Maggiolino'), I3)",
-      "answers": [
-        "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_bello', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), J3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('è_bello', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], K3)",
-      "answers": [
-        "struct('cases:solve', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], L3)",
-      "answers": [
-        "struct('cases:next', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:unit', never(struct('è_blu', 'il Maggiolino'))))",
-        "struct('cases:next', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))))",
-        "struct('cases:next', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:split', never(struct('è_blu', 'il Maggiolino'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [M3], [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('è_blu', 'il Maggiolino'))], [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-        "struct('cases:member', [never(struct('è_verde', 'il Maggiolino'))], [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N3], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('è_verde', 'il Maggiolino'))], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('è_blu', 'il Maggiolino'))), [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], O3)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('è_blu', 'il Maggiolino'))), [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('è_blu', 'il Maggiolino')), P3)",
-      "answers": [
-        "struct('cases:opposite', never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), Q3)",
-      "answers": [
-        "struct('cases:branch', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), R3)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), S3)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('è_verde', 'il Maggiolino'))], struct('è_blu', 'il Maggiolino'), T3)",
-      "answers": [
-        "struct('cases:without', [never(struct('è_verde', 'il Maggiolino'))], struct('è_blu', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('è_blu', 'il Maggiolino'), U3)",
-      "answers": [
-        "struct('cases:without', [], struct('è_blu', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), V3)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), [[struct('è_verde', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_blu', 'il Maggiolino')), [struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_blu', 'il Maggiolino'), W3)",
-      "answers": [
-        "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_blu', 'il Maggiolino'), X3)",
-      "answers": [
-        "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_blu', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), Y3)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('è_blu', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], Z3)",
-      "answers": [
-        "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], A4)",
-      "answers": [
-        "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))))",
-        "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], struct('cases:unit', struct('è_verde', 'il Maggiolino')))",
-        "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], struct('cases:split', never(struct('è_verde', 'il Maggiolino'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_verde', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B4], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])",
-      "answers": [
-        "struct('cases:member', [never(struct('è_verde', 'il Maggiolino'))], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])",
-        "struct('cases:member', [struct('è_verde', 'il Maggiolino')], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [C4], [[struct('è_verde', 'il Maggiolino')]])",
-      "answers": [
-        "struct('cases:member', [struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], D4)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', never(struct('è_verde', 'il Maggiolino')), E4)",
-      "answers": [
-        "struct('cases:opposite', never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), F4)",
-      "answers": [
-        "struct('cases:branch', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), G4)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), H4)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_verde', 'il Maggiolino')]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_verde', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_verde', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), I4)",
-      "answers": [
-        "struct('cases:without', [struct('è_verde', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], struct('è_verde', 'il Maggiolino'), J4)",
-      "answers": [
-        "struct('cases:without', [], struct('è_verde', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), K4)",
-      "answers": [
-        "struct('cases:assume', [], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[]], L4)",
-      "answers": [
-        "struct('cases:solve', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[]], M4)",
-      "answers": [
-        "struct('cases:next', [[]], 'empty')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[]])",
-      "answers": [
-        "struct('cases:member', [], [[]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [N4], [[]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', 'empty', [[]], O4)",
-      "answers": [
-        "struct('cases:step', 'empty', [[]], 'none')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:possible', struct('è_verde', P4))",
+      "goal": "struct('cases:possible', struct('è_verde', H1))",
       "answers": [
         "struct('cases:possible', struct('è_verde', 'il Maggiolino'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:possible', struct('è_blu', Q4))",
+      "goal": "struct('cases:possible', struct('è_blu', I1))",
       "answers": [
         "struct('cases:possible', struct('è_blu', 'il Maggiolino'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('è_bello', R4)",
+      "goal": "struct('è_bello', J1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'caso aperto', S4, T4)",
+      "goal": "struct('le:answer', 'caso aperto', K1, L1)",
       "answers": [
         "struct('le:answer', 'caso aperto', 'il Maggiolino', [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "open_case(struct('è_verde', U4), V4)",
+      "goal": "open_case(struct('è_verde', M1), N1)",
       "answers": [
         "open_case(struct('è_verde', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:connected', struct('è_verde', 'il Maggiolino'), W4)",
+      "goal": "struct('cases:relevant', struct('è_verde', 'il Maggiolino'), O1)",
       "answers": [
-        "struct('cases:connected', struct('è_verde', 'il Maggiolino'), [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
+        "struct('cases:relevant', struct('è_verde', 'il Maggiolino'), [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_verde', 'il Maggiolino')], [], X4)",
+      "goal": "struct('cases:gather', [struct('è_verde', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino'))], P1)",
       "answers": [
-        "struct('cases:reach', [struct('è_verde', 'il Maggiolino')], [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
+        "struct('cases:gather', [struct('è_verde', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino'))], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [], [], Y4, Z4, A5)",
+      "goal": "struct('cases:further', [never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], Q1)",
       "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [], [], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], ...B5], B5)"
+        "struct('cases:further', [never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [], C5)",
+      "goal": "struct('cases:gather', [never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino')], R1)",
       "answers": [
-        "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:gather', [never(struct('è_blu', 'il Maggiolino'))], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino')], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('è_verde', 'il Maggiolino'))], [], D5)",
+      "goal": "struct('cases:further', [], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [], S1)",
       "answers": [
-        "struct('cases:atoms', [never(struct('è_verde', 'il Maggiolino'))], [], [struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:further', [], [never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], E5, F5, G5)",
+      "goal": "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:open', T1))",
       "answers": [
-        "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], ...H5], H5)"
+        "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [])",
+      "goal": "struct('cases:search', set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', U1))",
+      "answers": [
+        "struct('cases:search', set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', V1))",
+      "answers": [
+        "struct('cases:step', [never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clash', [never(struct('è_verde', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], I5)",
+      "goal": "struct('cases:branch', [never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', W1))",
       "answers": [
-        "struct('cases:atoms', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:branch', [never(struct('è_verde', 'il Maggiolino'))], set(c(never(struct('è_verde', 'il Maggiolino'))), c(struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'))), struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], J5)",
+      "goal": "struct('cases:search', set(c(struct('è_blu', 'il Maggiolino'))), X1)",
       "answers": [
-        "struct('cases:atoms', [struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:search', set(c(struct('è_blu', 'il Maggiolino'))), struct('cases:open', [struct('è_blu', 'il Maggiolino')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], K5)",
+      "goal": "struct('cases:step', [struct('è_blu', 'il Maggiolino')], set(c(struct('è_blu', 'il Maggiolino'))), Y1)",
       "answers": [
-        "struct('cases:atoms', [], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:step', [struct('è_blu', 'il Maggiolino')], set(c(struct('è_blu', 'il Maggiolino'))), struct('cases:open', [struct('è_blu', 'il Maggiolino')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], L5, M5, N5)",
-      "answers": [
-        "struct('cases:collect', [], [], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], O5, O5)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')], P5)",
-      "answers": [
-        "struct('cases:reach', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')], Q5)",
-      "answers": [
-        "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])",
+      "goal": "struct('cases:clash', [struct('è_blu', 'il Maggiolino')])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], R5, S5, T5)",
+      "goal": "struct('cases:branch', [struct('è_blu', 'il Maggiolino')], set(c(struct('è_blu', 'il Maggiolino'))), Z1)",
       "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], ...U5], U5)"
+        "struct('cases:branch', [struct('è_blu', 'il Maggiolino')], set(c(struct('è_blu', 'il Maggiolino'))), struct('cases:open', [struct('è_blu', 'il Maggiolino')]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino')])",
+      "goal": "struct('cases:search', 'set', A2)",
+      "answers": [
+        "struct('cases:search', 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', [], 'set', B2)",
+      "answers": [
+        "struct('cases:step', [], 'set', struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', []), [struct('è_blu', 'il Maggiolino')], C2)",
+      "answers": [
+        "struct('cases:record', struct('cases:open', []), [struct('è_blu', 'il Maggiolino')], struct('cases:open', [struct('è_blu', 'il Maggiolino')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:record', struct('cases:open', [struct('è_blu', 'il Maggiolino')]), [never(struct('è_verde', 'il Maggiolino'))], struct('cases:open', D2))",
+      "answers": [
+        "struct('cases:record', struct('cases:open', [struct('è_blu', 'il Maggiolino')]), [never(struct('è_verde', 'il Maggiolino'))], struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:shown', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], E2)",
+      "answers": [
+        "struct('cases:shown', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:settled', never(struct('è_bello', 'il Maggiolino')))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_verde', 'il Maggiolino')])",
+      "goal": "struct('cases:clause', never(struct('è_bello', 'il Maggiolino')), [never(struct('è_bello', 'il Maggiolino'))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], V5)",
+      "goal": "struct('cases:completed', [struct('è_bello', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], F2)",
       "answers": [
-        "struct('cases:atoms', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:completed', [struct('è_bello', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:atoms', [never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], W5)",
+      "goal": "struct('cases:shown', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], G2)",
       "answers": [
-        "struct('cases:atoms', [never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+        "struct('cases:shown', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], X5, Y5, Z5)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')]], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], A6, A6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], B6, C6, D6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], E6, E6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], F6)",
-      "answers": [
-        "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
+      "goal": "struct('cases:clause', never(struct('è_bello', 'il Maggiolino')), H2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], G6, H6, I6)",
+      "goal": "struct('cases:completed', [], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], I2)",
       "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], J6, J6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], K6, L6, M6)",
-      "answers": [
-        "struct('cases:collect', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))]], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], N6, N6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:known', [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:collect', [], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], O6, P6, Q6)",
-      "answers": [
-        "struct('cases:collect', [], [struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], R6, R6)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], S6)",
-      "answers": [
-        "struct('cases:reach', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], T6)",
-      "answers": [
-        "struct('cases:reach', [struct('è_bello', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], U6)",
-      "answers": [
-        "struct('cases:reach', [struct('è_verde', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:reach', [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], V6)",
-      "answers": [
-        "struct('cases:reach', [], [struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')], [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', W6))",
-      "answers": [
-        "struct('cases:solve', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], X6)",
-      "answers": [
-        "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))))",
-        "struct('cases:next', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:split', never(struct('è_verde', 'il Maggiolino'))))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Y6], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": [
-        "struct('cases:member', [never(struct('è_verde', 'il Maggiolino'))], [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [Z6], [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A7], [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [B7], [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', C7))",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', never(struct('è_verde', 'il Maggiolino'))), [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), struct('cases:open', D7))",
-      "answers": [
-        "struct('cases:branch', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), struct('cases:open', [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), E7)",
-      "answers": [
-        "struct('cases:assume', [[never(struct('è_verde', 'il Maggiolino'))], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), F7)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))], [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])",
-      "answers": [
-        "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), G7)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_blu', 'il Maggiolino')])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), H7)",
-      "answers": [
-        "struct('cases:without', [struct('è_verde', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), I7)",
-      "answers": [
-        "struct('cases:without', [struct('è_blu', 'il Maggiolino')], struct('è_verde', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), J7)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], never(struct('è_verde', 'il Maggiolino')), struct('è_verde', 'il Maggiolino'), [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], struct('è_verde', 'il Maggiolino'), K7)",
-      "answers": [
-        "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], struct('è_verde', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], struct('è_verde', 'il Maggiolino'), L7)",
-      "answers": [
-        "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], struct('è_verde', 'il Maggiolino'), [never(struct('è_blu', 'il Maggiolino'))])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], M7)",
-      "answers": [
-        "struct('cases:solve', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], N7)",
-      "answers": [
-        "struct('cases:next', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:unit', struct('è_blu', 'il Maggiolino')))",
-        "struct('cases:next', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:split', struct('è_blu', 'il Maggiolino')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [O7], [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])",
-      "answers": [
-        "struct('cases:member', [struct('è_blu', 'il Maggiolino')], [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('è_blu', 'il Maggiolino')), [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], P7)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('è_blu', 'il Maggiolino')), [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('cases:open', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('è_blu', 'il Maggiolino'), Q7)",
-      "answers": [
-        "struct('cases:opposite', struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), R7)",
-      "answers": [
-        "struct('cases:branch', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), struct('cases:open', [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), S7)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_blu', 'il Maggiolino')], [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), [[struct('è_bello', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), T7)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))]], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), [[struct('è_bello', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', struct('è_blu', 'il Maggiolino'), [never(struct('è_blu', 'il Maggiolino'))])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], never(struct('è_blu', 'il Maggiolino')), U7)",
-      "answers": [
-        "struct('cases:without', [struct('è_bello', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino'))], never(struct('è_blu', 'il Maggiolino')), [struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], never(struct('è_blu', 'il Maggiolino')), V7)",
-      "answers": [
-        "struct('cases:without', [never(struct('è_blu', 'il Maggiolino'))], never(struct('è_blu', 'il Maggiolino')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:without', [], never(struct('è_blu', 'il Maggiolino')), W7)",
-      "answers": [
-        "struct('cases:without', [], never(struct('è_blu', 'il Maggiolino')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), X7)",
-      "answers": [
-        "struct('cases:assume', [], struct('è_blu', 'il Maggiolino'), never(struct('è_blu', 'il Maggiolino')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [[struct('è_bello', 'il Maggiolino')]], Y7)",
-      "answers": [
-        "struct('cases:solve', [[struct('è_bello', 'il Maggiolino')]], struct('cases:open', [struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:next', [[struct('è_bello', 'il Maggiolino')]], Z7)",
-      "answers": [
-        "struct('cases:next', [[struct('è_bello', 'il Maggiolino')]], struct('cases:unit', struct('è_bello', 'il Maggiolino')))",
-        "struct('cases:next', [[struct('è_bello', 'il Maggiolino')]], struct('cases:split', struct('è_bello', 'il Maggiolino')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [], [[struct('è_bello', 'il Maggiolino')]])",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', [A8], [[struct('è_bello', 'il Maggiolino')]])",
-      "answers": [
-        "struct('cases:member', [struct('è_bello', 'il Maggiolino')], [[struct('è_bello', 'il Maggiolino')]])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:step', struct('cases:unit', struct('è_bello', 'il Maggiolino')), [[struct('è_bello', 'il Maggiolino')]], B8)",
-      "answers": [
-        "struct('cases:step', struct('cases:unit', struct('è_bello', 'il Maggiolino')), [[struct('è_bello', 'il Maggiolino')]], struct('cases:open', [struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:opposite', struct('è_bello', 'il Maggiolino'), C8)",
-      "answers": [
-        "struct('cases:opposite', struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:branch', [[struct('è_bello', 'il Maggiolino')]], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), D8)",
-      "answers": [
-        "struct('cases:branch', [[struct('è_bello', 'il Maggiolino')]], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), struct('cases:open', [struct('è_bello', 'il Maggiolino')]))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [[struct('è_bello', 'il Maggiolino')]], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), E8)",
-      "answers": [
-        "struct('cases:assume', [[struct('è_bello', 'il Maggiolino')]], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:assume', [], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), F8)",
-      "answers": [
-        "struct('cases:assume', [], struct('è_bello', 'il Maggiolino'), never(struct('è_bello', 'il Maggiolino')), [])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:solve', [], G8)",
-      "answers": [
-        "struct('cases:solve', [], struct('cases:open', []))"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', H8, [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', never(struct('è_verde', 'il Maggiolino')), [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', I8, [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_blu', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])",
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_blu', 'il Maggiolino'), struct('è_bello', 'il Maggiolino')])"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "struct('cases:member', J8, [struct('è_bello', 'il Maggiolino')])",
-      "answers": [
-        "struct('cases:member', struct('è_bello', 'il Maggiolino'), [struct('è_bello', 'il Maggiolino')])"
+        "struct('cases:completed', [], [struct('è_bello', 'il Maggiolino'), never(struct('è_verde', 'il Maggiolino')), struct('è_blu', 'il Maggiolino')], [never(struct('è_verde', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_blu', 'il Maggiolino')])"
       ]
     }
   ]

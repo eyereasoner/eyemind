@@ -239,7 +239,7 @@ implies(car(X), or(p(X), q(X)))
 implies(p(X), r(X))
 implies(q(X), r(X))
 query(certain(r(X)))`;
-    assert.equal(run(loadText(text), { maxInferences: 40000 }).answers.length, 40);
+    assert.equal(run(loadText(text), { maxInferences: 80000 }).answers.length, 40);
   },
 
   'a bound stops the split with an error, never with an answer'() {

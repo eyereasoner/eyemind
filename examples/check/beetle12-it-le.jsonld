@@ -7,7 +7,7 @@
   "steps": 58,
   "answers": [
     "struct('le:answer', 'bello', 'il Maggiolino')",
-    "struct('le:answer', 'caso aperto', 'il Maggiolino', [never(struct('è_simpatico', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_carino', 'il Maggiolino'), struct('è_carino1', 'il Maggiolino'), struct('è_carino11', 'il Maggiolino'), struct('è_carino21', 'il Maggiolino'), struct('è_simpatico11', 'il Maggiolino'), struct('è_simpatico21', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
+    "struct('le:answer', 'caso aperto', 'il Maggiolino', [never(struct('è_simpatico', 'il Maggiolino')), struct('è_bello', 'il Maggiolino'), struct('è_carino', 'il Maggiolino'), struct('è_carino1', 'il Maggiolino'), struct('è_carino11', 'il Maggiolino'), struct('è_carino21', 'il Maggiolino'), struct('è_verde', 'il Maggiolino')])"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

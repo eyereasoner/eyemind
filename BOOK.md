@@ -2420,8 +2420,9 @@ eyemind works as we would with a pencil. To show that the inspection is certain,
 suppose that it is not needed, follow every statement that leaves only one
 possibility, and split into two cases when none does. If all of them fail,
 the supposition was wrong. A case that survives is the open one. Only
-statements connected to the question take part, so 256 cars are 256 small
-puzzles and not one large one.
+statements that can contradict the supposition, or something that follows
+from it, take part, so 256 cars are 256 small puzzles and not one large one.
+The case that is shown leaves out what has no bearing on the question.
 
 We can count that in the saved proofs of a [fleet of 64 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent).
 
@@ -3418,6 +3419,12 @@ are also a guest. If it requires both, that second question decides
 everything, and until it is answered the request stays undetermined. One
 condition that is certainly not met settles the matter at once, however
 much else is unknown.
+
+Sometimes we know a little more: the purpose is one of two. Rules in
+Notation3 can then [reason by cases](#81-either-way) about an ODRL policy. If the
+policy treats both purposes alike, the request is decided without knowing
+which it is. Otherwise the open cases show what to ask the applicant.
+[An unclear purpose](https://eyereasoner.github.io/eyemind/examples/deck/unclear-purpose-n3)
 
 *Not applicable* is different again. All is known, and the policies
 simply have nothing to say about this request. Whether that amounts to a
