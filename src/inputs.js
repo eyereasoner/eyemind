@@ -442,10 +442,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   if (odrl) {
     // One snapshot of policies, requests and SOTW: the union of the RDF
     // inputs, and with --stream-messages each message joins the others in
-    // turn. A single input, and standard input, are Turtle whatever their name.
+    // turn. Standard input is Turtle.
     if (!inputs.length) throw new EyemindError('--odrl takes a Turtle snapshot containing policies, requests and SOTW');
-    inputs.forEach(([, name], k) => { if (!rdfFormat(name) && !messageInputs?.has(name) && (inputs.length === 1 || name === '<stdin>')) kinds[k] = 'rdf'; });
-    if (kinds.some((kind) => kind !== 'rdf')) throw new EyemindError('--odrl takes RDF snapshots containing policies, requests and SOTW, not rules or queries');
+    inputs.forEach(([, name], k) => { if (name === '<stdin>') kinds[k] = 'rdf'; });
+    const other = kinds.findIndex((kind) => kind !== 'rdf');
+    if (other >= 0) throw new EyemindError(`--odrl takes RDF snapshots containing policies, requests and SOTW, not rules or queries such as ${inputs[other][1]}`);
     // TriG, the default, reads Turtle too.
     const snapshot = graphs(false, '--odrl reads an RDF Message Log one message at a time, with --stream-messages');
     return optional.odrl.compileOdrl(snapshot, { source: inputs.map(([, name]) => name).join(', ') });

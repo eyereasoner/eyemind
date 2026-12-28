@@ -204,6 +204,12 @@ export const tests = {
     assert.equal(cli(['--odrl'], INPUT).code, 0);
     assert.match(cli(['--odrl', '--stream-messages', 'examples/handicap-card.ttl']).stderr, /needs an RDF Message Log/);
     assert.match(cli(['--odrl', 'examples/handicap-card.ttl', 'test/programs/socrates.jsonld']).stderr, /not rules or queries/);
+    // A file of rules is named as such, also when it is the only input.
+    for (const file of ['examples/beetle-n3.n3', 'examples/socrates-srl.srl', 'test/programs/socrates.jsonld']) {
+      const refused = cli(['--odrl', file]);
+      assert.equal(refused.code, 1);
+      assert.ok(refused.stderr.includes(`not rules or queries such as ${file}`), refused.stderr);
+    }
     assert.match(cli(['--odrl'], '@prefix : <http://e/>. :s :p :o.').stderr, /eval:Evaluation/);
   },
 
