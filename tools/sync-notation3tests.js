@@ -12,15 +12,23 @@ import { documentIris } from '../src/n3-documents.js';
 import { parseN3 } from '../src/n3-parser.js';
 import { cachePaths, writeInventory } from './test-cache.js';
 
-const upstream = 'https://codeberg.org/phochste/notation3tests';
+export const NOTATION3_SOURCE = 'https://codeberg.org/phochste/notation3tests';
+const upstream = NOTATION3_SOURCE;
 const mirror = cachePaths().notation3tests;
 
-export async function syncNotation3Tests({ checkout = null, destination = mirror, log = console.log, fetchDocument = fetch } = {}) {
+// Move a shallow clone to another revision of its source.
+export function checkoutRevision(path, revision) {
+  execFileSync('git', ['-C', path, 'fetch', '-q', '--depth', '1', 'origin', revision], { stdio: 'pipe' });
+  execFileSync('git', ['-C', path, 'checkout', '-q', '--detach', revision], { stdio: 'pipe' });
+}
+
+export async function syncNotation3Tests({ checkout = null, at = undefined, destination = mirror, log = console.log, fetchDocument = fetch } = {}) {
   const temporary = mkdtempSync(join(tmpdir(), 'eyemind-notation3-sync-'));
   try {
     const local = checkout !== null;
     checkout = local ? resolve(checkout) : join(temporary, 'upstream');
     if (!local) execFileSync('git', ['clone', '--depth', '1', `${upstream}.git`, checkout], { stdio: 'inherit' });
+    if (!local && at) checkoutRevision(checkout, at);
     const revision = execFileSync('git', ['-C', checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     const iris = new Set();
     let cases = 0;

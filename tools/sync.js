@@ -18,7 +18,7 @@ import { srltestsCases, SRLTESTS_BASE, SRLTESTS_MANIFEST, SRLTESTS_PATH, SRLTEST
 import { canonCases, CANON_PATH, CANON_SOURCE } from '../test/rdf-canon.js';
 import { yamlLdCases, YAMLLD_MANIFEST, YAMLLD_PATH, YAMLLD_SOURCE } from '../test/yaml-ld.js';
 import { syncBenchmarks } from './sync-bench.js';
-import { syncNotation3Tests } from './sync-notation3tests.js';
+import { checkoutRevision, NOTATION3_SOURCE, syncNotation3Tests } from './sync-notation3tests.js';
 import { cacheFiles, cachePaths, readCachedSuites, recordUpstream, writeInventory } from './test-cache.js';
 import { readZip } from './zip.js';
 import { QUDT_SOURCE, QUDT_UNITS, writeQudtCatalog } from './qudt-catalog.js';
@@ -63,14 +63,27 @@ Requires Git, npm and network access. Optional local Git checkouts:
   -h, --help              Print this help
 `;
 
-export function checkout(source, supplied, target, paths) {
+// A checkout of the newest revision of a source, or of a given one.
+export function checkout(source, supplied, target, paths, at = undefined) {
   if (supplied) return resolve(supplied);
   execFileSync('git', ['clone', '--depth', '1', '--filter=blob:none', '--sparse', `${source}.git`, target], { stdio: 'pipe' });
   // Cone mode includes ancestor files such as the root README and license,
   // independently of a caller's global sparse-checkout configuration.
   execFileSync('git', ['-C', target, 'sparse-checkout', 'init', '--cone'], { stdio: 'inherit' });
   execFileSync('git', ['-C', target, 'sparse-checkout', 'set', ...paths], { stdio: 'inherit' });
+  if (at) checkoutRevision(target, at);
   return target;
+}
+
+// The revision that test/upstream.json records for each source.
+export function recordedRevisions(root = ROOT) {
+  const path = join(root, 'test/upstream.json');
+  if (!existsSync(path)) return {};
+  const revisions = {};
+  for (const suite of Object.values(JSON.parse(readFileSync(path, 'utf8')))) {
+    for (const { source, revision } of [suite, suite.framing].filter(Boolean)) revisions[source] ??= revision;
+  }
+  return revisions;
 }
 
 function revision(path) {
@@ -188,8 +201,8 @@ function publish(items, temporary) {
 
 // The SPARQL RL tests of srltests, without the W3C suite its root manifest
 // also includes.
-export function syncSrltests({ checkout: supplied = null, destination, temporary }) {
-  const source = checkout(SRLTESTS_SOURCE, supplied, join(temporary, 'srltests-upstream'), [SRLTESTS_PATH]);
+export function syncSrltests({ checkout: supplied = null, destination, temporary, at = undefined }) {
+  const source = checkout(SRLTESTS_SOURCE, supplied, join(temporary, 'srltests-upstream'), [SRLTESTS_PATH], at);
   for (const path of [SRLTESTS_PATH, SRLTESTS_MANIFEST]) copy(join(source, path), join(destination, path));
   licenses(source, destination);
   copy(join(source, 'README.md'), join(destination, 'UPSTREAM.md'));
@@ -200,7 +213,9 @@ export function syncSrltests({ checkout: supplied = null, destination, temporary
   return info;
 }
 
-export async function syncTestSuites({ root = ROOT, checkouts = {}, log = console.log } = {}) {
+// The suites at the newest revision of each source, or at the one that
+// `revisions` gives for it.
+export async function syncTestSuites({ root = ROOT, checkouts = {}, revisions = {}, log = console.log } = {}) {
   // Staging beside the cache lets publication use filesystem renames.
   mkdirSync(join(root, 'test'), { recursive: true });
   mkdirSync(join(root, '.cache'), { recursive: true });
@@ -208,13 +223,13 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
   try {
     const n3 = join(temporary, 'notation3tests');
     log('Syncing notation3tests...');
-    const notation3 = await syncNotation3Tests({ checkout: checkouts.notation3tests ?? null, destination: n3, log });
+    const notation3 = await syncNotation3Tests({ checkout: checkouts.notation3tests ?? null, destination: n3, log, at: revisions[NOTATION3_SOURCE] });
 
     log('Syncing W3C RDF...');
     const rdf = join(temporary, 'rdf-tests');
     const paths = [...new Set(RDF_MANIFESTS.map((iri) => dirname(iri.slice(W3C_BASE.length))))];
     const sparqlPaths = SPARQL_TEST_MANIFESTS.map((iri) => dirname(iri.slice(W3C_BASE.length)));
-    const rdfCheckout = checkout(RDF_SOURCE, checkouts['w3c-rdf'], join(temporary, 'rdf-upstream'), [...paths, ...sparqlPaths]);
+    const rdfCheckout = checkout(RDF_SOURCE, checkouts['w3c-rdf'], join(temporary, 'rdf-upstream'), [...paths, ...sparqlPaths], revisions[RDF_SOURCE]);
     // Old packaged archives and implementation reports are not test inputs.
     const omitted = new Set(['reports', 'TESTS.tar.gz', 'TESTS.zip']);
     for (const path of paths) copy(join(rdfCheckout, path), join(rdf, path), (file) => !omitted.has(basename(file)));
@@ -238,7 +253,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
 
     log('Syncing W3C SPARQL 1.2 RL...');
     const srl = join(temporary, 'sparql-rl');
-    const srlCheckout = checkout(SRL_SOURCE, checkouts['w3c-sparql-rl'] ?? checkouts['w3c-shacl'], join(temporary, 'srl-upstream'), [SHACL_PATH, SRL_TRANSLATIONS]);
+    const srlCheckout = checkout(SRL_SOURCE, checkouts['w3c-sparql-rl'] ?? checkouts['w3c-shacl'], join(temporary, 'srl-upstream'), [SHACL_PATH, SRL_TRANSLATIONS], revisions[SRL_SOURCE]);
     copy(join(srlCheckout, SRL_PATH), srl);
     if (existsSync(join(srlCheckout, SRL_TRANSLATIONS))) copy(join(srlCheckout, SRL_TRANSLATIONS), join(srl, 'translations'));
     licenses(srlCheckout, srl);
@@ -263,7 +278,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // extracted from it, each path checked to stay inside the mirror.
     log('Syncing MobiBench OWL 2 RL...');
     const mobibench = join(temporary, 'mobibench');
-    const mobibenchCheckout = checkout(MOBIBENCH_SOURCE, checkouts.mobibench, join(temporary, 'mobibench-upstream'), [dirname(MOBIBENCH_ARCHIVE)]);
+    const mobibenchCheckout = checkout(MOBIBENCH_SOURCE, checkouts.mobibench, join(temporary, 'mobibench-upstream'), [dirname(MOBIBENCH_ARCHIVE)], revisions[MOBIBENCH_SOURCE]);
     for (const { name, data } of readZip(readFileSync(join(mobibenchCheckout, MOBIBENCH_ARCHIVE)))) {
       if (!name.startsWith(`${MOBIBENCH_SUBSUITE}/`)) continue;
       const path = resolve(mobibench, name);
@@ -282,7 +297,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The Logical English 2 examples that state their expected answers.
     log('Syncing Logical English 2 examples...');
     const le = join(temporary, 'logical-english');
-    const leCheckout = checkout(LE_SOURCE, checkouts['logical-english'], join(temporary, 'le-upstream'), [LE_PATH]);
+    const leCheckout = checkout(LE_SOURCE, checkouts['logical-english'], join(temporary, 'le-upstream'), [LE_PATH], revisions[LE_SOURCE]);
     copy(join(leCheckout, LE_PATH), join(le, LE_PATH));
     licenses(leCheckout, le);
     if (existsSync(join(leCheckout, 'NOTICE'))) copy(join(leCheckout, 'NOTICE'), join(le, 'NOTICE'));
@@ -304,7 +319,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The RDF Messages test documents, one per serialization suite.
     log('Syncing RDF Messages tests...');
     const rdfm = join(temporary, 'rdf-messages');
-    const rdfmCheckout = checkout(RDFM_SOURCE, checkouts['rdf-messages'], join(temporary, 'rdfm-upstream'), ['spec/serializations']);
+    const rdfmCheckout = checkout(RDFM_SOURCE, checkouts['rdf-messages'], join(temporary, 'rdfm-upstream'), ['spec/serializations'], revisions[RDFM_SOURCE]);
     for (const path of RDFM_PATHS) copy(join(rdfmCheckout, path), join(rdfm, path));
     licenses(rdfmCheckout, rdfm);
     copy(join(rdfmCheckout, 'README.md'), join(rdfm, 'UPSTREAM.md'));
@@ -315,11 +330,11 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The JSON-LD API tests, and the framing tests in framing/.
     log('Syncing W3C JSON-LD...');
     const jsonld = join(temporary, 'json-ld');
-    const jsonldCheckout = checkout(JSONLD_SOURCE, checkouts['w3c-json-ld'], join(temporary, 'jsonld-upstream'), JSONLD_PATHS);
+    const jsonldCheckout = checkout(JSONLD_SOURCE, checkouts['w3c-json-ld'], join(temporary, 'jsonld-upstream'), JSONLD_PATHS, revisions[JSONLD_SOURCE]);
     for (const path of [...JSONLD_PATHS, ...JSONLD_MANIFESTS]) copy(join(jsonldCheckout, path), join(jsonld, path));
     licenses(jsonldCheckout, jsonld);
     copy(join(jsonldCheckout, 'README.md'), join(jsonld, 'UPSTREAM.md'));
-    const framingCheckout = checkout(FRAMING_SOURCE, checkouts['w3c-json-ld-framing'], join(temporary, 'framing-upstream'), FRAMING_PATHS);
+    const framingCheckout = checkout(FRAMING_SOURCE, checkouts['w3c-json-ld-framing'], join(temporary, 'framing-upstream'), FRAMING_PATHS, revisions[FRAMING_SOURCE]);
     for (const path of [...FRAMING_PATHS, FRAMING_MANIFEST]) copy(join(framingCheckout, path), join(jsonld, 'framing', path));
     licenses(framingCheckout, join(jsonld, 'framing'));
     const jsonldTests = jsonLdCases({ mirror: jsonld });
@@ -333,7 +348,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The Jelly-RDF conformance tests, without the scripts that generate them.
     log('Syncing Jelly-RDF...');
     const jelly = join(temporary, 'jelly');
-    const jellyCheckout = checkout(JELLY_SOURCE, checkouts.jelly, join(temporary, 'jelly-upstream'), [JELLY_PATH]);
+    const jellyCheckout = checkout(JELLY_SOURCE, checkouts.jelly, join(temporary, 'jelly-upstream'), [JELLY_PATH], revisions[JELLY_SOURCE]);
     copy(join(jellyCheckout, JELLY_PATH), join(jelly, JELLY_PATH), (file) => basename(file) !== 'generator' && !file.endsWith('.py'));
     licenses(jellyCheckout, jelly);
     copy(join(jellyCheckout, 'README.md'), join(jelly, 'UPSTREAM.md'));
@@ -346,12 +361,12 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
 
     log('Syncing srltests...');
     const srltests = join(temporary, 'srltests');
-    const srltestsInfo = syncSrltests({ checkout: checkouts.srltests, destination: srltests, temporary });
+    const srltestsInfo = syncSrltests({ checkout: checkouts.srltests, destination: srltests, temporary, at: revisions[SRLTESTS_SOURCE] });
 
     // The SPARQL CDTs tests, in the manifest vocabulary of the SPARQL tests.
     log('Syncing SPARQL CDTs...');
     const cdts = join(temporary, 'sparql-cdts');
-    const cdtsCheckout = checkout(CDTS_SOURCE, checkouts['sparql-cdts'], join(temporary, 'cdts-upstream'), [CDTS_PATH]);
+    const cdtsCheckout = checkout(CDTS_SOURCE, checkouts['sparql-cdts'], join(temporary, 'cdts-upstream'), [CDTS_PATH], revisions[CDTS_SOURCE]);
     copy(join(cdtsCheckout, CDTS_PATH), join(cdts, CDTS_PATH));
     licenses(cdtsCheckout, cdts);
     copy(join(cdtsCheckout, 'README.md'), join(cdts, 'UPSTREAM.md'));
@@ -363,7 +378,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The RDF Dataset Canonicalization tests, without the specification.
     log('Syncing W3C RDF Dataset Canonicalization...');
     const canon = join(temporary, 'rdf-canon');
-    const canonCheckout = checkout(CANON_SOURCE, checkouts['w3c-rdf-canon'], join(temporary, 'canon-upstream'), [CANON_PATH]);
+    const canonCheckout = checkout(CANON_SOURCE, checkouts['w3c-rdf-canon'], join(temporary, 'canon-upstream'), [CANON_PATH], revisions[CANON_SOURCE]);
     copy(join(canonCheckout, CANON_PATH), join(canon, CANON_PATH));
     licenses(canonCheckout, canon);
     copy(join(canonCheckout, 'README.md'), join(canon, 'UPSTREAM.md'));
@@ -378,7 +393,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     // The YAML-LD tests, without the script that indexes them.
     log('Syncing W3C YAML-LD...');
     const yamlld = join(temporary, 'yaml-ld');
-    const yamlldCheckout = checkout(YAMLLD_SOURCE, checkouts['w3c-yaml-ld'], join(temporary, 'yaml-ld-upstream'), [YAMLLD_PATH]);
+    const yamlldCheckout = checkout(YAMLLD_SOURCE, checkouts['w3c-yaml-ld'], join(temporary, 'yaml-ld-upstream'), [YAMLLD_PATH], revisions[YAMLLD_SOURCE]);
     copy(join(yamlldCheckout, YAMLLD_PATH), join(yamlld, YAMLLD_PATH), (file) => !file.endsWith('.js'));
     licenses(yamlldCheckout, yamlld);
     copy(join(yamlldCheckout, 'README.md'), join(yamlld, 'UPSTREAM.md'));
@@ -483,6 +498,8 @@ export function syncQudtCatalog({ root = ROOT, checkout: supplied = null, log = 
   }
 }
 
+// A cache is rebuilt at the recorded revisions, so that a mistake made
+// upstream since then does not stop the tests; `npm run sync` moves on.
 export async function ensureTestCache({ root = ROOT, log = console.log, ...options } = {}) {
   const info = readCachedSuites(root);
   if (info && SPARQL_TEST_MANIFESTS.every((manifest) => info.sparql.manifests?.includes(manifest)) &&
@@ -491,7 +508,7 @@ export async function ensureTestCache({ root = ROOT, log = console.log, ...optio
     return info;
   }
   log('Preparing missing or incomplete upstream test cache...');
-  return syncTestSuites({ root, log, ...options });
+  return syncTestSuites({ root, log, revisions: recordedRevisions(root), ...options });
 }
 
 export async function main(argv) {

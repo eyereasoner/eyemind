@@ -40,8 +40,8 @@ playground-only run skips cache preparation.
 ## Refreshing the cache
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all fourteen suites before importing
-the tests. This first run needs Git and network access. File inventories let
+missing or incomplete, the runner downloads all fourteen suites, at the
+revisions recorded in [upstream.json](upstream.json), before importing the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
 `npm run sync` explicitly refreshes the suites from their current upstream
@@ -71,9 +71,9 @@ so a negative test's outcome does not depend on local DNS search domains.
 
 Each cached suite keeps its upstream license, documentation and
 `upstream.json`. The tracked [upstream.json](upstream.json) records the
-revisions and case counts of the suites used locally. An empty
-cache downloads current upstream versions. The recorded revisions describe
-the last run and do not pin future downloads. After syncing, review the
+revisions and case counts of the suites used locally. An empty cache
+downloads those revisions, on GitHub Actions too. Only `npm run sync` moves
+to the current upstream versions. After syncing, review the
 changes and run `npm test` to refresh the [W3C EARL reports](../reports/README.md).
 
 ## Local checkouts

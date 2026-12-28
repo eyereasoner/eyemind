@@ -324,7 +324,7 @@ instead.
   `srltests-eyemind.js` lets srltests' own tester run the static W3C cases
   through `bin/eyemind.js` in a srltests checkout. `zip.js` reads the
   MobiBench archive; `test-cache.js` checks the cache inventory. `submit-reports.js` opens a
-  pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it when incomplete;
+  pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it at the recorded revisions when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
 - `README.md` (a quick start and links to the playground, examples,

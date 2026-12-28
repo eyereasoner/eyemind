@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { checkout, ensureTestCache, syncQudtCatalog, syncTestSuites } from '../tools/sync.js';
+import { checkout, ensureTestCache, recordedRevisions, syncQudtCatalog, syncTestSuites } from '../tools/sync.js';
 import { QUDT_UNITS } from '../tools/qudt-catalog.js';
 import { readCachedSuites } from '../tools/test-cache.js';
 import { syncNotation3Tests } from '../tools/sync-notation3tests.js';
@@ -383,6 +383,28 @@ export const tests = {
       assert.equal(text(join(target, 'LICENSE.md')), 'RDF license\n');
       assert.ok(existsSync(join(target, 'rdf/rdf11/rdf-turtle/manifest.ttl')));
       assert.ok(!existsSync(join(target, 'rdf/rdf12/rdf-turtle')));
+    } finally { rmSync(f.temporary, { recursive: true, force: true }); }
+  },
+
+  'a missing cache is rebuilt at the recorded revisions, not at the newest ones'() {
+    const f = fixture();
+    try {
+      const path = `${f.checkouts['w3c-rdf']}.git`, source = pathToFileURL(f.checkouts['w3c-rdf']).href;
+      renameSync(f.checkouts['w3c-rdf'], path);
+      const recorded = git(path, 'rev-parse', 'HEAD');
+      put(join(path, 'README.md'), 'a newer readme\n');
+      git(path, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qam', 'Change upstream');
+      put(join(f.root, 'test/upstream.json'), JSON.stringify({ rdf: { source, revision: recorded, framing: { source: 'urn:framing', revision: 'f' } } }));
+      const revisions = recordedRevisions(f.root);
+      assert.deepEqual(revisions, { [source]: recorded, 'urn:framing': 'f' });
+      const old = join(f.temporary, 'recorded'), newest = join(f.temporary, 'newest');
+      checkout(source, null, old, ['rdf/rdf11/rdf-turtle'], revisions[source]);
+      checkout(source, null, newest, ['rdf/rdf11/rdf-turtle']);
+      assert.equal(git(old, 'rev-parse', 'HEAD'), recorded);
+      assert.equal(text(join(old, 'README.md')), 'upstream RDF readme\n');
+      assert.ok(existsSync(join(old, 'rdf/rdf11/rdf-turtle/manifest.ttl')));
+      assert.ok(!existsSync(join(old, 'rdf/rdf12/rdf-turtle')));
+      assert.equal(text(join(newest, 'README.md')), 'a newer readme\n');
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 

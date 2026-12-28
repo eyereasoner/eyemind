@@ -4481,17 +4481,20 @@ review the differences.
 catalog and the benchmark inputs, and records their revisions in
 `test/upstream.json`. GitHub Actions keeps the `.cache/` suites between
 runs, keyed on that file, so CI fetches them again only after a sync has
-changed it. Only a full run writes `REPORT.md`. A full run or a run that
-names `w3c` refreshes the W3C EARL reports. The SPARQL RL runner checks
-syntax, well-formedness and stratification at the stage named by each test.
-It runs evaluation through the command-line entry point and compares RDF
-graphs up to blank-node renaming. CI runs `npm test` on the latest stable
-Node.js release and the one before it. With `EYEMIND_CLI_ALL=1` on the
-latest release, every command-line case runs in a separate process. The
-Logic Script specification suite uses the library's JavaScript program
-reader. `npm run bench` runs the RDF reasoning and Jelly codec benchmarks.
-[Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·
-[Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
+changed it, at the revisions it records. Only a full run writes
+`REPORT.md`. A full run or a run that names `w3c` refreshes the W3C EARL
+reports. The SPARQL RL runner checks syntax, well-formedness and
+stratification at the stage named by each test. It runs evaluation
+through the command-line entry point and compares RDF graphs up to
+blank-node renaming. CI runs `npm test` on the latest stable Node.js
+release and the one before it. With `EYEMIND_CLI_ALL=1` on the latest
+release, every command-line case runs in a separate process. The Logic
+Script specification suite uses the library's JavaScript program reader.
+`npm run bench` runs the RDF reasoning and Jelly codec benchmarks.
+[Upstream test
+inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md)
+· [Test
+report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
 [Benchmarks](https://github.com/eyereasoner/eyemind/blob/main/bench/README.md)
 
 Each language's conformance suite accepts `--command`, so it can test
