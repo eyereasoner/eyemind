@@ -1,0 +1,24 @@
+# An explicit exclusion eliminates blue and then pretty, leaving green and
+# nice.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# This car is never beautiful. Which other properties does that rule out, and
+# which does it establish?
+:beetle a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Green } => { { ?car a :Nice } log:or { ?car a :Pretty } } .
+
+# Two properties would make the car beautiful, and it is not.
+{ ?car a :Blue } => { ?car a :Beautiful } .
+{ ?car a :Pretty } => { ?car a :Beautiful } .
+{ :beetle a :Beautiful } log:never true .
+
+# What holds in every case is concluded.
+{ { ?car a :Green } log:certain true } log:query { ?car a :Green } .
+{ { ?car a :Nice } log:certain true } log:query { ?car a :Nice } .
+{ { { ?car a :Blue } log:never true } log:certain true } log:query { { ?car a :Blue } log:never true } .
+{ { { ?car a :Pretty } log:never true } log:certain true } log:query { { ?car a :Pretty } log:never true } .

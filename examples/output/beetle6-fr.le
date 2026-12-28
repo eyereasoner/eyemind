@@ -1,6 +1,8 @@
 % requête sympathique
-la Coccinelle est sympathique.
+il est certain que la Coccinelle est sympathique.
 
-% requête propriété
-la Coccinelle possède la propriété verte.
-la Coccinelle possède la propriété sympathique.
+% requête verte
+il est certain que la Coccinelle est verte.
+
+% requête jamais jolie
+il est certain qu’il n’est jamais vrai que la Coccinelle est jolie.

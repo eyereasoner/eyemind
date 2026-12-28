@@ -1,20 +1,23 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/family#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 9,
   "steps": 15,
   "answers": [
-    "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
-    "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-    "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-    "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-    "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-    "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-    "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
-    "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))",
-    "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+    "inf(:ann, :ancestorOf, :bob)",
+    "inf(:bob, :ancestorOf, :cid)",
+    "inf(:cid, :ancestorOf, :dee)",
+    "inf(:ann, :ancestorOf, :cid)",
+    "inf(:bob, :ancestorOf, :dee)",
+    "inf(:ann, :parentOf, :bob)",
+    "inf(:bob, :parentOf, :cid)",
+    "inf(:cid, :parentOf, :dee)",
+    "inf(:ann, :ancestorOf, :dee)"
   ],
   "halted": false,
   "failures": []

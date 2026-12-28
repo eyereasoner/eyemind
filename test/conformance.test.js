@@ -7,6 +7,7 @@ import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManife
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
 import { HERE as DL_HERE, loadCases as loadDlCases, readManifest as readDlManifest } from '../dl-conformance/run.js';
 import { HERE as MD_HERE, loadCases as loadMdCases, readManifest as readMdManifest } from '../md-conformance/run.js';
+import { HERE as N3_HERE, loadCases as loadN3Cases, readManifest as readN3Manifest } from '../n3-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
@@ -15,6 +16,7 @@ const suites = [
   [PL_HERE, readPlManifest, loadPlCases],
   [DL_HERE, readDlManifest, loadDlCases],
   [MD_HERE, readMdManifest, loadMdCases],
+  [N3_HERE, readN3Manifest, loadN3Cases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -74,6 +76,12 @@ export const tests = {
     const cases = loadMdCases();
     assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 6).map((id) => `MD-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.md')), item.name);
+  },
+
+  'the Notation3 suite covers each behavioral section with .n3 programs'() {
+    const cases = loadN3Cases();
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('N3-SPEC.md', 2, 9).map((id) => `N3-SPEC.${id}`).sort());
+    for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.n3')), item.name);
   },
 
   'every documented arithmetic function has a successful evaluation case'() {

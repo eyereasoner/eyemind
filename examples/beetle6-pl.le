@@ -1,51 +1,44 @@
-% Cecha zielony oznacza sympatyczny lub ładny. Niebieski i ładny implikują piękny, a samochód nie może mieć tej cechy.
-% Werdykt checked potwierdza odrzucenie najpierw niebieskiego, a następnie ładnego. Pozostają zielony i sympatyczny.
+% Tutaj samochód nigdy nie jest piękny. To wyklucza najpierw niebieski, a potem
+% ładny, więc Garbus musi być zielony i sympatyczny.
 % Gerhard Gentzen (1935)
 
 językiem docelowym jest: prolog.
 
 szablony są:
     *pewien przedmiot* jest samochodem.
-    *pewien przedmiot* ma cechę *pewna cecha*.
-    *pewien przedmiot* ma cechę *pewna cecha* lub *pewna cecha*.
-    *pewna cecha* implikuje *pewna cecha*.
-    *pewna cecha* implikuje *pewna cecha* lub *pewna cecha*.
-    *pewien przedmiot* wyklucza cechę *pewna cecha*.
+    *pewien przedmiot* jest zielony.
+    *pewien przedmiot* jest niebieski.
     *pewien przedmiot* jest sympatyczny.
+    *pewien przedmiot* jest ładny.
+    *pewien przedmiot* jest piękny.
 
 baza wiedzy zawiera:
-    Garbus jest samochodem.
-    zielony implikuje sympatyczny lub ładny.
-    ładny implikuje piękny.
-    niebieski implikuje piękny.
+Garbus jest samochodem.
 
-    pewien przedmiot X ma cechę zielony lub niebieski
-        jeżeli X jest samochodem.
+% Zachodzi jedno z dwojga i nikt nie mówi które.
+pewien przedmiot X jest zielony lub X jest niebieski
+    jeżeli X jest samochodem.
 
-    pewien przedmiot X wyklucza cechę piękny
-        jeżeli X jest samochodem.
+pewien przedmiot X jest sympatyczny lub X jest ładny
+    jeżeli X jest zielony.
 
-    pewien przedmiot X wyklucza cechę pewna cecha Y
-        jeżeli Y implikuje pewna cecha Z
-        i X wyklucza cechę Z.
+% Dwie cechy czynią samochód pięknym, a żaden samochód nie jest piękny.
+pewien przedmiot X jest piękny
+    jeżeli X jest niebieski.
 
-    pewien przedmiot X ma cechę pewna cecha Y
-        jeżeli X ma cechę Y lub pewna cecha Z
-        i X wyklucza cechę Z.
+pewien przedmiot X jest piękny
+    jeżeli X jest ładny.
 
-    pewien przedmiot X ma cechę pewna cecha Y
-        jeżeli X ma cechę pewna cecha Z lub Y
-        i X wyklucza cechę Z.
+nigdy nie jest prawdą że pewien przedmiot X jest piękny
+    jeżeli X jest samochodem.
 
-    pewien przedmiot X ma cechę pewna cecha Y lub pewna cecha Z
-        jeżeli X ma cechę pewna cecha W
-        i W implikuje Y lub Z.
-
-    pewien przedmiot X jest sympatyczny
-        jeżeli X ma cechę sympatyczny.
-
+% To, co zachodzi w każdym przypadku, jest pewne, a otwarty przypadek pokazuje
+% samochód bez cechy, o którą pytamy.
 zapytanie sympatyczny jest:
-    Garbus jest sympatyczny.
+    jest pewne że który przedmiot jest sympatyczny.
 
-zapytanie cechę jest:
-    Garbus ma cechę jaką cechę.
+zapytanie zielony jest:
+    jest pewne że który przedmiot jest zielony.
+
+zapytanie nigdy ładny jest:
+    jest pewne że nigdy nie jest prawdą że który przedmiot jest ładny.

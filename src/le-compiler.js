@@ -2,6 +2,7 @@
 // their phrases, and the compiler of terms, formulas, conditions and
 // aggregates against the templates of a document.
 import { ROUNDING_MODES, isArithmeticFunction, takes } from './arith.js';
+import { CASE_WORDS } from './le-cases.js';
 import { iriOf } from './le-data.js';
 import { decimalText } from './le-decimal.js';
 import { substitute, varsOf } from './le-goals.js';
@@ -193,6 +194,14 @@ export class Scope {
 
 // ---------------------------------------------------------------- Compiler
 
+// The words about cases, unless a template of the document has them itself:
+// found once per document, for the compilers of all its clauses.
+const caseWords = new WeakMap();
+function wordsFor(templates, words) {
+  const said = (form) => templates.some(({ parts }) => parts.some((_, k) => form.every((word, i) => parts[k + i]?.word === word)));
+  return Object.fromEntries(Object.keys(CASE_WORDS.en).map((key) => [key, words[key].filter((form) => key === 'asIn' || !said(form))]));
+}
+
 export class Compiler {
   constructor(file, templates, dutch, locale = null) {
     this.file = file;
@@ -216,6 +225,11 @@ export class Compiler {
     this.questions = locale?.questions ?? (dutch ? ['welk', 'welke', 'wat', 'wie', 'wanneer', 'waar'] : ['which', 'what', 'who', 'when', 'where']);
     this.stopInVariable = locale ? [...locale.words.that.flat(), ...locale.words.if.flat()] : dutch ? ['dat', 'als'] : ['that', 'if'];
     this.booleanWords = locale ? [locale.phrases.boolFalse[0], locale.phrases.boolTrue[0]] : BOOLEAN_WORDS[dutch ? 'nl' : 'le'];
+    if (!caseWords.has(templates)) caseWords.set(templates, wordsFor(templates, locale?.words ?? CASE_WORDS[this.language]));
+    this.caseWords = caseWords.get(templates);
+    // Whether a sentence reasons by cases, and the variables that name a case.
+    this.cases = false;
+    this.caseVariables = new Set();
     this.helpers = new Set();
   }
 
@@ -791,7 +805,7 @@ export class Compiler {
     if (this.locale?.code === 'de') {
       const level = depths(tokens);
       tokens = tokens.filter((t, i) => t.text !== ',' || level[i] !== 0 ||
-        !(this.connective(tokens[i + 1] ?? {}) || isWord(tokens[i + 1] ?? {}, 'dass', 'gilt') ||
+        !(this.connective(tokens[i + 1] ?? {}) || isWord(tokens[i + 1] ?? {}, 'dass', 'ob', 'gilt') ||
           startsWith(tokens, ['in', 'denen'], i + 1)));
     }
     const entries = this.entries(tokens, scope);
@@ -820,8 +834,12 @@ export class Compiler {
       };
       let construct = null, next = i;
       const negation = wordsAt(tokens, this.negations, i)?.length ?? 0;
+      const aboutCases = this.aboutCases(tokens, i);
       const universal = wordsAt(tokens, this.universals, i);
-      if (negation) {
+      if (aboutCases) {
+        next = end(i + aboutCases.length);
+        construct = this[aboutCases.key](tokens.slice(i + aboutCases.length, next), scope, t.line);
+      } else if (negation) {
         next = end(i + negation);
         const inner = tokens.slice(i + negation, next);
         if (!inner.length) this.error(`"${this.negations[0].join(' ')}" needs a condition`, t.line);
@@ -866,7 +884,7 @@ export class Compiler {
         // A construct inside the segment, after a connective, ends it there.
         let cut = k;
         for (let m = i + 1; m < k; m++) {
-          if (this.connective(tokens[m - 1]) && (wordsAt(tokens, this.negations, m) ||
+          if (this.connective(tokens[m - 1]) && (wordsAt(tokens, this.negations, m) || this.aboutCases(tokens, m) ||
               wordsAt(tokens, this.universals, m) || this.aggregateAt(tokens, m))) { cut = m - 1; break; }
         }
         const listed = this.valueList(tokens.slice(i, cut), scope);
@@ -914,6 +932,119 @@ export class Compiler {
     }
     if (!entries.length) this.error('a condition is missing', tokens[0]?.line ?? 0);
     return entries;
+  }
+
+  // ---------------------------------------------------------------- Cases
+
+  // The words at i that speak of cases, as the method that reads them.
+  aboutCases(tokens, i) {
+    for (const key of ['never', 'certain', 'openWhether']) {
+      const words = wordsAt(tokens, this.caseWords[key], i);
+      if (words) return { key, length: words.length };
+    }
+    return null;
+  }
+
+  // One sentence of a template as a goal: what a case can decide.
+  sentenceGoal(tokens, scope, words, line) {
+    const said = words.join(' ');
+    if (!tokens.length) this.error(`"${said}" needs a sentence`, line);
+    const pieces = this.split(tokens, scope);
+    if (!pieces) this.error(`no template matches "${phrase(tokens)}"`, line);
+    if (pieces.length > 1) this.error(`"${said}" takes one sentence; write it again before each sentence`, line);
+    const [goal, ...rest] = pieces[0].goals;
+    if (rest.length || !this.isSentence(goal)) this.error(`"${said}" needs a sentence of a template, not "${phrase(tokens)}"`, line);
+    this.cases = true;
+    return goal;
+  }
+
+  isSentence(goal) {
+    if (goal instanceof Struct && goal.name === 'never') return this.isSentence(goal.args[0]);
+    const name = goal instanceof Struct ? goal.name : goal, arity = (goal.args?.length ?? 0) - (this.scenario === null ? 0 : 1);
+    return name === 'is_a' || this.templates.some((t) => t.name === name && t.arity === arity);
+  }
+
+  // "it is never the case that S": S is false, which a rule or fact says.
+  never(tokens, scope, line) { return [st('never', this.sentenceGoal(tokens, scope, this.caseWords.never[0], line))]; }
+
+  // "it is certain that S": S holds in every case. Of several sentences,
+  // each is certain.
+  certain(tokens, scope, line) {
+    const words = this.caseWords.certain[0].join(' ');
+    if (!tokens.length) this.error(`"${words}" needs a sentence`, line);
+    const goals = this.body(tokens, scope);
+    if (!goals.every((goal) => this.isSentence(goal))) {
+      this.error(`"${words}" needs sentences of templates, joined by "${this.andWords[0]}", not "${phrase(tokens)}"`, line);
+    }
+    this.cases = true;
+    return goals.map((goal) => st('certain', goal));
+  }
+
+  // "it is open whether S, as in which case": some case is without S, and the
+  // variable is that case. The case can be left out.
+  openWhether(tokens, scope, line) {
+    const words = this.caseWords.openWhether[0];
+    const at = tokens.findLastIndex((_, k) => k > 0 && wordsAt(tokens, this.caseWords.asIn, k));
+    let sentence = at < 0 ? tokens : tokens.slice(0, at);
+    if (sentence.at(-1)?.text === ',') sentence = sentence.slice(0, -1);
+    const never = wordsAt(sentence, this.caseWords.never);
+    const goal = never ? this.never(sentence.slice(never.length), scope, line)[0] : this.sentenceGoal(sentence, scope, words, line);
+    let found = new Var(`Case${this.caseVariables.size + 1}_`);
+    if (at >= 0) {
+      const named = tokens.slice(at + wordsAt(tokens, this.caseWords.asIn, at).length);
+      found = this.term(named, scope);
+      if (!(found instanceof Var)) this.error(`"${this.caseWords.asIn[0].join(' ')}" needs a variable for the case, not "${phrase(named)}"`, line);
+      this.caseVariables.add(found);
+    } else (this.unnamed ??= new Set()).add(found);
+    this.cases = true;
+    return [st('open_case', goal, found)];
+  }
+
+  // The literals of a conclusion about cases: sentences joined by "or", or one
+  // that is never the case. Null for an ordinary conclusion.
+  alternatives(tokens, scope, probe = false) {
+    if (this.locale?.code === 'de') tokens = tokens.filter((t, i) => t.text !== ',' || !isWord(tokens[i + 1] ?? {}, 'dass'));
+    const never = (part) => wordsAt(part, this.caseWords.never);
+    const cuts = tokens.flatMap((t, i) => i > 0 && i + 1 < tokens.length && this.connective(t) === 'or' ? [i] : []);
+    const misplaced = findWords(tokens, [...this.caseWords.certain, ...this.caseWords.openWhether]);
+    if (misplaced && !probe) this.error(`"${misplaced.words.join(' ')}" asks about cases, so no fact or rule can conclude it`, tokens[0].line);
+    if (!cuts.length && !never(tokens)) return null;
+    // An "or" belongs to a sentence only as a word of its template; in a place
+    // it would hide a sentence that no template matches.
+    const ors = (part) => part.filter((t) => this.connective(t) === 'or').length;
+    const literal = (part) => {
+      const denied = never(part);
+      const sentence = this.sentenceOf(denied ? part.slice(denied.length) : part, scope, { data: true, condition: Boolean(denied) });
+      if (!sentence) return null;
+      const template = this.templates.find((t) => t.name === sentence.name && t.arity === sentence.args.length);
+      if (ors(part) > ors(template?.parts.filter((p) => p.word) ?? [])) return null;
+      const goal = this.relation(sentence.name, sentence.args);
+      return denied ? st('never', goal) : goal;
+    };
+    const read = (start) => {
+      for (const cut of [...cuts.filter((c) => c > start), tokens.length]) {
+        const saved = scope.save(), first = literal(tokens.slice(start, cut));
+        const rest = first && (cut === tokens.length ? [] : read(cut + 1));
+        if (rest) return [first, ...rest];
+        scope.restore(saved);
+      }
+      return null;
+    };
+    const saved = scope.save(), literals = read(0);
+    if (literals && (literals.length > 1 || literals[0].name === 'never')) return literals;
+    scope.restore(saved);
+    if (!probe && cuts.length) {
+      const whole = literal(tokens);
+      scope.restore(saved);
+      const parts = [0, ...cuts.map((c) => c + 1)].map((start, i) => tokens.slice(start, cuts[i]));
+      const [first, ...others] = parts.map((part) => literal(part) !== null);
+      scope.restore(saved);
+      // One sentence may have an "or" in a place, as in "a thing is a share or
+      // a unit"; with another complete sentence, the odd part is a mistake.
+      if (!whole && first && others.includes(true)) this.error(`no template matches "${phrase(parts[others.indexOf(false) + 1])}"`, tokens[0].line);
+    }
+    if (!probe && findWords(tokens, this.caseWords.never)) this.error(`no templates match the sentences of "${phrase(tokens)}"`, tokens[0].line);
+    return null;
   }
 
   // An embedded Prolog goal, as LE2 writes one after "prolog": conjunctions

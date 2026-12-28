@@ -14,12 +14,16 @@ Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich i
 
 ## Was wir eyemind mitteilen
 
-Der Käfer ist ein grünes oder blaues Auto. Beide Farben implizieren Schönheit.
+Der Käfer ist ein grünes oder blaues Auto. Beide Farben implizieren Schönheit. `oder` in einem Schluss sagt, dass mindestens eines von beiden gilt, und `es steht fest, dass` fragt, was in jedem Fall gilt.
 
 ## Was eyemind folgert
 
 ```text
-der Käfer ist schön.
+% Abfrage schön
+es steht fest, dass der Käfer schön ist.
+
+% Abfrage offener Fall
+es ist offen, ob der Käfer grün ist, wie in [der Käfer ist blau, der Käfer ist schön, es ist nie der Fall, dass der Käfer grün ist].
 ```
 
 ## Was der Beweis zeigt

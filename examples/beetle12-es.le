@@ -1,51 +1,90 @@
-% Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azul y las ocho ramas terminales implican la belleza.
-% El veredicto checked confirma que cada rama, incluida la azul, justifica la conclusión.
+% Azul lleva directamente a bello. Verde abre un árbol de opciones, y los ocho
+% extremos llevan a bello. Por eso el Escarabajo es bello en todos los casos.
 % Gerhard Gentzen (1935)
 
 el lenguaje objetivo es: prolog.
 
 las plantillas son:
     *un objeto* es un coche.
-    *un objeto* tiene la propiedad *una propiedad* o *una propiedad*.
-    *una propiedad* implica *una propiedad* o *una propiedad*.
-    *una propiedad* implica bello.
-    *una propiedad* garantiza la belleza.
+    *un objeto* es verde.
+    *un objeto* es azul.
+    *un objeto* es agradable.
+    *un objeto* es agradable1.
+    *un objeto* es agradable2.
+    *un objeto* es bonito.
+    *un objeto* es bonito1.
+    *un objeto* es bonito2.
+    *un objeto* es agradable11.
+    *un objeto* es agradable12.
+    *un objeto* es agradable21.
+    *un objeto* es agradable22.
+    *un objeto* es bonito11.
+    *un objeto* es bonito12.
+    *un objeto* es bonito21.
+    *un objeto* es bonito22.
     *un objeto* es bello.
 
 la base de conocimiento incluye:
-    el Escarabajo es un coche.
-    verde implica agradable o bonito.
-    bonito implica bonito1 o bonito2.
-    bonito1 implica bonito11 o bonito12.
-    bonito11 implica bello.
-    bonito12 implica bello.
-    bonito2 implica bonito21 o bonito22.
-    bonito21 implica bello.
-    bonito22 implica bello.
-    agradable implica agradable1 o agradable2.
-    agradable1 implica agradable11 o agradable12.
-    agradable11 implica bello.
-    agradable12 implica bello.
-    agradable2 implica agradable21 o agradable22.
-    agradable21 implica bello.
-    agradable22 implica bello.
-    azul implica bello.
+el Escarabajo es un coche.
 
-    un objeto X tiene la propiedad verde o azul
-        si X es un coche.
+% Se cumple una de las dos, y nadie dice cuál.
+un objeto X es verde o X es azul
+    si X es un coche.
 
-    una propiedad Y garantiza la belleza
-        si Y implica bello.
+% Verde se divide en dos, cada mitad se divide de nuevo, y así sucesivamente.
+un objeto X es agradable o X es bonito
+    si X es verde.
 
-    una propiedad Y garantiza la belleza
-        si Y implica una propiedad Z o una propiedad W
-        y Z garantiza la belleza
-        y W garantiza la belleza.
+un objeto X es agradable1 o X es agradable2
+    si X es agradable.
 
-    un objeto X es bello
-        si X tiene la propiedad una propiedad Y o una propiedad Z
-        y Y garantiza la belleza
-        y Z garantiza la belleza.
+un objeto X es agradable11 o X es agradable12
+    si X es agradable1.
 
+un objeto X es agradable21 o X es agradable22
+    si X es agradable2.
+
+un objeto X es bonito1 o X es bonito2
+    si X es bonito.
+
+un objeto X es bonito11 o X es bonito12
+    si X es bonito1.
+
+un objeto X es bonito21 o X es bonito22
+    si X es bonito2.
+
+% Cada extremo del árbol es bello, y azul también.
+un objeto X es bello
+    si X es agradable11.
+
+un objeto X es bello
+    si X es agradable12.
+
+un objeto X es bello
+    si X es agradable21.
+
+un objeto X es bello
+    si X es agradable22.
+
+un objeto X es bello
+    si X es bonito11.
+
+un objeto X es bello
+    si X es bonito12.
+
+un objeto X es bello
+    si X es bonito21.
+
+un objeto X es bello
+    si X es bonito22.
+
+un objeto X es bello
+    si X es azul.
+
+% Lo que se cumple en todos los casos es seguro, y un caso abierto muestra un
+% coche sin la propiedad preguntada.
 consulta bello es:
-    el Escarabajo es bello.
+    es seguro que qué objeto es bello.
+
+consulta caso abierto es:
+    queda abierto si qué objeto es agradable, como en qué caso.

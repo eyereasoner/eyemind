@@ -14,12 +14,16 @@ Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowi
 
 ## Co mówimy eyemind
 
-Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.
+Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno. `lub` we wniosku mówi, że zachodzi co najmniej jedno z dwojga, a `jest pewne że` pyta, co zachodzi w każdym przypadku.
 
 ## Co wnioskuje eyemind
 
 ```text
-Garbus jest piękny.
+% zapytanie piękny
+jest pewne że Garbus jest piękny.
+
+% zapytanie otwarty przypadek
+pozostaje otwarte czy Garbus jest zielony, jak w [Garbus jest niebieski, Garbus jest piękny, nigdy nie jest prawdą że Garbus jest zielony].
 ```
 
 ## Co ustala dowód

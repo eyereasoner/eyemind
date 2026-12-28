@@ -1,27 +1,31 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/routes#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)"
+      "term": "inf(:ghent-bruges, :distanceKm, 48)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+      "term": "inf(:ghent-brussels, :distanceKm, 56)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+      "fact": "inf(:ghent-bruges, :distanceKm, 48)",
       "by": "clause(11)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/routes#ghent-bruges')"
+          "value": ":ghent-bruges"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/routes#distanceKm')"
+          "value": ":distanceKm"
         },
         {
           "variable": "O",
@@ -29,18 +33,18 @@
         }
       ],
       "uses": [
-        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "not(base(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48))"
+        "srl_concluded(:ghent-bruges, :distanceKm, 48)",
+        "not(base(:ghent-bruges, :distanceKm, 48))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+      "fact": "srl_concluded(:ghent-bruges, :distanceKm, 48)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "Route",
-          "value": "iri('http://example.org/routes#ghent-bruges')"
+          "value": ":ghent-bruges"
         },
         {
           "variable": "Miles",
@@ -48,7 +52,7 @@
         },
         {
           "variable": "R",
-          "value": "literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('48.28032', datatype(xsd:decimal))"
         },
         {
           "variable": "R_2",
@@ -60,32 +64,32 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceMiles'), 30)",
-        "not(srl_not_1_1(iri('http://example.org/routes#ghent-bruges')))",
-        "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)",
+        "rdf(:ghent-bruges, :distanceMiles, 30)",
+        "not(srl_not_1_1(:ghent-bruges))",
+        "srl_mul(30, literal('1.609344', datatype(xsd:decimal)), literal('48.28032', datatype(xsd:decimal)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), 48)",
         "unify(48, 48)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceMiles'), 30)",
+      "fact": "rdf(:ghent-bruges, :distanceMiles, 30)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
+      "fact": "inf(:ghent-brussels, :distanceKm, 56)",
       "by": "clause(11)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/routes#ghent-brussels')"
+          "value": ":ghent-brussels"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/routes#distanceKm')"
+          "value": ":distanceKm"
         },
         {
           "variable": "O",
@@ -93,18 +97,18 @@
         }
       ],
       "uses": [
-        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
-        "not(base(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56))"
+        "srl_concluded(:ghent-brussels, :distanceKm, 56)",
+        "not(base(:ghent-brussels, :distanceKm, 56))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
+      "fact": "srl_concluded(:ghent-brussels, :distanceKm, 56)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "Route",
-          "value": "iri('http://example.org/routes#ghent-brussels')"
+          "value": ":ghent-brussels"
         },
         {
           "variable": "Miles",
@@ -112,7 +116,7 @@
         },
         {
           "variable": "R",
-          "value": "literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('56.32704', datatype(xsd:decimal))"
         },
         {
           "variable": "R_2",
@@ -124,28 +128,28 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceMiles'), 35)",
-        "not(srl_not_1_1(iri('http://example.org/routes#ghent-brussels')))",
-        "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)",
+        "rdf(:ghent-brussels, :distanceMiles, 35)",
+        "not(srl_not_1_1(:ghent-brussels))",
+        "srl_mul(35, literal('1.609344', datatype(xsd:decimal)), literal('56.32704', datatype(xsd:decimal)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), 56)",
         "unify(56, 56)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceMiles'), 35)",
+      "fact": "rdf(:ghent-brussels, :distanceMiles, 35)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
+      "fact": "rdf(:ghent-bruges, :distanceKm, 48)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "Route",
-          "value": "iri('http://example.org/routes#ghent-bruges')"
+          "value": ":ghent-bruges"
         },
         {
           "variable": "Miles",
@@ -153,7 +157,7 @@
         },
         {
           "variable": "R",
-          "value": "literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('48.28032', datatype(xsd:decimal))"
         },
         {
           "variable": "R_2",
@@ -165,21 +169,21 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceMiles'), 30)",
-        "not(srl_not_1_1(iri('http://example.org/routes#ghent-bruges')))",
-        "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)",
+        "rdf(:ghent-bruges, :distanceMiles, 30)",
+        "not(srl_not_1_1(:ghent-bruges))",
+        "srl_mul(30, literal('1.609344', datatype(xsd:decimal)), literal('48.28032', datatype(xsd:decimal)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), 48)",
         "unify(48, 48)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)",
+      "fact": "rdf(:ghent-brussels, :distanceKm, 56)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "Route",
-          "value": "iri('http://example.org/routes#ghent-brussels')"
+          "value": ":ghent-brussels"
         },
         {
           "variable": "Miles",
@@ -187,7 +191,7 @@
         },
         {
           "variable": "R",
-          "value": "literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('56.32704', datatype(xsd:decimal))"
         },
         {
           "variable": "R_2",
@@ -199,10 +203,10 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceMiles'), 35)",
-        "not(srl_not_1_1(iri('http://example.org/routes#ghent-brussels')))",
-        "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)",
+        "rdf(:ghent-brussels, :distanceMiles, 35)",
+        "not(srl_not_1_1(:ghent-brussels))",
+        "srl_mul(35, literal('1.609344', datatype(xsd:decimal)), literal('56.32704', datatype(xsd:decimal)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), 56)",
         "unify(56, 56)"
       ]
     },
@@ -210,68 +214,68 @@
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "inf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+        "inf(:ghent-bruges, :distanceKm, 48)",
+        "inf(:ghent-brussels, :distanceKm, 56)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "srl_concluded(A, B, C)",
       "facts": [
-        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+        "srl_concluded(:ghent-bruges, :distanceKm, 48)",
+        "srl_concluded(:ghent-brussels, :distanceKm, 56)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+        "rdf(:ghent-bruges, :distanceKm, 48)",
+        "rdf(:ghent-brussels, :distanceKm, 56)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "inf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+        "inf(:ghent-bruges, :distanceKm, 48)",
+        "inf(:ghent-brussels, :distanceKm, 56)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_concluded(D, E, F)",
       "answers": [
-        "srl_concluded(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceKm'), 48)",
-        "srl_concluded(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceKm'), 56)"
+        "srl_concluded(:ghent-bruges, :distanceKm, 48)",
+        "srl_concluded(:ghent-brussels, :distanceKm, 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(G, iri('http://example.org/routes#distanceMiles'), H)",
+      "goal": "rdf(G, :distanceMiles, H)",
       "answers": [
-        "rdf(iri('http://example.org/routes#ghent-bruges'), iri('http://example.org/routes#distanceMiles'), 30)",
-        "rdf(iri('http://example.org/routes#ghent-antwerp'), iri('http://example.org/routes#distanceMiles'), 37)",
-        "rdf(iri('http://example.org/routes#ghent-brussels'), iri('http://example.org/routes#distanceMiles'), 35)"
+        "rdf(:ghent-bruges, :distanceMiles, 30)",
+        "rdf(:ghent-antwerp, :distanceMiles, 37)",
+        "rdf(:ghent-brussels, :distanceMiles, 35)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_1_1(iri('http://example.org/routes#ghent-bruges'))",
+      "goal": "srl_not_1_1(:ghent-bruges)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), I)",
+      "goal": "srl_mul(30, literal('1.609344', datatype(xsd:decimal)), I)",
       "answers": [
-        "srl_mul(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "srl_mul(30, literal('1.609344', datatype(xsd:decimal)), literal('48.28032', datatype(xsd:decimal)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), J, K, L)",
+      "goal": "srl_pair(30, literal('1.609344', datatype(xsd:decimal)), J, K, L)",
       "answers": [
-        "srl_pair(30, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(30, 0), decimal(1609344, 6))"
+        "srl_pair(30, literal('1.609344', datatype(xsd:decimal)), 'decimal', decimal(30, 0), decimal(1609344, 6))"
       ]
     },
     {
@@ -283,9 +287,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), O, P)",
+      "goal": "srl_num(literal('1.609344', datatype(xsd:decimal)), O, P)",
       "answers": [
-        "srl_num(literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(1609344, 6))"
+        "srl_num(literal('1.609344', datatype(xsd:decimal)), 'decimal', decimal(1609344, 6))"
       ]
     },
     {
@@ -360,7 +364,7 @@
       "@type": "CallTable",
       "goal": "srl_make('decimal', decimal(48280320, 6), Z)",
       "answers": [
-        "srl_make('decimal', decimal(48280320, 6), literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "srl_make('decimal', decimal(48280320, 6), literal('48.28032', datatype(xsd:decimal)))"
       ]
     },
     {
@@ -414,23 +418,23 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), K1)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), 48)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), L1)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), L1)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 48)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('48.28032', datatype(xsd:decimal)), 48)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _38, N1)",
+      "goal": "srl_num(literal('48.28032', datatype(xsd:decimal)), _38, N1)",
       "answers": [
-        "srl_num(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(4828032, 5))"
+        "srl_num(literal('48.28032', datatype(xsd:decimal)), 'decimal', decimal(4828032, 5))"
       ]
     },
     {
@@ -475,33 +479,33 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('48.28032', datatype('http://www.w3.org/2001/XMLSchema#decimal')), T1)",
+      "goal": "srl_boolean(literal('48.28032', datatype(xsd:decimal)), T1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_1_1(iri('http://example.org/routes#ghent-antwerp'))",
+      "goal": "srl_not_1_1(:ghent-antwerp)",
       "answers": [
-        "srl_not_1_1(iri('http://example.org/routes#ghent-antwerp'))"
+        "srl_not_1_1(:ghent-antwerp)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_1_1(iri('http://example.org/routes#ghent-brussels'))",
+      "goal": "srl_not_1_1(:ghent-brussels)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), I)",
+      "goal": "srl_mul(35, literal('1.609344', datatype(xsd:decimal)), I)",
       "answers": [
-        "srl_mul(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "srl_mul(35, literal('1.609344', datatype(xsd:decimal)), literal('56.32704', datatype(xsd:decimal)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), U1, V1, W1)",
+      "goal": "srl_pair(35, literal('1.609344', datatype(xsd:decimal)), U1, V1, W1)",
       "answers": [
-        "srl_pair(35, literal('1.609344', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(35, 0), decimal(1609344, 6))"
+        "srl_pair(35, literal('1.609344', datatype(xsd:decimal)), 'decimal', decimal(35, 0), decimal(1609344, 6))"
       ]
     },
     {
@@ -541,7 +545,7 @@
       "@type": "CallTable",
       "goal": "srl_make('decimal', decimal(56327040, 6), C2)",
       "answers": [
-        "srl_make('decimal', decimal(56327040, 6), literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "srl_make('decimal', decimal(56327040, 6), literal('56.32704', datatype(xsd:decimal)))"
       ]
     },
     {
@@ -595,23 +599,23 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), K1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), K1)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), N2)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), N2)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 56)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('56.32704', datatype(xsd:decimal)), 56)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _66, P2)",
+      "goal": "srl_num(literal('56.32704', datatype(xsd:decimal)), _66, P2)",
       "answers": [
-        "srl_num(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(5632704, 5))"
+        "srl_num(literal('56.32704', datatype(xsd:decimal)), 'decimal', decimal(5632704, 5))"
       ]
     },
     {
@@ -656,7 +660,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('56.32704', datatype('http://www.w3.org/2001/XMLSchema#decimal')), V2)",
+      "goal": "srl_boolean(literal('56.32704', datatype(xsd:decimal)), V2)",
       "answers": []
     }
   ]

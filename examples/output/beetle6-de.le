@@ -1,6 +1,8 @@
 % Abfrage nett
-der Käfer ist nett.
+es steht fest, dass der Käfer nett ist.
 
-% Abfrage Eigenschaft
-der Käfer hat die Eigenschaft grün.
-der Käfer hat die Eigenschaft nett.
+% Abfrage grün
+es steht fest, dass der Käfer grün ist.
+
+% Abfrage nie hübsch
+es steht fest, dass es nie der Fall ist, dass der Käfer hübsch ist.

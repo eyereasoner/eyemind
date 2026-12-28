@@ -5,6 +5,7 @@ import { loadCases as loadLe } from '../le-conformance/run.js';
 import { loadCases as loadPl } from '../pl-conformance/run.js';
 import { loadCases as loadDl } from '../dl-conformance/run.js';
 import { loadCases as loadMd } from '../md-conformance/run.js';
+import { loadCases as loadN3 } from '../n3-conformance/run.js';
 
 // Each conformance suite supplies the same cases to both test paths.
 function conformance(language, load) {
@@ -20,6 +21,7 @@ export const SECTION_INFO = {
   'pl-conformance': conformance('Prolog', loadPl),
   'dl-conformance': conformance('Datalog', loadDl),
   'md-conformance': conformance('Logic Markdown', loadMd),
+  'n3-conformance': conformance('Notation3', loadN3),
   mobibench: { title: 'MobiBench OWL 2 RL', counted: 'MobiBench OWL 2 RL cases' },
   cli: { title: 'Command-line cases through the eyemind command', counted: 'command-line cases through the eyemind command' },
   playground: { title: 'Playground in a headless Chrome', counted: 'playground tests' },

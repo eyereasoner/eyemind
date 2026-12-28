@@ -2,7 +2,7 @@
 
 *A colour choice implies a new choice between two finishes without settling either one.*
 
-[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
+[beetle-propagation-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-propagation-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-propagation-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-propagation-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-propagation-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-propagation-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-propagation)
 
 ## The question
 

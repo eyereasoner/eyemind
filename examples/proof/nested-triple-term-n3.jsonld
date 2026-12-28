@@ -1,40 +1,43 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))"
+      "term": "rdf(:bob, :knows, :carol)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))",
+      "fact": "rdf(:bob, :knows, :carol)",
       "by": "clause(2)",
       "bindings": [
         {
           "variable": "Reviewer",
-          "value": "iri('https://example.org/auditor')"
+          "value": ":auditor"
         },
         {
           "variable": "Claimant",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "S",
-          "value": "iri('https://example.org/bob')"
+          "value": ":bob"
         },
         {
           "variable": "O",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/auditor'), iri('https://example.org/reviews'), triple(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))))"
+        "rdf(:auditor, :reviews, triple(:alice, :claims, triple(:bob, :knows, :carol)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/auditor'), iri('https://example.org/reviews'), triple(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))))",
+      "fact": "rdf(:auditor, :reviews, triple(:alice, :claims, triple(:bob, :knows, :carol)))",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
@@ -43,21 +46,21 @@
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))"
+        "rdf(:bob, :knows, :carol)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('https://example.org/knows'), B)",
+      "goal": "rdf(A, :knows, B)",
       "answers": [
-        "rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))"
+        "rdf(:bob, :knows, :carol)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('https://example.org/reviews'), triple(D, iri('https://example.org/claims'), triple(E, iri('https://example.org/knows'), F)))",
+      "goal": "rdf(C, :reviews, triple(D, :claims, triple(E, :knows, F)))",
       "answers": [
-        "rdf(iri('https://example.org/auditor'), iri('https://example.org/reviews'), triple(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))))"
+        "rdf(:auditor, :reviews, triple(:alice, :claims, triple(:bob, :knows, :carol)))"
       ]
     }
   ]

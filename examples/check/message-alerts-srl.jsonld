@@ -1,14 +1,17 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/alerts#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
   "steps": 12,
   "answers": [
-    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
-    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
-    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), :alert, :overheat)",
+    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), :sensor, :sensorA)",
+    "inf(iri('urn:eyemind:message-log:message-alerts-srl.nt#message2'), :temperature, 29)"
   ],
   "halted": false,
   "failures": []

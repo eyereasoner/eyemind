@@ -1,56 +1,92 @@
-% The beetle is a green or blue car. Green leads to nice or pretty and each
-% of those properties branches twice more. Blue and all eight terminal
-% properties entail beauty, so the beetle is beautiful in every case.
-% Shows recursive proof by cases over a tree of disjunctive conclusions.
+% Recursive proof by cases covers blue and all eight leaves of the green
+% branch to show that the beetle is beautiful.
 % See https://en.wikipedia.org/wiki/Disjunction_elimination
 
+the target language is: prolog.
+
 the templates are:
-    *a thing* is a car,
-    *a thing* has property *a first property* or *a second property*,
-    *a property* entails *a first property* or *a second property*,
-    *a property* entails beauty,
-    *a property* guarantees beauty,
-    *a thing* is beautiful.
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is nice.
+    *a car* is nice1.
+    *a car* is nice2.
+    *a car* is pretty.
+    *a car* is pretty1.
+    *a car* is pretty2.
+    *a car* is nice11.
+    *a car* is nice12.
+    *a car* is nice21.
+    *a car* is nice22.
+    *a car* is pretty11.
+    *a car* is pretty12.
+    *a car* is pretty21.
+    *a car* is pretty22.
+    *a car* is beautiful.
 
 the knowledge base beetle cases includes:
-beetle is a car.
+% Blue leads straight to beauty. Green opens a tree of choices. Does every
+% path lead to beauty?
+beetle is a vehicle.
 
-a car has property green or blue
-    if the car is a car.
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
 
-% Green branches into two families of properties, with four leaves each.
-green entails nice or pretty.
-pretty entails pretty1 or pretty2.
-nice entails nice1 or nice2.
-pretty1 entails pretty11 or pretty12.
-pretty2 entails pretty21 or pretty22.
-nice1 entails nice11 or nice12.
-nice2 entails nice21 or nice22.
+% Green splits in two, each half splits again, and so on.
+a car is nice or the car is pretty
+    if the car is green.
 
-% Blue and each leaf entail beauty directly.
-pretty11 entails beauty.
-pretty12 entails beauty.
-pretty21 entails beauty.
-pretty22 entails beauty.
-nice11 entails beauty.
-nice12 entails beauty.
-nice21 entails beauty.
-nice22 entails beauty.
-blue entails beauty.
+a car is nice1 or the car is nice2
+    if the car is nice.
 
-% A guarantee propagates up a fork only when both alternatives have one.
-a property guarantees beauty
-    if the property entails beauty.
+a car is nice11 or the car is nice12
+    if the car is nice1.
 
-a property guarantees beauty
-    if the property entails a first property or a second property
-    and the first property guarantees beauty
-    and the second property guarantees beauty.
+a car is nice21 or the car is nice22
+    if the car is nice2.
 
-a thing is beautiful
-    if the thing has property a first property or a second property
-    and the first property guarantees beauty
-    and the second property guarantees beauty.
+a car is pretty1 or the car is pretty2
+    if the car is pretty.
 
+a car is pretty11 or the car is pretty12
+    if the car is pretty1.
+
+a car is pretty21 or the car is pretty22
+    if the car is pretty2.
+
+% Every end of the tree is beautiful, and so is blue.
+a car is beautiful
+    if the car is nice11.
+
+a car is beautiful
+    if the car is nice12.
+
+a car is beautiful
+    if the car is nice21.
+
+a car is beautiful
+    if the car is nice22.
+
+a car is beautiful
+    if the car is pretty11.
+
+a car is beautiful
+    if the car is pretty12.
+
+a car is beautiful
+    if the car is pretty21.
+
+a car is beautiful
+    if the car is pretty22.
+
+a car is beautiful
+    if the car is blue.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
 query beautiful is:
-    beetle is beautiful.
+    it is certain that which car is beautiful.
+
+query nice is:
+    it is open whether which car is nice, as in which case.

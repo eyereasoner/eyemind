@@ -48,8 +48,9 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [4.7 Reviewing and translating](#47-reviewing-and-translating)
     - [4.8 Someone exists](#48-someone-exists)
     - [4.9 Answers that rest on an assumption](#49-answers-that-rest-on-an-assumption)
-    - [4.10 Logical English 2](#410-logical-english-2)
-    - [4.11 Historical background](#411-historical-background)
+    - [4.10 When nobody says which](#410-when-nobody-says-which)
+    - [4.11 Logical English 2](#411-logical-english-2)
+    - [4.12 Historical background](#412-historical-background)
   - [5. The law as a program](#5-the-law-as-a-program)
     - [5.1 Deadlines and exceptions](#51-deadlines-and-exceptions)
     - [5.2 Test a change in the scenario](#52-test-a-change-in-the-scenario)
@@ -415,7 +416,7 @@ write arithmetic as terms instead, `is(Y, add(X, 1))` and `gt(X, 1)`, and
 if you write `X + 1` the program stops with a message telling you what to
 write. In return, integers are exact at any size, a number is a float only
 when you write `float(N)`, and integers and floats are never silently
-converted into each other. Logical English and SPARQL use exact decimals,
+converted into each other. Logical English, Notation3 and SPARQL use exact decimals,
 so 0.1 plus 0.2 is exactly 0.3. eyemind computes `exp`, logarithms,
 trigonometric functions and `pow` of floats itself rather than asking the
 computer's math library, so a float result is the same on every computer and
@@ -892,7 +893,8 @@ refused. A check report can also be written as JSON, with `--json`.
 
 A proof can also be written as a JSON-LD document, with
 `--proof --to ls-jsonld`. It holds the same proof statements in the same
-order, with each term in canonical text, and can be stored with the data it
+order, with each term in canonical text, and IRIs written with the prefixes of the
+program, as in `rdf(:beetle, rdf:type, :Car)`. It can be stored with the data it
 justifies, queried with SPARQL, or canonicalized and hashed. `--check-proof`
 reads either serialization. For JSON-LD it parses each term separately
 before checking the proof. With `--to ls-jsonld`, `--prove-and-check` and
@@ -1458,7 +1460,43 @@ assumptions that cannot go together, with `it must not be true that`. The
 proof covers such answers too, but `--explain` does not put them into words.
 [Abduction](https://eyereasoner.github.io/eyemind/LE-SPEC#11-abduction)
 
-### 4.10 Logical English 2
+### 4.10 When nobody says which
+
+Every car is green or blue, and nobody says which. A rule may say just that,
+since a conclusion can join two sentences with `or`:
+
+```text
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is beautiful
+    if the car is green
+    or the car is blue.
+
+query beautiful is:
+    it is certain that which car is beautiful.
+
+query green is:
+    it is open whether which car is green, as in which case.
+```
+
+The Beetle is beautiful either way, so that is certain. Its colour stays open,
+and the answer shows a case to prove it:
+
+```text
+it is certain that beetle is beautiful.
+it is open whether beetle is green, as in [beetle is beautiful, beetle is blue, it is never the case that beetle is green].
+```
+
+A third phrase, `it is never the case that`, says that a sentence is false.
+`it is not the case that` says less, namely that the sentence does not follow.
+All thirteen Beetle examples exist in Logical English, with the same rules as
+in Logic Markdown and Notation3, and three of them in all ten languages. The
+`--explain` option lists the alternatives and rules behind a certain answer.
+[Section 8.1](#81-either-way) tells how it works.
+[Reasoning by cases](https://eyereasoner.github.io/eyemind/LE-SPEC#71-reasoning-by-cases-extension)
+
+### 4.11 Logical English 2
 
 eyemind also reads what Logical English 2 adds to the shared core:
 constants and functions; included files and web addresses; Prolog
@@ -1475,7 +1513,7 @@ s(CASP), decision tables and services as unsupported. The Logical English
 conformance suite also runs in the browser.
 [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
 
-### 4.11 Historical background
+### 4.12 Historical background
 
 C. K. Ogden's *Basic English*, published in 1930, used a small vocabulary
 to make English easier to learn. Attempto Controlled English, begun at
@@ -2315,7 +2353,11 @@ is open as well.
 
 The same program in [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
 concludes `or(green(X), blue(X))` and asks `certain(beautiful(X))` and
-`open_case(green(X), Case)`. The Beetle examples exist in both languages.
+`open_case(green(X), Case)`. In [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3)
+the predicates `log:or`, `log:never`, `log:certain` and `log:openCase` say the same
+about formulas ([Section 9.1](#91-notation3)), and Logical English has sentences for
+them ([Section 4.10](#410-when-nobody-says-which)). The Beetle examples exist in Logic
+Markdown, Notation3 and Logical English, and most of them in Logic Script.
 
 #### Two ways to say no
 
@@ -2387,9 +2429,10 @@ We can count that in the saved proofs of a [fleet of 64 cars](https://eyereasone
 | --- | ---: | ---: | ---: |
 | [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent) | 64 | 10 | 640 |
 | [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-md) | 64 | 17 | 1,088 |
+| [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-n3) | 64 | 18 | 1,152 |
 
 The steps grow in proportion to the cars because each car repeats the same
-argument. Logic Markdown takes more of them for the tables of its answers. The
+argument. Logic Markdown and Notation3 take more of them to write their answers. The
 count measures neither elapsed time nor the size of the proof in bytes.
 
 The option `--explain` lists the statements that each certainty rests on. The
@@ -2450,8 +2493,8 @@ puzzle with many entangled choices can reach the bound on inferences. eyemind
 then reports an error and no answer. A proof can also grow too large to
 certify, and then only the proof is refused.
 Placing five pigeons in four holes already takes a proof of 12 MB. A proof for 256 cars
-takes 6 MB. Among the input languages only Logic Script and Logic
-Markdown have a notation for alternatives in conclusions, and
+takes 6 MB. Among the input languages only Logic Script, Logic
+Markdown and Notation3 have a notation for alternatives in conclusions, and
 credential programs refuse them.
 
 [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
@@ -2683,6 +2726,40 @@ Bob, so Jo gets no new father. The proof records both the absence check
 and the generated name.
 [Restricted chase](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3)
 
+A rule can also conclude that at least one of several things holds, or that
+something is false, as [Section 8.1](#81-either-way) explains. Four predicates
+of eyemind's own, on formulas, express it. Other N3 reasoners read them as
+ordinary triples.
+
+```text
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Blue } => { ?car a :Beautiful } .
+{ :beetle a :Beautiful } log:never true .
+
+{ { ?car a :Green } log:certain true } log:query { ?car a :Green } .
+{ { ?car a :Nice } log:openCase ?case } log:query { { ?car a :Nice } log:openCase ?case } .
+```
+
+| Predicate | Where | What it says |
+| --- | --- | --- |
+| `{ A } log:or { B }` | a statement or a forward conclusion | A or B holds, or both |
+| `{ A } log:never true` | the same, and a premise | A is false |
+| `{ A } log:certain true` | a premise | A holds in every case |
+| `{ A } log:openCase ?case` | a premise | `?case` is a case without A, as a formula |
+
+A third alternative goes in a formula of its own, as in
+`{ A } log:or { { B } log:or { C } }`. The formula A can also be
+`{ A } log:never true`, so `{ { A } log:never true } log:certain true`
+asks what is certainly false. Several triples in one alternative hold together, and several
+under `log:never` cannot all hold. A formula takes ordinary triples
+without built-ins, variable properties or blank nodes of its own, and its variables
+occur in the premise when a rule concludes it. A triple that a case decides cannot be the
+premise of `log:query`, a backward rule or `log:notIncludes`; ask
+`log:certain` there. A document with these predicates cannot conclude rules.
+[Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3) ·
+[The missing corner](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit-n3) ·
+[Explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-n3)
+
 More of N3 works too. `<=` writes a backward rule, and `{ ... } => false`
 a contradiction. `[] log:table :path` remembers the answers for the
 backward rules of `:path`, so a path can be made of two paths and the
@@ -2695,7 +2772,9 @@ values; it waits for them. A stored rule can be applied to a quoted
 formula with `log:conjunction` and `log:conclusion`. Named graphs from
 TriG join N3 as `graph:content` formulas, so N3 rules can read who said
 what in which graph. eyemind passes every case of the Notation3 test
-suite.
+suite. The [Notation3 specification](https://eyereasoner.github.io/eyemind/N3-SPEC)
+says what eyemind supports of the Community Group's language, what it adds,
+and where the two differ.
 [Family](https://eyereasoner.github.io/eyemind/examples/deck/family-n3) ·
 [A TriG named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3) ·
 [Notation3 test suite](https://codeberg.org/phochste/notation3tests)
@@ -3911,12 +3990,12 @@ and any credentials as `[text, filename]` pairs.
 | --- | --- |
 | Check a proof against the original questions | `checkProof(program, document, { goals })` |
 | Format the check report | `checkReport(report)` |
-| Write a proof as JSON-LD | `proofToLsJson(document)` |
+| Write a proof as JSON-LD | `proofToLsJson(document, prefixes)` |
 | Recognize a JSON-LD proof | `isLsJsonProof(text)` |
 | Write a Logic Markdown proof as Logic Markdown | `proofToMd(loaded, proof)` |
 | Read that proof back for `checkProof` | `mdToProof(loaded, text)` |
 | Recover proof text from JSON-LD | `lsJsonToProof(text)` |
-| Write the check report as JSON-LD | `reportToLsJson(report)` |
+| Write the check report as JSON-LD | `reportToLsJson(report, prefixes)` |
 
 ### 15.4 Logical English, Prolog, Datalog and Logic Markdown
 
@@ -4363,7 +4442,8 @@ another implementation as well.
 [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/) ·
 [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/) ·
 [Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/) ·
-[Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/)
+[Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/) ·
+[Notation3](https://eyereasoner.github.io/eyemind/n3-conformance/)
 
 ### 21.3 Publish a release
 

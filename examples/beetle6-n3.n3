@@ -1,0 +1,24 @@
+# Ruling out beautiful cars eliminates blue and pretty in succession, so the
+# beetle must be green and nice.
+# See https://en.wikipedia.org/wiki/Disjunctive_syllogism
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# A car is never beautiful here. Can we use that information twice, first to
+# settle the colour and then to settle a property of that colour?
+:beetle a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Green } => { { ?car a :Nice } log:or { ?car a :Pretty } } .
+
+# Two properties would make a car beautiful, and no car is.
+{ ?car a :Blue } => { ?car a :Beautiful } .
+{ ?car a :Pretty } => { ?car a :Beautiful } .
+{ ?car a :Car } => { { ?car a :Beautiful } log:never true } .
+
+# What holds in every case is concluded.
+{ { ?car a :Nice } log:certain true } log:query { ?car a :Nice } .
+{ { ?car a :Green } log:certain true } log:query { ?car a :Green } .
+{ { { ?car a :Pretty } log:never true } log:certain true } log:query { { ?car a :Pretty } log:never true } .

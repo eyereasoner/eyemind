@@ -4,27 +4,1731 @@
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'belle')"
+      "term": "struct('le:answer', 'belle', 'la Coccinelle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'cas ouvert', 'la Coccinelle', [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', est_verte('la Coccinelle'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', est_bleue('la Coccinelle'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', est_belle('la Coccinelle'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_bleue('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "est_une_voiture('la Coccinelle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_verte('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'la Coccinelle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:possible', A)",
+      "facts": [
+        "struct('cases:possible', est_verte('la Coccinelle'))",
+        "struct('cases:possible', est_bleue('la Coccinelle'))",
+        "struct('cases:possible', est_belle('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:clause', A, B)",
+      "facts": [
+        "struct('cases:clause', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+        "struct('cases:clause', est_bleue('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+        "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+        "struct('cases:clause', est_verte('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+        "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+        "struct('cases:clause', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "est_belle(A)",
+      "facts": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'belle')",
+      "goal": "struct('le:answer', 'belle', A)",
       "answers": [
-        "struct('le:answer', 'belle')"
+        "struct('le:answer', 'belle', 'la Coccinelle')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "est_belle('la Coccinelle')",
+      "goal": "certain(est_belle(B))",
       "answers": [
-        "est_belle('la Coccinelle')"
+        "certain(est_belle('la Coccinelle'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('possède_la_propriété_ou', 'la Coccinelle', A, B)",
+      "goal": "struct('cases:possible', est_belle(C))",
       "answers": [
-        "struct('possède_la_propriété_ou', 'la Coccinelle', 'verte', 'bleue')"
+        "struct('cases:possible', est_belle('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', est_belle('la Coccinelle'), D)",
+      "answers": [
+        "struct('cases:connected', est_belle('la Coccinelle'), [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_belle('la Coccinelle')], [], E)",
+      "answers": [
+        "struct('cases:reach', [est_belle('la Coccinelle')], [], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', est_belle('la Coccinelle'), F)",
+      "answers": [
+        "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+        "struct('cases:clause', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [], [], G, H, I)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], ...J], J)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K, [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+        "struct('cases:member', never(est_bleue('la Coccinelle')), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', L, [never(est_bleue('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_bleue('la Coccinelle')), [never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', est_belle('la Coccinelle'), N)",
+      "answers": [
+        "struct('cases:atom', est_belle('la Coccinelle'), est_belle('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(est_bleue('la Coccinelle')), N)",
+      "answers": [
+        "struct('cases:atom', never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [], O)",
+      "answers": [
+        "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(est_bleue('la Coccinelle'))], [], P)",
+      "answers": [
+        "struct('cases:atoms', [never(est_bleue('la Coccinelle'))], [], [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [], Q)",
+      "answers": [
+        "struct('cases:atoms', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], R, S, T)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], ...U], U)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V, [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+        "struct('cases:member', never(est_verte('la Coccinelle')), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W, [never(est_verte('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_verte('la Coccinelle')), [never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(est_verte('la Coccinelle')), X)",
+      "answers": [
+        "struct('cases:atom', never(est_verte('la Coccinelle')), est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], Y)",
+      "answers": [
+        "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], Z)",
+      "answers": [
+        "struct('cases:atoms', [never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], A1)",
+      "answers": [
+        "struct('cases:atoms', [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], B1, C1, D1)",
+      "answers": [
+        "struct('cases:collect', [], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], E1, E1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle')], F1)",
+      "answers": [
+        "struct('cases:reach', [est_belle('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle')], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle')], G1)",
+      "answers": [
+        "struct('cases:reach', [est_verte('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle')], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [est_belle('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', est_verte('la Coccinelle'), H1)",
+      "answers": [
+        "struct('cases:clause', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+        "struct('cases:clause', est_verte('la Coccinelle'), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], I1, J1, K1)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], ...L1], L1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], M1, N1, O1)",
+      "answers": [
+        "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], ...P1], P1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', Q1, [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', R1, [est_bleue('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', est_verte('la Coccinelle'), S1)",
+      "answers": [
+        "struct('cases:atom', est_verte('la Coccinelle'), est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', est_bleue('la Coccinelle'), S1)",
+      "answers": [
+        "struct('cases:atom', est_bleue('la Coccinelle'), est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_belle('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], T1)",
+      "answers": [
+        "struct('cases:atoms', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], U1)",
+      "answers": [
+        "struct('cases:atoms', [est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [est_belle('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], V1, W1, X1)",
+      "answers": [
+        "struct('cases:collect', [], [est_belle('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], Y1, Y1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], Z1)",
+      "answers": [
+        "struct('cases:reach', [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_verte('la Coccinelle'), [est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], A2)",
+      "answers": [
+        "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', est_bleue('la Coccinelle'), B2)",
+      "answers": [
+        "struct('cases:clause', est_bleue('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+        "struct('cases:clause', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], C2, D2, E2)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], F2, F2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], G2, H2, I2)",
+      "answers": [
+        "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], J2, J2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], K2, L2, M2)",
+      "answers": [
+        "struct('cases:collect', [], [est_verte('la Coccinelle'), est_belle('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], N2, N2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], O2)",
+      "answers": [
+        "struct('cases:reach', [est_belle('la Coccinelle'), est_bleue('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_bleue('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], P2)",
+      "answers": [
+        "struct('cases:reach', [est_bleue('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], Q2)",
+      "answers": [
+        "struct('cases:reach', [], [est_bleue('la Coccinelle'), est_verte('la Coccinelle'), est_belle('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')",
+      "answers": [
+        "struct('cases:solve', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], R2)",
+      "answers": [
+        "struct('cases:next', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], struct('cases:unit', never(est_belle('la Coccinelle'))))",
+        "struct('cases:next', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], struct('cases:split', never(est_belle('la Coccinelle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [S2], [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [never(est_belle('la Coccinelle'))], [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [T2], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [U2], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [V2], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [W2], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(est_belle('la Coccinelle'))), [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(est_belle('la Coccinelle'))), [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(est_belle('la Coccinelle')), X2)",
+      "answers": [
+        "struct('cases:opposite', never(est_belle('la Coccinelle')), est_belle('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), 'none')",
+      "answers": [
+        "struct('cases:branch', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), Y2)",
+      "answers": [
+        "struct('cases:assume', [[never(est_belle('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [never(est_belle('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_belle('la Coccinelle')), [never(est_belle('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), Z2)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], est_belle('la Coccinelle'), A3)",
+      "answers": [
+        "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], est_belle('la Coccinelle'), [never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(est_bleue('la Coccinelle'))], est_belle('la Coccinelle'), B3)",
+      "answers": [
+        "struct('cases:without', [never(est_bleue('la Coccinelle'))], est_belle('la Coccinelle'), [never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], est_belle('la Coccinelle'), C3)",
+      "answers": [
+        "struct('cases:without', [], est_belle('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), D3)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [never(est_verte('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], est_belle('la Coccinelle'), E3)",
+      "answers": [
+        "struct('cases:without', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], est_belle('la Coccinelle'), [never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(est_verte('la Coccinelle'))], est_belle('la Coccinelle'), F3)",
+      "answers": [
+        "struct('cases:without', [never(est_verte('la Coccinelle'))], est_belle('la Coccinelle'), [never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), G3)",
+      "answers": [
+        "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_belle('la Coccinelle')), [est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_belle('la Coccinelle'), H3)",
+      "answers": [
+        "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_belle('la Coccinelle'), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_bleue('la Coccinelle')], est_belle('la Coccinelle'), I3)",
+      "answers": [
+        "struct('cases:without', [est_bleue('la Coccinelle')], est_belle('la Coccinelle'), [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), J3)",
+      "answers": [
+        "struct('cases:assume', [], never(est_belle('la Coccinelle')), est_belle('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], K3)",
+      "answers": [
+        "struct('cases:solve', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], L3)",
+      "answers": [
+        "struct('cases:next', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], struct('cases:unit', never(est_bleue('la Coccinelle'))))",
+        "struct('cases:next', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], struct('cases:unit', never(est_verte('la Coccinelle'))))",
+        "struct('cases:next', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], struct('cases:split', never(est_bleue('la Coccinelle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [M3], [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [never(est_bleue('la Coccinelle'))], [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+        "struct('cases:member', [never(est_verte('la Coccinelle'))], [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N3], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [never(est_verte('la Coccinelle'))], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(est_bleue('la Coccinelle'))), [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], O3)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(est_bleue('la Coccinelle'))), [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(est_bleue('la Coccinelle')), P3)",
+      "answers": [
+        "struct('cases:opposite', never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), Q3)",
+      "answers": [
+        "struct('cases:branch', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), R3)",
+      "answers": [
+        "struct('cases:assume', [[never(est_bleue('la Coccinelle'))], [never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_bleue('la Coccinelle')), [never(est_bleue('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_bleue('la Coccinelle')), [never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_bleue('la Coccinelle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), S3)",
+      "answers": [
+        "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_bleue('la Coccinelle')), [never(est_verte('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(est_verte('la Coccinelle'))], est_bleue('la Coccinelle'), T3)",
+      "answers": [
+        "struct('cases:without', [never(est_verte('la Coccinelle'))], est_bleue('la Coccinelle'), [never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], est_bleue('la Coccinelle'), U3)",
+      "answers": [
+        "struct('cases:without', [], est_bleue('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), V3)",
+      "answers": [
+        "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), [[est_verte('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_bleue('la Coccinelle')), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_bleue('la Coccinelle')), [est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_bleue('la Coccinelle'), W3)",
+      "answers": [
+        "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_bleue('la Coccinelle'), [est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_bleue('la Coccinelle')], est_bleue('la Coccinelle'), X3)",
+      "answers": [
+        "struct('cases:without', [est_bleue('la Coccinelle')], est_bleue('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), Y3)",
+      "answers": [
+        "struct('cases:assume', [], never(est_bleue('la Coccinelle')), est_bleue('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], Z3)",
+      "answers": [
+        "struct('cases:solve', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], A4)",
+      "answers": [
+        "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], struct('cases:unit', never(est_verte('la Coccinelle'))))",
+        "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], struct('cases:unit', est_verte('la Coccinelle')))",
+        "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], struct('cases:split', never(est_verte('la Coccinelle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_verte('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B4], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [never(est_verte('la Coccinelle'))], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])",
+        "struct('cases:member', [est_verte('la Coccinelle')], [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C4], [[est_verte('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [est_verte('la Coccinelle')], [[est_verte('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(est_verte('la Coccinelle'))), [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], D4)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(est_verte('la Coccinelle'))), [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(est_verte('la Coccinelle')), E4)",
+      "answers": [
+        "struct('cases:opposite', never(est_verte('la Coccinelle')), est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), F4)",
+      "answers": [
+        "struct('cases:branch', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), G4)",
+      "answers": [
+        "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [never(est_verte('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_verte('la Coccinelle')), [never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), H4)",
+      "answers": [
+        "struct('cases:assume', [[est_verte('la Coccinelle')]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [est_verte('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_verte('la Coccinelle')], est_verte('la Coccinelle'), I4)",
+      "answers": [
+        "struct('cases:without', [est_verte('la Coccinelle')], est_verte('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], est_verte('la Coccinelle'), J4)",
+      "answers": [
+        "struct('cases:without', [], est_verte('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), K4)",
+      "answers": [
+        "struct('cases:assume', [], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[]], L4)",
+      "answers": [
+        "struct('cases:solve', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[]], M4)",
+      "answers": [
+        "struct('cases:next', [[]], 'empty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[]])",
+      "answers": [
+        "struct('cases:member', [], [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N4], [[]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', 'empty', [[]], O4)",
+      "answers": [
+        "struct('cases:step', 'empty', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', est_verte(P4))",
+      "answers": [
+        "struct('cases:possible', est_verte('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', est_bleue(Q4))",
+      "answers": [
+        "struct('cases:possible', est_bleue('la Coccinelle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "est_belle(R4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'cas ouvert', S4, T4)",
+      "answers": [
+        "struct('le:answer', 'cas ouvert', 'la Coccinelle', [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "open_case(est_verte(U4), V4)",
+      "answers": [
+        "open_case(est_verte('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', est_verte('la Coccinelle'), W4)",
+      "answers": [
+        "struct('cases:connected', est_verte('la Coccinelle'), [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_verte('la Coccinelle')], [], X4)",
+      "answers": [
+        "struct('cases:reach', [est_verte('la Coccinelle')], [], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [], [], Y4, Z4, A5)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [], [], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], ...B5], B5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [], C5)",
+      "answers": [
+        "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(est_verte('la Coccinelle'))], [], D5)",
+      "answers": [
+        "struct('cases:atoms', [never(est_verte('la Coccinelle'))], [], [est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], E5, F5, G5)",
+      "answers": [
+        "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], ...H5], H5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], I5)",
+      "answers": [
+        "struct('cases:atoms', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], J5)",
+      "answers": [
+        "struct('cases:atoms', [est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], K5)",
+      "answers": [
+        "struct('cases:atoms', [], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], L5, M5, N5)",
+      "answers": [
+        "struct('cases:collect', [], [], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], O5, O5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle')], P5)",
+      "answers": [
+        "struct('cases:reach', [est_verte('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_verte('la Coccinelle'), [est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle')], Q5)",
+      "answers": [
+        "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_verte('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_verte('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], R5, S5, T5)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], ...U5], U5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_verte('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_verte('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], V5)",
+      "answers": [
+        "struct('cases:atoms', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], W5)",
+      "answers": [
+        "struct('cases:atoms', [never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], X5, Y5, Z5)",
+      "answers": [
+        "struct('cases:collect', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')]], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], A6, A6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], B6, C6, D6)",
+      "answers": [
+        "struct('cases:collect', [], [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], E6, E6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], F6)",
+      "answers": [
+        "struct('cases:reach', [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], G6, H6, I6)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], J6, J6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], K6, L6, M6)",
+      "answers": [
+        "struct('cases:collect', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))]], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], N6, N6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:known', [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_verte('la Coccinelle'), [est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], O6, P6, Q6)",
+      "answers": [
+        "struct('cases:collect', [], [est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], R6, R6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], S6)",
+      "answers": [
+        "struct('cases:reach', [est_bleue('la Coccinelle'), est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], T6)",
+      "answers": [
+        "struct('cases:reach', [est_belle('la Coccinelle'), est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], U6)",
+      "answers": [
+        "struct('cases:reach', [est_verte('la Coccinelle')], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_verte('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_verte('la Coccinelle'), [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], V6)",
+      "answers": [
+        "struct('cases:reach', [], [est_belle('la Coccinelle'), est_bleue('la Coccinelle'), est_verte('la Coccinelle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', W6))",
+      "answers": [
+        "struct('cases:solve', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], X6)",
+      "answers": [
+        "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:unit', never(est_verte('la Coccinelle'))))",
+        "struct('cases:next', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:split', never(est_verte('la Coccinelle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Y6], [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": [
+        "struct('cases:member', [never(est_verte('la Coccinelle'))], [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z6], [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A7], [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B7], [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(est_verte('la Coccinelle'))), [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', C7))",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(est_verte('la Coccinelle'))), [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), struct('cases:open', D7))",
+      "answers": [
+        "struct('cases:branch', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), struct('cases:open', [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), E7)",
+      "answers": [
+        "struct('cases:assume', [[never(est_verte('la Coccinelle'))], [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), F7)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))], [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])",
+      "answers": [
+        "struct('cases:member', never(est_verte('la Coccinelle')), [est_belle('la Coccinelle'), never(est_verte('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), G7)",
+      "answers": [
+        "struct('cases:assume', [[est_verte('la Coccinelle'), est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [est_verte('la Coccinelle'), est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [est_bleue('la Coccinelle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_verte('la Coccinelle'), H7)",
+      "answers": [
+        "struct('cases:without', [est_verte('la Coccinelle'), est_bleue('la Coccinelle')], est_verte('la Coccinelle'), [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_bleue('la Coccinelle')], est_verte('la Coccinelle'), I7)",
+      "answers": [
+        "struct('cases:without', [est_bleue('la Coccinelle')], est_verte('la Coccinelle'), [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), J7)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], never(est_verte('la Coccinelle')), est_verte('la Coccinelle'), [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(est_verte('la Coccinelle')), [never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], est_verte('la Coccinelle'), K7)",
+      "answers": [
+        "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], est_verte('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(est_bleue('la Coccinelle'))], est_verte('la Coccinelle'), L7)",
+      "answers": [
+        "struct('cases:without', [never(est_bleue('la Coccinelle'))], est_verte('la Coccinelle'), [never(est_bleue('la Coccinelle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], M7)",
+      "answers": [
+        "struct('cases:solve', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', [est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], N7)",
+      "answers": [
+        "struct('cases:next', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:unit', est_bleue('la Coccinelle')))",
+        "struct('cases:next', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:split', est_bleue('la Coccinelle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [O7], [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])",
+      "answers": [
+        "struct('cases:member', [est_bleue('la Coccinelle')], [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', est_bleue('la Coccinelle')), [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], P7)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', est_bleue('la Coccinelle')), [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], struct('cases:open', [est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', est_bleue('la Coccinelle'), Q7)",
+      "answers": [
+        "struct('cases:opposite', est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), R7)",
+      "answers": [
+        "struct('cases:branch', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), struct('cases:open', [est_bleue('la Coccinelle'), est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), S7)",
+      "answers": [
+        "struct('cases:assume', [[est_bleue('la Coccinelle')], [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), [[est_belle('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), T7)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))]], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), [[est_belle('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', est_bleue('la Coccinelle'), [never(est_bleue('la Coccinelle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], never(est_bleue('la Coccinelle')), U7)",
+      "answers": [
+        "struct('cases:without', [est_belle('la Coccinelle'), never(est_bleue('la Coccinelle'))], never(est_bleue('la Coccinelle')), [est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(est_bleue('la Coccinelle'))], never(est_bleue('la Coccinelle')), V7)",
+      "answers": [
+        "struct('cases:without', [never(est_bleue('la Coccinelle'))], never(est_bleue('la Coccinelle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], never(est_bleue('la Coccinelle')), W7)",
+      "answers": [
+        "struct('cases:without', [], never(est_bleue('la Coccinelle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), X7)",
+      "answers": [
+        "struct('cases:assume', [], est_bleue('la Coccinelle'), never(est_bleue('la Coccinelle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[est_belle('la Coccinelle')]], Y7)",
+      "answers": [
+        "struct('cases:solve', [[est_belle('la Coccinelle')]], struct('cases:open', [est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[est_belle('la Coccinelle')]], Z7)",
+      "answers": [
+        "struct('cases:next', [[est_belle('la Coccinelle')]], struct('cases:unit', est_belle('la Coccinelle')))",
+        "struct('cases:next', [[est_belle('la Coccinelle')]], struct('cases:split', est_belle('la Coccinelle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[est_belle('la Coccinelle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A8], [[est_belle('la Coccinelle')]])",
+      "answers": [
+        "struct('cases:member', [est_belle('la Coccinelle')], [[est_belle('la Coccinelle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', est_belle('la Coccinelle')), [[est_belle('la Coccinelle')]], B8)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', est_belle('la Coccinelle')), [[est_belle('la Coccinelle')]], struct('cases:open', [est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', est_belle('la Coccinelle'), C8)",
+      "answers": [
+        "struct('cases:opposite', est_belle('la Coccinelle'), never(est_belle('la Coccinelle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[est_belle('la Coccinelle')]], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), D8)",
+      "answers": [
+        "struct('cases:branch', [[est_belle('la Coccinelle')]], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), struct('cases:open', [est_belle('la Coccinelle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[est_belle('la Coccinelle')]], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), E8)",
+      "answers": [
+        "struct('cases:assume', [[est_belle('la Coccinelle')]], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), F8)",
+      "answers": [
+        "struct('cases:assume', [], est_belle('la Coccinelle'), never(est_belle('la Coccinelle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [], G8)",
+      "answers": [
+        "struct('cases:solve', [], struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', H8, [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', never(est_verte('la Coccinelle')), [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')])",
+        "struct('cases:member', est_bleue('la Coccinelle'), [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')])",
+        "struct('cases:member', est_belle('la Coccinelle'), [never(est_verte('la Coccinelle')), est_bleue('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', I8, [est_bleue('la Coccinelle'), est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_bleue('la Coccinelle'), [est_bleue('la Coccinelle'), est_belle('la Coccinelle')])",
+        "struct('cases:member', est_belle('la Coccinelle'), [est_bleue('la Coccinelle'), est_belle('la Coccinelle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', J8, [est_belle('la Coccinelle')])",
+      "answers": [
+        "struct('cases:member', est_belle('la Coccinelle'), [est_belle('la Coccinelle')])"
       ]
     }
   ]

@@ -14,12 +14,16 @@ Gentzen a donné des règles pour tirer une conclusion d’une disjonction en la
 
 ## Ce que nous indiquons à eyemind
 
-La Coccinelle est une voiture verte ou bleue. Chacune des couleurs implique la beauté.
+La Coccinelle est une voiture verte ou bleue. Chacune des couleurs implique la beauté. `ou` dans une conclusion dit qu’au moins l’une des deux est vraie, et `il est certain que` demande ce qui vaut dans tous les cas.
 
 ## Ce qu’eyemind conclut
 
 ```text
-la Coccinelle est belle.
+% requête belle
+il est certain que la Coccinelle est belle.
+
+% requête cas ouvert
+il reste à savoir si la Coccinelle est verte, comme dans [la Coccinelle est belle, la Coccinelle est bleue, il n'est jamais vrai que la Coccinelle est verte].
 ```
 
 ## Ce que la preuve établit

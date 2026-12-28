@@ -1,23 +1,26 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/lucht/"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 12,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'exceedances', iri('https://example.org/lucht/stationsplein'), 8, 5)",
-    "struct('le:answer', 'exceedances', iri('https://example.org/lucht/stationsplein'), 9, 31)",
-    "struct('le:answer', 'exceedances', iri('https://example.org/lucht/havenkade'), 9, 14)",
-    "struct('le:answer', 'exceedances', iri('https://example.org/lucht/havenkade'), 10, 2)",
-    "struct('le:answer', 'counts', iri('https://example.org/lucht/stationsplein'), 2)",
-    "struct('le:answer', 'counts', iri('https://example.org/lucht/parkweg'), 0)",
-    "struct('le:answer', 'counts', iri('https://example.org/lucht/havenkade'), 2)",
-    "struct('le:answer', 'highest', iri('https://example.org/lucht/stationsplein'), 231)",
-    "struct('le:answer', 'highest', iri('https://example.org/lucht/parkweg'), 81)",
-    "struct('le:answer', 'highest', iri('https://example.org/lucht/havenkade'), 214)",
-    "struct('le:answer', 'missing', iri('https://example.org/lucht/stationsplein'), 10, 'maintenance')",
-    "struct('le:answer', 'missing', iri('https://example.org/lucht/parkweg'), 9, 'unknown')"
+    "struct('le:answer', 'exceedances', ex:stationsplein, 8, 5)",
+    "struct('le:answer', 'exceedances', ex:stationsplein, 9, 31)",
+    "struct('le:answer', 'exceedances', ex:havenkade, 9, 14)",
+    "struct('le:answer', 'exceedances', ex:havenkade, 10, 2)",
+    "struct('le:answer', 'counts', ex:stationsplein, 2)",
+    "struct('le:answer', 'counts', ex:parkweg, 0)",
+    "struct('le:answer', 'counts', ex:havenkade, 2)",
+    "struct('le:answer', 'highest', ex:stationsplein, 231)",
+    "struct('le:answer', 'highest', ex:parkweg, 81)",
+    "struct('le:answer', 'highest', ex:havenkade, 214)",
+    "struct('le:answer', 'missing', ex:stationsplein, 10, 'maintenance')",
+    "struct('le:answer', 'missing', ex:parkweg, 9, 'unknown')"
   ],
   "halted": false,
   "failures": []

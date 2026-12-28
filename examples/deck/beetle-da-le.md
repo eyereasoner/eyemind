@@ -14,12 +14,16 @@ Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklus
 
 ## Hvad vi fortæller eyemind
 
-Boblen er en grøn eller blå bil. Begge farver indebærer skønhed.
+Boblen er en grøn eller blå bil. Begge farver indebærer skønhed. `eller` i en konklusion siger, at mindst en af de to gælder, og `det er sikkert at` spørger, hvad der gælder i alle tilfælde.
 
 ## Hvad eyemind konkluderer
 
 ```text
-Boblen er smuk.
+% forespørgsel smuk
+det er sikkert at Boblen er smuk.
+
+% forespørgsel åbent tilfælde
+det er åbent om Boblen er grøn, som i [Boblen er blå, Boblen er smuk, det er aldrig tilfældet at Boblen er grøn].
 ```
 
 ## Hvad beviset viser

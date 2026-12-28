@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 0,
+  "claims": 2,
+  "steps": 9,
   "answers": [
-    "struct('le:answer', 'belo')"
+    "struct('le:answer', 'belo', 'o Carocha')",
+    "struct('le:answer', 'caso aberto', 'o Carocha', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

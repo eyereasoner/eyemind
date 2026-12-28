@@ -1,0 +1,72 @@
+% Two unknown choices make an inspection certain, and a question shows the
+% case that leaves the paint test open.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is matte.
+    *a car* is glossy.
+    *a car* is old.
+    *a car* is new.
+    *a car* is rusty.
+    *a car* needs a paint test.
+    *a car* needs an inspection.
+
+the knowledge base corners includes:
+% A beetle is green or blue, and matte or glossy. Nobody knows which. What can
+% we be sure of, and what would we have to look at the car for?
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is matte or the car is glossy
+    if the car is a vehicle.
+
+% The four corners each need an inspection. Two of them get there by a paint
+% test.
+a car needs a paint test
+    if the car is green
+    and the car is matte.
+
+a car needs a paint test
+    if the car is blue
+    and the car is glossy.
+
+a car needs an inspection
+    if the car needs a paint test.
+
+a car needs an inspection
+    if the car is green
+    and the car is glossy.
+
+a car needs an inspection
+    if the car is blue
+    and the car is matte.
+
+% An old car would be rusty, and this one is not.
+it is never the case that beetle is rusty.
+
+a car is rusty
+    if the car is old.
+
+a car is old or the car is new
+    if the car is a vehicle.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query inspection is:
+    it is certain that which car needs an inspection.
+
+query new is:
+    it is certain that which car is new.
+
+query never old is:
+    it is certain that it is never the case that which car is old.
+
+query paint is:
+    it is open whether which car needs a paint test, as in which case.

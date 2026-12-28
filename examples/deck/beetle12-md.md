@@ -2,7 +2,7 @@
 
 *Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful.*
 
-[beetle12-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
+[beetle12-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
 
 ## The question
 

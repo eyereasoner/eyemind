@@ -9,6 +9,7 @@ import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { loadCases as loadDlCases } from '../dl-conformance/run.js';
 import { loadCases as loadMdCases } from '../md-conformance/run.js';
+import { loadCases as loadN3Cases } from '../n3-conformance/run.js';
 import { documentTerms, lsJsonToProof, proofToLsJson } from '../src/ls-jsonld-proofs.js';
 import { encodeCborLd } from '../src/cbor-ld.js';
 import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
@@ -635,7 +636,7 @@ export const tests = [
 
   ['the Beetle examples reason about every case in the browser', async (page, base) => {
     const p = driver(page);
-    for (const name of ['beetle-limit', 'beetle-conditional', 'beetle-limit-md', 'beetle-conditional-md', 'beetle12-md']) {
+    for (const name of ['beetle-limit', 'beetle-conditional', 'beetle-limit-md', 'beetle-conditional-md', 'beetle12-md', 'beetle-limit-n3', 'beetle-limit-en-le']) {
       const entry = manifest.find((example) => example.name === name);
       await p.open(`${base}#example=${name}`);
       await p.run();
@@ -1339,7 +1340,7 @@ query(or(q(X), r(X)))`));
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../DL-SPEC', '../MD-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../DL-SPEC', '../MD-SPEC', '../N3-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Paper').getAttribute('href')"), '../PAPER');
 
@@ -1406,6 +1407,11 @@ query(or(q(X), r(X)))`));
     await ready(mdCount);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Markdown');
     await runSample('presence and absence', mdCount);
+    await p.follow('#n3-suite', new URL('conformance?suite=n3', base).href);
+    const n3Count = loadN3Cases().length;
+    await ready(n3Count);
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Notation3');
+    await runSample('scope', n3Count);
     // The JSON-LD cases are part of the Logic Script suite, which an older link to them opens.
     await p.follow('#ls-suite', new URL('conformance', base).href);
     await ready(count);

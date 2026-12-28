@@ -1,17 +1,20 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 6,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Study')], 'individuen')",
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Replication')], 'individuen')",
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', iri('https://example.org/research-catalog#Dataset')], 'individuen')",
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['onderscheid', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definitie')",
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['verbonden paren', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'paren')",
-    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['omgekeerde verbanden', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'overeenkomende paren')"
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', ex:Study], 'individuen')",
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', ex:Replication], 'individuen')",
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['instanties van', ex:Dataset], 'individuen')",
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['onderscheid', ex:Replication, ex:Study], 'definitie')",
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['verbonden paren', ex:Study, ex:uses, ex:Dataset], 'paren')",
+    "struct('le:answer', 'vragen', 'onderzoekscatalogus', ['omgekeerde verbanden', ex:uses, ex:usedBy], 'overeenkomende paren')"
   ],
   "halted": false,
   "failures": []

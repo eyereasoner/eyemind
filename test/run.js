@@ -10,7 +10,7 @@
 //     npm test -- -k skolem          only tests whose line contains "skolem"
 //     npm test -- w3c                only the upstream suites and EARL reports
 //
-// Sections: unit, examples, ls-conformance, le-conformance, pl-conformance, dl-conformance, md-conformance,
+// Sections: unit, examples, ls-conformance, le-conformance, pl-conformance, dl-conformance, md-conformance, n3-conformance,
 // mobibench, cli, playground. The playground section needs Chrome (CHROME
 // names it when it is not on the PATH); without one it says so and runs
 // nothing. Each test prints OK or FAIL, its

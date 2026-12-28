@@ -38,7 +38,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfFactTerms, rdfFacts, rdfFormat, writeRdf } from './rdf.js';
 import { isYamlMessageLog, yamlLdJson } from './yaml.js';
 import { decodeCborLd, isCborLd } from './cbor-ld.js';
-import { resultToN3, compileSources, readN3Data } from './n3.js';
+import { resultToN3, compileSources, loadCompiled, readN3Data } from './n3.js';
 import { CREDENTIAL_STATEMENTS, compileJsonLdRules, graphTermWriter, programJson, lsJsonCatalogue, LS_JSONLD, LS_JSONLD_CONTEXT, LS_JSONLD_CONTEXT_URL, LS_JSONLD_GRAPH_TERMS, LS_JSONLD_RDF_CHECKS, logicalAnswer, orderedLsJsonDataset } from './jsonld-rules.js';
 import { RDF_PROFILES, RESULT_FORMATS, optional } from './optional.js';
 import { libraryText } from './srl-functions.js';
@@ -469,7 +469,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const sources = inputs.map(([t, n], k) => (kinds[k] === 'rdf' ? rdf(t, n, k) : [t, n]));
     const compiled = compileSources(sources, { base: base ?? '', baseOf: (n) => baseOf(n) ?? '', readFile: io?.readFile ?? null, readDocument: io?.readDocument ?? null,
       source: inputs.map(([, n]) => n).join(', '), native: true, goals });
-    return { kind: 'n3', program: compiled.nativeProgram ?? loadSources([[compiled.program, inputs[kinds.indexOf('n3')][1]]], io),
+    return { kind: 'n3', program: loadCompiled(compiled, (program) => loadSources([[program, inputs[kinds.indexOf('n3')][1]]], io)),
       get text() { return compiled.program; }, prefixes: compiled.doc.prefixes, compiled };
   }
   // RDF data alone runs as rdf/4 facts, stated as terms, and written as text

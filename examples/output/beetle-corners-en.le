@@ -1,0 +1,11 @@
+% query inspection
+it is certain that beetle needs an inspection.
+
+% query new
+it is certain that beetle is new.
+
+% query never old
+it is certain that it is never the case that beetle is old.
+
+% query paint
+it is open whether beetle needs a paint test, as in [beetle is glossy, beetle is green, beetle needs an inspection, it is never the case that beetle is blue, it is never the case that beetle is matte, it is never the case that beetle needs a paint test].

@@ -14,12 +14,16 @@ Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowi
 
 ## Co mówimy eyemind
 
-Zielony rozgałęzia się na sympatyczny i ładny, z czterema liśćmi dla każdej cechy. Niebieski i osiem liści implikują piękno.
+Zielony rozgałęzia się na sympatyczny i ładny, z czterema liśćmi dla każdej cechy. Niebieski i osiem liści implikują piękno. `lub` we wniosku mówi, że zachodzi co najmniej jedno z dwojga, a `jest pewne że` pyta, co zachodzi w każdym przypadku.
 
 ## Co wnioskuje eyemind
 
 ```text
-Garbus jest piękny.
+% zapytanie piękny
+jest pewne że Garbus jest piękny.
+
+% zapytanie otwarty przypadek
+pozostaje otwarte czy Garbus jest sympatyczny, jak w [Garbus jest piękny, Garbus jest sympatyczny11, Garbus jest sympatyczny21, Garbus jest zielony, Garbus jest ładny, Garbus jest ładny1, Garbus jest ładny11, Garbus jest ładny21, nigdy nie jest prawdą że Garbus jest sympatyczny].
 ```
 
 ## Co ustala dowód

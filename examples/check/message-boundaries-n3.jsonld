@@ -1,20 +1,24 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/messages#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 9,
   "steps": 19,
   "answers": [
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#position'), 1)",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), iri('https://example.org/messages#temperature'), 22)",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#position'), 3)",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#observation'), bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), iri('https://example.org/messages#temperature'), 23)",
-    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), iri('https://example.org/messages#heartbeat'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-    "rdf(iri('https://example.org/messages#log'), iri('https://example.org/messages#messages'), 3)",
-    "rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages#reusedLabelIsDistinct'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    "rdf(:log, :messages, 3)",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), :position, 1)",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), :observation, bnode('n3', 's1.message-boundaries-n3.trig#message1.reading'))",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message1'), :temperature, 22)",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), :position, 3)",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), :observation, bnode('n3', 's1.message-boundaries-n3.trig#message3.reading'))",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message3'), :temperature, 23)",
+    "rdf(iri('urn:eyemind:message-log:message-boundaries-n3.trig#message2'), :heartbeat, literal('true', datatype(xsd:boolean)))",
+    "rdf(:scope, :reusedLabelIsDistinct, literal('true', datatype(xsd:boolean)))"
   ],
   "halted": false,
   "failures": []

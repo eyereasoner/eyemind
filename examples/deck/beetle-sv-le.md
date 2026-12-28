@@ -14,12 +14,16 @@ Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa d
 
 ## Vad vi berättar för eyemind
 
-Bubblan är en grön eller blå bil. Båda färgerna medför skönhet.
+Bubblan är en grön eller blå bil. Båda färgerna medför skönhet. `eller` i en slutsats säger att minst en av de två gäller, och `det är säkert att` frågar vad som gäller i alla fall.
 
 ## Vad eyemind drar för slutsats
 
 ```text
-Bubblan är vacker.
+% fråga vacker
+det är säkert att Bubblan är vacker.
+
+% fråga öppet fall
+det är öppet om Bubblan är grön, som i [det är aldrig så att Bubblan är grön, Bubblan är blå, Bubblan är vacker].
 ```
 
 ## Vad beviset visar

@@ -1,88 +1,92 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/universalInstance'), iri('http://example.org/holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "rdf(:universalInstance, :holds, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/bob'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/bob')]))"
+      "term": "rdf(:bob, :mother, bnode('n3', ['y', :bob]))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/liz'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/liz')]))"
+      "term": "rdf(:liz, :mother, bnode('n3', ['y', :liz]))"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/universalInstance'), iri('http://example.org/holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:universalInstance, :holds, literal('true', datatype(xsd:boolean)))",
       "by": "clause(3)",
       "bindings": [],
       "uses": [
-        "rdf(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'))"
+        "rdf(:s, :p, :o)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'))",
+      "fact": "rdf(:s, :p, :o)",
       "by": "clause(1)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/s')"
+          "value": ":s"
         }
       ],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/bob')]))",
+      "fact": "rdf(:bob, :mother, bnode('n3', ['y', :bob]))",
       "by": "clause(4)",
       "bindings": [
         {
           "variable": "Mother",
-          "value": "bnode('n3', ['y', iri('http://example.org/bob')])"
+          "value": "bnode('n3', ['y', :bob])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/bob')]))"
+        "rdf(:bob, :hasMother, bnode('n3', ['y', :bob]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/bob')]))",
+      "fact": "rdf(:bob, :hasMother, bnode('n3', ['y', :bob]))",
       "by": "clause(2)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         }
       ],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/liz'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/liz')]))",
+      "fact": "rdf(:liz, :mother, bnode('n3', ['y', :liz]))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "Mother",
-          "value": "bnode('n3', ['y', iri('http://example.org/liz')])"
+          "value": "bnode('n3', ['y', :liz])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/liz'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/liz')]))"
+        "rdf(:liz, :hasMother, bnode('n3', ['y', :liz]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/liz'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/liz')]))",
+      "fact": "rdf(:liz, :hasMother, bnode('n3', ['y', :liz]))",
       "by": "clause(2)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/liz')"
+          "value": ":liz"
         }
       ],
       "uses": []
@@ -91,51 +95,51 @@
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/universalInstance'), iri('http://example.org/holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/bob')]))",
-        "rdf(iri('http://example.org/liz'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/liz')]))"
+        "rdf(:universalInstance, :holds, literal('true', datatype(xsd:boolean)))",
+        "rdf(:bob, :mother, bnode('n3', ['y', :bob]))",
+        "rdf(:liz, :mother, bnode('n3', ['y', :liz]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/universalInstance'), iri('http://example.org/holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:universalInstance, :holds, literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "rdf(iri('http://example.org/universalInstance'), iri('http://example.org/holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:universalInstance, :holds, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'))",
+      "goal": "rdf(:s, :p, :o)",
       "answers": [
-        "rdf(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'))"
+        "rdf(:s, :p, :o)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/hasMother'), A)",
+      "goal": "rdf(:bob, :hasMother, A)",
       "answers": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/bob')]))"
+        "rdf(:bob, :hasMother, bnode('n3', ['y', :bob]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/liz'), iri('http://example.org/hasMother'), B)",
+      "goal": "rdf(:liz, :hasMother, B)",
       "answers": [
-        "rdf(iri('http://example.org/liz'), iri('http://example.org/hasMother'), bnode('n3', ['y', iri('http://example.org/liz')]))"
+        "rdf(:liz, :hasMother, bnode('n3', ['y', :liz]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/mother'), C)",
+      "goal": "rdf(:bob, :mother, C)",
       "answers": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/bob')]))"
+        "rdf(:bob, :mother, bnode('n3', ['y', :bob]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/liz'), iri('http://example.org/mother'), D)",
+      "goal": "rdf(:liz, :mother, D)",
       "answers": [
-        "rdf(iri('http://example.org/liz'), iri('http://example.org/mother'), bnode('n3', ['y', iri('http://example.org/liz')]))"
+        "rdf(:liz, :mother, bnode('n3', ['y', :liz]))"
       ]
     }
   ]

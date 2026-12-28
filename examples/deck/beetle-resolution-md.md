@@ -2,7 +2,7 @@
 
 *An explicit exclusion eliminates blue and then pretty, leaving green and nice.*
 
-[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
+[beetle-resolution-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-resolution-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-resolution-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-resolution-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-resolution-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-resolution-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution)
 
 ## The question
 

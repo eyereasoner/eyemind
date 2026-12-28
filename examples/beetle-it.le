@@ -1,27 +1,33 @@
-% Il Maggiolino è un’automobile verde o blu. Entrambi i colori implicano la bellezza.
-% Il verdetto checked conferma la conclusione per entrambi i colori.
+% Un’automobile è verde o blu, e ciascuno dei colori rende bello il Maggiolino.
+% Resta aperto un caso in cui il Maggiolino non è verde.
 % Gerhard Gentzen (1935)
 
 il linguaggio obiettivo è: prolog.
 
 i modelli sono:
     *un oggetto* è un’automobile.
-    *un oggetto* ha la proprietà *una proprietà* o *una proprietà*.
-    *una proprietà* implica bello.
+    *un oggetto* è verde.
+    *un oggetto* è blu.
     *un oggetto* è bello.
 
 la base di conoscenza include:
-    il Maggiolino è un’automobile.
-    verde implica bello.
-    blu implica bello.
+il Maggiolino è un’automobile.
 
-    un oggetto X ha la proprietà verde o blu
-        se X è un’automobile.
+% Vale una delle due, e nessuno dice quale.
+un oggetto X è verde o X è blu
+    se X è un’automobile.
 
-    un oggetto X è bello
-        se X ha la proprietà una proprietà Y o una proprietà Z
-        e Y implica bello
-        e Z implica bello.
+% Ogni colore basta.
+un oggetto X è bello
+    se X è verde.
 
+un oggetto X è bello
+    se X è blu.
+
+% Ciò che vale in ogni caso è certo, e un caso aperto mostra un’automobile
+% senza la proprietà richiesta.
 interrogazione bello è:
-    il Maggiolino è bello.
+    è certo che quale oggetto è bello.
+
+interrogazione caso aperto è:
+    resta aperto se quale oggetto è verde, come in quale caso.

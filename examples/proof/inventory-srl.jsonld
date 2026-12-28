@@ -1,95 +1,99 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/inventory#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)"
+      "term": "inf(:bolt, :locations, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)"
+      "term": "inf(:bolt, :total, 200)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)"
+      "term": "inf(:bolt, :smallest, 80)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)"
+      "term": "inf(:bolt, :largest, 120)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)"
+      "term": "inf(:nut, :locations, 1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)"
+      "term": "inf(:nut, :total, 500)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)"
+      "term": "inf(:nut, :smallest, 500)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)"
+      "term": "inf(:nut, :largest, 500)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))"
+      "term": "inf(:bolt, rdf:type, :Product)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))"
+      "term": "inf(:nut, rdf:type, :Product)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#gear'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))"
+      "term": "inf(:gear, rdf:type, :Product)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))"
+      "term": "inf(:s1, :product, :bolt)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))"
+      "term": "inf(:s1, :location, :ghent)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#quantity'), 120)"
+      "term": "inf(:s1, :quantity, 120)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))"
+      "term": "inf(:s2, :product, :bolt)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#lyon'))"
+      "term": "inf(:s2, :location, :lyon)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#quantity'), 80)"
+      "term": "inf(:s2, :quantity, 80)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut'))"
+      "term": "inf(:s3, :product, :nut)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))"
+      "term": "inf(:s3, :location, :ghent)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#quantity'), 500)"
+      "term": "inf(:s3, :quantity, 500)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)",
+      "fact": "inf(:bolt, :locations, 2)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -105,11 +109,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -125,11 +129,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -161,36 +165,36 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
+      "fact": "rdf(:bolt, rdf:type, :Product)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)",
+      "fact": "inf(:bolt, :total, 200)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -206,11 +210,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -226,11 +230,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -262,29 +266,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)",
+      "fact": "inf(:bolt, :smallest, 80)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -300,11 +304,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -320,11 +324,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -356,29 +360,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)",
+      "fact": "inf(:bolt, :largest, 120)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -394,11 +398,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -414,11 +418,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -450,29 +454,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)",
+      "fact": "inf(:nut, :locations, 1)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -488,11 +492,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -508,11 +512,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -544,36 +548,36 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
+      "fact": "rdf(:nut, rdf:type, :Product)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)",
+      "fact": "inf(:nut, :total, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -589,11 +593,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -609,11 +613,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -645,29 +649,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)",
+      "fact": "inf(:nut, :smallest, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -683,11 +687,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -703,11 +707,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -739,29 +743,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)",
+      "fact": "inf(:nut, :largest, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -777,11 +781,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -797,11 +801,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -833,29 +837,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)",
+      "fact": "rdf(:bolt, :locations, 2)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -871,11 +875,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -891,11 +895,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -927,29 +931,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)",
+      "fact": "rdf(:bolt, :total, 200)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -965,11 +969,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -985,11 +989,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -1021,29 +1025,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)",
+      "fact": "rdf(:bolt, :smallest, 80)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -1059,11 +1063,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -1079,11 +1083,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -1115,29 +1119,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)",
+      "fact": "rdf(:bolt, :largest, 120)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#bolt')"
+          "value": ":bolt"
         },
         {
           "variable": "S_2",
@@ -1153,11 +1157,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt], [:bolt]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#bolt')]]"
+          "value": "[[:bolt]]"
         },
         {
           "variable": "L",
@@ -1173,11 +1177,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]]"
+          "value": "[[:ghent, 120], [:lyon, 80]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')]"
+          "value": "[:ghent, :lyon]"
         },
         {
           "variable": "N",
@@ -1209,29 +1213,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#bolt')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]])",
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])",
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "rdf(:bolt, rdf:type, :Product)",
+        "findall_sorted([:bolt], and(rdf(A, :product, :bolt), rdf(A, :location, B), rdf(A, :quantity, C)), [[:bolt], [:bolt]])",
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])",
+        "srl_member([:bolt], [[:bolt]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :bolt), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 120], [:lyon, 80]])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])",
+        "srl_count_distinct([:ghent, :lyon], 2)",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_sum([120, 80], 200)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_min([120, 80], 80)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])",
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])",
         "srl_max([120, 80], 120)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)",
+      "fact": "rdf(:nut, :locations, 1)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -1247,11 +1251,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -1267,11 +1271,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -1303,29 +1307,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)",
+      "fact": "rdf(:nut, :total, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -1341,11 +1345,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -1361,11 +1365,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -1397,29 +1401,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)",
+      "fact": "rdf(:nut, :smallest, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -1435,11 +1439,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -1455,11 +1459,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -1491,29 +1495,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)",
+      "fact": "rdf(:nut, :largest, 500)",
       "by": "clause(25)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/inventory#nut')"
+          "value": ":nut"
         },
         {
           "variable": "S_2",
@@ -1529,11 +1533,11 @@
         },
         {
           "variable": "Keys",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "Groups",
-          "value": "[[iri('http://example.org/inventory#nut')]]"
+          "value": "[[:nut]]"
         },
         {
           "variable": "L",
@@ -1549,11 +1553,11 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('http://example.org/inventory#ghent'), 500]]"
+          "value": "[[:ghent, 500]]"
         },
         {
           "variable": "Values",
-          "value": "[iri('http://example.org/inventory#ghent')]"
+          "value": "[:ghent]"
         },
         {
           "variable": "N",
@@ -1585,18 +1589,18 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "findall_sorted([iri('http://example.org/inventory#nut')], and(rdf(A, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(A, iri('http://example.org/inventory#location'), B), rdf(A, iri('http://example.org/inventory#quantity'), C)), [[iri('http://example.org/inventory#nut')]])",
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])",
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
-        "findall_sorted([D, E], and(rdf(F, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut')), rdf(F, iri('http://example.org/inventory#location'), D), rdf(F, iri('http://example.org/inventory#quantity'), E)), [[iri('http://example.org/inventory#ghent'), 500]])",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])",
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "rdf(:nut, rdf:type, :Product)",
+        "findall_sorted([:nut], and(rdf(A, :product, :nut), rdf(A, :location, B), rdf(A, :quantity, C)), [[:nut]])",
+        "srl_distinct([[:nut]], [[:nut]])",
+        "srl_member([:nut], [[:nut]])",
+        "findall_sorted([D, E], and(rdf(F, :product, :nut), rdf(F, :location, D), rdf(F, :quantity, E)), [[:ghent, 500]])",
+        "srl_column([[:ghent, 500]], 1, [:ghent])",
+        "srl_count_distinct([:ghent], 1)",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_sum([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_min([500], 500)",
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])",
+        "srl_column([[:ghent, 500]], 2, [500])",
         "srl_max([500], 500)"
       ]
     },
@@ -1604,179 +1608,179 @@
       "@type": "Listing",
       "pattern": "inf(G, H, I)",
       "facts": [
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)"
+        "inf(:bolt, :locations, 2)",
+        "inf(:bolt, :total, 200)",
+        "inf(:bolt, :smallest, 80)",
+        "inf(:bolt, :largest, 120)",
+        "inf(:nut, :locations, 1)",
+        "inf(:nut, :total, 500)",
+        "inf(:nut, :smallest, 500)",
+        "inf(:nut, :largest, 500)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(G, H, I)",
       "facts": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)",
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)",
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)",
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)",
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)",
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)",
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)",
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)"
+        "rdf(:bolt, :locations, 2)",
+        "rdf(:bolt, :total, 200)",
+        "rdf(:bolt, :smallest, 80)",
+        "rdf(:bolt, :largest, 120)",
+        "rdf(:nut, :locations, 1)",
+        "rdf(:nut, :total, 500)",
+        "rdf(:nut, :smallest, 500)",
+        "rdf(:nut, :largest, 500)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#locations'), 2)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#total'), 200)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#smallest'), 80)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://example.org/inventory#largest'), 120)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#locations'), 1)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#total'), 500)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#smallest'), 500)",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://example.org/inventory#largest'), 500)",
-        "inf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "inf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "inf(iri('http://example.org/inventory#gear'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))",
-        "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))",
-        "inf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#quantity'), 120)",
-        "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))",
-        "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#lyon'))",
-        "inf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#quantity'), 80)",
-        "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut'))",
-        "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))",
-        "inf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#quantity'), 500)"
+        "inf(:bolt, :locations, 2)",
+        "inf(:bolt, :total, 200)",
+        "inf(:bolt, :smallest, 80)",
+        "inf(:bolt, :largest, 120)",
+        "inf(:nut, :locations, 1)",
+        "inf(:nut, :total, 500)",
+        "inf(:nut, :smallest, 500)",
+        "inf(:nut, :largest, 500)",
+        "inf(:bolt, rdf:type, :Product)",
+        "inf(:nut, rdf:type, :Product)",
+        "inf(:gear, rdf:type, :Product)",
+        "inf(:s1, :product, :bolt)",
+        "inf(:s1, :location, :ghent)",
+        "inf(:s1, :quantity, 120)",
+        "inf(:s2, :product, :bolt)",
+        "inf(:s2, :location, :lyon)",
+        "inf(:s2, :quantity, 80)",
+        "inf(:s3, :product, :nut)",
+        "inf(:s3, :location, :ghent)",
+        "inf(:s3, :quantity, 500)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
+      "goal": "rdf(D, rdf:type, :Product)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#bolt'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "rdf(iri('http://example.org/inventory#nut'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))",
-        "rdf(iri('http://example.org/inventory#gear'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/inventory#Product'))"
+        "rdf(:bolt, rdf:type, :Product)",
+        "rdf(:nut, rdf:type, :Product)",
+        "rdf(:gear, rdf:type, :Product)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))",
+      "goal": "rdf(E, :product, :bolt)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))",
-        "rdf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#bolt'))"
+        "rdf(:s1, :product, :bolt)",
+        "rdf(:s2, :product, :bolt)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#location'), F)",
+      "goal": "rdf(:s1, :location, F)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))"
+        "rdf(:s1, :location, :ghent)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#quantity'), G)",
+      "goal": "rdf(:s1, :quantity, G)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s1'), iri('http://example.org/inventory#quantity'), 120)"
+        "rdf(:s1, :quantity, 120)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#location'), F)",
+      "goal": "rdf(:s2, :location, F)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#lyon'))"
+        "rdf(:s2, :location, :lyon)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#quantity'), G)",
+      "goal": "rdf(:s2, :quantity, G)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s2'), iri('http://example.org/inventory#quantity'), 80)"
+        "rdf(:s2, :quantity, 80)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], H)",
+      "goal": "srl_distinct([[:bolt], [:bolt]], H)",
       "answers": [
-        "srl_distinct([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]])"
+        "srl_distinct([[:bolt], [:bolt]], [[:bolt]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [], I)",
+      "goal": "srl_distinct_([[:bolt], [:bolt]], [], I)",
       "answers": [
-        "srl_distinct_([[iri('http://example.org/inventory#bolt')], [iri('http://example.org/inventory#bolt')]], [], [[iri('http://example.org/inventory#bolt')]])"
+        "srl_distinct_([[:bolt], [:bolt]], [], [[:bolt]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen([iri('http://example.org/inventory#bolt')], [])",
+      "goal": "srl_seen([:bolt], [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([[iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]], J)",
+      "goal": "srl_distinct_([[:bolt]], [[:bolt]], J)",
       "answers": [
-        "srl_distinct_([[iri('http://example.org/inventory#bolt')]], [[iri('http://example.org/inventory#bolt')]], [])"
+        "srl_distinct_([[:bolt]], [[:bolt]], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
+      "goal": "srl_seen([:bolt], [[:bolt]])",
       "answers": [
-        "srl_seen([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])"
+        "srl_seen([:bolt], [[:bolt]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([], [[iri('http://example.org/inventory#bolt')]], K)",
+      "goal": "srl_distinct_([], [[:bolt]], K)",
       "answers": [
-        "srl_distinct_([], [[iri('http://example.org/inventory#bolt')]], [])"
+        "srl_distinct_([], [[:bolt]], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])",
+      "goal": "srl_member([:bolt], [[:bolt]])",
       "answers": [
-        "srl_member([iri('http://example.org/inventory#bolt')], [[iri('http://example.org/inventory#bolt')]])"
+        "srl_member([:bolt], [[:bolt]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([iri('http://example.org/inventory#bolt')], [])",
+      "goal": "srl_member([:bolt], [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, L)",
+      "goal": "srl_column([[:ghent, 120], [:lyon, 80]], 1, L)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])"
+        "srl_column([[:ghent, 120], [:lyon, 80]], 1, [:ghent, :lyon])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(1, [iri('http://example.org/inventory#ghent'), 120], M)",
+      "goal": "srl_nth(1, [:ghent, 120], M)",
       "answers": [
-        "srl_nth(1, [iri('http://example.org/inventory#ghent'), 120], iri('http://example.org/inventory#ghent'))"
+        "srl_nth(1, [:ghent, 120], :ghent)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#lyon'), 80]], 1, N)",
+      "goal": "srl_column([[:lyon, 80]], 1, N)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#lyon'), 80]], 1, [iri('http://example.org/inventory#lyon')])"
+        "srl_column([[:lyon, 80]], 1, [:lyon])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(1, [iri('http://example.org/inventory#lyon'), 80], O)",
+      "goal": "srl_nth(1, [:lyon, 80], O)",
       "answers": [
-        "srl_nth(1, [iri('http://example.org/inventory#lyon'), 80], iri('http://example.org/inventory#lyon'))"
+        "srl_nth(1, [:lyon, 80], :lyon)"
       ]
     },
     {
@@ -1788,73 +1792,73 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], Q)",
+      "goal": "srl_count_distinct([:ghent, :lyon], Q)",
       "answers": [
-        "srl_count_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)"
+        "srl_count_distinct([:ghent, :lyon], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], R)",
+      "goal": "srl_distinct([:ghent, :lyon], R)",
       "answers": [
-        "srl_distinct([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])"
+        "srl_distinct([:ghent, :lyon], [:ghent, :lyon])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], [], S)",
+      "goal": "srl_distinct_([:ghent, :lyon], [], S)",
       "answers": [
-        "srl_distinct_([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], [], [iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')])"
+        "srl_distinct_([:ghent, :lyon], [], [:ghent, :lyon])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen(iri('http://example.org/inventory#ghent'), [])",
+      "goal": "srl_seen(:ghent, [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([iri('http://example.org/inventory#lyon')], [iri('http://example.org/inventory#ghent')], T)",
+      "goal": "srl_distinct_([:lyon], [:ghent], T)",
       "answers": [
-        "srl_distinct_([iri('http://example.org/inventory#lyon')], [iri('http://example.org/inventory#ghent')], [iri('http://example.org/inventory#lyon')])"
+        "srl_distinct_([:lyon], [:ghent], [:lyon])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen(iri('http://example.org/inventory#lyon'), [iri('http://example.org/inventory#ghent')])",
+      "goal": "srl_seen(:lyon, [:ghent])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen(iri('http://example.org/inventory#lyon'), [])",
+      "goal": "srl_seen(:lyon, [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([], [iri('http://example.org/inventory#lyon'), iri('http://example.org/inventory#ghent')], U)",
+      "goal": "srl_distinct_([], [:lyon, :ghent], U)",
       "answers": [
-        "srl_distinct_([], [iri('http://example.org/inventory#lyon'), iri('http://example.org/inventory#ghent')], [])"
+        "srl_distinct_([], [:lyon, :ghent], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_length([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], V)",
+      "goal": "srl_length([:ghent, :lyon], V)",
       "answers": [
-        "srl_length([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 2)"
+        "srl_length([:ghent, :lyon], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_length_([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 0, W)",
+      "goal": "srl_length_([:ghent, :lyon], 0, W)",
       "answers": [
-        "srl_length_([iri('http://example.org/inventory#ghent'), iri('http://example.org/inventory#lyon')], 0, 2)"
+        "srl_length_([:ghent, :lyon], 0, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_length_([iri('http://example.org/inventory#lyon')], 1, X)",
+      "goal": "srl_length_([:lyon], 1, X)",
       "answers": [
-        "srl_length_([iri('http://example.org/inventory#lyon')], 1, 2)"
+        "srl_length_([:lyon], 1, 2)"
       ]
     },
     {
@@ -1866,16 +1870,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, Z)",
+      "goal": "srl_column([[:ghent, 120], [:lyon, 80]], 2, Z)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#ghent'), 120], [iri('http://example.org/inventory#lyon'), 80]], 2, [120, 80])"
+        "srl_column([[:ghent, 120], [:lyon, 80]], 2, [120, 80])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(2, [iri('http://example.org/inventory#ghent'), 120], A1)",
+      "goal": "srl_nth(2, [:ghent, 120], A1)",
       "answers": [
-        "srl_nth(2, [iri('http://example.org/inventory#ghent'), 120], 120)"
+        "srl_nth(2, [:ghent, 120], 120)"
       ]
     },
     {
@@ -1887,16 +1891,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#lyon'), 80]], 2, C1)",
+      "goal": "srl_column([[:lyon, 80]], 2, C1)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#lyon'), 80]], 2, [80])"
+        "srl_column([[:lyon, 80]], 2, [80])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(2, [iri('http://example.org/inventory#lyon'), 80], D1)",
+      "goal": "srl_nth(2, [:lyon, 80], D1)",
       "answers": [
-        "srl_nth(2, [iri('http://example.org/inventory#lyon'), 80], 80)"
+        "srl_nth(2, [:lyon, 80], 80)"
       ]
     },
     {
@@ -2172,117 +2176,117 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut'))",
+      "goal": "rdf(E, :product, :nut)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#product'), iri('http://example.org/inventory#nut'))"
+        "rdf(:s3, :product, :nut)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#location'), F)",
+      "goal": "rdf(:s3, :location, F)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#location'), iri('http://example.org/inventory#ghent'))"
+        "rdf(:s3, :location, :ghent)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#quantity'), G)",
+      "goal": "rdf(:s3, :quantity, G)",
       "answers": [
-        "rdf(iri('http://example.org/inventory#s3'), iri('http://example.org/inventory#quantity'), 500)"
+        "rdf(:s3, :quantity, 500)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct([[iri('http://example.org/inventory#nut')]], H)",
+      "goal": "srl_distinct([[:nut]], H)",
       "answers": [
-        "srl_distinct([[iri('http://example.org/inventory#nut')]], [[iri('http://example.org/inventory#nut')]])"
+        "srl_distinct([[:nut]], [[:nut]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([[iri('http://example.org/inventory#nut')]], [], X2)",
+      "goal": "srl_distinct_([[:nut]], [], X2)",
       "answers": [
-        "srl_distinct_([[iri('http://example.org/inventory#nut')]], [], [[iri('http://example.org/inventory#nut')]])"
+        "srl_distinct_([[:nut]], [], [[:nut]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_seen([iri('http://example.org/inventory#nut')], [])",
+      "goal": "srl_seen([:nut], [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([], [[iri('http://example.org/inventory#nut')]], Y2)",
+      "goal": "srl_distinct_([], [[:nut]], Y2)",
       "answers": [
-        "srl_distinct_([], [[iri('http://example.org/inventory#nut')]], [])"
+        "srl_distinct_([], [[:nut]], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])",
+      "goal": "srl_member([:nut], [[:nut]])",
       "answers": [
-        "srl_member([iri('http://example.org/inventory#nut')], [[iri('http://example.org/inventory#nut')]])"
+        "srl_member([:nut], [[:nut]])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([iri('http://example.org/inventory#nut')], [])",
+      "goal": "srl_member([:nut], [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, L)",
+      "goal": "srl_column([[:ghent, 500]], 1, L)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 1, [iri('http://example.org/inventory#ghent')])"
+        "srl_column([[:ghent, 500]], 1, [:ghent])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(1, [iri('http://example.org/inventory#ghent'), 500], Z2)",
+      "goal": "srl_nth(1, [:ghent, 500], Z2)",
       "answers": [
-        "srl_nth(1, [iri('http://example.org/inventory#ghent'), 500], iri('http://example.org/inventory#ghent'))"
+        "srl_nth(1, [:ghent, 500], :ghent)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_count_distinct([iri('http://example.org/inventory#ghent')], Q)",
+      "goal": "srl_count_distinct([:ghent], Q)",
       "answers": [
-        "srl_count_distinct([iri('http://example.org/inventory#ghent')], 1)"
+        "srl_count_distinct([:ghent], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct([iri('http://example.org/inventory#ghent')], A3)",
+      "goal": "srl_distinct([:ghent], A3)",
       "answers": [
-        "srl_distinct([iri('http://example.org/inventory#ghent')], [iri('http://example.org/inventory#ghent')])"
+        "srl_distinct([:ghent], [:ghent])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([iri('http://example.org/inventory#ghent')], [], B3)",
+      "goal": "srl_distinct_([:ghent], [], B3)",
       "answers": [
-        "srl_distinct_([iri('http://example.org/inventory#ghent')], [], [iri('http://example.org/inventory#ghent')])"
+        "srl_distinct_([:ghent], [], [:ghent])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_distinct_([], [iri('http://example.org/inventory#ghent')], C3)",
+      "goal": "srl_distinct_([], [:ghent], C3)",
       "answers": [
-        "srl_distinct_([], [iri('http://example.org/inventory#ghent')], [])"
+        "srl_distinct_([], [:ghent], [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_length([iri('http://example.org/inventory#ghent')], D3)",
+      "goal": "srl_length([:ghent], D3)",
       "answers": [
-        "srl_length([iri('http://example.org/inventory#ghent')], 1)"
+        "srl_length([:ghent], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_length_([iri('http://example.org/inventory#ghent')], 0, E3)",
+      "goal": "srl_length_([:ghent], 0, E3)",
       "answers": [
-        "srl_length_([iri('http://example.org/inventory#ghent')], 0, 1)"
+        "srl_length_([:ghent], 0, 1)"
       ]
     },
     {
@@ -2294,16 +2298,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, Z)",
+      "goal": "srl_column([[:ghent, 500]], 2, Z)",
       "answers": [
-        "srl_column([[iri('http://example.org/inventory#ghent'), 500]], 2, [500])"
+        "srl_column([[:ghent, 500]], 2, [500])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_nth(2, [iri('http://example.org/inventory#ghent'), 500], G3)",
+      "goal": "srl_nth(2, [:ghent, 500], G3)",
       "answers": [
-        "srl_nth(2, [iri('http://example.org/inventory#ghent'), 500], 500)"
+        "srl_nth(2, [:ghent, 500], 500)"
       ]
     },
     {
@@ -2413,7 +2417,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('http://example.org/inventory#product'), iri('http://example.org/inventory#gear'))",
+      "goal": "rdf(E, :product, :gear)",
       "answers": []
     },
     {
@@ -2432,7 +2436,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([iri('http://example.org/inventory#gear')], [])",
+      "goal": "srl_member([:gear], [])",
       "answers": []
     }
   ]

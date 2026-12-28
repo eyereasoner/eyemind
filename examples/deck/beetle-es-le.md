@@ -14,12 +14,16 @@ Gentzen describió cómo deducir una conclusión de una disyunción mediante una
 
 ## Qué le decimos a eyemind
 
-El Escarabajo es un coche verde o azul. Cada uno de esos colores implica la belleza.
+El Escarabajo es un coche verde o azul. Cada uno de esos colores implica la belleza. `o` en una conclusión dice que se cumple al menos una de las dos, y `es seguro que` pregunta qué se cumple en todos los casos.
 
 ## Qué concluye eyemind
 
 ```text
-el Escarabajo es bello.
+% consulta bello
+es seguro que el Escarabajo es bello.
+
+% consulta caso abierto
+queda abierto si el Escarabajo es verde, como en [el Escarabajo es azul, el Escarabajo es bello, nunca es el caso que el Escarabajo es verde].
 ```
 
 ## Qué establece la prueba

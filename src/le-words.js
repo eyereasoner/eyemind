@@ -393,6 +393,13 @@ function verbFinalMatches(words) {
     }
   };
 }
+// A template's parts after "dat" or "dass", where Dutch and German put the
+// verb last: "dat de auto groen is", "dass das Auto den Preis ausschließt".
+function subordinate(parts, code) {
+  if (!VERB_FINAL[code] || !parts[0]?.place || !parts[1]?.word || parts.length < 3) return parts;
+  const [subject, verb, ...rest] = parts, last = rest.at(-1);
+  return VERB_FINAL[code].prefixes.has(last.word) ? [subject, ...rest.slice(0, -1), { ...verb, text: last.text + verb.text }] : [subject, ...rest, verb];
+}
 const VERB_FINAL_MATCHES = lazyTable(Object.keys(VERB_FINAL), (code) => verbFinalMatches(VERB_FINAL[code]));
 
 // The words that negate a condition in place, as in "the contrary is not
@@ -434,5 +441,5 @@ export {
   LN_DEFINITE, LN_GROUPS, LN_INTRODUCING, LN_NEGATION, LN_PREFIXES_SECTION, LN_PRONOUNS, LOCAL_NAME, NEGATION,
   OPERATORS, PAYLOAD_TRIPLE, PREFIXES_SECTION, PRONOUNS, RESERVED, SCENARIO, VERB_FINAL_MATCHES, balanced,
   bracketedName, depths, findWords, indexOfWords, isWord, joined, languageError, lower, matches, phrase,
-  quoteBooleanWord, readTemplate, st, startsWith, templateName, tokenize, wordsAt,
+  quoteBooleanWord, readTemplate, st, startsWith, subordinate, templateName, tokenize, wordsAt,
 };

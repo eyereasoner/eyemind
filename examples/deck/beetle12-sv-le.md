@@ -14,12 +14,16 @@ Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa d
 
 ## Vad vi berättar för eyemind
 
-Grön delas upp i trevlig och söt, med fyra slutgrenar vardera. Blå och de åtta slutgrenarna medför skönhet.
+Grön delas upp i trevlig och söt, med fyra slutgrenar vardera. Blå och de åtta slutgrenarna medför skönhet. `eller` i en slutsats säger att minst en av de två gäller, och `det är säkert att` frågar vad som gäller i alla fall.
 
 ## Vad eyemind drar för slutsats
 
 ```text
-Bubblan är vacker.
+% fråga vacker
+det är säkert att Bubblan är vacker.
+
+% fråga öppet fall
+det är öppet om Bubblan är trevlig, som i [det är aldrig så att Bubblan är trevlig, Bubblan är grön, Bubblan är söt, Bubblan är söt1, Bubblan är söt11, Bubblan är söt21, Bubblan är trevlig11, Bubblan är trevlig21, Bubblan är vacker].
 ```
 
 ## Vad beviset visar

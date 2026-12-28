@@ -1,51 +1,90 @@
-% Grün verzweigt sich in nett und hübsch mit je vier Endzweigen. Blau und alle acht Endzweige implizieren Schönheit.
-% Das Urteil checked bestätigt, dass jeder Zweig einschließlich blau zur Folgerung führt.
+% Blau führt sofort zu schön. Grün öffnet einen Baum von Möglichkeiten, und alle
+% acht Enden führen zu schön. Der Käfer ist also in jedem Fall schön.
 % Gerhard Gentzen (1935)
 
 die Zielsprache ist: prolog.
 
 die Vorlagen sind:
     *eine Sache* ist ein Auto.
-    *eine Sache* hat die Eigenschaft *eine Eigenschaft* oder *eine Eigenschaft*.
-    *eine Eigenschaft* impliziert *eine Eigenschaft* oder *eine Eigenschaft*.
-    *eine Eigenschaft* impliziert schön.
-    *eine Eigenschaft* garantiert Schönheit.
+    *eine Sache* ist grün.
+    *eine Sache* ist blau.
+    *eine Sache* ist nett.
+    *eine Sache* ist nett1.
+    *eine Sache* ist nett2.
+    *eine Sache* ist hübsch.
+    *eine Sache* ist hübsch1.
+    *eine Sache* ist hübsch2.
+    *eine Sache* ist nett11.
+    *eine Sache* ist nett12.
+    *eine Sache* ist nett21.
+    *eine Sache* ist nett22.
+    *eine Sache* ist hübsch11.
+    *eine Sache* ist hübsch12.
+    *eine Sache* ist hübsch21.
+    *eine Sache* ist hübsch22.
     *eine Sache* ist schön.
 
 die Wissensbasis enthält:
-    der Käfer ist ein Auto.
-    grün impliziert nett oder hübsch.
-    hübsch impliziert hübsch1 oder hübsch2.
-    hübsch1 impliziert hübsch11 oder hübsch12.
-    hübsch11 impliziert schön.
-    hübsch12 impliziert schön.
-    hübsch2 impliziert hübsch21 oder hübsch22.
-    hübsch21 impliziert schön.
-    hübsch22 impliziert schön.
-    nett impliziert nett1 oder nett2.
-    nett1 impliziert nett11 oder nett12.
-    nett11 impliziert schön.
-    nett12 impliziert schön.
-    nett2 impliziert nett21 oder nett22.
-    nett21 impliziert schön.
-    nett22 impliziert schön.
-    blau impliziert schön.
+der Käfer ist ein Auto.
 
-    eine Sache X hat die Eigenschaft grün oder blau
-        wenn X ein Auto ist.
+% Eines von beiden gilt, und niemand sagt, welches.
+eine Sache X ist grün oder X ist blau
+    wenn X ein Auto ist.
 
-    eine Eigenschaft Y garantiert Schönheit
-        wenn Y schön impliziert.
+% Grün teilt sich in zwei, jede Hälfte teilt sich wieder, und so weiter.
+eine Sache X ist nett oder X ist hübsch
+    wenn X grün ist.
 
-    eine Eigenschaft Y garantiert Schönheit
-        wenn Y eine Eigenschaft Z oder eine Eigenschaft W impliziert
-        und Z Schönheit garantiert
-        und W Schönheit garantiert.
+eine Sache X ist nett1 oder X ist nett2
+    wenn X nett ist.
 
-    eine Sache X ist schön
-        wenn X die Eigenschaft eine Eigenschaft Y oder eine Eigenschaft Z hat
-        und Y Schönheit garantiert
-        und Z Schönheit garantiert.
+eine Sache X ist nett11 oder X ist nett12
+    wenn X nett1 ist.
 
+eine Sache X ist nett21 oder X ist nett22
+    wenn X nett2 ist.
+
+eine Sache X ist hübsch1 oder X ist hübsch2
+    wenn X hübsch ist.
+
+eine Sache X ist hübsch11 oder X ist hübsch12
+    wenn X hübsch1 ist.
+
+eine Sache X ist hübsch21 oder X ist hübsch22
+    wenn X hübsch2 ist.
+
+% Jedes Ende des Baums ist schön, und blau auch.
+eine Sache X ist schön
+    wenn X nett11 ist.
+
+eine Sache X ist schön
+    wenn X nett12 ist.
+
+eine Sache X ist schön
+    wenn X nett21 ist.
+
+eine Sache X ist schön
+    wenn X nett22 ist.
+
+eine Sache X ist schön
+    wenn X hübsch11 ist.
+
+eine Sache X ist schön
+    wenn X hübsch12 ist.
+
+eine Sache X ist schön
+    wenn X hübsch21 ist.
+
+eine Sache X ist schön
+    wenn X hübsch22 ist.
+
+eine Sache X ist schön
+    wenn X blau ist.
+
+% Was in jedem Fall gilt, steht fest, und ein offener Fall zeigt ein Auto ohne
+% die gefragte Eigenschaft.
 Abfrage schön ist:
-    der Käfer ist schön.
+    es steht fest, dass welche Sache schön ist.
+
+Abfrage offener Fall ist:
+    es ist offen, ob welche Sache nett ist, wie in welchem Fall.

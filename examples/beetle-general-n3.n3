@@ -1,0 +1,25 @@
+# Both colours guarantee beauty and visibility through different chains of
+# properties.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# Does every colour lead to the same two properties, even if one route takes
+# an extra step?
+:beetle a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+
+# Green reaches beauty through nice, and blue reaches it directly.
+{ ?car a :Green } => { ?car a :Nice } .
+{ ?car a :Nice } => { ?car a :Beautiful } .
+{ ?car a :Blue } => { ?car a :Beautiful } .
+{ ?car a :Green } => { ?car a :Visible } .
+{ ?car a :Blue } => { ?car a :Visible } .
+
+# What holds in every case is concluded, and an open case shows a car without
+# the property that is asked about.
+{ { ?car a :Beautiful } log:certain true } log:query { ?car a :Beautiful } .
+{ { ?car a :Visible } log:certain true } log:query { ?car a :Visible } .
+{ { ?car a :Nice } log:openCase ?case } log:query { { ?car a :Nice } log:openCase ?case } .

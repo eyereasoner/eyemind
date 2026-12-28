@@ -30,6 +30,7 @@
     "PL-SPEC.md",
     "DL-SPEC.md",
     "MD-SPEC.md",
+    "N3-SPEC.md",
     "LICENSE.md"
   ],
   "scripts": {

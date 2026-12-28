@@ -5,7 +5,7 @@ import { loadInputs } from '../src/formats.js';
 import { HELPERS } from '../src/cases.js';
 import { checkProof, loadText, readTerm, run, write } from '../src/index.js';
 import { unusedClauses } from '../src/engine.js';
-import { Var, flattenConjunction, properListItems } from '../src/terms.js';
+import { Struct, Var, flattenConjunction, properListItems } from '../src/terms.js';
 import { explainLsJson } from '../src/ls-jsonld-explain.js';
 import { assert, random, throwsMatching } from './helpers.js';
 
@@ -93,6 +93,32 @@ const atomOf = (term) => (term.name === 'never' ? term.args[0] : term);
 const relation = (term) => term.name.replace('$md:', '');
 const literalOf = (term) => (term.name === 'never' ? '-' + relation(term.args[0]) : relation(term));
 
+// A Notation3 term as the other languages state it: the class or property of a
+// triple is its relation, and result/3 answers what log:query asks.
+const local = (term) => (term instanceof Var ? term : term.args[0].split('#')[1]);
+const named = (term) => (term instanceof Var ? term : /^car\d+$/.test(local(term)) ? BigInt(local(term).slice(3)) : local(term));
+const native = (term) => {
+  if (!(term instanceof Struct)) return term;
+  if (term.name !== 'rdf') return new Struct(term.name, term.args.map(native));
+  const [s, p, o] = term.args;
+  if (local(p) === 'never') return new Struct('never', [native(properListItems(s.args[0])[0])]);
+  if (local(p) !== 'type') return new Struct(local(p), [named(s), named(o)]);
+  return new Struct(local(o).replace(/(?!^)[A-Z]/g, '_$&').toLowerCase(), [named(s)]);
+};
+// The relations of a Logical English program, by the names the others use.
+const LE_NAMES = { is_a_vehicle: 'car', needs_an_inspection: 'inspect', is_accounted_for: 'accounted_for' };
+const fromLe = (term) => {
+  if (!(term instanceof Struct)) return term;
+  const kind = { is_compact: 'compact', is_a_van: 'van', is_a_truck: 'truck' }[term.name];
+  if (kind) return new Struct('kind', [...term.args, kind]);
+  const name = LE_NAMES[term.name] ?? term.name.replace(/^(is|needs)_(an?_(?=\w+_(test|check)$))?/, '').replace(/_check$/, '');
+  return new Struct(name, term.args.map(fromLe));
+};
+const answerOf = ({ args: [s, p, o] }) => {
+  if (local(p) !== 'openCase') return { asks: 'certain', about: native(new Struct('rdf', [s, p, o])) };
+  return { asks: 'open_case', about: native(properListItems(s.args[0])[0]), given: properListItems(o.args[0]).map(native) };
+};
+
 function clausesOf(sources, vehicle) {
   const settled = new Set(['car', 'kind']);
   const facts = sources.filter(({ kind, head }) => kind === 'fact' && settled.has(relation(head))).map(({ head }) => head);
@@ -109,20 +135,33 @@ function clausesOf(sources, vehicle) {
 }
 
 export const tests = {
-  'the Beetle examples answer in both languages as every assignment does'() {
-    const names = JSON.parse(read('manifest.json')).filter(({ name }) => /^beetle/.test(name) && !name.endsWith('-le'))
-      .map(({ name }) => (name.endsWith('-md') ? `${name}.md` : `${name}.jsonld`));
-    assert.equal(names.length, 23);
+  'the Beetle examples answer in each language as every assignment does'() {
+    const names = JSON.parse(read('manifest.json')).filter(({ name }) => /^beetle/.test(name) && !/(?<!-en)-le$/.test(name))
+      .map(({ name }) => (name.endsWith('-le') ? `${name.slice(0, -3)}.le` : name.endsWith('-md') ? `${name}.md` : name.endsWith('-n3') ? `${name}.n3` : `${name}.jsonld`));
+    assert.equal(names.length, 49);
     const stated = new Map();
     for (const name of names) {
       const { program } = loadInputs([[read(name), name]]);
-      const { sources } = program;
+      const n3 = name.endsWith('.n3'), le = name.endsWith('.le');
+      const sources = program.sources.filter(({ head }) => !n3 || head.name !== 'result').map((source) => (n3 && source.kind !== 'backward' ?
+        { ...source, head: native(source.head), body: source.body.map(native) } : le && source.head.name !== 'le:answer' ?
+        { ...source, head: fromLe(source.head), body: source.body.map(fromLe) } : source));
       // Every question, and each answer as a question about one vehicle.
-      const asked = sources.flatMap(({ kind, head, body }) => {
-        const goal = kind === 'query' ? body[0] : String(head.name).startsWith('$answer:') ? body[0] : null;
+      const asked = n3 ? program.sources.filter(({ kind, head }) => kind === 'forward' && head.name === 'result')
+        .map(({ body }) => native(body.flatMap(flattenConjunction)[0])) : sources.flatMap(({ kind, head, body }) => {
+        const goal = le ? head.name === 'le:answer' && kind === 'backward' && fromLe(body[0]) : kind === 'query' ? body[0] : String(head.name).startsWith('$answer:') ? body[0] : null;
         return ['certain', 'open_case'].includes(goal?.name) ? [goal] : [];
       });
+      assert.ok(asked.length, name);
       const answered = run(program).answers.map(readTerm).map((term) => {
+        if (n3) {
+          const { asks, about, given } = answerOf(term);
+          return { asks, literal: literalOf(about), vehicle: atomOf(about).args[0], given };
+        }
+        if (le) {
+          const goal = fromLe(program.sources.find(({ kind, head }) => kind === 'backward' && head.name === 'le:answer' && head.args[0] === term.args[0]).body[0]);
+          return { asks: goal.name, literal: literalOf(goal.args[0]), vehicle: term.args[1], given: term.args[2] && properListItems(term.args[2]).map(fromLe) };
+        }
         const goal = term.name.startsWith('$answer:') ? asked[Number(term.name.slice(8))] : term;
         return { asks: goal.name, literal: literalOf(goal.args[0]), vehicle: term === goal ? atomOf(goal.args[0]).args[0] : term.args[0], given: term.args[1] };
       }).filter(({ literal }) => literal !== 'car');
@@ -143,13 +182,13 @@ export const tests = {
           const found = answered.filter((answer) => answer.asks === asks && answer.vehicle === vehicle && (about instanceof Var || answer.literal === literalOf(about)));
           assert.deepEqual([...new Set(found.map(({ literal }) => literal))].sort(), expected.sort(), label);
           for (const { literal, given } of asks === 'certain' ? [] : found) {
-            const decided = properListItems(given).map(literalOf);
+            const decided = (Array.isArray(given) ? given : properListItems(given)).map(literalOf);
             assert.ok(possible.some((model) => !holds(literal, model) && decided.every((l) => holds(l, model))), label);
           }
         }
         const text = JSON.stringify(rules.map((rule) => JSON.stringify(rule)).sort());
-        const key = `${name.replace(/(-md)?\.\w+$/, '')} ${vehicle}`;
-        assert.equal(stated.get(key) ?? text, text, `${key} says the same in both languages`);
+        const key = `${name.replace(/(-md|-n3|-en)?\.\w+$/, '')} ${vehicle}`;
+        assert.equal(stated.get(key) ?? text, text, `${key} says the same in each language`);
         stated.set(key, text);
       }
     }

@@ -6,7 +6,7 @@ import { readTerm } from './reader.js';
 import { EMPTY, Struct, Var } from './terms.js';
 import { write } from './writer.js';
 import {
-  ANSWER, BOOLEAN_DATATYPE, BOOLEAN_WORDS, LN_NEGATION, LOCAL_NAME, NEGATION, joined, matches, quoteBooleanWord,
+  ANSWER, BOOLEAN_DATATYPE, BOOLEAN_WORDS, LN_NEGATION, LOCAL_NAME, NEGATION, joined, matches, quoteBooleanWord, subordinate,
 } from './le-words.js';
 
 // A value as LE writes it: names as they are, dates as YYYY-MM-DD, lists in
@@ -53,6 +53,21 @@ export function leValue(term, templates) {
   return write(term);
 }
 
+// A sentence a case has, or has never. Relations carry their scenario first.
+export function leLiteral(term, templates, embedded = false) {
+  if (term instanceof Struct && term.name === 'never' && term.args.length === 1) {
+    return `${templates.caseWords.never} ${leLiteral(term.args[0], templates, true)}`;
+  }
+  const args = typeof term === 'string' ? [] : term.args.slice(templates.threaded ? 1 : 0), name = term.name ?? term;
+  const template = embedded && templates.find((t) => t.name === name && t.arity === args.length);
+  if (!template) return leValue(new Struct(name, args), templates);
+  let n = 0;
+  const words = template.parts.map((p) => p.place ? { ...p, text: leValue(args[n++], templates) } : p);
+  return subordinate(words, templates.code).map((p) => p.text).join(' ');
+}
+
+export const leCase = (list, templates) => `[${listTerms(list).map((term) => leLiteral(term, templates)).join(', ')}]`;
+
 // An IRI as a prefixed name, with the longest prefix whose remainder is a
 // local name, or as written.
 function leIri(value, prefixes) {
@@ -78,7 +93,7 @@ export function sentence(query, values, templates) {
       if (templates.locale?.code === 'de' && value instanceof Struct && value.name === 'date' && words.at(-1)?.toLowerCase() === 'an') {
         words[words.length - 1] = 'am';
       }
-      words.push(value instanceof Var ? '_' : leValue(value, templates));
+      words.push(value instanceof Var ? '_' : query.cases?.includes(mark.slot) ? leCase(value, templates) : leValue(value, templates));
       i += mark.length - 1;
     } else if (words.length && query.attached?.includes(i)) words[words.length - 1] += query.tokens[i];
     else if (contraction && !query.marks.some((m) => m.at === i + 1 && m.slot >= 0)) {

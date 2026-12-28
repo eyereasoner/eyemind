@@ -51,6 +51,7 @@ read it from standard input or build a program with the JavaScript library.
 | Prolog | [Prolog specification](https://eyereasoner.github.io/eyemind/PL-SPEC) | [Prolog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) |
 | Datalog | [Datalog specification](https://eyereasoner.github.io/eyemind/DL-SPEC) | [Datalog suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=dl) |
 | Logic Markdown | [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC) | [Logic Markdown suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=md) |
+| Notation3 | [Notation3 specification](https://eyereasoner.github.io/eyemind/N3-SPEC) | [Notation3 suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=n3) |
 
 Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
 A `.md` document states facts in tables and rules in lists. Its checkboxes

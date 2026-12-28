@@ -1,0 +1,48 @@
+% Both colours guarantee beauty and visibility through different chains of
+% properties.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is nice.
+    *a car* is beautiful.
+    *a car* is visible.
+
+the knowledge base general includes:
+% Does every colour lead to the same two properties, even if one route takes
+% an extra step?
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+% Green reaches beauty through nice, and blue reaches it directly.
+a car is nice
+    if the car is green.
+
+a car is beautiful
+    if the car is nice.
+
+a car is beautiful
+    if the car is blue.
+
+a car is visible
+    if the car is green.
+
+a car is visible
+    if the car is blue.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query beautiful is:
+    it is certain that which car is beautiful.
+
+query visible is:
+    it is certain that which car is visible.
+
+query nice is:
+    it is open whether which car is nice, as in which case.

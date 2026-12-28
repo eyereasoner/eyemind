@@ -1,51 +1,90 @@
-% Verde divide-se em agradável e bonito, cada um com quatro ramos terminais. Azul e os oito ramos terminais implicam a beleza.
-% O veredicto checked confirma que cada ramo, incluindo azul, sustenta a conclusão.
+% Azul leva logo a belo. Verde abre uma árvore de escolhas, e os oito extremos
+% levam a belo. Por isso o Carocha é belo em todos os casos.
 % Gerhard Gentzen (1935)
 
 a linguagem alvo é: prolog.
 
 os modelos são:
     *um objeto* é um automóvel.
-    *um objeto* tem a propriedade *uma propriedade* ou *uma propriedade*.
-    *uma propriedade* implica *uma propriedade* ou *uma propriedade*.
-    *uma propriedade* implica belo.
-    *uma propriedade* garante a beleza.
+    *um objeto* é verde.
+    *um objeto* é azul.
+    *um objeto* é agradável.
+    *um objeto* é agradável1.
+    *um objeto* é agradável2.
+    *um objeto* é bonito.
+    *um objeto* é bonito1.
+    *um objeto* é bonito2.
+    *um objeto* é agradável11.
+    *um objeto* é agradável12.
+    *um objeto* é agradável21.
+    *um objeto* é agradável22.
+    *um objeto* é bonito11.
+    *um objeto* é bonito12.
+    *um objeto* é bonito21.
+    *um objeto* é bonito22.
     *um objeto* é belo.
 
 a base de conhecimento inclui:
-    o Carocha é um automóvel.
-    verde implica agradável ou bonito.
-    bonito implica bonito1 ou bonito2.
-    bonito1 implica bonito11 ou bonito12.
-    bonito11 implica belo.
-    bonito12 implica belo.
-    bonito2 implica bonito21 ou bonito22.
-    bonito21 implica belo.
-    bonito22 implica belo.
-    agradável implica agradável1 ou agradável2.
-    agradável1 implica agradável11 ou agradável12.
-    agradável11 implica belo.
-    agradável12 implica belo.
-    agradável2 implica agradável21 ou agradável22.
-    agradável21 implica belo.
-    agradável22 implica belo.
-    azul implica belo.
+o Carocha é um automóvel.
 
-    um objeto X tem a propriedade verde ou azul
-        se X é um automóvel.
+% Uma das duas vale, e ninguém diz qual.
+um objeto X é verde ou X é azul
+    se X é um automóvel.
 
-    uma propriedade Y garante a beleza
-        se Y implica belo.
+% Verde divide-se em dois, cada metade divide-se de novo, e assim por diante.
+um objeto X é agradável ou X é bonito
+    se X é verde.
 
-    uma propriedade Y garante a beleza
-        se Y implica uma propriedade Z ou uma propriedade W
-        e Z garante a beleza
-        e W garante a beleza.
+um objeto X é agradável1 ou X é agradável2
+    se X é agradável.
 
-    um objeto X é belo
-        se X tem a propriedade uma propriedade Y ou uma propriedade Z
-        e Y garante a beleza
-        e Z garante a beleza.
+um objeto X é agradável11 ou X é agradável12
+    se X é agradável1.
 
+um objeto X é agradável21 ou X é agradável22
+    se X é agradável2.
+
+um objeto X é bonito1 ou X é bonito2
+    se X é bonito.
+
+um objeto X é bonito11 ou X é bonito12
+    se X é bonito1.
+
+um objeto X é bonito21 ou X é bonito22
+    se X é bonito2.
+
+% Cada extremo da árvore é belo, e azul também.
+um objeto X é belo
+    se X é agradável11.
+
+um objeto X é belo
+    se X é agradável12.
+
+um objeto X é belo
+    se X é agradável21.
+
+um objeto X é belo
+    se X é agradável22.
+
+um objeto X é belo
+    se X é bonito11.
+
+um objeto X é belo
+    se X é bonito12.
+
+um objeto X é belo
+    se X é bonito21.
+
+um objeto X é belo
+    se X é bonito22.
+
+um objeto X é belo
+    se X é azul.
+
+% O que vale em todos os casos é certo, e um caso aberto mostra um automóvel
+% sem a propriedade perguntada.
 consulta belo é:
-    o Carocha é belo.
+    é certo que qual objeto é belo.
+
+consulta caso aberto é:
+    está em aberto se qual objeto é agradável, como em qual caso.

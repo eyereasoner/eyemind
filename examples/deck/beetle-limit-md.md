@@ -2,7 +2,7 @@
 
 *Three of the four combinations lead to an inspection, and the open case names the car that escapes.*
 
-[beetle-limit-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-limit-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-limit-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-limit-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-limit-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-limit-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
+[beetle-limit-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-limit-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-limit-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-limit-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-limit-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-limit-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-limit)
 
 ## The question
 

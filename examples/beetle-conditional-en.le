@@ -1,0 +1,143 @@
+% Three vehicles need inspection, even when two checks must be combined within
+% a single case.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is compact.
+    *a car* is a van.
+    *a car* is a truck.
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is matte.
+    *a car* is glossy.
+    *a car* is metallic.
+    *a car* is pearl.
+    *a car* needs a paint test.
+    *a car* needs a coating test.
+    *a car* needs a texture check.
+    *a car* needs a thickness check.
+    *a car* needs a shine check.
+    *a car* needs an adhesion check.
+    *a car* needs an inspection.
+
+the knowledge base inspection includes:
+% The compact beetle needs one test per colour. The van needs different tests
+% in adjacent cells of its colour and finish table. The truck needs two checks
+% together. Which vehicles must we inspect?
+beetle is compact.
+van is a van.
+truck is a truck.
+
+a car is a vehicle
+    if the car is compact
+    or the car is a van
+    or the car is a truck.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is matte or the car is glossy
+    if the car is a van.
+
+% The finishes of a compact car depend on its colour, and so does the test.
+a car is matte or the car is glossy
+    if the car is compact
+    and the car is green.
+
+a car is metallic or the car is pearl
+    if the car is compact
+    and the car is blue.
+
+a car needs a paint test
+    if the car is compact
+    and the car is green
+    and the car is matte.
+
+a car needs a paint test
+    if the car is compact
+    and the car is green
+    and the car is glossy.
+
+a car needs a coating test
+    if the car is compact
+    and the car is blue
+    and the car is metallic.
+
+a car needs a coating test
+    if the car is compact
+    and the car is blue
+    and the car is pearl.
+
+% For a van the two tests alternate.
+a car needs a paint test
+    if the car is a van
+    and the car is green
+    and the car is matte.
+
+a car needs a coating test
+    if the car is a van
+    and the car is green
+    and the car is glossy.
+
+a car needs a coating test
+    if the car is a van
+    and the car is blue
+    and the car is matte.
+
+a car needs a paint test
+    if the car is a van
+    and the car is blue
+    and the car is glossy.
+
+% Each of these tests calls for an inspection.
+a car needs an inspection
+    if the car needs a paint test
+    or the car needs a coating test.
+
+% A truck needs two checks at once, unless it is blue.
+a car needs an inspection
+    if the car is a truck
+    and the car is blue.
+
+a car is matte or the car is glossy
+    if the car is a truck
+    and the car is green.
+
+a car needs a texture check
+    if the car is a truck
+    and the car is green
+    and the car is matte.
+
+a car needs a thickness check
+    if the car is a truck
+    and the car is green
+    and the car is matte.
+
+a car needs an inspection
+    if the car needs a texture check
+    and the car needs a thickness check.
+
+a car needs a shine check
+    if the car is a truck
+    and the car is green
+    and the car is glossy.
+
+a car needs an adhesion check
+    if the car is a truck
+    and the car is green
+    and the car is glossy.
+
+a car needs an inspection
+    if the car needs a shine check
+    and the car needs an adhesion check.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query inspection is:
+    it is certain that which car needs an inspection.
+
+query coating is:
+    it is open whether which car needs a coating test, as in which case.

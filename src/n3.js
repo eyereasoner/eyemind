@@ -10,6 +10,10 @@
 //   { B } log:query { H }. implies(B, result(H))       selects the output
 //   { B } => false.        contradiction(B)            an inference fuse
 //   { B } => ?G.           implies(B, n3_unquote(G))   asserts the formula G
+//   { A } log:or { B }     or(A, B)                    in a conclusion or stated
+//   { A } log:never true   never(A)                    there, and in a premise
+//   { A } log:certain true, { A } log:openCase ?C      ask about cases in a
+//                                                      premise (LS-SPEC 6.5)
 //
 // A rule's ?variables and blank nodes are eyemind variables; a blank node
 // only the conclusion mentions is the Skolem term of that firing. A variable
@@ -27,7 +31,7 @@ import { Program, Source } from './program.js';
 import { readTerm } from './reader.js';
 import { Struct, Var, conjunction, copyResolved, isGround, listFromItems, properListItems } from './terms.js';
 import { write } from './writer.js';
-import { N3SyntaxError, parseN3, typedLiteral, LOG, RDF, XSD } from './n3-parser.js';
+import { N3SyntaxError, parseN3, typedLiteral, LOG, NIL, RDF, XSD } from './n3-parser.js';
 import { triplesFromEyemind, triplesFromTerms, termToEyemind, tripleToEyemind, writeN3 } from './n3-writer.js';
 import { documentIris, readDocuments } from './n3-documents.js';
 
@@ -59,9 +63,9 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   const needed = new Set();
   let queries = 0;
   const values = [...SCOPED_OBJECT].some((p) => usesPredicate(doc.triples, p)) ? statedValues(doc.triples) : [];
-  // Only a document that mentions rdf:first, rdf:rest or rdf:nil can write a
+  // Only a document that mentions rdf:first or rdf:rest can write a
   // list out as triples, so only its built-ins read lists that way.
-  const views = ['first', 'rest', 'nil'].some((name) => mentions(doc.triples, `${RDF}${name}`));
+  const views = ['first', 'rest'].some((name) => mentions(doc.triples, `${RDF}${name}`));
   const { triples, term: witnessed } = withWitnesses(doc.triples);
   // The backward rules of a predicate that log:table names conclude a tabled
   // relation, so that such a rule can call itself first and still end.
@@ -84,6 +88,10 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
     } else if (p === `${LOG}query` && isFormulaLike(triple.s) && isFormulaLike(triple.o)) {
       queries++;
       rules.push(compileRule(triple.s, triple.o, 'query', needed, views, values, witnessed));
+    } else if (CASES.has(p)) {
+      if (hasVariable(triple)) throw new N3CompileError(`${shortName(p)} is stated with a variable: conclude it in a rule, whose premise says what the variable stands for`);
+      const ctx = new Context(false);
+      for (const clause of clausesOf(triple)) facts.push(`fact(${alternativesText(clause, ctx)})`);
     } else {
       const ctx = new Context(false, true);
       facts.push(`fact(${ctx.rdf(triple)})`);
@@ -94,7 +102,7 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   if (views) rules.push([
     `implied_by(rdf([H, ..._], iri('${RDF}first'), H), 'true')`,
     `implied_by(rdf([_, ...T], iri('${RDF}rest'), R), n3_list_rest(T, R))`,
-    `fact(n3_list_rest([], iri('${RDF}nil')))`,
+    'fact(n3_list_rest([], []))',
     `implied_by(n3_list_rest([H, ...T], [H, ...T]), 'true')`,
   ]);
   // Patterns read from data need the same Unicode adaptation as patterns
@@ -251,7 +259,6 @@ function jsTerm(term) {
 function fromEyemind(t, input = null, ruleScope = null) {
   const convert = (term) => fromEyemind(term, input, ruleScope);
   if (typeof t === 'bigint') return { t: 'int', v: t };
-  if (typeof t === 'number') return { t: 'float', v: t };
   if (t === '[]') return { t: 'list', items: [] };
   if (!(t instanceof Struct)) throw new N3CompileError(`a closure holds a term N3 cannot state: ${write(t)}`);
   const [a, b, c] = t.args;
@@ -330,7 +337,6 @@ function statedValues(triples) {
   const values = [];
   const expand = (t, seen = new Set()) => {
     if (t.t === 'list') return { ...t, items: t.items.map((x) => expand(x, seen)) };
-    if (t.t === 'iri' && t.v === `${RDF}nil`) return { t: 'list', items: [] };
     if (t.t !== 'bnode') return t;
     const key = bnodeKey(t);
     if (seen.has(key)) return t;
@@ -372,6 +378,52 @@ const RULE_PREDICATES = new Set([`${LOG}implies`, `${LOG}impliedBy`]);
 function variablePredicate(triples) {
   const term = (t) => (t.t === 'graph' ? variablePredicate(t.triples) : t.t === 'list' ? t.items.some(term) : false);
   return triples.some((x) => x.p.t === 'var' || x.p.t === 'bnode' || term(x.s) || term(x.o));
+}
+
+// The predicates about cases. log:or and log:never state alternatives and
+// denials; log:certain and log:openCase ask what holds in every case, and for
+// a case in which something does not.
+const CASES = new Set(['or', 'never', 'certain', 'openCase'].map((name) => `${LOG}${name}`));
+
+const hasVariable = (x) => [...keysOfTriple(x)].some((key) => key.startsWith('v:'));
+const isTrue = (t) => t.t === 'literal' && t.dt === `${XSD}boolean` && t.v === 'true';
+
+// The triples of a formula about cases, or the object that log:never and
+// log:certain have, checked.
+function caseTriples(t, name) {
+  if (t.t !== 'graph' || !t.triples.length) throw new N3CompileError(`${name} needs a formula of triples, as in { :car a :Green }`);
+  if (graphLocals(t).some(({ kind }) => kind === 'e')) throw new N3CompileError(`${name} has a blank node in its formula: use a variable that the premise binds, or an IRI`);
+  return t.triples;
+}
+function affirmed(x) {
+  if (!isTrue(x.o)) throw new N3CompileError(`${shortName(x.p.v)} takes the object true, as in { :car a :Green } ${shortName(x.p.v)} true`);
+  return caseTriples(x.s, shortName(x.p.v));
+}
+
+// What a stated or concluded triple about cases says, as clauses that all
+// hold: each a list of alternatives { never, triple }. Of { A. B } log:or { C }
+// both A or C and B or C hold, and { A. B } log:never true denies A or B.
+function clausesOf(x) {
+  const p = x.p.t === 'iri' ? x.p.v : null;
+  const name = shortName(p ?? '');
+  if (p === `${LOG}or`) {
+    const [left, right] = [x.s, x.o].map((t) => caseTriples(t, name).flatMap(clausesOf));
+    return left.flatMap((one) => right.map((other) => [...one, ...other]));
+  }
+  if (p === `${LOG}never`) {
+    return [affirmed(x).map(clausesOf).map((clauses) => {
+      if (clauses.length > 1 || clauses[0].length > 1 || clauses[0][0].never) throw new N3CompileError(`${name} denies triples, not log:or or log:never`);
+      return { never: true, triple: clauses[0][0].triple };
+    })];
+  }
+  if (CASES.has(p)) throw new N3CompileError(`${name} asks about cases, so it belongs in a premise`);
+  if (p === null || !isPlainTriple(x) || UNSUPPORTED.has(p) || RULE_IRIS.has(p)) throw new N3CompileError(`an alternative is a triple with a property of its own, not ${p === null ? 'a variable one' : name}`);
+  return [[{ never: false, triple: x }]];
+}
+
+function alternativesText(clause, ctx) {
+  const texts = clause.map(({ never, triple }) => (never ? `never(${ctx.rdf(quotedLocals(triple))})` : ctx.rdf(quotedLocals(triple))));
+  return texts.reduceRight((rest, text) => `or(${text}, ${rest})`);
 }
 
 const isFormulaLike = (t) => t.t === 'graph' || (t.t === 'literal' && t.dt === `${XSD}boolean`);
@@ -514,7 +566,6 @@ class Context {
       case 'local': return `${t.kind}(${q(t.label)})`;
       case 'compiled': return t.text;
       case 'int': return t.v >= -(2n ** 53n) && t.v <= 2n ** 53n ? String(t.v) : `${t.v}n`;
-      case 'float': return `float(${Object.is(t.v, -0) ? '-0' : String(t.v)})`;
       case 'literal':
         if (t.lang) return `literal(${q(t.v)}, ${t.dir ? `lang(${q(t.lang)}, ${q(t.dir)})` : `lang(${q(t.lang)})`})`;
         return `literal(${q(t.v)}, datatype(${q(t.dt)}))`;
@@ -666,9 +717,19 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
     for (const t of formulaTerms) for (const key of keysOf(t)) if (!out.has(key) && !ctx.names.has(key)) ctx.anonymous.add(key);
   };
 
+  // The goals of a formula over the store, or over the formula within: its
+  // triples are looked up there, and its built-ins compute as elsewhere.
+  function inScope(formula, within, negated) {
+    if (within === null) return goals(formula.triples, negated);
+    const plain = formula.triples.filter(isPlainTriple);
+    const lookup = { s: within, p: { t: 'iri', v: `${LOG}includes` }, o: { ...formula, triples: plain } };
+    return [...(plain.length ? goal(lookup, negated) : []), ...goals(formula.triples.filter((y) => !plain.includes(y)), negated)];
+  }
+
   function goal(x, negated) {
     const p = x.p.t === 'iri' ? x.p.v : null;
     if (p === null) return pattern(x, negated);
+    if (CASES.has(p)) return cases(x, p);
     if (UNSUPPORTED.has(p)) throw new N3CompileError(`${shortName(p)} is not supported: eyemind has no ${UNSUPPORTED.get(p)}`);
     if (SCOPED_SUBJECT.has(p)) {
       const neg = p === `${LOG}notIncludes`;
@@ -719,16 +780,18 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
       }
       if (x.s.t !== 'list' || x.s.items.length !== count || x.s.items[count === 2 ? 0 : 1].t !== 'graph' ||
           x.s.items[1].t !== 'graph') return ["'fail'"];
+      const within = isScope(x.o, scopes) ? null : x.o;
+      const formula = within?.t === 'var' || within?.t === 'bnode' ? [`unify(${ctx.term(within)}, graph(_))`] : [];
       closed++;
       try {
         if (p === `${LOG}collectAllIn`) {
           const [template, where, list] = x.s.items;
           const collect = orderFree(x, list) ? 'findall_sorted' : 'findall';
-          return [`${collect}(${ctx.term(template)}, ${conj(goals(where.triples, negated))}, ${ctx.term(list)})`];
+          return [...formula, `${collect}(${ctx.term(template)}, ${conj(inScope(where, within, negated))}, ${ctx.term(list)})`];
         }
         const [where, then] = x.s.items;
         if (!negated) markAnonymous([where, then], x);
-        return [`not(${conj([...goals(where.triples, true), `not(${conj(goals(then.triples, true))})`])})`];
+        return [...formula, `not(${conj([...inScope(where, within, true), `not(${conj(inScope(then, within, true))})`])})`];
       } finally {
         closed--;
       }
@@ -812,6 +875,28 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
     return pattern(x, negated);
   }
 
+  // A premise about cases. The formula's triples are each asked about.
+  function cases(x, p) {
+    const name = shortName(p);
+    if (p === `${LOG}or`) throw new N3CompileError(`${name} belongs in a conclusion: in a premise, write a rule for each alternative`);
+    if (p === `${LOG}never` && closed) throw new N3CompileError(`${name} cannot stand inside a negation or collection: ask { { ... } ${name} true } log:certain true there`);
+    const literal = (triple) => {
+      const [[{ never, triple: inner }, ...more], ...others] = clausesOf(triple);
+      if (more.length || others.length) throw new N3CompileError(`${name} asks about a triple, or about one that log:never denies`);
+      return never ? `never(${ctx.rdf(quotedLocals(inner))})` : ctx.rdf(quotedLocals(inner));
+    };
+    if (p === `${LOG}never`) return [literal(x)];
+    if (p === `${LOG}certain`) return affirmed(x).map((triple) => `certain(${literal(triple)})`);
+    const asked = caseTriples(x.s, name);
+    if (asked.length > 1) throw new N3CompileError(`${name} asks about one triple`);
+    if (x.o.t !== 'var' && x.o.t !== 'bnode') throw new N3CompileError(`${name} takes a variable as object, for the formula of a case`);
+    needed.add('n3_case');
+    const key = `case:${++listViews}`;
+    if (closed) ctx.anonymous.add(key);
+    const found = ctx.name(key, 'Case');
+    return [`open_case(${literal(asked[0])}, ${found})`, `n3_case(${found}, ${ctx.term(x.o)})`];
+  }
+
   // An ordinary triple goal. A quoted formula in it matches a formula as a set
   // of triples, up to a one-to-one renaming of the formula's own variables,
   // each kind to its own kind; a rule variable never stands for one of them.
@@ -870,7 +955,7 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
         else alternatives = [keysOf(x.s), keysOf(x.o)];
       } else if (p === `${MATH}exponentiation` && x.s.t === 'list' && x.s.items.length === 2 &&
           known(keysOf(x.o, keysOf(x.s.items[0]))) && !suppliedLater(keysOf(x.s.items[1]), index)) {
-        // A base and a power also give the exponent. It is a float, so an
+        // A base and a power also give the exponent. It is no integer, so an
         // exponent that a later goal supplies, such as 3, is awaited instead.
         keysOf(x.s, bound);
       } else if (known(builtinInputs(x, outside(x)))) {
@@ -892,6 +977,21 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
   }
   const headTriples = triplesOf(head);
   if (headTriples.length === 0) return [];
+  // A conclusion about cases is a rule of its own for each of its clauses. An
+  // answer of log:query is written as it stands.
+  const aboutCases = kind === 'query' ? [] : headTriples.filter((h) => h.p.t === 'iri' && CASES.has(h.p.v));
+  if (aboutCases.length) {
+    const name = shortName(aboutCases[0].p.v);
+    if (kind === 'backward') throw new N3CompileError(`${name} belongs in the conclusion of a forward rule, { ... } => { ... }`);
+    const clauses = aboutCases.flatMap(clausesOf);
+    const given = keysOf(body);
+    for (const key of aboutCases.flatMap((h) => [...keysOfTriple(h)])) {
+      if (!given.has(key)) throw new N3CompileError(`the variable ?${key.slice(2)} of ${name} must occur in the premise`);
+    }
+    const rules = clauses.map((clause) => `implies(${premise}, ${alternativesText(clause, ctx)})`);
+    const others = headTriples.filter((h) => !aboutCases.includes(h));
+    return others.length ? [...rules, ...compileRule(body, { ...head, triples: others }, kind, needed, views, values, witnessed, tabled)] : rules;
+  }
   if (kind === 'backward') {
     return headTriples.map((h) => `implied_by(${ctx.rdf(h, h.p.t === 'iri' && tabled.has(h.p.v) ? 'n3_tabled' : 'rdf')}, ${premise})`);
   }
@@ -1073,7 +1173,7 @@ const isPlainTriple = (x) => x.p.t !== 'iri' || (!BUILTINS.has(x.p.v) && !INLINE
 function builtinInputs(x, out) {
   const p = x.p.v;
   if (p === `${LOG}includes` || p === `${LOG}equalTo`) return new Set();
-  const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: x.s.items?.slice(0, 2) ?? [] })
+  const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: [...(x.s.items?.slice(0, 2) ?? []), x.o] })
     : keysOf(p === `${LIST}in` ? x.o : x.s);
   return new Set([...keys].filter((key) => out.has(key)));
 }
@@ -1187,13 +1287,30 @@ export function compileSources(sources, { base = '', baseOf, readFile = null, re
   return { doc, nativeProgram: compiled, get program() { return program ??= display(); } };
 }
 
+// The loaded program of compileSources. What a case decides is only known
+// when the program is loaded, whose messages name LS relations and lines.
+export function loadCompiled(compiled, load) {
+  if (compiled.nativeProgram) return compiled.nativeProgram;
+  try {
+    return load(compiled.program);
+  } catch (error) {
+    if (error?.name !== 'EyemindError') throw error;
+    const ask = 'ask { ... } log:certain true or { ... } log:openCase ?Case';
+    if (/a case decides result\(/.test(error.message)) throw new N3CompileError(`a log:query premise has a triple that a case decides: ${ask}`);
+    if (/a case decides .*only a fact/.test(error.message)) throw new N3CompileError(`a backward rule, or a rule that concludes a blank node, has a triple that a case decides: ${ask}`);
+    if (/looks inside a control at a relation that a case decides/.test(error.message)) throw new N3CompileError(`a negation or collection has a triple that a case decides: ${ask}`);
+    if (/a program with alternatives cannot (conclude|inspect)/.test(error.message)) throw new N3CompileError('a document with log:or, log:never, log:certain or log:openCase cannot conclude rules');
+    throw error;
+  }
+}
+
 // Ordinary triple rules already are clauses. Build them without generating
 // and executing a second language. Other N3 constructs use the full compiler;
 // the JavaScript display remains available and keeps the same clause lines.
 function plainProgram(doc) {
-  const listIris = new Set(['first', 'rest', 'nil'].map((name) => `${RDF}${name}`));
-  const constant = (t) => ['iri', 'literal', 'int', 'float'].includes(t.t) && !(t.t === 'iri' && listIris.has(t.v));
-  const ordinary = (x) => x.p.t === 'iri' && [x.s, x.p, x.o].every((t) => constant(t) || (t.t === 'var' && (t.scope ?? 0) === 0));
+  const listIris = new Set(['first', 'rest'].map((name) => `${RDF}${name}`));
+  const constant = (t) => ['iri', 'literal', 'int'].includes(t.t) && !(t.t === 'iri' && listIris.has(t.v));
+  const ordinary = (x) => x.p.t === 'iri' && !CASES.has(x.p.v) && [x.s, x.p, x.o].every((t) => constant(t) || (t.t === 'var' && (t.scope ?? 0) === 0));
   const facts = [];
   const rules = [];
   for (const x of doc.triples) {
@@ -1205,7 +1322,7 @@ function plainProgram(doc) {
       if ([...keysOf(x.o)].some((name) => !bound.has(name))) return null;
       if (x.o.triples.length) rules.push(x);
     } else {
-      if (![x.s, x.p, x.o].every(constant)) return null;
+      if (![x.s, x.p, x.o].every(constant) || CASES.has(x.p.v)) return null;
       facts.push(x);
     }
   }
@@ -1264,7 +1381,7 @@ function conclusionsToN3(doc, { triples, contradiction }, { mode = 'new', string
 // compiled program.
 export function reasonN3(sources, { base = '', mode = 'new', strings = 'auto', limits = {}, proof = false, goals = [], readFile = null, readDocument = null } = {}) {
   const compiled = compileSources(sources, { base, readFile, readDocument, native: true, goals });
-  const result = run(compiled.nativeProgram ?? loadText(compiled.program, 'compiled.js'), { ...COMPILED_LIMITS, ...limits, proof, goals });
+  const result = run(loadCompiled(compiled, (program) => loadText(program, 'compiled.js')), { ...COMPILED_LIMITS, ...limits, proof, goals });
   return { ...resultToN3(compiled.doc, result, { mode, strings }), get program() { return compiled.program; }, result };
 }
 
@@ -1305,7 +1422,7 @@ export function rdfTermToN3(t) {
   if (typeof t === 'bigint') return { t: 'int', v: t };
   const [a, b, c] = t.args;
   switch (t.name) {
-    case 'iri': return { t: 'iri', v: a };
+    case 'iri': return a === NIL ? { t: 'list', items: [] } : { t: 'iri', v: a };
     case 'bnode': return { t: 'bnode', v: `${a}.${b}`, scope: 0 };
     case 'triple': return { t: 'triple', s: rdfTermToN3(a), p: rdfTermToN3(b), o: rdfTermToN3(c) };
     case 'literal':

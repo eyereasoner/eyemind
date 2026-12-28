@@ -1,17 +1,20 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 6,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Study')], 'individuos')",
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Replication')], 'individuos')",
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', iri('https://example.org/research-catalog#Dataset')], 'individuos')",
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['distinguir', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definición')",
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['pares relacionados', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pares')",
-    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['enlaces inversos', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'pares correspondientes')"
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', ex:Study], 'individuos')",
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', ex:Replication], 'individuos')",
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['instancias de', ex:Dataset], 'individuos')",
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['distinguir', ex:Replication, ex:Study], 'definición')",
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['pares relacionados', ex:Study, ex:uses, ex:Dataset], 'pares')",
+    "struct('le:answer', 'preguntas', 'catálogo de investigación', ['enlaces inversos', ex:uses, ex:usedBy], 'pares correspondientes')"
   ],
   "halted": false,
   "failures": []

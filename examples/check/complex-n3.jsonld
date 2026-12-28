@@ -1,12 +1,17 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "complex": "https://eyereasoner.github.io/eye/complex#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 1,
   "steps": 13,
   "answers": [
-    "rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))"
+    "rdf(:test, :is, graph([rdf([[-1, 0], [literal('0.5', datatype(xsd:decimal)), 0]], complex:exponentiation, [literal('0.00000000000000006123233995736766', datatype(xsd:decimal)), literal('1.0', datatype(xsd:decimal))]), rdf([[literal('2.718281828459045', datatype(xsd:decimal)), 0], [0, literal('3.141592653589793', datatype(xsd:decimal))]], complex:exponentiation, [literal('-1.0', datatype(xsd:decimal)), literal('0.00000000000000012246467991473532', datatype(xsd:decimal))]), rdf([[0, 1], [0, 1]], complex:exponentiation, [literal('0.20787957635076193', datatype(xsd:decimal)), literal('0.0', datatype(xsd:decimal))]), rdf([[literal('2.718281828459045', datatype(xsd:decimal)), 0], [literal('-1.57079632679', datatype(xsd:decimal)), 0]], complex:exponentiation, [literal('0.20787957635177984', datatype(xsd:decimal)), literal('0.0', datatype(xsd:decimal))]), rdf([2, 0], complex:asin, [literal('1.5707963267948966', datatype(xsd:decimal)), literal('1.3169578969248166', datatype(xsd:decimal))]), rdf([2, 0], complex:acos, [literal('0.0', datatype(xsd:decimal)), literal('-1.3169578969248166', datatype(xsd:decimal))])]))"
   ],
   "halted": false,
   "failures": []

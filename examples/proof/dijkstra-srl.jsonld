@@ -1,199 +1,204 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/dijkstra#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:abc, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)"
+      "term": "inf(:abc, :cost, 3)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:abd, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)"
+      "term": "inf(:abd, :cost, 9)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:acd, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)"
+      "term": "inf(:acd, :cost, 7)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:abcd, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)"
+      "term": "inf(:abcd, :cost, 5)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:abd, :dominated, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:acd, :dominated, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:ac, :dominated, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:abc, :best, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:abcd, :best, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+      "term": "inf(:ab, :best, literal('true', datatype(xsd:boolean)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:ab, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:ab, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))"
+      "term": "inf(:ab, :to, :B)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#cost'), 2)"
+      "term": "inf(:ab, :cost, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+      "term": "inf(:ac, rdf:type, :Path)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:ac, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+      "term": "inf(:ac, :to, :C)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)"
+      "term": "inf(:ac, :cost, 5)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))"
+      "term": "inf(:abc, rdf:type, :CandidatePath)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:abc, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))"
+      "term": "inf(:abc, :via, :B)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+      "term": "inf(:abc, :to, :C)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)"
+      "term": "inf(:abc, :leftCost, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)"
+      "term": "inf(:abc, :rightCost, 1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))"
+      "term": "inf(:abd, rdf:type, :CandidatePath)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:abd, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))"
+      "term": "inf(:abd, :via, :B)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+      "term": "inf(:abd, :to, :D)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)"
+      "term": "inf(:abd, :leftCost, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)"
+      "term": "inf(:abd, :rightCost, 7)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))"
+      "term": "inf(:acd, rdf:type, :CandidatePath)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:acd, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#C'))"
+      "term": "inf(:acd, :via, :C)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+      "term": "inf(:acd, :to, :D)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)"
+      "term": "inf(:acd, :leftCost, 5)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)"
+      "term": "inf(:acd, :rightCost, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))"
+      "term": "inf(:abcd, rdf:type, :CandidatePath)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+      "term": "inf(:abcd, :from, :A)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))"
+      "term": "inf(:abcd, :via, :B)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+      "term": "inf(:abcd, :to, :D)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)"
+      "term": "inf(:abcd, :leftCost, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)"
+      "term": "inf(:abcd, :rightCost, 3)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "inf(:abc, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "Left",
@@ -213,42 +218,42 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
+        "rdf(:abc, rdf:type, :CandidatePath)",
+        "rdf(:abc, :leftCost, 2)",
+        "rdf(:abc, :rightCost, 1)",
         "srl_add(2, 1, 3)",
         "unify(3, 3)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
+      "fact": "rdf(:abc, rdf:type, :CandidatePath)",
       "by": "clause(17)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
+      "fact": "rdf(:abc, :leftCost, 2)",
       "by": "clause(25)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
+      "fact": "rdf(:abc, :rightCost, 1)",
       "by": "clause(27)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
+      "fact": "inf(:abc, :cost, 3)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "Left",
@@ -268,21 +273,21 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
+        "rdf(:abc, rdf:type, :CandidatePath)",
+        "rdf(:abc, :leftCost, 2)",
+        "rdf(:abc, :rightCost, 1)",
         "srl_add(2, 1, 3)",
         "unify(3, 3)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "inf(:abd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "Left",
@@ -302,42 +307,42 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
+        "rdf(:abd, rdf:type, :CandidatePath)",
+        "rdf(:abd, :leftCost, 2)",
+        "rdf(:abd, :rightCost, 7)",
         "srl_add(2, 7, 9)",
         "unify(9, 9)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
+      "fact": "rdf(:abd, rdf:type, :CandidatePath)",
       "by": "clause(29)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
+      "fact": "rdf(:abd, :leftCost, 2)",
       "by": "clause(37)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
+      "fact": "rdf(:abd, :rightCost, 7)",
       "by": "clause(39)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
+      "fact": "inf(:abd, :cost, 9)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "Left",
@@ -357,21 +362,21 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
+        "rdf(:abd, rdf:type, :CandidatePath)",
+        "rdf(:abd, :leftCost, 2)",
+        "rdf(:abd, :rightCost, 7)",
         "srl_add(2, 7, 9)",
         "unify(9, 9)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "inf(:acd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "Left",
@@ -391,42 +396,42 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
+        "rdf(:acd, rdf:type, :CandidatePath)",
+        "rdf(:acd, :leftCost, 5)",
+        "rdf(:acd, :rightCost, 2)",
         "srl_add(5, 2, 7)",
         "unify(7, 7)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
+      "fact": "rdf(:acd, rdf:type, :CandidatePath)",
       "by": "clause(41)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
+      "fact": "rdf(:acd, :leftCost, 5)",
       "by": "clause(49)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
+      "fact": "rdf(:acd, :rightCost, 2)",
       "by": "clause(51)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
+      "fact": "inf(:acd, :cost, 7)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "Left",
@@ -446,21 +451,21 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
+        "rdf(:acd, rdf:type, :CandidatePath)",
+        "rdf(:acd, :leftCost, 5)",
+        "rdf(:acd, :rightCost, 2)",
         "srl_add(5, 2, 7)",
         "unify(7, 7)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "inf(:abcd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "Left",
@@ -480,42 +485,42 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)",
+        "rdf(:abcd, rdf:type, :CandidatePath)",
+        "rdf(:abcd, :leftCost, 2)",
+        "rdf(:abcd, :rightCost, 3)",
         "srl_add(2, 3, 5)",
         "unify(5, 5)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
+      "fact": "rdf(:abcd, rdf:type, :CandidatePath)",
       "by": "clause(53)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
+      "fact": "rdf(:abcd, :leftCost, 2)",
       "by": "clause(61)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)",
+      "fact": "rdf(:abcd, :rightCost, 3)",
       "by": "clause(63)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
+      "fact": "inf(:abcd, :cost, 5)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "Left",
@@ -535,29 +540,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)",
+        "rdf(:abcd, rdf:type, :CandidatePath)",
+        "rdf(:abcd, :leftCost, 2)",
+        "rdf(:abcd, :rightCost, 3)",
         "srl_add(2, 3, 5)",
         "unify(5, 5)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#D')"
+          "value": ":D"
         },
         {
           "variable": "Cost",
@@ -565,7 +570,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "BetterCost",
@@ -573,30 +578,30 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "srl_lt(7, 9, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:abd, rdf:type, :Path)",
+        "rdf(:abd, :from, :A)",
+        "rdf(:abd, :to, :D)",
+        "rdf(:abd, :cost, 9)",
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:acd, :from, :A)",
+        "rdf(:acd, :to, :D)",
+        "rdf(:acd, :cost, 7)",
+        "srl_lt(7, 9, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:abd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "Left",
@@ -616,35 +621,35 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
+        "rdf(:abd, rdf:type, :CandidatePath)",
+        "rdf(:abd, :leftCost, 2)",
+        "rdf(:abd, :rightCost, 7)",
         "srl_add(2, 7, 9)",
         "unify(9, 9)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "fact": "rdf(:abd, :from, :A)",
       "by": "clause(31)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "fact": "rdf(:abd, :to, :D)",
       "by": "clause(35)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
+      "fact": "rdf(:abd, :cost, 9)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "Left",
@@ -664,21 +669,21 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
+        "rdf(:abd, rdf:type, :CandidatePath)",
+        "rdf(:abd, :leftCost, 2)",
+        "rdf(:abd, :rightCost, 7)",
         "srl_add(2, 7, 9)",
         "unify(9, 9)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:acd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "Left",
@@ -698,35 +703,35 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
+        "rdf(:acd, rdf:type, :CandidatePath)",
+        "rdf(:acd, :leftCost, 5)",
+        "rdf(:acd, :rightCost, 2)",
         "srl_add(5, 2, 7)",
         "unify(7, 7)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "fact": "rdf(:acd, :from, :A)",
       "by": "clause(43)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "fact": "rdf(:acd, :to, :D)",
       "by": "clause(47)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
+      "fact": "rdf(:acd, :cost, 7)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "Left",
@@ -746,29 +751,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
+        "rdf(:acd, rdf:type, :CandidatePath)",
+        "rdf(:acd, :leftCost, 5)",
+        "rdf(:acd, :rightCost, 2)",
         "srl_add(5, 2, 7)",
         "unify(7, 7)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#D')"
+          "value": ":D"
         },
         {
           "variable": "Cost",
@@ -776,7 +781,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "BetterCost",
@@ -784,30 +789,30 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
-        "srl_lt(5, 7, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:acd, :from, :A)",
+        "rdf(:acd, :to, :D)",
+        "rdf(:acd, :cost, 7)",
+        "rdf(:abcd, rdf:type, :Path)",
+        "rdf(:abcd, :from, :A)",
+        "rdf(:abcd, :to, :D)",
+        "rdf(:abcd, :cost, 5)",
+        "srl_lt(5, 7, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:abcd, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "Left",
@@ -827,35 +832,35 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)",
+        "rdf(:abcd, rdf:type, :CandidatePath)",
+        "rdf(:abcd, :leftCost, 2)",
+        "rdf(:abcd, :rightCost, 3)",
         "srl_add(2, 3, 5)",
         "unify(5, 5)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "fact": "rdf(:abcd, :from, :A)",
       "by": "clause(55)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "fact": "rdf(:abcd, :to, :D)",
       "by": "clause(59)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
+      "fact": "rdf(:abcd, :cost, 5)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "Left",
@@ -875,29 +880,29 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)",
+        "rdf(:abcd, rdf:type, :CandidatePath)",
+        "rdf(:abcd, :leftCost, 2)",
+        "rdf(:abcd, :rightCost, 3)",
         "srl_add(2, 3, 5)",
         "unify(5, 5)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#ac')"
+          "value": ":ac"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#C')"
+          "value": ":C"
         },
         {
           "variable": "Cost",
@@ -905,7 +910,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "BetterCost",
@@ -913,58 +918,58 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
-        "srl_lt(3, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ac, rdf:type, :Path)",
+        "rdf(:ac, :from, :A)",
+        "rdf(:ac, :to, :C)",
+        "rdf(:ac, :cost, 5)",
+        "rdf(:abc, rdf:type, :Path)",
+        "rdf(:abc, :from, :A)",
+        "rdf(:abc, :to, :C)",
+        "rdf(:abc, :cost, 3)",
+        "srl_lt(3, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:ac, rdf:type, :Path)",
       "by": "clause(9)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "fact": "rdf(:ac, :from, :A)",
       "by": "clause(11)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "fact": "rdf(:ac, :to, :C)",
       "by": "clause(13)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)",
+      "fact": "rdf(:ac, :cost, 5)",
       "by": "clause(15)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:abc, rdf:type, :Path)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "Left",
@@ -984,35 +989,35 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
+        "rdf(:abc, rdf:type, :CandidatePath)",
+        "rdf(:abc, :leftCost, 2)",
+        "rdf(:abc, :rightCost, 1)",
         "srl_add(2, 1, 3)",
         "unify(3, 3)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "fact": "rdf(:abc, :from, :A)",
       "by": "clause(19)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "fact": "rdf(:abc, :to, :C)",
       "by": "clause(23)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
+      "fact": "rdf(:abc, :cost, 3)",
       "by": "clause(65)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "Left",
@@ -1032,81 +1037,81 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
+        "rdf(:abc, rdf:type, :CandidatePath)",
+        "rdf(:abc, :leftCost, 2)",
+        "rdf(:abc, :rightCost, 1)",
         "srl_add(2, 1, 3)",
         "unify(3, 3)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:abc, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#abc')))"
+        "rdf(:abc, rdf:type, :Path)",
+        "not(srl_not_3_1(:abc))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:abcd, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#abcd')))"
+        "rdf(:abcd, rdf:type, :Path)",
+        "not(srl_not_3_1(:abcd))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "inf(:ab, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#ab')"
+          "value": ":ab"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#ab')))"
+        "rdf(:ab, rdf:type, :Path)",
+        "not(srl_not_3_1(:ab))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "fact": "rdf(:ab, rdf:type, :Path)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abd')"
+          "value": ":abd"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#D')"
+          "value": ":D"
         },
         {
           "variable": "Cost",
@@ -1114,7 +1119,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "BetterCost",
@@ -1122,38 +1127,38 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "srl_lt(7, 9, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:abd, rdf:type, :Path)",
+        "rdf(:abd, :from, :A)",
+        "rdf(:abd, :to, :D)",
+        "rdf(:abd, :cost, 9)",
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:acd, :from, :A)",
+        "rdf(:acd, :to, :D)",
+        "rdf(:acd, :cost, 7)",
+        "srl_lt(7, 9, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#acd')"
+          "value": ":acd"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#D')"
+          "value": ":D"
         },
         {
           "variable": "Cost",
@@ -1161,7 +1166,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         },
         {
           "variable": "BetterCost",
@@ -1169,38 +1174,38 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
-        "srl_lt(5, 7, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:acd, :from, :A)",
+        "rdf(:acd, :to, :D)",
+        "rdf(:acd, :cost, 7)",
+        "rdf(:abcd, rdf:type, :Path)",
+        "rdf(:abcd, :from, :A)",
+        "rdf(:abcd, :to, :D)",
+        "rdf(:abcd, :cost, 5)",
+        "srl_lt(5, 7, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
       "by": "clause(66)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#ac')"
+          "value": ":ac"
         },
         {
           "variable": "From",
-          "value": "iri('http://example.org/dijkstra#A')"
+          "value": ":A"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/dijkstra#C')"
+          "value": ":C"
         },
         {
           "variable": "Cost",
@@ -1208,7 +1213,7 @@
         },
         {
           "variable": "Better",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         },
         {
           "variable": "BetterCost",
@@ -1216,181 +1221,181 @@
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
-        "srl_lt(3, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ac, rdf:type, :Path)",
+        "rdf(:ac, :from, :A)",
+        "rdf(:ac, :to, :C)",
+        "rdf(:ac, :cost, 5)",
+        "rdf(:abc, rdf:type, :Path)",
+        "rdf(:abc, :from, :A)",
+        "rdf(:abc, :to, :C)",
+        "rdf(:abc, :cost, 3)",
+        "srl_lt(3, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:abc, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abc')"
+          "value": ":abc"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#abc')))"
+        "rdf(:abc, rdf:type, :Path)",
+        "not(srl_not_3_1(:abc))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:abcd, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#abcd')"
+          "value": ":abcd"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#abcd')))"
+        "rdf(:abcd, rdf:type, :Path)",
+        "not(srl_not_3_1(:abcd))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "fact": "rdf(:ab, :best, literal('true', datatype(xsd:boolean)))",
       "by": "clause(68)",
       "bindings": [
         {
           "variable": "Path",
-          "value": "iri('http://example.org/dijkstra#ab')"
+          "value": ":ab"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "not(srl_not_3_1(iri('http://example.org/dijkstra#ab')))"
+        "rdf(:ab, rdf:type, :Path)",
+        "not(srl_not_3_1(:ab))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "inf(:abc, rdf:type, :Path)",
+        "inf(:abc, :cost, 3)",
+        "inf(:abd, rdf:type, :Path)",
+        "inf(:abd, :cost, 9)",
+        "inf(:acd, rdf:type, :Path)",
+        "inf(:acd, :cost, 7)",
+        "inf(:abcd, rdf:type, :Path)",
+        "inf(:abcd, :cost, 5)",
+        "inf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:abc, :best, literal('true', datatype(xsd:boolean)))",
+        "inf(:abcd, :best, literal('true', datatype(xsd:boolean)))",
+        "inf(:ab, :best, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:abc, rdf:type, :Path)",
+        "rdf(:abc, :cost, 3)",
+        "rdf(:abd, rdf:type, :Path)",
+        "rdf(:abd, :cost, 9)",
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:acd, :cost, 7)",
+        "rdf(:abcd, rdf:type, :Path)",
+        "rdf(:abcd, :cost, 5)",
+        "rdf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "rdf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "rdf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
+        "rdf(:abc, :best, literal('true', datatype(xsd:boolean)))",
+        "rdf(:abcd, :best, literal('true', datatype(xsd:boolean)))",
+        "rdf(:ab, :best, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#best'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
-        "inf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#cost'), 2)",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "inf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "inf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "inf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#C'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)",
-        "inf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#via'), iri('http://example.org/dijkstra#B'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)",
-        "inf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)"
+        "inf(:abc, rdf:type, :Path)",
+        "inf(:abc, :cost, 3)",
+        "inf(:abd, rdf:type, :Path)",
+        "inf(:abd, :cost, 9)",
+        "inf(:acd, rdf:type, :Path)",
+        "inf(:acd, :cost, 7)",
+        "inf(:abcd, rdf:type, :Path)",
+        "inf(:abcd, :cost, 5)",
+        "inf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
+        "inf(:abc, :best, literal('true', datatype(xsd:boolean)))",
+        "inf(:abcd, :best, literal('true', datatype(xsd:boolean)))",
+        "inf(:ab, :best, literal('true', datatype(xsd:boolean)))",
+        "inf(:ab, rdf:type, :Path)",
+        "inf(:ab, :from, :A)",
+        "inf(:ab, :to, :B)",
+        "inf(:ab, :cost, 2)",
+        "inf(:ac, rdf:type, :Path)",
+        "inf(:ac, :from, :A)",
+        "inf(:ac, :to, :C)",
+        "inf(:ac, :cost, 5)",
+        "inf(:abc, rdf:type, :CandidatePath)",
+        "inf(:abc, :from, :A)",
+        "inf(:abc, :via, :B)",
+        "inf(:abc, :to, :C)",
+        "inf(:abc, :leftCost, 2)",
+        "inf(:abc, :rightCost, 1)",
+        "inf(:abd, rdf:type, :CandidatePath)",
+        "inf(:abd, :from, :A)",
+        "inf(:abd, :via, :B)",
+        "inf(:abd, :to, :D)",
+        "inf(:abd, :leftCost, 2)",
+        "inf(:abd, :rightCost, 7)",
+        "inf(:acd, rdf:type, :CandidatePath)",
+        "inf(:acd, :from, :A)",
+        "inf(:acd, :via, :C)",
+        "inf(:acd, :to, :D)",
+        "inf(:acd, :leftCost, 5)",
+        "inf(:acd, :rightCost, 2)",
+        "inf(:abcd, rdf:type, :CandidatePath)",
+        "inf(:abcd, :from, :A)",
+        "inf(:abcd, :via, :B)",
+        "inf(:abcd, :to, :D)",
+        "inf(:abcd, :leftCost, 2)",
+        "inf(:abcd, :rightCost, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
+      "goal": "rdf(D, rdf:type, :CandidatePath)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#CandidatePath'))"
+        "rdf(:abc, rdf:type, :CandidatePath)",
+        "rdf(:abd, rdf:type, :CandidatePath)",
+        "rdf(:acd, rdf:type, :CandidatePath)",
+        "rdf(:abcd, rdf:type, :CandidatePath)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), E)",
+      "goal": "rdf(:abc, :leftCost, E)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#leftCost'), 2)"
+        "rdf(:abc, :leftCost, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), F)",
+      "goal": "rdf(:abc, :rightCost, F)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#rightCost'), 1)"
+        "rdf(:abc, :rightCost, 1)"
       ]
     },
     {
@@ -1472,16 +1477,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), E)",
+      "goal": "rdf(:abd, :leftCost, E)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#leftCost'), 2)"
+        "rdf(:abd, :leftCost, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), F)",
+      "goal": "rdf(:abd, :rightCost, F)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#rightCost'), 7)"
+        "rdf(:abd, :rightCost, 7)"
       ]
     },
     {
@@ -1535,16 +1540,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), E)",
+      "goal": "rdf(:acd, :leftCost, E)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#leftCost'), 5)"
+        "rdf(:acd, :leftCost, 5)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), F)",
+      "goal": "rdf(:acd, :rightCost, F)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#rightCost'), 2)"
+        "rdf(:acd, :rightCost, 2)"
       ]
     },
     {
@@ -1598,16 +1603,16 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), E)",
+      "goal": "rdf(:abcd, :leftCost, E)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#leftCost'), 2)"
+        "rdf(:abcd, :leftCost, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), F)",
+      "goal": "rdf(:abcd, :rightCost, F)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#rightCost'), 3)"
+        "rdf(:abcd, :rightCost, 3)"
       ]
     },
     {
@@ -1661,56 +1666,56 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(R1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
+      "goal": "rdf(R1, rdf:type, :Path)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))",
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/dijkstra#Path'))"
+        "rdf(:abc, rdf:type, :Path)",
+        "rdf(:abd, rdf:type, :Path)",
+        "rdf(:acd, rdf:type, :Path)",
+        "rdf(:abcd, rdf:type, :Path)",
+        "rdf(:ab, rdf:type, :Path)",
+        "rdf(:ac, rdf:type, :Path)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:abc, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abc, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:abc, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+        "rdf(:abc, :to, :C)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), U1)",
+      "goal": "rdf(:abc, :cost, U1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#cost'), 3)"
+        "rdf(:abc, :cost, 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:abc, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abc, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:abc, :to, :C)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+        "rdf(:abc, :to, :C)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(3, 3, V1)",
       "answers": [
-        "srl_lt(3, 3, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(3, 3, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1755,98 +1760,98 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('false', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _56, F2)",
+      "goal": "srl_num(literal('false', datatype(xsd:boolean)), _56, F2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:abd, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:abd, :to, :C)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:acd, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:acd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:acd, :to, :C)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:abcd, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abcd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:abcd, :to, :C)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:ab, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:ab, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:ab, :to, :C)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))",
+      "goal": "rdf(:ac, :from, :A)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:ac, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))",
+      "goal": "rdf(:ac, :to, :C)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+        "rdf(:ac, :to, :C)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), G2)",
+      "goal": "rdf(:ac, :cost, G2)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#cost'), 5)"
+        "rdf(:ac, :cost, 5)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(5, 3, V1)",
       "answers": [
-        "srl_lt(5, 3, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(5, 3, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1891,42 +1896,42 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:abd, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:abd, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:abd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), U1)",
+      "goal": "rdf(:abd, :cost, U1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#cost'), 9)"
+        "rdf(:abd, :cost, 9)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:abc, :to, :D)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:abd, :to, :D)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:abd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(9, 9, V1)",
       "answers": [
-        "srl_lt(9, 9, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(9, 9, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1992,23 +1997,23 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:acd, :to, :D)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:acd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), G2)",
+      "goal": "rdf(:acd, :cost, G2)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#cost'), 7)"
+        "rdf(:acd, :cost, 7)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(7, 9, V1)",
       "answers": [
-        "srl_lt(7, 9, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(7, 9, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2053,49 +2058,49 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _86, J3)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _86, J3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:abcd, :to, :D)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:abcd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), G2)",
+      "goal": "rdf(:abcd, :cost, G2)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#cost'), 5)"
+        "rdf(:abcd, :cost, 5)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(5, 9, V1)",
       "answers": [
-        "srl_lt(5, 9, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(5, 9, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2135,33 +2140,33 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:ab, :to, :D)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))",
+      "goal": "rdf(:ac, :to, :D)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:acd, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:acd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:acd, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:acd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(9, 7, V1)",
       "answers": [
-        "srl_lt(9, 7, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(9, 7, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2203,7 +2208,7 @@
       "@type": "CallTable",
       "goal": "srl_lt(7, 7, V1)",
       "answers": [
-        "srl_lt(7, 7, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(7, 7, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2245,7 +2250,7 @@
       "@type": "CallTable",
       "goal": "srl_lt(5, 7, V1)",
       "answers": [
-        "srl_lt(5, 7, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(5, 7, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2285,23 +2290,23 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:abcd, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:abcd, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:abcd, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#D'))"
+        "rdf(:abcd, :to, :D)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(9, 5, V1)",
       "answers": [
-        "srl_lt(9, 5, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(9, 5, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2343,7 +2348,7 @@
       "@type": "CallTable",
       "goal": "srl_lt(7, 5, V1)",
       "answers": [
-        "srl_lt(7, 5, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(7, 5, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2385,7 +2390,7 @@
       "@type": "CallTable",
       "goal": "srl_lt(5, 5, V1)",
       "answers": [
-        "srl_lt(5, 5, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(5, 5, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2425,57 +2430,57 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:ab, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:ab, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:ab, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))"
+        "rdf(:ab, :to, :B)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#cost'), U1)",
+      "goal": "rdf(:ab, :cost, U1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#cost'), 2)"
+        "rdf(:ab, :cost, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:abc, :to, :B)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:abd, :to, :B)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:acd, :to, :B)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:abcd, :to, :B)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:ab, :to, :B)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))"
+        "rdf(:ab, :to, :B)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(2, 2, V1)",
       "answers": [
-        "srl_lt(2, 2, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(2, 2, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2520,28 +2525,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#B'))",
+      "goal": "rdf(:ac, :to, :B)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), S1)",
+      "goal": "rdf(:ac, :from, S1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#from'), iri('http://example.org/dijkstra#A'))"
+        "rdf(:ac, :from, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), T1)",
+      "goal": "rdf(:ac, :to, T1)",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#to'), iri('http://example.org/dijkstra#C'))"
+        "rdf(:ac, :to, :C)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_lt(3, 5, V1)",
       "answers": [
-        "srl_lt(3, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_lt(3, 5, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -2581,74 +2586,74 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#abc'))",
+      "goal": "srl_not_3_1(:abc)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abc'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:abc, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#abd'))",
+      "goal": "srl_not_3_1(:abd)",
       "answers": [
-        "srl_not_3_1(iri('http://example.org/dijkstra#abd'))"
+        "srl_not_3_1(:abd)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:abd, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#abd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:abd, :dominated, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#acd'))",
+      "goal": "srl_not_3_1(:acd)",
       "answers": [
-        "srl_not_3_1(iri('http://example.org/dijkstra#acd'))"
+        "srl_not_3_1(:acd)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:acd, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#acd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:acd, :dominated, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#abcd'))",
+      "goal": "srl_not_3_1(:abcd)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#abcd'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:abcd, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#ab'))",
+      "goal": "srl_not_3_1(:ab)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ab'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:ab, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_3_1(iri('http://example.org/dijkstra#ac'))",
+      "goal": "srl_not_3_1(:ac)",
       "answers": [
-        "srl_not_3_1(iri('http://example.org/dijkstra#ac'))"
+        "srl_not_3_1(:ac)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "rdf(:ac, :dominated, literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "rdf(iri('http://example.org/dijkstra#ac'), iri('http://example.org/dijkstra#dominated'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ac, :dominated, literal('true', datatype(xsd:boolean)))"
       ]
     }
   ]

@@ -1,0 +1,7 @@
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle a :Inspect .
+:beetle a :New .
+{ :beetle a :Old } log:never true .
+{ :beetle a :PaintTest } log:openCase { { :beetle a :Blue } log:never true. { :beetle a :Matte } log:never true. { :beetle a :PaintTest } log:never true. :beetle a :Glossy. :beetle a :Green. :beetle a :Inspect } .

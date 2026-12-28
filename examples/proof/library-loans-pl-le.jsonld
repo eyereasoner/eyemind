@@ -1,10 +1,13 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "lib": "https://example.org/library#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'po-terminie', iri('https://example.org/library#loan1'))"
+      "term": "struct('le:answer', 'po-terminie', lib:loan1)"
     },
     {
       "@type": "Claim",
@@ -14,14 +17,14 @@
       "@type": "CallTable",
       "goal": "struct('le:answer', 'po-terminie', A)",
       "answers": [
-        "struct('le:answer', 'po-terminie', iri('https://example.org/library#loan1'))"
+        "struct('le:answer', 'po-terminie', lib:loan1)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "jest_po_terminie_dnia(B, date(2026, 11, 28))",
       "answers": [
-        "jest_po_terminie_dnia(iri('https://example.org/library#loan1'), date(2026, 11, 28))"
+        "jest_po_terminie_dnia(lib:loan1, date(2026, 11, 28))"
       ]
     },
     {

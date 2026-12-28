@@ -1,0 +1,6 @@
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+:beetle a :Nice .
+:beetle a :Green .
+{ :beetle a :Pretty } log:never true .

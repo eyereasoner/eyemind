@@ -12,11 +12,12 @@
 // program answers every query in every scenario.
 import { loadText } from './lang.js';
 import { abduce } from './le-abduction.js';
+import { alternativesOf, casePhrases, caseRules } from './le-cases.js';
 import { BARE_ID, Compiler, Scope, valueToken } from './le-compiler.js';
 import { dataFacts, iriOf } from './le-data.js';
 import { decimalBody, leDecimalRules, usesDecimals } from './le-decimal.js';
 import { sections } from './le-documents.js';
-import { anonymize, guardNegations, negatedOnly, openVariables, varsOf } from './le-goals.js';
+import { anonymize, guardNegations, mentions, negatedOnly, openVariables, substitute, varsOf } from './le-goals.js';
 import { HELPERS } from './le-helpers.js';
 import { leLanguage, leLanguages } from './le-languages.js';
 import { expandLeModel, isLeModel } from './le-model.js';
@@ -290,10 +291,13 @@ function readWritebacks(items, { dutch, locale, words, ifWords }) {
   return writebacks;
 }
 
+// A sentence without places, such as "it rains", is an atom in LS.
+const atoms = (term) => !(term instanceof Struct) ? term : term.args.length ? new Struct(term.name, term.args.map(atoms)) : term.name;
+
 // The clauses as LS text and as sources, followed by the helpers they use.
 function stateClauses(pending, { language, helpers, prologHelpers, tabled }) {
   const { clauses, sources, emit, stateHelpers } = statements((body) => javascript(conjunction(body)));
-  const write = ({ kind, head, body, line, file }) => emit(kind, head, body, line, file);
+  const write = ({ kind, head, body, line, file }) => emit(kind, atoms(head), body?.map(atoms), line, file);
   // With tabling, a recursive group that stays backward has its calls tabled,
   // so a search that meets a call again waits for its answers rather than
   // going round, as LE1's tabling does.
@@ -421,6 +425,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
   // says that b is a c. One rule per such fact keeps the dependencies of
   // rules that negate other kinds apart.
   const kinds = [], witnessed = { n: 0 };
+  let cases = null;  // where the document first reasons by cases
   for (let [kind, name, tokens, line, file] of items) {
     if (kind === 'template' || kind === 'scenario' || kind === 'constant' || kind === 'prefix' || kind === 'property') continue;
     if (tokens.writeback) continue;
@@ -472,7 +477,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       compiler.sentence = body;
       const goals = compiler.body(body, scope);
       const counter = { n: anonymize(st('true'), goals, scope) };
-      const answer = openVariables(goals).filter((v) => !/^_\d+$/.test(v.name) && v !== compiler.scenario);
+      const answer = openVariables(goals).filter((v) => !/^_\d+$/.test(v.name) && v !== compiler.scenario && !compiler.unnamed?.has(v));
+      if (compiler.cases) cases ??= { line, file };
       const head = st(ANSWER, name, ...(threaded ? [compiler.scenario] : []), ...answer);
       emit('backward', head, threaded ? [st(SCENARIO, compiler.scenario), ...goals] : goals, line, file, { counter, scenario: compiler.scenario });
       emit('query', head, [], line, file);
@@ -480,7 +486,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? quoteBooleanWord(t.value, booleanWords) : t.surface ?? t.text),
         attached: body.flatMap((t, i) => t.attached ? [i] : []),
         contractions: new Map(body.flatMap((t, i) => t.contraction ? [[i, t.contraction]] : [])),
-        marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
+        marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })),
+        cases: answer.flatMap((variable, slot) => compiler.caseVariables.has(variable) ? [slot] : []) });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
     }
@@ -535,7 +542,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       // after a complete head, as in Dutch "werkt als".
       const head = tokens.slice(0, endOfHead(k, onlyAt(k)));
       const types = LANGUAGE_TEMPLATES[code].standard;
-      return [...templates, ...types].some((t) => !matches(t.parts, head).next().done);
+      return [...templates, ...types].some((t) => !matches(t.parts, head).next().done) || compiler.alternatives(head, new Scope(), true) !== null;
     });
     // "Head only if Body" makes Body necessary: the opposite of the head holds
     // when Body does not, and the head then fails.
@@ -555,7 +562,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     }
     // A value that is an amount phrase is calculated after the conditions.
     const amount = compiler.amount(headTokens, scope, { data: true });
-    let head = amount ? amount.sentence : compiler.sentenceOf(headTokens, scope, { data: true });
+    const literals = amount ? null : compiler.alternatives(headTokens, scope);
+    let head = amount ? amount.sentence : literals ? { name: 'or', args: literals } : compiler.sentenceOf(headTokens, scope, { data: true });
     // A scenario may state "A is B" with no template for it, as LE2 accepts;
     // it is a fact of the relation le_is.
     const isAt = headTokens.findIndex((t) => isWord(t, ...copula));
@@ -572,8 +580,30 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     // its write-backs, or the calculation of its amount.
     const limited = compiler.label !== null && writebacks.has(compiler.label);
     const asRule = ifAt >= 0 || shared !== null || limited || amount !== null;
+    if (literals) {
+      cases ??= { line, file };
+      if (onlyIf) compiler.error(`"${onlyIf.join(' ')}" needs one sentence before it, which no case decides`, line);
+      // "some" in alternatives states one witness that all of them share.
+      const args = literals.flatMap((literal) => literal.args ?? []);
+      const conclude = (goals) => {
+        const stated = literals.some((literal) => literal.name === 'never') ? args : compiler.witnesses(args, goals, scope);
+        let at = 0;
+        return alternativesOf(literals.map((literal) => literal instanceof Struct ? new Struct(literal.name, literal.args.map(() => stated[at++])) : literal));
+      };
+      if (!asRule) {
+        const stated = conclude(scope.pre), calls = scope.pre.splice(0);
+        if (!calls.length && [...varsOf(stated)].every((v) => v === compiler.scenario)) {
+          // A fact, stated in every scenario when it is the knowledge base's.
+          for (const scenario of compiler.scenario instanceof Var ? scenarios : [null]) {
+            emit('fact', scenario === null ? stated : substitute(stated, new Map([[compiler.scenario, scenario]])), [], line, file);
+          }
+        } else emit('backward', stated, calls, line, file, { counter: { n: 0 }, scenario: compiler.scenario, rule: true });
+        continue;
+      }
+      head = { ...head, conclude };
+    }
     if (!asRule) head = { ...head, args: compiler.witnesses(head.args, scope.pre, scope) };
-    let headTerm = compiler.relation(head.name, head.args);
+    let headTerm = literals ? alternativesOf(literals) : compiler.relation(head.name, head.args);
     // A function in the conclusion is asked after the conditions.
     const headCalls = scope.pre.splice(0);
     if (kind === 'ontology clause' && ifAt < 0 && head.name === 'is_a' && head.args.every((arg) => isGround(arg))) kinds.push({ term: headTerm, line, file });
@@ -627,8 +657,12 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       continue;
     }
     goals.push(...headCalls);
-    const concluded = compiler.witnesses(head.args, goals, scope);
-    if (concluded !== head.args) headTerm = compiler.relation(head.name, concluded);
+    if (literals) headTerm = head.conclude(goals);
+    else {
+      const concluded = compiler.witnesses(head.args, goals, scope);
+      if (concluded !== head.args) headTerm = compiler.relation(head.name, concluded);
+    }
+    if (compiler.cases) cases ??= { line, file };
     const counter = { n: anonymize(headTerm, goals, scope) };
     emit('backward', headTerm, goals, line, file, { counter, scenario: compiler.scenario, rule: true });
     // LE2's system predicates: the section of a labelled rule, and the
@@ -638,6 +672,20 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
       for (const designator of compiler.designators) emit('fact', st('le_source_element', compiler.label, designator, 'true'), [], line, file);
     }
     for (const h of compiler.helpers) helpers.add(h);
+  }
+  // What a case decides follows by forward rules, over the scenarios as they
+  // are: no changes, assumptions or sources vary them.
+  let decided = new Set();
+  function decideCases() {
+    const fail = (message, { line, file } = cases) => languageError(file, line, dutch, message, locale);
+    const others = [[flips[0], 'a flip query'], [abducibles[0] ?? constraints[0] ?? denials[0], 'an assumption'],
+      [templates.some((t) => t.assumable) && cases, 'an assumable template'],
+      [pending.find((clause) => clause.body?.some((goal) => mentions(goal, 'le:according'))), 'a source-scoped condition']];
+    for (const [found, what] of others) if (found) fail(`a document that reasons by cases cannot have ${what}`, found);
+    const taken = templates.find((t) => ['never/1', 'certain/1', 'open_case/2', 'or/2'].includes(`${t.name}/${t.arity + (threaded ? 1 : 0)}`));
+    if (taken) fail(`the template "${taken.text}" has the name of a word about cases; change a word of it`);
+    decided = caseRules(pending, { templates, variableWording, threaded, dutch, locale, phrases: casePhrases(code, locale) });
+    for (const [key, at] of necessary) if (decided.has(key)) fail(`"${onlyIfForms[0].join(' ')}" cannot limit a sentence that a case decides`, at);
   }
   // The sentences of the data, in every scenario when there are any.
   const inspectGraphs = helpers.has('le:graph_contains');
@@ -666,11 +714,12 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     const isA = (a, b) => threaded ? st('is_a', S, a, b) : st('is_a', a, b);
     emit('backward', isA(X, kind), [isA(X, sub)], line, file, { counter: { n: 0 }, scenario: threaded ? S : null, rule: true });
   }
+  if (cases) decideCases();
   if (flips.length) flipWorlds(pending, { templates, flips, scenarios, helpers, emit });
   scopeProofs(pending, { templates, threaded, emit });
   const assumable = new Set([...templates.filter((t) => t.assumable).map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`),
     ...abducibles.map(({ term }) => `${term.name}/${term.args.length}`)]);
-  unfold(pending, templates, threaded);
+  unfold(pending, templates, threaded, decided);
   const backwardRecursion = forwardRecursion(pending, templates, threaded, assumable);
   const abductive = assumable.size > 0 || constraints.length > 0;
   if (abductive) abduce(pending, { templates, threaded, assumable, abducibles, constraints, denials, helpers, emit });
@@ -680,10 +729,14 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false, 
     clause.body = guardNegations(clause.body, new Set(scenario instanceof Var ? [scenario] : []), counter, open, variableWording);
   }
   const { clauses, sources } = stateClauses(pending, { language, helpers, prologHelpers, tabled: tabling ? backwardRecursion : [] });
+  if (cases) for (const stated of sources) stated.cases = true;
   // Answers write an IRI with the document's prefixes.
   templates.prefixes = prefixes;
   templates.booleanWords = booleanWords;
   templates.locale = locale;
+  templates.threaded = threaded;
+  templates.code = code;
+  templates.caseWords = casePhrases(code, locale);
   return { kind: 'le', text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
     program: new Program(sources), prefixes, warnings, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording, dutch, locale } };
 }

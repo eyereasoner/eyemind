@@ -1,6 +1,10 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "": "https://example.org/workshop#"
+  },
   "statements": [
     {
       "@type": "Claim",
@@ -29,7 +33,7 @@
         }
       ],
       "uses": [
-        "findall_sorted([], and(once(or(and('sparql_1', unify(A, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))), unify(A, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))), srl_true(A), once(or(and('sparql_3', unify(B, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))), unify(B, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))))), srl_true(B)), [])",
+        "findall_sorted([], and(once(or(and('sparql_1', unify(A, literal('true', datatype(xsd:boolean)))), unify(A, literal('false', datatype(xsd:boolean))))), srl_true(A), once(or(and('sparql_3', unify(B, literal('false', datatype(xsd:boolean)))), unify(B, literal('true', datatype(xsd:boolean))))), srl_true(B)), [])",
         "sparql_nonempty([], 'false')"
       ]
     },
@@ -58,28 +62,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _1, C)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _1, C)",
       "answers": []
     },
     {
@@ -91,41 +95,41 @@
     },
     {
       "@type": "CallTable",
-      "goal": "sparql_2(iri('https://example.org/workshop#drill'))",
+      "goal": "sparql_2(:drill)",
       "answers": [
-        "sparql_2(iri('https://example.org/workshop#drill'))"
+        "sparql_2(:drill)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('false', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _3, E)",
+      "goal": "srl_num(literal('false', datatype(xsd:boolean)), _3, E)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "sparql_2(iri('https://example.org/workshop#saw'))",
+      "goal": "sparql_2(:saw)",
       "answers": [
-        "sparql_2(iri('https://example.org/workshop#saw'))"
+        "sparql_2(:saw)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "sparql_2(iri('https://example.org/workshop#lift'))",
+      "goal": "sparql_2(:lift)",
       "answers": []
     }
   ]

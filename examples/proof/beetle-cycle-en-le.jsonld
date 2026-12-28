@@ -1,0 +1,2708 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Proof",
+  "statements": [
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'visible', 'beetle')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'bright', 'beetle', [is_blue('beetle'), is_visible('beetle'), never(is_bright('beetle')), never(is_green('beetle'))])"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', is_green('beetle'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_vehicle('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', is_blue('beetle'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_vehicle('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', is_bright('beetle'))",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', is_visible('beetle'))",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_green('beetle'), [is_green('beetle'), is_blue('beetle')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_vehicle('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_blue('beetle'), [is_green('beetle'), is_blue('beetle')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "is_a_vehicle('beetle')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_bright('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_green('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+      "by": "clause(15)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_green('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_bright('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+      "by": "clause(16)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_bright('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+      "by": "clause(17)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', is_blue('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "by": "clause(18)",
+      "bindings": [
+        {
+          "variable": "Car",
+          "value": "'beetle'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:possible', A)",
+      "facts": [
+        "struct('cases:possible', is_green('beetle'))",
+        "struct('cases:possible', is_blue('beetle'))",
+        "struct('cases:possible', is_bright('beetle'))",
+        "struct('cases:possible', is_visible('beetle'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:clause', A, B)",
+      "facts": [
+        "struct('cases:clause', is_green('beetle'), [is_green('beetle'), is_blue('beetle')])",
+        "struct('cases:clause', is_blue('beetle'), [is_green('beetle'), is_blue('beetle')])",
+        "struct('cases:clause', is_bright('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+        "struct('cases:clause', is_green('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+        "struct('cases:clause', is_green('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_bright('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_bright('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])",
+        "struct('cases:clause', is_blue('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_bright(A)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_green(A)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_visible(A)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_heavy(A)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "is_large(A)",
+      "facts": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'visible', A)",
+      "answers": [
+        "struct('le:answer', 'visible', 'beetle')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certain(is_visible(B))",
+      "answers": [
+        "certain(is_visible('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', is_visible(C))",
+      "answers": [
+        "struct('cases:possible', is_visible('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', is_visible('beetle'), D)",
+      "answers": [
+        "struct('cases:connected', is_visible('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_visible('beetle')], [], E)",
+      "answers": [
+        "struct('cases:reach', [is_visible('beetle')], [], [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', is_visible('beetle'), F)",
+      "answers": [
+        "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_visible('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [], G, H, I)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], ...J], J)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K, [is_visible('beetle'), never(is_blue('beetle'))])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])",
+        "struct('cases:member', never(is_blue('beetle')), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', L, [never(is_blue('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_blue('beetle')), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', is_visible('beetle'), N)",
+      "answers": [
+        "struct('cases:atom', is_visible('beetle'), is_visible('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(is_blue('beetle')), N)",
+      "answers": [
+        "struct('cases:atom', never(is_blue('beetle')), is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_visible('beetle'), never(is_blue('beetle'))], [], O)",
+      "answers": [
+        "struct('cases:atoms', [is_visible('beetle'), never(is_blue('beetle'))], [], [is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_blue('beetle'))], [], P)",
+      "answers": [
+        "struct('cases:atoms', [never(is_blue('beetle'))], [], [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [], Q)",
+      "answers": [
+        "struct('cases:atoms', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [], [is_visible('beetle'), is_blue('beetle')], R, S, T)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [], [is_visible('beetle'), is_blue('beetle')], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_visible('beetle'), never(is_bright('beetle'))], ...U], U)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_bright('beetle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V, [is_visible('beetle'), never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:member', never(is_bright('beetle')), [is_visible('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W, [never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_bright('beetle')), [never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(is_bright('beetle')), X)",
+      "answers": [
+        "struct('cases:atom', never(is_bright('beetle')), is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), is_blue('beetle')], Y)",
+      "answers": [
+        "struct('cases:atoms', [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), is_blue('beetle')], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_bright('beetle'))], [is_visible('beetle'), is_blue('beetle')], Z)",
+      "answers": [
+        "struct('cases:atoms', [never(is_bright('beetle'))], [is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_visible('beetle'), is_blue('beetle')], A1)",
+      "answers": [
+        "struct('cases:atoms', [], [is_visible('beetle'), is_blue('beetle')], [is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], B1, C1, D1)",
+      "answers": [
+        "struct('cases:collect', [], [], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], E1, E1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [is_visible('beetle')], F1)",
+      "answers": [
+        "struct('cases:reach', [is_visible('beetle'), is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [is_visible('beetle')], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [is_visible('beetle')], G1)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_visible('beetle'), is_blue('beetle')], [is_visible('beetle')], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', is_bright('beetle'), H1)",
+      "answers": [
+        "struct('cases:clause', is_bright('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+        "struct('cases:clause', is_bright('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:clause', is_bright('beetle'), [is_visible('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_visible('beetle'), is_blue('beetle')], I1, J1, K1)",
+      "answers": [
+        "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], ...L1], L1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M1, [is_bright('beetle'), never(is_green('beetle'))])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+        "struct('cases:member', never(is_green('beetle')), [is_bright('beetle'), never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', N1, [never(is_green('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_green('beetle')), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', is_bright('beetle'), O1)",
+      "answers": [
+        "struct('cases:atom', is_bright('beetle'), is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(is_green('beetle')), O1)",
+      "answers": [
+        "struct('cases:atom', never(is_green('beetle')), is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_bright('beetle'), never(is_green('beetle'))], [is_visible('beetle'), is_blue('beetle')], P1)",
+      "answers": [
+        "struct('cases:atoms', [is_bright('beetle'), never(is_green('beetle'))], [is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_green('beetle'))], [is_visible('beetle'), is_blue('beetle')], Q1)",
+      "answers": [
+        "struct('cases:atoms', [never(is_green('beetle'))], [is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], R1, S1, T1)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_green('beetle'), never(is_bright('beetle'))], ...U1], U1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V1, [is_green('beetle'), never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', is_green('beetle'), [is_green('beetle'), never(is_bright('beetle'))])",
+        "struct('cases:member', never(is_bright('beetle')), [is_green('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', is_green('beetle'), W1)",
+      "answers": [
+        "struct('cases:atom', is_green('beetle'), is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], X1)",
+      "answers": [
+        "struct('cases:atoms', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], Y1)",
+      "answers": [
+        "struct('cases:atoms', [never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], Z1)",
+      "answers": [
+        "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], A2, B2, C2)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [is_visible('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], D2, D2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_visible('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], E2, F2, G2)",
+      "answers": [
+        "struct('cases:collect', [], [is_visible('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], H2, H2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_visible('beetle')], I2)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_visible('beetle')], [[is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_bright('beetle'), is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', is_green('beetle'), J2)",
+      "answers": [
+        "struct('cases:clause', is_green('beetle'), [is_green('beetle'), is_blue('beetle')])",
+        "struct('cases:clause', is_green('beetle'), [is_bright('beetle'), never(is_green('beetle'))])",
+        "struct('cases:clause', is_green('beetle'), [is_green('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], K2, L2, M2)",
+      "answers": [
+        "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_green('beetle'), is_blue('beetle')], ...N2], N2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], O2, P2, Q2)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [[is_green('beetle'), is_blue('beetle')], ...R2], R2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_bright('beetle'), is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', S2, [is_green('beetle'), is_blue('beetle')])",
+      "answers": [
+        "struct('cases:member', is_green('beetle'), [is_green('beetle'), is_blue('beetle')])",
+        "struct('cases:member', is_blue('beetle'), [is_green('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', T2, [is_blue('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', is_blue('beetle'), U2)",
+      "answers": [
+        "struct('cases:atom', is_blue('beetle'), is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_bright('beetle'), is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_green('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], V2)",
+      "answers": [
+        "struct('cases:atoms', [is_green('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], W2)",
+      "answers": [
+        "struct('cases:atoms', [is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], X2)",
+      "answers": [
+        "struct('cases:atoms', [], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], Y2, Z2, A3)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))]], [is_bright('beetle'), is_visible('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], B3, B3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_bright('beetle'), is_visible('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], C3, D3, E3)",
+      "answers": [
+        "struct('cases:collect', [], [is_bright('beetle'), is_visible('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], F3, F3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], G3)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_green('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], H3)",
+      "answers": [
+        "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', is_blue('beetle'), I3)",
+      "answers": [
+        "struct('cases:clause', is_blue('beetle'), [is_green('beetle'), is_blue('beetle')])",
+        "struct('cases:clause', is_blue('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_visible('beetle'), never(is_blue('beetle'))]], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], J3, K3, L3)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_visible('beetle'), never(is_blue('beetle'))]], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], M3, M3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))]], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], N3, O3, P3)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))]], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], Q3, Q3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], R3, S3, T3)",
+      "answers": [
+        "struct('cases:collect', [], [is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], U3, U3)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], V3)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], W3)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], X3)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle'), is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_green('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], Y3)",
+      "answers": [
+        "struct('cases:reach', [is_visible('beetle'), is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], Z3)",
+      "answers": [
+        "struct('cases:reach', [is_blue('beetle')], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], A4)",
+      "answers": [
+        "struct('cases:reach', [], [is_blue('beetle'), is_green('beetle'), is_bright('beetle'), is_visible('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')",
+      "answers": [
+        "struct('cases:solve', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], B4)",
+      "answers": [
+        "struct('cases:next', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:unit', never(is_visible('beetle'))))",
+        "struct('cases:next', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:split', never(is_visible('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C4], [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_visible('beetle'))], [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [D4], [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [E4], [[is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [F4], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [G4], [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [H4], [[is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [I4], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_visible('beetle'))), [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_visible('beetle'))), [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(is_visible('beetle')), J4)",
+      "answers": [
+        "struct('cases:opposite', never(is_visible('beetle')), is_visible('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), 'none')",
+      "answers": [
+        "struct('cases:branch', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), K4)",
+      "answers": [
+        "struct('cases:assume', [[never(is_visible('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [never(is_visible('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_visible('beetle')), [never(is_visible('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), L4)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_visible('beetle'), M4)",
+      "answers": [
+        "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_visible('beetle'), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_blue('beetle'))], is_visible('beetle'), N4)",
+      "answers": [
+        "struct('cases:without', [never(is_blue('beetle'))], is_visible('beetle'), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], is_visible('beetle'), O4)",
+      "answers": [
+        "struct('cases:without', [], is_visible('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), P4)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_visible('beetle'), never(is_bright('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [never(is_bright('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_visible('beetle'), never(is_bright('beetle'))], is_visible('beetle'), Q4)",
+      "answers": [
+        "struct('cases:without', [is_visible('beetle'), never(is_bright('beetle'))], is_visible('beetle'), [never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_bright('beetle'))], is_visible('beetle'), R4)",
+      "answers": [
+        "struct('cases:without', [never(is_bright('beetle'))], is_visible('beetle'), [never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), S4)",
+      "answers": [
+        "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_bright('beetle'), never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_visible('beetle'), T4)",
+      "answers": [
+        "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_visible('beetle'), [is_bright('beetle'), never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_green('beetle'))], is_visible('beetle'), U4)",
+      "answers": [
+        "struct('cases:without', [never(is_green('beetle'))], is_visible('beetle'), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), V4)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_green('beetle'), never(is_bright('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), never(is_bright('beetle'))], is_visible('beetle'), W4)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), never(is_bright('beetle'))], is_visible('beetle'), [is_green('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), X4)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_visible('beetle')), is_visible('beetle'), [[is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_green('beetle'), is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_visible('beetle')), [is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_visible('beetle'), Y4)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_visible('beetle'), [is_green('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_blue('beetle')], is_visible('beetle'), Z4)",
+      "answers": [
+        "struct('cases:without', [is_blue('beetle')], is_visible('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(is_visible('beetle')), is_visible('beetle'), A5)",
+      "answers": [
+        "struct('cases:assume', [], never(is_visible('beetle')), is_visible('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], B5)",
+      "answers": [
+        "struct('cases:solve', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], C5)",
+      "answers": [
+        "struct('cases:next', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:unit', never(is_blue('beetle'))))",
+        "struct('cases:next', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:unit', never(is_bright('beetle'))))",
+        "struct('cases:next', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:split', never(is_blue('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [D5], [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_blue('beetle'))], [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+        "struct('cases:member', [never(is_bright('beetle'))], [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [E5], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_bright('beetle'))], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_blue('beetle'))), [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], F5)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_blue('beetle'))), [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(is_blue('beetle')), G5)",
+      "answers": [
+        "struct('cases:opposite', never(is_blue('beetle')), is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), H5)",
+      "answers": [
+        "struct('cases:branch', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), I5)",
+      "answers": [
+        "struct('cases:assume', [[never(is_blue('beetle'))], [never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [never(is_blue('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_blue('beetle')), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), J5)",
+      "answers": [
+        "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [never(is_bright('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_bright('beetle'))], is_blue('beetle'), K5)",
+      "answers": [
+        "struct('cases:without', [never(is_bright('beetle'))], is_blue('beetle'), [never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], is_blue('beetle'), L5)",
+      "answers": [
+        "struct('cases:without', [], is_blue('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), M5)",
+      "answers": [
+        "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [is_bright('beetle'), never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_blue('beetle'), N5)",
+      "answers": [
+        "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_blue('beetle'), [is_bright('beetle'), never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_green('beetle'))], is_blue('beetle'), O5)",
+      "answers": [
+        "struct('cases:without', [never(is_green('beetle'))], is_blue('beetle'), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), P5)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [is_green('beetle'), never(is_bright('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), never(is_bright('beetle'))], is_blue('beetle'), Q5)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), never(is_bright('beetle'))], is_blue('beetle'), [is_green('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), R5)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_blue('beetle')), is_blue('beetle'), [[is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [is_green('beetle'), is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_blue('beetle')), [is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_blue('beetle'), S5)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_blue('beetle'), [is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_blue('beetle')], is_blue('beetle'), T5)",
+      "answers": [
+        "struct('cases:without', [is_blue('beetle')], is_blue('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(is_blue('beetle')), is_blue('beetle'), U5)",
+      "answers": [
+        "struct('cases:assume', [], never(is_blue('beetle')), is_blue('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], V5)",
+      "answers": [
+        "struct('cases:solve', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], W5)",
+      "answers": [
+        "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], struct('cases:unit', never(is_bright('beetle'))))",
+        "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], struct('cases:unit', is_green('beetle')))",
+        "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], struct('cases:split', never(is_bright('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_green('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [X5], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_bright('beetle'))], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+        "struct('cases:member', [is_green('beetle')], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Y5], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_green('beetle')], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z5], [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_green('beetle')], [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A6], [[is_green('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_green('beetle')], [[is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_bright('beetle'))), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], B6)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_bright('beetle'))), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(is_bright('beetle')), C6)",
+      "answers": [
+        "struct('cases:opposite', never(is_bright('beetle')), is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), D6)",
+      "answers": [
+        "struct('cases:branch', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), E6)",
+      "answers": [
+        "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[never(is_green('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_bright('beetle')), [never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), F6)",
+      "answers": [
+        "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[never(is_green('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_bright('beetle'), never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [never(is_green('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_bright('beetle'), G6)",
+      "answers": [
+        "struct('cases:without', [is_bright('beetle'), never(is_green('beetle'))], is_bright('beetle'), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_green('beetle'))], is_bright('beetle'), H6)",
+      "answers": [
+        "struct('cases:without', [never(is_green('beetle'))], is_bright('beetle'), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], is_bright('beetle'), I6)",
+      "answers": [
+        "struct('cases:without', [], is_bright('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), J6)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_green('beetle'), never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_bright('beetle')), [is_green('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), K6)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_green('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle')], is_bright('beetle'), L6)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle')], is_bright('beetle'), [is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(is_bright('beetle')), is_bright('beetle'), M6)",
+      "answers": [
+        "struct('cases:assume', [], never(is_bright('beetle')), is_bright('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_green('beetle'))], [is_green('beetle')]], N6)",
+      "answers": [
+        "struct('cases:solve', [[never(is_green('beetle'))], [is_green('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_green('beetle'))], [is_green('beetle')]], O6)",
+      "answers": [
+        "struct('cases:next', [[never(is_green('beetle'))], [is_green('beetle')]], struct('cases:unit', never(is_green('beetle'))))",
+        "struct('cases:next', [[never(is_green('beetle'))], [is_green('beetle')]], struct('cases:unit', is_green('beetle')))",
+        "struct('cases:next', [[never(is_green('beetle'))], [is_green('beetle')]], struct('cases:split', never(is_green('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_green('beetle'))], [is_green('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [P6], [[never(is_green('beetle'))], [is_green('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_green('beetle'))], [[never(is_green('beetle'))], [is_green('beetle')]])",
+        "struct('cases:member', [is_green('beetle')], [[never(is_green('beetle'))], [is_green('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_green('beetle'))), [[never(is_green('beetle'))], [is_green('beetle')]], Q6)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_green('beetle'))), [[never(is_green('beetle'))], [is_green('beetle')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(is_green('beetle')), R6)",
+      "answers": [
+        "struct('cases:opposite', never(is_green('beetle')), is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_green('beetle'))], [is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), S6)",
+      "answers": [
+        "struct('cases:branch', [[never(is_green('beetle'))], [is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_green('beetle'))], [is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), T6)",
+      "answers": [
+        "struct('cases:assume', [[never(is_green('beetle'))], [is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [never(is_green('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_green('beetle')), [never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), U6)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle')]], never(is_green('beetle')), is_green('beetle'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [is_green('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle')], is_green('beetle'), V6)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle')], is_green('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], is_green('beetle'), W6)",
+      "answers": [
+        "struct('cases:without', [], is_green('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(is_green('beetle')), is_green('beetle'), X6)",
+      "answers": [
+        "struct('cases:assume', [], never(is_green('beetle')), is_green('beetle'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[]], Y6)",
+      "answers": [
+        "struct('cases:solve', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[]], Z6)",
+      "answers": [
+        "struct('cases:next', [[]], 'empty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[]])",
+      "answers": [
+        "struct('cases:member', [], [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A7], [[]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', 'empty', [[]], B7)",
+      "answers": [
+        "struct('cases:step', 'empty', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', is_green(C7))",
+      "answers": [
+        "struct('cases:possible', is_green('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', is_bright(D7))",
+      "answers": [
+        "struct('cases:possible', is_bright('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', is_blue(E7))",
+      "answers": [
+        "struct('cases:possible', is_blue('beetle'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_bright(F7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_green(G7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_visible(H7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'heavy', I7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "certain(is_heavy(J7))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', is_heavy(K7))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_heavy(L7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "is_large(M7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'bright', N7, O7)",
+      "answers": [
+        "struct('le:answer', 'bright', 'beetle', [is_blue('beetle'), is_visible('beetle'), never(is_bright('beetle')), never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "open_case(is_bright(P7), Q7)",
+      "answers": [
+        "open_case(is_bright('beetle'), [is_blue('beetle'), is_visible('beetle'), never(is_bright('beetle')), never(is_green('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', is_bright('beetle'), R7)",
+      "answers": [
+        "struct('cases:connected', is_bright('beetle'), [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle')], [], S7)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle')], [], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [], T7, U7, V7)",
+      "answers": [
+        "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], ...W7], W7)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_bright('beetle'), never(is_green('beetle'))], [], X7)",
+      "answers": [
+        "struct('cases:atoms', [is_bright('beetle'), never(is_green('beetle'))], [], [is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_green('beetle'))], [], Y7)",
+      "answers": [
+        "struct('cases:atoms', [never(is_green('beetle'))], [], [is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [is_bright('beetle'), is_green('beetle')], Z7, A8, B8)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [], [is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], ...C8], C8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle')], D8)",
+      "answers": [
+        "struct('cases:atoms', [is_green('beetle'), never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle')], E8)",
+      "answers": [
+        "struct('cases:atoms', [never(is_bright('beetle'))], [is_bright('beetle'), is_green('beetle')], [is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle')], F8)",
+      "answers": [
+        "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle')], [is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], G8, H8, I8)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [[is_visible('beetle'), never(is_bright('beetle'))], ...J8], J8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_visible('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], K8)",
+      "answers": [
+        "struct('cases:atoms', [is_visible('beetle'), never(is_bright('beetle'))], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_bright('beetle'))], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], L8)",
+      "answers": [
+        "struct('cases:atoms', [never(is_bright('beetle'))], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], M8)",
+      "answers": [
+        "struct('cases:atoms', [], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], N8, O8, P8)",
+      "answers": [
+        "struct('cases:collect', [], [], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], Q8, Q8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_bright('beetle')], R8)",
+      "answers": [
+        "struct('cases:reach', [is_visible('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_bright('beetle')], [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_bright('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], S8, T8, U8)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))]], [is_bright('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [[is_visible('beetle'), never(is_blue('beetle'))], ...V8], V8)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_visible('beetle'), never(is_blue('beetle'))], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], W8)",
+      "answers": [
+        "struct('cases:atoms', [is_visible('beetle'), never(is_blue('beetle'))], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(is_blue('beetle'))], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], X8)",
+      "answers": [
+        "struct('cases:atoms', [never(is_blue('beetle'))], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], Y8)",
+      "answers": [
+        "struct('cases:atoms', [], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [is_bright('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], Z8, A9, B9)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_bright('beetle'))]], [is_bright('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], C9, C9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_visible('beetle'), never(is_bright('beetle'))], [is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_bright('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], D9, E9, F9)",
+      "answers": [
+        "struct('cases:collect', [], [is_bright('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], G9, G9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle')], H9)",
+      "answers": [
+        "struct('cases:reach', [is_visible('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle')], [[is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_visible('beetle'), [is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle')], I9)",
+      "answers": [
+        "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_visible('beetle'), is_bright('beetle')], [[is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_visible('beetle'), is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_visible('beetle'), never(is_blue('beetle'))]], [is_visible('beetle'), is_bright('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], J9, K9, L9)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_visible('beetle'), never(is_blue('beetle'))]], [is_visible('beetle'), is_bright('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [[is_green('beetle'), is_blue('beetle')], ...M9], M9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_visible('beetle'), is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_visible('beetle'), is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_green('beetle'), is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], N9)",
+      "answers": [
+        "struct('cases:atoms', [is_green('beetle'), is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], O9)",
+      "answers": [
+        "struct('cases:atoms', [is_blue('beetle')], [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))]], [is_visible('beetle'), is_bright('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], P9, Q9, R9)",
+      "answers": [
+        "struct('cases:collect', [[is_visible('beetle'), never(is_blue('beetle'))]], [is_visible('beetle'), is_bright('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], S9, S9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_visible('beetle'), never(is_blue('beetle'))], [is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_visible('beetle'), is_bright('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], T9, U9, V9)",
+      "answers": [
+        "struct('cases:collect', [], [is_visible('beetle'), is_bright('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], W9, W9)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], X9)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle'), is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], Y9, Z9, A10)",
+      "answers": [
+        "struct('cases:collect', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], B10, B10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_bright('beetle'), never(is_green('beetle'))], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], C10, D10, E10)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), is_blue('beetle')], [is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], F10, F10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_green('beetle'), is_blue('beetle')], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], G10, H10, I10)",
+      "answers": [
+        "struct('cases:collect', [[is_green('beetle'), never(is_bright('beetle'))]], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], J10, J10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:known', [is_green('beetle'), never(is_bright('beetle'))], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], K10, L10, M10)",
+      "answers": [
+        "struct('cases:collect', [], [is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], N10, N10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], O10)",
+      "answers": [
+        "struct('cases:reach', [is_blue('beetle'), is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], P10)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_bright('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_bright('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], Q10)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle'), is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_green('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])",
+      "answers": [
+        "struct('cases:member', is_green('beetle'), [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], R10)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], S10)",
+      "answers": [
+        "struct('cases:reach', [is_bright('beetle'), is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], T10)",
+      "answers": [
+        "struct('cases:reach', [is_green('beetle')], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], U10)",
+      "answers": [
+        "struct('cases:reach', [], [is_green('beetle'), is_blue('beetle'), is_visible('beetle'), is_bright('beetle')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', V10))",
+      "answers": [
+        "struct('cases:solve', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], W10)",
+      "answers": [
+        "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:unit', never(is_bright('beetle'))))",
+        "struct('cases:next', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:split', never(is_bright('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [X10], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_bright('beetle'))], [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Y10], [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z10], [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A11], [[is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B11], [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_bright('beetle'))), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', C11))",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_bright('beetle'))), [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), struct('cases:open', D11))",
+      "answers": [
+        "struct('cases:branch', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), struct('cases:open', [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), E11)",
+      "answers": [
+        "struct('cases:assume', [[never(is_bright('beetle'))], [is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), F11)",
+      "answers": [
+        "struct('cases:assume', [[is_bright('beetle'), never(is_green('beetle'))], [is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), G11)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), H11)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_bright('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_visible('beetle'), never(is_bright('beetle'))])",
+      "answers": [
+        "struct('cases:member', never(is_bright('beetle')), [is_visible('beetle'), never(is_bright('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), I11)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_bright('beetle'), J11)",
+      "answers": [
+        "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_bright('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_blue('beetle'))], is_bright('beetle'), K11)",
+      "answers": [
+        "struct('cases:without', [never(is_blue('beetle'))], is_bright('beetle'), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), L11)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_bright('beetle')), is_bright('beetle'), [[is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_green('beetle'), is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_bright('beetle')), [is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_bright('beetle'), M11)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_bright('beetle'), [is_green('beetle'), is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_blue('beetle')], is_bright('beetle'), N11)",
+      "answers": [
+        "struct('cases:without', [is_blue('beetle')], is_bright('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], O11)",
+      "answers": [
+        "struct('cases:solve', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], P11)",
+      "answers": [
+        "struct('cases:next', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:unit', never(is_green('beetle'))))",
+        "struct('cases:next', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:split', never(is_green('beetle'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Q11], [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [never(is_green('beetle'))], [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(is_green('beetle'))), [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], R11)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(is_green('beetle'))), [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], struct('cases:open', [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), S11)",
+      "answers": [
+        "struct('cases:branch', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), struct('cases:open', [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), T11)",
+      "answers": [
+        "struct('cases:assume', [[never(is_green('beetle'))], [is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), U11)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_green('beetle'), V11)",
+      "answers": [
+        "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], is_green('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_blue('beetle'))], is_green('beetle'), W11)",
+      "answers": [
+        "struct('cases:without', [never(is_blue('beetle'))], is_green('beetle'), [never(is_blue('beetle'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), X11)",
+      "answers": [
+        "struct('cases:assume', [[is_green('beetle'), is_blue('beetle')]], never(is_green('beetle')), is_green('beetle'), [[is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [is_green('beetle'), is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(is_green('beetle')), [is_blue('beetle')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_green('beetle'), Y11)",
+      "answers": [
+        "struct('cases:without', [is_green('beetle'), is_blue('beetle')], is_green('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_blue('beetle')], is_green('beetle'), Z11)",
+      "answers": [
+        "struct('cases:without', [is_blue('beetle')], is_green('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], A12)",
+      "answers": [
+        "struct('cases:solve', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], struct('cases:open', [is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], B12)",
+      "answers": [
+        "struct('cases:next', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], struct('cases:unit', is_blue('beetle')))",
+        "struct('cases:next', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], struct('cases:split', is_visible('beetle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_blue('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C12], [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_blue('beetle')], [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [D12], [[is_blue('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_blue('beetle')], [[is_blue('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', is_blue('beetle')), [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], E12)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', is_blue('beetle')), [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], struct('cases:open', [is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', is_blue('beetle'), F12)",
+      "answers": [
+        "struct('cases:opposite', is_blue('beetle'), never(is_blue('beetle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), G12)",
+      "answers": [
+        "struct('cases:branch', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), struct('cases:open', [is_blue('beetle'), is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), H12)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle'), never(is_blue('beetle'))], [is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), [[is_visible('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_visible('beetle'), never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [never(is_blue('beetle'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], never(is_blue('beetle')), I12)",
+      "answers": [
+        "struct('cases:without', [is_visible('beetle'), never(is_blue('beetle'))], never(is_blue('beetle')), [is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(is_blue('beetle'))], never(is_blue('beetle')), J12)",
+      "answers": [
+        "struct('cases:without', [never(is_blue('beetle'))], never(is_blue('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], never(is_blue('beetle')), K12)",
+      "answers": [
+        "struct('cases:without', [], never(is_blue('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), L12)",
+      "answers": [
+        "struct('cases:assume', [[is_blue('beetle')]], is_blue('beetle'), never(is_blue('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', is_blue('beetle'), [is_blue('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_blue('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], is_blue('beetle'), never(is_blue('beetle')), M12)",
+      "answers": [
+        "struct('cases:assume', [], is_blue('beetle'), never(is_blue('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[is_visible('beetle')]], N12)",
+      "answers": [
+        "struct('cases:solve', [[is_visible('beetle')]], struct('cases:open', [is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[is_visible('beetle')]], O12)",
+      "answers": [
+        "struct('cases:next', [[is_visible('beetle')]], struct('cases:unit', is_visible('beetle')))",
+        "struct('cases:next', [[is_visible('beetle')]], struct('cases:split', is_visible('beetle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[is_visible('beetle')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [P12], [[is_visible('beetle')]])",
+      "answers": [
+        "struct('cases:member', [is_visible('beetle')], [[is_visible('beetle')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', is_visible('beetle')), [[is_visible('beetle')]], Q12)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', is_visible('beetle')), [[is_visible('beetle')]], struct('cases:open', [is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', is_visible('beetle'), R12)",
+      "answers": [
+        "struct('cases:opposite', is_visible('beetle'), never(is_visible('beetle')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[is_visible('beetle')]], is_visible('beetle'), never(is_visible('beetle')), S12)",
+      "answers": [
+        "struct('cases:branch', [[is_visible('beetle')]], is_visible('beetle'), never(is_visible('beetle')), struct('cases:open', [is_visible('beetle')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[is_visible('beetle')]], is_visible('beetle'), never(is_visible('beetle')), T12)",
+      "answers": [
+        "struct('cases:assume', [[is_visible('beetle')]], is_visible('beetle'), never(is_visible('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], is_visible('beetle'), never(is_visible('beetle')), U12)",
+      "answers": [
+        "struct('cases:assume', [], is_visible('beetle'), never(is_visible('beetle')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [], V12)",
+      "answers": [
+        "struct('cases:solve', [], struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W12, [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', never(is_bright('beetle')), [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', never(is_green('beetle')), [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', is_blue('beetle'), [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', is_visible('beetle'), [never(is_bright('beetle')), never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', X12, [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', never(is_green('beetle')), [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', is_blue('beetle'), [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', is_visible('beetle'), [never(is_green('beetle')), is_blue('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', Y12, [is_blue('beetle'), is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_blue('beetle'), [is_blue('beetle'), is_visible('beetle')])",
+        "struct('cases:member', is_visible('beetle'), [is_blue('beetle'), is_visible('beetle')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', Z12, [is_visible('beetle')])",
+      "answers": [
+        "struct('cases:member', is_visible('beetle'), [is_visible('beetle')])"
+      ]
+    }
+  ]
+}

@@ -1,64 +1,68 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))"
+      "term": "rdf(:jo, :father, :bob)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+      "term": "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))"
+      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), rdf:type, :Man)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))"
+      "term": "rdf(:bob, rdf:type, :Man)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))"
+      "term": "rdf(:bob, :eq, :bob)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))",
+      "fact": "rdf(:jo, :father, :bob)",
       "by": "clause(4)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/jo')"
+          "value": ":jo"
         },
         {
           "variable": "Father",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/knownFather'), iri('http://example.org/bob'))"
+        "rdf(:jo, :knownFather, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/jo'), iri('http://example.org/knownFather'), iri('http://example.org/bob'))",
+      "fact": "rdf(:jo, :knownFather, :bob)",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
+      "fact": "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/ann')"
+          "value": ":ann"
         },
         {
           "variable": "_1",
@@ -70,26 +74,26 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))",
-        "not(rdf(iri('http://example.org/ann'), iri('http://example.org/knownFather'), A))",
-        "n3_log_skolem([iri('http://example.org/father'), iri('http://example.org/ann')], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:ann, rdf:type, :Human)",
+        "not(rdf(:ann, :knownFather, A))",
+        "n3_log_skolem([:father, :ann], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))",
+      "fact": "rdf(:ann, rdf:type, :Human)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
+      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), rdf:type, :Man)",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/ann')"
+          "value": ":ann"
         },
         {
           "variable": "_1",
@@ -101,55 +105,55 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))",
-        "not(rdf(iri('http://example.org/ann'), iri('http://example.org/knownFather'), A))",
-        "n3_log_skolem([iri('http://example.org/father'), iri('http://example.org/ann')], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:ann, rdf:type, :Human)",
+        "not(rdf(:ann, :knownFather, A))",
+        "n3_log_skolem([:father, :ann], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
+      "fact": "rdf(:bob, rdf:type, :Man)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/jo')"
+          "value": ":jo"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))"
+        "rdf(:jo, :father, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))",
+      "fact": "rdf(:bob, :eq, :bob)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/jo')"
+          "value": ":jo"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))"
+        "rdf(:jo, :father, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
+      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
@@ -157,110 +161,110 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(B, C, D)",
       "facts": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))",
-        "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
-        "rdf(iri('http://example.org/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:jo, :father, :bob)",
+        "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), rdf:type, :Man)",
+        "rdf(:bob, rdf:type, :Man)",
+        "rdf(:bob, :eq, :bob)",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('http://example.org/father'), B)",
+      "goal": "rdf(A, :father, B)",
       "answers": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))",
-        "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:jo, :father, :bob)",
+        "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('http://example.org/knownFather'), D)",
+      "goal": "rdf(C, :knownFather, D)",
       "answers": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/knownFather'), iri('http://example.org/bob'))"
+        "rdf(:jo, :knownFather, :bob)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))",
+      "goal": "rdf(E, rdf:type, :Human)",
       "answers": [
-        "rdf(iri('http://example.org/jo'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))",
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Human'))"
+        "rdf(:jo, rdf:type, :Human)",
+        "rdf(:ann, rdf:type, :Human)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/jo'), iri('http://example.org/knownFather'), _5)",
+      "goal": "rdf(:jo, :knownFather, _5)",
       "answers": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/knownFather'), iri('http://example.org/bob'))"
+        "rdf(:jo, :knownFather, :bob)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/ann'), iri('http://example.org/knownFather'), _5)",
+      "goal": "rdf(:ann, :knownFather, _5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_log_skolem([iri('http://example.org/father'), iri('http://example.org/ann')], G)",
+      "goal": "n3_log_skolem([:father, :ann], G)",
       "answers": [
-        "n3_log_skolem([iri('http://example.org/father'), iri('http://example.org/ann')], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "n3_log_skolem([:father, :ann], iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), H)",
+      "goal": "rdf(:jo, :father, H)",
       "answers": [
-        "rdf(iri('http://example.org/jo'), iri('http://example.org/father'), iri('http://example.org/bob'))"
+        "rdf(:jo, :father, :bob)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))",
+      "goal": "rdf(:bob, :eq, :bob)",
       "answers": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))"
+        "rdf(:bob, :eq, :bob)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), H)",
+      "goal": "rdf(:ann, :father, H)",
       "answers": [
-        "rdf(iri('http://example.org/ann'), iri('http://example.org/father'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:ann, :father, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
+      "goal": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))",
       "answers": [
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(I, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
+      "goal": "rdf(I, rdf:type, :Man)",
       "answers": [
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))",
-        "rdf(iri('http://example.org/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Man'))"
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), rdf:type, :Man)",
+        "rdf(:bob, rdf:type, :Man)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(J, iri('http://example.org/eq'), J)",
+      "goal": "rdf(J, :eq, J)",
       "answers": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/eq'), iri('http://example.org/bob'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), iri('http://example.org/eq'), iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
+        "rdf(:bob, :eq, :bob)",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'), :eq, iri('https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(K, iri('http://example.org/nef'), L)",
+      "goal": "rdf(K, :nef, L)",
       "answers": []
     }
   ]

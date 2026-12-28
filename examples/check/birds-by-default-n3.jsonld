@@ -1,13 +1,17 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/birds#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 2,
   "steps": 8,
   "answers": [
-    "result(iri('http://example.org/birds#tweety'), iri('http://example.org/birds#flies'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-    "result(iri('http://example.org/birds#polly'), iri('http://example.org/birds#flies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+    "result(:tweety, :flies, literal('true', datatype(xsd:boolean)))",
+    "result(:polly, :flies, literal('false', datatype(xsd:boolean)))"
   ],
   "halted": false,
   "failures": []

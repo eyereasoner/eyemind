@@ -1,59 +1,62 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/orders#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))"
+      "term": "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)"
+      "term": "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))"
+      "term": "inf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))"
+      "term": "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)"
+      "term": "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))"
+      "term": "inf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))"
+      "term": "inf(:o1, :customer, :alice)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+      "term": "inf(:o1, :amount, 25)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))"
+      "term": "inf(:o2, :customer, :alice)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+      "term": "inf(:o2, :amount, 25)"
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
+      "fact": "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -61,40 +64,40 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
+      "fact": "rdf(:o1, :customer, :alice)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)",
+      "fact": "rdf(:o1, :amount, 25)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)",
+      "fact": "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -102,26 +105,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))",
+      "fact": "inf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -129,26 +132,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
+      "fact": "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -156,40 +159,40 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
+      "fact": "rdf(:o2, :customer, :alice)",
       "by": "clause(5)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)",
+      "fact": "rdf(:o2, :amount, 25)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)",
+      "fact": "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -197,26 +200,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))",
+      "fact": "inf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -224,26 +227,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
+      "fact": "rdf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -251,26 +254,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)",
+      "fact": "rdf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -278,26 +281,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))",
+      "fact": "rdf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -305,26 +308,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o1])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
+      "fact": "rdf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -332,26 +335,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)",
+      "fact": "rdf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -359,26 +362,26 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))",
+      "fact": "rdf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o2')"
+          "value": ":o2"
         },
         {
           "variable": "C",
-          "value": "iri('http://example.org/orders#alice')"
+          "value": ":alice"
         },
         {
           "variable": "A",
@@ -386,74 +389,74 @@
         },
         {
           "variable": "Bb1",
-          "value": "skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')])"
+          "value": "skolem(9, 'Bb1', [:alice, 25, :o2])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :customer, :alice)",
+        "rdf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)",
-        "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)",
-        "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))"
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)",
+        "inf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)",
+        "inf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)",
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))",
-        "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "rdf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))"
+        "rdf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)",
+        "rdf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)",
+        "rdf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))",
+        "rdf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)",
+        "rdf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)",
+        "rdf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), iri('http://example.org/orders#total'), 25)",
-        "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#billedTo'), iri('http://example.org/orders#alice'))",
-        "inf(skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), iri('http://example.org/orders#total'), 25)",
-        "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(9, 'Bb1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]))",
-        "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "inf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)",
-        "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "inf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :billedTo, :alice)",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o1]), :total, 25)",
+        "inf(:o1, :invoice, skolem(9, 'Bb1', [:alice, 25, :o1]))",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :billedTo, :alice)",
+        "inf(skolem(9, 'Bb1', [:alice, 25, :o2]), :total, 25)",
+        "inf(:o2, :invoice, skolem(9, 'Bb1', [:alice, 25, :o2]))",
+        "inf(:o1, :customer, :alice)",
+        "inf(:o1, :amount, 25)",
+        "inf(:o2, :customer, :alice)",
+        "inf(:o2, :amount, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/orders#customer'), E)",
+      "goal": "rdf(D, :customer, E)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#customer'), iri('http://example.org/orders#alice'))"
+        "rdf(:o1, :customer, :alice)",
+        "rdf(:o2, :customer, :alice)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), F)",
+      "goal": "rdf(:o1, :amount, F)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o1, :amount, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), F)",
+      "goal": "rdf(:o2, :amount, F)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#amount'), 25)"
+        "rdf(:o2, :amount, 25)"
       ]
     }
   ]

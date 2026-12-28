@@ -14,14 +14,19 @@ Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa d
 
 ## Vad vi berättar för eyemind
 
-Grön implicerar trevlig eller söt. Blå och söt implicerar vacker, en egenskap som en bil inte kan ha.
+Grön implicerar trevlig eller söt. Blå och söt implicerar vacker, en egenskap som en bil inte kan ha. `eller` i en slutsats säger att minst en av de två gäller, och `det är säkert att` frågar vad som gäller i alla fall.
 
 ## Vad eyemind drar för slutsats
 
 ```text
-Bubblan är trevlig.
-Bubblan har egenskapen grön.
-Bubblan har egenskapen trevlig.
+% fråga trevlig
+det är säkert att Bubblan är trevlig.
+
+% fråga grön
+det är säkert att Bubblan är grön.
+
+% fråga aldrig söt
+det är säkert att det aldrig är så att Bubblan är söt.
 ```
 
 ## Vad beviset visar

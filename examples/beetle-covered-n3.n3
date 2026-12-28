@@ -1,0 +1,25 @@
+# Every combination of colour and finish leads to an inspection, which is
+# certain although both stay open.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# The fourth combination now requires an inspection too. Can we settle the
+# question without looking at the car?
+:beetle a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Car } => { { ?car a :Matte } log:or { ?car a :Glossy } } .
+
+# Every colour and every finish.
+{ ?car a :Green, :Matte } => { ?car a :Inspect } .
+{ ?car a :Green, :Glossy } => { ?car a :Inspect } .
+{ ?car a :Blue, :Matte } => { ?car a :Inspect } .
+{ ?car a :Blue, :Glossy } => { ?car a :Inspect } .
+
+# What holds in every case is concluded, and an open case shows a car without
+# the property that is asked about.
+{ { ?car a :Inspect } log:certain true } log:query { ?car a :Inspect } .
+{ { ?car a :Inspect } log:openCase ?case } log:query { { ?car a :Inspect } log:openCase ?case } .
+{ { ?car a :Green } log:openCase ?case } log:query { { ?car a :Green } log:openCase ?case } .

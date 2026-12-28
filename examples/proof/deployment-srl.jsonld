@@ -1,659 +1,664 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/deployment#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))"
+      "term": "inf(:shop, :dependsOn, :payments)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))"
+      "term": "inf(:payments, :dependsOn, :ledger)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+      "term": "inf(:ledger, :exposedTo, :cve1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+      "term": "inf(:payments, :exposedTo, :cve1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+      "term": "inf(:ledger, :status, :critical)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+      "term": "inf(:payments, :status, :critical)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+      "term": "inf(:shop, :exposedTo, :cve1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+      "term": "inf(:shop, :status, :critical)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))"
+      "term": "inf(:logger, :status, :safeToDeploy)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#shop'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))"
+      "term": "inf(:shop, rdf:type, :Component)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))"
+      "term": "inf(:shop, :callsService, :payments)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#payments'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))"
+      "term": "inf(:payments, rdf:type, :Component)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))"
+      "term": "inf(:payments, :queriesDatabase, :ledger)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#ledger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))"
+      "term": "inf(:ledger, rdf:type, :Component)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))"
+      "term": "inf(:ledger, :hasVulnerability, :cve1)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))"
+      "term": "inf(:logger, rdf:type, :Component)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+      "term": "inf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
+      "fact": "inf(:shop, :dependsOn, :payments)",
       "by": "clause(17)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))"
+        "rdf(:shop, :callsService, :payments)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))",
+      "fact": "rdf(:shop, :callsService, :payments)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
+      "fact": "inf(:payments, :dependsOn, :ledger)",
       "by": "clause(18)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))"
+        "rdf(:payments, :queriesDatabase, :ledger)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))",
+      "fact": "rdf(:payments, :queriesDatabase, :ledger)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "inf(:ledger, :exposedTo, :cve1)",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:ledger, :hasVulnerability, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))",
+      "fact": "rdf(:ledger, :hasVulnerability, :cve1)",
       "by": "clause(11)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "inf(:payments, :exposedTo, :cve1)",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:payments, :dependsOn, :ledger)",
+        "rdf(:ledger, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
+      "fact": "rdf(:payments, :dependsOn, :ledger)",
       "by": "clause(18)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))"
+        "rdf(:payments, :queriesDatabase, :ledger)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "rdf(:ledger, :exposedTo, :cve1)",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:ledger, :hasVulnerability, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "inf(:ledger, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ledger, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
+      "fact": "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
       "by": "clause(15)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "inf(:payments, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:payments, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "rdf(:payments, :exposedTo, :cve1)",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:payments, :dependsOn, :ledger)",
+        "rdf(:ledger, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "inf(:shop, :exposedTo, :cve1)",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:shop, :dependsOn, :payments)",
+        "rdf(:payments, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
+      "fact": "rdf(:shop, :dependsOn, :payments)",
       "by": "clause(17)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))"
+        "rdf(:shop, :callsService, :payments)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "inf(:shop, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:shop, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
+      "fact": "rdf(:shop, :exposedTo, :cve1)",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:shop, :dependsOn, :payments)",
+        "rdf(:payments, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))",
+      "fact": "inf(:logger, :status, :safeToDeploy)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#logger')"
+          "value": ":logger"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "not(srl_not_6_1(iri('http://example.org/deployment#logger')))"
+        "rdf(:logger, rdf:type, :Component)",
+        "not(srl_not_6_1(:logger))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
+      "fact": "rdf(:logger, rdf:type, :Component)",
       "by": "clause(13)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "rdf(:ledger, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#ledger')"
+          "value": ":ledger"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ledger, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "rdf(:payments, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#payments')"
+          "value": ":payments"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:payments, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "fact": "rdf(:shop, :status, :critical)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#shop')"
+          "value": ":shop"
         },
         {
           "variable": "V",
-          "value": "iri('http://example.org/deployment#cve1')"
+          "value": ":cve1"
         },
         {
           "variable": "S",
-          "value": "literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal'))"
+          "value": "literal('9.8', datatype(xsd:decimal))"
         },
         {
           "variable": "R",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))",
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:shop, :exposedTo, :cve1)",
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))",
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))",
+      "fact": "rdf(:logger, :status, :safeToDeploy)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/deployment#logger')"
+          "value": ":logger"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "not(srl_not_6_1(iri('http://example.org/deployment#logger')))"
+        "rdf(:logger, rdf:type, :Component)",
+        "not(srl_not_6_1(:logger))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))"
+        "inf(:shop, :dependsOn, :payments)",
+        "inf(:payments, :dependsOn, :ledger)",
+        "inf(:ledger, :exposedTo, :cve1)",
+        "inf(:payments, :exposedTo, :cve1)",
+        "inf(:ledger, :status, :critical)",
+        "inf(:payments, :status, :critical)",
+        "inf(:shop, :exposedTo, :cve1)",
+        "inf(:shop, :status, :critical)",
+        "inf(:logger, :status, :safeToDeploy)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "rdf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))"
+        "rdf(:shop, :dependsOn, :payments)",
+        "rdf(:payments, :dependsOn, :ledger)",
+        "rdf(:ledger, :exposedTo, :cve1)",
+        "rdf(:payments, :exposedTo, :cve1)",
+        "rdf(:ledger, :status, :critical)",
+        "rdf(:payments, :status, :critical)",
+        "rdf(:shop, :exposedTo, :cve1)",
+        "rdf(:shop, :status, :critical)",
+        "rdf(:logger, :status, :safeToDeploy)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
-        "inf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#safeToDeploy'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "inf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "inf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "inf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))",
-        "inf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "inf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "inf(:shop, :dependsOn, :payments)",
+        "inf(:payments, :dependsOn, :ledger)",
+        "inf(:ledger, :exposedTo, :cve1)",
+        "inf(:payments, :exposedTo, :cve1)",
+        "inf(:ledger, :status, :critical)",
+        "inf(:payments, :status, :critical)",
+        "inf(:shop, :exposedTo, :cve1)",
+        "inf(:shop, :status, :critical)",
+        "inf(:logger, :status, :safeToDeploy)",
+        "inf(:shop, rdf:type, :Component)",
+        "inf(:shop, :callsService, :payments)",
+        "inf(:payments, rdf:type, :Component)",
+        "inf(:payments, :queriesDatabase, :ledger)",
+        "inf(:ledger, rdf:type, :Component)",
+        "inf(:ledger, :hasVulnerability, :cve1)",
+        "inf(:logger, rdf:type, :Component)",
+        "inf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/deployment#callsService'), E)",
+      "goal": "rdf(D, :callsService, E)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#callsService'), iri('http://example.org/deployment#payments'))"
+        "rdf(:shop, :callsService, :payments)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://example.org/deployment#queriesDatabase'), G)",
+      "goal": "rdf(F, :queriesDatabase, G)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#queriesDatabase'), iri('http://example.org/deployment#ledger'))"
+        "rdf(:payments, :queriesDatabase, :ledger)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(H, iri('http://example.org/deployment#hasVulnerability'), I)",
+      "goal": "rdf(H, :hasVulnerability, I)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#hasVulnerability'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:ledger, :hasVulnerability, :cve1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(J, iri('http://example.org/deployment#dependsOn'), K)",
+      "goal": "rdf(J, :dependsOn, K)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#payments'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#dependsOn'), iri('http://example.org/deployment#ledger'))"
+        "rdf(:shop, :dependsOn, :payments)",
+        "rdf(:payments, :dependsOn, :ledger)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), L)",
+      "goal": "rdf(:payments, :exposedTo, L)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:payments, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), L)",
+      "goal": "rdf(:ledger, :exposedTo, L)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:ledger, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(M, iri('http://example.org/deployment#exposedTo'), N)",
+      "goal": "rdf(M, :exposedTo, N)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))",
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#exposedTo'), iri('http://example.org/deployment#cve1'))"
+        "rdf(:ledger, :exposedTo, :cve1)",
+        "rdf(:payments, :exposedTo, :cve1)",
+        "rdf(:shop, :exposedTo, :cve1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), O)",
+      "goal": "rdf(:cve1, :severity, O)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#cve1'), iri('http://example.org/deployment#severity'), literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')))"
+        "rdf(:cve1, :severity, literal('9.8', datatype(xsd:decimal)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), P)",
+      "goal": "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), P)",
       "answers": [
-        "srl_ge(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_ge(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), Q)",
+      "goal": "srl_order(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), Q)",
       "answers": [
-        "srl_order(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), '>')"
+        "srl_order(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_order_(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), R)",
+      "goal": "srl_order_(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), R)",
       "answers": [
-        "srl_order_(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), '>')"
+        "srl_order_(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), '>')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_pair(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), _18, T, U)",
+      "goal": "srl_pair(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), _18, T, U)",
       "answers": [
-        "srl_pair(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(98, 1), decimal(90, 1))"
+        "srl_pair(literal('9.8', datatype(xsd:decimal)), literal('9.0', datatype(xsd:decimal)), 'decimal', decimal(98, 1), decimal(90, 1))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), V, W)",
+      "goal": "srl_num(literal('9.8', datatype(xsd:decimal)), V, W)",
       "answers": [
-        "srl_num(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(98, 1))"
+        "srl_num(literal('9.8', datatype(xsd:decimal)), 'decimal', decimal(98, 1))"
       ]
     },
     {
@@ -679,9 +684,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), A1, B1)",
+      "goal": "srl_num(literal('9.0', datatype(xsd:decimal)), A1, B1)",
       "answers": [
-        "srl_num(literal('9.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 'decimal', decimal(90, 1))"
+        "srl_num(literal('9.0', datatype(xsd:decimal)), 'decimal', decimal(90, 1))"
       ]
     },
     {
@@ -768,95 +773,95 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('9.8', datatype('http://www.w3.org/2001/XMLSchema#decimal')), P1)",
+      "goal": "srl_boolean(literal('9.8', datatype(xsd:decimal)), P1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _42, R1)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _42, R1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(S1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
+      "goal": "rdf(S1, rdf:type, :Component)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))",
-        "rdf(iri('http://example.org/deployment#logger'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deployment#Component'))"
+        "rdf(:shop, rdf:type, :Component)",
+        "rdf(:payments, rdf:type, :Component)",
+        "rdf(:ledger, rdf:type, :Component)",
+        "rdf(:logger, rdf:type, :Component)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_6_1(iri('http://example.org/deployment#shop'))",
+      "goal": "srl_not_6_1(:shop)",
       "answers": [
-        "srl_not_6_1(iri('http://example.org/deployment#shop'))"
+        "srl_not_6_1(:shop)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "goal": "rdf(:shop, :status, :critical)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#shop'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+        "rdf(:shop, :status, :critical)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_6_1(iri('http://example.org/deployment#payments'))",
+      "goal": "srl_not_6_1(:payments)",
       "answers": [
-        "srl_not_6_1(iri('http://example.org/deployment#payments'))"
+        "srl_not_6_1(:payments)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "goal": "rdf(:payments, :status, :critical)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#payments'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+        "rdf(:payments, :status, :critical)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_6_1(iri('http://example.org/deployment#ledger'))",
+      "goal": "srl_not_6_1(:ledger)",
       "answers": [
-        "srl_not_6_1(iri('http://example.org/deployment#ledger'))"
+        "srl_not_6_1(:ledger)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "goal": "rdf(:ledger, :status, :critical)",
       "answers": [
-        "rdf(iri('http://example.org/deployment#ledger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))"
+        "rdf(:ledger, :status, :critical)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_not_6_1(iri('http://example.org/deployment#logger'))",
+      "goal": "srl_not_6_1(:logger)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/deployment#logger'), iri('http://example.org/deployment#status'), iri('http://example.org/deployment#critical'))",
+      "goal": "rdf(:logger, :status, :critical)",
       "answers": []
     }
   ]

@@ -26,6 +26,7 @@ provides executable tests for a selection of those requirements.
 **Related specifications** · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 · [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
+· [Notation3](https://eyereasoner.github.io/eyemind/N3-SPEC)
 
 ## Table of Contents
 
@@ -3466,6 +3467,12 @@ This section is informative.
 | Unquoting | `unquote` head | a rule over the triples of `graph(Ts)` | `{ ... } => ?x` | no counterpart |
 | Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
 | Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
+| Alternatives and denials | `or`, `never` | `or`, `never` | eyemind's `log:or`, `log:never` | no counterpart |
+| Questions about cases | `certain`, `open_case` | `certain`, `open_case` | eyemind's `log:certain`, `log:openCase` | no counterpart |
+
+Logical English states alternatives with `or`, and has `it is never the case that`,
+`it is certain that` and `it is open whether`
+([Logical English specification](https://eyereasoner.github.io/eyemind/LE-SPEC#71-reasoning-by-cases-extension)).
 
 **Notation3.** A graph term is a Notation3 formula written in JSON-LD:
 closed, opaque, and compared up to isomorphism. It differs in three ways:
@@ -3679,12 +3686,13 @@ representation.
 
 ### 23.1 Proof documents
 
-A proof is a JSON object with exactly three fields.
+A proof is a JSON object with these fields, of which only `prefixes` is optional.
 
 | Field | Required value |
 | --- | --- |
 | `@context` | The URL of the published context |
 | `@type` | The string `Proof` |
+| `prefixes` | An object from prefix names to IRIs, for the prefixed names of its terms |
 | `statements` | An array of statement objects in text-document order |
 
 Each statement object contains `@type` and exactly the additional fields
@@ -3701,7 +3709,22 @@ specified for that type.
 Variable names and terms are JSON strings; a term holds its canonical text
 ([Section 9](#9-document-syntax-and-canonical-text)), with the variable
 names of the text document. A variable name is local to its statement, so
-one name in two fields of a statement is one variable. The proof of the Socrates program of [Appendix B](#appendix-b-example) is:
+one name in two fields of a statement is one variable.
+
+**Prefixed names.** In a document with `prefixes`, a term string writes
+`iri('NL')` as `P:L`, and `datatype('NL')` as `datatype(P:L)`, when
+`prefixes` gives `P` the IRI `N`. The prefix `P` is empty or a letter
+followed by letters, digits, `_` and `-`; `L` is a letter, digit or `_`
+followed by letters, digits, `_` and `-`. The argument of `datatype(iri('NL'))`
+is written in full. So with `"prefixes": {"": "https://example.org/"}`,
+`rdf(:ann, :knows, :bob)` stands for
+`rdf(iri('https://example.org/ann'), iri('https://example.org/knows'), iri('https://example.org/bob'))`.
+Text in quotes holds no prefixed name, and outside quotes canonical text has a
+colon only before a space, so the notation is unambiguous. A processor may
+choose the prefixes, such as those of the program's input; a term reads the same
+with other prefixes or none.
+
+The proof of the Socrates program of [Appendix B](#appendix-b-example) is:
 
 ```json
 {
@@ -3734,7 +3757,9 @@ statements; comments are not kept.
 ### 23.2 Reading a proof
 
 **Decoding.** Process the `statements` array in order. For each
-statement, the processor MUST parse every term string independently
+statement, the processor MUST replace the prefixed names of every term string by
+the terms they stand for, where a prefix that `prefixes` does not declare is an
+error, parse the string independently
 as exactly one term under [Section 9.1](#91-accepted-document-syntax)
 and serialize it in canonical text before constructing the statement.
 A string containing anything other than one term is an error.
@@ -3764,6 +3789,7 @@ the result defined in [Section 12](#12-check-reports).
 | --- | --- |
 | `@context` | The URL of the published context |
 | `@type` | The string `CheckReport` |
+| `prefixes` | Only when an answer has a prefixed name: as in [Section 23.1](#231-proof-documents) |
 | `outcome` | `earl:passed` on success and `earl:failed` on failure |
 | `valid` | Whether the proof checks, a boolean |
 | `claims`, `steps` | How many claims and steps the proof has |

@@ -479,8 +479,8 @@ for (const entry of MANIFEST) {
       if (name === 'path-discovery') return checkRouteLabels(conclusions);
       const snippets = blocks(conclusions, 'js');
       const path = artifactPath('output', entry);
-      if (!snippets.length && /\.(le|dl|md)$/.test(path)) {
-        const displayed = blocks(conclusions, 'text').flatMap((block) => block.trim().split('\n'));
+      if (!snippets.length && /\.(le|dl|md|n3)$/.test(path)) {
+        const displayed = blocks(conclusions, path.endsWith('.n3') ? 'n3' : 'text').flatMap((block) => block.trim().split('\n'));
         const saved = new Set(readFileSync(path, 'utf8').split('\n'));
         assert.ok(displayed.length, `${name}: no displayed conclusions checked`);
         for (const line of displayed) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -492,6 +492,10 @@ for (const entry of MANIFEST) {
       if (name === 'queens') checkQueenBoard(conclusions);
     };
   }
+
+  if (/^beetle.*-n3$/.test(name)) tests[`${name} deck quotes its program as written`] = () => {
+    assert.equal(blocks(section(deck(name), 'What we tell eyemind'), 'n3')[0], read(`${name}.n3`));
+  };
 
   // A deck for a Logic Script file shows the answers the program writes.
   const jsonld = sourceFiles(entry).filter((file) => file.endsWith('.jsonld'));

@@ -1,17 +1,20 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 6,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', iri('https://example.org/research-catalog#Study')], 'individus')",
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', iri('https://example.org/research-catalog#Replication')], 'individus')",
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', iri('https://example.org/research-catalog#Dataset')], 'individus')",
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['distinguer', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'définition')",
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['couples liés', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'couples')",
-    "struct('le:answer', 'questions', 'catalogue de recherche', ['liens inverses', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'couples correspondants')"
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', ex:Study], 'individus')",
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', ex:Replication], 'individus')",
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['instances de', ex:Dataset], 'individus')",
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['distinguer', ex:Replication, ex:Study], 'définition')",
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['couples liés', ex:Study, ex:uses, ex:Dataset], 'couples')",
+    "struct('le:answer', 'questions', 'catalogue de recherche', ['liens inverses', ex:uses, ex:usedBy], 'couples correspondants')"
   ],
   "halted": false,
   "failures": []

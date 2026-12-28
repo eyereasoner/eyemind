@@ -1,51 +1,90 @@
-% Grøn forgrener sig i rar og nydelig med fire slutgrene hver. Blå og de otte slutgrene indebærer skønhed.
-% Resultatet checked bekræfter, at hver gren, også blå, fører til konklusionen.
+% Blå fører direkte til smuk. Grøn åbner et træ af valg, og alle otte ender
+% fører til smuk. Boblen er altså smuk i alle tilfælde.
 % Gerhard Gentzen (1935)
 
 målsproget er: prolog.
 
 skabelonerne er:
     *en ting* er en bil.
-    *en ting* har egenskaben *en egenskab* eller *en egenskab*.
-    *en egenskab* implicerer *en egenskab* eller *en egenskab*.
-    *en egenskab* implicerer smuk.
-    *en egenskab* garanterer skønhed.
+    *en ting* er grøn.
+    *en ting* er blå.
+    *en ting* er rar.
+    *en ting* er rar1.
+    *en ting* er rar2.
+    *en ting* er nydelig.
+    *en ting* er nydelig1.
+    *en ting* er nydelig2.
+    *en ting* er rar11.
+    *en ting* er rar12.
+    *en ting* er rar21.
+    *en ting* er rar22.
+    *en ting* er nydelig11.
+    *en ting* er nydelig12.
+    *en ting* er nydelig21.
+    *en ting* er nydelig22.
     *en ting* er smuk.
 
 vidensbasen indeholder:
-    Boblen er en bil.
-    grøn implicerer rar eller nydelig.
-    nydelig implicerer nydelig1 eller nydelig2.
-    nydelig1 implicerer nydelig11 eller nydelig12.
-    nydelig11 implicerer smuk.
-    nydelig12 implicerer smuk.
-    nydelig2 implicerer nydelig21 eller nydelig22.
-    nydelig21 implicerer smuk.
-    nydelig22 implicerer smuk.
-    rar implicerer rar1 eller rar2.
-    rar1 implicerer rar11 eller rar12.
-    rar11 implicerer smuk.
-    rar12 implicerer smuk.
-    rar2 implicerer rar21 eller rar22.
-    rar21 implicerer smuk.
-    rar22 implicerer smuk.
-    blå implicerer smuk.
+Boblen er en bil.
 
-    en ting X har egenskaben grøn eller blå
-        hvis X er en bil.
+% En af de to gælder, og ingen siger hvilken.
+en ting X er grøn eller X er blå
+    hvis X er en bil.
 
-    en egenskab Y garanterer skønhed
-        hvis Y implicerer smuk.
+% Grøn deler sig i to, hver halvdel deler sig igen, og så videre.
+en ting X er rar eller X er nydelig
+    hvis X er grøn.
 
-    en egenskab Y garanterer skønhed
-        hvis Y implicerer en egenskab Z eller en egenskab W
-        og Z garanterer skønhed
-        og W garanterer skønhed.
+en ting X er rar1 eller X er rar2
+    hvis X er rar.
 
-    en ting X er smuk
-        hvis X har egenskaben en egenskab Y eller en egenskab Z
-        og Y garanterer skønhed
-        og Z garanterer skønhed.
+en ting X er rar11 eller X er rar12
+    hvis X er rar1.
 
+en ting X er rar21 eller X er rar22
+    hvis X er rar2.
+
+en ting X er nydelig1 eller X er nydelig2
+    hvis X er nydelig.
+
+en ting X er nydelig11 eller X er nydelig12
+    hvis X er nydelig1.
+
+en ting X er nydelig21 eller X er nydelig22
+    hvis X er nydelig2.
+
+% Hver ende af træet er smuk, og blå også.
+en ting X er smuk
+    hvis X er rar11.
+
+en ting X er smuk
+    hvis X er rar12.
+
+en ting X er smuk
+    hvis X er rar21.
+
+en ting X er smuk
+    hvis X er rar22.
+
+en ting X er smuk
+    hvis X er nydelig11.
+
+en ting X er smuk
+    hvis X er nydelig12.
+
+en ting X er smuk
+    hvis X er nydelig21.
+
+en ting X er smuk
+    hvis X er nydelig22.
+
+en ting X er smuk
+    hvis X er blå.
+
+% Det, der gælder i alle tilfælde, er sikkert, og et åbent tilfælde viser en
+% bil uden den egenskab, der spørges om.
 forespørgsel smuk er:
-    Boblen er smuk.
+    det er sikkert at hvilken ting er smuk.
+
+forespørgsel åbent tilfælde er:
+    det er åbent om hvilken ting er rar, som i hvilket tilfælde.

@@ -1,15 +1,19 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/invoice#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 4,
   "steps": 7,
   "answers": [
-    "rdf(iri('https://example.org/invoice#invoice1'), iri('https://example.org/invoice#total'), 245)",
-    "rdf(iri('https://example.org/invoice#invoice2'), iri('https://example.org/invoice#total'), 25)",
-    "rdf(iri('https://example.org/invoice#invoice3'), iri('https://example.org/invoice#total'), 0)",
-    "rdf(iri('https://example.org/invoice#invoice1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/invoice#LargeInvoice'))"
+    "rdf(:invoice1, :total, 245)",
+    "rdf(:invoice2, :total, 25)",
+    "rdf(:invoice3, :total, 0)",
+    "rdf(:invoice1, rdf:type, :LargeInvoice)"
   ],
   "halted": false,
   "failures": []

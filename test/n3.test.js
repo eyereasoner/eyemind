@@ -79,7 +79,38 @@ ${P}{ ?n :next ?m } <= { (?n 1) math:sum ?m }. { ${first}. ?n :next ?v } => { ?n
 test('math:sum adds integers of any size exactly, and keeps decimals exact beside them', () => {
   const sum = (list) => /:is (\S+) \./.exec(reason(`@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n${P}{ ${list} math:sum ?s } => { :t :is ?s }.`))[1];
   assert.deepEqual(['()', '(1 -1 5)', '(0 0 7)', '(123456789012345678901234567890 1)', '(0.1 0.2 1)', '(0.5 0.5)', '(2 1.5e0)'].map(sum),
-    ['0', '5', '7', '123456789012345678901234567891', '1.3', '1.0', '3.5']);
+    ['0', '5', '7', '123456789012345678901234567891', '1.3', '1.0', '3.5e0']);
+});
+
+test('N3 is read as the Community Group grammar has it: @true, a subject alone, line ends, rdf:nil and sets of triples', () => {
+  const derived = (text) => reason(P + text).split('\n').filter((line) => line && !line.startsWith('@prefix'));
+  assert.deepEqual(derived(':s :p @true. { ?x :p true } => { ?x :ok @false }.'), [':s :ok false .']);
+  assert.deepEqual(derived(':s. { :a :b :c }. [ id :x :p :o ]. { ?s ?p :o. :s } => { ?s :ok ?p }.'), [':x :ok :p .']);
+  assert.deepEqual(derived(':s :p 1. # to a return\r{ ?s :p ?o } => { ?s :ok ?o }. # to a form feed\f{ ?s :p ?o } => { ?s :ok 2 }.'), [':s :ok 1 .', ':s :ok 2 .']);
+  assert.throws(() => reason(`${P}:s :p "a\rb".`), /line break in a short string/);
+  assert.deepEqual(derived(':s :p rdf:nil. :t :p (). { ?s :p () } => { ?s :ok 1 }. { ?s :p rdf:nil } => { ?s :ok 2 }.'),
+    [':s :ok 1 .', ':t :ok 1 .', ':s :ok 2 .', ':t :ok 2 .']);
+  assert.deepEqual(derived(':s :says { :a :b 1. :a :b 1 }. { :s :says { :a :b 1 } } => { :s :ok 1 }.'), [':s :ok 1 .']);
+});
+
+test('a formula as the scope of log:collectAllIn and log:forAllIn is searched instead of the store', () => {
+  const text = `${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>. @prefix math: <http://www.w3.org/2000/10/swap/math#>.
+    :q a :M. :s :says { :q a :K. :q a :L. :q :n 5 }. :t :says { :q a :K. :q :likes :K }. :u :says :nothing.
+    { (?t { :q a ?t } ?l) log:collectAllIn { :q a :K. :q a :L } } => { :literal :is ?l }.
+    { ?w :says ?g. (?t { ?z a ?t. ?t log:notEqualTo :L } ?l) log:collectAllIn ?g } => { ?w :is ?l }.
+    { :s :says ?g. (?n { ?z :n ?n. ?n math:greaterThan 5 } ?l) log:collectAllIn ?g } => { :none :is ?l }.
+    { ?w :says ?g. ({ ?z a ?t } { ?z :likes ?t }) log:forAllIn ?g } => { ?w :all true }.
+    { (?t { :q a ?t } ?l) log:collectAllIn ?SCOPE } => { :store :is ?l }.`;
+  assert.deepEqual(checkedReason(text).split('\n').filter((line) => / :(is|all) /.test(line)).sort(),
+    [':literal :is (:K :L) .', ':none :is () .', ':s :is (:K) .', ':store :is (:M) .', ':t :all true .', ':t :is (:K) .']);
+});
+
+test('math built-ins keep xsd:double and xsd:float, promoted as the Community Group describes', () => {
+  const math = (list) => /:is (.+) \./.exec(checkedReason(`@prefix math: <http://www.w3.org/2000/10/swap/math#>.\n${P}{ ${list} ?r } => { :t :is ?r }.`))[1];
+  const float = (text) => `"${text}"^^<http://www.w3.org/2001/XMLSchema#float>`;
+  for (const [list, value] of [['(1e0 2) math:sum', '3.0e0'], [`(${float(1)} 2.5) math:product`, float('2.5')], [`(${float(1)} 2e0) math:difference`, '-1.0e0'],
+    ['(1e0 3) math:quotient', '0.3333333333333333e0'], ['0e0 math:cos', '1.0e0'], ['(2e0 3) math:exponentiation', '8.0e0'], ['(1e200 1e-207) math:product', '1e-7'],
+    ['(1e200 1e-179) math:product', '1e21'], ['0 math:cos', '1.0'], ['(1 2.5) math:sum', '3.5'], ['2.6e0 math:rounded', '3']]) assert.equal(math(list), value, list);
 });
 
 test('native N3 output avoids ground answer text and preserves universal answer names', () => {
@@ -138,7 +169,7 @@ test('parser: prefixes, a, literals, numbers and lists', () => {
   assert.equal(triples[0].p.v, 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type');
   assert.deepEqual(triples[1].o, { t: 'literal', v: 'x', lang: 'en', dir: null, dt: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString' });
   assert.deepEqual(triples[2].o, { t: 'int', v: 1n });
-  assert.deepEqual(triples[3].o, { t: 'float', v: 2.5 });
+  assert.deepEqual(triples[3].o, { t: 'literal', v: '2.5', dt: 'http://www.w3.org/2001/XMLSchema#decimal' });
   assert.equal(triples[4].o.t, 'list');
   assert.equal(triples[5].o.dt, 'http://www.w3.org/2001/XMLSchema#boolean');
 });
@@ -522,6 +553,22 @@ test('numbers keep their kind: integers stay exact', () => {
   const out = reason(`${P}{ (9007199254740993 1) math:sum ?s. (2 0.5) math:product ?p } => { :r :is (?s ?p) }.`);
   assert.match(out, /:r :is \(9007199254740994 1\.0\) \./);
 });
+test('decimals are exact, as xsd:decimal', () => {
+  const math = (goal) => checkedReason(`${P}{ ${goal} ?x } => { :r :is ?x }.`).match(/:is (.*) \./)?.[1];
+  for (const [goal, value] of [['(0.1 0.2) math:sum', '0.3'], ['(12345678901234567890.123 0.001) math:sum', '12345678901234567890.124'],
+    ['(1.1 1.1) math:product', '1.21'], ['(0.3 0.1) math:difference', '0.2'], ['(1 8) math:quotient', '0.125'], ['(1.5 0.5) math:quotient', '3.0'],
+    ['(12345678901234567890123456789012345678901 1000) math:quotient', '12345678901234567890123456789012345678.901'],
+    ['(1 3) math:quotient', '0.3333333333333333333333333333333333'], ['(-2 3) math:quotient', '-0.6666666666666666666666666666666667'],
+    ['(1.1 2) math:exponentiation', '1.21'], ['(2 -2) math:exponentiation', '0.25'], ['(-5.5 2) math:remainder', '-1.5'],
+    ['-1.5 math:rounded', '-1'], ['-1.2 math:floor', '-2'], ['1.2 math:ceiling', '2'], ['+01.50 math:negation', '-1.5'],
+    ['(0.1 1e0) math:sum', '1.1e0'], ['("1.10" <http://www.w3.org/2001/XMLSchema#decimal>) log:dtlit', '1.1'],
+    ['("%.2f %s" 2.345 29.0) string:format', '"2.35 29"']]) assert.equal(math(goal), value, goal);
+  assert.match(checkedReason(`${P}{ 0.1 math:lessThan 0.10000000000000000001. 1.0 math:equalTo 1. 0.30 log:equalTo 0.3 } => { :r :is :ok }.`), /:ok/);
+  // Cosines and the like have about 16 correct digits, and a known decimal matches to that extent.
+  assert.match(checkedReason(`${P}{ -1 math:acos ?pi. 0.2171 math:acos ?y. (?pi ?y) math:difference ?a. -0.2171 math:acos ?a } => { :r :is :ok }.`), /:ok/);
+  for (const goal of ['0.5 math:acos 1.04719755119', '0.5e0 math:acos 1.0471975511965981e0', '3.141592653589793 math:sin 0', '(1.5 2) math:sum 4.5', '(1e0 2) math:sum 4.5', '(0.1 0.2) math:sum 0.30000000000000004', '1.0 log:equalTo 1',
+    '0.1 math:equalTo 0.10000000000000000001', '(1 0.0) math:quotient ?x']) assert.equal(reason(`${P}{ ${goal} } => { :r :is :wrong }.`), '', goal);
+});
 test('list:append compares bound numeric elements by value and preserves generated terms', () => {
   const out = checkedReason(`${P}{ ((6.0) (42e0)) list:append (6 42e0).
       ((6.0) (42e0)) list:append ?values } => { :r :is ?values }.`);
@@ -882,4 +929,70 @@ test('a long list described by rdf:first and rdf:rest is read in steps that grow
   assert.equal(lengths(cell('a', '_:b'), cell('b', '_:a')), 0);
   assert.equal(lengths(cell('a', '_:b'), cell('b', '_:c'), cell('c', '_:b')), 0);
   assert.equal(lengths(cell('a', '_:b'), cell('b', '_:c'), cell('c', `_:b, ${nil}`)), 1);
+});
+
+// Cases of Notation3: log:or, log:never, log:certain and log:openCase.
+const CAR = `${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.
+:b a :Car. { ?c a :Car } => { { ?c a :Green } log:or { ?c a :Blue } }.\n`;
+const body = (n3) => n3.split('\n').filter((line) => line && !line.startsWith('@prefix'));
+
+test('log:certain concludes what holds in every case, and log:openCase gives a case as a formula', () => {
+  assert.deepEqual(body(checkedReason(`${CAR}{ ?c a :Green } => { ?c a :Nice }. { ?c a :Blue } => { ?c a :Nice }.
+    { { ?c a :Nice } log:certain true } => { ?c :is :nice }.
+    { { ?c a :Green } log:certain true } => { ?c :is :green }.
+    { { ?c a :Green } log:openCase ?case } => { ?c :unless ?case }.`)), [
+    ':b :is :nice .', ':b :unless { { :b a :Green } log:never true. :b a :Blue. :b a :Nice } .']);
+});
+test('log:never denies, is written as concluded, and settles a choice', () => {
+  assert.deepEqual(body(checkedReason(`${CAR}{ ?c a :Car } => { ?c :seen true. { ?c a :Blue } log:never true }.
+    { { ?c a :Green } log:certain true } => { ?c :is :green }.`)), ['{ :b a :Blue } log:never true .', ':b :seen true .', ':b :is :green .']);
+  // Not finding green is no denial of it, so a premise with log:never waits for one.
+  assert.deepEqual(body(checkedReason(`${CAR}{ { ?c a :Green } log:never true } => { ?c a :Dull }.
+    { ?c a :Car. ?S log:notIncludes { { ?c a :Dull } log:certain true } } => { ?c :maybe :bright }.`)), [':b :maybe :bright .']);
+});
+test('alternatives of several triples hold together, and log:never denies several together', () => {
+  const ask = (name) => `{ { :b a :${name} } log:certain true } => { :b :is :${name} }. { { { :b a :${name} } log:never true } log:certain true } => { :b :not :${name} }.`;
+  const asked = ['P', 'Q', 'R', 'S'].map(ask).join('\n');
+  const read = (text) => body(checkedReason(`${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n${text}\n${asked}`));
+  assert.deepEqual(read('{ :b a :P, :Q } log:or { { :b a :R } log:or { :b a :S } }. { :b a :R } log:never true. { :b a :S } log:never true.'),
+    [':b :is :P .', ':b :is :Q .', ':b :not :R .', ':b :not :S .']);
+  assert.deepEqual(read('{ :b a :P, :Q } log:never true. { :b a :P } log:or { :b a :R }. { :b a :Q } log:or { :b a :R }. :b a :P.'),
+    [':b :is :P .', ':b :not :Q .', ':b :is :R .']);
+});
+test('a quoted formula about cases stays data', () => {
+  assert.deepEqual(body(checkedReason(`${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.
+    :jo :says { { :b a :Green } log:or { :b a :Blue } }. { :jo :says ?f } => { :heard :that ?f }.`)),
+  [':heard :that { { :b a :Green } log:or { :b a :Blue } } .']);
+});
+test('a proof about cases does not check against other alternatives', () => {
+  const rules = '{ ?c a :Green } => { ?c a :Nice }. { ?c a :Blue } => { ?c a :Nice }. { { ?c a :Nice } log:certain true } log:query { ?c a :Nice }.';
+  const { program, result } = reasonN3(CAR + rules, { proof: true });
+  assert.ok(checkProof(loadText(program), result.proof).valid);
+  for (const other of [CAR.replace(':Blue }', ':Red }'), CAR.replace('{ ?c a :Blue } }', '{ { ?c a :Blue } log:never true } }')]) {
+    assert.ok(!checkProof(loadText(reasonN3(other + rules).program), result.proof).valid);
+  }
+});
+test('what cases cannot decide is refused in the words of Notation3', () => {
+  for (const [text, message] of [
+    ['{ ?c a :Green } log:query { ?c a :Green }.', /^a log:query premise has a triple that a case decides: ask .* log:certain true/],
+    ['{ ?c a :Z } <= { ?c a :Green }.', /^a backward rule/],
+    ['{ ?c a :Green } => { _:x :of ?c }.', /concludes a blank node/],
+    ['{ ?c a :Car. ?S log:notIncludes { ?c a :Green } } => { ?c a :Z }.', /^a negation or collection has a triple/],
+    ['{ ?c a :Car. ?S log:notIncludes { { ?c a :Green } log:never true } } => { ?c a :Z }.', /log:never cannot stand inside/],
+    ['{ ?c a :Car } => { { ?c a :Green } => { ?c a :Q } }.', /cannot conclude rules/],
+    ['{ ?c a :Green } log:never true.', /stated with a variable/],
+    ['{ :b a :Green } log:certain true.', /log:certain asks about cases, so it belongs in a premise/],
+    ['{ ?c a :Car } => { { ?c a :Green } log:openCase ?x }.', /belongs in a premise|must occur/],
+    ['{ { ?c a :Green } log:or { ?c a :Blue } } => { ?c a :Z }.', /log:or belongs in a conclusion/],
+    ['{ { ?c a :Green } log:never true } <= { ?c a :Car }.', /conclusion of a forward rule/],
+    ['{ ?c a :Car } => { { ?d a :Green } log:never true }.', /the variable \?d of log:never must occur in the premise/],
+    ['{ ?c a :Car } => { { _:d a :Green } log:or { ?c a :Blue } }.', /log:or has a blank node/],
+    ['{ :b a :Green } log:never false.', /log:never takes the object true/],
+    [':a log:or :b.', /log:or needs a formula/],
+    ['{ { ?c ?p ?o } log:certain true } => { ?c a :Z }.', /not a variable one/],
+    ['{ { ?c log:uri ?u } log:certain true } => { ?c a :Z }.', /not log:uri/],
+    ['{ { ?c a :Green, :Blue } log:openCase ?x } => { ?c a :Z }.', /asks about one triple/],
+  ]) assert.throws(() => reasonN3(CAR + text), (error) => message.test(error.message) || assert.fail(`${text}: ${error.message}`));
+  // Without a formula on either side these are no rules of plain triples either.
+  assert.throws(() => reasonN3(`${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n:a log:never :b.`), /log:never takes the object true/);
 });

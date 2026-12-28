@@ -14,14 +14,19 @@ Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich i
 
 ## Was wir eyemind mitteilen
 
-Grün impliziert nett oder hübsch. Blau und hübsch implizieren schön, doch ein Auto kann diese Eigenschaft nicht haben.
+Grün impliziert nett oder hübsch. Blau und hübsch implizieren schön, doch ein Auto kann diese Eigenschaft nicht haben. `oder` in einem Schluss sagt, dass mindestens eines von beiden gilt, und `es steht fest, dass` fragt, was in jedem Fall gilt.
 
 ## Was eyemind folgert
 
 ```text
-der Käfer ist nett.
-der Käfer hat die Eigenschaft grün.
-der Käfer hat die Eigenschaft nett.
+% Abfrage nett
+es steht fest, dass der Käfer nett ist.
+
+% Abfrage grün
+es steht fest, dass der Käfer grün ist.
+
+% Abfrage nie hübsch
+es steht fest, dass es nie der Fall ist, dass der Käfer hübsch ist.
 ```
 
 ## Was der Beweis zeigt

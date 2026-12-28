@@ -1,0 +1,32 @@
+# Each of 64 cars needs inspection regardless of its colour, with a separate
+# choice per car.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# Can we issue inspection orders for the whole fleet without recording a
+# single colour? Each name identifies one car.
+:car1 a :Car . :car2 a :Car . :car3 a :Car . :car4 a :Car .
+:car5 a :Car . :car6 a :Car . :car7 a :Car . :car8 a :Car .
+:car9 a :Car . :car10 a :Car . :car11 a :Car . :car12 a :Car .
+:car13 a :Car . :car14 a :Car . :car15 a :Car . :car16 a :Car .
+:car17 a :Car . :car18 a :Car . :car19 a :Car . :car20 a :Car .
+:car21 a :Car . :car22 a :Car . :car23 a :Car . :car24 a :Car .
+:car25 a :Car . :car26 a :Car . :car27 a :Car . :car28 a :Car .
+:car29 a :Car . :car30 a :Car . :car31 a :Car . :car32 a :Car .
+:car33 a :Car . :car34 a :Car . :car35 a :Car . :car36 a :Car .
+:car37 a :Car . :car38 a :Car . :car39 a :Car . :car40 a :Car .
+:car41 a :Car . :car42 a :Car . :car43 a :Car . :car44 a :Car .
+:car45 a :Car . :car46 a :Car . :car47 a :Car . :car48 a :Car .
+:car49 a :Car . :car50 a :Car . :car51 a :Car . :car52 a :Car .
+:car53 a :Car . :car54 a :Car . :car55 a :Car . :car56 a :Car .
+:car57 a :Car . :car58 a :Car . :car59 a :Car . :car60 a :Car .
+:car61 a :Car . :car62 a :Car . :car63 a :Car . :car64 a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Green } => { ?car a :Inspect } .
+{ ?car a :Blue } => { ?car a :Inspect } .
+
+# What holds in every case is concluded.
+{ { ?car a :Inspect } log:certain true } log:query { ?car a :Inspect } .

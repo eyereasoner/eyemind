@@ -1,15 +1,18 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/french-cities#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 4,
   "steps": 37,
   "answers": [
-    "result(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-    "result(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-    "result(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-    "result(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+    "result(:angers, :canReach, :nantes)",
+    "result(:lemans, :canReach, :nantes)",
+    "result(:chartres, :canReach, :nantes)",
+    "result(:paris, :canReach, :nantes)"
   ],
   "halted": false,
   "note": "This check does not show whether the program derives a contradiction.",

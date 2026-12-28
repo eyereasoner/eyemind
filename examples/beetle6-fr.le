@@ -1,51 +1,44 @@
-% Verte implique sympathique ou jolie. Bleue et jolie impliquent belle, propriété qu’une voiture ne peut pas avoir.
-% Le verdict checked confirme l’élimination de bleue, puis de jolie. Restent verte et sympathique.
+% Ici, une voiture n’est jamais belle. Cela exclut d’abord bleue, puis jolie :
+% la Coccinelle est donc verte et sympathique.
 % Gerhard Gentzen (1935)
 
 la langue cible est: prolog.
 
 les modèles sont:
     *un objet* est une voiture.
-    *un objet* possède la propriété *une propriété*.
-    *un objet* possède la propriété *une propriété* ou *une propriété*.
-    *une propriété* implique *une propriété*.
-    *une propriété* implique *une propriété* ou *une propriété*.
-    *un objet* exclut la propriété *une propriété*.
+    *un objet* est verte.
+    *un objet* est bleue.
     *un objet* est sympathique.
+    *un objet* est jolie.
+    *un objet* est belle.
 
 la base de connaissances comprend:
-    la Coccinelle est une voiture.
-    verte implique sympathique ou jolie.
-    jolie implique belle.
-    bleue implique belle.
+la Coccinelle est une voiture.
 
-    un objet X possède la propriété verte ou bleue
-        si X est une voiture.
+% L’une des deux est vraie, et personne ne dit laquelle.
+un objet X est verte ou X est bleue
+    si X est une voiture.
 
-    un objet X exclut la propriété belle
-        si X est une voiture.
+un objet X est sympathique ou X est jolie
+    si X est verte.
 
-    un objet X exclut la propriété une propriété Y
-        si Y implique une propriété Z
-        et X exclut la propriété Z.
+% Deux propriétés rendent une voiture belle, et aucune voiture n’est belle.
+un objet X est belle
+    si X est bleue.
 
-    un objet X possède la propriété une propriété Y
-        si X possède la propriété Y ou une propriété Z
-        et X exclut la propriété Z.
+un objet X est belle
+    si X est jolie.
 
-    un objet X possède la propriété une propriété Y
-        si X possède la propriété une propriété Z ou Y
-        et X exclut la propriété Z.
+il n’est jamais vrai que un objet X est belle
+    si X est une voiture.
 
-    un objet X possède la propriété une propriété Y ou une propriété Z
-        si X possède la propriété une propriété W
-        et W implique Y ou Z.
-
-    un objet X est sympathique
-        si X possède la propriété sympathique.
-
+% Ce qui vaut dans tous les cas est certain, et un cas ouvert montre une
+% voiture sans la propriété demandée.
 requête sympathique est:
-    la Coccinelle est sympathique.
+    il est certain que quel objet est sympathique.
 
-requête propriété est:
-    la Coccinelle possède la propriété quelle propriété.
+requête verte est:
+    il est certain que quel objet est verte.
+
+requête jamais jolie est:
+    il est certain qu’il n’est jamais vrai que quel objet est jolie.

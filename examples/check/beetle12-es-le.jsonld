@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 16,
+  "claims": 2,
+  "steps": 58,
   "answers": [
-    "struct('le:answer', 'bello')"
+    "struct('le:answer', 'bello', 'el Escarabajo')",
+    "struct('le:answer', 'caso abierto', 'el Escarabajo', [es_agradable11('el Escarabajo'), es_agradable21('el Escarabajo'), es_bello('el Escarabajo'), es_bonito('el Escarabajo'), es_bonito1('el Escarabajo'), es_bonito11('el Escarabajo'), es_bonito21('el Escarabajo'), es_verde('el Escarabajo'), never(es_agradable('el Escarabajo'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

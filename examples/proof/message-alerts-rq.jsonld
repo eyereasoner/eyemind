@@ -1,22 +1,27 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/alerts#",
+    "eymsg": "https://eyereasoner.github.io/eyemind/vocab/message#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))"
+      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :alert, :overheat)"
     },
     {
       "@type": "Claim",
-      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))"
+      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :sensor, :sensorA)"
     },
     {
       "@type": "Claim",
-      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+      "term": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :temperature, 29)"
     },
     {
       "@type": "Step",
-      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
+      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :alert, :overheat)",
       "by": "clause(36)",
       "bindings": [
         {
@@ -33,7 +38,7 @@
         },
         {
           "variable": "Sensor_2",
-          "value": "iri('https://example.org/alerts#sensorA')"
+          "value": ":sensorA"
         },
         {
           "variable": "Temperature_2",
@@ -41,13 +46,13 @@
         }
       ],
       "uses": [
-        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])",
+        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])",
         "sparql_subject(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])",
+      "fact": "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])",
       "by": "clause(35)",
       "bindings": [
         {
@@ -76,7 +81,7 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29]]"
+          "value": "[[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29]]"
         },
         {
           "variable": "Envelope_2",
@@ -92,7 +97,7 @@
         },
         {
           "variable": "Sensor_2",
-          "value": "iri('https://example.org/alerts#sensorA')"
+          "value": ":sensorA"
         },
         {
           "variable": "Temperature_2",
@@ -100,13 +105,13 @@
         }
       ],
       "uses": [
-        "findall_sorted([A, B, C, D, E], and(rdf(A, iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), B, 'default_graph'), rdf(B, iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(C, iri('https://example.org/alerts#sensor'), D), 'default_graph'), rdf(B, iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(C, iri('https://example.org/alerts#temperature'), E), 'default_graph'), srl_gt(E, 25, F), srl_true(F)), [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29]])",
-        "srl_member([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29]])"
+        "findall_sorted([A, B, C, D, E], and(rdf(A, eymsg:payload, B, 'default_graph'), rdf(B, eymsg:triple, triple(C, :sensor, D), 'default_graph'), rdf(B, eymsg:triple, triple(C, :temperature, E), 'default_graph'), srl_gt(E, 25, F), srl_true(F)), [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29]])",
+        "srl_member([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29]])"
       ]
     },
     {
       "@type": "Step",
-      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
+      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :sensor, :sensorA)",
       "by": "clause(37)",
       "bindings": [
         {
@@ -123,7 +128,7 @@
         },
         {
           "variable": "Sensor_2",
-          "value": "iri('https://example.org/alerts#sensorA')"
+          "value": ":sensorA"
         },
         {
           "variable": "Temperature_2",
@@ -131,13 +136,13 @@
         }
       ],
       "uses": [
-        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])",
+        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])",
         "sparql_subject(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#temperature'), 29)",
+      "fact": "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :temperature, 29)",
       "by": "clause(38)",
       "bindings": [
         {
@@ -154,7 +159,7 @@
         },
         {
           "variable": "Sensor_2",
-          "value": "iri('https://example.org/alerts#sensorA')"
+          "value": ":sensorA"
         },
         {
           "variable": "Temperature_2",
@@ -162,7 +167,7 @@
         }
       ],
       "uses": [
-        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])",
+        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])",
         "sparql_subject(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'))"
       ]
     },
@@ -170,39 +175,39 @@
       "@type": "Listing",
       "pattern": "sparql_triple(G, H, I)",
       "facts": [
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :alert, :overheat)",
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :sensor, :sensorA)",
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :temperature, 29)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "sparql_solution(G, H)",
       "facts": [
-        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])"
+        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "sparql_triple(A, B, C)",
       "answers": [
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#alert'), iri('https://example.org/alerts#overheat'))",
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#sensor'), iri('https://example.org/alerts#sensorA'))",
-        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('https://example.org/alerts#temperature'), 29)"
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :alert, :overheat)",
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :sensor, :sensorA)",
+        "sparql_triple(iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), :temperature, 29)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "sparql_solution([D, E, F, G, H], [])",
       "answers": [
-        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [])"
+        "sparql_solution([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [])"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(21, 25, I)",
       "answers": [
-        "srl_gt(21, 25, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(21, 25, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -296,29 +301,29 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('false', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _24, Z)",
+      "goal": "srl_num(literal('false', datatype(xsd:boolean)), _24, Z)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(29, 25, I)",
       "answers": [
-        "srl_gt(29, 25, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(29, 25, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -384,35 +389,35 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _37, M1)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _37, M1)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(22, 25, I)",
       "answers": [
-        "srl_gt(22, 25, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(22, 25, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -478,9 +483,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([Y1, Z1, A2, B2, C2], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29]])",
+      "goal": "srl_member([Y1, Z1, A2, B2, C2], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29]])",
       "answers": [
-        "srl_member([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), iri('https://example.org/alerts#sensorA'), 29]])"
+        "srl_member([iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29], [[iri('urn:eyemind:message-log:message-alerts-rq.nt#message2'), iri('urn:eyemind:message-log:message-alerts-rq.nt#message2/payload'), bnode('message-alerts-rq.nt#message2', 'reading'), :sensorA, 29]])"
       ]
     },
     {

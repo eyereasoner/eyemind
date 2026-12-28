@@ -14,14 +14,19 @@ Gentzen beschreef regels om uit een disjunctie en een bewijs voor elk afzonderli
 
 ## Wat we eyemind vertellen
 
-Groen leidt tot leuk of aardig. Blauw en aardig impliceren mooi, maar een auto kan die eigenschap niet hebben.
+Groen leidt tot leuk of aardig. Blauw en aardig impliceren mooi, maar een auto kan die eigenschap niet hebben. `of` in een conclusie zegt dat minstens één van beide geldt, en `het staat vast dat` vraagt wat in elk geval geldt.
 
 ## Wat eyemind besluit
 
 ```text
-de Kever is leuk.
-de Kever heeft de eigenschap groen.
-de Kever heeft de eigenschap leuk.
+% vraag leuk
+het staat vast dat de Kever leuk is.
+
+% vraag groen
+het staat vast dat de Kever groen is.
+
+% vraag nooit aardig
+het staat vast dat het nooit zo is dat de Kever aardig is.
 ```
 
 ## Wat het bewijs vaststelt

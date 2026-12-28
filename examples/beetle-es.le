@@ -1,27 +1,33 @@
-% El Escarabajo es un coche verde o azul. Cada uno de esos colores implica la belleza.
-% El veredicto checked confirma la conclusión para ambos colores.
+% Un coche es verde o azul, y cualquiera de los colores hace bello al Escarabajo.
+% Queda abierto un caso en que el Escarabajo no es verde.
 % Gerhard Gentzen (1935)
 
 el lenguaje objetivo es: prolog.
 
 las plantillas son:
     *un objeto* es un coche.
-    *un objeto* tiene la propiedad *una propiedad* o *una propiedad*.
-    *una propiedad* implica bello.
+    *un objeto* es verde.
+    *un objeto* es azul.
     *un objeto* es bello.
 
 la base de conocimiento incluye:
-    el Escarabajo es un coche.
-    verde implica bello.
-    azul implica bello.
+el Escarabajo es un coche.
 
-    un objeto X tiene la propiedad verde o azul
-        si X es un coche.
+% Se cumple una de las dos, y nadie dice cuál.
+un objeto X es verde o X es azul
+    si X es un coche.
 
-    un objeto X es bello
-        si X tiene la propiedad una propiedad Y o una propiedad Z
-        y Y implica bello
-        y Z implica bello.
+% Cada color es suficiente.
+un objeto X es bello
+    si X es verde.
 
+un objeto X es bello
+    si X es azul.
+
+% Lo que se cumple en todos los casos es seguro, y un caso abierto muestra un
+% coche sin la propiedad preguntada.
 consulta bello es:
-    el Escarabajo es bello.
+    es seguro que qué objeto es bello.
+
+consulta caso abierto es:
+    queda abierto si qué objeto es verde, como en qué caso.

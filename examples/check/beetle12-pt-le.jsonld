@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 16,
+  "claims": 2,
+  "steps": 58,
   "answers": [
-    "struct('le:answer', 'belo')"
+    "struct('le:answer', 'belo', 'o Carocha')",
+    "struct('le:answer', 'caso aberto', 'o Carocha', [never(struct('é_agradável', 'o Carocha')), struct('é_agradável11', 'o Carocha'), struct('é_agradável21', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_bonito', 'o Carocha'), struct('é_bonito1', 'o Carocha'), struct('é_bonito11', 'o Carocha'), struct('é_bonito21', 'o Carocha'), struct('é_verde', 'o Carocha')])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

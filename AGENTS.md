@@ -39,7 +39,9 @@ instead.
   - `program.js`: clause validation, indexing and stratification, and the
     guards and restraint order of restricted rules. `chains.js`: chain
     stratification for programs whose negations lie on a dependency cycle.
-    `cases.js`: `or` and `never` in conclusions, `certain` and `open_case`, translated to ordinary clauses (LS-SPEC Section 6.5), also for Logic Markdown.
+    `cases.js`: `or` and `never` in conclusions, `certain` and `open_case`, translated to ordinary clauses (LS-SPEC Section 6.5), also for Logic Markdown, and for Notation3 with
+    `log:or`, `log:never`, `log:certain` and `log:openCase`.
+    `le-cases.js`: the same for Logical English, whose rules about what a case decides become forward rules (LE-SPEC Section 7.1).
     `amounts.js`: the cases of Logic Markdown with unknown amounts (MD-SPEC Section 4.2), decided by a simplex method in ordinary rules that proofs replay.
     `templates.js`: potential derived clauses, scopes and generator links.
     `builtins.js`, `arith.js`, `xml.js`: primitives, arithmetic, and XML content validation and documents;
@@ -148,7 +150,8 @@ instead.
     `html.js` reads the JSON-LD
     and YAML-LD script elements of an HTML page (`.html`) as JSON-LD 1.1 embeds them.
     `n3.js`, `n3-parser.js`, `n3-builtins.js`,
-    `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.
+    `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program, as `N3-SPEC.md` describes.
+    The W3C Notation 3 Community Group's documents decide what is correct; its Section 10 lists each difference.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,
     envelope replay, and writing message logs;
     `node-messages.js`: Node's incremental file, stdin and HTTP(S) input.
@@ -188,8 +191,8 @@ instead.
   their description and halt code. An entry can list its
   source files in order; one that lists none is the Logic Script file
   `NAME.jsonld`, a JSON-LD document of type `Program`. The Beetle
-  examples state their choices with `or` and `never` in Logic Script and Logic Markdown, with
-  the same rules in both, as `test/cases.test.js` checks.
+  examples state their choices with `or` and `never` in Logic Script, Logic Markdown, Notation3 and Logical English, with
+  the same rules in each, as `test/cases.test.js` checks.
   RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
@@ -256,10 +259,11 @@ instead.
   table-driven cases come from `tools/le-conformance-cases.js`, which writes
   them at the end of each chapter's file, after the hand-written cases.
 - `md-conformance/`: Logic Markdown cases from MD-SPEC.md, also at `?suite=md`.
+- `n3-conformance/`: Notation3 cases from N3-SPEC.md, also at `?suite=n3`.
 - `dl-conformance/`: Datalog cases from DL-SPEC.md, also at `?suite=dl`.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `test/`: `run.js` runs every `*.test.js` module, all five conformance suites and
+- `test/`: `run.js` runs every `*.test.js` module, all six conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,

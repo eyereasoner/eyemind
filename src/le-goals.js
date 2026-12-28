@@ -48,6 +48,9 @@ export const varsOf = (term, out = new Set()) => {
   return out;
 };
 
+// Whether a goal holds a compound of this name, at any depth.
+export const mentions = (term, name) => term instanceof Struct && (term.name === name || term.args.some((arg) => mentions(arg, name)));
+
 export function substitute(term, map) {
   if (term instanceof Var) return map.get(term) ?? term;
   if (term instanceof Struct) return new Struct(term.name, term.args.map((arg) => substitute(arg, map)));

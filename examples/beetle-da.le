@@ -1,27 +1,33 @@
-% Boblen er en grøn eller blå bil. Begge farver indebærer skønhed.
-% Resultatet checked bekræfter konklusionen for begge farver.
+% En bil er grøn eller blå, og begge farver gør Boblen smuk.
+% Et tilfælde forbliver åbent, hvor Boblen ikke er grøn.
 % Gerhard Gentzen (1935)
 
 målsproget er: prolog.
 
 skabelonerne er:
     *en ting* er en bil.
-    *en ting* har egenskaben *en egenskab* eller *en egenskab*.
-    *en egenskab* implicerer smuk.
+    *en ting* er grøn.
+    *en ting* er blå.
     *en ting* er smuk.
 
 vidensbasen indeholder:
-    Boblen er en bil.
-    grøn implicerer smuk.
-    blå implicerer smuk.
+Boblen er en bil.
 
-    en ting X har egenskaben grøn eller blå
-        hvis X er en bil.
+% En af de to gælder, og ingen siger hvilken.
+en ting X er grøn eller X er blå
+    hvis X er en bil.
 
-    en ting X er smuk
-        hvis X har egenskaben en egenskab Y eller en egenskab Z
-        og Y implicerer smuk
-        og Z implicerer smuk.
+% Hver farve er nok.
+en ting X er smuk
+    hvis X er grøn.
 
+en ting X er smuk
+    hvis X er blå.
+
+% Det, der gælder i alle tilfælde, er sikkert, og et åbent tilfælde viser en
+% bil uden den egenskab, der spørges om.
 forespørgsel smuk er:
-    Boblen er smuk.
+    det er sikkert at hvilken ting er smuk.
+
+forespørgsel åbent tilfælde er:
+    det er åbent om hvilken ting er grøn, som i hvilket tilfælde.

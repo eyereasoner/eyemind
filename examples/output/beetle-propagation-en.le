@@ -1,0 +1,8 @@
+% query varnished
+it is certain that beetle is varnished.
+
+% query matte
+it is open whether beetle is matte, as in [beetle is blue, beetle is glossy, beetle is varnished, it is never the case that beetle is green, it is never the case that beetle is matte].
+
+% query glossy
+it is open whether beetle is glossy, as in [beetle is green, beetle is matte, beetle is varnished, it is never the case that beetle is blue, it is never the case that beetle is glossy].

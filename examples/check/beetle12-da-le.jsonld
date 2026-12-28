@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 16,
+  "claims": 2,
+  "steps": 58,
   "answers": [
-    "struct('le:answer', 'smuk')"
+    "struct('le:answer', 'smuk', 'Boblen')",
+    "struct('le:answer', 'åbent tilfælde', 'Boblen', [struct('er_grøn', 'Boblen'), er_nydelig('Boblen'), er_nydelig1('Boblen'), er_nydelig11('Boblen'), er_nydelig21('Boblen'), er_rar11('Boblen'), er_rar21('Boblen'), er_smuk('Boblen'), never(er_rar('Boblen'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

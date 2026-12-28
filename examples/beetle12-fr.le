@@ -1,51 +1,90 @@
-% Verte se divise en sympathique et jolie, avec quatre cas terminaux chacun. Bleue et les huit cas terminaux impliquent la beauté.
-% Le verdict checked confirme que chaque branche, y compris bleue, conduit à la conclusion.
+% Bleue mène directement à belle. Verte ouvre un arbre de choix, et ses huit
+% extrémités mènent à belle. La Coccinelle est donc belle dans tous les cas.
 % Gerhard Gentzen (1935)
 
 la langue cible est: prolog.
 
 les modèles sont:
     *un objet* est une voiture.
-    *un objet* possède la propriété *une propriété* ou *une propriété*.
-    *une propriété* implique *une propriété* ou *une propriété*.
-    *une propriété* implique belle.
-    *une propriété* garantit la beauté.
+    *un objet* est verte.
+    *un objet* est bleue.
+    *un objet* est sympathique.
+    *un objet* est sympathique1.
+    *un objet* est sympathique2.
+    *un objet* est jolie.
+    *un objet* est jolie1.
+    *un objet* est jolie2.
+    *un objet* est sympathique11.
+    *un objet* est sympathique12.
+    *un objet* est sympathique21.
+    *un objet* est sympathique22.
+    *un objet* est jolie11.
+    *un objet* est jolie12.
+    *un objet* est jolie21.
+    *un objet* est jolie22.
     *un objet* est belle.
 
 la base de connaissances comprend:
-    la Coccinelle est une voiture.
-    verte implique sympathique ou jolie.
-    jolie implique jolie1 ou jolie2.
-    jolie1 implique jolie11 ou jolie12.
-    jolie11 implique belle.
-    jolie12 implique belle.
-    jolie2 implique jolie21 ou jolie22.
-    jolie21 implique belle.
-    jolie22 implique belle.
-    sympathique implique sympathique1 ou sympathique2.
-    sympathique1 implique sympathique11 ou sympathique12.
-    sympathique11 implique belle.
-    sympathique12 implique belle.
-    sympathique2 implique sympathique21 ou sympathique22.
-    sympathique21 implique belle.
-    sympathique22 implique belle.
-    bleue implique belle.
+la Coccinelle est une voiture.
 
-    un objet X possède la propriété verte ou bleue
-        si X est une voiture.
+% L’une des deux est vraie, et personne ne dit laquelle.
+un objet X est verte ou X est bleue
+    si X est une voiture.
 
-    une propriété Y garantit la beauté
-        si Y implique belle.
+% Verte se divise en deux, chaque moitié se divise à nouveau, et ainsi de suite.
+un objet X est sympathique ou X est jolie
+    si X est verte.
 
-    une propriété Y garantit la beauté
-        si Y implique une propriété Z ou une propriété W
-        et Z garantit la beauté
-        et W garantit la beauté.
+un objet X est sympathique1 ou X est sympathique2
+    si X est sympathique.
 
-    un objet X est belle
-        si X possède la propriété une propriété Y ou une propriété Z
-        et Y garantit la beauté
-        et Z garantit la beauté.
+un objet X est sympathique11 ou X est sympathique12
+    si X est sympathique1.
 
+un objet X est sympathique21 ou X est sympathique22
+    si X est sympathique2.
+
+un objet X est jolie1 ou X est jolie2
+    si X est jolie.
+
+un objet X est jolie11 ou X est jolie12
+    si X est jolie1.
+
+un objet X est jolie21 ou X est jolie22
+    si X est jolie2.
+
+% Chaque extrémité de l’arbre est belle, et bleue aussi.
+un objet X est belle
+    si X est sympathique11.
+
+un objet X est belle
+    si X est sympathique12.
+
+un objet X est belle
+    si X est sympathique21.
+
+un objet X est belle
+    si X est sympathique22.
+
+un objet X est belle
+    si X est jolie11.
+
+un objet X est belle
+    si X est jolie12.
+
+un objet X est belle
+    si X est jolie21.
+
+un objet X est belle
+    si X est jolie22.
+
+un objet X est belle
+    si X est bleue.
+
+% Ce qui vaut dans tous les cas est certain, et un cas ouvert montre une
+% voiture sans la propriété demandée.
 requête belle est:
-    la Coccinelle est belle.
+    il est certain que quel objet est belle.
+
+requête cas ouvert est:
+    il reste à savoir si quel objet est sympathique, comme dans quel cas.

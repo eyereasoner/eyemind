@@ -1,49 +1,54 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "graph": "https://eyereasoner.github.io/eyemind/graph#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://example.org/sensor1'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))"
+      "term": "rdf(:sensor1, :reportedBy, :station7)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/sensor1'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))",
+      "fact": "rdf(:sensor1, :reportedBy, :station7)",
       "by": "clause(3)",
       "bindings": [
         {
           "variable": "Station",
-          "value": "iri('https://example.org/station7')"
+          "value": ":station7"
         },
         {
           "variable": "Data",
-          "value": "graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])"
+          "value": "graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])"
         },
         {
           "variable": "Sensor",
-          "value": "iri('https://example.org/sensor1')"
+          "value": ":sensor1"
         },
         {
           "variable": "Value",
-          "value": "literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('21.5', datatype(xsd:string))"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/sensorGraph'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))",
-        "rdf(iri('https://example.org/sensorGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))",
-        "n3_includes(graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))"
+        "rdf(:sensorGraph, :reportedBy, :station7)",
+        "rdf(:sensorGraph, graph:content, graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))",
+        "n3_includes(graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]), graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/sensorGraph'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))",
+      "fact": "rdf(:sensorGraph, :reportedBy, :station7)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/sensorGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))",
+      "fact": "rdf(:sensorGraph, graph:content, graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
@@ -52,69 +57,69 @@
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('https://example.org/sensor1'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))"
+        "rdf(:sensor1, :reportedBy, :station7)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('https://example.org/reportedBy'), B)",
+      "goal": "rdf(A, :reportedBy, B)",
       "answers": [
-        "rdf(iri('https://example.org/sensor1'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))",
-        "rdf(iri('https://example.org/sensorGraph'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))"
+        "rdf(:sensor1, :reportedBy, :station7)",
+        "rdf(:sensorGraph, :reportedBy, :station7)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sensorGraph'), iri('https://example.org/reportedBy'), C)",
+      "goal": "rdf(:sensorGraph, :reportedBy, C)",
       "answers": [
-        "rdf(iri('https://example.org/sensorGraph'), iri('https://example.org/reportedBy'), iri('https://example.org/station7'))"
+        "rdf(:sensorGraph, :reportedBy, :station7)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/sensorGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), D)",
+      "goal": "rdf(:sensorGraph, graph:content, D)",
       "answers": [
-        "rdf(iri('https://example.org/sensorGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))"
+        "rdf(:sensorGraph, graph:content, graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes(graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]), graph([rdf(E, iri('https://example.org/temperature'), F)]))",
+      "goal": "n3_includes(graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]), graph([rdf(E, :temperature, F)]))",
       "answers": [
-        "n3_includes(graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))"
+        "n3_includes(graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]), graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes_(graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]), graph([rdf(G, iri('https://example.org/temperature'), H)]))",
+      "goal": "n3_includes_(graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]), graph([rdf(G, :temperature, H)]))",
       "answers": [
-        "n3_includes_(graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]), graph([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))]))"
+        "n3_includes_(graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]), graph([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(I, iri('https://example.org/temperature'), J)], [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])",
+      "goal": "n3_all_members([rdf(I, :temperature, J)], [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])",
       "answers": [
-        "n3_all_members([rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))], [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])"
+        "n3_all_members([rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))], [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(K, iri('https://example.org/temperature'), L), [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])",
+      "goal": "n3_member(rdf(K, :temperature, L), [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])",
       "answers": [
-        "n3_member(rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string'))), [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])"
+        "n3_member(rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string))), [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(M, iri('https://example.org/temperature'), N), [])",
+      "goal": "n3_member(rdf(M, :temperature, N), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([], [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])",
+      "goal": "n3_all_members([], [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])",
       "answers": [
-        "n3_all_members([], [rdf(iri('https://example.org/sensor1'), iri('https://example.org/temperature'), literal('21.5', datatype('http://www.w3.org/2001/XMLSchema#string')))])"
+        "n3_all_members([], [rdf(:sensor1, :temperature, literal('21.5', datatype(xsd:string)))])"
       ]
     }
   ]

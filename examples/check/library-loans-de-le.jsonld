@@ -1,12 +1,15 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "lib": "https://example.org/library#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 2,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'Überfällig', iri('https://example.org/library#loan1'))",
+    "struct('le:answer', 'Überfällig', lib:loan1)",
     "struct('le:answer', 'Erinnerungen', 'Ann')"
   ],
   "halted": false,

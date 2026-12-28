@@ -442,7 +442,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
         [document, unreadable] = ['', error.message];
       }
     }
-    const report = (checked) => (format === 'cbor-ld' ? cborld(reportToLsJson(checked)) : format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked), null, 2)}\n`
+    const report = (checked) => (format === 'cbor-ld' ? cborld(reportToLsJson(checked, loaded.prefixes)) : format === 'ls-jsonld' ? `${JSON.stringify(reportToLsJson(checked, loaded.prefixes), null, 2)}\n`
       : format === 'md' ? optional.mdProofs.reportToMd(loaded, checked)
       : asJson ? `${JSON.stringify(publicReport(checked), null, 2)}\n` : checkReport(checked));
     const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
@@ -550,7 +550,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return result.haltCode;
     }
     // Answers to goals are eyemind terms unless an output format is asked.
-    const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof), null, 2)}\n`
+    const written = options.proof ? (format === 'cbor-ld' ? cborld(proofToLsJson(result.proof, loaded.prefixes)) : format === 'ls-jsonld' ? `${JSON.stringify(proofToLsJson(result.proof, loaded.prefixes), null, 2)}\n`
       : format === 'md' ? optional.mdProofs.proofToMd(loaded, result.proof) : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });

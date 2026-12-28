@@ -14,14 +14,19 @@ Gentzen describió cómo deducir una conclusión de una disyunción mediante una
 
 ## Qué le decimos a eyemind
 
-Verde implica agradable o bonito. Azul y bonito implican bello, propiedad que un coche no puede tener.
+Verde implica agradable o bonito. Azul y bonito implican bello, propiedad que un coche no puede tener. `o` en una conclusión dice que se cumple al menos una de las dos, y `es seguro que` pregunta qué se cumple en todos los casos.
 
 ## Qué concluye eyemind
 
 ```text
-el Escarabajo es agradable.
-el Escarabajo tiene la propiedad verde.
-el Escarabajo tiene la propiedad agradable.
+% consulta agradable
+es seguro que el Escarabajo es agradable.
+
+% consulta verde
+es seguro que el Escarabajo es verde.
+
+% consulta nunca bonito
+es seguro que nunca es el caso que el Escarabajo es bonito.
 ```
 
 ## Qué establece la prueba

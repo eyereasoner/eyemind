@@ -1,120 +1,125 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/socrates#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))"
+      "term": "inf(:Socrates, rdf:type, :Mortal)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))"
+      "term": "inf(:Socrates, rdf:type, :Human)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))"
+      "term": "inf(:Human, rdfs:subClassOf, :Mortal)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))",
+      "fact": "inf(:Socrates, rdf:type, :Mortal)",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/socrates#Socrates')"
+          "value": ":Socrates"
         },
         {
           "variable": "Class",
-          "value": "iri('http://example.org/socrates#Human')"
+          "value": ":Human"
         },
         {
           "variable": "Super",
-          "value": "iri('http://example.org/socrates#Mortal')"
+          "value": ":Mortal"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))",
-        "rdf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))"
+        "rdf(:Socrates, rdf:type, :Human)",
+        "rdf(:Human, rdfs:subClassOf, :Mortal)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))",
+      "fact": "rdf(:Socrates, rdf:type, :Human)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))",
+      "fact": "rdf(:Human, rdfs:subClassOf, :Mortal)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))",
+      "fact": "rdf(:Socrates, rdf:type, :Mortal)",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/socrates#Socrates')"
+          "value": ":Socrates"
         },
         {
           "variable": "Class",
-          "value": "iri('http://example.org/socrates#Human')"
+          "value": ":Human"
         },
         {
           "variable": "Super",
-          "value": "iri('http://example.org/socrates#Mortal')"
+          "value": ":Mortal"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))",
-        "rdf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))"
+        "rdf(:Socrates, rdf:type, :Human)",
+        "rdf(:Human, rdfs:subClassOf, :Mortal)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))"
+        "inf(:Socrates, rdf:type, :Mortal)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))"
+        "rdf(:Socrates, rdf:type, :Mortal)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))",
-        "inf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))",
-        "inf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))"
+        "inf(:Socrates, rdf:type, :Mortal)",
+        "inf(:Socrates, rdf:type, :Human)",
+        "inf(:Human, rdfs:subClassOf, :Mortal)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), E)",
+      "goal": "rdf(D, rdf:type, E)",
       "answers": [
-        "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'))",
-        "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Human'))"
+        "rdf(:Socrates, rdf:type, :Mortal)",
+        "rdf(:Socrates, rdf:type, :Human)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/socrates#Mortal'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), F)",
+      "goal": "rdf(:Mortal, rdfs:subClassOf, F)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), F)",
+      "goal": "rdf(:Human, rdfs:subClassOf, F)",
       "answers": [
-        "rdf(iri('http://example.org/socrates#Human'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://example.org/socrates#Mortal'))"
+        "rdf(:Human, rdfs:subClassOf, :Mortal)"
       ]
     }
   ]

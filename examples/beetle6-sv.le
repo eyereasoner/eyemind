@@ -1,51 +1,44 @@
-% Grön implicerar trevlig eller söt. Blå och söt implicerar vacker, en egenskap som en bil inte kan ha.
-% Utlåtandet checked bekräftar att blå utesluts först och sedan söt. Grön och trevlig återstår.
+% Här är en bil aldrig vacker. Det utesluter först blå och sedan söt,
+% så Bubblan måste vara grön och trevlig.
 % Gerhard Gentzen (1935)
 
 målspråket är: prolog.
 
 mallarna är:
     *ett föremål* är en bil.
-    *ett föremål* har egenskapen *en egenskap*.
-    *ett föremål* har egenskapen *en egenskap* eller *en egenskap*.
-    *en egenskap* implicerar *en egenskap*.
-    *en egenskap* implicerar *en egenskap* eller *en egenskap*.
-    *ett föremål* utesluter egenskapen *en egenskap*.
+    *ett föremål* är grön.
+    *ett föremål* är blå.
     *ett föremål* är trevlig.
+    *ett föremål* är söt.
+    *ett föremål* är vacker.
 
 kunskapsbasen innehåller:
-    Bubblan är en bil.
-    grön implicerar trevlig eller söt.
-    söt implicerar vacker.
-    blå implicerar vacker.
+Bubblan är en bil.
 
-    ett föremål X har egenskapen grön eller blå
-        om X är en bil.
+% En av de två gäller, och ingen säger vilken.
+ett föremål X är grön eller X är blå
+    om X är en bil.
 
-    ett föremål X utesluter egenskapen vacker
-        om X är en bil.
+ett föremål X är trevlig eller X är söt
+    om X är grön.
 
-    ett föremål X utesluter egenskapen en egenskap Y
-        om Y implicerar en egenskap Z
-        och X utesluter egenskapen Z.
+% Två egenskaper gör en bil vacker, och ingen bil är vacker.
+ett föremål X är vacker
+    om X är blå.
 
-    ett föremål X har egenskapen en egenskap Y
-        om X har egenskapen Y eller en egenskap Z
-        och X utesluter egenskapen Z.
+ett föremål X är vacker
+    om X är söt.
 
-    ett föremål X har egenskapen en egenskap Y
-        om X har egenskapen en egenskap Z eller Y
-        och X utesluter egenskapen Z.
+det är aldrig så att ett föremål X är vacker
+    om X är en bil.
 
-    ett föremål X har egenskapen en egenskap Y eller en egenskap Z
-        om X har egenskapen en egenskap W
-        och W implicerar Y eller Z.
-
-    ett föremål X är trevlig
-        om X har egenskapen trevlig.
-
+% Det som gäller i alla fall är säkert, och ett öppet fall visar en bil utan
+% den efterfrågade egenskapen.
 fråga trevlig är:
-    Bubblan är trevlig.
+    det är säkert att vilket föremål är trevlig.
 
-fråga egenskap är:
-    Bubblan har egenskapen vilken egenskap.
+fråga grön är:
+    det är säkert att vilket föremål är grön.
+
+fråga aldrig söt är:
+    det är säkert att det aldrig är så att vilket föremål är söt.

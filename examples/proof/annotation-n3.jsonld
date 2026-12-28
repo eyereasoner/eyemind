@@ -1,189 +1,194 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+      "term": "result(:alice, :name, literal('Alice', datatype(xsd:string)))"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))"
+      "term": "result(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))"
+      "term": "result(:claim1, :statedBy, :carol)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+      "term": "result(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
+      "fact": "result(:alice, :name, literal('Alice', datatype(xsd:string)))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('https://example.org/name')"
+          "value": ":name"
         },
         {
           "variable": "O",
-          "value": "literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('Alice', datatype(xsd:string))"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/claim1')"
+          "value": ":claim1"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         },
         {
           "variable": "Date",
-          "value": "literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+          "value": "literal('2025-01-15', datatype(xsd:date))"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "rdf(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "rdf(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "rdf(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "rdf(:claim1, :statedBy, :carol)",
+        "rdf(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
+      "fact": "result(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('https://example.org/name')"
+          "value": ":name"
         },
         {
           "variable": "O",
-          "value": "literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('Alice', datatype(xsd:string))"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/claim1')"
+          "value": ":claim1"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         },
         {
           "variable": "Date",
-          "value": "literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+          "value": "literal('2025-01-15', datatype(xsd:date))"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "rdf(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "rdf(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "rdf(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "rdf(:claim1, :statedBy, :carol)",
+        "rdf(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
+      "fact": "result(:claim1, :statedBy, :carol)",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('https://example.org/name')"
+          "value": ":name"
         },
         {
           "variable": "O",
-          "value": "literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('Alice', datatype(xsd:string))"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/claim1')"
+          "value": ":claim1"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         },
         {
           "variable": "Date",
-          "value": "literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+          "value": "literal('2025-01-15', datatype(xsd:date))"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "rdf(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "rdf(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "rdf(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "rdf(:claim1, :statedBy, :carol)",
+        "rdf(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))",
+      "fact": "result(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('https://example.org/name')"
+          "value": ":name"
         },
         {
           "variable": "O",
-          "value": "literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('Alice', datatype(xsd:string))"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/claim1')"
+          "value": ":claim1"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         },
         {
           "variable": "Date",
-          "value": "literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date'))"
+          "value": "literal('2025-01-15', datatype(xsd:date))"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "rdf(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "rdf(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "rdf(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "rdf(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "rdf(:claim1, :statedBy, :carol)",
+        "rdf(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(A, B, C)",
       "facts": [
-        "result(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "result(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "result(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "result(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "result(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "result(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "result(:claim1, :statedBy, :carol)",
+        "result(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "result(iri('https://example.org/claim1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/alice'), iri('https://example.org/name'), literal('Alice', datatype('http://www.w3.org/2001/XMLSchema#string'))))",
-        "result(iri('https://example.org/claim1'), iri('https://example.org/statedBy'), iri('https://example.org/carol'))",
-        "result(iri('https://example.org/claim1'), iri('https://example.org/recorded'), literal('2025-01-15', datatype('http://www.w3.org/2001/XMLSchema#date')))"
+        "result(:alice, :name, literal('Alice', datatype(xsd:string)))",
+        "result(:claim1, rdf:reifies, triple(:alice, :name, literal('Alice', datatype(xsd:string))))",
+        "result(:claim1, :statedBy, :carol)",
+        "result(:claim1, :recorded, literal('2025-01-15', datatype(xsd:date)))"
       ]
     }
   ]

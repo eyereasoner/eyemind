@@ -71,13 +71,13 @@ exponent `?Z5`.
 @prefix complex: <https://eyereasoner.github.io/eye/complex#> .
 @prefix : <http://example.org/#> .
 
-:test :is { ((-1 0) (0.5 0)) complex:exponentiation (6.123233995736766e-17 1.0). ((2.718281828459045 0) (0 3.141592653589793)) complex:exponentiation (-1.0 1.2246467991473532e-16). ((0 1) (0 1)) complex:exponentiation (0.20787957635076193 0.0). ((2.718281828459045 0) (-1.57079632679 0)) complex:exponentiation (0.20787957635177984 0.0). (2 0) complex:asin (1.5707963267948966 1.3169578969248166). (2 0) complex:acos (0.0 -1.3169578969248166) } .
+:test :is { ((-1 0) (0.5 0)) complex:exponentiation (0.00000000000000006123233995736766 1.0). ((2.718281828459045 0) (0 3.141592653589793)) complex:exponentiation (-1.0 0.00000000000000012246467991473532). ((0 1) (0 1)) complex:exponentiation (0.20787957635076193 0.0). ((2.718281828459045 0) (-1.57079632679 0)) complex:exponentiation (0.20787957635177984 0.0). (2 0) complex:asin (1.5707963267948966 1.3169578969248166). (2 0) complex:acos (0.0 -1.3169578969248166) } .
 ```
 
 The corresponding claim in the check report is
 
 ```js
-rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [0.5, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [6.123233995736766e-17, 1.0]), rdf([[2.718281828459045, 0], [0, 3.141592653589793]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [-1.0, 1.2246467991473532e-16]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635076193, 0.0]), rdf([[2.718281828459045, 0], [-1.57079632679, 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [0.20787957635177984, 0.0]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [1.5707963267948966, 1.3169578969248166]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [0.0, -1.3169578969248166])]))
+rdf(iri('http://example.org/#test'), iri('http://example.org/#is'), graph([rdf([[-1, 0], [literal('0.5', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [literal('0.00000000000000006123233995736766', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('1.0', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]), rdf([[literal('2.718281828459045', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 0], [0, literal('3.141592653589793', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [literal('-1.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.00000000000000012246467991473532', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]), rdf([[0, 1], [0, 1]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [literal('0.20787957635076193', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.0', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]), rdf([[literal('2.718281828459045', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 0], [literal('-1.57079632679', datatype('http://www.w3.org/2001/XMLSchema#decimal')), 0]], iri('https://eyereasoner.github.io/eye/complex#exponentiation'), [literal('0.20787957635177984', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('0.0', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#asin'), [literal('1.5707963267948966', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('1.3169578969248166', datatype('http://www.w3.org/2001/XMLSchema#decimal'))]), rdf([2, 0], iri('https://eyereasoner.github.io/eye/complex#acos'), [literal('0.0', datatype('http://www.w3.org/2001/XMLSchema#decimal')), literal('-1.3169578969248166', datatype('http://www.w3.org/2001/XMLSchema#decimal'))])]))
 ```
 
 The square root of -1 is i. Raising e to πi gives -1, which is Euler's identity.
@@ -87,9 +87,10 @@ sine of 2.
 
 ## What the proof establishes
 
-The verdict is **checked**. The checker calculates every step again in 64-bit
-floating point. The numbers are rounded, so the real part of the square root
-is 6 × 10⁻¹⁷ and not 0. The proof is about these calculated values.
+The verdict is **checked**. The checker calculates every step again. Sums,
+products and whole powers are exact decimals, but roots, sines and cosines are
+rounded to 64-bit floating point, so the real part of the square root is
+6 × 10⁻¹⁷ and not 0. The proof is about these calculated values.
 
 ## Try it
 

@@ -1,51 +1,90 @@
-% Zielony rozgałęzia się na sympatyczny i ładny, z czterema liśćmi dla każdej cechy. Niebieski i osiem liści implikują piękno.
-% Werdykt checked potwierdza wniosek dla każdej gałęzi, również niebieskiej.
+% Niebieski prowadzi od razu do pięknego. Zielony otwiera drzewo możliwości, a
+% wszystkie osiem końców prowadzi do pięknego. Garbus jest więc zawsze piękny.
 % Gerhard Gentzen (1935)
 
 językiem docelowym jest: prolog.
 
 szablony są:
     *pewien przedmiot* jest samochodem.
-    *pewien przedmiot* ma cechę *pewna cecha* lub *pewna cecha*.
-    *pewna cecha* implikuje *pewna cecha* lub *pewna cecha*.
-    *pewna cecha* implikuje piękny.
-    *pewna cecha* gwarantuje piękno.
+    *pewien przedmiot* jest zielony.
+    *pewien przedmiot* jest niebieski.
+    *pewien przedmiot* jest sympatyczny.
+    *pewien przedmiot* jest sympatyczny1.
+    *pewien przedmiot* jest sympatyczny2.
+    *pewien przedmiot* jest ładny.
+    *pewien przedmiot* jest ładny1.
+    *pewien przedmiot* jest ładny2.
+    *pewien przedmiot* jest sympatyczny11.
+    *pewien przedmiot* jest sympatyczny12.
+    *pewien przedmiot* jest sympatyczny21.
+    *pewien przedmiot* jest sympatyczny22.
+    *pewien przedmiot* jest ładny11.
+    *pewien przedmiot* jest ładny12.
+    *pewien przedmiot* jest ładny21.
+    *pewien przedmiot* jest ładny22.
     *pewien przedmiot* jest piękny.
 
 baza wiedzy zawiera:
-    Garbus jest samochodem.
-    zielony implikuje sympatyczny lub ładny.
-    ładny implikuje ładny1 lub ładny2.
-    ładny1 implikuje ładny11 lub ładny12.
-    ładny11 implikuje piękny.
-    ładny12 implikuje piękny.
-    ładny2 implikuje ładny21 lub ładny22.
-    ładny21 implikuje piękny.
-    ładny22 implikuje piękny.
-    sympatyczny implikuje sympatyczny1 lub sympatyczny2.
-    sympatyczny1 implikuje sympatyczny11 lub sympatyczny12.
-    sympatyczny11 implikuje piękny.
-    sympatyczny12 implikuje piękny.
-    sympatyczny2 implikuje sympatyczny21 lub sympatyczny22.
-    sympatyczny21 implikuje piękny.
-    sympatyczny22 implikuje piękny.
-    niebieski implikuje piękny.
+Garbus jest samochodem.
 
-    pewien przedmiot X ma cechę zielony lub niebieski
-        jeżeli X jest samochodem.
+% Zachodzi jedno z dwojga i nikt nie mówi które.
+pewien przedmiot X jest zielony lub X jest niebieski
+    jeżeli X jest samochodem.
 
-    pewna cecha Y gwarantuje piękno
-        jeżeli Y implikuje piękny.
+% Zielony dzieli się na dwa, każda połowa dzieli się znowu i tak dalej.
+pewien przedmiot X jest sympatyczny lub X jest ładny
+    jeżeli X jest zielony.
 
-    pewna cecha Y gwarantuje piękno
-        jeżeli Y implikuje pewna cecha Z lub pewna cecha W
-        i Z gwarantuje piękno
-        i W gwarantuje piękno.
+pewien przedmiot X jest sympatyczny1 lub X jest sympatyczny2
+    jeżeli X jest sympatyczny.
 
-    pewien przedmiot X jest piękny
-        jeżeli X ma cechę pewna cecha Y lub pewna cecha Z
-        i Y gwarantuje piękno
-        i Z gwarantuje piękno.
+pewien przedmiot X jest sympatyczny11 lub X jest sympatyczny12
+    jeżeli X jest sympatyczny1.
 
+pewien przedmiot X jest sympatyczny21 lub X jest sympatyczny22
+    jeżeli X jest sympatyczny2.
+
+pewien przedmiot X jest ładny1 lub X jest ładny2
+    jeżeli X jest ładny.
+
+pewien przedmiot X jest ładny11 lub X jest ładny12
+    jeżeli X jest ładny1.
+
+pewien przedmiot X jest ładny21 lub X jest ładny22
+    jeżeli X jest ładny2.
+
+% Każdy koniec drzewa jest piękny, a niebieski też.
+pewien przedmiot X jest piękny
+    jeżeli X jest sympatyczny11.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest sympatyczny12.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest sympatyczny21.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest sympatyczny22.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest ładny11.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest ładny12.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest ładny21.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest ładny22.
+
+pewien przedmiot X jest piękny
+    jeżeli X jest niebieski.
+
+% To, co zachodzi w każdym przypadku, jest pewne, a otwarty przypadek pokazuje
+% samochód bez cechy, o którą pytamy.
 zapytanie piękny jest:
-    Garbus jest piękny.
+    jest pewne że który przedmiot jest piękny.
+
+zapytanie otwarty przypadek jest:
+    pozostaje otwarte czy który przedmiot jest sympatyczny, jak w którym przypadku.

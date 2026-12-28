@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 16,
+  "claims": 2,
+  "steps": 58,
   "answers": [
-    "struct('le:answer', 'mooi')"
+    "struct('le:answer', 'mooi', 'de Kever')",
+    "struct('le:answer', 'open geval', 'de Kever', [is_aardig('de Kever'), is_aardig1('de Kever'), is_aardig11('de Kever'), is_aardig21('de Kever'), is_groen('de Kever'), is_leuk11('de Kever'), is_leuk21('de Kever'), is_mooi('de Kever'), never(is_leuk('de Kever'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

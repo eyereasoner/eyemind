@@ -1,28 +1,35 @@
-% The beetle is a car. Every car is green or blue, and either colour would
-% make the beetle beautiful. The query concludes that the beetle is beautiful.
-% Shows proof by cases with a disjunctive conclusion and two entailments.
+% A car is green or blue, and proof by cases shows that the beetle is
+% beautiful.
 % See https://en.wikipedia.org/wiki/Disjunction_elimination
 
+the target language is: prolog.
+
 the templates are:
-    *a thing* is a car,
-    *a thing* has property *a first property* or *a second property*,
-    *a property* entails beauty,
-    *a thing* is beautiful.
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is beautiful.
 
 the knowledge base beetle includes:
-beetle is a car.
+% Green would make the beetle beautiful. So would blue. Can we prove beauty
+% and leave the colour open?
+beetle is a vehicle.
 
-a car has property green or blue
-    if the car is a car.
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
 
-green entails beauty.
-blue entails beauty.
+% Each colour is enough.
+a car is beautiful
+    if the car is green.
 
-% The conclusion follows when both alternatives entail beauty.
-a thing is beautiful
-    if the thing has property a first property or a second property
-    and the first property entails beauty
-    and the second property entails beauty.
+a car is beautiful
+    if the car is blue.
 
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
 query beautiful is:
-    beetle is beautiful.
+    it is certain that which car is beautiful.
+
+query green is:
+    it is open whether which car is green, as in which case.

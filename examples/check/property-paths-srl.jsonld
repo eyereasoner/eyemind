@@ -1,16 +1,19 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/property-paths#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 5,
   "steps": 8,
   "answers": [
-    "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#grandparentOf'), iri('http://example.org/property-paths#carol'))",
-    "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#alice'))",
-    "inf(iri('http://example.org/property-paths#carol'), iri('http://example.org/property-paths#hasParent'), iri('http://example.org/property-paths#bob'))",
-    "inf(iri('http://example.org/property-paths#alice'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#bob'))",
-    "inf(iri('http://example.org/property-paths#bob'), iri('http://example.org/property-paths#parentOf'), iri('http://example.org/property-paths#carol'))"
+    "inf(:alice, :grandparentOf, :carol)",
+    "inf(:bob, :hasParent, :alice)",
+    "inf(:carol, :hasParent, :bob)",
+    "inf(:alice, :parentOf, :bob)",
+    "inf(:bob, :parentOf, :carol)"
   ],
   "halted": false,
   "failures": []

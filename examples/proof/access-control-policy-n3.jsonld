@@ -1,127 +1,130 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/access#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#accepts'), iri('http://example.org/access#request1'))"
+      "term": "result(:PolicyX, :accepts, :request1)"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#accepts'), iri('http://example.org/access#request1'))",
+      "fact": "result(:PolicyX, :accepts, :request1)",
       "by": "clause(13)",
       "bindings": [
         {
           "variable": "Request",
-          "value": "iri('http://example.org/access#request1')"
+          "value": ":request1"
         },
         {
           "variable": "Policy",
-          "value": "iri('http://example.org/access#PolicyX')"
+          "value": ":PolicyX"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#policy'), iri('http://example.org/access#PolicyX'))",
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#allOfTest'))",
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#anyOfTest'))",
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#noneOfTest'))"
+        "rdf(:request1, :policy, :PolicyX)",
+        "rdf(:PolicyX, :passes, :allOfTest)",
+        "rdf(:PolicyX, :passes, :anyOfTest)",
+        "rdf(:PolicyX, :passes, :noneOfTest)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(A, B, C)",
       "facts": [
-        "result(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#accepts'), iri('http://example.org/access#request1'))"
+        "result(:PolicyX, :accepts, :request1)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#accepts'), iri('http://example.org/access#request1'))"
+        "result(:PolicyX, :accepts, :request1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/access#policy'), E)",
+      "goal": "rdf(D, :policy, E)",
       "answers": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#policy'), iri('http://example.org/access#PolicyX'))"
+        "rdf(:request1, :policy, :PolicyX)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#allOfTest'))",
+      "goal": "rdf(:PolicyX, :passes, :allOfTest)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#allOfTest'))"
+        "rdf(:PolicyX, :passes, :allOfTest)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://example.org/access#policy'), iri('http://example.org/access#PolicyX'))",
+      "goal": "rdf(F, :policy, :PolicyX)",
       "answers": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#policy'), iri('http://example.org/access#PolicyX'))"
+        "rdf(:request1, :policy, :PolicyX)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#allOf'), _6)",
+      "goal": "rdf(:PolicyX, :allOf, _6)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#allOf'), iri('http://example.org/access#A'))",
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#allOf'), iri('http://example.org/access#B'))"
+        "rdf(:PolicyX, :allOf, :A)",
+        "rdf(:PolicyX, :allOf, :B)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#A'))",
+      "goal": "rdf(:request1, :has, :A)",
       "answers": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#A'))"
+        "rdf(:request1, :has, :A)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#B'))",
+      "goal": "rdf(:request1, :has, :B)",
       "answers": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#B'))"
+        "rdf(:request1, :has, :B)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#anyOfTest'))",
+      "goal": "rdf(:PolicyX, :passes, :anyOfTest)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#anyOfTest'))"
+        "rdf(:PolicyX, :passes, :anyOfTest)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#anyOf'), H)",
+      "goal": "rdf(:PolicyX, :anyOf, H)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#anyOf'), iri('http://example.org/access#C'))"
+        "rdf(:PolicyX, :anyOf, :C)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#C'))",
+      "goal": "rdf(:request1, :has, :C)",
       "answers": [
-        "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#C'))"
+        "rdf(:request1, :has, :C)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#noneOfTest'))",
+      "goal": "rdf(:PolicyX, :passes, :noneOfTest)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#passes'), iri('http://example.org/access#noneOfTest'))"
+        "rdf(:PolicyX, :passes, :noneOfTest)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#noneOf'), _8)",
+      "goal": "rdf(:PolicyX, :noneOf, _8)",
       "answers": [
-        "rdf(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#noneOf'), iri('http://example.org/access#D'))"
+        "rdf(:PolicyX, :noneOf, :D)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/access#request1'), iri('http://example.org/access#has'), iri('http://example.org/access#D'))",
+      "goal": "rdf(:request1, :has, :D)",
       "answers": []
     }
   ]

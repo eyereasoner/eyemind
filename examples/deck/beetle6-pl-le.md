@@ -14,14 +14,19 @@ Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowi
 
 ## Co mówimy eyemind
 
-Cecha zielony oznacza sympatyczny lub ładny. Niebieski i ładny implikują piękny, a samochód nie może mieć tej cechy.
+Cecha zielony oznacza sympatyczny lub ładny. Niebieski i ładny implikują piękny, a samochód nie może mieć tej cechy. `lub` we wniosku mówi, że zachodzi co najmniej jedno z dwojga, a `jest pewne że` pyta, co zachodzi w każdym przypadku.
 
 ## Co wnioskuje eyemind
 
 ```text
-Garbus jest sympatyczny.
-Garbus ma cechę zielony.
-Garbus ma cechę sympatyczny.
+% zapytanie sympatyczny
+jest pewne że Garbus jest sympatyczny.
+
+% zapytanie zielony
+jest pewne że Garbus jest zielony.
+
+% zapytanie nigdy ładny
+jest pewne że nigdy nie jest prawdą że Garbus jest ładny.
 ```
 
 ## Co ustala dowód

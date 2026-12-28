@@ -2,7 +2,7 @@
 
 *A car is green or blue, and proof by cases shows that the beetle is beautiful.*
 
-[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
+[beetle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
 ## The question
 

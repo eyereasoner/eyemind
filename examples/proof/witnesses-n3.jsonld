@@ -1,31 +1,34 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/delivery#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
+      "term": "rdf(:order1, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))"
+      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), :status, :ready)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
+      "term": "rdf(:order2, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))"
+      "term": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), :status, :ready)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
+      "fact": "rdf(:order1, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
       "by": "clause(3)",
       "bindings": [
         {
           "variable": "Order",
-          "value": "iri('https://example.org/delivery#order1')"
+          "value": ":order1"
         },
         {
           "variable": "Delivery",
@@ -33,25 +36,25 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order1')], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
+        "rdf(:order1, :status, :paid)",
+        "n3_log_skolem([:delivery, :order1], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
+      "fact": "rdf(:order1, :status, :paid)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))",
+      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), :status, :ready)",
       "by": "clause(3)",
       "bindings": [
         {
           "variable": "Order",
-          "value": "iri('https://example.org/delivery#order1')"
+          "value": ":order1"
         },
         {
           "variable": "Delivery",
@@ -59,18 +62,18 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order1')], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
+        "rdf(:order1, :status, :paid)",
+        "n3_log_skolem([:delivery, :order1], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))",
+      "fact": "rdf(:order2, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))",
       "by": "clause(3)",
       "bindings": [
         {
           "variable": "Order",
-          "value": "iri('https://example.org/delivery#order2')"
+          "value": ":order2"
         },
         {
           "variable": "Delivery",
@@ -78,25 +81,25 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order2')], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
+        "rdf(:order2, :status, :paid)",
+        "n3_log_skolem([:delivery, :order2], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
+      "fact": "rdf(:order2, :status, :paid)",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))",
+      "fact": "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), :status, :ready)",
       "by": "clause(3)",
       "bindings": [
         {
           "variable": "Order",
-          "value": "iri('https://example.org/delivery#order2')"
+          "value": ":order2"
         },
         {
           "variable": "Delivery",
@@ -104,56 +107,56 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order2')], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
+        "rdf(:order2, :status, :paid)",
+        "n3_log_skolem([:delivery, :order2], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))",
-        "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))"
+        "rdf(:order1, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), :status, :ready)",
+        "rdf(:order2, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), :status, :ready)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('https://example.org/delivery#delivery'), B)",
+      "goal": "rdf(A, :delivery, B)",
       "answers": [
-        "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
-        "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#delivery'), iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
+        "rdf(:order1, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))",
+        "rdf(:order2, :delivery, iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
+      "goal": "rdf(C, :status, :paid)",
       "answers": [
-        "rdf(iri('https://example.org/delivery#order1'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))",
-        "rdf(iri('https://example.org/delivery#order2'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#paid'))"
+        "rdf(:order1, :status, :paid)",
+        "rdf(:order2, :status, :paid)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order1')], D)",
+      "goal": "n3_log_skolem([:delivery, :order1], D)",
       "answers": [
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order1')], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
+        "n3_log_skolem([:delivery, :order1], iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order2')], D)",
+      "goal": "n3_log_skolem([:delivery, :order2], D)",
       "answers": [
-        "n3_log_skolem([iri('https://example.org/delivery#delivery'), iri('https://example.org/delivery#order2')], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
+        "n3_log_skolem([:delivery, :order2], iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))",
+      "goal": "rdf(E, :status, :ready)",
       "answers": [
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))",
-        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), iri('https://example.org/delivery#status'), iri('https://example.org/delivery#ready'))"
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/3213a0e029482d0ca0c2d0d6677d39ca7acaacb155b42de122a869757d2ef2a6'), :status, :ready)",
+        "rdf(iri('https://eyereasoner.github.io/.well-known/genid/5db2153099ad05a8d82608bdfa7738f98bd3a827616c8bec408caff1259c0c71'), :status, :ready)"
       ]
     }
   ]

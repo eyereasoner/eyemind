@@ -14,12 +14,16 @@ Gentzen beschreef regels om uit een disjunctie en een bewijs voor elk afzonderli
 
 ## Wat we eyemind vertellen
 
-Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindtakken leiden tot mooi.
+Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindtakken leiden tot mooi. `of` in een conclusie zegt dat minstens één van beide geldt, en `het staat vast dat` vraagt wat in elk geval geldt.
 
 ## Wat eyemind besluit
 
 ```text
-de Kever is mooi.
+% vraag mooi
+het staat vast dat de Kever mooi is.
+
+% vraag open geval
+het is open of de Kever leuk is, zoals in [de Kever is aardig, de Kever is aardig1, de Kever is aardig11, de Kever is aardig21, de Kever is groen, de Kever is leuk11, de Kever is leuk21, de Kever is mooi, het is nooit zo dat de Kever leuk is].
 ```
 
 ## Wat het bewijs vaststelt

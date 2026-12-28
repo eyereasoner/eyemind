@@ -1,0 +1,8 @@
+% query inspection
+it is certain that beetle needs an inspection.
+it is certain that van needs an inspection.
+it is certain that truck needs an inspection.
+
+% query coating
+it is open whether beetle needs a coating test, as in [beetle is green, beetle is matte, beetle needs a paint test, beetle needs an inspection, it is never the case that beetle is blue, it is never the case that beetle needs a coating test].
+it is open whether van needs a coating test, as in [van is green, van is matte, van needs a paint test, van needs an inspection, it is never the case that van is blue, it is never the case that van is glossy, it is never the case that van needs a coating test].

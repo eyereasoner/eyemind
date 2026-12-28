@@ -2,7 +2,7 @@
 
 *A loop passes on a guarantee while an unrelated loop establishes no property.*
 
-[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
+[beetle-cycle-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-cycle-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-cycle-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-cycle-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-cycle-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-cycle-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-cycle)
 
 ## The question
 

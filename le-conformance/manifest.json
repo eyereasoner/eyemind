@@ -27,7 +27,7 @@
   {
     "file": "07-negation.js",
     "spec": "LE-SPEC.7",
-    "topic": "Negation"
+    "topic": "Negation and reasoning by cases"
   },
   {
     "file": "08-embedded-prolog.js",

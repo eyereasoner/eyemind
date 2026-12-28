@@ -1,27 +1,33 @@
-% Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.
-% Werdykt checked potwierdza wniosek w obu przypadkach kolorystycznych.
+% Samochód jest zielony lub niebieski, a każdy z tych kolorów czyni Garbusa pięknym.
+% Pozostaje otwarty przypadek, w którym Garbus nie jest zielony.
 % Gerhard Gentzen (1935)
 
 językiem docelowym jest: prolog.
 
 szablony są:
     *pewien przedmiot* jest samochodem.
-    *pewien przedmiot* ma cechę *pewna cecha* lub *pewna cecha*.
-    *pewna cecha* implikuje piękny.
+    *pewien przedmiot* jest zielony.
+    *pewien przedmiot* jest niebieski.
     *pewien przedmiot* jest piękny.
 
 baza wiedzy zawiera:
-    Garbus jest samochodem.
-    zielony implikuje piękny.
-    niebieski implikuje piękny.
+Garbus jest samochodem.
 
-    pewien przedmiot X ma cechę zielony lub niebieski
-        jeżeli X jest samochodem.
+% Zachodzi jedno z dwojga i nikt nie mówi które.
+pewien przedmiot X jest zielony lub X jest niebieski
+    jeżeli X jest samochodem.
 
-    pewien przedmiot X jest piękny
-        jeżeli X ma cechę pewna cecha Y lub pewna cecha Z
-        i Y implikuje piękny
-        i Z implikuje piękny.
+% Każdy kolor wystarcza.
+pewien przedmiot X jest piękny
+    jeżeli X jest zielony.
 
+pewien przedmiot X jest piękny
+    jeżeli X jest niebieski.
+
+% To, co zachodzi w każdym przypadku, jest pewne, a otwarty przypadek pokazuje
+% samochód bez cechy, o którą pytamy.
 zapytanie piękny jest:
-    Garbus jest piękny.
+    jest pewne że który przedmiot jest piękny.
+
+zapytanie otwarty przypadek jest:
+    pozostaje otwarte czy który przedmiot jest zielony, jak w którym przypadku.

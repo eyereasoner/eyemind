@@ -1,51 +1,44 @@
-% O verde implica agradável ou bonito. Azul e bonito implicam belo, propriedade que um automóvel não pode ter.
-% O veredicto checked confirma que se exclui primeiro azul e depois bonito. Restam verde e agradável.
+% Aqui um automóvel nunca é belo. Isso exclui primeiro azul e depois bonito,
+% por isso o Carocha tem de ser verde e agradável.
 % Gerhard Gentzen (1935)
 
 a linguagem alvo é: prolog.
 
 os modelos são:
     *um objeto* é um automóvel.
-    *um objeto* tem a propriedade *uma propriedade*.
-    *um objeto* tem a propriedade *uma propriedade* ou *uma propriedade*.
-    *uma propriedade* implica *uma propriedade*.
-    *uma propriedade* implica *uma propriedade* ou *uma propriedade*.
-    *um objeto* exclui a propriedade *uma propriedade*.
+    *um objeto* é verde.
+    *um objeto* é azul.
     *um objeto* é agradável.
+    *um objeto* é bonito.
+    *um objeto* é belo.
 
 a base de conhecimento inclui:
-    o Carocha é um automóvel.
-    verde implica agradável ou bonito.
-    bonito implica belo.
-    azul implica belo.
+o Carocha é um automóvel.
 
-    um objeto X tem a propriedade verde ou azul
-        se X é um automóvel.
+% Uma das duas vale, e ninguém diz qual.
+um objeto X é verde ou X é azul
+    se X é um automóvel.
 
-    um objeto X exclui a propriedade belo
-        se X é um automóvel.
+um objeto X é agradável ou X é bonito
+    se X é verde.
 
-    um objeto X exclui a propriedade uma propriedade Y
-        se Y implica uma propriedade Z
-        e X exclui a propriedade Z.
+% Duas propriedades tornam um automóvel belo, e nenhum automóvel é belo.
+um objeto X é belo
+    se X é azul.
 
-    um objeto X tem a propriedade uma propriedade Y
-        se X tem a propriedade Y ou uma propriedade Z
-        e X exclui a propriedade Z.
+um objeto X é belo
+    se X é bonito.
 
-    um objeto X tem a propriedade uma propriedade Y
-        se X tem a propriedade uma propriedade Z ou Y
-        e X exclui a propriedade Z.
+nunca é o caso que um objeto X é belo
+    se X é um automóvel.
 
-    um objeto X tem a propriedade uma propriedade Y ou uma propriedade Z
-        se X tem a propriedade uma propriedade W
-        e W implica Y ou Z.
-
-    um objeto X é agradável
-        se X tem a propriedade agradável.
-
+% O que vale em todos os casos é certo, e um caso aberto mostra um automóvel
+% sem a propriedade perguntada.
 consulta agradável é:
-    o Carocha é agradável.
+    é certo que qual objeto é agradável.
 
-consulta propriedade é:
-    o Carocha tem a propriedade qual propriedade.
+consulta verde é:
+    é certo que qual objeto é verde.
+
+consulta nunca bonito é:
+    é certo que nunca é o caso que qual objeto é bonito.

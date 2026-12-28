@@ -2,7 +2,7 @@
 
 *Both colours guarantee beauty and visibility through different chains of properties.*
 
-[beetle-general-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
+[beetle-general-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-general-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-general-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-general-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-general-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-general-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-general)
 
 ## The question
 

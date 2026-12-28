@@ -1,27 +1,31 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/invoice#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245)"
+      "term": "rdf(:inv1, :total, 245)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25)"
+      "term": "rdf(:inv2, :total, 25)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))"
+      "term": "rdf(:inv1, rdf:type, :LargeInvoice)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245)",
+      "fact": "rdf(:inv1, :total, 245)",
       "by": "clause(11)",
       "bindings": [
         {
           "variable": "Inv",
-          "value": "iri('http://example.org/invoice#inv1')"
+          "value": ":inv1"
         },
         {
           "variable": "Any",
@@ -45,26 +49,26 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#1'))",
-        "findall_sorted(A, and(rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), B), rdf(B, iri('http://example.org/invoice#amount'), A)), [45, 80, 120])",
+        "rdf(:inv1, :line, bnode('n3', '#1'))",
+        "findall_sorted(A, and(rdf(:inv1, :line, B), rdf(B, :amount, A)), [45, 80, 120])",
         "n3_math_sum([45, 80, 120], 245)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#1'))",
+      "fact": "rdf(:inv1, :line, bnode('n3', '#1'))",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25)",
+      "fact": "rdf(:inv2, :total, 25)",
       "by": "clause(11)",
       "bindings": [
         {
           "variable": "Inv",
-          "value": "iri('http://example.org/invoice#inv2')"
+          "value": ":inv2"
         },
         {
           "variable": "Any",
@@ -88,26 +92,26 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#4'))",
-        "findall_sorted(A, and(rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), B), rdf(B, iri('http://example.org/invoice#amount'), A)), [10, 15])",
+        "rdf(:inv2, :line, bnode('n3', '#4'))",
+        "findall_sorted(A, and(rdf(:inv2, :line, B), rdf(B, :amount, A)), [10, 15])",
         "n3_math_sum([10, 15], 25)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#4'))",
+      "fact": "rdf(:inv2, :line, bnode('n3', '#4'))",
       "by": "clause(8)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))",
+      "fact": "rdf(:inv1, rdf:type, :LargeInvoice)",
       "by": "clause(12)",
       "bindings": [
         {
           "variable": "Inv",
-          "value": "iri('http://example.org/invoice#inv1')"
+          "value": ":inv1"
         },
         {
           "variable": "T",
@@ -115,7 +119,7 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245)",
+        "rdf(:inv1, :total, 245)",
         "n3_math_greaterThan(245, 200)"
       ]
     },
@@ -123,58 +127,58 @@
       "@type": "Listing",
       "pattern": "rdf(C, D, E)",
       "facts": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245)",
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25)",
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))"
+        "rdf(:inv1, :total, 245)",
+        "rdf(:inv2, :total, 25)",
+        "rdf(:inv1, rdf:type, :LargeInvoice)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('http://example.org/invoice#total'), B)",
+      "goal": "rdf(A, :total, B)",
       "answers": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#total'), 245)",
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#total'), 25)"
+        "rdf(:inv1, :total, 245)",
+        "rdf(:inv2, :total, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('http://example.org/invoice#line'), D)",
+      "goal": "rdf(C, :line, D)",
       "answers": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#1'))",
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#2'))",
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#3'))",
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#4'))",
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#5'))"
+        "rdf(:inv1, :line, bnode('n3', '#1'))",
+        "rdf(:inv1, :line, bnode('n3', '#2'))",
+        "rdf(:inv1, :line, bnode('n3', '#3'))",
+        "rdf(:inv2, :line, bnode('n3', '#4'))",
+        "rdf(:inv2, :line, bnode('n3', '#5'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), E)",
+      "goal": "rdf(:inv1, :line, E)",
       "answers": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#1'))",
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#2'))",
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://example.org/invoice#line'), bnode('n3', '#3'))"
+        "rdf(:inv1, :line, bnode('n3', '#1'))",
+        "rdf(:inv1, :line, bnode('n3', '#2'))",
+        "rdf(:inv1, :line, bnode('n3', '#3'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('n3', '#1'), iri('http://example.org/invoice#amount'), F)",
+      "goal": "rdf(bnode('n3', '#1'), :amount, F)",
       "answers": [
-        "rdf(bnode('n3', '#1'), iri('http://example.org/invoice#amount'), 120)"
+        "rdf(bnode('n3', '#1'), :amount, 120)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('n3', '#2'), iri('http://example.org/invoice#amount'), F)",
+      "goal": "rdf(bnode('n3', '#2'), :amount, F)",
       "answers": [
-        "rdf(bnode('n3', '#2'), iri('http://example.org/invoice#amount'), 80)"
+        "rdf(bnode('n3', '#2'), :amount, 80)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('n3', '#3'), iri('http://example.org/invoice#amount'), F)",
+      "goal": "rdf(bnode('n3', '#3'), :amount, F)",
       "answers": [
-        "rdf(bnode('n3', '#3'), iri('http://example.org/invoice#amount'), 45)"
+        "rdf(bnode('n3', '#3'), :amount, 45)"
       ]
     },
     {
@@ -242,9 +246,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([45, 80, 120], [45, 80, 120], P)",
+      "goal": "n3_sum_kind([45, 80, 120], P)",
       "answers": [
-        "n3_sum_kind([45, 80, 120], [45, 80, 120], 'integer')"
+        "n3_sum_kind([45, 80, 120], 'integer')"
       ]
     },
     {
@@ -305,31 +309,45 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(245, U)",
+      "goal": "n3_num_result([45, 80, 120], 245, U)",
       "answers": [
-        "n3_result(245, 245)"
+        "n3_num_result([45, 80, 120], 245, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), E)",
+      "goal": "n3_num_type([45, 80, 120], 245, V)",
       "answers": [
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#4'))",
-        "rdf(iri('http://example.org/invoice#inv2'), iri('http://example.org/invoice#line'), bnode('n3', '#5'))"
+        "n3_num_type([45, 80, 120], 245, 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('n3', '#4'), iri('http://example.org/invoice#amount'), F)",
+      "goal": "n3_num_term('integer', 245, W)",
       "answers": [
-        "rdf(bnode('n3', '#4'), iri('http://example.org/invoice#amount'), 10)"
+        "n3_num_term('integer', 245, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(bnode('n3', '#5'), iri('http://example.org/invoice#amount'), F)",
+      "goal": "rdf(:inv2, :line, E)",
       "answers": [
-        "rdf(bnode('n3', '#5'), iri('http://example.org/invoice#amount'), 15)"
+        "rdf(:inv2, :line, bnode('n3', '#4'))",
+        "rdf(:inv2, :line, bnode('n3', '#5'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('n3', '#4'), :amount, F)",
+      "answers": [
+        "rdf(bnode('n3', '#4'), :amount, 10)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(bnode('n3', '#5'), :amount, F)",
+      "answers": [
+        "rdf(bnode('n3', '#5'), :amount, 15)"
       ]
     },
     {
@@ -341,44 +359,44 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums([10, 15], V)",
+      "goal": "n3_nums([10, 15], X)",
       "answers": [
         "n3_nums([10, 15], [10, 15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([10, 15], W)",
+      "goal": "n3_nums_([10, 15], Y)",
       "answers": [
         "n3_nums_([10, 15], [10, 15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(10, X)",
+      "goal": "n3_num(10, Z)",
       "answers": [
         "n3_num(10, 10)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([15], Y)",
+      "goal": "n3_nums_([15], A1)",
       "answers": [
         "n3_nums_([15], [15])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(15, Z)",
+      "goal": "n3_num(15, B1)",
       "answers": [
         "n3_num(15, 15)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([10, 15], [10, 15], A1)",
+      "goal": "n3_sum_kind([10, 15], C1)",
       "answers": [
-        "n3_sum_kind([10, 15], [10, 15], 'integer')"
+        "n3_sum_kind([10, 15], 'integer')"
       ]
     },
     {
@@ -397,30 +415,44 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_value('integer', [10, 15], B1)",
+      "goal": "n3_sum_value('integer', [10, 15], D1)",
       "answers": [
         "n3_sum_value('integer', [10, 15], 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([10, 15], 0, C1)",
+      "goal": "n3_sum([10, 15], 0, E1)",
       "answers": [
         "n3_sum([10, 15], 0, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([], 25, D1)",
+      "goal": "n3_sum([], 25, F1)",
       "answers": [
         "n3_sum([], 25, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(25, E1)",
+      "goal": "n3_num_result([10, 15], 25, G1)",
       "answers": [
-        "n3_result(25, 25)"
+        "n3_num_result([10, 15], 25, 25)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num_type([10, 15], 25, H1)",
+      "answers": [
+        "n3_num_type([10, 15], 25, 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num_term('integer', 25, I1)",
+      "answers": [
+        "n3_num_term('integer', 25, 25)"
       ]
     },
     {
@@ -432,33 +464,33 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(245, F1)",
+      "goal": "n3_num(245, J1)",
       "answers": [
         "n3_num(245, 245)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(200, G1)",
+      "goal": "n3_num(200, K1)",
       "answers": [
         "n3_num(200, 200)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(245, 200, H1)",
+      "goal": "n3_infinite_order(245, 200, L1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(245, [I1, J1])",
+      "goal": "n3_extended(245, [M1, N1])",
       "answers": [
         "n3_extended(245, [1, 245])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(200, [K1, L1])",
+      "goal": "n3_extended(200, [O1, P1])",
       "answers": [
         "n3_extended(200, [1, 200])"
       ]
@@ -470,28 +502,49 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(25, M1)",
+      "goal": "n3_num(25, Q1)",
       "answers": [
         "n3_num(25, 25)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(25, 200, N1)",
+      "goal": "n3_operands(25, 200, R1, S1, _45)",
+      "answers": [
+        "n3_operands(25, 200, 25, 200, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_parts(25, U1, V1)",
+      "answers": [
+        "n3_parts(25, 25, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_parts(200, W1, X1)",
+      "answers": [
+        "n3_parts(200, 200, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(25, 200, Y1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(25, [O1, P1])",
+      "goal": "n3_extended(25, [Z1, A2])",
       "answers": [
         "n3_extended(25, [1, 25])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Q1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))",
+      "goal": "rdf(B2, rdf:type, :LargeInvoice)",
       "answers": [
-        "rdf(iri('http://example.org/invoice#inv1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/invoice#LargeInvoice'))"
+        "rdf(:inv1, rdf:type, :LargeInvoice)"
       ]
     }
   ]

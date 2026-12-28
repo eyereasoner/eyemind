@@ -1,132 +1,135 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/family#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))"
+      "term": "result(:ann, :ancestor, :bob)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))"
+      "term": "result(:ann, :ancestor, :cat)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+      "term": "result(:ann, :ancestor, :dan)"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))",
+      "fact": "result(:ann, :ancestor, :bob)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "Who",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))"
+        "rdf(:ann, :ancestor, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
+      "fact": "result(:ann, :ancestor, :cat)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "Who",
-          "value": "iri('http://example.org/family#cat')"
+          "value": ":cat"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))"
+        "rdf(:ann, :ancestor, :cat)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))",
+      "fact": "result(:ann, :ancestor, :dan)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "Who",
-          "value": "iri('http://example.org/family#dan')"
+          "value": ":dan"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "rdf(:ann, :ancestor, :dan)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(A, B, C)",
       "facts": [
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))",
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "result(:ann, :ancestor, :bob)",
+        "result(:ann, :ancestor, :cat)",
+        "result(:ann, :ancestor, :dan)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))",
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
-        "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "result(:ann, :ancestor, :bob)",
+        "result(:ann, :ancestor, :cat)",
+        "result(:ann, :ancestor, :dan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), D)",
+      "goal": "rdf(:ann, :ancestor, D)",
       "answers": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "rdf(:ann, :ancestor, :bob)",
+        "rdf(:ann, :ancestor, :cat)",
+        "rdf(:ann, :ancestor, :dan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parent'), E)",
+      "goal": "rdf(:ann, :parent, E)",
       "answers": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parent'), iri('http://example.org/family#bob'))"
+        "rdf(:ann, :parent, :bob)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), F)",
+      "goal": "rdf(:bob, :ancestor, F)",
       "answers": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "rdf(:bob, :ancestor, :cat)",
+        "rdf(:bob, :ancestor, :dan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parent'), G)",
+      "goal": "rdf(:bob, :parent, G)",
       "answers": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parent'), iri('http://example.org/family#cat'))"
+        "rdf(:bob, :parent, :cat)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#ancestor'), H)",
+      "goal": "rdf(:cat, :ancestor, H)",
       "answers": [
-        "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+        "rdf(:cat, :ancestor, :dan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#parent'), I)",
+      "goal": "rdf(:cat, :parent, I)",
       "answers": [
-        "rdf(iri('http://example.org/family#cat'), iri('http://example.org/family#parent'), iri('http://example.org/family#dan'))"
+        "rdf(:cat, :parent, :dan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#dan'), iri('http://example.org/family#ancestor'), J)",
+      "goal": "rdf(:dan, :ancestor, J)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#dan'), iri('http://example.org/family#parent'), K)",
+      "goal": "rdf(:dan, :parent, K)",
       "answers": []
     }
   ]

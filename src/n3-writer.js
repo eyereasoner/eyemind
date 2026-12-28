@@ -39,6 +39,11 @@ export function triplesFromTerms(terms, distinct = false) {
 function tripleTerm(term) {
   if (!(term instanceof Struct)) return null;
   if ((term.name === 'rdf' || term.name === 'result') && term.args.length === 3) return term;
+  // A derived denial, as the rule that concludes it writes it.
+  if (term.name === 'never' && term.args.length === 1 && tripleTerm(term.args[0])) {
+    const formula = new Struct('graph', [new Struct('.', [term.args[0], '[]'])]);
+    return new Struct('rdf', [formula, new Struct('iri', [`${LOG}never`]), new Struct('literal', ['true', new Struct('datatype', [`${XSD}boolean`])])]);
+  }
   return null;
 }
 
@@ -68,7 +73,6 @@ export function termToEyemind(t) {
     case 'var': return new Var(t.v);
     case 'bnode': return st('bnode', 'n3', t.scope === 0 ? t.v : `${t.v}.${t.scope}`);
     case 'int': return t.v;
-    case 'float': return t.v;
     case 'literal': return st('literal', t.v, t.lang ? (t.dir ? st('lang', t.lang, t.dir) : st('lang', t.lang)) : st('datatype', t.dt));
     case 'list': return t.items.reduceRight((tail, x) => st('.', termToEyemind(x), tail), '[]');
     case 'graph': return st('graph', t.triples.reduceRight((tail, x) => st('.', st('rdf', ...tripleToEyemind(x)), tail), '[]'));
@@ -87,12 +91,18 @@ function stringValue(o) {
   throw new N3WriteError('a log:outputString object must be a literal');
 }
 
+// The value of a number term as far as ordering strings needs it, or null.
+function numberOf(t) {
+  if (typeof t === 'bigint' || typeof t === 'number') return t;
+  const type = t instanceof Struct && t.name === 'literal' && t.args[1].name === 'datatype' ? t.args[1].args[0] : null;
+  return [`${XSD}decimal`, `${XSD}double`, `${XSD}float`].includes(type) && t.args[0].trim() && Number.isFinite(Number(t.args[0])) ? Number(t.args[0]) : null;
+}
+
 // Subject order for strings: numbers by value before other terms, which
 // compare by their text.
 function compareKeys(a, b) {
-  const na = typeof a === 'bigint' || typeof a === 'number';
-  const nb = typeof b === 'bigint' || typeof b === 'number';
-  if (na && nb) return a < b ? -1 : a > b ? 1 : 0;
+  const [va, vb] = [numberOf(a), numberOf(b)], na = va !== null, nb = vb !== null;
+  if (na && nb) return va < vb ? -1 : va > vb ? 1 : 0;
   if (na !== nb) return na ? -1 : 1;
   const ta = write(a);
   const tb = write(b);
@@ -170,6 +180,7 @@ class Writer {
     if (annotation instanceof Struct && annotation.name === 'datatype') {
       const dt = annotation.args[0];
       if (dt === `${XSD}string`) return lex;
+      if (dt === `${XSD}decimal` && /^-?[0-9]+\.[0-9]+$/.test(text)) return text;
       if (dt === `${XSD}boolean` && (text === 'true' || text === 'false')) return text;
       if (dt === `${XSD}double` && /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/.test(text) && Number.isFinite(Number(text))) {
         const number = floatText(Number(text));

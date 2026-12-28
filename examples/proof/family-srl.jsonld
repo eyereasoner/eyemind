@@ -1,376 +1,379 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/family#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))"
+      "term": "inf(:ann, :ancestorOf, :bob)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))"
+      "term": "inf(:bob, :ancestorOf, :cid)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+      "term": "inf(:cid, :ancestorOf, :dee)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))"
+      "term": "inf(:ann, :ancestorOf, :cid)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+      "term": "inf(:bob, :ancestorOf, :dee)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))"
+      "term": "inf(:ann, :parentOf, :bob)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))"
+      "term": "inf(:bob, :parentOf, :cid)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))"
+      "term": "inf(:cid, :parentOf, :dee)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+      "term": "inf(:ann, :ancestorOf, :dee)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
+      "fact": "inf(:ann, :ancestorOf, :bob)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))"
+        "rdf(:ann, :parentOf, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
+      "fact": "rdf(:ann, :parentOf, :bob)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
+      "fact": "inf(:bob, :ancestorOf, :cid)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))"
+        "rdf(:bob, :parentOf, :cid)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
+      "fact": "rdf(:bob, :parentOf, :cid)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "inf(:cid, :ancestorOf, :dee)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))"
+        "rdf(:cid, :parentOf, :dee)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))",
+      "fact": "rdf(:cid, :parentOf, :dee)",
       "by": "clause(5)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
+      "fact": "inf(:ann, :ancestorOf, :cid)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))"
+        "rdf(:ann, :parentOf, :bob)",
+        "rdf(:bob, :ancestorOf, :cid)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
+      "fact": "rdf(:bob, :ancestorOf, :cid)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))"
+        "rdf(:bob, :parentOf, :cid)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "inf(:bob, :ancestorOf, :dee)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:bob, :parentOf, :cid)",
+        "rdf(:cid, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "rdf(:cid, :ancestorOf, :dee)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))"
+        "rdf(:cid, :parentOf, :dee)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "inf(:ann, :ancestorOf, :dee)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:ann, :parentOf, :bob)",
+        "rdf(:bob, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "rdf(:bob, :ancestorOf, :dee)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:bob, :parentOf, :cid)",
+        "rdf(:cid, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
+      "fact": "rdf(:ann, :ancestorOf, :bob)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))"
+        "rdf(:ann, :parentOf, :bob)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
+      "fact": "rdf(:ann, :ancestorOf, :cid)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#cid')"
+          "value": ":cid"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))"
+        "rdf(:ann, :parentOf, :bob)",
+        "rdf(:bob, :ancestorOf, :cid)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
+      "fact": "rdf(:ann, :ancestorOf, :dee)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/family#ann')"
+          "value": ":ann"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/family#bob')"
+          "value": ":bob"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/family#dee')"
+          "value": ":dee"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:ann, :parentOf, :bob)",
+        "rdf(:bob, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
-        "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "inf(:ann, :ancestorOf, :bob)",
+        "inf(:bob, :ancestorOf, :cid)",
+        "inf(:cid, :ancestorOf, :dee)",
+        "inf(:ann, :ancestorOf, :cid)",
+        "inf(:bob, :ancestorOf, :dee)",
+        "inf(:ann, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:ann, :ancestorOf, :bob)",
+        "rdf(:bob, :ancestorOf, :cid)",
+        "rdf(:cid, :ancestorOf, :dee)",
+        "rdf(:ann, :ancestorOf, :cid)",
+        "rdf(:bob, :ancestorOf, :dee)",
+        "rdf(:ann, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#bob'))",
-        "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))",
-        "inf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "inf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
-        "inf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))"
+        "inf(:ann, :ancestorOf, :bob)",
+        "inf(:bob, :ancestorOf, :cid)",
+        "inf(:cid, :ancestorOf, :dee)",
+        "inf(:ann, :ancestorOf, :cid)",
+        "inf(:bob, :ancestorOf, :dee)",
+        "inf(:ann, :ancestorOf, :dee)",
+        "inf(:ann, :parentOf, :bob)",
+        "inf(:bob, :parentOf, :cid)",
+        "inf(:cid, :parentOf, :dee)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/family#parentOf'), E)",
+      "goal": "rdf(D, :parentOf, E)",
       "answers": [
-        "rdf(iri('http://example.org/family#ann'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#bob'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#parentOf'), iri('http://example.org/family#dee'))"
+        "rdf(:ann, :parentOf, :bob)",
+        "rdf(:bob, :parentOf, :cid)",
+        "rdf(:cid, :parentOf, :dee)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), F)",
+      "goal": "rdf(:bob, :ancestorOf, F)",
       "answers": [
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#cid'))",
-        "rdf(iri('http://example.org/family#bob'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:bob, :ancestorOf, :cid)",
+        "rdf(:bob, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), F)",
+      "goal": "rdf(:cid, :ancestorOf, F)",
       "answers": [
-        "rdf(iri('http://example.org/family#cid'), iri('http://example.org/family#ancestorOf'), iri('http://example.org/family#dee'))"
+        "rdf(:cid, :ancestorOf, :dee)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/family#dee'), iri('http://example.org/family#ancestorOf'), F)",
+      "goal": "rdf(:dee, :ancestorOf, F)",
       "answers": []
     }
   ]

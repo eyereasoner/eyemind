@@ -192,8 +192,9 @@ export function scopeProofs(pending, { templates, threaded, emit }) {
 // relation of its own. The answers are exact up to DEPTH levels; a program
 // that needs more stops with an error that says so.
 const DEPTH = 8;
-export function unfold(pending, templates, threaded) {
+export function unfold(pending, templates, threaded, decided = new Set()) {
   const keys = new Set([...templates.map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`), `is_a/${threaded ? 3 : 2}`, `le_is/${threaded ? 3 : 2}`]);
+  for (const key of decided) keys.delete(key);  // LS checks the order of cases itself
   const closedControl = (term) => term instanceof Struct && ((term.name === 'not' && term.args.length === 1) || ((term.name === 'findall' || term.name === 'findall_sorted') && term.args.length === 3));
   const edges = new Map();
   const visitCalls = (term, from, closed, rule) => {

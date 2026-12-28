@@ -12,7 +12,7 @@
 //   { t: 'iri', v }                       an IRI
 //   { t: 'bnode', v, scope }              a blank node, labelled within a formula scope
 //   { t: 'literal', v, dt, lang, dir }    a literal; dt is an IRI text
-//   { t: 'int', v } / { t: 'float', v }   numbers: a BigInt, a finite binary64
+//   { t: 'int', v }                       an integer, a BigInt
 //   { t: 'var', v, scope? }               a universal variable, ?name, or one
 //                                         @forAll declares in formula scope
 //   { t: 'list', items }                  a collection
@@ -32,6 +32,9 @@ export class N3SyntaxError extends SyntaxError {
     this.line = line;
   }
 }
+
+// The empty list, which () also writes.
+export const NIL = `${RDF}nil`;
 
 const NUMBER = /[+-]?(?:[0-9]+\.[0-9]*[eE][+-]?[0-9]+|\.[0-9]+[eE][+-]?[0-9]+|[0-9]+[eE][+-]?[0-9]+|[0-9]*\.[0-9]+|[0-9]+)/y;
 const IRIREF = /<(?:[^\u0000-\u0020\s<>"{}|^`\\]|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*>/y;
@@ -80,7 +83,7 @@ function* tokens(src) {
     const c = src[i];
     if (c === '\n') { line++; i++; continue; }
     if (c === ' ' || c === '\t' || c === '\r' || c === '﻿') { i++; continue; }
-    if (c === '#') { while (i < n && src[i] !== '\n') i++; continue; }
+    if (c === '#') { while (i < n && !/[\r\n\f]/.test(src[i])) i++; if (src[i] === '\f') i++; continue; }
     if (src.startsWith('<<', i) || src.startsWith('>>', i) || src.startsWith(')>>', i)) {
       const v = src.startsWith('<<(', i) ? '<<(' : src.startsWith(')>>', i) ? ')>>' : src.slice(i, i + 2);
       yield push('punct', v);
@@ -117,7 +120,7 @@ function* tokens(src) {
           if (long) while (src[j + 3] === c) { raw += c; j++; }
           break;
         }
-        if (src[j] === '\n') { if (!long) throw new N3SyntaxError('line break in a short string', line); line++; }
+        if (src[j] === '\n' || (src[j] === '\r' && !long)) { if (!long) throw new N3SyntaxError('line break in a short string', line); line++; }
         raw += src[j++];
       }
       yield push('string', decodeEscapes(raw, start));
@@ -130,7 +133,7 @@ function* tokens(src) {
       const word = m[1];
       const prev = previous;
       if (['prefix', 'base', 'version', 'keywords', 'forAll', 'forSome'].includes(word) && !(prev && prev.k === 'string')) yield push('word', `@${word}`);
-      else if (['a', 'is', 'of', 'has'].includes(word) && !(prev && prev.k === 'string')) yield push('word', word);
+      else if (['a', 'is', 'of', 'has', 'true', 'false'].includes(word) && !(prev && prev.k === 'string')) yield push('word', word);
       else yield push('lang', word);
       i += m[0].length;
       continue;
@@ -367,7 +370,10 @@ export function parseN3(src, { base = '' } = {}) {
 
   function term() {
     const tok = peek();
-    if (tok.k === 'iri' || tok.k === 'pname') return quantified(iriTerm());
+    if (tok.k === 'iri' || tok.k === 'pname') {
+      const t = iriTerm();
+      return t.v === NIL ? { t: 'list', items: [] } : quantified(t);
+    }
     next();
     // A ?variable belongs to the outermost formula (scope 0).
     if (tok.k === 'var') return { t: 'var', v: tok.v, scope: 0 };
@@ -417,7 +423,7 @@ export function parseN3(src, { base = '' } = {}) {
         else if (!isP('}')) throw fail(`expected '.' or '}', found ${describe(peek())}`);
       }
       next();
-      const g = { t: 'graph', triples: scope.triples, scope: scope.id };
+      const g = { t: 'graph', triples: distinct(scope.triples), scope: scope.id };
       scope = outer;
       return g;
     }
@@ -488,8 +494,8 @@ export function parseN3(src, { base = '' } = {}) {
     // { true } is the empty formula.
     if (inFormula && tok.k === 'word' && tok.v === 'true' && (isP('.', peek(1)) || isP('}', peek(1)))) { next(); return 'triples'; }
     const s = pathTerm();
-    // A bracketed blank node may stand alone: [ :p :o ].
-    if (s.t === 'bnode' && (isP('.') || isP('}') || peek().k === 'eof')) return 'triples';
+    // A subject may stand alone, for the triples inside it: [ :p :o ].
+    if (isP('.') || isP('}')) return 'triples';
     predicateObjectList(s);
     return 'triples';
   }
@@ -502,22 +508,37 @@ export function parseN3(src, { base = '' } = {}) {
   return { triples: top.triples, prefixes, base };
 }
 
+// A formula is a set of triples: one written twice is there once.
+function distinct(triples) {
+  if (triples.length < 2) return triples;
+  const seen = new Set();
+  return triples.filter((x) => {
+    const key = JSON.stringify([x.s, x.p, x.o], (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
+    return !seen.has(key) && seen.add(key);
+  });
+}
+
 function numberTerm(text) {
   if (/^[+-]?[0-9]+$/.test(text)) return { t: 'int', v: BigInt(text) };
   if (/[eE]/.test(text)) return { t: 'literal', v: String(Number(text)), dt: `${XSD}double` };
-  return { t: 'float', v: Number(text) };
+  return typedLiteral(text, `${XSD}decimal`);
 }
 
-const INTEGER_TYPES = new Set(['integer']);
-const FLOAT_TYPES = new Set(['decimal']);
+// The one text of a decimal's value: 1.5 for +01.50, 1.0 for 1.00.
+function decimalText(text) {
+  const [, sign, whole, fraction = ''] = /^([+-]?)0*([0-9]*)(?:\.([0-9]*))?$/.exec(text);
+  const value = `${whole || '0'}.${fraction.replace(/0+$/, '') || '0'}`;
+  return sign === '-' && value !== '0.0' ? `-${value}` : value;
+}
 
-// Native numbers represent integer and decimal. Float and double retain
-// their datatype so triple matching and log:equalTo distinguish them.
+// An integer is a number of its own. The other numbers keep their datatype,
+// so that triple matching and log:equalTo distinguish them, with one text for
+// each value.
 export function typedLiteral(text, dt) {
   if (dt.startsWith(XSD)) {
     const local = dt.slice(XSD.length);
-    if (INTEGER_TYPES.has(local) && /^[+-]?[0-9]+$/.test(text)) return { t: 'int', v: BigInt(text) };
-    if (FLOAT_TYPES.has(local) && /^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?$/.test(text)) return { t: 'float', v: Number(text) };
+    if (local === 'integer' && /^[+-]?[0-9]+$/.test(text)) return { t: 'int', v: BigInt(text) };
+    if (local === 'decimal' && /^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$/.test(text)) return { t: 'literal', v: decimalText(text), dt };
     if ((local === 'double' || local === 'float') && Number.isFinite(Number(text)) && /^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?$/.test(text)) return { t: 'literal', v: String(Number(text)), dt };
   }
   return { t: 'literal', v: text, dt };

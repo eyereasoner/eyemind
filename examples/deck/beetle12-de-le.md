@@ -14,12 +14,16 @@ Gentzen beschrieb, wie aus einer Disjunktion eine Aussage folgt, wenn sie sich i
 
 ## Was wir eyemind mitteilen
 
-Grün verzweigt sich in nett und hübsch mit je vier Endzweigen. Blau und alle acht Endzweige implizieren Schönheit.
+Grün verzweigt sich in nett und hübsch mit je vier Endzweigen. Blau und alle acht Endzweige implizieren Schönheit. `oder` in einem Schluss sagt, dass mindestens eines von beiden gilt, und `es steht fest, dass` fragt, was in jedem Fall gilt.
 
 ## Was eyemind folgert
 
 ```text
-der Käfer ist schön.
+% Abfrage schön
+es steht fest, dass der Käfer schön ist.
+
+% Abfrage offener Fall
+es ist offen, ob der Käfer nett ist, wie in [der Käfer ist grün, der Käfer ist hübsch, der Käfer ist hübsch1, der Käfer ist hübsch11, der Käfer ist hübsch21, der Käfer ist nett11, der Käfer ist nett21, der Käfer ist schön, es ist nie der Fall, dass der Käfer nett ist].
 ```
 
 ## Was der Beweis zeigt

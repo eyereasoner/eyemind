@@ -14,14 +14,19 @@ Gentzen a donné des règles pour tirer une conclusion d’une disjonction en la
 
 ## Ce que nous indiquons à eyemind
 
-Verte implique sympathique ou jolie. Bleue et jolie impliquent belle, propriété qu’une voiture ne peut pas avoir.
+Verte implique sympathique ou jolie. Bleue et jolie impliquent belle, propriété qu’une voiture ne peut pas avoir. `ou` dans une conclusion dit qu’au moins l’une des deux est vraie, et `il est certain que` demande ce qui vaut dans tous les cas.
 
 ## Ce qu’eyemind conclut
 
 ```text
-la Coccinelle est sympathique.
-la Coccinelle possède la propriété verte.
-la Coccinelle possède la propriété sympathique.
+% requête sympathique
+il est certain que la Coccinelle est sympathique.
+
+% requête verte
+il est certain que la Coccinelle est verte.
+
+% requête jamais jolie
+il est certain qu’il n’est jamais vrai que la Coccinelle est jolie.
 ```
 
 ## Ce que la preuve établit

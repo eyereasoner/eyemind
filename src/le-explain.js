@@ -6,16 +6,20 @@
 // solution is written through the document's templates, and each relation it
 // used is explained in turn, below it. Nothing is searched for: inner calls
 // are answered by the proof's own tables and listings.
+import { caseStatements } from './cases.js';
 import { Reliance, Settler, Unsettled } from './closure.js';
 import { freshClause, variant } from './common.js';
 import { callQuestions } from './fidelity.js';
-import { answerHeading, leValue, sentence } from './le-answers.js';
+import { answerHeading, leCase, leValue, sentence } from './le-answers.js';
+import { subordinate } from './le-words.js';
 import { checkProof, readProof } from './proof.js';
-import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, isGround, key, unify, variables } from './terms.js';
+import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, isGround, key, properListItems, unify, variables } from './terms.js';
 import { write } from './writer.js';
 
 const ANSWER = 'le:answer';
 // Goals that test or thread, and say nothing a reader needs.
+// Questions about cases, explained by the statements the cases rest on.
+const ASKED = new Set(['certain/1', 'open_case/2']);
 const SILENT = new Set(['le:scenario/1', 'is_var/1', 'is_nonvar/1', 'true/0']);
 const AGGREGATE_WORDS = { 'le:sum': 'sum', 'le:count': 'count', 'le:average': 'average', 'le:min': 'min', 'le:max': 'max' };
 const LN_AGGREGATE_WORDS = { 'le:sum': 'de som', 'le:count': 'het aantal', 'le:average': 'het gemiddelde', 'le:min': 'het minimum', 'le:max': 'het maximum' };
@@ -48,7 +52,7 @@ export function explainLe(loaded, document) {
       if (!tableOf.has(id)) tableOf.set(id, entry);
     }
   }
-  const explainer = new Explainer(program, compiled, settler, tableOf, stepOf, dutch);
+  const explainer = new Explainer(program, compiled, settler, tableOf, stepOf, dutch, certificate);
   const { templates, scenarios, threaded, queries } = compiled;
   const found = new Map();
   for (const claim of claims) {
@@ -79,7 +83,8 @@ export function explainLe(loaded, document) {
 const FACT = Symbol('fact');
 
 class Explainer {
-  constructor(program, compiled, settler, tableOf, stepOf, dutch) {
+  constructor(program, compiled, settler, tableOf, stepOf, dutch, certificate) {
+    this.certificate = certificate;
     this.program = program;
     this.compiled = compiled;
     this.settler = settler;
@@ -119,7 +124,7 @@ class Explainer {
   // explains: its own conditions stand in its place.
   unfolded(goal, conditions) {
     if (conditions === null) return null;
-    const same = (other) => other && level(other) === level(goal) && other.args.every((arg, i) => variant(arg) === variant(goal.args[i]));
+    const same = (other) => other && level(other) === level(goal) && (other.args ?? []).every((arg, i) => variant(arg) === variant(goal.args[i]));
     const flat = conditions.flatMap((condition) => same(condition.goal) ? this.unfolded(condition.goal, this.derivation(condition.goal)) ?? [] : [condition]);
     return flat.length ? flat : null;
   }
@@ -128,11 +133,13 @@ class Explainer {
     (conditions ?? []).forEach((condition, i) => {
       const connective = this.compiled.locale?.phrases[i ? 'and' : 'because'][0] ?? (this.dutch ? (i ? 'en' : 'omdat') : (i ? 'and' : 'because'));
       out.push(`${'    '.repeat(depth)}${connective} ${condition.text}`);
-      if (condition.goal) this.lines(this.because(condition.goal), depth + 1, out);
+      const below = condition.goal ? this.because(condition.goal) : condition.conditions;
+      if (below) this.lines(below, depth + 1, out);
     });
   }
 
   derivation(goal) {
+    if (ASKED.has(key(goal))) return this.cases(goal.args[0]);
     const goalKey = key(goal);
     // A derived fact, or an answer of a tabled call, rests on its step.
     const step = this.settler.derivedKeys.has(goalKey) || this.program.tabled.has(goalKey) ? this.stepOf(goal) : undefined;
@@ -148,6 +155,21 @@ class Explainer {
       if (found) return found;
     }
     return null;
+  }
+
+  // What a case analysis rests on: each statement it splits, with the
+  // conditions of the rule or fact that states it. A sentence no case decides
+  // rests on what derives it.
+  cases(asked) {
+    const about = asked.name === 'never' ? asked.args[0] : asked;
+    const statements = caseStatements(this.certificate, about);
+    if (!statements) return this.derivation(asked);
+    const writer = new Writer(this.compiled, new Env(), new Map(), this.dutch, { head: 'true', body: [] });
+    return statements.map((statement) => {
+      const uses = (this.stepOf(statement)?.uses ?? []).filter((use) => typeof use === 'string' || (!use.name.includes(':') && !PRIMITIVE_WORDS.has(use.name)));
+      return { text: writer.statement(properListItems(statement.args[1])),
+        conditions: uses.filter((use) => writer.template(use)).map((use) => ({ text: writer.condition(use), goal: use })) };
+    });
   }
 
   // The conditions of the first solution a clause gives for one answer of a
@@ -267,7 +289,7 @@ class Explainer {
       if (SILENT.has(goalKey)) continue;
       const text = writer.condition(goal);
       if (text === null) continue;
-      const relation = !goal.name.startsWith('le:') && !PRIMITIVE_WORDS.has(goal.name) &&
+      const relation = typeof goal === 'string' || !goal.name.startsWith('le:') && !PRIMITIVE_WORDS.has(goal.name) &&
         (this.program.groups.has(goalKey) || this.settler.derivedKeys.has(goalKey));
       conditions.push({ text, goal: relation ? copyResolved(goal, env) : null });
     }
@@ -276,7 +298,7 @@ class Explainer {
 }
 
 // The relation of a goal, without the level an unfolding gives it.
-const level = (goal) => `${goal.name.replace(/#\d+$/, '').replace(/:if$/, '')}/${goal.args.length}`;
+const level = (goal) => typeof goal === 'string' ? `${goal}/0` : `${goal.name.replace(/#\d+$/, '').replace(/:if$/, '')}/${goal.args.length}`;
 const ID = /^[A-Z][A-Z0-9]{0,5}$/;
 const PRIMITIVE_WORDS = new Set(['not', 'findall', 'findall_sorted', 'is', 'compare', 'unify', 'not_unify', 'not_identical', ...Object.keys(COMPARISONS)]);
 
@@ -361,6 +383,7 @@ class Writer {
   // (NAME:sc) or assumptions (NAME:ab) reads as NAME; the last two take one
   // more argument, which no place shows.
   template(term) {
+    if (typeof term === 'string') term = new Struct(term, []);
     const name = term.name.replace(/#\d+$/, '').replace(/:(if|sc|ab|w)$/, '');
     let args = this.compiled.threaded ? term.args.slice(1) : term.args;
     if (/:(sc|ab|w)$/.test(term.name)) args = args.slice(0, -1);
@@ -368,7 +391,7 @@ class Writer {
     return template ? { template, args } : null;
   }
 
-  relation(term) {
+  relation(term, embedded = false) {
     const { template, args } = this.template(term) ?? { template: null, args: this.compiled.threaded ? term.args.slice(1) : term.args };
     if (!template) {
       if (term.name === 'is_a' && args.length === 2) return `${this.value(args[0])} ${this.locale?.phrases.isA[0] ?? (this.dutch ? 'is een' : 'is a')} ${this.value(args[1])}`;
@@ -377,7 +400,25 @@ class Writer {
       return write(copyResolved(term, this.env));
     }
     let n = 0;
-    return template.parts.map((p) => p.place ? this.value(args[n++], p.name) : p.text).join(' ');
+    const words = template.parts.map((p) => p.place ? { ...p, text: this.value(args[n++], p.name) } : p);
+    return (embedded ? subordinate(words, this.compiled.templates.code) : words).map((p) => p.text).join(' ');
+  }
+
+  // A sentence after "that", with the word order it has there.
+  sentence(goal) {
+    goal = deref(goal, this.env);
+    if (goal.name === 'never') return `${this.compiled.templates.caseWords.neverNested} ${this.sentence(goal.args[0])}`;
+    return this.template(goal) ? this.relation(goal, true) : this.conjunction(goal);
+  }
+
+  // A statement a case splits: of its sentences, at least one holds.
+  statement(literals) {
+    const heads = literals.filter((literal) => literal.name !== 'never'), denied = literals.filter((literal) => literal.name === 'never').map(({ args }) => args[0]);
+    const says = (list, word, embedded = false) => list.map((atom) => (embedded ? this.sentence(atom) : this.conjunction(atom))).join(` ${word} `);
+    const never = this.compiled.templates.caseWords.never;
+    if (!heads.length) return `${never} ${says(denied, this.and, true)}`;
+    const when = this.locale?.phrases.if[0] ?? (this.dutch ? 'als' : 'if');
+    return says(heads, this.or) + (denied.length ? ` ${when} ${says(denied, this.and, true)}` : '');
   }
 
   localized(op, args) {
@@ -390,12 +431,19 @@ class Writer {
   // A condition as a sentence, or null when it only computes a value that a
   // later condition writes.
   condition(goal) {
+    if (typeof goal === 'string') return this.template(goal) ? this.relation(goal) : null;
     let { name, args } = goal;
     if (name === 'le:is') name = 'is';
     if (name === 'le:numeric_compare') [name, ...args] = args;
     if (name === 'not' && args.length === 1) {
       const inner = this.conjunction(args[0]);
       return inner === null ? null : `${this.locale?.phrases.not[0] ?? (this.dutch ? 'het is niet zo dat' : 'it is not the case that')} ${inner}`;
+    }
+    const { caseWords } = this.compiled.templates;
+    if ((name === 'never' || name === 'certain') && args.length === 1) return `${caseWords[name]} ${this.sentence(args[0])}`;
+    if (name === 'open_case' && args.length === 2) {
+      const found = deref(args[1], this.env);
+      return `${caseWords.openWhether} ${this.sentence(args[0])}` + (found instanceof Var ? '' : `, ${caseWords.asIn} ${leCase(copyResolved(found, this.env), this.compiled.templates)}`);
     }
     if (name === 'le:member' && args.length === 2) return this.localized('member', args)
       ?? `${this.value(args[0])} ${this.dutch ? 'zit in' : 'is in'} ${this.value(args[1])}`;
@@ -507,6 +555,6 @@ class Writer {
     }
     if (goal instanceof Struct && SILENT.has(key(goal))) return null;
     if (Array.isArray(goal)) return goal.map((g) => this.conjunction(g)).filter((p) => p !== null).join(` ${this.and} `);
-    return goal instanceof Struct ? this.condition(goal) : this.value(goal);
+    return goal instanceof Struct || (typeof goal === 'string' && this.template(goal)) ? this.condition(goal) : this.value(goal);
   }
 }

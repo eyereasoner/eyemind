@@ -1,53 +1,56 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Study')], 'individui')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Study], 'individui')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Replication')], 'individui')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Replication], 'individui')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Dataset')], 'individui')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Dataset], 'individui')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['distinguere', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definizione')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['distinguere', ex:Replication, ex:Study], 'definizione')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['coppie collegate', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'coppie')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['coppie collegate', ex:Study, ex:uses, ex:Dataset], 'coppie')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['collegamenti inversi', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'coppie corrispondenti')"
+      "term": "struct('le:answer', 'domande', 'catalogo di ricerca', ['collegamenti inversi', ex:uses, ex:usedBy], 'coppie corrispondenti')"
     },
     {
       "@type": "CallTable",
       "goal": "struct('le:answer', 'domande', A, B, C)",
       "answers": [
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Study')], 'individui')",
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Replication')], 'individui')",
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Dataset')], 'individui')",
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['distinguere', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definizione')",
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['coppie collegate', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'coppie')",
-        "struct('le:answer', 'domande', 'catalogo di ricerca', ['collegamenti inversi', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'coppie corrispondenti')"
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Study], 'individui')",
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Replication], 'individui')",
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['istanze di', ex:Dataset], 'individui')",
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['distinguere', ex:Replication, ex:Study], 'definizione')",
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['coppie collegate', ex:Study, ex:uses, ex:Dataset], 'coppie')",
+        "struct('le:answer', 'domande', 'catalogo di ricerca', ['collegamenti inversi', ex:uses, ex:usedBy], 'coppie corrispondenti')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', D, E)",
       "answers": [
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Study')], 'individui')",
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Replication')], 'individui')",
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', iri('https://example.org/research-catalog#Dataset')], 'individui')",
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['distinguere', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definizione')",
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['coppie collegate', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'coppie')",
-        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['collegamenti inversi', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'coppie corrispondenti')"
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', ex:Study], 'individui')",
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', ex:Replication], 'individui')",
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['istanze di', ex:Dataset], 'individui')",
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['distinguere', ex:Replication, ex:Study], 'definizione')",
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['coppie collegate', ex:Study, ex:uses, ex:Dataset], 'coppie')",
+        "struct('l’_ontologia_propone_la_domanda_con_forma_di_risposta', 'catalogo di ricerca', ['collegamenti inversi', ex:uses, ex:usedBy], 'coppie corrispondenti')"
       ]
     }
   ]

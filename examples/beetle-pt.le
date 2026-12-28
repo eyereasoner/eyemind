@@ -1,27 +1,33 @@
-% O Carocha é um automóvel verde ou azul. Cada uma dessas cores implica a beleza.
-% O veredicto checked confirma que a conclusão vale para ambas as cores.
+% Um automóvel é verde ou azul, e qualquer das cores torna o Carocha belo.
+% Fica em aberto um caso em que o Carocha não é verde.
 % Gerhard Gentzen (1935)
 
 a linguagem alvo é: prolog.
 
 os modelos são:
     *um objeto* é um automóvel.
-    *um objeto* tem a propriedade *uma propriedade* ou *uma propriedade*.
-    *uma propriedade* implica belo.
+    *um objeto* é verde.
+    *um objeto* é azul.
     *um objeto* é belo.
 
 a base de conhecimento inclui:
-    o Carocha é um automóvel.
-    verde implica belo.
-    azul implica belo.
+o Carocha é um automóvel.
 
-    um objeto X tem a propriedade verde ou azul
-        se X é um automóvel.
+% Uma das duas vale, e ninguém diz qual.
+um objeto X é verde ou X é azul
+    se X é um automóvel.
 
-    um objeto X é belo
-        se X tem a propriedade uma propriedade Y ou uma propriedade Z
-        e Y implica belo
-        e Z implica belo.
+% Cada cor é suficiente.
+um objeto X é belo
+    se X é verde.
 
+um objeto X é belo
+    se X é azul.
+
+% O que vale em todos os casos é certo, e um caso aberto mostra um automóvel
+% sem a propriedade perguntada.
 consulta belo é:
-    o Carocha é belo.
+    é certo que qual objeto é belo.
+
+consulta caso aberto é:
+    está em aberto se qual objeto é verde, como em qual caso.

@@ -1,23 +1,26 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/lucht/"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 12,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'överskridanden', iri('https://example.org/lucht/stationsplein'), 8, 5)",
-    "struct('le:answer', 'överskridanden', iri('https://example.org/lucht/stationsplein'), 9, 31)",
-    "struct('le:answer', 'överskridanden', iri('https://example.org/lucht/havenkade'), 9, 14)",
-    "struct('le:answer', 'överskridanden', iri('https://example.org/lucht/havenkade'), 10, 2)",
-    "struct('le:answer', 'antal', iri('https://example.org/lucht/stationsplein'), 2)",
-    "struct('le:answer', 'antal', iri('https://example.org/lucht/parkweg'), 0)",
-    "struct('le:answer', 'antal', iri('https://example.org/lucht/havenkade'), 2)",
-    "struct('le:answer', 'högsta', iri('https://example.org/lucht/stationsplein'), 231)",
-    "struct('le:answer', 'högsta', iri('https://example.org/lucht/parkweg'), 81)",
-    "struct('le:answer', 'högsta', iri('https://example.org/lucht/havenkade'), 214)",
-    "struct('le:answer', 'saknade', iri('https://example.org/lucht/stationsplein'), 10, 'underhåll')",
-    "struct('le:answer', 'saknade', iri('https://example.org/lucht/parkweg'), 9, 'okänd')"
+    "struct('le:answer', 'överskridanden', ex:stationsplein, 8, 5)",
+    "struct('le:answer', 'överskridanden', ex:stationsplein, 9, 31)",
+    "struct('le:answer', 'överskridanden', ex:havenkade, 9, 14)",
+    "struct('le:answer', 'överskridanden', ex:havenkade, 10, 2)",
+    "struct('le:answer', 'antal', ex:stationsplein, 2)",
+    "struct('le:answer', 'antal', ex:parkweg, 0)",
+    "struct('le:answer', 'antal', ex:havenkade, 2)",
+    "struct('le:answer', 'högsta', ex:stationsplein, 231)",
+    "struct('le:answer', 'högsta', ex:parkweg, 81)",
+    "struct('le:answer', 'högsta', ex:havenkade, 214)",
+    "struct('le:answer', 'saknade', ex:stationsplein, 10, 'underhåll')",
+    "struct('le:answer', 'saknade', ex:parkweg, 9, 'okänd')"
   ],
   "halted": false,
   "failures": []

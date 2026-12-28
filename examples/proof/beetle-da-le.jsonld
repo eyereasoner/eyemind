@@ -4,27 +4,1731 @@
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'smuk')"
+      "term": "struct('le:answer', 'smuk', 'Boblen')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'åbent tilfælde', 'Boblen', [struct('er_blå', 'Boblen'), er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', struct('er_grøn', 'Boblen'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', struct('er_blå', 'Boblen'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', er_smuk('Boblen'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "er_en_bil('Boblen')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('er_blå', 'Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'Boblen'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:possible', A)",
+      "facts": [
+        "struct('cases:possible', struct('er_grøn', 'Boblen'))",
+        "struct('cases:possible', struct('er_blå', 'Boblen'))",
+        "struct('cases:possible', er_smuk('Boblen'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:clause', A, B)",
+      "facts": [
+        "struct('cases:clause', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+        "struct('cases:clause', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+        "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+        "struct('cases:clause', struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+        "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+        "struct('cases:clause', struct('er_blå', 'Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "er_smuk(A)",
+      "facts": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'smuk')",
+      "goal": "struct('le:answer', 'smuk', A)",
       "answers": [
-        "struct('le:answer', 'smuk')"
+        "struct('le:answer', 'smuk', 'Boblen')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "er_smuk('Boblen')",
+      "goal": "certain(er_smuk(B))",
       "answers": [
-        "er_smuk('Boblen')"
+        "certain(er_smuk('Boblen'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "har_egenskaben_eller('Boblen', A, B)",
+      "goal": "struct('cases:possible', er_smuk(C))",
       "answers": [
-        "har_egenskaben_eller('Boblen', 'grøn', 'blå')"
+        "struct('cases:possible', er_smuk('Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', er_smuk('Boblen'), D)",
+      "answers": [
+        "struct('cases:connected', er_smuk('Boblen'), [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [er_smuk('Boblen')], [], E)",
+      "answers": [
+        "struct('cases:reach', [er_smuk('Boblen')], [], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', er_smuk('Boblen'), F)",
+      "answers": [
+        "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+        "struct('cases:clause', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [], G, H, I)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], ...J], J)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K, [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+        "struct('cases:member', never(struct('er_blå', 'Boblen')), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', L, [never(struct('er_blå', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(struct('er_blå', 'Boblen')), [never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', er_smuk('Boblen'), N)",
+      "answers": [
+        "struct('cases:atom', er_smuk('Boblen'), er_smuk('Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(struct('er_blå', 'Boblen')), N)",
+      "answers": [
+        "struct('cases:atom', never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [], O)",
+      "answers": [
+        "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [], [er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('er_blå', 'Boblen'))], [], P)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('er_blå', 'Boblen'))], [], [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [], Q)",
+      "answers": [
+        "struct('cases:atoms', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], R, S, T)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], ...U], U)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V, [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+        "struct('cases:member', never(struct('er_grøn', 'Boblen')), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W, [never(struct('er_grøn', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(struct('er_grøn', 'Boblen')), [never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(struct('er_grøn', 'Boblen')), X)",
+      "answers": [
+        "struct('cases:atom', never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], Y)",
+      "answers": [
+        "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], Z)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], A1)",
+      "answers": [
+        "struct('cases:atoms', [], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], B1, C1, D1)",
+      "answers": [
+        "struct('cases:collect', [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], E1, E1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen')], F1)",
+      "answers": [
+        "struct('cases:reach', [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen')], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen')], G1)",
+      "answers": [
+        "struct('cases:reach', [struct('er_grøn', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen')], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [er_smuk('Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('er_grøn', 'Boblen'), H1)",
+      "answers": [
+        "struct('cases:clause', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+        "struct('cases:clause', struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], I1, J1, K1)",
+      "answers": [
+        "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], ...L1], L1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M1, [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', N1, [struct('er_blå', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', struct('er_grøn', 'Boblen'), O1)",
+      "answers": [
+        "struct('cases:atom', struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', struct('er_blå', 'Boblen'), O1)",
+      "answers": [
+        "struct('cases:atom', struct('er_blå', 'Boblen'), struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [er_smuk('Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], P1)",
+      "answers": [
+        "struct('cases:atoms', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], Q1)",
+      "answers": [
+        "struct('cases:atoms', [struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [er_smuk('Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], R1, S1, T1)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [er_smuk('Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], U1, U1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:known', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [er_smuk('Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], V1, W1, X1)",
+      "answers": [
+        "struct('cases:collect', [], [er_smuk('Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], Y1, Y1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], Z1)",
+      "answers": [
+        "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], A2)",
+      "answers": [
+        "struct('cases:reach', [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('er_blå', 'Boblen'), B2)",
+      "answers": [
+        "struct('cases:clause', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+        "struct('cases:clause', struct('er_blå', 'Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], C2, D2, E2)",
+      "answers": [
+        "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], F2, F2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], G2, H2, I2)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], J2, J2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], K2, L2, M2)",
+      "answers": [
+        "struct('cases:collect', [], [struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen')], N2, N2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], O2)",
+      "answers": [
+        "struct('cases:reach', [er_smuk('Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], P2)",
+      "answers": [
+        "struct('cases:reach', [struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], Q2)",
+      "answers": [
+        "struct('cases:reach', [], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), er_smuk('Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')",
+      "answers": [
+        "struct('cases:solve', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], R2)",
+      "answers": [
+        "struct('cases:next', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], struct('cases:unit', never(er_smuk('Boblen'))))",
+        "struct('cases:next', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], struct('cases:split', never(er_smuk('Boblen'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [S2], [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": [
+        "struct('cases:member', [never(er_smuk('Boblen'))], [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [T2], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [U2], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [V2], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [W2], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(er_smuk('Boblen'))), [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(er_smuk('Boblen'))), [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(er_smuk('Boblen')), X2)",
+      "answers": [
+        "struct('cases:opposite', never(er_smuk('Boblen')), er_smuk('Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), 'none')",
+      "answers": [
+        "struct('cases:branch', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), Y2)",
+      "answers": [
+        "struct('cases:assume', [[never(er_smuk('Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [never(er_smuk('Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(er_smuk('Boblen')), [never(er_smuk('Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), Z2)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], er_smuk('Boblen'), A3)",
+      "answers": [
+        "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], er_smuk('Boblen'), [never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('er_blå', 'Boblen'))], er_smuk('Boblen'), B3)",
+      "answers": [
+        "struct('cases:without', [never(struct('er_blå', 'Boblen'))], er_smuk('Boblen'), [never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], er_smuk('Boblen'), C3)",
+      "answers": [
+        "struct('cases:without', [], er_smuk('Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), D3)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [never(struct('er_grøn', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], er_smuk('Boblen'), E3)",
+      "answers": [
+        "struct('cases:without', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], er_smuk('Boblen'), [never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('er_grøn', 'Boblen'))], er_smuk('Boblen'), F3)",
+      "answers": [
+        "struct('cases:without', [never(struct('er_grøn', 'Boblen'))], er_smuk('Boblen'), [never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), G3)",
+      "answers": [
+        "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(er_smuk('Boblen')), er_smuk('Boblen'), [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(er_smuk('Boblen')), [struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], er_smuk('Boblen'), H3)",
+      "answers": [
+        "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], er_smuk('Boblen'), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_blå', 'Boblen')], er_smuk('Boblen'), I3)",
+      "answers": [
+        "struct('cases:without', [struct('er_blå', 'Boblen')], er_smuk('Boblen'), [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(er_smuk('Boblen')), er_smuk('Boblen'), J3)",
+      "answers": [
+        "struct('cases:assume', [], never(er_smuk('Boblen')), er_smuk('Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], K3)",
+      "answers": [
+        "struct('cases:solve', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], L3)",
+      "answers": [
+        "struct('cases:next', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], struct('cases:unit', never(struct('er_blå', 'Boblen'))))",
+        "struct('cases:next', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], struct('cases:unit', never(struct('er_grøn', 'Boblen'))))",
+        "struct('cases:next', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], struct('cases:split', never(struct('er_blå', 'Boblen'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [M3], [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('er_blå', 'Boblen'))], [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+        "struct('cases:member', [never(struct('er_grøn', 'Boblen'))], [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N3], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('er_grøn', 'Boblen'))], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('er_blå', 'Boblen'))), [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], O3)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('er_blå', 'Boblen'))), [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(struct('er_blå', 'Boblen')), P3)",
+      "answers": [
+        "struct('cases:opposite', never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), Q3)",
+      "answers": [
+        "struct('cases:branch', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), R3)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('er_blå', 'Boblen'))], [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_blå', 'Boblen')), [never(struct('er_blå', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(struct('er_blå', 'Boblen')), [never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_blå', 'Boblen')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), S3)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_blå', 'Boblen')), [never(struct('er_grøn', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('er_grøn', 'Boblen'))], struct('er_blå', 'Boblen'), T3)",
+      "answers": [
+        "struct('cases:without', [never(struct('er_grøn', 'Boblen'))], struct('er_blå', 'Boblen'), [never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], struct('er_blå', 'Boblen'), U3)",
+      "answers": [
+        "struct('cases:without', [], struct('er_blå', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), V3)",
+      "answers": [
+        "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')]], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), [[struct('er_grøn', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_blå', 'Boblen')), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_blå', 'Boblen')), [struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], struct('er_blå', 'Boblen'), W3)",
+      "answers": [
+        "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_blå', 'Boblen')], struct('er_blå', 'Boblen'), X3)",
+      "answers": [
+        "struct('cases:without', [struct('er_blå', 'Boblen')], struct('er_blå', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), Y3)",
+      "answers": [
+        "struct('cases:assume', [], never(struct('er_blå', 'Boblen')), struct('er_blå', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], Z3)",
+      "answers": [
+        "struct('cases:solve', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], A4)",
+      "answers": [
+        "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], struct('cases:unit', never(struct('er_grøn', 'Boblen'))))",
+        "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], struct('cases:unit', struct('er_grøn', 'Boblen')))",
+        "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], struct('cases:split', never(struct('er_grøn', 'Boblen'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('er_grøn', 'Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B4], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('er_grøn', 'Boblen'))], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])",
+        "struct('cases:member', [struct('er_grøn', 'Boblen')], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C4], [[struct('er_grøn', 'Boblen')]])",
+      "answers": [
+        "struct('cases:member', [struct('er_grøn', 'Boblen')], [[struct('er_grøn', 'Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('er_grøn', 'Boblen'))), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], D4)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('er_grøn', 'Boblen'))), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(struct('er_grøn', 'Boblen')), E4)",
+      "answers": [
+        "struct('cases:opposite', never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), F4)",
+      "answers": [
+        "struct('cases:branch', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), G4)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [never(struct('er_grøn', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(struct('er_grøn', 'Boblen')), [never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), H4)",
+      "answers": [
+        "struct('cases:assume', [[struct('er_grøn', 'Boblen')]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [struct('er_grøn', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_grøn', 'Boblen')], struct('er_grøn', 'Boblen'), I4)",
+      "answers": [
+        "struct('cases:without', [struct('er_grøn', 'Boblen')], struct('er_grøn', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], struct('er_grøn', 'Boblen'), J4)",
+      "answers": [
+        "struct('cases:without', [], struct('er_grøn', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), K4)",
+      "answers": [
+        "struct('cases:assume', [], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[]], L4)",
+      "answers": [
+        "struct('cases:solve', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[]], M4)",
+      "answers": [
+        "struct('cases:next', [[]], 'empty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[]])",
+      "answers": [
+        "struct('cases:member', [], [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N4], [[]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', 'empty', [[]], O4)",
+      "answers": [
+        "struct('cases:step', 'empty', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', struct('er_grøn', P4))",
+      "answers": [
+        "struct('cases:possible', struct('er_grøn', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', struct('er_blå', Q4))",
+      "answers": [
+        "struct('cases:possible', struct('er_blå', 'Boblen'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "er_smuk(R4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'åbent tilfælde', S4, T4)",
+      "answers": [
+        "struct('le:answer', 'åbent tilfælde', 'Boblen', [struct('er_blå', 'Boblen'), er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "open_case(struct('er_grøn', U4), V4)",
+      "answers": [
+        "open_case(struct('er_grøn', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', struct('er_grøn', 'Boblen'), W4)",
+      "answers": [
+        "struct('cases:connected', struct('er_grøn', 'Boblen'), [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_grøn', 'Boblen')], [], X4)",
+      "answers": [
+        "struct('cases:reach', [struct('er_grøn', 'Boblen')], [], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [], Y4, Z4, A5)",
+      "answers": [
+        "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], ...B5], B5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [], C5)",
+      "answers": [
+        "struct('cases:atoms', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('er_blå', 'Boblen')], [], D5)",
+      "answers": [
+        "struct('cases:atoms', [struct('er_blå', 'Boblen')], [], [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], E5, F5, G5)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], ...H5], H5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], I5)",
+      "answers": [
+        "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], J5)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], K5)",
+      "answers": [
+        "struct('cases:atoms', [], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], L5, M5, N5)",
+      "answers": [
+        "struct('cases:collect', [], [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], O5, O5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen')], P5)",
+      "answers": [
+        "struct('cases:reach', [er_smuk('Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen')], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [struct('er_grøn', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], Q5, R5, S5)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], ...T5], T5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_grøn', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], U5)",
+      "answers": [
+        "struct('cases:atoms', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], V5)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('er_blå', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], W5)",
+      "answers": [
+        "struct('cases:atoms', [], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [struct('er_grøn', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], X5, Y5, Z5)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))]], [struct('er_grøn', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], A6, A6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:known', [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('er_grøn', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], B6, C6, D6)",
+      "answers": [
+        "struct('cases:collect', [], [struct('er_grøn', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], E6, E6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], F6)",
+      "answers": [
+        "struct('cases:reach', [er_smuk('Boblen'), struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], G6)",
+      "answers": [
+        "struct('cases:reach', [struct('er_blå', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], H6, I6, J6)",
+      "answers": [
+        "struct('cases:collect', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], K6, K6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:known', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], L6, M6, N6)",
+      "answers": [
+        "struct('cases:collect', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], O6, O6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:known', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], P6, Q6, R6)",
+      "answers": [
+        "struct('cases:collect', [], [er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], S6, S6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], T6)",
+      "answers": [
+        "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_grøn', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], U6)",
+      "answers": [
+        "struct('cases:reach', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], V6)",
+      "answers": [
+        "struct('cases:reach', [struct('er_blå', 'Boblen')], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], W6)",
+      "answers": [
+        "struct('cases:reach', [], [struct('er_blå', 'Boblen'), er_smuk('Boblen'), struct('er_grøn', 'Boblen')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', X6))",
+      "answers": [
+        "struct('cases:solve', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], Y6)",
+      "answers": [
+        "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:unit', never(struct('er_grøn', 'Boblen'))))",
+        "struct('cases:next', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:split', never(struct('er_grøn', 'Boblen'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z6], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": [
+        "struct('cases:member', [never(struct('er_grøn', 'Boblen'))], [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A7], [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B7], [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C7], [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('er_grøn', 'Boblen'))), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', D7))",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('er_grøn', 'Boblen'))), [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), struct('cases:open', E7))",
+      "answers": [
+        "struct('cases:branch', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), struct('cases:open', [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), F7)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('er_grøn', 'Boblen'))], [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), G7)",
+      "answers": [
+        "struct('cases:assume', [[struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [struct('er_blå', 'Boblen')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], struct('er_grøn', 'Boblen'), H7)",
+      "answers": [
+        "struct('cases:without', [struct('er_grøn', 'Boblen'), struct('er_blå', 'Boblen')], struct('er_grøn', 'Boblen'), [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('er_blå', 'Boblen')], struct('er_grøn', 'Boblen'), I7)",
+      "answers": [
+        "struct('cases:without', [struct('er_blå', 'Boblen')], struct('er_grøn', 'Boblen'), [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), J7)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])",
+      "answers": [
+        "struct('cases:member', never(struct('er_grøn', 'Boblen')), [er_smuk('Boblen'), never(struct('er_grøn', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), K7)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], never(struct('er_grøn', 'Boblen')), struct('er_grøn', 'Boblen'), [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('er_grøn', 'Boblen')), [never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], struct('er_grøn', 'Boblen'), L7)",
+      "answers": [
+        "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], struct('er_grøn', 'Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('er_blå', 'Boblen'))], struct('er_grøn', 'Boblen'), M7)",
+      "answers": [
+        "struct('cases:without', [never(struct('er_blå', 'Boblen'))], struct('er_grøn', 'Boblen'), [never(struct('er_blå', 'Boblen'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], N7)",
+      "answers": [
+        "struct('cases:solve', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', [struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], O7)",
+      "answers": [
+        "struct('cases:next', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:unit', struct('er_blå', 'Boblen')))",
+        "struct('cases:next', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:split', struct('er_blå', 'Boblen')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [P7], [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])",
+      "answers": [
+        "struct('cases:member', [struct('er_blå', 'Boblen')], [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', struct('er_blå', 'Boblen')), [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], Q7)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', struct('er_blå', 'Boblen')), [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('cases:open', [struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', struct('er_blå', 'Boblen'), R7)",
+      "answers": [
+        "struct('cases:opposite', struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), S7)",
+      "answers": [
+        "struct('cases:branch', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), struct('cases:open', [struct('er_blå', 'Boblen'), er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), T7)",
+      "answers": [
+        "struct('cases:assume', [[struct('er_blå', 'Boblen')], [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), [[er_smuk('Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), U7)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))]], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), [[er_smuk('Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('er_blå', 'Boblen'), [never(struct('er_blå', 'Boblen'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], never(struct('er_blå', 'Boblen')), V7)",
+      "answers": [
+        "struct('cases:without', [er_smuk('Boblen'), never(struct('er_blå', 'Boblen'))], never(struct('er_blå', 'Boblen')), [er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('er_blå', 'Boblen'))], never(struct('er_blå', 'Boblen')), W7)",
+      "answers": [
+        "struct('cases:without', [never(struct('er_blå', 'Boblen'))], never(struct('er_blå', 'Boblen')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], never(struct('er_blå', 'Boblen')), X7)",
+      "answers": [
+        "struct('cases:without', [], never(struct('er_blå', 'Boblen')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), Y7)",
+      "answers": [
+        "struct('cases:assume', [], struct('er_blå', 'Boblen'), never(struct('er_blå', 'Boblen')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[er_smuk('Boblen')]], Z7)",
+      "answers": [
+        "struct('cases:solve', [[er_smuk('Boblen')]], struct('cases:open', [er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[er_smuk('Boblen')]], A8)",
+      "answers": [
+        "struct('cases:next', [[er_smuk('Boblen')]], struct('cases:unit', er_smuk('Boblen')))",
+        "struct('cases:next', [[er_smuk('Boblen')]], struct('cases:split', er_smuk('Boblen')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[er_smuk('Boblen')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B8], [[er_smuk('Boblen')]])",
+      "answers": [
+        "struct('cases:member', [er_smuk('Boblen')], [[er_smuk('Boblen')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', er_smuk('Boblen')), [[er_smuk('Boblen')]], C8)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', er_smuk('Boblen')), [[er_smuk('Boblen')]], struct('cases:open', [er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', er_smuk('Boblen'), D8)",
+      "answers": [
+        "struct('cases:opposite', er_smuk('Boblen'), never(er_smuk('Boblen')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[er_smuk('Boblen')]], er_smuk('Boblen'), never(er_smuk('Boblen')), E8)",
+      "answers": [
+        "struct('cases:branch', [[er_smuk('Boblen')]], er_smuk('Boblen'), never(er_smuk('Boblen')), struct('cases:open', [er_smuk('Boblen')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[er_smuk('Boblen')]], er_smuk('Boblen'), never(er_smuk('Boblen')), F8)",
+      "answers": [
+        "struct('cases:assume', [[er_smuk('Boblen')]], er_smuk('Boblen'), never(er_smuk('Boblen')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], er_smuk('Boblen'), never(er_smuk('Boblen')), G8)",
+      "answers": [
+        "struct('cases:assume', [], er_smuk('Boblen'), never(er_smuk('Boblen')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [], H8)",
+      "answers": [
+        "struct('cases:solve', [], struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', I8, [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', never(struct('er_grøn', 'Boblen')), [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')])",
+        "struct('cases:member', struct('er_blå', 'Boblen'), [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')])",
+        "struct('cases:member', er_smuk('Boblen'), [never(struct('er_grøn', 'Boblen')), struct('er_blå', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', J8, [struct('er_blå', 'Boblen'), er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', struct('er_blå', 'Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen')])",
+        "struct('cases:member', er_smuk('Boblen'), [struct('er_blå', 'Boblen'), er_smuk('Boblen')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K8, [er_smuk('Boblen')])",
+      "answers": [
+        "struct('cases:member', er_smuk('Boblen'), [er_smuk('Boblen')])"
       ]
     }
   ]

@@ -1,34 +1,38 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/provenance#",
+    "eymsg": "https://eyereasoner.github.io/eyemind/vocab/message#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA'))"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :reportedBy, :stationA)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :graph, :readings)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#temperature'), 24)"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :temperature, 24)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB'))"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :reportedBy, :stationB)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :graph, :readings)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#temperature'), 27)"
+      "term": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :temperature, 27)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :reportedBy, :stationA)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -41,7 +45,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationA')"
+          "value": ":stationA"
         },
         {
           "variable": "Named",
@@ -49,7 +53,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -61,51 +65,51 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), iri('https://example.org/provenance#temperature'), 24))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationA))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), :temperature, 24))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
       "by": "clause(11)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA')))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationA))",
       "by": "clause(17)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
       "by": "clause(18)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, :readings)",
       "by": "clause(19)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), iri('https://example.org/provenance#temperature'), 24))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), :temperature, 24))",
       "by": "clause(20)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :graph, :readings)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -118,7 +122,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationA')"
+          "value": ":stationA"
         },
         {
           "variable": "Named",
@@ -126,7 +130,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -138,16 +142,16 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), iri('https://example.org/provenance#temperature'), 24))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationA))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), :temperature, 24))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#temperature'), 24)",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :temperature, 24)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -160,7 +164,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationA')"
+          "value": ":stationA"
         },
         {
           "variable": "Named",
@@ -168,7 +172,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -180,16 +184,16 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), iri('https://example.org/provenance#temperature'), 24))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationA))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), :temperature, 24))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :reportedBy, :stationB)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -202,7 +206,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationB')"
+          "value": ":stationB"
         },
         {
           "variable": "Named",
@@ -210,7 +214,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -222,51 +226,51 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), iri('https://example.org/provenance#temperature'), 27))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationB))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), :temperature, 27))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
       "by": "clause(16)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB')))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationB))",
       "by": "clause(21)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
       "by": "clause(22)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, :readings)",
       "by": "clause(23)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), iri('https://example.org/provenance#temperature'), 27))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), :temperature, 27))",
       "by": "clause(24)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :graph, :readings)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -279,7 +283,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationB')"
+          "value": ":stationB"
         },
         {
           "variable": "Named",
@@ -287,7 +291,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -299,16 +303,16 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), iri('https://example.org/provenance#temperature'), 27))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationB))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), :temperature, 27))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#temperature'), 27)",
+      "fact": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :temperature, 27)",
       "by": "clause(25)",
       "bindings": [
         {
@@ -321,7 +325,7 @@
         },
         {
           "variable": "Station",
-          "value": "iri('https://example.org/provenance#stationB')"
+          "value": ":stationB"
         },
         {
           "variable": "Named",
@@ -329,7 +333,7 @@
         },
         {
           "variable": "Graph",
-          "value": "iri('https://example.org/provenance#readings')"
+          "value": ":readings"
         },
         {
           "variable": "Reading",
@@ -341,111 +345,111 @@
         }
       ],
       "uses": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB')))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), iri('https://example.org/provenance#temperature'), 27))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationB))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), :temperature, 27))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#temperature'), 24)",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#temperature'), 27)"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :reportedBy, :stationA)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :graph, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :temperature, 24)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :reportedBy, :stationB)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :graph, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :temperature, 27)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('https://example.org/provenance#reportedBy'), B)",
+      "goal": "rdf(A, :reportedBy, B)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :reportedBy, :stationA)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :reportedBy, :stationB)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), D)",
+      "goal": "rdf(C, eymsg:payload, D)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'))",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), eymsg:payload, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), E))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, E))",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationA')))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationA))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), F)",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, F)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), G)",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, G)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:graphName, :readings)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(H, iri('https://example.org/provenance#temperature'), I))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(H, :temperature, I))",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), iri('https://example.org/provenance#temperature'), 24))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message1.reading'), :temperature, 24))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), E))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, E))",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(iri('https://example.org/provenance#dataset'), iri('https://example.org/provenance#reportedBy'), iri('https://example.org/provenance#stationB')))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:triple, triple(:dataset, :reportedBy, :stationB))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), F)",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, F)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/payload'), eymsg:namedGraph, iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), G)",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, G)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), iri('https://example.org/provenance#readings'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:graphName, :readings)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(H, iri('https://example.org/provenance#temperature'), I))",
+      "goal": "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(H, :temperature, I))",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), iri('https://example.org/provenance#temperature'), 27))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2/graph1'), eymsg:triple, triple(bnode('n3', 's1.message-provenance-n3.trig#message2.reading'), :temperature, 27))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(J, iri('https://example.org/provenance#graph'), K)",
+      "goal": "rdf(J, :graph, K)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#graph'), iri('https://example.org/provenance#readings'))"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :graph, :readings)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :graph, :readings)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(L, iri('https://example.org/provenance#temperature'), M)",
+      "goal": "rdf(L, :temperature, M)",
       "answers": [
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), iri('https://example.org/provenance#temperature'), 24)",
-        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('https://example.org/provenance#temperature'), 27)"
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message1'), :temperature, 24)",
+        "rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), :temperature, 27)"
       ]
     }
   ]

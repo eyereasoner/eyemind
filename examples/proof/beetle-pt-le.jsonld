@@ -4,27 +4,1731 @@
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'belo')"
+      "term": "struct('le:answer', 'belo', 'o Carocha')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'caso aberto', 'o Carocha', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', struct('é_verde', 'o Carocha'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', struct('é_azul', 'o Carocha'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', struct('é_belo', 'o Carocha'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('é_um_automóvel', 'o Carocha')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'o Carocha'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:possible', A)",
+      "facts": [
+        "struct('cases:possible', struct('é_verde', 'o Carocha'))",
+        "struct('cases:possible', struct('é_azul', 'o Carocha'))",
+        "struct('cases:possible', struct('é_belo', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:clause', A, B)",
+      "facts": [
+        "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+        "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+        "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+        "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+        "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+        "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('é_belo', A)",
+      "facts": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'belo')",
+      "goal": "struct('le:answer', 'belo', A)",
       "answers": [
-        "struct('le:answer', 'belo')"
+        "struct('le:answer', 'belo', 'o Carocha')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('é_belo', 'o Carocha')",
+      "goal": "certain(struct('é_belo', B))",
       "answers": [
-        "struct('é_belo', 'o Carocha')"
+        "certain(struct('é_belo', 'o Carocha'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "tem_a_propriedade_ou('o Carocha', A, B)",
+      "goal": "struct('cases:possible', struct('é_belo', C))",
       "answers": [
-        "tem_a_propriedade_ou('o Carocha', 'verde', 'azul')"
+        "struct('cases:possible', struct('é_belo', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', struct('é_belo', 'o Carocha'), D)",
+      "answers": [
+        "struct('cases:connected', struct('é_belo', 'o Carocha'), [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_belo', 'o Carocha')], [], E)",
+      "answers": [
+        "struct('cases:reach', [struct('é_belo', 'o Carocha')], [], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('é_belo', 'o Carocha'), F)",
+      "answers": [
+        "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+        "struct('cases:clause', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [], [], G, H, I)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], ...J], J)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K, [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+        "struct('cases:member', never(struct('é_azul', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', L, [never(struct('é_azul', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_azul', 'o Carocha')), [never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', struct('é_belo', 'o Carocha'), N)",
+      "answers": [
+        "struct('cases:atom', struct('é_belo', 'o Carocha'), struct('é_belo', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(struct('é_azul', 'o Carocha')), N)",
+      "answers": [
+        "struct('cases:atom', never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [], O)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('é_azul', 'o Carocha'))], [], P)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('é_azul', 'o Carocha'))], [], [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [], Q)",
+      "answers": [
+        "struct('cases:atoms', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], R, S, T)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], ...U], U)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V, [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+        "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W, [never(struct('é_verde', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_verde', 'o Carocha')), [never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(struct('é_verde', 'o Carocha')), X)",
+      "answers": [
+        "struct('cases:atom', never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], Y)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], Z)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], A1)",
+      "answers": [
+        "struct('cases:atoms', [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], B1, C1, D1)",
+      "answers": [
+        "struct('cases:collect', [], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], E1, E1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha')], F1)",
+      "answers": [
+        "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha')], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha')], G1)",
+      "answers": [
+        "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha')], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('é_verde', 'o Carocha'), H1)",
+      "answers": [
+        "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+        "struct('cases:clause', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], I1, J1, K1)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], ...L1], L1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], M1, N1, O1)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], ...P1], P1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', Q1, [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', R1, [struct('é_azul', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', struct('é_verde', 'o Carocha'), S1)",
+      "answers": [
+        "struct('cases:atom', struct('é_verde', 'o Carocha'), struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', struct('é_azul', 'o Carocha'), S1)",
+      "answers": [
+        "struct('cases:atom', struct('é_azul', 'o Carocha'), struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], T1)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], U1)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('é_belo', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], V1, W1, X1)",
+      "answers": [
+        "struct('cases:collect', [], [struct('é_belo', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], Y1, Y1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], Z1)",
+      "answers": [
+        "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], A2)",
+      "answers": [
+        "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', struct('é_azul', 'o Carocha'), B2)",
+      "answers": [
+        "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+        "struct('cases:clause', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], C2, D2, E2)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], F2, F2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], G2, H2, I2)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], J2, J2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], K2, L2, M2)",
+      "answers": [
+        "struct('cases:collect', [], [struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], N2, N2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], O2)",
+      "answers": [
+        "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_azul', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], P2)",
+      "answers": [
+        "struct('cases:reach', [struct('é_azul', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], Q2)",
+      "answers": [
+        "struct('cases:reach', [], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha'), struct('é_belo', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')",
+      "answers": [
+        "struct('cases:solve', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], R2)",
+      "answers": [
+        "struct('cases:next', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], struct('cases:unit', never(struct('é_belo', 'o Carocha'))))",
+        "struct('cases:next', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], struct('cases:split', never(struct('é_belo', 'o Carocha'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [S2], [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('é_belo', 'o Carocha'))], [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [T2], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [U2], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [V2], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [W2], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('é_belo', 'o Carocha'))), [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('é_belo', 'o Carocha'))), [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(struct('é_belo', 'o Carocha')), X2)",
+      "answers": [
+        "struct('cases:opposite', never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), 'none')",
+      "answers": [
+        "struct('cases:branch', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), Y2)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('é_belo', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [never(struct('é_belo', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_belo', 'o Carocha')), [never(struct('é_belo', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), Z2)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], struct('é_belo', 'o Carocha'), A3)",
+      "answers": [
+        "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], struct('é_belo', 'o Carocha'), [never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], struct('é_belo', 'o Carocha'), B3)",
+      "answers": [
+        "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], struct('é_belo', 'o Carocha'), [never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], struct('é_belo', 'o Carocha'), C3)",
+      "answers": [
+        "struct('cases:without', [], struct('é_belo', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), D3)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [never(struct('é_verde', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], struct('é_belo', 'o Carocha'), E3)",
+      "answers": [
+        "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], struct('é_belo', 'o Carocha'), [never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('é_verde', 'o Carocha'))], struct('é_belo', 'o Carocha'), F3)",
+      "answers": [
+        "struct('cases:without', [never(struct('é_verde', 'o Carocha'))], struct('é_belo', 'o Carocha'), [never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), G3)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_belo', 'o Carocha')), [struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_belo', 'o Carocha'), H3)",
+      "answers": [
+        "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_belo', 'o Carocha'), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_belo', 'o Carocha'), I3)",
+      "answers": [
+        "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_belo', 'o Carocha'), [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), J3)",
+      "answers": [
+        "struct('cases:assume', [], never(struct('é_belo', 'o Carocha')), struct('é_belo', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], K3)",
+      "answers": [
+        "struct('cases:solve', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], L3)",
+      "answers": [
+        "struct('cases:next', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], struct('cases:unit', never(struct('é_azul', 'o Carocha'))))",
+        "struct('cases:next', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], struct('cases:unit', never(struct('é_verde', 'o Carocha'))))",
+        "struct('cases:next', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], struct('cases:split', never(struct('é_azul', 'o Carocha'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [M3], [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('é_azul', 'o Carocha'))], [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+        "struct('cases:member', [never(struct('é_verde', 'o Carocha'))], [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N3], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('é_verde', 'o Carocha'))], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('é_azul', 'o Carocha'))), [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], O3)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('é_azul', 'o Carocha'))), [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(struct('é_azul', 'o Carocha')), P3)",
+      "answers": [
+        "struct('cases:opposite', never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), Q3)",
+      "answers": [
+        "struct('cases:branch', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), R3)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('é_azul', 'o Carocha'))], [never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_azul', 'o Carocha')), [never(struct('é_azul', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_azul', 'o Carocha')), [never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_azul', 'o Carocha')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), S3)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_azul', 'o Carocha')), [never(struct('é_verde', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('é_verde', 'o Carocha'))], struct('é_azul', 'o Carocha'), T3)",
+      "answers": [
+        "struct('cases:without', [never(struct('é_verde', 'o Carocha'))], struct('é_azul', 'o Carocha'), [never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], struct('é_azul', 'o Carocha'), U3)",
+      "answers": [
+        "struct('cases:without', [], struct('é_azul', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), V3)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), [[struct('é_verde', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_azul', 'o Carocha')), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_azul', 'o Carocha')), [struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_azul', 'o Carocha'), W3)",
+      "answers": [
+        "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_azul', 'o Carocha'), X3)",
+      "answers": [
+        "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_azul', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), Y3)",
+      "answers": [
+        "struct('cases:assume', [], never(struct('é_azul', 'o Carocha')), struct('é_azul', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], Z3)",
+      "answers": [
+        "struct('cases:solve', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], A4)",
+      "answers": [
+        "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], struct('cases:unit', never(struct('é_verde', 'o Carocha'))))",
+        "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], struct('cases:unit', struct('é_verde', 'o Carocha')))",
+        "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], struct('cases:split', never(struct('é_verde', 'o Carocha'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_verde', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B4], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [never(struct('é_verde', 'o Carocha'))], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])",
+        "struct('cases:member', [struct('é_verde', 'o Carocha')], [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C4], [[struct('é_verde', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [struct('é_verde', 'o Carocha')], [[struct('é_verde', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('é_verde', 'o Carocha'))), [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], D4)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('é_verde', 'o Carocha'))), [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(struct('é_verde', 'o Carocha')), E4)",
+      "answers": [
+        "struct('cases:opposite', never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), F4)",
+      "answers": [
+        "struct('cases:branch', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), G4)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [never(struct('é_verde', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_verde', 'o Carocha')), [never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), H4)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_verde', 'o Carocha')]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_verde', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_verde', 'o Carocha')], struct('é_verde', 'o Carocha'), I4)",
+      "answers": [
+        "struct('cases:without', [struct('é_verde', 'o Carocha')], struct('é_verde', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], struct('é_verde', 'o Carocha'), J4)",
+      "answers": [
+        "struct('cases:without', [], struct('é_verde', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), K4)",
+      "answers": [
+        "struct('cases:assume', [], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[]], L4)",
+      "answers": [
+        "struct('cases:solve', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[]], M4)",
+      "answers": [
+        "struct('cases:next', [[]], 'empty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[]])",
+      "answers": [
+        "struct('cases:member', [], [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N4], [[]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', 'empty', [[]], O4)",
+      "answers": [
+        "struct('cases:step', 'empty', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', struct('é_verde', P4))",
+      "answers": [
+        "struct('cases:possible', struct('é_verde', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', struct('é_azul', Q4))",
+      "answers": [
+        "struct('cases:possible', struct('é_azul', 'o Carocha'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('é_belo', R4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'caso aberto', S4, T4)",
+      "answers": [
+        "struct('le:answer', 'caso aberto', 'o Carocha', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "open_case(struct('é_verde', U4), V4)",
+      "answers": [
+        "open_case(struct('é_verde', 'o Carocha'), [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', struct('é_verde', 'o Carocha'), W4)",
+      "answers": [
+        "struct('cases:connected', struct('é_verde', 'o Carocha'), [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_verde', 'o Carocha')], [], X4)",
+      "answers": [
+        "struct('cases:reach', [struct('é_verde', 'o Carocha')], [], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [], [], Y4, Z4, A5)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [], [], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], ...B5], B5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [], C5)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('é_verde', 'o Carocha'))], [], D5)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('é_verde', 'o Carocha'))], [], [struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], E5, F5, G5)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], ...H5], H5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], I5)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], J5)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], K5)",
+      "answers": [
+        "struct('cases:atoms', [], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], L5, M5, N5)",
+      "answers": [
+        "struct('cases:collect', [], [], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], O5, O5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha')], P5)",
+      "answers": [
+        "struct('cases:reach', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha')], Q5)",
+      "answers": [
+        "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_verde', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_verde', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], R5, S5, T5)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], ...U5], U5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_verde', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_verde', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], V5)",
+      "answers": [
+        "struct('cases:atoms', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], W5)",
+      "answers": [
+        "struct('cases:atoms', [never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], X5, Y5, Z5)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')]], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], A6, A6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], B6, C6, D6)",
+      "answers": [
+        "struct('cases:collect', [], [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], E6, E6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], F6)",
+      "answers": [
+        "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], G6, H6, I6)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], J6, J6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], K6, L6, M6)",
+      "answers": [
+        "struct('cases:collect', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))]], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], N6, N6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:known', [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], O6, P6, Q6)",
+      "answers": [
+        "struct('cases:collect', [], [struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], R6, R6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], S6)",
+      "answers": [
+        "struct('cases:reach', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], T6)",
+      "answers": [
+        "struct('cases:reach', [struct('é_belo', 'o Carocha'), struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], U6)",
+      "answers": [
+        "struct('cases:reach', [struct('é_verde', 'o Carocha')], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], V6)",
+      "answers": [
+        "struct('cases:reach', [], [struct('é_belo', 'o Carocha'), struct('é_azul', 'o Carocha'), struct('é_verde', 'o Carocha')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', W6))",
+      "answers": [
+        "struct('cases:solve', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], X6)",
+      "answers": [
+        "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:unit', never(struct('é_verde', 'o Carocha'))))",
+        "struct('cases:next', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:split', never(struct('é_verde', 'o Carocha'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Y6], [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": [
+        "struct('cases:member', [never(struct('é_verde', 'o Carocha'))], [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z6], [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A7], [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B7], [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(struct('é_verde', 'o Carocha'))), [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', C7))",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(struct('é_verde', 'o Carocha'))), [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), struct('cases:open', D7))",
+      "answers": [
+        "struct('cases:branch', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), struct('cases:open', [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), E7)",
+      "answers": [
+        "struct('cases:assume', [[never(struct('é_verde', 'o Carocha'))], [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), F7)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))], [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])",
+      "answers": [
+        "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_verde', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), G7)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_azul', 'o Carocha')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_verde', 'o Carocha'), H7)",
+      "answers": [
+        "struct('cases:without', [struct('é_verde', 'o Carocha'), struct('é_azul', 'o Carocha')], struct('é_verde', 'o Carocha'), [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_verde', 'o Carocha'), I7)",
+      "answers": [
+        "struct('cases:without', [struct('é_azul', 'o Carocha')], struct('é_verde', 'o Carocha'), [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), J7)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], never(struct('é_verde', 'o Carocha')), struct('é_verde', 'o Carocha'), [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(struct('é_verde', 'o Carocha')), [never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], struct('é_verde', 'o Carocha'), K7)",
+      "answers": [
+        "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], struct('é_verde', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], struct('é_verde', 'o Carocha'), L7)",
+      "answers": [
+        "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], struct('é_verde', 'o Carocha'), [never(struct('é_azul', 'o Carocha'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], M7)",
+      "answers": [
+        "struct('cases:solve', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], N7)",
+      "answers": [
+        "struct('cases:next', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:unit', struct('é_azul', 'o Carocha')))",
+        "struct('cases:next', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:split', struct('é_azul', 'o Carocha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [O7], [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])",
+      "answers": [
+        "struct('cases:member', [struct('é_azul', 'o Carocha')], [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', struct('é_azul', 'o Carocha')), [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], P7)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', struct('é_azul', 'o Carocha')), [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('cases:open', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', struct('é_azul', 'o Carocha'), Q7)",
+      "answers": [
+        "struct('cases:opposite', struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), R7)",
+      "answers": [
+        "struct('cases:branch', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), struct('cases:open', [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), S7)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_azul', 'o Carocha')], [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), [[struct('é_belo', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), T7)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))]], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), [[struct('é_belo', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', struct('é_azul', 'o Carocha'), [never(struct('é_azul', 'o Carocha'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], never(struct('é_azul', 'o Carocha')), U7)",
+      "answers": [
+        "struct('cases:without', [struct('é_belo', 'o Carocha'), never(struct('é_azul', 'o Carocha'))], never(struct('é_azul', 'o Carocha')), [struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], never(struct('é_azul', 'o Carocha')), V7)",
+      "answers": [
+        "struct('cases:without', [never(struct('é_azul', 'o Carocha'))], never(struct('é_azul', 'o Carocha')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], never(struct('é_azul', 'o Carocha')), W7)",
+      "answers": [
+        "struct('cases:without', [], never(struct('é_azul', 'o Carocha')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), X7)",
+      "answers": [
+        "struct('cases:assume', [], struct('é_azul', 'o Carocha'), never(struct('é_azul', 'o Carocha')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[struct('é_belo', 'o Carocha')]], Y7)",
+      "answers": [
+        "struct('cases:solve', [[struct('é_belo', 'o Carocha')]], struct('cases:open', [struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[struct('é_belo', 'o Carocha')]], Z7)",
+      "answers": [
+        "struct('cases:next', [[struct('é_belo', 'o Carocha')]], struct('cases:unit', struct('é_belo', 'o Carocha')))",
+        "struct('cases:next', [[struct('é_belo', 'o Carocha')]], struct('cases:split', struct('é_belo', 'o Carocha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[struct('é_belo', 'o Carocha')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A8], [[struct('é_belo', 'o Carocha')]])",
+      "answers": [
+        "struct('cases:member', [struct('é_belo', 'o Carocha')], [[struct('é_belo', 'o Carocha')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', struct('é_belo', 'o Carocha')), [[struct('é_belo', 'o Carocha')]], B8)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', struct('é_belo', 'o Carocha')), [[struct('é_belo', 'o Carocha')]], struct('cases:open', [struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', struct('é_belo', 'o Carocha'), C8)",
+      "answers": [
+        "struct('cases:opposite', struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[struct('é_belo', 'o Carocha')]], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), D8)",
+      "answers": [
+        "struct('cases:branch', [[struct('é_belo', 'o Carocha')]], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), struct('cases:open', [struct('é_belo', 'o Carocha')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[struct('é_belo', 'o Carocha')]], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), E8)",
+      "answers": [
+        "struct('cases:assume', [[struct('é_belo', 'o Carocha')]], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), F8)",
+      "answers": [
+        "struct('cases:assume', [], struct('é_belo', 'o Carocha'), never(struct('é_belo', 'o Carocha')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [], G8)",
+      "answers": [
+        "struct('cases:solve', [], struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', H8, [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', never(struct('é_verde', 'o Carocha')), [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [never(struct('é_verde', 'o Carocha')), struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', I8, [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_azul', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])",
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_azul', 'o Carocha'), struct('é_belo', 'o Carocha')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', J8, [struct('é_belo', 'o Carocha')])",
+      "answers": [
+        "struct('cases:member', struct('é_belo', 'o Carocha'), [struct('é_belo', 'o Carocha')])"
       ]
     }
   ]

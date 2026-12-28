@@ -4,27 +4,1731 @@
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'bello')"
+      "term": "struct('le:answer', 'bello', 'el Escarabajo')"
+    },
+    {
+      "@type": "Claim",
+      "term": "struct('le:answer', 'caso abierto', 'el Escarabajo', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', es_verde('el Escarabajo'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', es_azul('el Escarabajo'))",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:possible', es_bello('el Escarabajo'))",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_azul('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "by": "clause(2)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "es_un_coche('el Escarabajo')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_verde('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+      "by": "clause(9)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "struct('cases:clause', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "by": "clause(10)",
+      "bindings": [
+        {
+          "variable": "X",
+          "value": "'el Escarabajo'"
+        }
+      ],
+      "uses": [
+        "struct('cases:possible', es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:possible', A)",
+      "facts": [
+        "struct('cases:possible', es_verde('el Escarabajo'))",
+        "struct('cases:possible', es_azul('el Escarabajo'))",
+        "struct('cases:possible', es_bello('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "struct('cases:clause', A, B)",
+      "facts": [
+        "struct('cases:clause', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+        "struct('cases:clause', es_azul('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+        "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+        "struct('cases:clause', es_verde('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+        "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+        "struct('cases:clause', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "es_bello(A)",
+      "facts": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:answer', 'bello')",
+      "goal": "struct('le:answer', 'bello', A)",
       "answers": [
-        "struct('le:answer', 'bello')"
+        "struct('le:answer', 'bello', 'el Escarabajo')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "es_bello('el Escarabajo')",
+      "goal": "certain(es_bello(B))",
       "answers": [
-        "es_bello('el Escarabajo')"
+        "certain(es_bello('el Escarabajo'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "tiene_la_propiedad_o('el Escarabajo', A, B)",
+      "goal": "struct('cases:possible', es_bello(C))",
       "answers": [
-        "tiene_la_propiedad_o('el Escarabajo', 'verde', 'azul')"
+        "struct('cases:possible', es_bello('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', es_bello('el Escarabajo'), D)",
+      "answers": [
+        "struct('cases:connected', es_bello('el Escarabajo'), [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_bello('el Escarabajo')], [], E)",
+      "answers": [
+        "struct('cases:reach', [es_bello('el Escarabajo')], [], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', es_bello('el Escarabajo'), F)",
+      "answers": [
+        "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+        "struct('cases:clause', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [], [], G, H, I)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], ...J], J)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', K, [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+        "struct('cases:member', never(es_azul('el Escarabajo')), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', L, [never(es_azul('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_azul('el Escarabajo')), [never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', M, [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', es_bello('el Escarabajo'), N)",
+      "answers": [
+        "struct('cases:atom', es_bello('el Escarabajo'), es_bello('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(es_azul('el Escarabajo')), N)",
+      "answers": [
+        "struct('cases:atom', never(es_azul('el Escarabajo')), es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [], O)",
+      "answers": [
+        "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [], [es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(es_azul('el Escarabajo'))], [], P)",
+      "answers": [
+        "struct('cases:atoms', [never(es_azul('el Escarabajo'))], [], [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [], Q)",
+      "answers": [
+        "struct('cases:atoms', [], [], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], R, S, T)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], ...U], U)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', V, [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+        "struct('cases:member', never(es_verde('el Escarabajo')), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', W, [never(es_verde('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_verde('el Escarabajo')), [never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', never(es_verde('el Escarabajo')), X)",
+      "answers": [
+        "struct('cases:atom', never(es_verde('el Escarabajo')), es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], Y)",
+      "answers": [
+        "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], Z)",
+      "answers": [
+        "struct('cases:atoms', [never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], A1)",
+      "answers": [
+        "struct('cases:atoms', [], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], B1, C1, D1)",
+      "answers": [
+        "struct('cases:collect', [], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], E1, E1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo')], F1)",
+      "answers": [
+        "struct('cases:reach', [es_bello('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo')], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo')], G1)",
+      "answers": [
+        "struct('cases:reach', [es_verde('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo')], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [es_bello('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', es_verde('el Escarabajo'), H1)",
+      "answers": [
+        "struct('cases:clause', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+        "struct('cases:clause', es_verde('el Escarabajo'), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], I1, J1, K1)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], ...L1], L1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], M1, N1, O1)",
+      "answers": [
+        "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], ...P1], P1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', Q1, [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+        "struct('cases:member', es_azul('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', R1, [es_azul('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', es_verde('el Escarabajo'), S1)",
+      "answers": [
+        "struct('cases:atom', es_verde('el Escarabajo'), es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atom', es_azul('el Escarabajo'), S1)",
+      "answers": [
+        "struct('cases:atom', es_azul('el Escarabajo'), es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_bello('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], T1)",
+      "answers": [
+        "struct('cases:atoms', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], U1)",
+      "answers": [
+        "struct('cases:atoms', [es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [es_bello('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], V1, W1, X1)",
+      "answers": [
+        "struct('cases:collect', [], [es_bello('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], Y1, Y1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], Z1)",
+      "answers": [
+        "struct('cases:reach', [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_verde('el Escarabajo'), [es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], A2)",
+      "answers": [
+        "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:clause', es_azul('el Escarabajo'), B2)",
+      "answers": [
+        "struct('cases:clause', es_azul('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+        "struct('cases:clause', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], C2, D2, E2)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], F2, F2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], G2, H2, I2)",
+      "answers": [
+        "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], J2, J2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], K2, L2, M2)",
+      "answers": [
+        "struct('cases:collect', [], [es_verde('el Escarabajo'), es_bello('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo')], N2, N2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], O2)",
+      "answers": [
+        "struct('cases:reach', [es_bello('el Escarabajo'), es_azul('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_azul('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], P2)",
+      "answers": [
+        "struct('cases:reach', [es_azul('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], Q2)",
+      "answers": [
+        "struct('cases:reach', [], [es_azul('el Escarabajo'), es_verde('el Escarabajo'), es_bello('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')",
+      "answers": [
+        "struct('cases:solve', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], R2)",
+      "answers": [
+        "struct('cases:next', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], struct('cases:unit', never(es_bello('el Escarabajo'))))",
+        "struct('cases:next', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], struct('cases:split', never(es_bello('el Escarabajo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [S2], [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [never(es_bello('el Escarabajo'))], [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [T2], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [U2], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [V2], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [W2], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(es_bello('el Escarabajo'))), [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(es_bello('el Escarabajo'))), [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(es_bello('el Escarabajo')), X2)",
+      "answers": [
+        "struct('cases:opposite', never(es_bello('el Escarabajo')), es_bello('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), 'none')",
+      "answers": [
+        "struct('cases:branch', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), Y2)",
+      "answers": [
+        "struct('cases:assume', [[never(es_bello('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [never(es_bello('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_bello('el Escarabajo')), [never(es_bello('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), Z2)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], es_bello('el Escarabajo'), A3)",
+      "answers": [
+        "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], es_bello('el Escarabajo'), [never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(es_azul('el Escarabajo'))], es_bello('el Escarabajo'), B3)",
+      "answers": [
+        "struct('cases:without', [never(es_azul('el Escarabajo'))], es_bello('el Escarabajo'), [never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], es_bello('el Escarabajo'), C3)",
+      "answers": [
+        "struct('cases:without', [], es_bello('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), D3)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [never(es_verde('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], es_bello('el Escarabajo'), E3)",
+      "answers": [
+        "struct('cases:without', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], es_bello('el Escarabajo'), [never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(es_verde('el Escarabajo'))], es_bello('el Escarabajo'), F3)",
+      "answers": [
+        "struct('cases:without', [never(es_verde('el Escarabajo'))], es_bello('el Escarabajo'), [never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), G3)",
+      "answers": [
+        "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_bello('el Escarabajo')), [es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_bello('el Escarabajo'), H3)",
+      "answers": [
+        "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_bello('el Escarabajo'), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_azul('el Escarabajo')], es_bello('el Escarabajo'), I3)",
+      "answers": [
+        "struct('cases:without', [es_azul('el Escarabajo')], es_bello('el Escarabajo'), [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), J3)",
+      "answers": [
+        "struct('cases:assume', [], never(es_bello('el Escarabajo')), es_bello('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], K3)",
+      "answers": [
+        "struct('cases:solve', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], L3)",
+      "answers": [
+        "struct('cases:next', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], struct('cases:unit', never(es_azul('el Escarabajo'))))",
+        "struct('cases:next', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], struct('cases:unit', never(es_verde('el Escarabajo'))))",
+        "struct('cases:next', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], struct('cases:split', never(es_azul('el Escarabajo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [M3], [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [never(es_azul('el Escarabajo'))], [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+        "struct('cases:member', [never(es_verde('el Escarabajo'))], [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N3], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [never(es_verde('el Escarabajo'))], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(es_azul('el Escarabajo'))), [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], O3)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(es_azul('el Escarabajo'))), [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(es_azul('el Escarabajo')), P3)",
+      "answers": [
+        "struct('cases:opposite', never(es_azul('el Escarabajo')), es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), Q3)",
+      "answers": [
+        "struct('cases:branch', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), R3)",
+      "answers": [
+        "struct('cases:assume', [[never(es_azul('el Escarabajo'))], [never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_azul('el Escarabajo')), [never(es_azul('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_azul('el Escarabajo')), [never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_azul('el Escarabajo')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), S3)",
+      "answers": [
+        "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_azul('el Escarabajo')), [never(es_verde('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(es_verde('el Escarabajo'))], es_azul('el Escarabajo'), T3)",
+      "answers": [
+        "struct('cases:without', [never(es_verde('el Escarabajo'))], es_azul('el Escarabajo'), [never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], es_azul('el Escarabajo'), U3)",
+      "answers": [
+        "struct('cases:without', [], es_azul('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), V3)",
+      "answers": [
+        "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), [[es_verde('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_azul('el Escarabajo')), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_azul('el Escarabajo')), [es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_azul('el Escarabajo'), W3)",
+      "answers": [
+        "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_azul('el Escarabajo'), [es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_azul('el Escarabajo')], es_azul('el Escarabajo'), X3)",
+      "answers": [
+        "struct('cases:without', [es_azul('el Escarabajo')], es_azul('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), Y3)",
+      "answers": [
+        "struct('cases:assume', [], never(es_azul('el Escarabajo')), es_azul('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], Z3)",
+      "answers": [
+        "struct('cases:solve', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], A4)",
+      "answers": [
+        "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], struct('cases:unit', never(es_verde('el Escarabajo'))))",
+        "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], struct('cases:unit', es_verde('el Escarabajo')))",
+        "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], struct('cases:split', never(es_verde('el Escarabajo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_verde('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B4], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [never(es_verde('el Escarabajo'))], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])",
+        "struct('cases:member', [es_verde('el Escarabajo')], [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [C4], [[es_verde('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [es_verde('el Escarabajo')], [[es_verde('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(es_verde('el Escarabajo'))), [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], D4)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(es_verde('el Escarabajo'))), [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', never(es_verde('el Escarabajo')), E4)",
+      "answers": [
+        "struct('cases:opposite', never(es_verde('el Escarabajo')), es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), F4)",
+      "answers": [
+        "struct('cases:branch', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), G4)",
+      "answers": [
+        "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [never(es_verde('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_verde('el Escarabajo')), [never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), H4)",
+      "answers": [
+        "struct('cases:assume', [[es_verde('el Escarabajo')]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [es_verde('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_verde('el Escarabajo')], es_verde('el Escarabajo'), I4)",
+      "answers": [
+        "struct('cases:without', [es_verde('el Escarabajo')], es_verde('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], es_verde('el Escarabajo'), J4)",
+      "answers": [
+        "struct('cases:without', [], es_verde('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), K4)",
+      "answers": [
+        "struct('cases:assume', [], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[]], L4)",
+      "answers": [
+        "struct('cases:solve', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[]], M4)",
+      "answers": [
+        "struct('cases:next', [[]], 'empty')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[]])",
+      "answers": [
+        "struct('cases:member', [], [[]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [N4], [[]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', 'empty', [[]], O4)",
+      "answers": [
+        "struct('cases:step', 'empty', [[]], 'none')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', es_verde(P4))",
+      "answers": [
+        "struct('cases:possible', es_verde('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:possible', es_azul(Q4))",
+      "answers": [
+        "struct('cases:possible', es_azul('el Escarabajo'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "es_bello(R4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('le:answer', 'caso abierto', S4, T4)",
+      "answers": [
+        "struct('le:answer', 'caso abierto', 'el Escarabajo', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "open_case(es_verde(U4), V4)",
+      "answers": [
+        "open_case(es_verde('el Escarabajo'), [es_azul('el Escarabajo'), es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:connected', es_verde('el Escarabajo'), W4)",
+      "answers": [
+        "struct('cases:connected', es_verde('el Escarabajo'), [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_verde('el Escarabajo')], [], X4)",
+      "answers": [
+        "struct('cases:reach', [es_verde('el Escarabajo')], [], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [], [], Y4, Z4, A5)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [], [], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], ...B5], B5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [], C5)",
+      "answers": [
+        "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(es_verde('el Escarabajo'))], [], D5)",
+      "answers": [
+        "struct('cases:atoms', [never(es_verde('el Escarabajo'))], [], [es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], E5, F5, G5)",
+      "answers": [
+        "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], ...H5], H5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], I5)",
+      "answers": [
+        "struct('cases:atoms', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], J5)",
+      "answers": [
+        "struct('cases:atoms', [es_azul('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], K5)",
+      "answers": [
+        "struct('cases:atoms', [], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], L5, M5, N5)",
+      "answers": [
+        "struct('cases:collect', [], [], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], O5, O5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo')], P5)",
+      "answers": [
+        "struct('cases:reach', [es_verde('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_verde('el Escarabajo'), [es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo')], Q5)",
+      "answers": [
+        "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_verde('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_verde('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], R5, S5, T5)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], ...U5], U5)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_verde('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_verde('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], V5)",
+      "answers": [
+        "struct('cases:atoms', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:atoms', [never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], W5)",
+      "answers": [
+        "struct('cases:atoms', [never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], X5, Y5, Z5)",
+      "answers": [
+        "struct('cases:collect', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')]], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], A6, A6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], B6, C6, D6)",
+      "answers": [
+        "struct('cases:collect', [], [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], E6, E6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], F6)",
+      "answers": [
+        "struct('cases:reach', [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], G6, H6, I6)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], J6, J6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], [es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], K6, L6, M6)",
+      "answers": [
+        "struct('cases:collect', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))]], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], N6, N6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:known', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:known', [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_verde('el Escarabajo'), [es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:collect', [], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], O6, P6, Q6)",
+      "answers": [
+        "struct('cases:collect', [], [es_azul('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], R6, R6)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], S6)",
+      "answers": [
+        "struct('cases:reach', [es_azul('el Escarabajo'), es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], T6)",
+      "answers": [
+        "struct('cases:reach', [es_bello('el Escarabajo'), es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], U6)",
+      "answers": [
+        "struct('cases:reach', [es_verde('el Escarabajo')], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_verde('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_verde('el Escarabajo'), [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:reach', [], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], V6)",
+      "answers": [
+        "struct('cases:reach', [], [es_bello('el Escarabajo'), es_azul('el Escarabajo'), es_verde('el Escarabajo')], [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', W6))",
+      "answers": [
+        "struct('cases:solve', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], X6)",
+      "answers": [
+        "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:unit', never(es_verde('el Escarabajo'))))",
+        "struct('cases:next', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:split', never(es_verde('el Escarabajo'))))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Y6], [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": [
+        "struct('cases:member', [never(es_verde('el Escarabajo'))], [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [Z6], [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A7], [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [B7], [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', never(es_verde('el Escarabajo'))), [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', C7))",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', never(es_verde('el Escarabajo'))), [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), struct('cases:open', D7))",
+      "answers": [
+        "struct('cases:branch', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), struct('cases:open', [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), E7)",
+      "answers": [
+        "struct('cases:assume', [[never(es_verde('el Escarabajo'))], [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), F7)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))], [es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])",
+      "answers": [
+        "struct('cases:member', never(es_verde('el Escarabajo')), [es_bello('el Escarabajo'), never(es_verde('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), G7)",
+      "answers": [
+        "struct('cases:assume', [[es_verde('el Escarabajo'), es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [es_verde('el Escarabajo'), es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [es_azul('el Escarabajo')])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_verde('el Escarabajo'), H7)",
+      "answers": [
+        "struct('cases:without', [es_verde('el Escarabajo'), es_azul('el Escarabajo')], es_verde('el Escarabajo'), [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_azul('el Escarabajo')], es_verde('el Escarabajo'), I7)",
+      "answers": [
+        "struct('cases:without', [es_azul('el Escarabajo')], es_verde('el Escarabajo'), [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), J7)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], never(es_verde('el Escarabajo')), es_verde('el Escarabajo'), [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', never(es_verde('el Escarabajo')), [never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], es_verde('el Escarabajo'), K7)",
+      "answers": [
+        "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], es_verde('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(es_azul('el Escarabajo'))], es_verde('el Escarabajo'), L7)",
+      "answers": [
+        "struct('cases:without', [never(es_azul('el Escarabajo'))], es_verde('el Escarabajo'), [never(es_azul('el Escarabajo'))])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], M7)",
+      "answers": [
+        "struct('cases:solve', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', [es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], N7)",
+      "answers": [
+        "struct('cases:next', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:unit', es_azul('el Escarabajo')))",
+        "struct('cases:next', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:split', es_azul('el Escarabajo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [O7], [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])",
+      "answers": [
+        "struct('cases:member', [es_azul('el Escarabajo')], [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', es_azul('el Escarabajo')), [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], P7)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', es_azul('el Escarabajo')), [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], struct('cases:open', [es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', es_azul('el Escarabajo'), Q7)",
+      "answers": [
+        "struct('cases:opposite', es_azul('el Escarabajo'), never(es_azul('el Escarabajo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), R7)",
+      "answers": [
+        "struct('cases:branch', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), struct('cases:open', [es_azul('el Escarabajo'), es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), S7)",
+      "answers": [
+        "struct('cases:assume', [[es_azul('el Escarabajo')], [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), [[es_bello('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), T7)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))]], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), [[es_bello('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', es_azul('el Escarabajo'), [never(es_azul('el Escarabajo'))])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], never(es_azul('el Escarabajo')), U7)",
+      "answers": [
+        "struct('cases:without', [es_bello('el Escarabajo'), never(es_azul('el Escarabajo'))], never(es_azul('el Escarabajo')), [es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [never(es_azul('el Escarabajo'))], never(es_azul('el Escarabajo')), V7)",
+      "answers": [
+        "struct('cases:without', [never(es_azul('el Escarabajo'))], never(es_azul('el Escarabajo')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:without', [], never(es_azul('el Escarabajo')), W7)",
+      "answers": [
+        "struct('cases:without', [], never(es_azul('el Escarabajo')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), X7)",
+      "answers": [
+        "struct('cases:assume', [], es_azul('el Escarabajo'), never(es_azul('el Escarabajo')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [[es_bello('el Escarabajo')]], Y7)",
+      "answers": [
+        "struct('cases:solve', [[es_bello('el Escarabajo')]], struct('cases:open', [es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:next', [[es_bello('el Escarabajo')]], Z7)",
+      "answers": [
+        "struct('cases:next', [[es_bello('el Escarabajo')]], struct('cases:unit', es_bello('el Escarabajo')))",
+        "struct('cases:next', [[es_bello('el Escarabajo')]], struct('cases:split', es_bello('el Escarabajo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [], [[es_bello('el Escarabajo')]])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', [A8], [[es_bello('el Escarabajo')]])",
+      "answers": [
+        "struct('cases:member', [es_bello('el Escarabajo')], [[es_bello('el Escarabajo')]])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:step', struct('cases:unit', es_bello('el Escarabajo')), [[es_bello('el Escarabajo')]], B8)",
+      "answers": [
+        "struct('cases:step', struct('cases:unit', es_bello('el Escarabajo')), [[es_bello('el Escarabajo')]], struct('cases:open', [es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:opposite', es_bello('el Escarabajo'), C8)",
+      "answers": [
+        "struct('cases:opposite', es_bello('el Escarabajo'), never(es_bello('el Escarabajo')))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:branch', [[es_bello('el Escarabajo')]], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), D8)",
+      "answers": [
+        "struct('cases:branch', [[es_bello('el Escarabajo')]], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), struct('cases:open', [es_bello('el Escarabajo')]))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [[es_bello('el Escarabajo')]], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), E8)",
+      "answers": [
+        "struct('cases:assume', [[es_bello('el Escarabajo')]], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:assume', [], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), F8)",
+      "answers": [
+        "struct('cases:assume', [], es_bello('el Escarabajo'), never(es_bello('el Escarabajo')), [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:solve', [], G8)",
+      "answers": [
+        "struct('cases:solve', [], struct('cases:open', []))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', H8, [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', never(es_verde('el Escarabajo')), [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')])",
+        "struct('cases:member', es_azul('el Escarabajo'), [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')])",
+        "struct('cases:member', es_bello('el Escarabajo'), [never(es_verde('el Escarabajo')), es_azul('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', I8, [es_azul('el Escarabajo'), es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_azul('el Escarabajo'), [es_azul('el Escarabajo'), es_bello('el Escarabajo')])",
+        "struct('cases:member', es_bello('el Escarabajo'), [es_azul('el Escarabajo'), es_bello('el Escarabajo')])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "struct('cases:member', J8, [es_bello('el Escarabajo')])",
+      "answers": [
+        "struct('cases:member', es_bello('el Escarabajo'), [es_bello('el Escarabajo')])"
       ]
     }
   ]

@@ -1,6 +1,8 @@
 % query nice
-beetle is nice.
+it is certain that beetle is nice.
 
-% query properties
-beetle has property green.
-beetle has property nice.
+% query green
+it is certain that beetle is green.
+
+% query never pretty
+it is certain that it is never the case that beetle is pretty.

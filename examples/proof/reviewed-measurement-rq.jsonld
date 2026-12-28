@@ -1,6 +1,9 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/stations#"
+  },
   "statements": [
     {
       "@type": "Claim",
@@ -25,7 +28,7 @@
         },
         {
           "variable": "Rows",
-          "value": "[[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]]"
+          "value": "[[:northStation, 18, :northReview]]"
         },
         {
           "variable": "B",
@@ -33,8 +36,8 @@
         }
       ],
       "uses": [
-        "findall_sorted([A, B, C], and(srl_member([A], [[iri('https://example.org/stations#northStation')]]), rdf(A, iri('https://example.org/stations#temperatureC'), B, 'default_graph'), rdf(C, iri('https://example.org/stations#about'), triple(A, iri('https://example.org/stations#temperatureC'), B), 'default_graph'), rdf(C, iri('https://example.org/stations#status'), iri('https://example.org/stations#accepted'), 'default_graph')), [[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]])",
-        "sparql_nonempty([[iri('https://example.org/stations#northStation'), 18, iri('https://example.org/stations#northReview')]], 'true')"
+        "findall_sorted([A, B, C], and(srl_member([A], [[:northStation]]), rdf(A, :temperatureC, B, 'default_graph'), rdf(C, :about, triple(A, :temperatureC, B), 'default_graph'), rdf(C, :status, :accepted, 'default_graph')), [[:northStation, 18, :northReview]])",
+        "sparql_nonempty([[:northStation, 18, :northReview]], 'true')"
       ]
     },
     {
@@ -53,9 +56,9 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_member([B], [[iri('https://example.org/stations#northStation')]])",
+      "goal": "srl_member([B], [[:northStation]])",
       "answers": [
-        "srl_member([iri('https://example.org/stations#northStation')], [[iri('https://example.org/stations#northStation')]])"
+        "srl_member([:northStation], [[:northStation]])"
       ]
     },
     {

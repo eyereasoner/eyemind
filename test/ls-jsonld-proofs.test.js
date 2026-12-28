@@ -24,8 +24,35 @@ export const tests = {
       const lsJson = JSON.parse(document);
       assert.equal(lsJson['@context'], CONTEXT, name);
       assert.ok(isLsJsonProof(document), name);
-      assert.deepEqual(proofToLsJson(lsJsonToProof(lsJson)), lsJson, name);
+      assert.deepEqual(proofToLsJson(lsJsonToProof(lsJson), lsJson.prefixes), lsJson, name);
     }
+  },
+
+  'a proof writes IRIs with the prefixes of its input, and reads them back exactly'() {
+    const p = { '': 'http://e.org/', ex: 'http://e.org/x#', 'a-b': 'http://q.org/' };
+    const plain = "p(iri('http://e.org/x#a'), iri('http://e.org/b-1'), iri('http://q.org/9'), 'ex:a :b', iri('http://e.org/a/b'), iri('http://e.org/'), iri('http://e.org/it\\'s'))\n" +
+      "q(literal('1', datatype('http://e.org/x#t')), datatype(iri('http://e.org/x#t')), x_iri('http://e.org/b'), iri('http://z.org/ex:a'))\n" +
+      "step(p(A), clause(1), {A: iri('http://e.org/b')}, [r(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))])\n";
+    const document = proofToLsJson(plain, p);
+    assert.deepEqual(document.prefixes, { ex: 'http://e.org/x#', '': 'http://e.org/', 'a-b': 'http://q.org/', rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#' });
+    assert.equal(document.statements[0].term, "p(ex:a, :b-1, a-b:9, 'ex:a :b', iri('http://e.org/a/b'), iri('http://e.org/'), iri('http://e.org/it\\'s'))");
+    assert.equal(document.statements[1].term, "q(literal('1', datatype(ex:t)), datatype(iri('http://e.org/x#t')), x_iri('http://e.org/b'), iri('http://z.org/ex:a'))");
+    assert.equal(document.statements[2].bindings[0].value, ':b');
+    assert.equal(lsJsonToProof(document), plain);
+    assert.equal(lsJsonToProof(proofToLsJson(plain)), plain);
+    assert.ok(!('prefixes' in proofToLsJson('p(1)\n', p)));
+    // Another namespace makes another proof, which the program does not have.
+    const files = exampleFiles('socrates-n3'), path = join(temporaryFolder('prefixed-proof'), 'proof.jsonld');
+    const good = JSON.parse(cli(['--proof', '--to', 'ls-jsonld', ...files]).stdout);
+    const check = (proof) => { writeFileSync(path, JSON.stringify(proof)); return cli(['--check-proof', path, ...files]); };
+    assert.equal(check(good).code, 0);
+    assert.equal(check({ ...good, prefixes: { ...good.prefixes, '': 'http://example.org/other#' } }).code, 2);
+    assert.match(check({ ...good, prefixes: { rdf: good.prefixes.rdf } }).stdout, /the prefix of :\w+ is not declared/);
+    assert.match(check({ ...good, prefixes: ['x'] }).stdout, /prefixes must be an object/);
+    const cbor = join(temporaryFolder('prefixed-cbor'), 'proof.cborld');
+    const bytes = cli(['--proof', '--to', 'cbor-ld', ...files]);
+    writeFileSync(cbor, bytes.stdout, 'latin1');
+    assert.equal(cli(['--check-proof', cbor, ...files]).code, 0);
   },
 
   'the LS in JSON-LD proof in the specification is the proof eyemind writes for Socrates'() {

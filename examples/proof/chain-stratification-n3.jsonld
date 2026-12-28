@@ -1,224 +1,230 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))"
+      "term": "rdf(:ann, rdf:type, :Student)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'))"
+      "term": "rdf(:c1, :staff, :ann)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'))"
+      "term": "rdf(:c1, :staff, :tim)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'))"
+      "term": "rdf(:c1, :examiner, :tim)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
+      "fact": "rdf(:ann, rdf:type, :Student)",
       "by": "clause(12)",
       "bindings": [
         {
           "variable": "C",
-          "value": "iri('http://example.org/c1')"
+          "value": ":c1"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/ann')"
+          "value": ":ann"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'))"
+        "rdf(:c1, :participant, :ann)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'))",
+      "fact": "rdf(:c1, :participant, :ann)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'))",
+      "fact": "rdf(:c1, :staff, :ann)",
       "by": "clause(15)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/teacher')"
+          "value": ":teacher"
         },
         {
           "variable": "Q",
-          "value": "iri('http://example.org/staff')"
+          "value": ":staff"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/c1')"
+          "value": ":c1"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/ann')"
+          "value": ":ann"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'))"
+        "rdf(:teacher, rdfs:subPropertyOf, :staff)",
+        "rdf(:c1, :teacher, :ann)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'))",
+      "fact": "rdf(:teacher, rdfs:subPropertyOf, :staff)",
       "by": "clause(4)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'))",
+      "fact": "rdf(:c1, :teacher, :ann)",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'))",
+      "fact": "rdf(:c1, :staff, :tim)",
       "by": "clause(15)",
       "bindings": [
         {
           "variable": "P",
-          "value": "iri('http://example.org/teacher')"
+          "value": ":teacher"
         },
         {
           "variable": "Q",
-          "value": "iri('http://example.org/staff')"
+          "value": ":staff"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/c1')"
+          "value": ":c1"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/tim')"
+          "value": ":tim"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'))"
+        "rdf(:teacher, rdfs:subPropertyOf, :staff)",
+        "rdf(:c1, :teacher, :tim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'))",
+      "fact": "rdf(:c1, :teacher, :tim)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'))",
+      "fact": "rdf(:c1, :examiner, :tim)",
       "by": "clause(13)",
       "bindings": [
         {
           "variable": "C",
-          "value": "iri('http://example.org/c1')"
+          "value": ":c1"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/tim')"
+          "value": ":tim"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'))",
-        "not(rdf(iri('http://example.org/tim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student')))"
+        "rdf(:c1, :teacher, :tim)",
+        "not(rdf(:tim, rdf:type, :Student))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'))"
+        "rdf(:ann, rdf:type, :Student)",
+        "rdf(:c1, :staff, :ann)",
+        "rdf(:c1, :staff, :tim)",
+        "rdf(:c1, :examiner, :tim)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
+      "goal": "rdf(A, rdf:type, :Student)",
       "answers": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))"
+        "rdf(:ann, rdf:type, :Student)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(B, iri('http://example.org/participant'), C)",
+      "goal": "rdf(B, :participant, C)",
       "answers": [
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'))"
+        "rdf(:c1, :participant, :ann)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/teacher'), E)",
+      "goal": "rdf(D, :teacher, E)",
       "answers": [
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'))"
+        "rdf(:c1, :teacher, :ann)",
+        "rdf(:c1, :teacher, :tim)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
+      "goal": "rdf(:ann, rdf:type, :Student)",
       "answers": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))"
+        "rdf(:ann, rdf:type, :Student)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/tim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
+      "goal": "rdf(:tim, rdf:type, :Student)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), G)",
+      "goal": "rdf(F, rdfs:subPropertyOf, G)",
       "answers": [
-        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'))"
+        "rdf(:teacher, rdfs:subPropertyOf, :staff)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/staff'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), H)",
+      "goal": "rdf(:staff, rdfs:subPropertyOf, H)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(I, iri('http://example.org/examiner'), J)",
+      "goal": "rdf(I, :examiner, J)",
       "answers": [
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'))"
+        "rdf(:c1, :examiner, :tim)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "rdf(K, L, M)",
       "answers": [
-        "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/ann'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/staff'), iri('http://example.org/tim'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/examiner'), iri('http://example.org/tim'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/participant'), iri('http://example.org/ann'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/ann'))",
-        "rdf(iri('http://example.org/c1'), iri('http://example.org/teacher'), iri('http://example.org/tim'))",
-        "rdf(iri('http://example.org/teacher'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/staff'))",
-        "rdf(graph([rdf(qvar('c'), iri('http://example.org/participant'), qvar('p'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('p'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))]))",
-        "rdf(graph([rdf(qvar('c'), iri('http://example.org/teacher'), qvar('p')), rdf(qbnode('#1.3'), iri('http://www.w3.org/2000/10/swap/log#notIncludes'), graph([rdf(qvar('p'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Student'))]))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('c'), iri('http://example.org/examiner'), qvar('p'))]))",
-        "rdf(graph([rdf(qvar('p'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), qvar('q')), rdf(qvar('q'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), qvar('r'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('p'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), qvar('r'))]))",
-        "rdf(graph([rdf(qvar('p'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), qvar('q')), rdf(qvar('x'), qvar('p'), qvar('y'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('x'), qvar('q'), qvar('y'))]))",
-        "rdf(graph([rdf(iri('http://example.org/examiner'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://example.org/participant'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(graph([rdf(iri('http://example.org/examiner'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "rdf(graph([rdf(iri('http://example.org/examiner'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:ann, rdf:type, :Student)",
+        "rdf(:c1, :staff, :ann)",
+        "rdf(:c1, :staff, :tim)",
+        "rdf(:c1, :examiner, :tim)",
+        "rdf(:c1, :participant, :ann)",
+        "rdf(:c1, :teacher, :ann)",
+        "rdf(:c1, :teacher, :tim)",
+        "rdf(:teacher, rdfs:subPropertyOf, :staff)",
+        "rdf(graph([rdf(qvar('c'), :participant, qvar('p'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('p'), rdf:type, :Student)]))",
+        "rdf(graph([rdf(qvar('c'), :teacher, qvar('p')), rdf(qbnode('#1.3'), iri('http://www.w3.org/2000/10/swap/log#notIncludes'), graph([rdf(qvar('p'), rdf:type, :Student)]))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('c'), :examiner, qvar('p'))]))",
+        "rdf(graph([rdf(qvar('p'), rdfs:subPropertyOf, qvar('q')), rdf(qvar('q'), rdfs:subPropertyOf, qvar('r'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('p'), rdfs:subPropertyOf, qvar('r'))]))",
+        "rdf(graph([rdf(qvar('p'), rdfs:subPropertyOf, qvar('q')), rdf(qvar('x'), qvar('p'), qvar('y'))]), iri('http://www.w3.org/2000/10/swap/log#implies'), graph([rdf(qvar('x'), qvar('q'), qvar('y'))]))",
+        "rdf(graph([rdf(:examiner, rdfs:subPropertyOf, :participant)]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype(xsd:boolean)))",
+        "rdf(graph([rdf(:examiner, rdfs:subPropertyOf, rdfs:subPropertyOf)]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype(xsd:boolean)))",
+        "rdf(graph([rdf(:examiner, rdfs:subPropertyOf, rdf:type)]), iri('http://www.w3.org/2000/10/swap/log#implies'), literal('false', datatype(xsd:boolean)))"
       ]
     }
   ]

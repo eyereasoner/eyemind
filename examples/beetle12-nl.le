@@ -1,51 +1,90 @@
-% Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindtakken leiden tot mooi.
-% Het oordeel checked bevestigt dat elke tak, ook blauw, de conclusie draagt.
+% Blauw leidt meteen tot mooi. Groen opent een boom van keuzes, en alle acht
+% uiteinden leiden tot mooi. De Kever is dus in elk geval mooi.
 % Gerhard Gentzen (1935)
 
 de doeltaal is: prolog.
 
 de sjablonen zijn:
     *een voorwerp* is een auto.
-    *een voorwerp* heeft de eigenschap *een eigenschap* of *een eigenschap*.
-    *een eigenschap* impliceert *een eigenschap* of *een eigenschap*.
-    *een eigenschap* impliceert mooi.
-    *een eigenschap* garandeert dat iets mooi is.
+    *een voorwerp* is groen.
+    *een voorwerp* is blauw.
+    *een voorwerp* is leuk.
+    *een voorwerp* is leuk1.
+    *een voorwerp* is leuk2.
+    *een voorwerp* is aardig.
+    *een voorwerp* is aardig1.
+    *een voorwerp* is aardig2.
+    *een voorwerp* is leuk11.
+    *een voorwerp* is leuk12.
+    *een voorwerp* is leuk21.
+    *een voorwerp* is leuk22.
+    *een voorwerp* is aardig11.
+    *een voorwerp* is aardig12.
+    *een voorwerp* is aardig21.
+    *een voorwerp* is aardig22.
     *een voorwerp* is mooi.
 
 de kennisbank bevat:
-    de Kever is een auto.
-    groen impliceert leuk of aardig.
-    aardig impliceert aardig1 of aardig2.
-    aardig1 impliceert aardig11 of aardig12.
-    aardig11 impliceert mooi.
-    aardig12 impliceert mooi.
-    aardig2 impliceert aardig21 of aardig22.
-    aardig21 impliceert mooi.
-    aardig22 impliceert mooi.
-    leuk impliceert leuk1 of leuk2.
-    leuk1 impliceert leuk11 of leuk12.
-    leuk11 impliceert mooi.
-    leuk12 impliceert mooi.
-    leuk2 impliceert leuk21 of leuk22.
-    leuk21 impliceert mooi.
-    leuk22 impliceert mooi.
-    blauw impliceert mooi.
+de Kever is een auto.
 
-    een voorwerp X heeft de eigenschap groen of blauw
-        als X een auto is.
+% Een van beide geldt, en niemand zegt welke.
+een voorwerp X is groen of X is blauw
+    als X een auto is.
 
-    een eigenschap Y garandeert dat iets mooi is
-        als Y mooi impliceert.
+% Groen splitst in twee, elke helft splitst opnieuw, enzovoort.
+een voorwerp X is leuk of X is aardig
+    als X groen is.
 
-    een eigenschap Y garandeert dat iets mooi is
-        als Y een eigenschap Z of een eigenschap W impliceert
-        en Z dat iets mooi is garandeert
-        en W dat iets mooi is garandeert.
+een voorwerp X is leuk1 of X is leuk2
+    als X leuk is.
 
-    een voorwerp X is mooi
-        als X de eigenschap een eigenschap Y of een eigenschap Z heeft
-        en Y dat iets mooi is garandeert
-        en Z dat iets mooi is garandeert.
+een voorwerp X is leuk11 of X is leuk12
+    als X leuk1 is.
 
+een voorwerp X is leuk21 of X is leuk22
+    als X leuk2 is.
+
+een voorwerp X is aardig1 of X is aardig2
+    als X aardig is.
+
+een voorwerp X is aardig11 of X is aardig12
+    als X aardig1 is.
+
+een voorwerp X is aardig21 of X is aardig22
+    als X aardig2 is.
+
+% Elk uiteinde van de boom is mooi, en blauw ook.
+een voorwerp X is mooi
+    als X leuk11 is.
+
+een voorwerp X is mooi
+    als X leuk12 is.
+
+een voorwerp X is mooi
+    als X leuk21 is.
+
+een voorwerp X is mooi
+    als X leuk22 is.
+
+een voorwerp X is mooi
+    als X aardig11 is.
+
+een voorwerp X is mooi
+    als X aardig12 is.
+
+een voorwerp X is mooi
+    als X aardig21 is.
+
+een voorwerp X is mooi
+    als X aardig22 is.
+
+een voorwerp X is mooi
+    als X blauw is.
+
+% Wat in elk geval geldt staat vast, en een open geval toont een auto zonder
+% de gevraagde eigenschap.
 vraag mooi is:
-    de Kever is mooi.
+    het staat vast dat welk voorwerp mooi is.
+
+vraag open geval is:
+    het is open of welk voorwerp leuk is, zoals in welk geval.

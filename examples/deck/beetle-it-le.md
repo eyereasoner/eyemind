@@ -14,12 +14,16 @@ Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola i
 
 ## Che cosa diciamo a eyemind
 
-Il Maggiolino è un’automobile verde o blu. Entrambi i colori implicano la bellezza.
+Il Maggiolino è un’automobile verde o blu. Entrambi i colori implicano la bellezza. `o` in una conclusione dice che vale almeno una delle due, e `è certo che` chiede che cosa vale in ogni caso.
 
 ## Che cosa conclude eyemind
 
 ```text
-il Maggiolino è bello.
+% interrogazione bello
+è certo che il Maggiolino è bello.
+
+% interrogazione caso aperto
+resta aperto se il Maggiolino è verde, come in [non è mai il caso che il Maggiolino è verde, il Maggiolino è bello, il Maggiolino è blu].
 ```
 
 ## Che cosa stabilisce la prova

@@ -1,12 +1,16 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/org#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 1,
   "steps": 12,
   "answers": [
-    "sparql_select(['manager', 'people', 'names'], [[iri('https://example.org/org#ada'), 6, literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype('http://www.w3.org/2001/XMLSchema#string'))], [iri('https://example.org/org#grace'), 3, literal('Alan, Barbara, Dennis', datatype('http://www.w3.org/2001/XMLSchema#string'))], [iri('https://example.org/org#alan'), 1, literal('Dennis', datatype('http://www.w3.org/2001/XMLSchema#string'))]])"
+    "sparql_select(['manager', 'people', 'names'], [[:ada, 6, literal('Alan, Barbara, Dennis, Grace, Ken, Linus', datatype(xsd:string))], [:grace, 3, literal('Alan, Barbara, Dennis', datatype(xsd:string))], [:alan, 1, literal('Dennis', datatype(xsd:string))]])"
   ],
   "halted": false,
   "failures": []

@@ -1,55 +1,59 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/bridge'), iri('https://example.org/decision'), iri('https://example.org/avoid_bridge'))"
+      "term": "result(:bridge, :decision, :avoid_bridge)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/bridge'), iri('https://example.org/trustedSource'), iri('https://example.org/transportAuthority'))"
+      "term": "result(:bridge, :trustedSource, :transportAuthority)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/bridge'), iri('https://example.org/score'), 9310)"
+      "term": "result(:bridge, :score, 9310)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/closed'), iri('https://example.org/rank'), 1)"
+      "term": "result(:closed, :rank, 1)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/closed'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))"
+      "term": "result(:closed, :assertedBy, :transportAuthority)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/closed'), iri('https://example.org/score'), 9310)"
+      "term": "result(:closed, :score, 9310)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/open'), iri('https://example.org/rank'), 2)"
+      "term": "result(:open, :rank, 2)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/open'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))"
+      "term": "result(:open, :assertedBy, :anonymousPost)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/open'), iri('https://example.org/score'), 700)"
+      "term": "result(:open, :score, 700)"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/bridge'), iri('https://example.org/decision'), iri('https://example.org/avoid_bridge'))",
+      "fact": "result(:bridge, :decision, :avoid_bridge)",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Action",
-          "value": "iri('https://example.org/avoid_bridge')"
+          "value": ":avoid_bridge"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -57,21 +61,21 @@
         }
       ],
       "uses": [
-        "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))"
+        "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))",
+      "fact": "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)",
       "by": "clause(17)",
       "bindings": [
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -83,28 +87,28 @@
         },
         {
           "variable": "Action",
-          "value": "iri('https://example.org/avoid_bridge')"
+          "value": ":avoid_bridge"
         }
       ],
       "uses": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
-        "rdf(iri('https://example.org/policy'), iri('https://example.org/threshold'), 8000)",
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)",
+        "rdf(:policy, :threshold, 8000)",
         "n3_math_notLessThan(9310, 8000)",
-        "rdf(iri('https://example.org/closed'), iri('https://example.org/action'), iri('https://example.org/avoid_bridge'))"
+        "rdf(:closed, :action, :avoid_bridge)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
+      "fact": "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)",
       "by": "clause(16)",
       "bindings": [
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -128,28 +132,28 @@
         }
       ],
       "uses": [
-        "rdf([iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
-        "findall_sorted(A, rdf([9310, A], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/HigherScore')), [])",
+        "rdf([:closed, :transportAuthority, 9310], rdf:type, :Claim)",
+        "findall_sorted(A, rdf([9310, A], rdf:type, :HigherScore), [])",
         "n3_list_length([], 0)",
         "n3_math_sum([0, 1], 1)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf([iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
+      "fact": "rdf([:closed, :transportAuthority, 9310], rdf:type, :Claim)",
       "by": "clause(14)",
       "bindings": [
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/authorityClaim')"
+          "value": ":authorityClaim"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Confidence",
@@ -165,75 +169,75 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed'))",
-        "rdf(iri('https://example.org/authorityClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed')))",
-        "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))",
-        "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/confidence'), 98)",
-        "rdf(iri('https://example.org/transportAuthority'), iri('https://example.org/trustScore'), 95)",
+        "rdf(:bridge, :status, :closed)",
+        "rdf(:authorityClaim, rdf:reifies, triple(:bridge, :status, :closed))",
+        "rdf(:authorityClaim, :assertedBy, :transportAuthority)",
+        "rdf(:authorityClaim, :confidence, 98)",
+        "rdf(:transportAuthority, :trustScore, 95)",
         "n3_math_product([98, 95], 9310)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed'))",
+      "fact": "rdf(:bridge, :status, :closed)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/authorityClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed')))",
+      "fact": "rdf(:authorityClaim, rdf:reifies, triple(:bridge, :status, :closed))",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))",
+      "fact": "rdf(:authorityClaim, :assertedBy, :transportAuthority)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/confidence'), 98)",
+      "fact": "rdf(:authorityClaim, :confidence, 98)",
       "by": "clause(4)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/transportAuthority'), iri('https://example.org/trustScore'), 95)",
+      "fact": "rdf(:transportAuthority, :trustScore, 95)",
       "by": "clause(9)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/policy'), iri('https://example.org/threshold'), 8000)",
+      "fact": "rdf(:policy, :threshold, 8000)",
       "by": "clause(11)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/closed'), iri('https://example.org/action'), iri('https://example.org/avoid_bridge'))",
+      "fact": "rdf(:closed, :action, :avoid_bridge)",
       "by": "clause(12)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/bridge'), iri('https://example.org/trustedSource'), iri('https://example.org/transportAuthority'))",
+      "fact": "result(:bridge, :trustedSource, :transportAuthority)",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Action",
-          "value": "iri('https://example.org/avoid_bridge')"
+          "value": ":avoid_bridge"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -241,21 +245,21 @@
         }
       ],
       "uses": [
-        "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))"
+        "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/bridge'), iri('https://example.org/score'), 9310)",
+      "fact": "result(:bridge, :score, 9310)",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Action",
-          "value": "iri('https://example.org/avoid_bridge')"
+          "value": ":avoid_bridge"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -263,12 +267,12 @@
         }
       ],
       "uses": [
-        "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))"
+        "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/closed'), iri('https://example.org/rank'), 1)",
+      "fact": "result(:closed, :rank, 1)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -277,11 +281,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -289,12 +293,12 @@
         }
       ],
       "uses": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/closed'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))",
+      "fact": "result(:closed, :assertedBy, :transportAuthority)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -303,11 +307,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -315,12 +319,12 @@
         }
       ],
       "uses": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/closed'), iri('https://example.org/score'), 9310)",
+      "fact": "result(:closed, :score, 9310)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -329,11 +333,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/closed')"
+          "value": ":closed"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/transportAuthority')"
+          "value": ":transportAuthority"
         },
         {
           "variable": "Score",
@@ -341,12 +345,12 @@
         }
       ],
       "uses": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/open'), iri('https://example.org/rank'), 2)",
+      "fact": "result(:open, :rank, 2)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -355,11 +359,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/open')"
+          "value": ":open"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/anonymousPost')"
+          "value": ":anonymousPost"
         },
         {
           "variable": "Score",
@@ -367,21 +371,21 @@
         }
       ],
       "uses": [
-        "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
+      "fact": "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)",
       "by": "clause(16)",
       "bindings": [
         {
           "variable": "Status",
-          "value": "iri('https://example.org/open')"
+          "value": ":open"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/anonymousPost')"
+          "value": ":anonymousPost"
         },
         {
           "variable": "Score",
@@ -405,28 +409,28 @@
         }
       ],
       "uses": [
-        "rdf([iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
-        "findall_sorted(A, rdf([700, A], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/HigherScore')), [9310])",
+        "rdf([:open, :anonymousPost, 700], rdf:type, :Claim)",
+        "findall_sorted(A, rdf([700, A], rdf:type, :HigherScore), [9310])",
         "n3_list_length([9310], 1)",
         "n3_math_sum([1, 1], 2)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf([iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
+      "fact": "rdf([:open, :anonymousPost, 700], rdf:type, :Claim)",
       "by": "clause(14)",
       "bindings": [
         {
           "variable": "Status",
-          "value": "iri('https://example.org/open')"
+          "value": ":open"
         },
         {
           "variable": "Reifier",
-          "value": "iri('https://example.org/socialClaim')"
+          "value": ":socialClaim"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/anonymousPost')"
+          "value": ":anonymousPost"
         },
         {
           "variable": "Confidence",
@@ -442,52 +446,52 @@
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open'))",
-        "rdf(iri('https://example.org/socialClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open')))",
-        "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))",
-        "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/confidence'), 35)",
-        "rdf(iri('https://example.org/anonymousPost'), iri('https://example.org/trustScore'), 20)",
+        "rdf(:bridge, :status, :open)",
+        "rdf(:socialClaim, rdf:reifies, triple(:bridge, :status, :open))",
+        "rdf(:socialClaim, :assertedBy, :anonymousPost)",
+        "rdf(:socialClaim, :confidence, 35)",
+        "rdf(:anonymousPost, :trustScore, 20)",
         "n3_math_product([35, 20], 700)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open'))",
+      "fact": "rdf(:bridge, :status, :open)",
       "by": "clause(5)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/socialClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open')))",
+      "fact": "rdf(:socialClaim, rdf:reifies, triple(:bridge, :status, :open))",
       "by": "clause(6)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))",
+      "fact": "rdf(:socialClaim, :assertedBy, :anonymousPost)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/confidence'), 35)",
+      "fact": "rdf(:socialClaim, :confidence, 35)",
       "by": "clause(8)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/anonymousPost'), iri('https://example.org/trustScore'), 20)",
+      "fact": "rdf(:anonymousPost, :trustScore, 20)",
       "by": "clause(10)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/open'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))",
+      "fact": "result(:open, :assertedBy, :anonymousPost)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -496,11 +500,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/open')"
+          "value": ":open"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/anonymousPost')"
+          "value": ":anonymousPost"
         },
         {
           "variable": "Score",
@@ -508,12 +512,12 @@
         }
       ],
       "uses": [
-        "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/open'), iri('https://example.org/score'), 700)",
+      "fact": "result(:open, :score, 700)",
       "by": "clause(20)",
       "bindings": [
         {
@@ -522,11 +526,11 @@
         },
         {
           "variable": "Status",
-          "value": "iri('https://example.org/open')"
+          "value": ":open"
         },
         {
           "variable": "Source",
-          "value": "iri('https://example.org/anonymousPost')"
+          "value": ":anonymousPost"
         },
         {
           "variable": "Score",
@@ -534,99 +538,99 @@
         }
       ],
       "uses": [
-        "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(B, C, D)",
       "facts": [
-        "result(iri('https://example.org/bridge'), iri('https://example.org/decision'), iri('https://example.org/avoid_bridge'))",
-        "result(iri('https://example.org/bridge'), iri('https://example.org/trustedSource'), iri('https://example.org/transportAuthority'))",
-        "result(iri('https://example.org/bridge'), iri('https://example.org/score'), 9310)",
-        "result(iri('https://example.org/closed'), iri('https://example.org/rank'), 1)",
-        "result(iri('https://example.org/closed'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))",
-        "result(iri('https://example.org/closed'), iri('https://example.org/score'), 9310)",
-        "result(iri('https://example.org/open'), iri('https://example.org/rank'), 2)",
-        "result(iri('https://example.org/open'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))",
-        "result(iri('https://example.org/open'), iri('https://example.org/score'), 700)"
+        "result(:bridge, :decision, :avoid_bridge)",
+        "result(:bridge, :trustedSource, :transportAuthority)",
+        "result(:bridge, :score, 9310)",
+        "result(:closed, :rank, 1)",
+        "result(:closed, :assertedBy, :transportAuthority)",
+        "result(:closed, :score, 9310)",
+        "result(:open, :rank, 2)",
+        "result(:open, :assertedBy, :anonymousPost)",
+        "result(:open, :score, 700)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(B, C, D)",
       "facts": [
-        "rdf([iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
-        "rdf([iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
-        "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
-        "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))"
+        "rdf([:closed, :transportAuthority, 9310], rdf:type, :Claim)",
+        "rdf([:open, :anonymousPost, 700], rdf:type, :Claim)",
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)",
+        "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)",
+        "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('https://example.org/bridge'), iri('https://example.org/decision'), iri('https://example.org/avoid_bridge'))",
-        "result(iri('https://example.org/bridge'), iri('https://example.org/trustedSource'), iri('https://example.org/transportAuthority'))",
-        "result(iri('https://example.org/bridge'), iri('https://example.org/score'), 9310)",
-        "result(iri('https://example.org/closed'), iri('https://example.org/rank'), 1)",
-        "result(iri('https://example.org/closed'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))",
-        "result(iri('https://example.org/closed'), iri('https://example.org/score'), 9310)",
-        "result(iri('https://example.org/open'), iri('https://example.org/rank'), 2)",
-        "result(iri('https://example.org/open'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))",
-        "result(iri('https://example.org/open'), iri('https://example.org/score'), 700)"
+        "result(:bridge, :decision, :avoid_bridge)",
+        "result(:bridge, :trustedSource, :transportAuthority)",
+        "result(:bridge, :score, 9310)",
+        "result(:closed, :rank, 1)",
+        "result(:closed, :assertedBy, :transportAuthority)",
+        "result(:closed, :score, 9310)",
+        "result(:open, :rank, 2)",
+        "result(:open, :assertedBy, :anonymousPost)",
+        "result(:open, :score, 700)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([D, E, F], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))",
+      "goal": "rdf([D, E, F], rdf:type, :Decision)",
       "answers": [
-        "rdf([iri('https://example.org/avoid_bridge'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Decision'))"
+        "rdf([:avoid_bridge, :transportAuthority, 9310], rdf:type, :Decision)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([G, H, I, J], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
+      "goal": "rdf([G, H, I, J], rdf:type, :RankedClaim)",
       "answers": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
-        "rdf([2, iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)",
+        "rdf([2, :open, :anonymousPost, 700], rdf:type, :RankedClaim)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), K)",
+      "goal": "rdf(:bridge, :status, K)",
       "answers": [
-        "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed'))",
-        "rdf(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open'))"
+        "rdf(:bridge, :status, :closed)",
+        "rdf(:bridge, :status, :open)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(L, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed')))",
+      "goal": "rdf(L, rdf:reifies, triple(:bridge, :status, :closed))",
       "answers": [
-        "rdf(iri('https://example.org/authorityClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/closed')))"
+        "rdf(:authorityClaim, rdf:reifies, triple(:bridge, :status, :closed))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/assertedBy'), M)",
+      "goal": "rdf(:authorityClaim, :assertedBy, M)",
       "answers": [
-        "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/transportAuthority'))"
+        "rdf(:authorityClaim, :assertedBy, :transportAuthority)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/confidence'), N)",
+      "goal": "rdf(:authorityClaim, :confidence, N)",
       "answers": [
-        "rdf(iri('https://example.org/authorityClaim'), iri('https://example.org/confidence'), 98)"
+        "rdf(:authorityClaim, :confidence, 98)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/transportAuthority'), iri('https://example.org/trustScore'), O)",
+      "goal": "rdf(:transportAuthority, :trustScore, O)",
       "answers": [
-        "rdf(iri('https://example.org/transportAuthority'), iri('https://example.org/trustScore'), 95)"
+        "rdf(:transportAuthority, :trustScore, 95)"
       ]
     },
     {
@@ -694,37 +698,51 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(9310, A1)",
+      "goal": "n3_num_result([98, 95], 9310, A1)",
       "answers": [
-        "n3_result(9310, 9310)"
+        "n3_num_result([98, 95], 9310, 9310)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(L, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open')))",
+      "goal": "n3_num_type([98, 95], 9310, B1)",
       "answers": [
-        "rdf(iri('https://example.org/socialClaim'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('https://example.org/bridge'), iri('https://example.org/status'), iri('https://example.org/open')))"
+        "n3_num_type([98, 95], 9310, 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/assertedBy'), M)",
+      "goal": "n3_num_term('integer', 9310, C1)",
       "answers": [
-        "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/assertedBy'), iri('https://example.org/anonymousPost'))"
+        "n3_num_term('integer', 9310, 9310)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/confidence'), N)",
+      "goal": "rdf(L, rdf:reifies, triple(:bridge, :status, :open))",
       "answers": [
-        "rdf(iri('https://example.org/socialClaim'), iri('https://example.org/confidence'), 35)"
+        "rdf(:socialClaim, rdf:reifies, triple(:bridge, :status, :open))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/anonymousPost'), iri('https://example.org/trustScore'), O)",
+      "goal": "rdf(:socialClaim, :assertedBy, M)",
       "answers": [
-        "rdf(iri('https://example.org/anonymousPost'), iri('https://example.org/trustScore'), 20)"
+        "rdf(:socialClaim, :assertedBy, :anonymousPost)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(:socialClaim, :confidence, N)",
+      "answers": [
+        "rdf(:socialClaim, :confidence, 35)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(:anonymousPost, :trustScore, O)",
+      "answers": [
+        "rdf(:anonymousPost, :trustScore, 20)"
       ]
     },
     {
@@ -736,71 +754,85 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums([35, 20], [B1, ...C1])",
+      "goal": "n3_nums([35, 20], [D1, ...E1])",
       "answers": [
         "n3_nums([35, 20], [35, 20])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([35, 20], [D1, ...E1])",
+      "goal": "n3_nums_([35, 20], [F1, ...G1])",
       "answers": [
         "n3_nums_([35, 20], [35, 20])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(35, F1)",
+      "goal": "n3_num(35, H1)",
       "answers": [
         "n3_num(35, 35)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([20], G1)",
+      "goal": "n3_nums_([20], I1)",
       "answers": [
         "n3_nums_([20], [20])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(20, H1)",
+      "goal": "n3_num(20, J1)",
       "answers": [
         "n3_num(20, 20)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_product([20], 35, I1)",
+      "goal": "n3_product([20], 35, K1)",
       "answers": [
         "n3_product([20], 35, 700)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_product([], 700, J1)",
+      "goal": "n3_product([], 700, L1)",
       "answers": [
         "n3_product([], 700, 700)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(700, K1)",
+      "goal": "n3_num_result([35, 20], 700, M1)",
       "answers": [
-        "n3_result(700, 700)"
+        "n3_num_result([35, 20], 700, 700)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([L1, M1, N1], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
+      "goal": "n3_num_type([35, 20], 700, N1)",
       "answers": [
-        "rdf([iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))",
-        "rdf([iri('https://example.org/open'), iri('https://example.org/anonymousPost'), 700], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/Claim'))"
+        "n3_num_type([35, 20], 700, 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([9310, O1], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/HigherScore'))",
+      "goal": "n3_num_term('integer', 700, O1)",
+      "answers": [
+        "n3_num_term('integer', 700, 700)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([P1, Q1, R1], rdf:type, :Claim)",
+      "answers": [
+        "rdf([:closed, :transportAuthority, 9310], rdf:type, :Claim)",
+        "rdf([:open, :anonymousPost, 700], rdf:type, :Claim)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([9310, S1], rdf:type, :HigherScore)",
       "answers": []
     },
     {
@@ -810,19 +842,33 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(9310, P1)",
+      "goal": "n3_num(9310, T1)",
       "answers": [
         "n3_num(9310, 9310)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(9310, 9310, Q1)",
+      "goal": "n3_operands(9310, 9310, U1, V1, _48)",
+      "answers": [
+        "n3_operands(9310, 9310, 9310, 9310, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_parts(9310, X1, Y1)",
+      "answers": [
+        "n3_parts(9310, 9310, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(9310, 9310, Z1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(9310, [R1, S1])",
+      "goal": "n3_extended(9310, [A2, B2])",
       "answers": [
         "n3_extended(9310, [1, 9310])"
       ]
@@ -834,91 +880,105 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(700, T1)",
+      "goal": "n3_num(700, C2)",
       "answers": [
         "n3_num(700, 700)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(700, 9310, U1)",
+      "goal": "n3_operands(700, 9310, D2, E2, _57)",
+      "answers": [
+        "n3_operands(700, 9310, 700, 9310, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_parts(700, G2, H2)",
+      "answers": [
+        "n3_parts(700, 700, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(700, 9310, I2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(700, [V1, W1])",
+      "goal": "n3_extended(700, [J2, K2])",
       "answers": [
         "n3_extended(700, [1, 700])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_list_length([], X1)",
+      "goal": "n3_list_length([], L2)",
       "answers": [
         "n3_list_length([], 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_length([], Y1)",
+      "goal": "n3_length([], M2)",
       "answers": [
         "n3_length([], 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_integer_result(0, Z1)",
+      "goal": "n3_integer_result(0, N2)",
       "answers": [
         "n3_integer_result(0, 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_math_sum([0, 1], A2)",
+      "goal": "n3_math_sum([0, 1], O2)",
       "answers": [
         "n3_math_sum([0, 1], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums([0, 1], B2)",
+      "goal": "n3_nums([0, 1], P2)",
       "answers": [
         "n3_nums([0, 1], [0, 1])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([0, 1], C2)",
+      "goal": "n3_nums_([0, 1], Q2)",
       "answers": [
         "n3_nums_([0, 1], [0, 1])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(0, D2)",
+      "goal": "n3_num(0, R2)",
       "answers": [
         "n3_num(0, 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([1], E2)",
+      "goal": "n3_nums_([1], S2)",
       "answers": [
         "n3_nums_([1], [1])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(1, F2)",
+      "goal": "n3_num(1, T2)",
       "answers": [
         "n3_num(1, 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([0, 1], [0, 1], G2)",
+      "goal": "n3_sum_kind([0, 1], U2)",
       "answers": [
-        "n3_sum_kind([0, 1], [0, 1], 'integer')"
+        "n3_sum_kind([0, 1], 'integer')"
       ]
     },
     {
@@ -944,37 +1004,51 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_value('integer', [0, 1], H2)",
+      "goal": "n3_sum_value('integer', [0, 1], V2)",
       "answers": [
         "n3_sum_value('integer', [0, 1], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([0, 1], 0, I2)",
+      "goal": "n3_sum([0, 1], 0, W2)",
       "answers": [
         "n3_sum([0, 1], 0, 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([], 1, J2)",
+      "goal": "n3_sum([], 1, X2)",
       "answers": [
         "n3_sum([], 1, 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(1, K2)",
+      "goal": "n3_num_result([0, 1], 1, Y2)",
       "answers": [
-        "n3_result(1, 1)"
+        "n3_num_result([0, 1], 1, 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([700, O1], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/HigherScore'))",
+      "goal": "n3_num_type([0, 1], 1, Z2)",
       "answers": [
-        "rdf([700, 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/HigherScore'))"
+        "n3_num_type([0, 1], 1, 'integer')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_num_term('integer', 1, A3)",
+      "answers": [
+        "n3_num_term('integer', 1, 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([700, S1], rdf:type, :HigherScore)",
+      "answers": [
+        "rdf([700, 9310], rdf:type, :HigherScore)"
       ]
     },
     {
@@ -986,7 +1060,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(9310, 700, L2)",
+      "goal": "n3_infinite_order(9310, 700, B3)",
       "answers": []
     },
     {
@@ -996,56 +1070,63 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(700, 700, M2)",
+      "goal": "n3_operands(700, 700, C3, D3, _82)",
+      "answers": [
+        "n3_operands(700, 700, 700, 700, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_infinite_order(700, 700, F3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_list_length([9310], X1)",
+      "goal": "n3_list_length([9310], L2)",
       "answers": [
         "n3_list_length([9310], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_length([9310], N2)",
+      "goal": "n3_length([9310], G3)",
       "answers": [
         "n3_length([9310], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_integer_result(1, O2)",
+      "goal": "n3_integer_result(1, H3)",
       "answers": [
         "n3_integer_result(1, 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_math_sum([1, 1], A2)",
+      "goal": "n3_math_sum([1, 1], O2)",
       "answers": [
         "n3_math_sum([1, 1], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums([1, 1], P2)",
+      "goal": "n3_nums([1, 1], I3)",
       "answers": [
         "n3_nums([1, 1], [1, 1])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_nums_([1, 1], Q2)",
+      "goal": "n3_nums_([1, 1], J3)",
       "answers": [
         "n3_nums_([1, 1], [1, 1])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_kind([1, 1], [1, 1], R2)",
+      "goal": "n3_sum_kind([1, 1], K3)",
       "answers": [
-        "n3_sum_kind([1, 1], [1, 1], 'integer')"
+        "n3_sum_kind([1, 1], 'integer')"
       ]
     },
     {
@@ -1057,44 +1138,58 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum_value('integer', [1, 1], S2)",
+      "goal": "n3_sum_value('integer', [1, 1], L3)",
       "answers": [
         "n3_sum_value('integer', [1, 1], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([1, 1], 0, T2)",
+      "goal": "n3_sum([1, 1], 0, M3)",
       "answers": [
         "n3_sum([1, 1], 0, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_sum([], 2, U2)",
+      "goal": "n3_sum([], 2, N3)",
       "answers": [
         "n3_sum([], 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_result(2, V2)",
+      "goal": "n3_num_result([1, 1], 2, O3)",
       "answers": [
-        "n3_result(2, 2)"
+        "n3_num_result([1, 1], 2, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf([1, W2, X2, Y2], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))",
+      "goal": "n3_num_type([1, 1], 2, P3)",
       "answers": [
-        "rdf([1, iri('https://example.org/closed'), iri('https://example.org/transportAuthority'), 9310], iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://example.org/RankedClaim'))"
+        "n3_num_type([1, 1], 2, 'integer')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/policy'), iri('https://example.org/threshold'), Z2)",
+      "goal": "n3_num_term('integer', 2, Q3)",
       "answers": [
-        "rdf(iri('https://example.org/policy'), iri('https://example.org/threshold'), 8000)"
+        "n3_num_term('integer', 2, 2)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf([1, R3, S3, T3], rdf:type, :RankedClaim)",
+      "answers": [
+        "rdf([1, :closed, :transportAuthority, 9310], rdf:type, :RankedClaim)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "rdf(:policy, :threshold, U3)",
+      "answers": [
+        "rdf(:policy, :threshold, 8000)"
       ]
     },
     {
@@ -1106,34 +1201,48 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_num(8000, A3)",
+      "goal": "n3_num(8000, V3)",
       "answers": [
         "n3_num(8000, 8000)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_infinite_order(9310, 8000, B3)",
+      "goal": "n3_infinite_order(9310, 8000, W3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_extended(8000, [C3, D3])",
+      "goal": "n3_extended(8000, [X3, Y3])",
       "answers": [
         "n3_extended(8000, [1, 8000])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/closed'), iri('https://example.org/action'), E3)",
+      "goal": "rdf(:closed, :action, Z3)",
       "answers": [
-        "rdf(iri('https://example.org/closed'), iri('https://example.org/action'), iri('https://example.org/avoid_bridge'))"
+        "rdf(:closed, :action, :avoid_bridge)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "n3_math_lessThan(9310, 8000)",
       "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_operands(9310, 8000, A4, B4, _106)",
+      "answers": [
+        "n3_operands(9310, 8000, 9310, 8000, 0)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_parts(8000, D4, E4)",
+      "answers": [
+        "n3_parts(8000, 8000, 0)"
+      ]
     }
   ]
 }

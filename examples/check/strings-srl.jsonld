@@ -1,22 +1,26 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/people#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 11,
   "steps": 17,
   "answers": [
-    "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11)",
-    "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#given'), literal('Ada', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p1'), iri('http://example.org/people#family'), literal('Lovelace', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#given'), literal('Alan', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p2'), iri('http://example.org/people#family'), literal('Turing', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-    "inf(iri('http://example.org/people#p3'), iri('http://example.org/people#name'), literal('Ἀριστοτέλης', lang('grc')))"
+    "inf(:p1, :listing, literal('LOVELACE, Ada', datatype(xsd:string)))",
+    "inf(:p1, :initial, literal('A', datatype(xsd:string)))",
+    "inf(:p2, :listing, literal('TURING, Alan', datatype(xsd:string)))",
+    "inf(:p2, :initial, literal('A', datatype(xsd:string)))",
+    "inf(:p3, :script, literal('grc', datatype(xsd:string)))",
+    "inf(:p3, :length, 11)",
+    "inf(:p1, :given, literal('Ada', datatype(xsd:string)))",
+    "inf(:p1, :family, literal('Lovelace', datatype(xsd:string)))",
+    "inf(:p2, :given, literal('Alan', datatype(xsd:string)))",
+    "inf(:p2, :family, literal('Turing', datatype(xsd:string)))",
+    "inf(:p3, :name, literal('Ἀριστοτέλης', lang('grc')))"
   ],
   "halted": false,
   "failures": []

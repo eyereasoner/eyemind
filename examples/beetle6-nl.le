@@ -1,51 +1,44 @@
-% Groen leidt tot leuk of aardig. Blauw en aardig impliceren mooi, maar een auto kan die eigenschap niet hebben.
-% Het oordeel checked bevestigt dat eerst blauw en vervolgens aardig afvalt. Groen en leuk blijven over.
+% Een auto is hier nooit mooi. Daardoor valt eerst blauw af en daarna aardig,
+% zodat de Kever groen en leuk moet zijn.
 % Gerhard Gentzen (1935)
 
 de doeltaal is: prolog.
 
 de sjablonen zijn:
     *een voorwerp* is een auto.
-    *een voorwerp* heeft de eigenschap *een eigenschap*.
-    *een voorwerp* heeft de eigenschap *een eigenschap* of *een eigenschap*.
-    *een eigenschap* impliceert *een eigenschap*.
-    *een eigenschap* impliceert *een eigenschap* of *een eigenschap*.
-    *een voorwerp* sluit de eigenschap *een eigenschap* uit.
+    *een voorwerp* is groen.
+    *een voorwerp* is blauw.
     *een voorwerp* is leuk.
+    *een voorwerp* is aardig.
+    *een voorwerp* is mooi.
 
 de kennisbank bevat:
-    de Kever is een auto.
-    groen impliceert leuk of aardig.
-    aardig impliceert mooi.
-    blauw impliceert mooi.
+de Kever is een auto.
 
-    een voorwerp X heeft de eigenschap groen of blauw
-        als X een auto is.
+% Een van beide geldt, en niemand zegt welke.
+een voorwerp X is groen of X is blauw
+    als X een auto is.
 
-    een voorwerp X sluit de eigenschap mooi uit
-        als X een auto is.
+een voorwerp X is leuk of X is aardig
+    als X groen is.
 
-    een voorwerp X sluit de eigenschap een eigenschap Y uit
-        als Y een eigenschap Z impliceert
-        en X de eigenschap Z uit sluit.
+% Twee eigenschappen maken een auto mooi, en geen auto is mooi.
+een voorwerp X is mooi
+    als X blauw is.
 
-    een voorwerp X heeft de eigenschap een eigenschap Y
-        als X de eigenschap Y of een eigenschap Z heeft
-        en X de eigenschap Z uit sluit.
+een voorwerp X is mooi
+    als X aardig is.
 
-    een voorwerp X heeft de eigenschap een eigenschap Y
-        als X de eigenschap een eigenschap Z of Y heeft
-        en X de eigenschap Z uit sluit.
+het is nooit zo dat een voorwerp X mooi is
+    als X een auto is.
 
-    een voorwerp X heeft de eigenschap een eigenschap Y of een eigenschap Z
-        als X de eigenschap een eigenschap W heeft
-        en W Y of Z impliceert.
-
-    een voorwerp X is leuk
-        als X de eigenschap leuk heeft.
-
+% Wat in elk geval geldt staat vast, en een open geval toont een auto zonder
+% de gevraagde eigenschap.
 vraag leuk is:
-    de Kever is leuk.
+    het staat vast dat welk voorwerp leuk is.
 
-vraag eigenschap is:
-    de Kever heeft de eigenschap welke eigenschap.
+vraag groen is:
+    het staat vast dat welk voorwerp groen is.
+
+vraag nooit aardig is:
+    het staat vast dat het nooit zo is dat welk voorwerp aardig is.

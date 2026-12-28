@@ -14,12 +14,16 @@ Gentzen beschreef regels om uit een disjunctie en een bewijs voor elk afzonderli
 
 ## Wat we eyemind vertellen
 
-De Kever is een auto. Auto’s zijn groen of blauw, en beide kleuren maken iets mooi.
+De Kever is een auto. Auto’s zijn groen of blauw, en beide kleuren maken iets mooi. `of` in een conclusie zegt dat minstens één van beide geldt, en `het staat vast dat` vraagt wat in elk geval geldt.
 
 ## Wat eyemind besluit
 
 ```text
-de Kever is mooi.
+% vraag mooi
+het staat vast dat de Kever mooi is.
+
+% vraag open geval
+het is open of de Kever groen is, zoals in [de Kever is blauw, de Kever is mooi, het is nooit zo dat de Kever groen is].
 ```
 
 ## Wat het bewijs vaststelt

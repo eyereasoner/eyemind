@@ -1,53 +1,56 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Study], 'Individuen')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Replication], 'Individuen')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Dataset], 'Individuen')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', ex:Replication, ex:Study], 'Definition')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', ex:Study, ex:uses, ex:Dataset], 'Paare')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+      "term": "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', ex:uses, ex:usedBy], 'passende Paare')"
     },
     {
       "@type": "CallTable",
       "goal": "struct('le:answer', 'Fragen', A, B, C)",
       "answers": [
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')",
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')",
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')",
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')",
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')",
-        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Study], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Replication], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['Instanzen von', ex:Dataset], 'Individuen')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['unterscheiden', ex:Replication, ex:Study], 'Definition')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['verbundene Paare', ex:Study, ex:uses, ex:Dataset], 'Paare')",
+        "struct('le:answer', 'Fragen', 'Forschungskatalog', ['inverse Verbindungen', ex:uses, ex:usedBy], 'passende Paare')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', D, E)",
       "answers": [
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Study')], 'Individuen')",
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Replication')], 'Individuen')",
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', iri('https://example.org/research-catalog#Dataset')], 'Individuen')",
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['unterscheiden', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'Definition')",
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['verbundene Paare', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'Paare')",
-        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['inverse Verbindungen', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'passende Paare')"
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', ex:Study], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', ex:Replication], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['Instanzen von', ex:Dataset], 'Individuen')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['unterscheiden', ex:Replication, ex:Study], 'Definition')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['verbundene Paare', ex:Study, ex:uses, ex:Dataset], 'Paare')",
+        "struct('die_Ontologie_schlägt_die_Frage_mit_der_Antwortform_vor', 'Forschungskatalog', ['inverse Verbindungen', ex:uses, ex:usedBy], 'passende Paare')"
       ]
     }
   ]

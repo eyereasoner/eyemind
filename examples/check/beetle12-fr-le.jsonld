@@ -3,11 +3,13 @@
   "@type": "CheckReport",
   "outcome": "earl:passed",
   "valid": true,
-  "claims": 1,
-  "steps": 16,
+  "claims": 2,
+  "steps": 58,
   "answers": [
-    "struct('le:answer', 'belle')"
+    "struct('le:answer', 'belle', 'la Coccinelle')",
+    "struct('le:answer', 'cas ouvert', 'la Coccinelle', [est_belle('la Coccinelle'), est_jolie('la Coccinelle'), est_jolie1('la Coccinelle'), est_jolie11('la Coccinelle'), est_jolie21('la Coccinelle'), est_sympathique11('la Coccinelle'), est_sympathique21('la Coccinelle'), est_verte('la Coccinelle'), never(est_sympathique('la Coccinelle'))])"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

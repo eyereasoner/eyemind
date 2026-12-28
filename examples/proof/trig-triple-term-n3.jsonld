@@ -1,45 +1,49 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/",
+    "graph": "https://eyereasoner.github.io/eyemind/graph#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]))"
+      "term": "rdf(:claimsGraph, graph:content, graph([rdf(:bob, :knows, :carol)]))"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]))",
+      "fact": "rdf(:claimsGraph, graph:content, graph([rdf(:bob, :knows, :carol)]))",
       "by": "clause(2)",
       "bindings": [
         {
           "variable": "G",
-          "value": "iri('https://example.org/claimsGraph')"
+          "value": ":claimsGraph"
         },
         {
           "variable": "Data",
-          "value": "graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])"
+          "value": "graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))])"
         },
         {
           "variable": "Claimant",
-          "value": "iri('https://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "S",
-          "value": "iri('https://example.org/bob')"
+          "value": ":bob"
         },
         {
           "variable": "O",
-          "value": "iri('https://example.org/carol')"
+          "value": ":carol"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))",
-        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))"
+        "rdf(:claimsGraph, graph:content, graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))",
+        "n3_includes(graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]), graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))",
+      "fact": "rdf(:claimsGraph, graph:content, graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
@@ -48,82 +52,82 @@
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]))"
+        "rdf(:claimsGraph, graph:content, graph([rdf(:bob, :knows, :carol)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(B, iri('https://example.org/knows'), C)]))",
+      "goal": "rdf(A, graph:content, graph([rdf(B, :knows, C)]))",
       "answers": [
-        "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]))"
+        "rdf(:claimsGraph, graph:content, graph([rdf(:bob, :knows, :carol)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('https://eyereasoner.github.io/eyemind/graph#content'), E)",
+      "goal": "rdf(D, graph:content, E)",
       "answers": [
-        "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]))",
-        "rdf(iri('https://example.org/claimsGraph'), iri('https://eyereasoner.github.io/eyemind/graph#content'), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))"
+        "rdf(:claimsGraph, graph:content, graph([rdf(:bob, :knows, :carol)]))",
+        "rdf(:claimsGraph, graph:content, graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]), graph([rdf(F, iri('https://example.org/claims'), triple(G, iri('https://example.org/knows'), H))]))",
+      "goal": "n3_includes(graph([rdf(:bob, :knows, :carol)]), graph([rdf(F, :claims, triple(G, :knows, H))]))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes_(graph([rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))]), graph([rdf(I, iri('https://example.org/claims'), triple(J, iri('https://example.org/knows'), K))]))",
+      "goal": "n3_includes_(graph([rdf(:bob, :knows, :carol)]), graph([rdf(I, :claims, triple(J, :knows, K))]))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(L, iri('https://example.org/claims'), triple(M, iri('https://example.org/knows'), N))], [rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))])",
+      "goal": "n3_all_members([rdf(L, :claims, triple(M, :knows, N))], [rdf(:bob, :knows, :carol)])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(O, iri('https://example.org/claims'), triple(P, iri('https://example.org/knows'), Q)), [rdf(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))])",
+      "goal": "n3_member(rdf(O, :claims, triple(P, :knows, Q)), [rdf(:bob, :knows, :carol)])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(R, iri('https://example.org/claims'), triple(S, iri('https://example.org/knows'), T)), [])",
+      "goal": "n3_member(rdf(R, :claims, triple(S, :knows, T)), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]), graph([rdf(F, iri('https://example.org/claims'), triple(G, iri('https://example.org/knows'), H))]))",
+      "goal": "n3_includes(graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]), graph([rdf(F, :claims, triple(G, :knows, H))]))",
       "answers": [
-        "n3_includes(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))"
+        "n3_includes(graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]), graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]), graph([rdf(U, iri('https://example.org/claims'), triple(V, iri('https://example.org/knows'), W))]))",
+      "goal": "n3_includes_(graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]), graph([rdf(U, :claims, triple(V, :knows, W))]))",
       "answers": [
-        "n3_includes_(graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]), graph([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))]))"
+        "n3_includes_(graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]), graph([rdf(:alice, :claims, triple(:bob, :knows, :carol))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(X, iri('https://example.org/claims'), triple(Y, iri('https://example.org/knows'), Z))], [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])",
+      "goal": "n3_all_members([rdf(X, :claims, triple(Y, :knows, Z))], [rdf(:alice, :claims, triple(:bob, :knows, :carol))])",
       "answers": [
-        "n3_all_members([rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))], [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])"
+        "n3_all_members([rdf(:alice, :claims, triple(:bob, :knows, :carol))], [rdf(:alice, :claims, triple(:bob, :knows, :carol))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(A1, iri('https://example.org/claims'), triple(B1, iri('https://example.org/knows'), C1)), [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])",
+      "goal": "n3_member(rdf(A1, :claims, triple(B1, :knows, C1)), [rdf(:alice, :claims, triple(:bob, :knows, :carol))])",
       "answers": [
-        "n3_member(rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol'))), [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])"
+        "n3_member(rdf(:alice, :claims, triple(:bob, :knows, :carol)), [rdf(:alice, :claims, triple(:bob, :knows, :carol))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([], [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])",
+      "goal": "n3_all_members([], [rdf(:alice, :claims, triple(:bob, :knows, :carol))])",
       "answers": [
-        "n3_all_members([], [rdf(iri('https://example.org/alice'), iri('https://example.org/claims'), triple(iri('https://example.org/bob'), iri('https://example.org/knows'), iri('https://example.org/carol')))])"
+        "n3_all_members([], [rdf(:alice, :claims, triple(:bob, :knows, :carol))])"
       ]
     }
   ]

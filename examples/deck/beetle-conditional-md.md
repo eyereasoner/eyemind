@@ -2,7 +2,7 @@
 
 *Three vehicles need inspection, even when two checks must be combined within a single case.*
 
-[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
+[beetle-conditional-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-conditional-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-conditional-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-conditional-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-conditional-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-conditional-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-conditional)
 
 ## The question
 

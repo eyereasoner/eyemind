@@ -1,27 +1,33 @@
-% De Kever is een auto. Auto’s zijn groen of blauw, en beide kleuren maken iets mooi.
-% Het oordeel checked bevestigt dezelfde conclusie voor beide kleuren.
+% Een auto is groen of blauw, en elk van beide kleuren maakt de Kever mooi.
+% Een geval blijft open waarin de Kever niet groen is.
 % Gerhard Gentzen (1935)
 
 de doeltaal is: prolog.
 
 de sjablonen zijn:
     *een voorwerp* is een auto.
-    *een voorwerp* heeft de eigenschap *een eigenschap* of *een eigenschap*.
-    *een eigenschap* impliceert mooi.
+    *een voorwerp* is groen.
+    *een voorwerp* is blauw.
     *een voorwerp* is mooi.
 
 de kennisbank bevat:
-    de Kever is een auto.
-    groen impliceert mooi.
-    blauw impliceert mooi.
+de Kever is een auto.
 
-    een voorwerp X heeft de eigenschap groen of blauw
-        als X een auto is.
+% Een van beide geldt, en niemand zegt welke.
+een voorwerp X is groen of X is blauw
+    als X een auto is.
 
-    een voorwerp X is mooi
-        als X de eigenschap een eigenschap Y of een eigenschap Z heeft
-        en Y mooi impliceert
-        en Z mooi impliceert.
+% Elke kleur is genoeg.
+een voorwerp X is mooi
+    als X groen is.
 
+een voorwerp X is mooi
+    als X blauw is.
+
+% Wat in elk geval geldt staat vast, en een open geval toont een auto zonder
+% de gevraagde eigenschap.
 vraag mooi is:
-    de Kever is mooi.
+    het staat vast dat welk voorwerp mooi is.
+
+vraag open geval is:
+    het is open of welk voorwerp groen is, zoals in welk geval.

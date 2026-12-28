@@ -1,0 +1,21 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/beetle#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "log": "http://www.w3.org/2000/10/swap/log#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 2,
+  "steps": 32,
+  "answers": [
+    "result(:beetle, rdf:type, :Visible)",
+    "result(graph([rdf(:beetle, rdf:type, :Bright)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Bright)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:beetle, rdf:type, :Green)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Blue), rdf(:beetle, rdf:type, :Visible)]))"
+  ],
+  "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
+  "failures": []
+}

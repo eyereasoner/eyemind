@@ -1,10 +1,13 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/study/"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'reports', iri('https://example.org/study/original'))"
+      "term": "struct('le:answer', 'reports', ex:original)"
     },
     {
       "@type": "Claim",
@@ -14,40 +17,40 @@
       "@type": "CallTable",
       "goal": "struct('le:answer', 'reports', A)",
       "answers": [
-        "struct('le:answer', 'reports', iri('https://example.org/study/original'))"
+        "struct('le:answer', 'reports', ex:original)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "claims_a_walking_score_of_for(B, 4, iri('https://example.org/study/milan'))",
+      "goal": "claims_a_walking_score_of_for(B, 4, ex:milan)",
       "answers": [
-        "claims_a_walking_score_of_for(iri('https://example.org/study/original'), 4, iri('https://example.org/study/milan'))"
+        "claims_a_walking_score_of_for(ex:original, 4, ex:milan)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:graph_contains', graph([rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)]), iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)",
+      "goal": "struct('le:graph_contains', graph([rdf(ex:milan, ex:walkingScore, 4)]), ex:milan, ex:walkingScore, 4)",
       "answers": [
-        "struct('le:graph_contains', graph([rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)]), iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)"
+        "struct('le:graph_contains', graph([rdf(ex:milan, ex:walkingScore, 4)]), ex:milan, ex:walkingScore, 4)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:member', rdf(C, iri('https://example.org/study/walkingScore'), D), [rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)])",
+      "goal": "struct('le:member', rdf(C, ex:walkingScore, D), [rdf(ex:milan, ex:walkingScore, 4)])",
       "answers": [
-        "struct('le:member', rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4), [rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)])"
+        "struct('le:member', rdf(ex:milan, ex:walkingScore, 4), [rdf(ex:milan, ex:walkingScore, 4)])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:member', rdf(E, iri('https://example.org/study/walkingScore'), F), [])",
+      "goal": "struct('le:member', rdf(E, ex:walkingScore, F), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:graph_value', iri('https://example.org/study/milan'), iri('https://example.org/study/milan'))",
+      "goal": "struct('le:graph_value', ex:milan, ex:milan)",
       "answers": [
-        "struct('le:graph_value', iri('https://example.org/study/milan'), iri('https://example.org/study/milan'))"
+        "struct('le:graph_value', ex:milan, ex:milan)"
       ]
     },
     {
@@ -59,14 +62,14 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:graph_contains', graph([rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 6)]), iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 4)",
+      "goal": "struct('le:graph_contains', graph([rdf(ex:milan, ex:walkingScore, 6)]), ex:milan, ex:walkingScore, 4)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('le:member', rdf(G, iri('https://example.org/study/walkingScore'), H), [rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 6)])",
+      "goal": "struct('le:member', rdf(G, ex:walkingScore, H), [rdf(ex:milan, ex:walkingScore, 6)])",
       "answers": [
-        "struct('le:member', rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 6), [rdf(iri('https://example.org/study/milan'), iri('https://example.org/study/walkingScore'), 6)])"
+        "struct('le:member', rdf(ex:milan, ex:walkingScore, 6), [rdf(ex:milan, ex:walkingScore, 6)])"
       ]
     },
     {

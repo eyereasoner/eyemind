@@ -1,2 +1,5 @@
 % requête belle
-la Coccinelle est belle.
+il est certain que la Coccinelle est belle.
+
+% requête cas ouvert
+il reste à savoir si la Coccinelle est verte, comme dans [la Coccinelle est belle, la Coccinelle est bleue, il n'est jamais vrai que la Coccinelle est verte].

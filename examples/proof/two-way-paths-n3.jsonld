@@ -1,767 +1,770 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/towns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+      "term": "result(:b, :path, :a)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+      "term": "result(:b, :path, :b)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+      "term": "result(:b, :path, :c)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+      "term": "result(:b, :path, :d)"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "result(:b, :path, :a)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+        "rdf(:b, :path, :a)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "rdf(:b, :path, :a)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+        "n3_tabled(:b, :path, :a)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "n3_tabled(:b, :path, :a)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))"
+        "rdf(:a, :road, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "result(:b, :path, :b)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "rdf(:b, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "rdf(:b, :path, :b)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "n3_tabled(:b, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "n3_tabled(:b, :path, :b)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "rdf(:b, :path, :a)",
+        "rdf(:a, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "rdf(:a, :path, :b)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "n3_tabled(:a, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "n3_tabled(:a, :path, :b)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))"
+        "rdf(:a, :road, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "result(:b, :path, :c)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "rdf(:b, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "rdf(:b, :path, :c)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "n3_tabled(:b, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "n3_tabled(:b, :path, :c)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "rdf(:b, :path, :a)",
+        "rdf(:a, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "rdf(:a, :path, :c)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "n3_tabled(:a, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "n3_tabled(:a, :path, :c)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))"
+        "rdf(:a, :road, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "result(:b, :path, :d)",
       "by": "clause(9)",
       "bindings": [
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :path, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "rdf(:b, :path, :d)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:b, :path, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "n3_tabled(:b, :path, :d)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :road, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "n3_tabled(:a, :path, :a)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+        "rdf(:a, :path, :c)",
+        "rdf(:c, :path, :a)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "rdf(:c, :path, :a)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+        "n3_tabled(:c, :path, :a)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "n3_tabled(:c, :path, :a)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))"
+        "rdf(:a, :road, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "n3_tabled(:a, :path, :d)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:a, :path, :c)",
+        "rdf(:c, :path, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "rdf(:c, :path, :d)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:c, :path, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "n3_tabled(:c, :path, :d)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:c, :road, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "n3_tabled(:c, :path, :b)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "rdf(:c, :path, :d)",
+        "rdf(:d, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "rdf(:d, :path, :b)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))"
+        "n3_tabled(:d, :path, :b)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
+      "fact": "n3_tabled(:d, :path, :b)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :road, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "n3_tabled(:c, :path, :c)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "rdf(:c, :path, :d)",
+        "rdf(:d, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "rdf(:d, :path, :c)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "S",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))"
+        "n3_tabled(:d, :path, :c)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
+      "fact": "n3_tabled(:d, :path, :c)",
       "by": "clause(8)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#c')"
+          "value": ":c"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:c, :road, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
+      "fact": "n3_tabled(:d, :path, :a)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#a')"
+          "value": ":a"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))"
+        "rdf(:d, :path, :b)",
+        "rdf(:b, :path, :a)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))",
+      "fact": "n3_tabled(:d, :path, :d)",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "From",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "To",
-          "value": "iri('http://example.org/towns#d')"
+          "value": ":d"
         },
         {
           "variable": "Via",
-          "value": "iri('http://example.org/towns#b')"
+          "value": ":b"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:d, :path, :b)",
+        "rdf(:b, :path, :d)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(A, B, C)",
       "facts": [
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "result(:b, :path, :a)",
+        "result(:b, :path, :b)",
+        "result(:b, :path, :c)",
+        "result(:b, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "result(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "result(:b, :path, :a)",
+        "result(:b, :path, :b)",
+        "result(:b, :path, :c)",
+        "result(:b, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), D)",
+      "goal": "rdf(:b, :path, D)",
       "answers": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :path, :a)",
+        "rdf(:b, :path, :b)",
+        "rdf(:b, :path, :c)",
+        "rdf(:b, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), E)",
+      "goal": "n3_tabled(:b, :path, E)",
       "answers": [
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "n3_tabled(iri('http://example.org/towns#b'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:b, :path, :a)",
+        "n3_tabled(:b, :path, :b)",
+        "n3_tabled(:b, :path, :c)",
+        "n3_tabled(:b, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), F)",
+      "goal": "rdf(:a, :path, F)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:a, :path, :a)",
+        "rdf(:a, :path, :b)",
+        "rdf(:a, :path, :c)",
+        "rdf(:a, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), G)",
+      "goal": "n3_tabled(:a, :path, G)",
       "answers": [
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "n3_tabled(iri('http://example.org/towns#a'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:a, :path, :a)",
+        "n3_tabled(:a, :path, :b)",
+        "n3_tabled(:a, :path, :c)",
+        "n3_tabled(:a, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), F)",
+      "goal": "rdf(:c, :path, F)",
       "answers": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:c, :path, :a)",
+        "rdf(:c, :path, :b)",
+        "rdf(:c, :path, :c)",
+        "rdf(:c, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), H)",
+      "goal": "n3_tabled(:c, :path, H)",
       "answers": [
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "n3_tabled(iri('http://example.org/towns#c'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:c, :path, :a)",
+        "n3_tabled(:c, :path, :b)",
+        "n3_tabled(:c, :path, :c)",
+        "n3_tabled(:c, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), F)",
+      "goal": "rdf(:d, :path, F)",
       "answers": [
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "rdf(:d, :path, :a)",
+        "rdf(:d, :path, :b)",
+        "rdf(:d, :path, :c)",
+        "rdf(:d, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), I)",
+      "goal": "n3_tabled(:d, :path, I)",
       "answers": [
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#a'))",
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#b'))",
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#c'))",
-        "n3_tabled(iri('http://example.org/towns#d'), iri('http://example.org/towns#path'), iri('http://example.org/towns#d'))"
+        "n3_tabled(:d, :path, :a)",
+        "n3_tabled(:d, :path, :b)",
+        "n3_tabled(:d, :path, :c)",
+        "n3_tabled(:d, :path, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), J)",
+      "goal": "rdf(:b, :road, J)",
       "answers": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :road, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(K, iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))",
+      "goal": "rdf(K, :road, :b)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))"
+        "rdf(:a, :road, :b)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#d'), iri('http://example.org/towns#road'), L)",
+      "goal": "rdf(:d, :road, L)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(M, iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))",
+      "goal": "rdf(M, :road, :d)",
       "answers": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))",
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :road, :d)",
+        "rdf(:c, :road, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), N)",
+      "goal": "rdf(:c, :road, N)",
       "answers": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:c, :road, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(O, iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))",
+      "goal": "rdf(O, :road, :c)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))"
+        "rdf(:a, :road, :c)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), P)",
+      "goal": "rdf(:a, :road, P)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))",
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))"
+        "rdf(:a, :road, :b)",
+        "rdf(:a, :road, :c)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(Q, iri('http://example.org/towns#road'), iri('http://example.org/towns#a'))",
+      "goal": "rdf(Q, :road, :a)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))",
+      "goal": "rdf(:a, :road, :b)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#b'))"
+        "rdf(:a, :road, :b)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))",
+      "goal": "rdf(:a, :road, :c)",
       "answers": [
-        "rdf(iri('http://example.org/towns#a'), iri('http://example.org/towns#road'), iri('http://example.org/towns#c'))"
+        "rdf(:a, :road, :c)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))",
+      "goal": "rdf(:b, :road, :d)",
       "answers": [
-        "rdf(iri('http://example.org/towns#b'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:b, :road, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))",
+      "goal": "rdf(:c, :road, :d)",
       "answers": [
-        "rdf(iri('http://example.org/towns#c'), iri('http://example.org/towns#road'), iri('http://example.org/towns#d'))"
+        "rdf(:c, :road, :d)"
       ]
     }
   ]

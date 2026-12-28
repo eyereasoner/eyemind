@@ -1,0 +1,33 @@
+# Two unknown choices make an inspection certain, and a question shows the
+# case that leaves the paint test open.
+
+@prefix : <https://example.org/beetle#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+
+# A Beetle is green or blue, and matte or glossy. Nobody knows which. What can
+# we be sure of, and what would we have to look at the car for?
+:beetle a :Car .
+
+# One of the two holds, and nobody says which.
+{ ?car a :Car } => { { ?car a :Green } log:or { ?car a :Blue } } .
+{ ?car a :Car } => { { ?car a :Matte } log:or { ?car a :Glossy } } .
+
+# The four corners each need an inspection. Two of them get there by a paint
+# test.
+{ ?car a :Green, :Matte } => { ?car a :PaintTest } .
+{ ?car a :Blue, :Glossy } => { ?car a :PaintTest } .
+{ ?car a :PaintTest } => { ?car a :Inspect } .
+{ ?car a :Green, :Glossy } => { ?car a :Inspect } .
+{ ?car a :Blue, :Matte } => { ?car a :Inspect } .
+
+# An old car would be rusty, and this one is not.
+{ :beetle a :Rusty } log:never true .
+{ ?car a :Old } => { ?car a :Rusty } .
+{ ?car a :Car } => { { ?car a :Old } log:or { ?car a :New } } .
+
+# What holds in every case is concluded, and an open case shows a car without
+# the property that is asked about.
+{ { ?car a :Inspect } log:certain true } log:query { ?car a :Inspect } .
+{ { ?car a :New } log:certain true } log:query { ?car a :New } .
+{ { { ?car a :Old } log:never true } log:certain true } log:query { { ?car a :Old } log:never true } .
+{ { ?car a :PaintTest } log:openCase ?case } log:query { { ?car a :PaintTest } log:openCase ?case } .

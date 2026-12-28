@@ -14,12 +14,16 @@ Gentzen describió cómo deducir una conclusión de una disyunción mediante una
 
 ## Qué le decimos a eyemind
 
-Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azul y las ocho ramas terminales implican la belleza.
+Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azul y las ocho ramas terminales implican la belleza. `o` en una conclusión dice que se cumple al menos una de las dos, y `es seguro que` pregunta qué se cumple en todos los casos.
 
 ## Qué concluye eyemind
 
 ```text
-el Escarabajo es bello.
+% consulta bello
+es seguro que el Escarabajo es bello.
+
+% consulta caso abierto
+queda abierto si el Escarabajo es agradable, como en [el Escarabajo es agradable11, el Escarabajo es agradable21, el Escarabajo es bello, el Escarabajo es bonito, el Escarabajo es bonito1, el Escarabajo es bonito11, el Escarabajo es bonito21, el Escarabajo es verde, nunca es el caso que el Escarabajo es agradable].
 ```
 
 ## Qué establece la prueba

@@ -1,95 +1,100 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/links#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))"
+      "term": "inf(:a, :connected, :b)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+      "term": "inf(:b, :connected, :d)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+      "term": "inf(:a, :connected, :d)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))"
+      "term": "inf(:survey, :reported, triple(:a, :link, :b))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))"
+      "term": "inf(:rumour, :reported, triple(:b, :link, :c))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+      "term": "inf(:survey, :reported, triple(:b, :link, :d))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))"
+      "term": "inf(:a, :link, :b)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))"
+      "term": "inf(:l1, rdf:reifies, triple(:a, :link, :b))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)"
+      "term": "inf(:l1, :weight, 9)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+      "term": "inf(:l1, :source, :survey)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c'))"
+      "term": "inf(:b, :link, :c)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))"
+      "term": "inf(:l2, rdf:reifies, triple(:b, :link, :c))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l2'), iri('http://example.org/links#weight'), 2)"
+      "term": "inf(:l2, :weight, 2)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))"
+      "term": "inf(:l2, :source, :rumour)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))"
+      "term": "inf(:b, :link, :d)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+      "term": "inf(:l3, rdf:reifies, triple(:b, :link, :d))"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)"
+      "term": "inf(:l3, :weight, 7)"
     },
     {
       "@type": "Claim",
-      "term": "inf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+      "term": "inf(:l3, :source, :survey)"
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
+      "fact": "inf(:a, :connected, :b)",
       "by": "clause(31)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l1')"
+          "value": ":l1"
         },
         {
           "variable": "W",
@@ -97,55 +102,55 @@
         },
         {
           "variable": "R_2",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)",
-        "srl_gt(9, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:a, :link, :b)",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, :weight, 9)",
+        "srl_gt(9, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))",
+      "fact": "rdf(:a, :link, :b)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
+      "fact": "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)",
+      "fact": "rdf(:l1, :weight, 9)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
+      "fact": "inf(:b, :connected, :d)",
       "by": "clause(31)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         },
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l3')"
+          "value": ":l3"
         },
         {
           "variable": "W",
@@ -153,78 +158,78 @@
         },
         {
           "variable": "R_2",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)",
-        "srl_gt(7, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:b, :link, :d)",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, :weight, 7)",
+        "srl_gt(7, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))",
+      "fact": "rdf(:b, :link, :d)",
       "by": "clause(21)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
+      "fact": "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
       "by": "clause(23)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)",
+      "fact": "rdf(:l3, :weight, 7)",
       "by": "clause(27)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
+      "fact": "inf(:a, :connected, :d)",
       "by": "clause(32)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+        "rdf(:a, :connected, :b)",
+        "rdf(:b, :connected, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
+      "fact": "rdf(:a, :connected, :b)",
       "by": "clause(31)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l1')"
+          "value": ":l1"
         },
         {
           "variable": "W",
@@ -232,34 +237,34 @@
         },
         {
           "variable": "R_2",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)",
-        "srl_gt(9, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:a, :link, :b)",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, :weight, 9)",
+        "srl_gt(9, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
+      "fact": "rdf(:b, :connected, :d)",
       "by": "clause(31)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         },
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l3')"
+          "value": ":l3"
         },
         {
           "variable": "W",
@@ -267,319 +272,319 @@
         },
         {
           "variable": "R_2",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)",
-        "srl_gt(7, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "rdf(:b, :link, :d)",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, :weight, 7)",
+        "srl_gt(7, 5, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
+      "fact": "inf(:survey, :reported, triple(:a, :link, :b))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l1')"
+          "value": ":l1"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#survey')"
+          "value": ":survey"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, :source, :survey)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))",
+      "fact": "rdf(:l1, :source, :survey)",
       "by": "clause(9)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
+      "fact": "inf(:rumour, :reported, triple(:b, :link, :c))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l2')"
+          "value": ":l2"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#c')"
+          "value": ":c"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#rumour')"
+          "value": ":rumour"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))"
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l2, :source, :rumour)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
+      "fact": "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
       "by": "clause(13)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))",
+      "fact": "rdf(:l2, :source, :rumour)",
       "by": "clause(19)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
+      "fact": "inf(:survey, :reported, triple(:b, :link, :d))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l3')"
+          "value": ":l3"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#survey')"
+          "value": ":survey"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, :source, :survey)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))",
+      "fact": "rdf(:l3, :source, :survey)",
       "by": "clause(29)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
+      "fact": "rdf(:a, :connected, :d)",
       "by": "clause(32)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Z",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+        "rdf(:a, :connected, :b)",
+        "rdf(:b, :connected, :d)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
+      "fact": "rdf(:survey, :reported, triple(:a, :link, :b))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l1')"
+          "value": ":l1"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#a')"
+          "value": ":a"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#survey')"
+          "value": ":survey"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, :source, :survey)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
+      "fact": "rdf(:rumour, :reported, triple(:b, :link, :c))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l2')"
+          "value": ":l2"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#c')"
+          "value": ":c"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#rumour')"
+          "value": ":rumour"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))"
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l2, :source, :rumour)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
+      "fact": "rdf(:survey, :reported, triple(:b, :link, :d))",
       "by": "clause(33)",
       "bindings": [
         {
           "variable": "R",
-          "value": "iri('http://example.org/links#l3')"
+          "value": ":l3"
         },
         {
           "variable": "X",
-          "value": "iri('http://example.org/links#b')"
+          "value": ":b"
         },
         {
           "variable": "Y",
-          "value": "iri('http://example.org/links#d')"
+          "value": ":d"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/links#survey')"
+          "value": ":survey"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, :source, :survey)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "inf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "inf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+        "inf(:a, :connected, :b)",
+        "inf(:b, :connected, :d)",
+        "inf(:a, :connected, :d)",
+        "inf(:survey, :reported, triple(:a, :link, :b))",
+        "inf(:rumour, :reported, triple(:b, :link, :c))",
+        "inf(:survey, :reported, triple(:b, :link, :d))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "rdf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+        "rdf(:a, :connected, :b)",
+        "rdf(:b, :connected, :d)",
+        "rdf(:a, :connected, :d)",
+        "rdf(:survey, :reported, triple(:a, :link, :b))",
+        "rdf(:rumour, :reported, triple(:b, :link, :c))",
+        "rdf(:survey, :reported, triple(:b, :link, :d))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "inf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "inf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "inf(iri('http://example.org/links#rumour'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "inf(iri('http://example.org/links#survey'), iri('http://example.org/links#reported'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "inf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))",
-        "inf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "inf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "inf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)",
-        "inf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))",
-        "inf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c'))",
-        "inf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "inf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "inf(iri('http://example.org/links#l2'), iri('http://example.org/links#weight'), 2)",
-        "inf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))",
-        "inf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))",
-        "inf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "inf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "inf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)",
-        "inf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "inf(:a, :connected, :b)",
+        "inf(:b, :connected, :d)",
+        "inf(:a, :connected, :d)",
+        "inf(:survey, :reported, triple(:a, :link, :b))",
+        "inf(:rumour, :reported, triple(:b, :link, :c))",
+        "inf(:survey, :reported, triple(:b, :link, :d))",
+        "inf(:a, :link, :b)",
+        "inf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "inf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "inf(:l1, :weight, 9)",
+        "inf(:l1, :source, :survey)",
+        "inf(:b, :link, :c)",
+        "inf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "inf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "inf(:l2, :weight, 2)",
+        "inf(:l2, :source, :rumour)",
+        "inf(:b, :link, :d)",
+        "inf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "inf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "inf(:l3, :weight, 7)",
+        "inf(:l3, :source, :survey)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('http://example.org/links#link'), E)",
+      "goal": "rdf(D, :link, E)",
       "answers": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d'))"
+        "rdf(:a, :link, :b)",
+        "rdf(:b, :link, :c)",
+        "rdf(:b, :link, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
+      "goal": "rdf(F, rdf:reifies, triple(:a, :link, :b))",
       "answers": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))"
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
+      "goal": "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
       "answers": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))"
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), G)",
+      "goal": "rdf(:l1, :weight, G)",
       "answers": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#weight'), 9)"
+        "rdf(:l1, :weight, 9)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(9, 5, H)",
       "answers": [
-        "srl_gt(9, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(9, 5, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -673,58 +678,58 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _23, Y)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _23, Y)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
+      "goal": "rdf(F, rdf:reifies, triple(:b, :link, :c))",
       "answers": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))"
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
+      "goal": "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
       "answers": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))"
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#weight'), G)",
+      "goal": "rdf(:l2, :weight, G)",
       "answers": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#weight'), 2)"
+        "rdf(:l2, :weight, 2)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(2, 5, H)",
       "answers": [
-        "srl_gt(2, 5, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(2, 5, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -790,52 +795,52 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('false', datatype(xsd:boolean)))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('false', datatype(xsd:boolean)), 'true')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _36, L1)",
+      "goal": "srl_num(literal('false', datatype(xsd:boolean)), _36, L1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(F, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
+      "goal": "rdf(F, rdf:reifies, triple(:b, :link, :d))",
       "answers": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
+      "goal": "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
       "answers": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), G)",
+      "goal": "rdf(:l3, :weight, G)",
       "answers": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#weight'), 7)"
+        "rdf(:l3, :weight, 7)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_gt(7, 5, H)",
       "answers": [
-        "srl_gt(7, 5, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_gt(7, 5, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -901,56 +906,56 @@
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(X1, iri('http://example.org/links#connected'), Y1)",
+      "goal": "rdf(X1, :connected, Y1)",
       "answers": [
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#b'))",
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))",
-        "rdf(iri('http://example.org/links#a'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+        "rdf(:a, :connected, :b)",
+        "rdf(:b, :connected, :d)",
+        "rdf(:a, :connected, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), Z1)",
+      "goal": "rdf(:b, :connected, Z1)",
       "answers": [
-        "rdf(iri('http://example.org/links#b'), iri('http://example.org/links#connected'), iri('http://example.org/links#d'))"
+        "rdf(:b, :connected, :d)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#d'), iri('http://example.org/links#connected'), Z1)",
+      "goal": "rdf(:d, :connected, Z1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A2, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(B2, iri('http://example.org/links#link'), C2))",
+      "goal": "rdf(A2, rdf:reifies, triple(B2, :link, C2))",
       "answers": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#a'), iri('http://example.org/links#link'), iri('http://example.org/links#b')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#c')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))",
-        "rdf(iri('http://example.org/links#l3'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/links#b'), iri('http://example.org/links#link'), iri('http://example.org/links#d')))"
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l1, rdf:reifies, triple(:a, :link, :b))",
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l2, rdf:reifies, triple(:b, :link, :c))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))",
+        "rdf(:l3, rdf:reifies, triple(:b, :link, :d))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), D2)",
+      "goal": "rdf(:l1, :source, D2)",
       "answers": [
-        "rdf(iri('http://example.org/links#l1'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l1, :source, :survey)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), D2)",
+      "goal": "rdf(:l2, :source, D2)",
       "answers": [
-        "rdf(iri('http://example.org/links#l2'), iri('http://example.org/links#source'), iri('http://example.org/links#rumour'))"
+        "rdf(:l2, :source, :rumour)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), D2)",
+      "goal": "rdf(:l3, :source, D2)",
       "answers": [
-        "rdf(iri('http://example.org/links#l3'), iri('http://example.org/links#source'), iri('http://example.org/links#survey'))"
+        "rdf(:l3, :source, :survey)"
       ]
     }
   ]

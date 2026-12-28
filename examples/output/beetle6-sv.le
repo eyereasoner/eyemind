@@ -1,6 +1,8 @@
 % fråga trevlig
-Bubblan är trevlig.
+det är säkert att Bubblan är trevlig.
 
-% fråga egenskap
-Bubblan har egenskapen grön.
-Bubblan har egenskapen trevlig.
+% fråga grön
+det är säkert att Bubblan är grön.
+
+% fråga aldrig söt
+det är säkert att det aldrig är så att Bubblan är söt.

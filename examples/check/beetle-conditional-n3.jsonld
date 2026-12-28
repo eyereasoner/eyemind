@@ -1,0 +1,24 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/beetle#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "log": "http://www.w3.org/2000/10/swap/log#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 5,
+  "steps": 179,
+  "answers": [
+    "result(:beetle, rdf:type, :Inspect)",
+    "result(:van, rdf:type, :Inspect)",
+    "result(:truck, rdf:type, :Inspect)",
+    "result(graph([rdf(:beetle, rdf:type, :CoatingTest)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Blue)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:beetle, rdf:type, :CoatingTest)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Green), rdf(:beetle, rdf:type, :Inspect), rdf(:beetle, rdf:type, :Matte), rdf(:beetle, rdf:type, :PaintTest)]))",
+    "result(graph([rdf(:van, rdf:type, :CoatingTest)]), log:openCase, graph([rdf(graph([rdf(:van, rdf:type, :Blue)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:van, rdf:type, :CoatingTest)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:van, rdf:type, :Glossy)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:van, rdf:type, :Green), rdf(:van, rdf:type, :Inspect), rdf(:van, rdf:type, :Matte), rdf(:van, rdf:type, :PaintTest)]))"
+  ],
+  "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
+  "failures": []
+}

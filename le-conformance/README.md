@@ -32,7 +32,7 @@ The [Logic Script suite](https://eyereasoner.github.io/eyemind/ls-conformance/) 
 | [04-sentences.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/04-sentences.js) | LE-SPEC.4, LE-SPEC.5, LE-SPEC.7, LE-SPEC.9 | 59 | Sentences, names, articles and variables |
 | [05-facts-and-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/05-facts-and-rules.js) | LE-SPEC.4, LE-SPEC.5, LE-SPEC.5.1, LE-SPEC.5.2, LE-SPEC.5.3, LE-SPEC.5.4 | 157 | Facts and rules, conditions, collections, lists, sections, write-backs and amounts |
 | [06-functions.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/06-functions.js) | LE-SPEC.6 | 4 | Functions |
-| [07-negation.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/07-negation.js) | LE-SPEC.7 | 5 | Negation |
+| [07-negation.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/07-negation.js) | LE-SPEC.7 | 9 | Negation and reasoning by cases |
 | [08-embedded-prolog.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/08-embedded-prolog.js) | LE-SPEC.8 | 1 | Embedded Prolog |
 | [09-arithmetic-comparisons-and-builtin-templates.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/09-arithmetic-comparisons-and-builtin-templates.js) | LE-SPEC.9, LE-SPEC.17 | 350 | Arithmetic, comparisons, built-in templates, functions and the calendar |
 | [10-scenarios-queries-and-expected-answers.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/10-scenarios-queries-and-expected-answers.js) | LE-SPEC.10, LE-SPEC.14, LE-SPEC.15 | 4 | Scenarios, queries and expected answers |

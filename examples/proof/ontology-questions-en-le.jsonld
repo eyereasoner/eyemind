@@ -1,53 +1,56 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Study')], 'individuals')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Study], 'individuals')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Replication')], 'individuals')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Replication], 'individuals')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Dataset')], 'individuals')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Dataset], 'individuals')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['distinguish', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['distinguish', ex:Replication, ex:Study], 'definition')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['linked pairs', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pairs')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['linked pairs', ex:Study, ex:uses, ex:Dataset], 'pairs')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'questions', 'research catalog', ['reverse links', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matching pairs')"
+      "term": "struct('le:answer', 'questions', 'research catalog', ['reverse links', ex:uses, ex:usedBy], 'matching pairs')"
     },
     {
       "@type": "CallTable",
       "goal": "struct('le:answer', 'questions', A, B, C)",
       "answers": [
-        "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Study')], 'individuals')",
-        "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Replication')], 'individuals')",
-        "struct('le:answer', 'questions', 'research catalog', ['instances of', iri('https://example.org/research-catalog#Dataset')], 'individuals')",
-        "struct('le:answer', 'questions', 'research catalog', ['distinguish', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
-        "struct('le:answer', 'questions', 'research catalog', ['linked pairs', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pairs')",
-        "struct('le:answer', 'questions', 'research catalog', ['reverse links', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matching pairs')"
+        "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Study], 'individuals')",
+        "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Replication], 'individuals')",
+        "struct('le:answer', 'questions', 'research catalog', ['instances of', ex:Dataset], 'individuals')",
+        "struct('le:answer', 'questions', 'research catalog', ['distinguish', ex:Replication, ex:Study], 'definition')",
+        "struct('le:answer', 'questions', 'research catalog', ['linked pairs', ex:Study, ex:uses, ex:Dataset], 'pairs')",
+        "struct('le:answer', 'questions', 'research catalog', ['reverse links', ex:uses, ex:usedBy], 'matching pairs')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "the_ontology_suggests_question_with_answer_shape('research catalog', D, E)",
       "answers": [
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', iri('https://example.org/research-catalog#Study')], 'individuals')",
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', iri('https://example.org/research-catalog#Replication')], 'individuals')",
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', iri('https://example.org/research-catalog#Dataset')], 'individuals')",
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['distinguish', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['linked pairs', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'pairs')",
-        "the_ontology_suggests_question_with_answer_shape('research catalog', ['reverse links', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matching pairs')"
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', ex:Study], 'individuals')",
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', ex:Replication], 'individuals')",
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['instances of', ex:Dataset], 'individuals')",
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['distinguish', ex:Replication, ex:Study], 'definition')",
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['linked pairs', ex:Study, ex:uses, ex:Dataset], 'pairs')",
+        "the_ontology_suggests_question_with_answer_shape('research catalog', ['reverse links', ex:uses, ex:usedBy], 'matching pairs')"
       ]
     }
   ]

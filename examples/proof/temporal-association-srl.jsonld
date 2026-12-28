@@ -1,98 +1,103 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/association#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))"
     },
     {
       "@type": "Claim",
-      "term": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+      "term": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))"
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies')"
+          "value": "rdf:reifies"
         },
         {
           "variable": "O",
-          "value": "triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin'))"
+          "value": "triple(:Alice, :professionallyAssociatedWith, :Berlin)"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment1')"
+          "value": ":employment1"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2018', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2018', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -100,7 +105,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -108,7 +113,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('false', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -116,15 +121,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -132,7 +137,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -140,7 +145,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -148,15 +153,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -164,7 +169,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -172,111 +177,111 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validFrom'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), 2018)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2018, 2019, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')",
-        "or(and(unify('false', 'true'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('false', 'false'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2020, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_le(2019, 2020, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment1, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment1, :validFrom, literal('2018', datatype(xsd:gYear)))",
+        "base(:employment1, :validTo, literal('2020', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2018', datatype(xsd:gYear)), literal('2018', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), 2018)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2018, 2019, literal('false', datatype(xsd:boolean)))",
+        "srl_ebv(literal('false', datatype(xsd:boolean)), 'false')",
+        "or(and(unify('false', 'true'), unify(literal('2019', datatype(xsd:gYear)), literal('2018', datatype(xsd:gYear)))), and(unify('false', 'false'), unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2020, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2020', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_le(2019, 2020, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/association#validFrom')"
+          "value": ":validFrom"
         },
         {
           "variable": "O",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear))))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment1')"
+          "value": ":employment1"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2018', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2018', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -284,7 +289,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -292,7 +297,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('false', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -300,15 +305,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -316,7 +321,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -324,7 +329,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -332,15 +337,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -348,7 +353,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -356,111 +361,111 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validFrom'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), 2018)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2018, 2019, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')",
-        "or(and(unify('false', 'true'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('false', 'false'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2020, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_le(2019, 2020, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment1, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment1, :validFrom, literal('2018', datatype(xsd:gYear)))",
+        "base(:employment1, :validTo, literal('2020', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2018', datatype(xsd:gYear)), literal('2018', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), 2018)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2018, 2019, literal('false', datatype(xsd:boolean)))",
+        "srl_ebv(literal('false', datatype(xsd:boolean)), 'false')",
+        "or(and(unify('false', 'true'), unify(literal('2019', datatype(xsd:gYear)), literal('2018', datatype(xsd:gYear)))), and(unify('false', 'false'), unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2020, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2020', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_le(2019, 2020, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/association#validTo')"
+          "value": ":validTo"
         },
         {
           "variable": "O",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear))))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment1')"
+          "value": ":employment1"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2018', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2018', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -468,7 +473,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -476,7 +481,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('false', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -484,15 +489,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -500,7 +505,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -508,7 +513,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -516,15 +521,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2020', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -532,7 +537,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2020', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -540,111 +545,111 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validFrom'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment1'), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), 2018)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2018, 2019, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')",
-        "or(and(unify('false', 'true'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('false', 'false'), unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2020, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)",
-        "srl_le(2019, 2020, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment1, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment1, :validFrom, literal('2018', datatype(xsd:gYear)))",
+        "base(:employment1, :validTo, literal('2020', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2018', datatype(xsd:gYear)), literal('2018', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), 2018)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2018, 2019, literal('false', datatype(xsd:boolean)))",
+        "srl_ebv(literal('false', datatype(xsd:boolean)), 'false')",
+        "or(and(unify('false', 'true'), unify(literal('2019', datatype(xsd:gYear)), literal('2018', datatype(xsd:gYear)))), and(unify('false', 'false'), unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2020, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2020', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)))",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)",
+        "srl_le(2019, 2020, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies')"
+          "value": "rdf:reifies"
         },
         {
           "variable": "O",
-          "value": "triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin'))"
+          "value": "triple(:Alice, :professionallyAssociatedWith, :Berlin)"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment2')"
+          "value": ":employment2"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -652,7 +657,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -660,7 +665,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -668,15 +673,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -684,7 +689,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -692,7 +697,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -700,15 +705,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -716,7 +721,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -724,111 +729,111 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2023, 2019, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2025, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_le(2023, 2025, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment2, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment2, :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "base(:employment2, :validTo, literal('2025', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2023, 2019, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2023', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2025, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2025', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_le(2023, 2025, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/association#validFrom')"
+          "value": ":validFrom"
         },
         {
           "variable": "O",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear))))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment2')"
+          "value": ":employment2"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -836,7 +841,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -844,7 +849,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -852,15 +857,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -868,7 +873,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -876,7 +881,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -884,15 +889,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -900,7 +905,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -908,111 +913,111 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2023, 2019, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2025, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_le(2023, 2025, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment2, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment2, :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "base(:employment2, :validTo, literal('2025', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2023, 2019, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2023', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2025, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2025', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_le(2023, 2025, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))",
       "by": "clause(20)",
       "bindings": [
         {
           "variable": "S",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/association#validTo')"
+          "value": ":validTo"
         },
         {
           "variable": "O",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         }
       ],
       "uses": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "not(base(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))",
+        "not(base(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear))))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
+      "fact": "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))",
       "by": "clause(19)",
       "bindings": [
         {
           "variable": "Employment",
-          "value": "iri('http://example.org/association#employment2')"
+          "value": ":employment2"
         },
         {
           "variable": "Person",
-          "value": "iri('http://example.org/association#Alice')"
+          "value": ":Alice"
         },
         {
           "variable": "Company",
-          "value": "iri('http://example.org/association#CompanyX')"
+          "value": ":CompanyX"
         },
         {
           "variable": "EFrom",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "ETo",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "Location",
-          "value": "iri('http://example.org/association#location1')"
+          "value": ":location1"
         },
         {
           "variable": "City",
-          "value": "iri('http://example.org/association#Berlin')"
+          "value": ":Berlin"
         },
         {
           "variable": "LFrom",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2019', datatype(xsd:gYear))"
         },
         {
           "variable": "LTo",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2026', datatype(xsd:gYear))"
         },
         {
           "variable": "R",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_2",
@@ -1020,7 +1025,7 @@
         },
         {
           "variable": "R_3",
-          "value": "literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2019', datatype(xsd:string))"
         },
         {
           "variable": "R_4",
@@ -1028,7 +1033,7 @@
         },
         {
           "variable": "R_5",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C",
@@ -1036,15 +1041,15 @@
         },
         {
           "variable": "R_6",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "From",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2023', datatype(xsd:gYear))"
         },
         {
           "variable": "R_7",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_8",
@@ -1052,7 +1057,7 @@
         },
         {
           "variable": "R_9",
-          "value": "literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2026', datatype(xsd:string))"
         },
         {
           "variable": "R_10",
@@ -1060,7 +1065,7 @@
         },
         {
           "variable": "R_11",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "C_2",
@@ -1068,15 +1073,15 @@
         },
         {
           "variable": "R_12",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "To",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear'))"
+          "value": "literal('2025', datatype(xsd:gYear))"
         },
         {
           "variable": "R_13",
-          "value": "literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2023', datatype(xsd:string))"
         },
         {
           "variable": "R_14",
@@ -1084,7 +1089,7 @@
         },
         {
           "variable": "R_15",
-          "value": "literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string'))"
+          "value": "literal('2025', datatype(xsd:string))"
         },
         {
           "variable": "R_16",
@@ -1092,173 +1097,173 @@
         },
         {
           "variable": "R_17",
-          "value": "literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean'))"
+          "value": "literal('true', datatype(xsd:boolean))"
         },
         {
           "variable": "Bassociation",
-          "value": "skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')])"
+          "value": "skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1])"
         }
       ],
       "uses": [
-        "base(iri('http://example.org/association#employment2'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#worksFor'), iri('http://example.org/association#CompanyX')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#employment2'), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#CompanyX'), iri('http://example.org/association#headquarteredIn'), iri('http://example.org/association#Berlin')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "base(iri('http://example.org/association#location1'), iri('http://example.org/association#validTo'), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)",
-        "srl_ge(2023, 2019, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)",
-        "srl_le(2025, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
-        "or(and(unify('true', 'true'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))), and(unify('true', 'false'), unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')))))",
-        "unify(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)",
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))",
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)",
-        "srl_le(2023, 2025, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "base(:employment2, rdf:reifies, triple(:Alice, :worksFor, :CompanyX))",
+        "base(:employment2, :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "base(:employment2, :validTo, literal('2025', datatype(xsd:gYear)))",
+        "base(:location1, rdf:reifies, triple(:CompanyX, :headquarteredIn, :Berlin))",
+        "base(:location1, :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "base(:location1, :validTo, literal('2026', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)",
+        "srl_ge(2023, 2019, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2023', datatype(xsd:gYear)), literal('2019', datatype(xsd:gYear)))))",
+        "unify(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:gYear)))",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)",
+        "srl_le(2025, 2026, literal('true', datatype(xsd:boolean)))",
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
+        "or(and(unify('true', 'true'), unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))), and(unify('true', 'false'), unify(literal('2025', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)))))",
+        "unify(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)))",
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)",
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))",
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)",
+        "srl_le(2023, 2025, literal('true', datatype(xsd:boolean)))",
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "inf(A, B, C)",
       "facts": [
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "srl_concluded(A, B, C)",
       "facts": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "inf(A, B, C)",
       "answers": [
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "inf(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "inf(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "srl_concluded(D, E, F)",
       "answers": [
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment1'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies'), triple(iri('http://example.org/association#Alice'), iri('http://example.org/association#professionallyAssociatedWith'), iri('http://example.org/association#Berlin')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validFrom'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')))",
-        "srl_concluded(skolem(19, 'Bassociation', [iri('http://example.org/association#Alice'), iri('http://example.org/association#Berlin'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#CompanyX'), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#employment2'), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), iri('http://example.org/association#location1')]), iri('http://example.org/association#validTo'), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')))"
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2019', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2019', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :CompanyX, literal('2018', datatype(xsd:gYear)), literal('2020', datatype(xsd:gYear)), :employment1, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2020', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), rdf:reifies, triple(:Alice, :professionallyAssociatedWith, :Berlin))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validFrom, literal('2023', datatype(xsd:gYear)))",
+        "srl_concluded(skolem(19, 'Bassociation', [:Alice, :Berlin, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :CompanyX, literal('2023', datatype(xsd:gYear)), literal('2025', datatype(xsd:gYear)), :employment2, literal('2019', datatype(xsd:gYear)), literal('2026', datatype(xsd:gYear)), :location1]), :validTo, literal('2025', datatype(xsd:gYear)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), G)",
+      "goal": "srl_str(literal('2018', datatype(xsd:gYear)), G)",
       "answers": [
-        "srl_str(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2018', datatype(xsd:gYear)), literal('2018', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), H)",
+      "goal": "srl_text(literal('2018', datatype(xsd:gYear)), H)",
       "answers": [
-        "srl_text(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2018')"
+        "srl_text(literal('2018', datatype(xsd:gYear)), '2018')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), I)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), I)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), 2018)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), 2018)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), J)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), J)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), 2018)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2018', datatype(xsd:string)), 2018)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), _10, L)",
+      "goal": "srl_num(literal('2018', datatype(xsd:string)), _10, L)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2018', datatype('http://www.w3.org/2001/XMLSchema#string')), M)",
+      "goal": "srl_boolean(literal('2018', datatype(xsd:string)), M)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), N)",
+      "goal": "srl_str(literal('2019', datatype(xsd:gYear)), N)",
       "answers": [
-        "srl_str(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2019', datatype(xsd:gYear)), literal('2019', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), O)",
+      "goal": "srl_text(literal('2019', datatype(xsd:gYear)), O)",
       "answers": [
-        "srl_text(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2019')"
+        "srl_text(literal('2019', datatype(xsd:gYear)), '2019')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), P)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), P)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), Q)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), Q)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), 2019)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2019', datatype(xsd:string)), 2019)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), _17, S)",
+      "goal": "srl_num(literal('2019', datatype(xsd:string)), _17, S)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2019', datatype('http://www.w3.org/2001/XMLSchema#string')), T)",
+      "goal": "srl_boolean(literal('2019', datatype(xsd:string)), T)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_ge(2018, 2019, U)",
       "answers": [
-        "srl_ge(2018, 2019, literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_ge(2018, 2019, literal('false', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1352,104 +1357,104 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), K1)",
+      "goal": "srl_ebv(literal('false', datatype(xsd:boolean)), K1)",
       "answers": [
-        "srl_ebv(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
+        "srl_ebv(literal('false', datatype(xsd:boolean)), 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), L1)",
+      "goal": "srl_ebv_(literal('false', datatype(xsd:boolean)), L1)",
       "answers": [
-        "srl_ebv_(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'false')"
+        "srl_ebv_(literal('false', datatype(xsd:boolean)), 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _38, N1)",
+      "goal": "srl_num(literal('false', datatype(xsd:boolean)), _38, N1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), O1)",
+      "goal": "srl_str(literal('2020', datatype(xsd:gYear)), O1)",
       "answers": [
-        "srl_str(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2020', datatype(xsd:gYear)), literal('2020', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), P1)",
+      "goal": "srl_text(literal('2020', datatype(xsd:gYear)), P1)",
       "answers": [
-        "srl_text(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2020')"
+        "srl_text(literal('2020', datatype(xsd:gYear)), '2020')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), Q1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), Q1)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), R1)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), R1)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), 2020)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2020', datatype(xsd:string)), 2020)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), _44, T1)",
+      "goal": "srl_num(literal('2020', datatype(xsd:string)), _44, T1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2020', datatype('http://www.w3.org/2001/XMLSchema#string')), U1)",
+      "goal": "srl_boolean(literal('2020', datatype(xsd:string)), U1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), V1)",
+      "goal": "srl_str(literal('2026', datatype(xsd:gYear)), V1)",
       "answers": [
-        "srl_str(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2026', datatype(xsd:gYear)), literal('2026', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), W1)",
+      "goal": "srl_text(literal('2026', datatype(xsd:gYear)), W1)",
       "answers": [
-        "srl_text(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2026')"
+        "srl_text(literal('2026', datatype(xsd:gYear)), '2026')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), X1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), X1)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), Y1)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), Y1)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), 2026)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2026', datatype(xsd:string)), 2026)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), _51, A2)",
+      "goal": "srl_num(literal('2026', datatype(xsd:string)), _51, A2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2026', datatype('http://www.w3.org/2001/XMLSchema#string')), B2)",
+      "goal": "srl_boolean(literal('2026', datatype(xsd:string)), B2)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_le(2020, 2026, C2)",
       "answers": [
-        "srl_le(2020, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_le(2020, 2026, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1536,28 +1541,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), R2)",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), R2)",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), S2)",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), S2)",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), _71, U2)",
+      "goal": "srl_num(literal('true', datatype(xsd:boolean)), _71, U2)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_le(2019, 2020, V2)",
       "answers": [
-        "srl_le(2019, 2020, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_le(2019, 2020, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1602,68 +1607,68 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))",
+      "goal": "srl_true(literal('true', datatype(xsd:boolean)))",
       "answers": [
-        "srl_true(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_true(literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')",
+      "goal": "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')",
       "answers": [
-        "srl_ebv_(literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'true')"
+        "srl_ebv_(literal('true', datatype(xsd:boolean)), 'true')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), G)",
+      "goal": "srl_str(literal('2023', datatype(xsd:gYear)), G)",
       "answers": [
-        "srl_str(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2023', datatype(xsd:gYear)), literal('2023', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), E3)",
+      "goal": "srl_text(literal('2023', datatype(xsd:gYear)), E3)",
       "answers": [
-        "srl_text(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2023')"
+        "srl_text(literal('2023', datatype(xsd:gYear)), '2023')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), I)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), I)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), F3)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), F3)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), 2023)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2023', datatype(xsd:string)), 2023)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), _84, H3)",
+      "goal": "srl_num(literal('2023', datatype(xsd:string)), _84, H3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2023', datatype('http://www.w3.org/2001/XMLSchema#string')), I3)",
+      "goal": "srl_boolean(literal('2023', datatype(xsd:string)), I3)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_ge(2023, 2019, U)",
       "answers": [
-        "srl_ge(2023, 2019, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_ge(2023, 2019, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1729,47 +1734,47 @@
     },
     {
       "@type": "CallTable",
-      "goal": "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), O1)",
+      "goal": "srl_str(literal('2025', datatype(xsd:gYear)), O1)",
       "answers": [
-        "srl_str(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')))"
+        "srl_str(literal('2025', datatype(xsd:gYear)), literal('2025', datatype(xsd:string)))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_text(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), U3)",
+      "goal": "srl_text(literal('2025', datatype(xsd:gYear)), U3)",
       "answers": [
-        "srl_text(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#gYear')), '2025')"
+        "srl_text(literal('2025', datatype(xsd:gYear)), '2025')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), Q1)",
+      "goal": "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), Q1)",
       "answers": [
-        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)"
+        "srl_cast('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), V3)",
+      "goal": "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), V3)",
       "answers": [
-        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), 2025)"
+        "srl_cast_('http://www.w3.org/2001/XMLSchema#integer', literal('2025', datatype(xsd:string)), 2025)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "srl_num(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), _100, X3)",
+      "goal": "srl_num(literal('2025', datatype(xsd:string)), _100, X3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "srl_boolean(literal('2025', datatype('http://www.w3.org/2001/XMLSchema#string')), Y3)",
+      "goal": "srl_boolean(literal('2025', datatype(xsd:string)), Y3)",
       "answers": []
     },
     {
       "@type": "CallTable",
       "goal": "srl_le(2025, 2026, C2)",
       "answers": [
-        "srl_le(2025, 2026, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_le(2025, 2026, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {
@@ -1837,7 +1842,7 @@
       "@type": "CallTable",
       "goal": "srl_le(2023, 2025, V2)",
       "answers": [
-        "srl_le(2023, 2025, literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')))"
+        "srl_le(2023, 2025, literal('true', datatype(xsd:boolean)))"
       ]
     },
     {

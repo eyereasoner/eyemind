@@ -14,14 +14,19 @@ Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola i
 
 ## Che cosa diciamo a eyemind
 
-Verde implica simpatico o carino. Blu e carino implicano bello, proprietà impossibile per un’automobile.
+Verde implica simpatico o carino. Blu e carino implicano bello, proprietà impossibile per un’automobile. `o` in una conclusione dice che vale almeno una delle due, e `è certo che` chiede che cosa vale in ogni caso.
 
 ## Che cosa conclude eyemind
 
 ```text
-il Maggiolino è simpatico.
-il Maggiolino ha la proprietà verde.
-il Maggiolino ha la proprietà simpatico.
+% interrogazione simpatico
+è certo che il Maggiolino è simpatico.
+
+% interrogazione verde
+è certo che il Maggiolino è verde.
+
+% interrogazione mai carino
+è certo che non è mai il caso che il Maggiolino è carino.
 ```
 
 ## Che cosa stabilisce la prova

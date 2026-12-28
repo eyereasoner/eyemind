@@ -1,0 +1,23 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "prefixes": {
+    "": "https://example.org/beetle#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "log": "http://www.w3.org/2000/10/swap/log#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 73,
+  "answers": [
+    "result(:beetle, rdf:type, :Inspect)",
+    "result(:beetle, rdf:type, :New)",
+    "result(graph([rdf(:beetle, rdf:type, :Old)]), log:never, literal('true', datatype(xsd:boolean)))",
+    "result(graph([rdf(:beetle, rdf:type, :PaintTest)]), log:openCase, graph([rdf(graph([rdf(:beetle, rdf:type, :Blue)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:beetle, rdf:type, :Matte)]), log:never, literal('true', datatype(xsd:boolean))), rdf(graph([rdf(:beetle, rdf:type, :PaintTest)]), log:never, literal('true', datatype(xsd:boolean))), rdf(:beetle, rdf:type, :Glossy), rdf(:beetle, rdf:type, :Green), rdf(:beetle, rdf:type, :Inspect)]))"
+  ],
+  "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
+  "failures": []
+}

@@ -4,12 +4,13 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
-  "steps": 7,
+  "steps": 16,
   "answers": [
-    "struct('le:answer', 'Eigenschaft', 'grün')",
-    "struct('le:answer', 'nett')",
-    "struct('le:answer', 'Eigenschaft', 'nett')"
+    "struct('le:answer', 'nett', 'der Käfer')",
+    "struct('le:answer', 'grün', 'der Käfer')",
+    "struct('le:answer', 'nie hübsch', 'der Käfer')"
   ],
   "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
   "failures": []
 }

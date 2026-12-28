@@ -1,6 +1,8 @@
 % forespørgsel rar
-Boblen er rar.
+det er sikkert at Boblen er rar.
 
-% forespørgsel egenskab
-Boblen har egenskaben grøn.
-Boblen har egenskaben rar.
+% forespørgsel grøn
+det er sikkert at Boblen er grøn.
+
+% forespørgsel aldrig nydelig
+det er sikkert at det aldrig er tilfældet at Boblen er nydelig.

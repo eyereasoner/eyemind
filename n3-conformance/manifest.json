@@ -1,0 +1,42 @@
+[
+  {
+    "file": "02-documents.js",
+    "spec": "N3-SPEC.2",
+    "topic": "Documents"
+  },
+  {
+    "file": "03-syntax.js",
+    "spec": "N3-SPEC.3",
+    "topic": "Syntax"
+  },
+  {
+    "file": "04-formulas.js",
+    "spec": "N3-SPEC.4",
+    "topic": "Formulas"
+  },
+  {
+    "file": "05-rules.js",
+    "spec": "N3-SPEC.5",
+    "topic": "Rules"
+  },
+  {
+    "file": "06-scopes.js",
+    "spec": "N3-SPEC.6",
+    "topic": "Scopes and negation"
+  },
+  {
+    "file": "07-built-ins.js",
+    "spec": "N3-SPEC.7",
+    "topic": "Built-ins"
+  },
+  {
+    "file": "08-documents-read-by-rules.js",
+    "spec": "N3-SPEC.8",
+    "topic": "Documents read by rules"
+  },
+  {
+    "file": "09-answers.js",
+    "spec": "N3-SPEC.9",
+    "topic": "Answers"
+  }
+]

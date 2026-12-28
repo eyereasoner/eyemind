@@ -1,53 +1,56 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Study], 'individer')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Replication], 'individer')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Dataset], 'individer')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', ex:Replication, ex:Study], 'definition')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', ex:Study, ex:uses, ex:Dataset], 'par')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+      "term": "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', ex:uses, ex:usedBy], 'matchande par')"
     },
     {
       "@type": "CallTable",
       "goal": "struct('le:answer', 'frågor', A, B, C)",
       "answers": [
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')",
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')",
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')",
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
-        "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Study], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Replication], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['instanser av', ex:Dataset], 'individer')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['skilj åt', ex:Replication, ex:Study], 'definition')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['länkade par', ex:Study, ex:uses, ex:Dataset], 'par')",
+        "struct('le:answer', 'frågor', 'forskningskatalog', ['omvända länkar', ex:uses, ex:usedBy], 'matchande par')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', D, E)",
       "answers": [
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Study')], 'individer')",
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Replication')], 'individer')",
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', iri('https://example.org/research-catalog#Dataset')], 'individer')",
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['skilj åt', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['länkade par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
-        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['omvända länkar', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'matchande par')"
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', ex:Study], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', ex:Replication], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['instanser av', ex:Dataset], 'individer')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['skilj åt', ex:Replication, ex:Study], 'definition')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['länkade par', ex:Study, ex:uses, ex:Dataset], 'par')",
+        "struct('ontologin_föreslår_frågan_med_svarsformen', 'forskningskatalog', ['omvända länkar', ex:uses, ex:usedBy], 'matchande par')"
       ]
     }
   ]

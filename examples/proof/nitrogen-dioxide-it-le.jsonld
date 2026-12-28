@@ -1,92 +1,95 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "ex": "https://example.org/lucht/"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'superamenti', iri('https://example.org/lucht/stationsplein'), 8, 5)"
+      "term": "struct('le:answer', 'superamenti', ex:stationsplein, 8, 5)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'superamenti', iri('https://example.org/lucht/stationsplein'), 9, 31)"
+      "term": "struct('le:answer', 'superamenti', ex:stationsplein, 9, 31)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'superamenti', iri('https://example.org/lucht/havenkade'), 9, 14)"
+      "term": "struct('le:answer', 'superamenti', ex:havenkade, 9, 14)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'superamenti', iri('https://example.org/lucht/havenkade'), 10, 2)"
+      "term": "struct('le:answer', 'superamenti', ex:havenkade, 10, 2)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'conteggi', iri('https://example.org/lucht/stationsplein'), 2)"
+      "term": "struct('le:answer', 'conteggi', ex:stationsplein, 2)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'conteggi', iri('https://example.org/lucht/parkweg'), 0)"
+      "term": "struct('le:answer', 'conteggi', ex:parkweg, 0)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'conteggi', iri('https://example.org/lucht/havenkade'), 2)"
+      "term": "struct('le:answer', 'conteggi', ex:havenkade, 2)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'massimi', iri('https://example.org/lucht/stationsplein'), 231)"
+      "term": "struct('le:answer', 'massimi', ex:stationsplein, 231)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'massimi', iri('https://example.org/lucht/parkweg'), 81)"
+      "term": "struct('le:answer', 'massimi', ex:parkweg, 81)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'massimi', iri('https://example.org/lucht/havenkade'), 214)"
+      "term": "struct('le:answer', 'massimi', ex:havenkade, 214)"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'mancanti', iri('https://example.org/lucht/stationsplein'), 10, 'manutenzione')"
+      "term": "struct('le:answer', 'mancanti', ex:stationsplein, 10, 'manutenzione')"
     },
     {
       "@type": "Claim",
-      "term": "struct('le:answer', 'mancanti', iri('https://example.org/lucht/parkweg'), 9, 'sconosciuto')"
+      "term": "struct('le:answer', 'mancanti', ex:parkweg, 9, 'sconosciuto')"
     },
     {
       "@type": "CallTable",
       "goal": "struct('le:answer', 'superamenti', A, B, C)",
       "answers": [
-        "struct('le:answer', 'superamenti', iri('https://example.org/lucht/stationsplein'), 8, 5)",
-        "struct('le:answer', 'superamenti', iri('https://example.org/lucht/stationsplein'), 9, 31)",
-        "struct('le:answer', 'superamenti', iri('https://example.org/lucht/havenkade'), 9, 14)",
-        "struct('le:answer', 'superamenti', iri('https://example.org/lucht/havenkade'), 10, 2)"
+        "struct('le:answer', 'superamenti', ex:stationsplein, 8, 5)",
+        "struct('le:answer', 'superamenti', ex:stationsplein, 9, 31)",
+        "struct('le:answer', 'superamenti', ex:havenkade, 9, 14)",
+        "struct('le:answer', 'superamenti', ex:havenkade, 10, 2)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', D, E, F)",
       "answers": [
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 8, 5)",
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 9, 31)",
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 9, 14)",
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 10, 2)"
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:stationsplein, 8, 5)",
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:stationsplein, 9, 31)",
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:havenkade, 9, 14)",
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:havenkade, 10, 2)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', G, H, I)",
       "answers": [
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 7, 148)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 8, 205)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 9, 231)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 11, 187)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 7, 64)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 8, 81)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 10, 77)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 11, 70)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 7, 176)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 8, 199)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 9, 214)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 10, 202)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 11, 168)"
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 7, 148)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 8, 205)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 9, 231)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 11, 187)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 7, 64)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 8, 81)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 10, 77)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 11, 70)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 7, 176)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 8, 199)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 9, 214)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 10, 202)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 11, 168)"
       ]
     },
     {
@@ -233,36 +236,36 @@
       "@type": "CallTable",
       "goal": "struct('le:answer', 'conteggi', L1, M1)",
       "answers": [
-        "struct('le:answer', 'conteggi', iri('https://example.org/lucht/stationsplein'), 2)",
-        "struct('le:answer', 'conteggi', iri('https://example.org/lucht/parkweg'), 0)",
-        "struct('le:answer', 'conteggi', iri('https://example.org/lucht/havenkade'), 2)"
+        "struct('le:answer', 'conteggi', ex:stationsplein, 2)",
+        "struct('le:answer', 'conteggi', ex:parkweg, 0)",
+        "struct('le:answer', 'conteggi', ex:havenkade, 2)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "supera_il_valore_limite_orario_volte(N1, O1)",
       "answers": [
-        "supera_il_valore_limite_orario_volte(iri('https://example.org/lucht/stationsplein'), 2)",
-        "supera_il_valore_limite_orario_volte(iri('https://example.org/lucht/parkweg'), 0)",
-        "supera_il_valore_limite_orario_volte(iri('https://example.org/lucht/havenkade'), 2)"
+        "supera_il_valore_limite_orario_volte(ex:stationsplein, 2)",
+        "supera_il_valore_limite_orario_volte(ex:parkweg, 0)",
+        "supera_il_valore_limite_orario_volte(ex:havenkade, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), P1, Q1)",
+      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:stationsplein, P1, Q1)",
       "answers": [
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 8, 5)",
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 9, 31)"
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:stationsplein, 8, 5)",
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:stationsplein, 9, 31)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), R1, S1)",
+      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, R1, S1)",
       "answers": [
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 7, 148)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 8, 205)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 9, 231)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 11, 187)"
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 7, 148)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 8, 205)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 9, 231)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:stationsplein, 11, 187)"
       ]
     },
     {
@@ -288,36 +291,36 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), P1, Q1)",
+      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:parkweg, P1, Q1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), W1, X1)",
+      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, W1, X1)",
       "answers": [
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 7, 64)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 8, 81)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 10, 77)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/parkweg'), 11, 70)"
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 7, 64)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 8, 81)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 10, 77)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:parkweg, 11, 70)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), P1, Q1)",
+      "goal": "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:havenkade, P1, Q1)",
       "answers": [
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 9, 14)",
-        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 10, 2)"
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:havenkade, 9, 14)",
+        "struct('supera_alle_ore_il_valore_limite_orario_di_µg_per_m3', ex:havenkade, 10, 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), Y1, Z1)",
+      "goal": "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, Y1, Z1)",
       "answers": [
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 7, 176)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 8, 199)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 9, 214)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 10, 202)",
-        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', iri('https://example.org/lucht/havenkade'), 11, 168)"
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 7, 176)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 8, 199)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 9, 214)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 10, 202)",
+        "struct('misura_alle_ore_una_concentrazione_di_µg_per_m3', ex:havenkade, 11, 168)"
       ]
     },
     {
@@ -338,18 +341,18 @@
       "@type": "CallTable",
       "goal": "struct('le:answer', 'massimi', B2, C2)",
       "answers": [
-        "struct('le:answer', 'massimi', iri('https://example.org/lucht/stationsplein'), 231)",
-        "struct('le:answer', 'massimi', iri('https://example.org/lucht/parkweg'), 81)",
-        "struct('le:answer', 'massimi', iri('https://example.org/lucht/havenkade'), 214)"
+        "struct('le:answer', 'massimi', ex:stationsplein, 231)",
+        "struct('le:answer', 'massimi', ex:parkweg, 81)",
+        "struct('le:answer', 'massimi', ex:havenkade, 214)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "struct('misura_al_massimo_µg_per_m3', D2, E2)",
       "answers": [
-        "struct('misura_al_massimo_µg_per_m3', iri('https://example.org/lucht/stationsplein'), 231)",
-        "struct('misura_al_massimo_µg_per_m3', iri('https://example.org/lucht/parkweg'), 81)",
-        "struct('misura_al_massimo_µg_per_m3', iri('https://example.org/lucht/havenkade'), 214)"
+        "struct('misura_al_massimo_µg_per_m3', ex:stationsplein, 231)",
+        "struct('misura_al_massimo_µg_per_m3', ex:parkweg, 81)",
+        "struct('misura_al_massimo_µg_per_m3', ex:havenkade, 214)"
       ]
     },
     {
@@ -447,16 +450,16 @@
       "@type": "CallTable",
       "goal": "struct('le:answer', 'mancanti', Q2, R2, S2)",
       "answers": [
-        "struct('le:answer', 'mancanti', iri('https://example.org/lucht/stationsplein'), 10, 'manutenzione')",
-        "struct('le:answer', 'mancanti', iri('https://example.org/lucht/parkweg'), 9, 'sconosciuto')"
+        "struct('le:answer', 'mancanti', ex:stationsplein, 10, 'manutenzione')",
+        "struct('le:answer', 'mancanti', ex:parkweg, 9, 'sconosciuto')"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "non_ha_misurazione_alle_ore_con_il_motivo(T2, U2, V2)",
       "answers": [
-        "non_ha_misurazione_alle_ore_con_il_motivo(iri('https://example.org/lucht/stationsplein'), 10, 'manutenzione')",
-        "non_ha_misurazione_alle_ore_con_il_motivo(iri('https://example.org/lucht/parkweg'), 9, 'sconosciuto')"
+        "non_ha_misurazione_alle_ore_con_il_motivo(ex:stationsplein, 10, 'manutenzione')",
+        "non_ha_misurazione_alle_ore_con_il_motivo(ex:parkweg, 9, 'sconosciuto')"
       ]
     },
     {

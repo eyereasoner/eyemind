@@ -1,920 +1,926 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "https://example.org/french-cities#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "owl": "http://www.w3.org/2002/07/owl#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+      "term": "result(:angers, :canReach, :nantes)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+      "term": "result(:lemans, :canReach, :nantes)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+      "term": "result(:chartres, :canReach, :nantes)"
     },
     {
       "@type": "Claim",
-      "term": "result(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+      "term": "result(:paris, :canReach, :nantes)"
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "result(:angers, :canReach, :nantes)",
       "by": "clause(24)",
       "bindings": [
         {
           "variable": "City",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:angers, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "rdf(:angers, :path, :nantes)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#nantes')"
+          "value": ":nantes"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:angers, :oneway, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
+      "fact": "rdf(:oneway, rdfs:subPropertyOf, :path)",
       "by": "clause(11)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "rdf(:angers, :oneway, :nantes)",
       "by": "clause(10)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "result(:lemans, :canReach, :nantes)",
       "by": "clause(24)",
       "bindings": [
         {
           "variable": "City",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:lemans, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "rdf(:lemans, :path, :nantes)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#nantes')"
+          "value": ":nantes"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:lemans, :path, :angers)",
+        "rdf(:angers, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
+      "fact": "rdf(:path, rdf:type, owl:TransitiveProperty)",
       "by": "clause(12)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
+      "fact": "rdf(:lemans, :path, :angers)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#angers'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:lemans, :oneway, :angers)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#angers'))",
+      "fact": "rdf(:lemans, :oneway, :angers)",
       "by": "clause(8)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "result(:chartres, :canReach, :nantes)",
       "by": "clause(24)",
       "bindings": [
         {
           "variable": "City",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:chartres, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "rdf(:chartres, :path, :nantes)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#nantes')"
+          "value": ":nantes"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:lemans, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
+      "fact": "rdf(:chartres, :path, :lemans)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#lemans'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:chartres, :oneway, :lemans)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#lemans'))",
+      "fact": "rdf(:chartres, :oneway, :lemans)",
       "by": "clause(7)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "result(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "result(:paris, :canReach, :nantes)",
       "by": "clause(24)",
       "bindings": [
         {
           "variable": "City",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:paris, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
+      "fact": "rdf(:paris, :path, :nantes)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#nantes')"
+          "value": ":nantes"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :lemans)",
+        "rdf(:lemans, :path, :nantes)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
+      "fact": "rdf(:paris, :path, :lemans)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#chartres'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :chartres)",
+        "rdf(:chartres, :path, :lemans)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#chartres'))",
+      "fact": "rdf(:paris, :path, :chartres)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#chartres'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:paris, :oneway, :chartres)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#chartres'))",
+      "fact": "rdf(:paris, :oneway, :chartres)",
       "by": "clause(2)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
+      "fact": "rdf(:paris, :path, :orleans)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#orleans'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:paris, :oneway, :orleans)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#orleans'))",
+      "fact": "rdf(:paris, :oneway, :orleans)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#amiens'))",
+      "fact": "rdf(:paris, :path, :amiens)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#amiens')"
+          "value": ":amiens"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#amiens'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:paris, :oneway, :amiens)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#amiens'))",
+      "fact": "rdf(:paris, :oneway, :amiens)",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
+      "fact": "rdf(:orleans, :path, :blois)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#blois')"
+          "value": ":blois"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#blois'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:orleans, :oneway, :blois)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#blois'))",
+      "fact": "rdf(:orleans, :oneway, :blois)",
       "by": "clause(4)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
+      "fact": "rdf(:orleans, :path, :bourges)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#bourges')"
+          "value": ":bourges"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#bourges'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:orleans, :oneway, :bourges)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#bourges'))",
+      "fact": "rdf(:orleans, :oneway, :bourges)",
       "by": "clause(5)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:blois, :path, :tours)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#blois')"
+          "value": ":blois"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#tours')"
+          "value": ":tours"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:blois, :oneway, :tours)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:blois, :oneway, :tours)",
       "by": "clause(6)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:lemans, :path, :tours)",
       "by": "clause(21)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#oneway')"
+          "value": ":oneway"
         },
         {
           "variable": "Super",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#tours')"
+          "value": ":tours"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)",
+        "rdf(:lemans, :oneway, :tours)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:lemans, :oneway, :tours)",
       "by": "clause(9)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
+      "fact": "rdf(:paris, :path, :blois)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#blois')"
+          "value": ":blois"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :orleans)",
+        "rdf(:orleans, :path, :blois)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
+      "fact": "rdf(:paris, :path, :bourges)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#bourges')"
+          "value": ":bourges"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :orleans)",
+        "rdf(:orleans, :path, :bourges)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:orleans, :path, :tours)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#blois')"
+          "value": ":blois"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#tours')"
+          "value": ":tours"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:orleans, :path, :blois)",
+        "rdf(:blois, :path, :tours)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
+      "fact": "rdf(:chartres, :path, :angers)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:lemans, :path, :angers)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:chartres, :path, :tours)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#lemans')"
+          "value": ":lemans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#tours')"
+          "value": ":tours"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:lemans, :path, :tours)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
+      "fact": "rdf(:paris, :path, :tours)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#orleans')"
+          "value": ":orleans"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#tours')"
+          "value": ":tours"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :orleans)",
+        "rdf(:orleans, :path, :tours)"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
+      "fact": "rdf(:paris, :path, :angers)",
       "by": "clause(23)",
       "bindings": [
         {
           "variable": "Property",
-          "value": "iri('https://example.org/french-cities#path')"
+          "value": ":path"
         },
         {
           "variable": "From",
-          "value": "iri('https://example.org/french-cities#paris')"
+          "value": ":paris"
         },
         {
           "variable": "Via",
-          "value": "iri('https://example.org/french-cities#chartres')"
+          "value": ":chartres"
         },
         {
           "variable": "To",
-          "value": "iri('https://example.org/french-cities#angers')"
+          "value": ":angers"
         }
       ],
       "uses": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#chartres'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)",
+        "rdf(:paris, :path, :chartres)",
+        "rdf(:chartres, :path, :angers)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "result(A, B, C)",
       "facts": [
-        "result(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+        "result(:angers, :canReach, :nantes)",
+        "result(:lemans, :canReach, :nantes)",
+        "result(:chartres, :canReach, :nantes)",
+        "result(:paris, :canReach, :nantes)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#chartres'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#amiens'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:paris, :path, :orleans)",
+        "rdf(:paris, :path, :chartres)",
+        "rdf(:paris, :path, :amiens)",
+        "rdf(:orleans, :path, :blois)",
+        "rdf(:orleans, :path, :bourges)",
+        "rdf(:blois, :path, :tours)",
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:lemans, :path, :angers)",
+        "rdf(:lemans, :path, :tours)",
+        "rdf(:angers, :path, :nantes)",
+        "rdf(:paris, :path, :blois)",
+        "rdf(:paris, :path, :bourges)",
+        "rdf(:paris, :path, :lemans)",
+        "rdf(:orleans, :path, :tours)",
+        "rdf(:chartres, :path, :angers)",
+        "rdf(:chartres, :path, :tours)",
+        "rdf(:lemans, :path, :nantes)",
+        "rdf(:paris, :path, :tours)",
+        "rdf(:paris, :path, :angers)",
+        "rdf(:chartres, :path, :nantes)",
+        "rdf(:paris, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "result(A, B, C)",
       "answers": [
-        "result(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))",
-        "result(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#canReach'), iri('https://example.org/french-cities#nantes'))"
+        "result(:angers, :canReach, :nantes)",
+        "result(:lemans, :canReach, :nantes)",
+        "result(:chartres, :canReach, :nantes)",
+        "result(:paris, :canReach, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(D, iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
+      "goal": "rdf(D, :path, :nantes)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:angers, :path, :nantes)",
+        "rdf(:lemans, :path, :nantes)",
+        "rdf(:chartres, :path, :nantes)",
+        "rdf(:paris, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(E, iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), F)",
+      "goal": "rdf(E, rdfs:subPropertyOf, F)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#oneway'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), iri('https://example.org/french-cities#path'))"
+        "rdf(:oneway, rdfs:subPropertyOf, :path)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(G, iri('https://example.org/french-cities#oneway'), H)",
+      "goal": "rdf(G, :oneway, H)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#chartres'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#amiens'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#oneway'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:paris, :oneway, :orleans)",
+        "rdf(:paris, :oneway, :chartres)",
+        "rdf(:paris, :oneway, :amiens)",
+        "rdf(:orleans, :oneway, :blois)",
+        "rdf(:orleans, :oneway, :bourges)",
+        "rdf(:blois, :oneway, :tours)",
+        "rdf(:chartres, :oneway, :lemans)",
+        "rdf(:lemans, :oneway, :angers)",
+        "rdf(:lemans, :oneway, :tours)",
+        "rdf(:angers, :oneway, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), I)",
+      "goal": "rdf(:path, rdfs:subPropertyOf, I)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(J, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))",
+      "goal": "rdf(J, rdf:type, owl:TransitiveProperty)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#path'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'))"
+        "rdf(:path, rdf:type, owl:TransitiveProperty)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(K, iri('https://example.org/french-cities#path'), L)",
+      "goal": "rdf(K, :path, L)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#orleans'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#chartres'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#amiens'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))",
-        "rdf(iri('https://example.org/french-cities#paris'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:paris, :path, :orleans)",
+        "rdf(:paris, :path, :chartres)",
+        "rdf(:paris, :path, :amiens)",
+        "rdf(:orleans, :path, :blois)",
+        "rdf(:orleans, :path, :bourges)",
+        "rdf(:blois, :path, :tours)",
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:lemans, :path, :angers)",
+        "rdf(:lemans, :path, :tours)",
+        "rdf(:angers, :path, :nantes)",
+        "rdf(:paris, :path, :blois)",
+        "rdf(:paris, :path, :bourges)",
+        "rdf(:paris, :path, :lemans)",
+        "rdf(:orleans, :path, :tours)",
+        "rdf(:chartres, :path, :angers)",
+        "rdf(:chartres, :path, :tours)",
+        "rdf(:lemans, :path, :nantes)",
+        "rdf(:paris, :path, :tours)",
+        "rdf(:paris, :path, :angers)",
+        "rdf(:chartres, :path, :nantes)",
+        "rdf(:paris, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:orleans, :path, M)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#blois'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#bourges'))",
-        "rdf(iri('https://example.org/french-cities#orleans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:orleans, :path, :blois)",
+        "rdf(:orleans, :path, :bourges)",
+        "rdf(:orleans, :path, :tours)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:chartres, :path, M)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#lemans'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#chartres'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:chartres, :path, :lemans)",
+        "rdf(:chartres, :path, :angers)",
+        "rdf(:chartres, :path, :tours)",
+        "rdf(:chartres, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#amiens'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:amiens, :path, M)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:blois, :path, M)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#blois'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))"
+        "rdf(:blois, :path, :tours)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#bourges'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:bourges, :path, M)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#tours'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:tours, :path, M)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:lemans, :path, M)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#angers'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#tours'))",
-        "rdf(iri('https://example.org/french-cities#lemans'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:lemans, :path, :angers)",
+        "rdf(:lemans, :path, :tours)",
+        "rdf(:lemans, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:angers, :path, M)",
       "answers": [
-        "rdf(iri('https://example.org/french-cities#angers'), iri('https://example.org/french-cities#path'), iri('https://example.org/french-cities#nantes'))"
+        "rdf(:angers, :path, :nantes)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('https://example.org/french-cities#nantes'), iri('https://example.org/french-cities#path'), M)",
+      "goal": "rdf(:nantes, :path, M)",
       "answers": []
     }
   ]

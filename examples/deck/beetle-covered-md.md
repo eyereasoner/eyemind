@@ -2,7 +2,7 @@
 
 *Every combination of colour and finish leads to an inspection, which is certain although both stay open.*
 
-[beetle-covered-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-covered-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-covered-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-covered-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-covered-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-covered-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered)
+[beetle-covered-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-covered-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-covered-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-covered-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-covered-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-covered-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-covered)
 
 ## The question
 

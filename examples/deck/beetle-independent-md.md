@@ -2,7 +2,7 @@
 
 *Each of 64 cars needs inspection regardless of its colour, with a separate choice per car.*
 
-[beetle-independent-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-independent-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-independent-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-independent-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-independent-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-independent-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent)
+[beetle-independent-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-independent-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-independent-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-independent-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-independent-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-independent-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent)
 
 ## The question
 

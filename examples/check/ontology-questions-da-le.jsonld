@@ -1,17 +1,20 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "ex": "https://example.org/research-catalog#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 6,
   "steps": 0,
   "answers": [
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', iri('https://example.org/research-catalog#Study')], 'individer')",
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', iri('https://example.org/research-catalog#Replication')], 'individer')",
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', iri('https://example.org/research-catalog#Dataset')], 'individer')",
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['adskil', iri('https://example.org/research-catalog#Replication'), iri('https://example.org/research-catalog#Study')], 'definition')",
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['forbundne par', iri('https://example.org/research-catalog#Study'), iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#Dataset')], 'par')",
-    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['omvendte forbindelser', iri('https://example.org/research-catalog#uses'), iri('https://example.org/research-catalog#usedBy')], 'tilsvarende par')"
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', ex:Study], 'individer')",
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', ex:Replication], 'individer')",
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['instanser af', ex:Dataset], 'individer')",
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['adskil', ex:Replication, ex:Study], 'definition')",
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['forbundne par', ex:Study, ex:uses, ex:Dataset], 'par')",
+    "struct('le:answer', 'spørgsmål', 'forskningskatalog', ['omvendte forbindelser', ex:uses, ex:usedBy], 'tilsvarende par')"
   ],
   "halted": false,
   "failures": []

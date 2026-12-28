@@ -14,14 +14,19 @@ Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklus
 
 ## Hvad vi fortæller eyemind
 
-Grøn indebærer rar eller nydelig. Blå og nydelig indebærer smuk, en egenskab som en bil ikke kan have.
+Grøn indebærer rar eller nydelig. Blå og nydelig indebærer smuk, en egenskab som en bil ikke kan have. `eller` i en konklusion siger, at mindst en af de to gælder, og `det er sikkert at` spørger, hvad der gælder i alle tilfælde.
 
 ## Hvad eyemind konkluderer
 
 ```text
-Boblen er rar.
-Boblen har egenskaben grøn.
-Boblen har egenskaben rar.
+% forespørgsel rar
+det er sikkert at Boblen er rar.
+
+% forespørgsel grøn
+det er sikkert at Boblen er grøn.
+
+% forespørgsel aldrig nydelig
+det er sikkert at det aldrig er tilfældet at Boblen er nydelig.
 ```
 
 ## Hvad beviset viser

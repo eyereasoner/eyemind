@@ -14,14 +14,19 @@ Gentzen descreveu como concluir a partir de uma disjunção e de uma prova em ca
 
 ## O que dizemos ao eyemind
 
-O verde implica agradável ou bonito. Azul e bonito implicam belo, propriedade que um automóvel não pode ter.
+O verde implica agradável ou bonito. Azul e bonito implicam belo, propriedade que um automóvel não pode ter. `ou` numa conclusão diz que pelo menos uma das duas vale, e `é certo que` pergunta o que vale em todos os casos.
 
 ## O que o eyemind conclui
 
 ```text
-o Carocha é agradável.
-o Carocha tem a propriedade verde.
-o Carocha tem a propriedade agradável.
+% consulta agradável
+é certo que o Carocha é agradável.
+
+% consulta verde
+é certo que o Carocha é verde.
+
+% consulta nunca bonito
+é certo que nunca é o caso que o Carocha é bonito.
 ```
 
 ## O que a prova estabelece

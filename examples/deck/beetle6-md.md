@@ -2,7 +2,7 @@
 
 *Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice.*
 
-[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+[beetle6-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
 
 ## The question
 

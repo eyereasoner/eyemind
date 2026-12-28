@@ -376,11 +376,13 @@ essential when information from many sources is combined.
 ### Choices nobody has made yet
 
 Can a mechanic sign an inspection order before she knows the colour of
-the car? A Volkswagen Beetle is green or blue. In Logic Markdown and Logic
-Script a rule can conclude just that. The heading
+the car? A Volkswagen Beetle is green or blue. In Logic Markdown, Notation3,
+Logical English and Logic Script a rule can conclude just that. The Logic Markdown heading
 `### green(?car) or blue(?car)` says that at least one of the two holds and
 not which. If green requires inspection and blue does too, the question `certain inspect(?car)` has the
-answer yes. We can sign the order and leave the colour blank. In a
+answer yes. We can sign the order and leave the colour blank. In Logical
+English the rule reads `a car is green or the car is blue`, and the question
+`it is certain that which car needs an inspection`. In a
 [fleet of 64 cars](https://eyereasoner.github.io/eyemind/examples/deck/beetle-independent-md)
 eyemind repeats the argument for each car. It never has to assemble
 a possible colour scheme for the whole fleet.

@@ -2,7 +2,7 @@
 
 *Two alternatives share green, so the car must be green or eligible for an inspection.*
 
-[beetle-interaction-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction)
+[beetle-interaction-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-interaction-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-interaction-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-interaction-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-interaction-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-interaction-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-interaction)
 
 ## The question
 

@@ -80,6 +80,7 @@ export const LS_JSONLD_CONTEXT = {
       '@id': 'ls:Proof',
       '@context': {
         '@propagate': true,
+        prefixes: { '@id': 'ls:prefixes', '@type': '@json' },
         Claim: 'ls:Claim',
         Statement: 'ls:Statement',
         Step: 'ls:Step',
@@ -102,6 +103,7 @@ export const LS_JSONLD_CONTEXT = {
       '@id': 'ls:CheckReport',
       '@context': {
         '@propagate': true,
+        prefixes: { '@id': 'ls:prefixes', '@type': '@json' },
         earl: 'http://www.w3.org/ns/earl#',
         outcome: { '@id': 'earl:outcome', '@type': '@id' },
         valid: 'ls:valid',

@@ -1,14 +1,17 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "CheckReport",
+  "prefixes": {
+    "": "http://example.org/family#"
+  },
   "outcome": "earl:passed",
   "valid": true,
   "claims": 3,
   "steps": 3,
   "answers": [
-    "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#bob'))",
-    "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#cat'))",
-    "result(iri('http://example.org/family#ann'), iri('http://example.org/family#ancestor'), iri('http://example.org/family#dan'))"
+    "result(:ann, :ancestor, :bob)",
+    "result(:ann, :ancestor, :cat)",
+    "result(:ann, :ancestor, :dan)"
   ],
   "halted": false,
   "failures": []

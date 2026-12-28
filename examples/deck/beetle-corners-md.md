@@ -2,7 +2,7 @@
 
 *Two unknown choices make an inspection certain, and a question shows the case that leaves the paint test open.*
 
-[beetle-corners-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-corners-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-corners-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-corners-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-corners-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-corners-md) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners)
+[beetle-corners-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle-corners-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle-corners-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle-corners-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle-corners-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-corners-md) · [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners-n3) · [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners-en-le) · [Logic Script](https://eyereasoner.github.io/eyemind/examples/deck/beetle-corners)
 
 ## The question
 

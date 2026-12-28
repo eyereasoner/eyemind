@@ -14,12 +14,16 @@ Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola i
 
 ## Che cosa diciamo a eyemind
 
-Verde si divide in simpatico e carino, ciascuno con quattro rami terminali. Blu e gli otto rami terminali implicano la bellezza.
+Verde si divide in simpatico e carino, ciascuno con quattro rami terminali. Blu e gli otto rami terminali implicano la bellezza. `o` in una conclusione dice che vale almeno una delle due, e `è certo che` chiede che cosa vale in ogni caso.
 
 ## Che cosa conclude eyemind
 
 ```text
-il Maggiolino è bello.
+% interrogazione bello
+è certo che il Maggiolino è bello.
+
+% interrogazione caso aperto
+resta aperto se il Maggiolino è simpatico, come in [non è mai il caso che il Maggiolino è simpatico, il Maggiolino è bello, il Maggiolino è carino, il Maggiolino è carino1, il Maggiolino è carino11, il Maggiolino è carino21, il Maggiolino è simpatico11, il Maggiolino è simpatico21, il Maggiolino è verde].
 ```
 
 ## Che cosa stabilisce la prova

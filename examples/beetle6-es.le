@@ -1,51 +1,44 @@
-% Verde implica agradable o bonito. Azul y bonito implican bello, propiedad que un coche no puede tener.
-% El veredicto checked confirma que se descartan primero azul y luego bonito. Quedan verde y agradable.
+% Aquí un coche nunca es bello. Eso descarta primero azul y luego bonito,
+% así que el Escarabajo tiene que ser verde y agradable.
 % Gerhard Gentzen (1935)
 
 el lenguaje objetivo es: prolog.
 
 las plantillas son:
     *un objeto* es un coche.
-    *un objeto* tiene la propiedad *una propiedad*.
-    *un objeto* tiene la propiedad *una propiedad* o *una propiedad*.
-    *una propiedad* implica *una propiedad*.
-    *una propiedad* implica *una propiedad* o *una propiedad*.
-    *un objeto* excluye la propiedad *una propiedad*.
+    *un objeto* es verde.
+    *un objeto* es azul.
     *un objeto* es agradable.
+    *un objeto* es bonito.
+    *un objeto* es bello.
 
 la base de conocimiento incluye:
-    el Escarabajo es un coche.
-    verde implica agradable o bonito.
-    bonito implica bello.
-    azul implica bello.
+el Escarabajo es un coche.
 
-    un objeto X tiene la propiedad verde o azul
-        si X es un coche.
+% Se cumple una de las dos, y nadie dice cuál.
+un objeto X es verde o X es azul
+    si X es un coche.
 
-    un objeto X excluye la propiedad bello
-        si X es un coche.
+un objeto X es agradable o X es bonito
+    si X es verde.
 
-    un objeto X excluye la propiedad una propiedad Y
-        si Y implica una propiedad Z
-        y X excluye la propiedad Z.
+% Dos propiedades hacen bello a un coche, y ningún coche es bello.
+un objeto X es bello
+    si X es azul.
 
-    un objeto X tiene la propiedad una propiedad Y
-        si X tiene la propiedad Y o una propiedad Z
-        y X excluye la propiedad Z.
+un objeto X es bello
+    si X es bonito.
 
-    un objeto X tiene la propiedad una propiedad Y
-        si X tiene la propiedad una propiedad Z o Y
-        y X excluye la propiedad Z.
+nunca es el caso que un objeto X es bello
+    si X es un coche.
 
-    un objeto X tiene la propiedad una propiedad Y o una propiedad Z
-        si X tiene la propiedad una propiedad W
-        y W implica Y o Z.
-
-    un objeto X es agradable
-        si X tiene la propiedad agradable.
-
+% Lo que se cumple en todos los casos es seguro, y un caso abierto muestra un
+% coche sin la propiedad preguntada.
 consulta agradable es:
-    el Escarabajo es agradable.
+    es seguro que qué objeto es agradable.
 
-consulta propiedad es:
-    el Escarabajo tiene la propiedad qué propiedad.
+consulta verde es:
+    es seguro que qué objeto es verde.
+
+consulta nunca bonito es:
+    es seguro que nunca es el caso que qué objeto es bonito.

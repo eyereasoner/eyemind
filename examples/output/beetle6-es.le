@@ -1,6 +1,8 @@
 % consulta agradable
-el Escarabajo es agradable.
+es seguro que el Escarabajo es agradable.
 
-% consulta propiedad
-el Escarabajo tiene la propiedad verde.
-el Escarabajo tiene la propiedad agradable.
+% consulta verde
+es seguro que el Escarabajo es verde.
+
+% consulta nunca bonito
+es seguro que nunca es el caso que el Escarabajo es bonito.

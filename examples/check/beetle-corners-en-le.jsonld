@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "CheckReport",
+  "outcome": "earl:passed",
+  "valid": true,
+  "claims": 4,
+  "steps": 32,
+  "answers": [
+    "struct('le:answer', 'inspection', 'beetle')",
+    "struct('le:answer', 'new', 'beetle')",
+    "struct('le:answer', 'never old', 'beetle')",
+    "struct('le:answer', 'paint', 'beetle', [is_glossy('beetle'), is_green('beetle'), needs_an_inspection('beetle'), never(is_blue('beetle')), never(is_matte('beetle')), never(needs_a_paint_test('beetle'))])"
+  ],
+  "halted": false,
+  "note": "This check does not show whether the program derives a contradiction.",
+  "failures": []
+}

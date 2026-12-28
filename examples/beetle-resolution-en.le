@@ -1,0 +1,46 @@
+% An explicit exclusion eliminates blue and then pretty, leaving green and
+% nice.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is nice.
+    *a car* is pretty.
+    *a car* is beautiful.
+
+the knowledge base resolution includes:
+% This car is never beautiful. Which other properties does that rule out, and
+% which does it establish?
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is nice or the car is pretty
+    if the car is green.
+
+% Two properties would make the car beautiful, and it is not.
+a car is beautiful
+    if the car is blue.
+
+a car is beautiful
+    if the car is pretty.
+
+it is never the case that beetle is beautiful.
+
+% What holds in every case is certain.
+query green is:
+    it is certain that which car is green.
+
+query nice is:
+    it is certain that which car is nice.
+
+query never blue is:
+    it is certain that it is never the case that which car is blue.
+
+query never pretty is:
+    it is certain that it is never the case that which car is pretty.

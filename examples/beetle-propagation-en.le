@@ -1,0 +1,46 @@
+% A colour choice implies a new choice between two finishes without settling
+% either one.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is matte.
+    *a car* is glossy.
+    *a car* is varnished.
+
+the knowledge base propagation includes:
+% If the car is green it has a matte finish. If blue, it is glossy. What can
+% we say about the finish?
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+% Each colour comes with its own finish.
+a car is matte
+    if the car is green.
+
+a car is glossy
+    if the car is blue.
+
+% Either finish makes the car varnished.
+a car is varnished
+    if the car is matte.
+
+a car is varnished
+    if the car is glossy.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query varnished is:
+    it is certain that which car is varnished.
+
+query matte is:
+    it is open whether which car is matte, as in which case.
+
+query glossy is:
+    it is open whether which car is glossy, as in which case.

@@ -1,27 +1,33 @@
-% Bubblan är en grön eller blå bil. Båda färgerna medför skönhet.
-% Utlåtandet checked bekräftar slutsatsen för båda färgerna.
+% En bil är grön eller blå, och båda färgerna gör Bubblan vacker.
+% Ett fall förblir öppet där Bubblan inte är grön.
 % Gerhard Gentzen (1935)
 
 målspråket är: prolog.
 
 mallarna är:
     *ett föremål* är en bil.
-    *ett föremål* har egenskapen *en egenskap* eller *en egenskap*.
-    *en egenskap* implicerar vacker.
+    *ett föremål* är grön.
+    *ett föremål* är blå.
     *ett föremål* är vacker.
 
 kunskapsbasen innehåller:
-    Bubblan är en bil.
-    grön implicerar vacker.
-    blå implicerar vacker.
+Bubblan är en bil.
 
-    ett föremål X har egenskapen grön eller blå
-        om X är en bil.
+% En av de två gäller, och ingen säger vilken.
+ett föremål X är grön eller X är blå
+    om X är en bil.
 
-    ett föremål X är vacker
-        om X har egenskapen en egenskap Y eller en egenskap Z
-        och Y implicerar vacker
-        och Z implicerar vacker.
+% Varje färg räcker.
+ett föremål X är vacker
+    om X är grön.
 
+ett föremål X är vacker
+    om X är blå.
+
+% Det som gäller i alla fall är säkert, och ett öppet fall visar en bil utan
+% den efterfrågade egenskapen.
 fråga vacker är:
-    Bubblan är vacker.
+    det är säkert att vilket föremål är vacker.
+
+fråga öppet fall är:
+    det är öppet om vilket föremål är grön, som i vilket fall.

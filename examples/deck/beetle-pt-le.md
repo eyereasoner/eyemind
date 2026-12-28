@@ -14,12 +14,16 @@ Gentzen descreveu como concluir a partir de uma disjunção e de uma prova em ca
 
 ## O que dizemos ao eyemind
 
-O Carocha é um automóvel verde ou azul. Cada uma dessas cores implica a beleza.
+O Carocha é um automóvel verde ou azul. Cada uma dessas cores implica a beleza. `ou` numa conclusão diz que pelo menos uma das duas vale, e `é certo que` pergunta o que vale em todos os casos.
 
 ## O que o eyemind conclui
 
 ```text
-o Carocha é belo.
+% consulta belo
+é certo que o Carocha é belo.
+
+% consulta caso aberto
+está em aberto se o Carocha é verde, como em [nunca é o caso que o Carocha é verde, o Carocha é azul, o Carocha é belo].
 ```
 
 ## O que a prova estabelece

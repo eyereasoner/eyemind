@@ -43,6 +43,7 @@ provides executable tests for a selection of those requirements.
   - [5.4 Amount phrases](#54-amount-phrases)
 - [6. Functions](#6-functions)
 - [7. Negation](#7-negation)
+  - [7.1 Reasoning by cases (extension)](#71-reasoning-by-cases-extension)
 - [8. Embedded Prolog](#8-embedded-prolog)
 - [9. Arithmetic, Comparisons and Built-in Templates](#9-arithmetic-comparisons-and-built-in-templates)
 - [10. Scenarios, Queries and Expected Answers](#10-scenarios-queries-and-expected-answers)
@@ -102,6 +103,7 @@ examples with expected answers. This document identifies departures.
 
 **Extensions.** eyemind adds [indefinite pronouns](#4-sentences),
 [`some` witnesses](#5-facts-and-rules), [inline negation](#7-negation),
+[reasoning by cases](#71-reasoning-by-cases-extension),
 [RDF data](#13-rdf-data) and [quantity models](#21-quantity-models).
 
 **Dependencies.** The [LS specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
@@ -716,6 +718,89 @@ a scenario fact without a source never is. The built-in template
 as the program's facts and rules say. A template whose own words contain
 `according to` is tried first.
 
+### 7.1 Reasoning by cases (extension)
+
+A document can state that one of several sentences holds without saying which,
+and ask what follows either way. The words are `or` between sentences of a
+conclusion and three phrases, each followed by a sentence S of a declared
+template or of the type template:
+
+| Form | Position | LS |
+| --- | --- | --- |
+| `S1 or S2` | a fact or conclusion | `or(S1, S2)` |
+| `it is never the case that S` | a fact, conclusion or condition | `never(S)` |
+| `it is certain that S` | a condition or query | `certain(S)` |
+| `it is open whether S, as in C` | a condition or query | `open_case(S, C)` |
+
+[LS-SPEC Section 6.5](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases)
+defines these relations. At least one alternative holds, and more than one
+may. `it is never the case that` says that S is false, while
+`it is not the case that` says that S does not follow. S is certain when it
+holds in every case. It is open when some case is without it, and C is then a
+variable for such a case, as in `as in which case`. The comma is optional, and
+`it is open whether S` alone leaves the case out. S can itself start with
+`it is never the case that`.
+
+```text
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is beautiful.
+
+the knowledge base beetle includes:
+beetle is a vehicle.
+
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is beautiful
+    if the car is green
+    or the car is blue.
+
+query beautiful is:
+    it is certain that which car is beautiful.
+
+query green is:
+    it is open whether which car is green, as in which case.
+```
+
+```text
+% query beautiful
+it is certain that beetle is beautiful.
+
+% query green
+it is open whether beetle is green, as in [beetle is beautiful, beetle is blue, it is never the case that beetle is green].
+```
+
+**What a case decides.** A case decides the relations of alternatives and of
+sentences that are never the case, and every relation that a rule concludes
+from one of those. The rules about them compile to forward rules, and an `or`
+between their conditions to one rule per alternative. In such a rule, the
+conditions MUST bind the variables of the conclusion.
+
+**Questions.** A query, and a condition under a negation, collection or
+aggregate, MUST NOT use a relation that a case decides without
+`it is certain that` or `it is open whether`. The processor reports an error
+that names the sentence. `it is not the case that it is certain that S` is
+allowed.
+
+**One sentence.** `it is never the case that` and `it is open whether` take one
+sentence. `it is certain that S1 and S2` asks that each is certain. A
+conclusion MUST NOT start with `it is certain that` or `it is open whether`.
+
+**Precedence.** When a declared template contains the words of one of these
+phrases, that phrase has only the template's meaning. A conclusion whose parts
+between `or` all match templates states alternatives, even if a place could
+take the whole conclusion. When the first part and another part are
+complete sentences, every part MUST be one. Otherwise the conclusion is one
+sentence, as in `a thing is a share or a unit`.
+
+**Limits.** A document that reasons by cases MUST NOT contain a
+[flip query](#12-flip-queries), an assumption or constraint of
+[Section 11](#11-abduction), or a condition with `according to`, and
+`only if` MUST NOT limit a sentence that a case decides.
+
 ## 8. Embedded Prolog
 
 A condition of the form `prolog GOAL` evaluates an embedded goal using
@@ -1067,6 +1152,7 @@ variable with its value and each open variable with `_`.
 | --- | --- |
 | Date | `YYYY-MM-DD` |
 | List | Items in brackets |
+| Case of an open sentence | Its sentences in brackets, as in `[beetle is blue, it is never the case that beetle is green]` |
 | RDF blank node from the data | `_:` followed by the source label, as in `_:p likes ex:cats.` |
 | Sentence term | Its template with the places filled |
 
@@ -1131,6 +1217,9 @@ with the values of that solution:
   `the end date`) or its explicit id, such as `E`;
 - an aggregate gives its value, its condition and, after `namely`, the values
   it collected;
+- a sentence that is certain or open rests on the statements its cases split:
+  alternatives joined by `or`, rules written as `S if C`, and sentences that are
+  never the case, each with the conditions of its own rule;
 - a comparison of dates is `is before`, `is after` or `is the same day as`, a
   date count `is N days after`, and arithmetic the formula with its values,
   with parentheses that keep the order of operations;
@@ -1288,6 +1377,10 @@ additions such as synonyms and opposites follow a semicolon.
 | Universal consequence | `it is the case that` | `geldt dat` | `é o caso que`, `verifica-se que` | `es el caso que`, `se cumple que` | `il est avéré que` | `è il caso che`, `risulta che` | `ist es der Fall, dass`, `es ist der Fall, dass`, `es der Fall ist, dass`, `gilt, dass` |
 | Nested sentence marker | `that` | `dat` | `que` | `que` | `que` | `che` | `dass` |
 | Integrity constraint | `it must not be true that` | `het mag niet waar zijn dat` | `não pode ser verdade que` | `no puede ser cierto que` | `il ne doit pas être vrai que` | `non deve essere vero che` | `Es darf nicht sein dass`, `Es ist unzulässig dass`, `Es darf nicht wahr sein dass` |
+| Never | `it is never the case that` | `het is nooit zo dat`, `het nooit zo is dat` | `nunca é o caso que` | `nunca es el caso que` | `il n'est jamais vrai que`, `il n'est jamais vrai qu'` | `non è mai il caso che` | `es ist nie der Fall, dass`, `ist es nie der Fall, dass`, `es nie der Fall ist, dass` |
+| Certain | `it is certain that` | `het staat vast dat`, `het vaststaat dat` | `é certo que` | `es seguro que` | `il est certain que`, `il est certain qu'` | `è certo che` | `es steht fest, dass`, `steht es fest, dass`, `es feststeht, dass` |
+| Open | `it is open whether` | `het is open of`, `het open is of` | `está em aberto se` | `queda abierto si` | `il reste à savoir si`, `il reste à savoir s'` | `resta aperto se` | `es ist offen, ob`, `ist es offen, ob`, `es offen ist, ob` |
+| Open case | `as in` | `zoals in` | `como em` | `como en` | `comme dans` | `come in` | `wie in` |
 | Synonym | `synonym` | `synoniem` | `sinónimo`, `sinônimo` | `sinónimo` | `synonyme` | `sinonimo` | `Synonym` |
 | Opposite | `opposite` | `tegengestelde` | `oposto` | `opuesto` | `opposé` | `opposto` | `Gegenteil` |
 
@@ -1307,6 +1400,10 @@ additions such as synonyms and opposites follow a semicolon.
 | Universal consequence | `gäller det att`, `det gäller att`, `är det så att`, `det är så att` | `gælder det at`, `er det tilfældet at`, `det gælder at`, `det er tilfældet at` | `jest prawdą że`, `zachodzi przypadek że` |
 | Nested sentence marker | `att` | `at` | `że` |
 | Integrity constraint | `det får inte vara så att`, `det får inte gälla att`, `det är otillåtet att` | `det må ikke være sandt at`, `det må ikke være tilfældet at`, `det er ikke tilladt at` | `nie może być prawdą że`, `jest niedopuszczalne aby` |
+| Never | `det är aldrig så att`, `är det aldrig så att`, `det aldrig är så att` | `det er aldrig tilfældet at`, `er det aldrig tilfældet at`, `det aldrig er tilfældet at` | `nigdy nie jest prawdą że` |
+| Certain | `det är säkert att`, `är det säkert att` | `det er sikkert at`, `er det sikkert at` | `jest pewne że` |
+| Open | `det är öppet om`, `är det öppet om` | `det er åbent om`, `er det åbent om` | `pozostaje otwarte czy` |
+| Open case | `som i` | `som i` | `jak w` |
 | Synonym | `synonym` | `synonym` | `synonim` |
 | Opposite | `motsats` | `modsætning` | `przeciwieństwo` |
 
@@ -1876,6 +1973,12 @@ een dossier mist voor een voorziening de score voor een onderdeel
 Na `; tegengestelde:` krijgt een sjabloon een tegengestelde formulering,
 een aparte relatie die bij `alleen als` kan volgen uit het falen van de
 voorwaarde.
+
+**Gevallen.** Een conclusie als `een auto is groen of de auto is blauw` zegt dat
+minstens één van beide zinnen geldt. `het is nooit zo dat` zegt dat een zin
+onwaar is, `het staat vast dat` vraagt wat in elk geval geldt, en
+`het is open of ..., zoals in welk geval` toont een geval zonder de zin
+([Sectie 7.1](#71-reasoning-by-cases-extension)).
 
 ### A.5 Rekenen, datums en lijsten
 

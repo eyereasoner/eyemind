@@ -31,8 +31,9 @@ Add `w3c` to include the upstream suites and refresh the W3C reports.
 
 An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#14-command-line)
 for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/), [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/),
-[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/) and
-[Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/) have separate runners and manifests.
+[Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/),
+[Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/) and
+[Notation3](https://eyereasoner.github.io/eyemind/n3-conformance/) have separate runners and manifests.
 
 ## Coverage
 
@@ -75,8 +76,8 @@ claims and using every statement. Tags index the requirements exercised.
 This section defines the harness manifest, case format and pass criteria.
 Case files are data documents in [LS-SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
 A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
-the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.`, `PL-SPEC.`, `DL-SPEC.` and `MD-SPEC.` refer
-to the Logical English, Prolog, Datalog and Logic Markdown specifications. Tags beginning `README.` retain their original prefix and
+the Logic Script specification, including its JSON-LD notation. The tags `LE-SPEC.`, `PL-SPEC.`, `DL-SPEC.`, `MD-SPEC.` and `N3-SPEC.` refer
+to the Logical English, Prolog, Datalog, Logic Markdown and Notation3 specifications. Tags beginning `README.` retain their original prefix and
 refer to headings of the command-line reference in the book, without their numbers, such as `README.command-line`,
 `README.json-check-reports` and `README.unused-clauses`. These tags
 distinguish the implementation interface from the language and proof

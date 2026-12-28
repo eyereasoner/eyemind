@@ -5,6 +5,7 @@ import { basename, join, relative } from 'node:path';
 import { checkProof, publicReport, readTerms, run, write } from '../src/index.js';
 import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofFormat, proofText, readManifest, savedProof, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
+import { documentTerms } from '../src/ls-jsonld-proofs.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
 export const section = 'examples';
@@ -142,7 +143,9 @@ for (const entry of MANIFEST) {
       assert.ok(read(artifactPath('check', entry)).includes(`\n\n${output}\n`));
       return;
     }
-    const { answers } = JSON.parse(read(artifactPath('check', entry)));
+    // The report writes IRIs with its prefixes; its terms have them in full.
+    const answers = readTerms(documentTerms(read(artifactPath('check', entry)))).map(([term]) => term)
+      .filter((term) => !['verdict', 'program', 'reason'].includes(term.name)).map((term) => write(term));
     assert.deepEqual(answers, claims.map((term) => write(term)));
     if (artifactPath('output', entry).endsWith('.js')) {
       assert.deepEqual(answers, readTerms(output).map(([term]) => write(term)));

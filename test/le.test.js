@@ -1108,4 +1108,82 @@ query paid is: the payment for which loss is which amount.
       assert.match(errorOf(() => compile(text)), pattern, text);
     }
   },
+
+  'a proof covers sentences without places'() {
+    const loaded = compile(document('it rains. it snows. it is wet.', 'it rains or it snows.\nit is wet if it rains or it snows.', 'it is certain that it is wet.'));
+    const { proof, answers } = run(loaded.program, { proof: true });
+    assert.deepEqual(answers, ["struct('le:answer', 'q')"]);
+    assert.ok(checkProof(loaded.program, proof).valid);
+    assert.equal(explainLe(loaded, proof), `% query q
+it is certain that it is wet
+    because it is wet if it rains
+    and it is wet if it snows
+    and it rains or it snows.
+`);
+  },
+
+  'cases are decided per scenario, by the knowledge base and the scenario together'() {
+    const text = `the templates are: *a car* is a vehicle. *a car* is green. *a car* is blue. *a car* is sold. *a car* pays.
+the knowledge base k includes:
+beetle is a vehicle.
+a car is green or the car is blue if the car is a vehicle.
+a car is sold if the car is a vehicle and it is never the case that the car is blue.
+a car pays if the car is a vehicle and it is certain that the car is sold.
+scenario open is: herbie is a vehicle.
+scenario decided is: it is never the case that beetle is blue.
+query pays is: which car pays.
+query unsure is: which car is a vehicle and it is not the case that it is certain that the car is green.
+query case is: it is open whether it is never the case that which car is blue, as in which case.`;
+    assert.equal(output(text), `% query pays with scenario open
+% no answers
+
+% query unsure with scenario open
+beetle is a vehicle and it is not the case that it is certain that beetle is green.
+herbie is a vehicle and it is not the case that it is certain that herbie is green.
+
+% query case with scenario open
+it is open whether it is never the case that beetle is blue, as in [beetle is blue].
+it is open whether it is never the case that herbie is blue, as in [herbie is blue].
+
+% query pays with scenario decided
+beetle pays.
+
+% query unsure with scenario decided
+% no answers
+
+% query case with scenario decided
+% no answers
+`);
+    const { program } = compile(text), { proof } = run(program, { proof: true });
+    assert.ok(checkProof(program, proof).valid);
+    // The other scenario's certainty is no proof for this one.
+    assert.ok(!checkProof(program, proof.replaceAll("'decided'", "'open'")).valid);
+  },
+
+  'a template that says certain, never or open keeps its own meaning'() {
+    assert.deepEqual(sentences(document('it is certain that *a thing* works. it is never the case that *a thing* fails. *a thing* is a plan.',
+      'it is certain that pump works.\nit is never the case that pump fails.', 'it is certain that which thing works\n    and it is never the case that the thing fails.')),
+    ['it is certain that pump works and it is never the case that pump fails.']);
+  },
+
+  'what cases cannot decide in Logical English says what to write instead'() {
+    const templates = '*a car* is a vehicle. *a car* is green. *a car* is blue. *a car* has colour *a colour*.';
+    const rules = 'beetle is a vehicle.\na car is green or the car is blue if the car is a vehicle.\n';
+    const ask = 'it is certain that beetle is green';
+    for (const [more, question, message] of [
+      ['', 'beetle is green', /a case decides "a car is green", so ask "it is certain that \.\.\." or "it is open whether \.\.\."/],
+      ['', 'it is not the case that beetle is green', /a case decides "a car is green"/],
+      ['', 'it is never the case that beetle is green and beetle is blue', /takes one sentence/],
+      ['', 'it is certain that beetle is green or beetle is blue', /needs sentences of templates, joined by "and"/],
+      ['', 'it is certain that 3 > 2', /needs sentences of templates/],
+      ['', 'it is open whether beetle is green, as in court', /"as in" needs a variable for the case/],
+      ['a car is green or the car is blue.', ask, /needs a condition about "a car"/],
+      ['it is certain that beetle is green.', ask, /asks about cases, so no fact or rule can conclude it/],
+      ['a car is green or the car is quick if the car is a vehicle.', ask, /cannot be concluded/],
+      ['a car is green or the car is greenish or the car is blue if the car is a vehicle.', ask, /no template matches "the car is greenish"/],
+      ['a car is green only if the car is a vehicle.', ask, /"only if" cannot limit/],
+      ['it is unknown whether beetle is a vehicle.', ask, /cannot have an assumption/],
+      ['a car has colour red if the car is a vehicle according to log.', ask, /cannot have a source-scoped condition/],
+    ]) assert.match(errorOf(() => compile(document(templates, rules + more, question + '.'))), message, more + question);
+  },
 };

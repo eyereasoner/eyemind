@@ -1,51 +1,90 @@
-% Verde si divide in simpatico e carino, ciascuno con quattro rami terminali. Blu e gli otto rami terminali implicano la bellezza.
-% Il verdetto checked conferma che ogni ramo, compreso blu, porta alla conclusione.
+% Blu porta subito a bello. Verde apre un albero di scelte, e tutti e otto
+% gli estremi portano a bello. Il Maggiolino è quindi bello in ogni caso.
 % Gerhard Gentzen (1935)
 
 il linguaggio obiettivo è: prolog.
 
 i modelli sono:
     *un oggetto* è un’automobile.
-    *un oggetto* ha la proprietà *una proprietà* o *una proprietà*.
-    *una proprietà* implica *una proprietà* o *una proprietà*.
-    *una proprietà* implica bello.
-    *una proprietà* garantisce la bellezza.
+    *un oggetto* è verde.
+    *un oggetto* è blu.
+    *un oggetto* è simpatico.
+    *un oggetto* è simpatico1.
+    *un oggetto* è simpatico2.
+    *un oggetto* è carino.
+    *un oggetto* è carino1.
+    *un oggetto* è carino2.
+    *un oggetto* è simpatico11.
+    *un oggetto* è simpatico12.
+    *un oggetto* è simpatico21.
+    *un oggetto* è simpatico22.
+    *un oggetto* è carino11.
+    *un oggetto* è carino12.
+    *un oggetto* è carino21.
+    *un oggetto* è carino22.
     *un oggetto* è bello.
 
 la base di conoscenza include:
-    il Maggiolino è un’automobile.
-    verde implica simpatico o carino.
-    carino implica carino1 o carino2.
-    carino1 implica carino11 o carino12.
-    carino11 implica bello.
-    carino12 implica bello.
-    carino2 implica carino21 o carino22.
-    carino21 implica bello.
-    carino22 implica bello.
-    simpatico implica simpatico1 o simpatico2.
-    simpatico1 implica simpatico11 o simpatico12.
-    simpatico11 implica bello.
-    simpatico12 implica bello.
-    simpatico2 implica simpatico21 o simpatico22.
-    simpatico21 implica bello.
-    simpatico22 implica bello.
-    blu implica bello.
+il Maggiolino è un’automobile.
 
-    un oggetto X ha la proprietà verde o blu
-        se X è un’automobile.
+% Vale una delle due, e nessuno dice quale.
+un oggetto X è verde o X è blu
+    se X è un’automobile.
 
-    una proprietà Y garantisce la bellezza
-        se Y implica bello.
+% Verde si divide in due, ogni metà si divide di nuovo, e così via.
+un oggetto X è simpatico o X è carino
+    se X è verde.
 
-    una proprietà Y garantisce la bellezza
-        se Y implica una proprietà Z o una proprietà W
-        e Z garantisce la bellezza
-        e W garantisce la bellezza.
+un oggetto X è simpatico1 o X è simpatico2
+    se X è simpatico.
 
-    un oggetto X è bello
-        se X ha la proprietà una proprietà Y o una proprietà Z
-        e Y garantisce la bellezza
-        e Z garantisce la bellezza.
+un oggetto X è simpatico11 o X è simpatico12
+    se X è simpatico1.
 
+un oggetto X è simpatico21 o X è simpatico22
+    se X è simpatico2.
+
+un oggetto X è carino1 o X è carino2
+    se X è carino.
+
+un oggetto X è carino11 o X è carino12
+    se X è carino1.
+
+un oggetto X è carino21 o X è carino22
+    se X è carino2.
+
+% Ogni estremo dell’albero è bello, e anche blu.
+un oggetto X è bello
+    se X è simpatico11.
+
+un oggetto X è bello
+    se X è simpatico12.
+
+un oggetto X è bello
+    se X è simpatico21.
+
+un oggetto X è bello
+    se X è simpatico22.
+
+un oggetto X è bello
+    se X è carino11.
+
+un oggetto X è bello
+    se X è carino12.
+
+un oggetto X è bello
+    se X è carino21.
+
+un oggetto X è bello
+    se X è carino22.
+
+un oggetto X è bello
+    se X è blu.
+
+% Ciò che vale in ogni caso è certo, e un caso aperto mostra un’automobile
+% senza la proprietà richiesta.
 interrogazione bello è:
-    il Maggiolino è bello.
+    è certo che quale oggetto è bello.
+
+interrogazione caso aperto è:
+    resta aperto se quale oggetto è simpatico, come in quale caso.

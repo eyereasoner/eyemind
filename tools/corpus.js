@@ -133,8 +133,8 @@ export function cliOutput(entry) {
   return out.map((chunk) => typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('latin1')).join('');
 }
 
-export const proofText = (loaded, proved) => (loaded.kind === 'md' ? proofToMd(loaded, proved.proof) : `${JSON.stringify(proofToLsJson(proved.proof), null, 2)}\n`);
-export const checkText = (loaded, report) => (loaded.kind === 'md' ? reportToMd(loaded, report) : `${JSON.stringify(reportToLsJson(report), null, 2)}\n`);
+export const proofText = (loaded, proved) => (loaded.kind === 'md' ? proofToMd(loaded, proved.proof) : `${JSON.stringify(proofToLsJson(proved.proof, loaded.prefixes), null, 2)}\n`);
+export const checkText = (loaded, report) => (loaded.kind === 'md' ? reportToMd(loaded, report) : `${JSON.stringify(reportToLsJson(report, loaded.prefixes), null, 2)}\n`);
 // The LS proof document that an example's saved proof holds.
 export function savedProof(entry, loaded = null) {
   const text = readFileSync(artifactPath('proof', entry), 'utf8');

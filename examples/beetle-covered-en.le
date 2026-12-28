@@ -1,0 +1,52 @@
+% Every combination of colour and finish leads to an inspection, which is
+% certain although both stay open.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is matte.
+    *a car* is glossy.
+    *a car* needs an inspection.
+
+the knowledge base covered includes:
+% The fourth combination now requires an inspection too. Can we settle the
+% question without looking at the car?
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is matte or the car is glossy
+    if the car is a vehicle.
+
+% Every colour and every finish.
+a car needs an inspection
+    if the car is green
+    and the car is matte.
+
+a car needs an inspection
+    if the car is green
+    and the car is glossy.
+
+a car needs an inspection
+    if the car is blue
+    and the car is matte.
+
+a car needs an inspection
+    if the car is blue
+    and the car is glossy.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query inspection is:
+    it is certain that which car needs an inspection.
+
+query escape is:
+    it is open whether which car needs an inspection, as in which case.
+
+query green is:
+    it is open whether which car is green, as in which case.

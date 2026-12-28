@@ -1,114 +1,119 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "owl": "http://www.w3.org/2002/07/owl#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))"
+      "term": "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))"
     },
     {
       "@type": "Claim",
-      "term": "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+      "term": "n3_unquote(graph([rdf(:bob, :is, :wise)]))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))"
+      "term": "rdf(:loisLane, :knowsAbout, :superman)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))"
+      "term": "rdf(:g1, :isomorphicTo, :g2)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+      "term": "rdf(:tom, :said, graph([rdf(:tom, :is, :wise)]))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'))"
+      "term": "rdf(:alice, :likes, :pizza)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))"
+      "term": "rdf(:alice, :likes, :pasta)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))"
+      "term": "rdf(:bob, :is, :wise)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))"
+      "term": "rdf(:alice, :likes, :spaghetti)"
     },
     {
       "@type": "Step",
-      "fact": "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
+      "fact": "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "X",
-          "value": "graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])"
+          "value": "graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))"
+        "rdf(:bob, :says, graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
+      "fact": "rdf(:bob, :says, graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+      "fact": "n3_unquote(graph([rdf(:bob, :is, :wise)]))",
       "by": "clause(6)",
       "bindings": [
         {
           "variable": "X",
-          "value": "graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))])"
+          "value": "graph([rdf(:bob, :is, :wise)])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:bob, :says, graph([rdf(:bob, :is, :wise)]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+      "fact": "rdf(:bob, :says, graph([rdf(:bob, :is, :wise)]))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         }
       ],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))",
+      "fact": "rdf(:loisLane, :knowsAbout, :superman)",
       "by": "clause(9)",
       "bindings": [],
       "uses": [
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/superman'), iri('http://example.org/can'), iri('http://example.org/fly'))]))"
+        "rdf(:loisLane, :knows, graph([rdf(:superman, :can, :fly)]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/superman'), iri('http://example.org/can'), iri('http://example.org/fly'))]))",
+      "fact": "rdf(:loisLane, :knows, graph([rdf(:superman, :can, :fly)]))",
       "by": "clause(3)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))",
+      "fact": "rdf(:g1, :isomorphicTo, :g2)",
       "by": "clause(10)",
       "bindings": [
         {
           "variable": "G",
-          "value": "graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+          "value": "graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
         },
         {
           "variable": "By",
@@ -120,313 +125,313 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/is'), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]))",
-        "n3_graph_match(graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), [e(qbnode('x.12')), e(qbnode('x.13'))])"
+        "rdf(:g1, :is, graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]))",
+        "n3_graph_match(graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), [e(qbnode('x.12')), e(qbnode('x.13'))])"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/g1'), iri('http://example.org/is'), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]))",
+      "fact": "rdf(:g1, :is, graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]))",
       "by": "clause(4)",
       "bindings": [],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+      "fact": "rdf(:tom, :said, graph([rdf(:tom, :is, :wise)]))",
       "by": "clause(12)",
       "bindings": [
         {
           "variable": "G",
-          "value": "graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))])"
+          "value": "graph([rdf(:tom, :is, :wise)])"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/tom'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:tom, :says, graph([rdf(:tom, :is, :wise)]))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/tom'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
+      "fact": "rdf(:tom, :says, graph([rdf(:tom, :is, :wise)]))",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/tom')"
+          "value": ":tom"
         }
       ],
       "uses": []
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'))",
-      "by": "clause(45)",
+      "fact": "rdf(:alice, :likes, :pizza)",
+      "by": "clause(78)",
       "bindings": [
         {
           "variable": "Ts",
-          "value": "[rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]"
+          "value": "[rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/likes')"
+          "value": ":likes"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/pizza')"
+          "value": ":pizza"
         }
       ],
       "uses": [
-        "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "n3_member(rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])"
+        "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "n3_member(rdf(:alice, :likes, :pizza), [rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))",
-      "by": "clause(45)",
+      "fact": "rdf(:alice, :likes, :pasta)",
+      "by": "clause(78)",
       "bindings": [
         {
           "variable": "Ts",
-          "value": "[rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]"
+          "value": "[rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/alice')"
+          "value": ":alice"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/likes')"
+          "value": ":likes"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/pasta')"
+          "value": ":pasta"
         }
       ],
       "uses": [
-        "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "n3_member(rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta')), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])"
+        "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "n3_member(rdf(:alice, :likes, :pasta), [rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))",
-      "by": "clause(45)",
+      "fact": "rdf(:bob, :is, :wise)",
+      "by": "clause(78)",
       "bindings": [
         {
           "variable": "Ts",
-          "value": "[rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]"
+          "value": "[rdf(:bob, :is, :wise)]"
         },
         {
           "variable": "S",
-          "value": "iri('http://example.org/bob')"
+          "value": ":bob"
         },
         {
           "variable": "P",
-          "value": "iri('http://example.org/is')"
+          "value": ":is"
         },
         {
           "variable": "O",
-          "value": "iri('http://example.org/wise')"
+          "value": ":wise"
         }
       ],
       "uses": [
-        "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
-        "n3_member(rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise')), [rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))])"
+        "n3_unquote(graph([rdf(:bob, :is, :wise)]))",
+        "n3_member(rdf(:bob, :is, :wise), [rdf(:bob, :is, :wise)])"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))",
+      "fact": "rdf(:alice, :likes, :spaghetti)",
       "by": "clause(7)",
       "bindings": [
         {
           "variable": "X",
-          "value": "iri('http://example.org/alice')"
+          "value": ":alice"
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))"
+        "rdf(:alice, :likes, :pasta)"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "n3_unquote(A)",
       "facts": [
-        "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "n3_unquote(graph([rdf(:bob, :is, :wise)]))"
       ]
     },
     {
       "@type": "Listing",
       "pattern": "rdf(A, B, C)",
       "facts": [
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))",
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))",
-        "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))"
+        "rdf(:loisLane, :knowsAbout, :superman)",
+        "rdf(:g1, :isomorphicTo, :g2)",
+        "rdf(:tom, :said, graph([rdf(:tom, :is, :wise)]))",
+        "rdf(:alice, :likes, :pizza)",
+        "rdf(:alice, :likes, :pasta)",
+        "rdf(:bob, :is, :wise)",
+        "rdf(:alice, :likes, :spaghetti)"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "n3_unquote(A)",
       "answers": [
-        "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "n3_unquote(graph([rdf(:bob, :is, :wise)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), B)",
+      "goal": "rdf(:bob, :says, B)",
       "answers": [
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:bob, :says, graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "rdf(:bob, :says, graph([rdf(:bob, :is, :wise)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(C, iri('http://example.org/likes'), iri('http://example.org/pasta'))",
+      "goal": "rdf(C, :likes, :pasta)",
       "answers": [
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))"
+        "rdf(:alice, :likes, :pasta)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/clarkKent'), iri('http://example.org/can'), iri('http://example.org/fly'))]))",
+      "goal": "rdf(:loisLane, :knows, graph([rdf(:clarkKent, :can, :fly)]))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/superman'), iri('http://example.org/can'), iri('http://example.org/fly'))]))",
+      "goal": "rdf(:loisLane, :knows, graph([rdf(:superman, :can, :fly)]))",
       "answers": [
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/superman'), iri('http://example.org/can'), iri('http://example.org/fly'))]))"
+        "rdf(:loisLane, :knows, graph([rdf(:superman, :can, :fly)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/g1'), iri('http://example.org/is'), D)",
+      "goal": "rdf(:g1, :is, D)",
       "answers": [
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/is'), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]))"
+        "rdf(:g1, :is, graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_graph_match(graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), graph([rdf(E, iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(F, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), [e(E), e(F)])",
+      "goal": "n3_graph_match(graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), graph([rdf(E, :knows, :p), rdf(:p, :says, graph([rdf(F, rdf:type, :Genius)]))]), [e(E), e(F)])",
       "answers": [
-        "n3_graph_match(graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), [e(qbnode('x.12')), e(qbnode('x.13'))])"
+        "n3_graph_match(graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), [e(qbnode('x.12')), e(qbnode('x.13'))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(G, iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(H, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(G, :knows, :p), rdf(:p, :says, graph([rdf(H, rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(I, iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(I, :knows, :p), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(qbnode('x.12'), :knows, :p), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(J, iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(J, :knows, :p), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(K, iri('http://example.org/knows'), iri('http://example.org/p')), [])",
+      "goal": "n3_member(rdf(K, :knows, :p), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(L, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(:p, :says, graph([rdf(L, rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(M, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(M, rdf:type, :Genius)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(N, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(N, rdf:type, :Genius)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(O, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(O, rdf:type, :Genius)])), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(qbnode('x.12'), :knows, :p), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(qbnode('x.12'), :knows, :p), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(qbnode('x.12'), :knows, :p), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), [])",
+      "goal": "n3_member(rdf(qbnode('x.12'), :knows, :p), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [])",
       "answers": []
     },
     {
@@ -501,16 +506,26 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_numbers(qbnode('x.13'), qbnode('x.12'), B1)",
+      "goal": "n3_kinds(qbnode('x.13'), qbnode('x.12'), B1)",
       "answers": [
-        "n3_numbers(qbnode('x.13'), qbnode('x.12'), 'no')"
+        "n3_kinds(qbnode('x.13'), qbnode('x.12'), 'terms')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_cmp_('no', C1, qbnode('x.13'), qbnode('x.12'))",
+      "goal": "n3_numeric(qbnode('x.13'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_numeric(qbnode('x.12'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "n3_cmp_('terms', C1, qbnode('x.13'), qbnode('x.12'))",
       "answers": [
-        "n3_cmp_('no', '>', qbnode('x.13'), qbnode('x.12'))"
+        "n3_cmp_('terms', '>', qbnode('x.13'), qbnode('x.12'))"
       ]
     },
     {
@@ -564,85 +579,85 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_graph_match(graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]), graph([rdf(J1, iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(K1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), L1)]))]), [e(J1), e(K1), e(L1)])",
+      "goal": "n3_graph_match(graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]), graph([rdf(J1, :knows, :p), rdf(:p, :says, graph([rdf(K1, rdf:type, L1)]))]), [e(J1), e(K1), e(L1)])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(M1, iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(N1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), O1)]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(M1, :knows, :p), rdf(:p, :says, graph([rdf(N1, rdf:type, O1)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(P1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), Q1)]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_all_members([rdf(:p, :says, graph([rdf(P1, rdf:type, Q1)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_all_members([rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))], [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_all_members([rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))], [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(R1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), S1)])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(R1, rdf:type, S1)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(T1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), U1)])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(T1, rdf:type, U1)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))])), [rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))])"
+        "n3_member(rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)])), [rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(V1, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), W1)])), [])",
+      "goal": "n3_member(rdf(:p, :says, graph([rdf(V1, rdf:type, W1)])), [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_locals([e(qbnode('x.12')), e(qbnode('x.13')), e(iri('http://example.org/Genius'))], [], _49)",
+      "goal": "n3_locals([e(qbnode('x.12')), e(qbnode('x.13')), e(:Genius)], [], _49)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_locals([e(qbnode('x.13')), e(iri('http://example.org/Genius'))], [qbnode('x.12')], Y1)",
+      "goal": "n3_locals([e(qbnode('x.13')), e(:Genius)], [qbnode('x.12')], Y1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "n3_locals([e(iri('http://example.org/Genius'))], [qbnode('x.13'), qbnode('x.12')], Z1)",
+      "goal": "n3_locals([e(:Genius)], [qbnode('x.13'), qbnode('x.12')], Z1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/tom'), iri('http://example.org/says'), A2)",
+      "goal": "rdf(:tom, :says, A2)",
       "answers": [
-        "rdf(iri('http://example.org/tom'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:tom, :says, graph([rdf(:tom, :is, :wise)]))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "n3_unquote(graph(B2))",
       "answers": [
-        "n3_unquote(graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "n3_unquote(graph([rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "n3_unquote(graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "n3_unquote(graph([rdf(:bob, :is, :wise)]))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(C2, D2, E2), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])",
+      "goal": "n3_member(rdf(C2, D2, E2), [rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])",
-        "n3_member(rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta')), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])"
+        "n3_member(rdf(:alice, :likes, :pizza), [rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])",
+        "n3_member(rdf(:alice, :likes, :pasta), [rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(F2, G2, H2), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])",
+      "goal": "n3_member(rdf(F2, G2, H2), [rdf(:alice, :likes, :pasta)])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta')), [rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))])"
+        "n3_member(rdf(:alice, :likes, :pasta), [rdf(:alice, :likes, :pasta)])"
       ]
     },
     {
@@ -652,65 +667,65 @@
     },
     {
       "@type": "CallTable",
-      "goal": "n3_member(rdf(C2, D2, E2), [rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))])",
+      "goal": "n3_member(rdf(C2, D2, E2), [rdf(:bob, :is, :wise)])",
       "answers": [
-        "n3_member(rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise')), [rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))])"
+        "n3_member(rdf(:bob, :is, :wise), [rdf(:bob, :is, :wise)])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(L2, iri('http://example.org/likes'), iri('http://example.org/spaghetti'))",
+      "goal": "rdf(L2, :likes, :spaghetti)",
       "answers": [
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))"
+        "rdf(:alice, :likes, :spaghetti)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/clarkKent'))",
+      "goal": "rdf(:loisLane, :knowsAbout, :clarkKent)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))",
+      "goal": "rdf(:loisLane, :knowsAbout, :superman)",
       "answers": [
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))"
+        "rdf(:loisLane, :knowsAbout, :superman)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))",
+      "goal": "rdf(:g1, :isomorphicTo, :g2)",
       "answers": [
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))"
+        "rdf(:g1, :isomorphicTo, :g2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g3'))",
+      "goal": "rdf(:g1, :isomorphicTo, :g3)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), M2)",
+      "goal": "rdf(:tom, :said, M2)",
       "answers": [
-        "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:tom, :said, graph([rdf(:tom, :is, :wise)]))"
       ]
     },
     {
       "@type": "CallTable",
       "goal": "rdf(N2, O2, P2)",
       "answers": [
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'))",
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'))",
-        "rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'))",
-        "rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'))",
-        "rdf(iri('http://example.org/bob'), iri('http://example.org/says'), graph([rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza')), rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'))]))",
-        "rdf(iri('http://example.org/superman'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('http://example.org/clarkKent'))",
-        "rdf(iri('http://example.org/loisLane'), iri('http://example.org/knows'), graph([rdf(iri('http://example.org/superman'), iri('http://example.org/can'), iri('http://example.org/fly'))]))",
-        "rdf(iri('http://example.org/g1'), iri('http://example.org/is'), graph([rdf(qbnode('x.12'), iri('http://example.org/knows'), iri('http://example.org/p')), rdf(iri('http://example.org/p'), iri('http://example.org/says'), graph([rdf(qbnode('x.13'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Genius'))]))]))",
-        "rdf(Q2, iri('http://example.org/says'), graph([rdf(Q2, iri('http://example.org/is'), iri('http://example.org/wise'))]))"
+        "rdf(:loisLane, :knowsAbout, :superman)",
+        "rdf(:g1, :isomorphicTo, :g2)",
+        "rdf(:tom, :said, graph([rdf(:tom, :is, :wise)]))",
+        "rdf(:alice, :likes, :pizza)",
+        "rdf(:alice, :likes, :pasta)",
+        "rdf(:bob, :is, :wise)",
+        "rdf(:alice, :likes, :spaghetti)",
+        "rdf(:bob, :says, graph([rdf(:alice, :likes, :pizza), rdf(:alice, :likes, :pasta)]))",
+        "rdf(:superman, owl:sameAs, :clarkKent)",
+        "rdf(:loisLane, :knows, graph([rdf(:superman, :can, :fly)]))",
+        "rdf(:g1, :is, graph([rdf(qbnode('x.12'), :knows, :p), rdf(:p, :says, graph([rdf(qbnode('x.13'), rdf:type, :Genius)]))]))",
+        "rdf(Q2, :says, graph([rdf(Q2, :is, :wise)]))"
       ]
     }
   ]

@@ -1,56 +1,45 @@
-% The beetle is a green or blue car. Green things are nice or pretty, and
-% both blue and pretty things are beautiful. Cars cannot be beautiful, so
-% the beetle must be green and must be nice.
-% Shows disjunctive conclusions and the elimination of impossible alternatives.
+% Ruling out beautiful cars eliminates blue and pretty in succession, so the
+% beetle must be green and nice.
 % See https://en.wikipedia.org/wiki/Disjunctive_syllogism
 
+the target language is: prolog.
+
 the templates are:
-    *a thing* is a car,
-    *a thing* has property *a property*,
-    *a thing* has property *a first property* or *a second property*,
-    *a property* entails *a consequence*,
-    *a property* entails *a first property* or *a second property*,
-    *a thing* cannot have property *a property*,
-    *a thing* is nice.
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is nice.
+    *a car* is pretty.
+    *a car* is beautiful.
 
-the knowledge base beetle alternatives includes:
-beetle is a car.
+the knowledge base beetle cases includes:
+% A car is never beautiful here. Can we use that information twice, first to
+% settle the colour and then to settle a property of that colour?
+beetle is a vehicle.
 
-% The two properties in a disjunctive conclusion remain alternatives.
-a car has property green or blue
-    if the car is a car.
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
 
-green entails nice or pretty.
-pretty entails beautiful.
-blue entails beautiful.
+a car is nice or the car is pretty
+    if the car is green.
 
-a car cannot have property beautiful
-    if the car is a car.
+% Two properties would make a car beautiful, and no car is.
+a car is beautiful
+    if the car is blue.
 
-% A property is impossible when it entails another impossible property.
-a thing cannot have property a property
-    if the property entails a consequence
-    and the thing cannot have property the consequence.
+a car is beautiful
+    if the car is pretty.
 
-% Either alternative follows when its counterpart is impossible.
-a thing has property a property
-    if the thing has property a property or an excluded property
-    and the thing cannot have property the excluded property.
+it is never the case that a car is beautiful
+    if the car is a vehicle.
 
-a thing has property a property
-    if the thing has property an excluded property or a property
-    and the thing cannot have property the excluded property.
-
-% A property that has been established can give further alternatives.
-a thing has property a first property or a second property
-    if the thing has property a known property
-    and the known property entails the first property or the second property.
-
-a thing is nice
-    if the thing has property nice.
-
+% What holds in every case is certain.
 query nice is:
-    beetle is nice.
+    it is certain that which car is nice.
 
-query properties is:
-    beetle has property which property.
+query green is:
+    it is certain that which car is green.
+
+query never pretty is:
+    it is certain that it is never the case that which car is pretty.

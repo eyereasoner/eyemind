@@ -1,0 +1,47 @@
+% Two alternatives share green, so the car must be green or eligible for an
+% inspection.
+
+the target language is: prolog.
+
+the templates are:
+    *a car* is a vehicle.
+    *a car* is green.
+    *a car* is blue.
+    *a car* is striped.
+    *a car* needs an inspection.
+    *a car* is accounted for.
+
+the knowledge base interaction includes:
+% If the car is not green, what must the two choices agree on? Read each of
+% them as an inclusive choice.
+beetle is a vehicle.
+
+% One of the two holds, and nobody says which.
+a car is green or the car is blue
+    if the car is a vehicle.
+
+a car is green or the car is striped
+    if the car is a vehicle.
+
+% A blue car with stripes needs an inspection.
+a car needs an inspection
+    if the car is blue
+    and the car is striped.
+
+% A green car and an inspected one are both accounted for.
+a car is accounted for
+    if the car is green.
+
+a car is accounted for
+    if the car needs an inspection.
+
+% What holds in every case is certain, and an open case shows a car without
+% the property that is asked about.
+query accounted is:
+    it is certain that which car is accounted for.
+
+query green is:
+    it is open whether which car is green, as in which case.
+
+query inspection is:
+    it is open whether which car needs an inspection, as in which case.

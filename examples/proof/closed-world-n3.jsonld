@@ -1,19 +1,22 @@
 {
   "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
   "@type": "Proof",
+  "prefixes": {
+    "": "http://example.org/orders#"
+  },
   "statements": [
     {
       "@type": "Claim",
-      "term": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#action'), iri('http://example.org/orders#ship'))"
+      "term": "rdf(:o1, :action, :ship)"
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#action'), iri('http://example.org/orders#ship'))",
+      "fact": "rdf(:o1, :action, :ship)",
       "by": "clause(5)",
       "bindings": [
         {
           "variable": "O",
-          "value": "iri('http://example.org/orders#o1')"
+          "value": ":o1"
         },
         {
           "variable": "_1",
@@ -21,13 +24,13 @@
         }
       ],
       "uses": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#status'), iri('http://example.org/orders#paid'))",
-        "not(rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#hold'), A))"
+        "rdf(:o1, :status, :paid)",
+        "not(rdf(:o1, :hold, A))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#status'), iri('http://example.org/orders#paid'))",
+      "fact": "rdf(:o1, :status, :paid)",
       "by": "clause(1)",
       "bindings": [],
       "uses": []
@@ -36,34 +39,34 @@
       "@type": "Listing",
       "pattern": "rdf(B, C, D)",
       "facts": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#action'), iri('http://example.org/orders#ship'))"
+        "rdf(:o1, :action, :ship)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(A, iri('http://example.org/orders#action'), iri('http://example.org/orders#ship'))",
+      "goal": "rdf(A, :action, :ship)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#action'), iri('http://example.org/orders#ship'))"
+        "rdf(:o1, :action, :ship)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(B, iri('http://example.org/orders#status'), iri('http://example.org/orders#paid'))",
+      "goal": "rdf(B, :status, :paid)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#status'), iri('http://example.org/orders#paid'))",
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#status'), iri('http://example.org/orders#paid'))"
+        "rdf(:o1, :status, :paid)",
+        "rdf(:o2, :status, :paid)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#hold'), _2)",
+      "goal": "rdf(:o1, :hold, _2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#hold'), _2)",
+      "goal": "rdf(:o2, :hold, _2)",
       "answers": [
-        "rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#hold'), iri('http://example.org/orders#addressCheck'))"
+        "rdf(:o2, :hold, :addressCheck)"
       ]
     }
   ]

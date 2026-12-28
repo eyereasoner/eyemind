@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { assert } from './helpers.js';
 import { compileLe, readTerms, run, write, writeLe } from '../src/index.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
-import { Struct } from '../src/terms.js';
+import { Struct, properListItems } from '../src/terms.js';
 import { artifactPath, readManifest } from '../tools/corpus.js';
 
 // The answers of an LE example, after an edit, as sentences.
@@ -22,7 +22,11 @@ function reportAnswers(entry) {
   const queries = new Map();
   // Query names, scenario names and example labels may be translated.
   // The number of answers, numeric values and RDF identifiers stay the same.
-  const shape = (term) => typeof term === 'string' ? 'text'
+  // An open case lists its sentences in the order of their words, which differ
+  // too, so its number of sentences and of denials is compared.
+  const literals = (term) => (term instanceof Struct && term.name === '.' && term.args[0] instanceof Struct ? properListItems(term) : null);
+  const shape = (term) => literals(term)?.every(({ args }) => args?.length === 1)
+    ? ['case', literals(term).length, literals(term).filter(({ name }) => name === 'never').length] : typeof term === 'string' ? 'text'
     : term instanceof Struct && term.name !== 'iri' ? [term.name, ...term.args.map(shape)] : write(term);
   for (const [term] of readTerms(documentTerms(readFileSync(artifactPath('check', entry), 'utf8')))) {
     if (term.name !== 'le:answer') continue;
