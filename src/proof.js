@@ -121,8 +121,9 @@ export function renderProof(program, claims, certificate, firings = [], checkabl
   const callNames = new Lettering(true);
   for (const [call, answers] of certificate.tables) {
     lines.push(spellings.lettered(new Struct('called', [call, listFromItems(answers)]), callNames));
-    read.calls.set(variant(call, true), answers);
-    read.callTerms.set(variant(call, true), call);
+    const callKey = variant(call, true);
+    read.calls.set(callKey, answers);
+    read.callTerms.set(callKey, call);
   }
   const document = `${lines.join('\n')}\n`;
   if (!checkable) return document;
@@ -242,11 +243,13 @@ function readDocument(document, fail, spellings) {
   const claims = [];
   const steps = new Map();
   const certificate = { calls: new Map(), callTerms: new Map(), listings: new Map() };
+  // Only the encoding of a variable name can hold a #; _ is named apart.
+  const encoded = /VAR_|(?<![A-Za-z0-9_$])_(?![A-Za-z0-9_$])/.test(document);
   try {
     for (const [term] of readTerms(document)) {
       // A writer names a proof's variables itself; the checker's own names,
       // which mark where a variable came from, are not for a document to use.
-      if ([...variables(term).keys()].some((name) => name.includes('#'))) {
+      if (encoded && [...variables(term).keys()].some((name) => name.includes('#'))) {
         fail.add('a proof names its variables A, B, ... or _0, _1, ..., never with #', term);
         continue;
       }

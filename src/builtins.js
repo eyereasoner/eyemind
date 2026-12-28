@@ -358,6 +358,9 @@ const RELATIONS = new Map([['atom_concat/3', atomConcat], ['regex_find/3', regex
 export const STATE_TESTS = new Set(['is_var/1', 'not_identical/2', 'compare/3']);
 export const PRIMITIVE_KEYS = new Set([...TESTS.keys(), ...RELATIONS.keys()]);
 
+// Whether decide() solves the primitives of this key.
+export const isTest = (goalKey) => TESTS.has(goalKey);
+
 // Solve a primitive that has at most one solution: whether it holds, or null
 // for one that can have more, which primitive() enumerates.
 export function decide(goal, env) {

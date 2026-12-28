@@ -62,10 +62,10 @@ export function replayer(program, settler, stepOf, used, spellings) {
   let followed = [];
   const exactly = ([replayed, recorded], env) => sameVariant(copyResolved(replayed, env), recorded);
   let serial = 0;
-  const fresh = (term) => freshTerm(term, `replay${++serial}`);
+  const fresh = (term) => (isGround(term) ? term : freshTerm(term, `replay${++serial}`, undefined, true));
   // An answer's variables are pattern variables only when its search read
   // the inspected rules or a derived pattern.
-  const answer = (outcome, item) => freshTerm(item, `${outcome.inspected ? 'inspect' : 'replay'}${++serial}`);
+  const answer = (outcome, item) => (isGround(item) ? item : freshTerm(item, `${outcome.inspected ? 'inspect' : 'replay'}${++serial}`));
   // A rule appended by a template replays as its full body, generator first.
   // Witnesses that depend on a captured context are not recomputed here.
   const supportedRule = (clause) => clause &&
@@ -233,7 +233,7 @@ export function replayer(program, settler, stepOf, used, spellings) {
       if (!(yield fact(use)) || !unify(goal, freshTerm(use, `pattern${++serial}`), env)) return false;
       return isGround(use) ? GROUND_SUPPORT : true;
     }
-    const [head, body, names] = freshClause(clause, `replay${++serial}`);
+    const [head, body, names] = freshClause(clause, `replay${++serial}`, true);
     if (!body.length) return unify(goal, head, env) && bound(step, names, env) && compatible(goal, use, env);
     const id = spellings.spell(use);
     if (active.has(id)) return false;
@@ -270,7 +270,7 @@ export function replayer(program, settler, stepOf, used, spellings) {
       active.add(id);
       const outer = followed;
       followed = [];
-      const [head, body, names] = freshClause(clause, `replay${++serial}`);
+      const [head, body, names] = freshClause(clause, `replay${++serial}`, true);
       const env = new Env();
       const replayed = [];
       holds = yield all(body, step.uses, env, replayed);
@@ -376,7 +376,7 @@ export function replayTables(program, settler, used, spellings, replay, failed =
 // Returns the tables and listings the check consulted.
 export function checkAnswers(program, claims, goals, certificate, stepOf, fail, spellings) {
   const settler = new Settler(program, {
-    answers: (call) => certificate.calls.get(variant(call, true)) ?? null,
+    answers: (call, callKey) => certificate.calls.get(callKey) ?? null,
     facts: (goalKey) => certificate.listings.get(goalKey) ?? null,
   });
   const used = { tables: new Set(), listings: new Set() };

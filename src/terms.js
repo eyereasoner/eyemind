@@ -376,7 +376,7 @@ function rename(term, suffix, names, unique, depth) {
   return term;
 }
 
-function knownGround(term) {
+export function knownGround(term) {
   return term instanceof Struct ? term.number !== UNKNOWN : !(term instanceof Var);
 }
 
@@ -532,24 +532,27 @@ export function identical(left, right, env = null) {
 // a tag. Names and atoms carry their lengths so embedded separators cannot
 // collide. Floats keep 0.0 and -0.0 apart as their texts do.
 export function identity(term) {
-  const out = [];
+  let out = '';
   const pending = [term];
   while (pending.length) {
     const item = pending.pop();
     if (item instanceof Struct) {
-      out.push('\u0000c', String(item.name.length), item.name, String(item.args.length));
+      out += `c${item.name.length}:${item.name}${item.args.length};`;
       for (let i = item.args.length - 1; i >= 0; i--) pending.push(item.args[i]);
-    } else if (typeof item === 'string') {
-      out.push('\u0000a', String(item.length), item);
-    } else if (typeof item === 'bigint') {
-      out.push('\u0000i', String(item));
-    } else if (typeof item === 'number') {
-      out.push('\u0000f', Object.is(item, -0) ? '-0' : String(item));
+    } else if (item instanceof Var) {
+      out += `v${item.name.length}:${item.name}`;
     } else {
-      out.push('\u0000v', String(item.name.length), item.name);
+      out += constantKey(item);
     }
   }
-  return out.join('\u0001');
+  return out;
+}
+
+// An atom, integer or float within identity() and variant() keys.
+export function constantKey(term) {
+  if (typeof term === 'string') return `a${term.length}:${term}`;
+  if (typeof term === 'bigint') return `i${term};`;
+  return Object.is(term, -0) ? 'f-0;' : `f${term};`;
 }
 
 // Small integers for ground terms, so that two terms get one number exactly

@@ -21,15 +21,15 @@
 // depend on themselves through it. Expansion then shows only that the tables
 // are closed; that each answer is derived without resting on itself, its
 // replay shows (fidelity.js).
-import { PRIMITIVE_KEYS, isWhenGround, primitive, waits } from './builtins.js';
-import { freshClause, sameVariant, text, variant } from './common.js';
+import { PRIMITIVE_KEYS, decide, isTest, isWhenGround, primitive, waits } from './builtins.js';
+import { freshClause, meetHead, renaming, sameVariant, text, variant } from './common.js';
 import { subgoals } from './goals.js';
 import { INSPECTION_KEYS } from './inspection.js';
 import { bucketEntries, positionIndexes } from './program.js';
 import { Lettering, write } from './writer.js';
 import {
-  Env, EyemindError, Struct, Var, compareTerms, compareText, copyResolved, deref, flattenConjunction, freshTerm, identity, indexKey, isCallable, isGround,
-  isGroundButAnonymous, key, keyArity, listFromItems, sortCollected, unify, variables,
+  Env, EyemindError, Struct, TermIds, Var, compareTerms, compareText, copyResolved, deref, flattenConjunction, freshTerm, identity, indexKey, isCallable, isGround,
+  isGroundButAnonymous, key, keyArity, listFromItems, match, sortCollected, unify, variables,
 } from './terms.js';
 
 // Terms as a failure message shows them, variables lettered A, B, ... across
@@ -89,6 +89,14 @@ function tabledAnswers(found) {
 function listedKey(fact) {
   return isGround(fact) ? identity(fact) : `pattern ${variant(fact)}`;
 }
+
+// Unify a goal with an answer or a fact, its variables renamed apart.
+function meets(goal, item, suffix, serial, env, unique = false) {
+  return isGround(item) ? match(goal, item, env) : unify(goal, freshTerm(item, `${suffix}${serial}`, undefined, unique), env);
+}
+
+// No goals set aside.
+const NONE = Object.freeze([]);
 
 // Whether the generators of a rule appended by a template fire as ordinary
 // rules: no restricted guard, whose firings depend on the order of rule
@@ -166,6 +174,10 @@ export class Settler {
     this.listings = new Map();
     this.serial = 0;
     this.variant = (term) => variant(term, true);
+    // Numbers for the listed facts, to look conclusions up by, and for the
+    // calls without variables that have a table, with their call keys.
+    this.ids = new TermIds();
+    this.ground = new Map();
     // While forward rounds are recomputed: the number of listed facts of each
     // relation derived so far (orderedListing).
     this.state = null;
@@ -194,7 +206,7 @@ export class Settler {
     const found = [];
     try {
       const env = new Env();
-      const copied = freshTerm(call, `root${++this.serial}`);
+      const copied = freshTerm(call, `root${++this.serial}`, undefined, true);
       for (const _ of this.solve(copied, env, root)) { // eslint-disable-line no-unused-vars
         found.push(freshTerm(copyResolved(copied, env), `item${++this.serial}`));
       }
@@ -207,7 +219,7 @@ export class Settler {
       // A call whose tables and listings are all sound settles from their
       // summaries; any other is walked below, to say what fails.
       this.checkInOrder(root);
-      const summaries = [...root.tables].map((item) => this.summary(`t:${item}`));
+      const summaries = [...root.tables].map((item) => this.summary(item));
       let evidence = null;
       if (summaries.every((item) => item.sound)) {
         const orders = summaries.some((item) => item.orders.length) ? [...root.ordered, ...summaries.flatMap((item) => item.orders)] : root.ordered;
@@ -284,18 +296,18 @@ export class Settler {
     const pendingListings = [];
     while (pendingTables.length || pendingListings.length) {
       const fromTable = pendingTables.length > 0;
-      const node = fromTable ? `t:${pendingTables.pop()}` : `l:${pendingListings.pop()}`;
+      const node = fromTable ? pendingTables.pop() : `l:${pendingListings.pop()}`;
       if (seen.has(node) || summaries.has(node)) continue;
       seen.add(node);
-      const entry = fromTable ? this.checkTable(node.slice(2)) : this.checkListing(node.slice(2));
+      const entry = fromTable ? this.checkTable(node) : this.checkListing(node.slice(2));
       if (entry.reliance === null) continue;
       pendingTables.push(...entry.reliance.tables);
       pendingListings.push(...entry.reliance.listings);
     }
   }
 
-  // What the closure of a table ('t:' and its call key) or a listing ('l:'
-  // and its relation) amounts to, shared by every entry of its strongly
+  // What the closure of a table (its call key, which never starts with l:)
+  // or a listing ('l:' and its relation) amounts to, shared by every entry of its strongly
   // connected component: the tables of the component and the summaries
   // below it, the listings in the closure, whether a table in it read
   // inspected rules or derived patterns, and whether it is sound: no entry
@@ -311,13 +323,13 @@ export class Settler {
     const component = [];
     let index = 0;
     const frame = (node) => {
-      const table = node.startsWith('t:');
-      const key = node.slice(2);
+      const table = !node.startsWith('l:');
+      const key = table ? node : node.slice(2);
       const entry = table ? this.checkTable(key) : this.checkListing(key);
       const reliance = entry.reliance;
       const next = [];
       if (reliance !== null) {
-        for (const item of reliance.tables) next.push(`t:${item}`);
+        for (const item of reliance.tables) next.push(item);
         for (const item of reliance.listings) next.push(`l:${item}`);
       }
       const top = { node, table, key, entry, next, at: 0, index, low: index++, offset: component.length };
@@ -469,8 +481,10 @@ export class Settler {
       // No table holds the answers at this point of the rounds: search here.
       yield* this.searchInPlace(() => this.expand(goal, env, reliance));
     } else {
-      const call = copyResolved(goal, env);
-      const callKey = this.variant(call);
+      // A call without variables met before is known by its number.
+      const known = this.ground.get(this.ids.find(goal, env));
+      const call = known === undefined ? copyResolved(goal, env) : goal;
+      const callKey = known ?? this.variant(call);
       let entry = this.tables.get(callKey);
       if (entry === undefined) {
         // A table holds the answers of the whole run, not of a point in it.
@@ -478,18 +492,22 @@ export class Settler {
         this.state = null;
         let answers;
         try {
-          answers = this.source.answers(call);
+          answers = this.source.answers(call, callKey);
         } finally {
           this.state = state;
         }
         if (answers === null) throw new Unsettled();
-        entry = { call, answers, checked: false, failure: null, subject: call, unsettled: false, reported: false, reliance: null };
+        // A source that made the table by expanding its call says what that
+        // relied on; any other table is checked by expanding it here.
+        const reliance = this.source.relied?.(callKey) ?? null;
+        entry = { call, answers, checked: reliance !== null, failure: null, subject: call, unsettled: false, reported: false, reliance };
         this.tables.set(callKey, entry);
+        if (isGround(call)) this.ground.set(this.ids.of(call), callKey);
       }
       reliance.add('tables', callKey);
       if (reliance.inner) reliance.add('ordered', callKey);
       for (const answer of entry.answers) {
-        if (unify(goal, freshTerm(answer, `answer${++this.serial}`), env)) yield;
+        if (meets(goal, answer, 'answer', ++this.serial, env, true)) yield;
         env.undo(mark);
       }
     }
@@ -524,7 +542,7 @@ export class Settler {
         // A derived pattern is freshened at every use.
         const ground = entry.ground || isGround(fact);
         if (!ground) reliance.inspected = true;
-        if (unify(call, ground ? fact : freshTerm(fact, `pattern${++this.serial}`), env)) yield;
+        if (meets(call, fact, 'pattern', ground ? 0 : ++this.serial, env)) yield;
         env.undo(mark);
       }
     }
@@ -535,10 +553,29 @@ export class Settler {
         yield* this.instances(clause, call, env, reliance);
         continue;
       }
-      const [head, body] = freshClause(clause, `clause${++this.serial}`);
-      if (unify(call, head, env)) yield* this.solveAll(body, 0, env, reliance);
+      const body = this.entered(clause, call, env);
+      if (body !== null) yield* this.solveAll(body, 0, env, reliance);
       env.undo(mark);
     }
+  }
+
+  // The body of a clause renamed apart whose head unifies with a call, the
+  // bindings made in env; null when it does not.
+  entered(clause, call, env) {
+    const suffix = `clause${++this.serial}`;
+    // A source fact without variables stands for itself.
+    if (!clause.body.length && isGround(clause.head)) return match(call, clause.head, env) ? clause.body : null;
+    const renamed = renaming(clause);
+    if (renamed === null) {
+      const [head, body] = freshClause(clause, suffix, true);
+      return unify(call, head, env) ? body : null;
+    }
+    const { prefixes } = renamed;
+    const values = new Array(prefixes.length);
+    const fresh = (i) => new Var(prefixes[i] + suffix, true);
+    if (!meetHead(renamed, call, values, fresh, env)) return null;
+    for (let i = 0; i < values.length; i++) values[i] ??= fresh(i);
+    return renamed.body(values);
   }
 
   // A backward rule appended by a template answers through its instances:
@@ -576,7 +613,47 @@ export class Settler {
   // the goals set aside are tried again in written order. When no written
   // goal is left, a when_ground set aside runs even while it waits, and any
   // other goal set aside raises its error.
-  * solveAll(goals, index, env, reliance, waiting = []) {
+  * solveAll(goals, index, env, reliance, waiting = NONE) {
+    if (!waiting.length) {
+      // Tests have one solution at most, so a run of them needs no search.
+      const mark = env.mark();
+      while (index < goals.length) {
+        const holds = this.decided(goals[index], env);
+        if (holds === null) break;
+        if (!holds) {
+          env.undo(mark);
+          return;
+        }
+        index++;
+      }
+      if (index === goals.length) yield;
+      else if (index === goals.length - 1 && !waits(goals[index], env)) yield* this.solve(goals[index], env, reliance);
+      else yield* this.search(goals, index, env, reliance, waiting);
+      env.undo(mark);
+      return;
+    }
+    yield* this.search(goals, index, env, reliance, waiting);
+  }
+
+  // Whether a test holds, its bindings made in env; null for another goal
+  // and for a test that waits. A test that can never run raises its error.
+  decided(goal, env) {
+    goal = deref(goal, env);
+    if (!isCallable(goal)) return null;
+    const goalKey = key(goal);
+    if (!isTest(goalKey) || goalKey === 'compare/3') return null;
+    const mark = env.mark();
+    try {
+      return decide(goal, env);
+    } catch (error) {
+      if (!(error instanceof EyemindError)) throw error;
+      env.undo(mark);
+      if (isGround(goal, env)) throw error;
+      return null;
+    }
+  }
+
+  * search(goals, index, env, reliance, waiting) {
     let position = waiting.find((p) => !waits(goals[p], env));
     if (position === undefined) {
       if (index < goals.length) {
@@ -627,7 +704,7 @@ export class Settler {
     if (this.tabledTable(callKey) && isGround(entry.call) && entry.answers.length === 1 &&
         identity(entry.answers[0]) === identity(entry.call)) return entry;
     try {
-      const call = freshTerm(entry.call, `table${++this.serial}`);
+      const call = freshTerm(entry.call, `table${++this.serial}`, undefined, true);
       const env = new Env();
       let found = [];
       for (const _ of this.expand(call, env, entry.reliance)) found.push(copyResolved(call, env)); // eslint-disable-line no-unused-vars
@@ -681,7 +758,7 @@ export class Settler {
           entry.subject = fact;
           return entry;
         }
-        listed.add(listedKey(fact));
+        listed.add(isGround(fact) ? this.ids.of(fact) : listedKey(fact));
       }
       for (const rule of this.program.forward) {
         if (!rule.plainHeads.some((head) => isCallable(head) && key(head) === goalKey)) continue;
@@ -711,7 +788,7 @@ export class Settler {
         }
         if (!order.ordered) throw new Unsettled();
         for (const node of order.consulted) {
-          if (node.startsWith('t:')) entry.reliance.add('tables', node.slice(2));
+          if (!node.startsWith('l:')) entry.reliance.add('tables', node);
           else if (node.slice(2) !== goalKey) entry.reliance.add('listings', node.slice(2));
         }
       }
@@ -730,7 +807,7 @@ export class Settler {
   // forward round makes them, that is neither listed nor a ground fact of the
   // program; null when there is none.
   closes(rule, goalKey, listed, reliance) {
-    const [head, body, names] = freshClause(rule, `closure${++this.serial}`);
+    const [head, body, names] = freshClause(rule, `closure${++this.serial}`, true);
     const witnesses = new Set(rule.witnessNames.map((name) => names.get(name).name));
     const heads = flattenConjunction(head).filter((item) => isCallable(item) && key(item) === goalKey);
     const env = new Env();
@@ -738,13 +815,15 @@ export class Settler {
       const mark = env.mark();
       if (witnesses.size) skolemize(rule, head, names, witnesses, env);
       for (const item of heads) {
+        // Most conclusions are listed, which their number tells uncopied.
+        if (listed.has(this.ids.find(item, env))) continue;
         const conclusion = copyResolved(item, env);
         // Only a program that inspects source rules derives patterns; whether
         // a listed pattern's variables came from an inspection, rather than
         // standing for a Skolem term, its replay decides.
         if (!isGround(conclusion) && !this.program.inspectionEnabled) throw new Unsettled();
         const conclusionId = listedKey(conclusion);
-        if (!listed.has(conclusionId) && !(isGround(conclusion) && this.program.groundFactKeys.has(conclusionId))) return conclusion;
+        if (isGround(conclusion) ? !this.program.groundFactKeys.has(conclusionId) : !listed.has(conclusionId)) return conclusion;
       }
       env.undo(mark);
     }
@@ -797,7 +876,7 @@ export class Settler {
 
   // Whether the facts listed for a relation are in the order the run derived
   // them: { ordered, consulted, failure }, consulted the listings ('l:') and
-  // tables ('t:') the recomputation read. Decided once for all the relations
+  // tables (their call keys) the recomputation read. Decided once for all the relations
   // of one recomputation.
   orderedListing(goalKey) {
     const orders = this.orders ??= new Map();
@@ -886,7 +965,7 @@ export class Settler {
     const round = (members) => {
       let changed = false;
       for (const rule of members) {
-        const [head, body, names] = freshClause(rule, `order${++this.serial}`);
+        const [head, body, names] = freshClause(rule, `order${++this.serial}`, true);
         const witnesses = new Set(rule.witnessNames.map((name) => names.get(name).name));
         const env = new Env();
         const found = [];
@@ -959,7 +1038,7 @@ export class Settler {
     } finally {
       this.state = null;
     }
-    const consulted = [...[...relations].map((relation) => `l:${relation}`), ...[...reliance.tables].map((item) => `t:${item}`)];
+    const consulted = [...[...relations].map((relation) => `l:${relation}`), ...reliance.tables];
     return { ordered: true, consulted, failure: null, relations: [...relations] };
   }
 
@@ -1018,12 +1097,12 @@ export class Settler {
     if (facts !== entry.facts) entry.places ??= new Map(entry.facts.map((fact, i) => [fact, i]));
     for (const [i, fact] of facts.entries()) {
       if ((facts === entry.facts ? i : entry.places.get(fact)) >= count) break;
-      if (unify(goal, fact, env)) yield;
+      if (match(goal, fact, env)) yield;
       env.undo(mark);
     }
     for (const clause of this.program.candidates(goal, env, goalKey)) {
-      const [head, body] = freshClause(clause, `clause${++this.serial}`);
-      if (unify(goal, head, env)) {
+      const body = this.entered(clause, goal, env);
+      if (body !== null) {
         if (!body.length) yield;
         else yield* this.searchInPlace(() => this.solveAll(body, 0, env, reliance));
       }
@@ -1068,7 +1147,7 @@ export class Settler {
           // the facts it rests on were published.
           exact.set(top[0], this.tabledTable(top[0]) ||
             (!entry.reliance.listings.size && top[1].every((item) => exact.get(item))) ||
-            entry.answers.length <= 1 || new Set(entry.answers.map((answer) => variant(answer, true))).size <= 1);
+            entry.answers.every((answer) => sameVariant(entry.answers[0], answer, true)));
           open.delete(top[0]);
           stack.pop();
           continue;

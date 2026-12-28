@@ -28,6 +28,9 @@ function certify(solver, questions, firings) {
 function certificateOf(solver, questions, firings, low) {
   const program = solver.program;
   const computed = new Map();
+  // What the expansion that made each table relied on. The check of the
+  // finished proof expands every table again, independently.
+  const relied = new Map();
   const met = new Map();
   const open = new Set();
   const listed = new Map();
@@ -47,8 +50,7 @@ function certificateOf(solver, questions, firings, low) {
   // The nodes of the answers of tabled calls, whose steps their replays follow.
   const tabled = [];
   const settler = new Settler(program, {
-    answers(call) {
-      const callKey = callKeyOf(call);
+    answers(call, callKey = callKeyOf(call)) {
       if (computed.has(callKey)) return computed.get(callKey);
       if (!met.has(callKey)) met.set(callKey, met.size);
       // A tabled call is answered by the run's table, made complete here if
@@ -80,10 +82,11 @@ function certificateOf(solver, questions, firings, low) {
       depth++;
       open.add(callKey);
       try {
-        const term = freshTerm(call, `certificate${++settler.serial}`);
+        const term = freshTerm(call, `certificate${++settler.serial}`, undefined, true);
         const env = new Env();
         const answers = [];
-        for (const _ of settler.expand(term, env, new Reliance())) { // eslint-disable-line no-unused-vars
+        const reliance = new Reliance();
+        for (const _ of settler.expand(term, env, reliance)) { // eslint-disable-line no-unused-vars
           if (++budget > limit) throw new Unsettled();
           // Each answer is written with variables of its own.
           const answer = shortlyNamed(copyResolved(term, env), `answer${++settler.serial}`);
@@ -91,6 +94,7 @@ function certificateOf(solver, questions, firings, low) {
           answers.push(answer);
         }
         computed.set(callKey, answers);
+        relied.set(callKey, reliance);
         return answers;
       } catch (error) {
         // A full table can search past where the run stopped, as under once/1,
@@ -102,6 +106,7 @@ function certificateOf(solver, questions, firings, low) {
         open.delete(callKey);
       }
     },
+    relied: (callKey) => relied.get(callKey),
     facts(goalKey) {
       const nodes = solver.facts.get(goalKey);
       listed.set(goalKey, nodes);

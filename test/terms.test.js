@@ -3,11 +3,42 @@ import {
   Env, TermIds, compareTerms, copyResolved, deref, freshTerm, identity, indexKey, isGround,
   isGroundButAnonymous, listFromItems, match, unify, variables,
 } from '../src/terms.js';
-import { assert, program, proven, throwsMatching } from './helpers.js';
+import { freshClause, meetHead, renaming } from '../src/common.js';
+import { assert, program, proven, random, throwsMatching } from './helpers.js';
 
 const order = (left, right) => run(program(''), { goal: `compare(O, ${left}, ${right})` }).bindings[0].O;
 
 export const tests = {
+  'a call meets a clause head as it unifies with the head built, variable names included'() {
+    const { next, pick } = random(11);
+    const term = (names, depth) => {
+      const kind = next();
+      if (kind < 0.45) return new Var(pick(names));
+      if (kind < 0.7 || depth === 0) return pick(['a', 'b', 1n, 0, -0]);
+      return new Struct(pick(['f', 'g']), [term(names, depth - 1), term(names, depth - 1)]);
+    };
+    let met = 0, missed = 0;
+    for (let round = 0; round < 4000; round++) {
+      const goal = (names) => new Struct('p', [term(names, 2), term(names, 2), term(names, 2)]);
+      const clause = { head: goal(['X', 'Y', '_0']), body: [goal(['X', 'Y', 'Z'])], uses: 9, renaming: null };
+      const call = goal(['A', 'B', '_1']);
+      const built = new Env(), [head, body] = freshClause(clause, 'c');
+      const unifies = unify(call, head, built);
+      const env = new Env(), renamed = renaming(clause), values = new Array(renamed.prefixes.length);
+      const fresh = (i) => new Var(`${renamed.prefixes[i]}c`, true);
+      assert.equal(meetHead(renamed, call, values, fresh, env), unifies, `${write(call)} ${write(clause.head)}`);
+      if (!unifies) {
+        missed++;
+        continue;
+      }
+      met++;
+      for (let i = 0; i < values.length; i++) values[i] ??= fresh(i);
+      assert.equal(write(call, env), write(call, built), write(clause.head));
+      assert.equal(write(renamed.body(values)[0], env), write(body[0], built), `${write(call)} ${write(clause.head)}`);
+    }
+    assert.ok(met > 500 && missed > 500, `${met} ${missed}`);
+  },
+
   'index keys remain sensitive to bindings after a ground lookup'() {
     const env = new Env();
     const x = new Var('X');

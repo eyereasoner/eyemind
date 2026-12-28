@@ -398,7 +398,7 @@ suite and large examples under a cap with no swap, and never start a second
 heavy job alongside one already running:
 `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
 `npm test` already divides its tests over two processes, and the playground's, which together
-peak at about 2.4 GB; `EYEMIND_TEST_PROCESSES=1` runs them in one. A third saves about a tenth of
+peak at about 2.5 GB; `EYEMIND_TEST_PROCESSES=1` runs them in one. A third saves about a tenth of
 the time and needs a 4 GB cap, since the processes share the speed of the memory.
 Large examples such as `deep-taxonomy-100000` and `path-discovery` produce
 very large proofs; redirect them to a file and inspect focused parts.

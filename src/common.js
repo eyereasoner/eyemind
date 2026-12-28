@@ -1,5 +1,5 @@
 // Helpers shared by the engine and the proof checker.
-import { Env, Struct, Var, deref, freshTerm, isAnonymous, unify } from './terms.js';
+import { Env, Struct, Var, constantKey, deref, freshTerm, isAnonymous, knownGround, unify } from './terms.js';
 import { write, writeNotingVariables } from './writer.js';
 
 // The canonical spelling of a term, which also serves as its identity.
@@ -204,6 +204,31 @@ export function matchHead(renamed, goal, values, fresh, env) {
   return true;
 }
 
+// Match a call against a renamed clause's head as unify(call, head) would,
+// binding the same variables to the same terms, but building only the parts of
+// the head that an unbound variable of the call is bound to. A variable of
+// the call takes the clause's variable, never the other way round, so that
+// answers name their variables as if the head had been built.
+export function meetHead(renamed, call, values, fresh, env) {
+  const pending = [renamed.pattern, call];
+  while (pending.length) {
+    let given = pending.pop();
+    const wanted = pending.pop();
+    if (given instanceof Var) given = deref(given, env);
+    if (wanted instanceof Slot) {
+      const value = values[wanted.index];
+      if (value === undefined && !(given instanceof Var)) values[wanted.index] = given;
+      else if (!unify(given, value ?? build(wanted, values, fresh), env)) return false;
+    } else if (wanted instanceof Pattern && !(given instanceof Var)) {
+      if (!(given instanceof Struct) || given.name !== wanted.name || given.args.length !== wanted.args.length) return false;
+      for (let i = wanted.args.length - 1; i >= 0; i--) pending.push(wanted.args[i], given.args[i]);
+    } else if (given !== wanted && !unify(given, build(wanted, values, fresh), env)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 // A compiled term built from values, giving a fresh variable to each
 // variable that has no value yet.
 function build(term, values, fresh) {
@@ -219,15 +244,18 @@ function build(term, values, fresh) {
 // Whether two terms are variants of each other, as their variant keys would
 // say, compared directly: one consistent renaming in each direction.
 export function sameVariant(left, right, anonymous = false) {
-  const forward = new Map();
-  const backward = new Map();
+  let forward = null;
+  let backward = null;
   const pending = [left, right];
   while (pending.length) {
     const b = pending.pop();
     const a = pending.pop();
+    if (a === b && a instanceof Struct && knownGround(a)) continue;
     if (a instanceof Var || b instanceof Var) {
       if (!(a instanceof Var && b instanceof Var)) return false;
       if (anonymous && isAnonymous(a) !== isAnonymous(b)) return false;
+      forward ??= new Map();
+      backward ??= new Map();
       const mapped = forward.get(a.name);
       if (mapped === undefined) {
         if (backward.has(b.name)) return false;
@@ -250,30 +278,26 @@ export function sameVariant(left, right, anonymous = false) {
 // are numbered in order of first occurrence, anonymous ones apart when asked.
 // It encodes the term as identity does, without writing canonical text.
 export function variant(term, anonymous = false) {
-  const names = new Map();
-  const out = [];
+  let names = null;
+  let out = '';
   const pending = [term];
   while (pending.length) {
     const item = pending.pop();
     if (item instanceof Var) {
-      let name = names.get(item.name);
+      let name = (names ??= new Map()).get(item.name);
       if (name === undefined) {
-        name = `${anonymous && isAnonymous(item) ? '_' : 'V'}${names.size}`;
+        name = `${anonymous && isAnonymous(item) ? '_' : 'V'}${names.size};`;
         names.set(item.name, name);
       }
-      out.push('\u0000v', name);
+      out += name;
     } else if (item instanceof Struct) {
-      out.push('\u0000c', String(item.name.length), item.name, String(item.args.length));
+      out += `c${item.name.length}:${item.name}${item.args.length};`;
       for (let i = item.args.length - 1; i >= 0; i--) pending.push(item.args[i]);
-    } else if (typeof item === 'string') {
-      out.push('\u0000a', String(item.length), item);
-    } else if (typeof item === 'bigint') {
-      out.push('\u0000i', String(item));
     } else {
-      out.push('\u0000f', Object.is(item, -0) ? '-0' : String(item));
+      out += constantKey(item);
     }
   }
-  return out.join('\u0001');
+  return out;
 }
 
 export function sameValue(a, b) {
