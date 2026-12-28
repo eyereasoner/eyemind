@@ -2,10 +2,12 @@
 // A rule's variables are local, and all its values come from positive atoms.
 import { SUM_RULES, isSum } from './amounts.js';
 import { caseStatements, connectedStatements } from './cases.js';
+import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
 import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
+import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerm } from './reader.js';
 import { statements } from './statement.js';
 import { EyemindError, Struct, Var, compareTerms, properListItems } from './terms.js';
@@ -436,13 +438,29 @@ function openRelations({ rules, questions, checks }) {
   return open;
 }
 
-const SECTIONS = ['Facts', 'Rules', 'Questions', 'Expectations'];
+// An item under ## Data: a relation for the triples of one property, or for the
+// instances of one class.
+function selection(text, at, labels) {
+  const [, about, isClass, link] = new RegExp('^(.*\\))\\s+is(\\s+an?)?\\s+(' + VALUES + ')$').exec(text) ?? [];
+  const parts = link && linkParts(link);
+  if (!parts || parts.href.startsWith('#')) fail(at, 'expected a relation and a property, as in age(?person, ?years) is [age](https://example.org/age), or a class after is a');
+  const variables = new Map(), { name, args } = atom(about, at, variables, labels), least = isClass ? 1 : 2;
+  if (variables.size !== args.length) fail(at, 'the places of ' + name + ' are different variables');
+  if (args.length !== least && args.length !== least + 1) {
+    fail(at, isClass ? 'the instances of a class need one place, and a second for their graph or message' : 'a property needs a place for its subject and one for its value, and a third for their graph or message');
+  }
+  term(link, at, null, labels);
+  return { name, at, args, isClass: isClass !== undefined, iri: parts.href };
+}
+
+const SECTIONS = ['Data', 'Facts', 'Rules', 'Questions', 'Expectations'];
 
 // The section a title seems to mean, although it is not written as one.
 function resembles(title) {
   const word = title.toLowerCase().replace(/[\s:.]+$/, '');
   return SECTIONS.find((section) => {
-    const singular = section.toLowerCase().slice(0, -1);
+    const singular = section === 'Data' ? 'data' : section.toLowerCase().slice(0, -1);
+    if (section === 'Data') return word === singular;
     return word === singular || word === singular + 's' || (singular.length > 5 && word.length > 5 && distance(word, singular + 's') <= 2);
   });
 }
@@ -536,6 +554,7 @@ function read(text, file, program) {
     } else if (/^[-*+]\s+/.test(s)) {
       const item = s.slice(1).trim();
       if (section === 'Facts') fail(at, 'write facts as the rows of a table');
+      if (section === 'Data') program.relations.push(selection(item, at, labels));
       if (section === 'Rules') {
         if (!rule) fail(at, 'give the rule head in a ### heading');
         rule.conditions++;
@@ -572,13 +591,18 @@ function amountNames(inputs) {
   return names;
 }
 
-export function compileMd(inputs) {
-  const data = { amounts: amountNames(inputs), tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
+// The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
+// whose triples are facts of the relations under ## Data. With RDF profiles,
+// logic { program, text, triples, switches } is their compiled program, and
+// the page reads the triples it concludes.
+export function compileMd(inputs, rdf = [], logic = null) {
+  const data = { amounts: amountNames(inputs), relations: [], tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
-  const { tables, facts, rules, questions, checks } = data;
+  const { relations, tables, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
+  const published = logic ? [] : dataFacts(rdf, relations);
   const arities = new Map();
-  for (const { name, columns, args, at } of [...tables, ...rules.flatMap((rule) => rule.heads)]) {
+  for (const { name, columns, args, at } of [...relations, ...tables, ...rules.flatMap((rule) => rule.heads)]) {
     const count = columns ?? args.length;
     if (arities.has(name) && count !== arities.get(name)) fail(at, 'inconsistent arity for ' + name);
     arities.set(name, count);
@@ -600,13 +624,15 @@ export function compileMd(inputs) {
   };
   const { emit, clauses, sources, stateHelpers } = statements();
   const amounts = data.amounts.size > 0;
-  const decimals = amounts || rules.some((rule) => rule.tests.length) && (facts.some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+  // What a profile concludes can hold decimals that the data do not.
+  const decimals = amounts || rules.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
     rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
   const witnesses = new Map(), names = new Map();
   // The names a statement gives the variables of its clause, for its proofs.
   const named = (variables) => names.set(sources.length, new Map([...variables].map(([label, variable]) => [variable.name, label])));
   for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
+  for (const fact of published) emit('fact', new Struct('$md:' + fact.name, fact.args), [], null, fact.file);
   for (const rule of rules) {
     const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
     const { goals, known, calculation } = tests(rule, decimals);
@@ -671,27 +697,57 @@ export function compileMd(inputs) {
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
-  if (decimals) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
+  const page = sources.length, items = new Set();
+  if (decimals || logic) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
   if (amounts) stateHelpers('Logic Markdown unknown amounts', SUM_RULES);
+  if (logic) {
+    const { facts, rules } = valueRules(rdf);
+    for (const fact of facts) emit('fact', fact, [], null, null);
+    stateHelpers('Values of RDF terms', rules);
+    for (const { head, body, at } of dataRules(rdf, relations, logic.triples)) {
+      emit('forward', head, body, at.line, at.file);
+      items.add(sources.at(-1));
+    }
+    // The page asks the questions, not the profiles.
+    clauses.push(`// The RDF profiles ${logic.switches}.`, logic.text.replace(/^query\(.*\n/gm, ''));
+    for (const source of logic.program.sources) if (source.kind !== 'query') sources.push(Object.assign(source, { line: null, file: null }));
+  }
   // Only a program that mentions cases asks for their translation.
   if (open.size || amounts || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
-    for (const source of sources) source.cases = true;
+    for (const source of sources.slice(0, page)) source.cases = true;
   }
   const program = new Program(sources);
   program.locate = ({ id }, message) => {
     const { file, line } = program.sources[id - 1];
     return file + ': line ' + line + ': Logic Markdown: ' + message;
   };
-  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, labels: data.labels, files: inputs.map(([, file]) => String(file)) },
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
+}
+
+// The file of each fact that RDF data states, for explanations.
+function publishedIn(rdf, facts, logic) {
+  if (!logic) return new Map(facts.map(({ name, args, file }) => [write(new Struct('$md:' + name, args)), file]));
+  const files = new Map();
+  for (const { name, quads } of rdf) {
+    const file = String(name).replace(/^.*[\\/]/, '');
+    for (const quad of quads) {
+      for (const { name, arity } of logic.triples) {
+        const key = write(new Struct(name, quad.slice(0, arity)));
+        if (name !== 'ent_report' && !files.has(key)) files.set(key, file);
+      }
+    }
+  }
+  return files;
 }
 
 // Protect the table structure and literal text in rendered Markdown.
 export const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // Write text bare when the compiler reads it back as the same string, also
 // as an argument, where a comma would split it.
-export const literal = (arg) => isDate(arg) ? dateText(arg) : isNumber(arg) ? numberText(arg) : (plain(arg) === arg && !arg.includes(',')) ? arg : JSON.stringify(arg);
-export const linked = (href, label) => label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
+export const literal = (arg) => isDate(arg) ? dateText(arg) : isNumber(arg) ? numberText(arg) : (plain(arg) === arg && arg.trim() === arg && !arg.includes(',')) ? arg : JSON.stringify(arg);
+// An IRI of RDF data with another scheme, such as javascript:, is shown as no link.
+export const linked = (href, label) => /^(?!https?:\/\/|urn:|[^:]*#)/.test(href) ? '\\<' + escape(href) + '\\>' : label ? '[' + escape(label) + '](' + href + ')' : '<' + href + '>';
 
 // How one document shows its values. A thing introduced by some has no name,
 // so it is numbered in order of appearance, in emphasis that no value can have.
@@ -701,7 +757,7 @@ function presenter({ compiled: { labels, witnesses, files } }) {
     const thing = readTerm(key);
     if (thing.name === '$local') shared.set(thing.args[1], (shared.get(thing.args[1]) ?? 0) + 1);
   }
-  return (arg) => {
+  const show = (arg) => {
     if (!(arg instanceof Struct) || isDecimal(arg) || isDate(arg)) return escape(literal(arg));
     const key = write(arg);
     if (arg.name === 'iri') return linked(arg.args[0], labels.get(key));
@@ -710,13 +766,18 @@ function presenter({ compiled: { labels, witnesses, files } }) {
       const file = shared.get(arg.args[1]) > 1 ? encodeURI(files[Number(arg.args[0]) - 1]).replace(/[()#?|]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()) : '';
       return linked(file + '#' + arg.args[1], labels.get(key));
     }
+    // The RDF term of a triple that is itself a value.
+    if (arg.name === 'triple') return '\\<\\<( ' + arg.args.map(show).join(' ') + ' )\\>\\>';
+    // A profile can make a literal, and blank nodes of its own.
+    if (arg.name === 'literal') return show(rdfValue(arg));
     if (!numbers.has(key)) {
-      const name = witnesses.get(arg.args[0] + ' ' + arg.args[1]);
+      const name = witnesses.get(arg.args[0] + ' ' + arg.args[1]) ?? 'blank node';
       counts.set(name, (counts.get(name) ?? 0) + 1);
       numbers.set(key, '*' + escape(name) + ' ' + counts.get(name) + '*');
     }
     return numbers.get(key);
   };
+  return show;
 }
 // A question keeps its own wording, so its links stay links.
 export const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.', 'g'), (part) => {
@@ -806,6 +867,9 @@ function exactQuotient(numerator, denominator) {
   return null;
 }
 
+// A triple of the data or of an RDF profile.
+const isTriple = (goal) => goal instanceof Struct && ['rdf', 'ent_report', 'odrl_input'].includes(goal.name);
+
 // Markdown for a premise, with its data escaped and its links live. A goal
 // that Logic Markdown cannot write is shown by other.
 export function describe(goal, show, other = (goal) => escape(write(goal))) {
@@ -813,7 +877,7 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
   if (goal.name === 'md:is') return describe(call('is', ...goal.args), show, other);
   if (goal.name === 'md:compare') return describe(call(...goal.args), show, other);
   const inner = (arg) => describe(arg, show, other);
-  if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'decimal', '$date'].includes(goal.name)) return show(goal);
+  if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'bnode', 'triple', 'literal', 'decimal', '$date'].includes(goal.name)) return show(goal);
   if (goal.name === 'cases:clause') {
     // Of the literals of which one holds, the denied atoms read as conditions.
     const clause = properListItems(goal.args[1]), denied = clause.filter(({ name }) => name === 'never');
@@ -829,6 +893,7 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
   }
   if (goal.name === 'open_case') return 'open ' + inner(goal.args[0]);
   if (['not', 'never', 'certain'].includes(goal.name)) return goal.name + ' ' + inner(goal.args[0]);
+  if (isTriple(goal)) return goal.args.slice(0, 3).map(inner).join(' ') + (goal.args.length === 4 && goal.args[3] !== DEFAULT_GRAPH ? ' in ' + inner(goal.args[3]) : '');
   if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
   if (goal.name in precedence) {
@@ -856,6 +921,7 @@ export function explainMd(loaded, document) {
   const { program } = loaded, show = presenter(loaded);
   const lines = [answers(report, loaded, show).trimEnd(), '', '## Evidence', ''];
   const pending = claims.includes('false') ? [] : claims.flatMap((claim) => stepOf(claim).uses);
+  const { published, items, switches } = loaded.compiled;
   const shown = new Set();
   const given = (statements) => statements.map((term) => describe(term, show)).join('; ');
   // A single literal of a case that holds is explained as that literal.
@@ -863,10 +929,15 @@ export function explainMd(loaded, document) {
     const by = goal.name === 'cases:clause' && stepOf(goal)?.by;
     return by && program.byId.get(Number(by.args[0])).origin === 0 ? properListItems(goal.args[1])[0] : goal;
   };
-  if (claims.includes('false')) {
-    const statements = connectedStatements(stepOf('false').uses.find(({ name }) => name === 'cases:connected')).map(plainly);
+  const [contradiction] = claims.includes('false') ? stepOf('false').uses.filter(({ name }) => name === 'cases:connected') : [];
+  if (contradiction) {
+    const statements = connectedStatements(contradiction).map(plainly);
     lines.push('- No case is left, given ' + given(statements) + '.');
     pending.push(...statements);
+  } else if (claims.includes('false')) {
+    const triples = stepOf('false').uses.filter(isTriple);
+    lines.push('- ' + switches + ' finds a contradiction' + (triples.length ? ' in ' + given(triples) : '') + '.');
+    pending.push(...triples);
   }
   for (const goal of pending) {
     const key = write(goal);
@@ -885,15 +956,21 @@ export function explainMd(loaded, document) {
     const step = stepOf(goal);
     // A contradiction can stop the run before the proof records this step.
     if (!step && goal.name === 'cases:clause') continue;
-    if (!step?.uses.length) lines.push('- ' + label + ' is a given fact.');
+    if (isTriple(goal)) {
+      const triples = step?.uses.filter(isTriple) ?? [], source = published.get(key);
+      lines.push('- ' + label + (source ? ' is given in ' + escape(source) : triples.length ? ' follows from ' + given(triples) + ' with ' + switches : ' is a result of ' + switches) + '.');
+      if (!source) pending.push(...triples);
+      continue;
+    }
+    if (!step?.uses.length) lines.push('- ' + label + (published.has(key) ? ' is given in ' + escape(published.get(key).replace(/[\r\n]+/g, ' ')) + '.' : ' is a given fact.'));
     else {
       const id = Number(step.by.args[0]);
       const source = program.sources[(program.byId.get(id).origin || id) - 1];
       const uses = step.uses.filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
-      const reasons = uses.filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
+      const reasons = uses.filter((term) => !items.has(source) || isTriple(term)).filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
       const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
       lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);
-      for (const premise of uses) if (premise.name.startsWith('$md:') || ['never', 'certain'].includes(premise.name)) pending.push(premise);
+      for (const premise of uses) if (premise.name.startsWith('$md:') || isTriple(premise) || ['never', 'certain'].includes(premise.name)) pending.push(premise);
     }
   }
   if (!claims.length) lines.push('No question has a matching fact.');

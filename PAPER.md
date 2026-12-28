@@ -294,7 +294,11 @@ with helping shape Markdown’s syntax through his ideas, feedback and testing.
 A link in a table names the thing at its address, as RDF does, so pages by
 different authors can speak about the same thing. A link to `#name` is a
 blank node of one page. Rules can calculate, and existential rules say that
-something exists without knowing what it is.
+something exists without knowing what it is. A page can also name the
+properties and classes of published RDF data, and reason over those facts
+beside its own tables, for a whole graph or for each message of a stream.
+With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and
+reports too.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),

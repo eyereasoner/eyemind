@@ -1,0 +1,24 @@
+# Four invented books, a small thesaurus of their topics and the shape of a
+# complete record. One record names no author.
+
+@prefix : <https://example.org/books#> .
+@prefix t: <https://example.org/topics#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Science is two steps above whales.
+t:biology skos:broader t:science .
+t:whales skos:broader t:biology .
+t:astronomy skos:broader t:science .
+t:glaciers skos:broader t:science .
+t:baking skos:broader t:cooking .
+
+:whale a :Book ; dct:title "Moby Whale" ; dct:creator "A. Shore" ; dct:subject t:whales .
+:stars a :Book ; dct:title "Counting Stars" ; dct:creator "B. Night" ; dct:subject t:astronomy .
+:ice a :Book ; dct:title "Rivers of Ice" ; dct:subject t:glaciers .
+:bread a :Book ; dct:title "Bread for Beginners" ; dct:creator "C. Oven" ; dct:subject t:baking .
+
+:BookShape a sh:NodeShape ;
+    sh:targetClass :Book ;
+    sh:property [ sh:path dct:creator ; sh:minCount 1 ; sh:message "Name an author." ] .

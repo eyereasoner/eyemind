@@ -194,7 +194,7 @@
         <a class="home" href="../" aria-label="eyemind home"><img class="logo" src="../assets/eye.png" alt="" width="64" height="64"></a>
         <div class="header-copy">
           <h1>The eyemind Playground</h1>
-          <p>Write <a href="../LS-SPEC" target="_blank" rel="noopener">Logic Script (LS)</a> as JSON-LD, or write in a language that compiles to it: <a href="../N3-SPEC" target="_blank" rel="noopener">Notation3</a>, <a href="https://www.w3.org/TR/sparql12-query/" target="_blank" rel="noopener">SPARQL queries</a> and updates, <a href="https://www.w3.org/TR/sparql12-rl/" target="_blank" rel="noopener">SPARQL RL</a>, <a href="../LE-SPEC" target="_blank" rel="noopener">Logical English</a> in <a href="../LE-SPEC#18-languages" target="_blank" rel="noopener">ten languages</a> or <a href="../PL-SPEC" target="_blank" rel="noopener">Prolog</a> over <a href="https://www.w3.org/TR/rdf12-concepts/" target="_blank" rel="noopener">RDF</a> data. You can also write <a href="../DL-SPEC" target="_blank" rel="noopener">Datalog</a> or <a href="../MD-SPEC" target="_blank" rel="noopener">Logic Markdown</a> with its own facts or try <a href="../examples/" target="_blank" rel="noopener">an example</a>. eyemind draws conclusions from facts, rules and queries with <a href="../BOOK#12-forward-and-backward" target="_blank" rel="noopener">forward and backward reasoning</a>, adds <a href="https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs" target="_blank" rel="noopener">OWL 2 RL</a>, <a href="https://www.w3.org/TR/skos-reference/" target="_blank" rel="noopener">SKOS</a>, <a href="https://www.w3.org/TR/shacl12-core/" target="_blank" rel="noopener">SHACL</a>, <a href="https://qudt.org/" target="_blank" rel="noopener">QUDT</a> and <a href="https://www.w3.org/TR/odrl-model/" target="_blank" rel="noopener">ODRL</a> on request, and backs every conclusion with <a href="../BOOK#3-proofs-you-can-check" target="_blank" rel="noopener">a proof that a separate checker verifies</a> against your program, all in your browser.</p>
+          <p>Write <a href="../LS-SPEC" target="_blank" rel="noopener">Logic Script (LS)</a> as JSON-LD, or write in a language that compiles to it: <a href="../N3-SPEC" target="_blank" rel="noopener">Notation3</a>, <a href="https://www.w3.org/TR/sparql12-query/" target="_blank" rel="noopener">SPARQL queries</a> and updates, <a href="https://www.w3.org/TR/sparql12-rl/" target="_blank" rel="noopener">SPARQL RL</a>, <a href="../LE-SPEC" target="_blank" rel="noopener">Logical English</a> in <a href="../LE-SPEC#18-languages" target="_blank" rel="noopener">ten languages</a> or <a href="../PL-SPEC" target="_blank" rel="noopener">Prolog</a> over <a href="https://www.w3.org/TR/rdf12-concepts/" target="_blank" rel="noopener">RDF</a> data. You can also write <a href="../DL-SPEC" target="_blank" rel="noopener">Datalog</a> with its own facts, write <a href="../MD-SPEC" target="_blank" rel="noopener">Logic Markdown</a> with tables and RDF data, or try <a href="../examples/" target="_blank" rel="noopener">an example</a>. eyemind draws conclusions from facts, rules and queries with <a href="../BOOK#12-forward-and-backward" target="_blank" rel="noopener">forward and backward reasoning</a>, adds <a href="https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs" target="_blank" rel="noopener">OWL 2 RL</a>, <a href="https://www.w3.org/TR/skos-reference/" target="_blank" rel="noopener">SKOS</a>, <a href="https://www.w3.org/TR/shacl12-core/" target="_blank" rel="noopener">SHACL</a>, <a href="https://qudt.org/" target="_blank" rel="noopener">QUDT</a> and <a href="https://www.w3.org/TR/odrl-model/" target="_blank" rel="noopener">ODRL</a> on request, and backs every conclusion with <a href="../BOOK#3-proofs-you-can-check" target="_blank" rel="noopener">a proof that a separate checker verifies</a> against your program, all in your browser.</p>
           <p class="hint">Version <strong id="version">…</strong></p>
         </div>
       </header>
@@ -635,7 +635,7 @@
       function writesMarkdownProof() {
         const mode = byId('mode').value;
         return ['--proof', '--prove-and-check', '--check-proof'].includes(mode) && isMarkdown(source.name) &&
-          !(source.companions ?? []).length && !byId('goal').value.trim() && !(byId('json').checked && mode !== '--proof');
+          !byId('goal').value.trim() && !(byId('json').checked && mode !== '--proof');
       }
 
       function argumentsForRun() {
@@ -972,7 +972,7 @@
         setBusy(true);
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
-        const defaultOutput = mode === '' && !byId('goal').value.trim();
+        const defaultOutput = (mode === '' || (mode === '--stream-messages' && isMarkdown(name))) && !byId('goal').value.trim();
         const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
         const markdown = isMarkdown(name) && (defaultOutput || mode === '--explain' || writesMarkdownProof());
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);

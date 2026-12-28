@@ -190,3 +190,12 @@ export function errorOf(fn) {
 export function throwsMatching(fn, pattern) {
   assert.match(errorOf(fn), pattern);
 }
+
+// The inputs of a Logic Markdown conformance case, and the RDF profiles its arguments name.
+export function caseInputs({ args, files }) {
+  const words = args.split(' '), flags = words.filter((word) => word.startsWith('--'));
+  return {
+    inputs: words.filter((word) => !flags.includes(word)).map((path) => [files[path], path]),
+    options: Object.fromEntries(flags.map((flag) => [flag.slice(2), true])),
+  };
+}

@@ -247,7 +247,10 @@ function runMessageStream(parsed, argv, shapes, io) {
   const stdout = (text) => io.stdout(text);
   const stderr = (text) => io.stderr(text);
   const { files, options, proofFile, stats, unused, proveAndCheck, format, printProgram, base, odrl, tabling, rdfLogic, filePositions } = parsed;
-  const profiles = RDF_PROFILES.filter((p) => rdfLogic[p]);
+  // A page or query reads the working graph of a message in a run of its own.
+  const reads = files.some((name) => ['md', 'sparql'].includes(inputKind(name)));
+  if (reads && Object.values(shapes).some(Boolean)) throw new UsageError('--shacl-in and --shacl-out describe the RDF output of a profile; a Logic Markdown page or SPARQL query selects what it reads itself');
+  const profiles = reads ? [] : RDF_PROFILES.filter((p) => rdfLogic[p]);
   if (odrl && profiles.length) throw new UsageError(`--odrl with ${profiles.map((p) => '--' + p).join(' ')} cannot be combined with --stream-messages`);
   if (proofFile !== null || options.proof || proveAndCheck || unused || (printProgram && !profiles.length)) {
     throw new UsageError('--stream-messages cannot be combined with --proof, --check-proof, --prove-and-check or --unused, ' +
@@ -560,6 +563,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (io.messageIndex !== undefined && outputFormat === 'le' && !options.proof) {
       stdout(`${io.messageIndex > 1 ? '\n' : ''}% ${loaded.compiled?.dutch ? 'bericht' : 'message'} ${io.messageIndex}\n`);
     }
+    if (io.messageIndex !== undefined && outputFormat === 'md') stdout(`${io.messageIndex > 1 ? '\n' : ''}# Message ${io.messageIndex}\n\n`);
     stdout(written ?? result.stdout);
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
     return result.haltCode || 0;

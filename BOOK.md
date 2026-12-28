@@ -69,8 +69,9 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
     - [7.3 Dates and sums](#73-dates-and-sums)
     - [7.4 Names on this page and on others](#74-names-on-this-page-and-on-others)
     - [7.5 Saying less than everything](#75-saying-less-than-everything)
-    - [7.6 Pages to try](#76-pages-to-try)
-    - [7.7 Historical background](#77-historical-background)
+    - [7.6 Published facts and messages](#76-published-facts-and-messages)
+    - [7.7 Pages to try](#77-pages-to-try)
+    - [7.8 Historical background](#78-historical-background)
 - [Part III — Puzzles and models](#part-iii--puzzles-and-models)
   - [8. Crossings, plans and routes](#8-crossings-plans-and-routes)
     - [8.1 Give each step a price](#81-give-each-step-a-price)
@@ -2119,7 +2120,53 @@ one of the two holds, and `### never rusty(?car)` that something is false. The
 questions `certain beautiful(?car)` and `open green(?car)` then ask about every
 case together. [Section 9.1](#91-either-way) shows how.
 
-### 7.6 Pages to try
+### 7.6 Published facts and messages
+
+Not every fact has to be typed into a table. A library may already publish
+its loans as RDF, and then the page only has to say what to call them:
+
+```markdown
+## Data
+
+- due(?loan, ?date) is [due on](https://example.org/library#dueOn)
+- loan(?loan) is a [Loan](https://example.org/library#Loan)
+```
+
+The first item reads every triple of that property as a row of `due`, and the
+second lists the members of a class. Give the data next to the page:
+
+```sh
+eyemind library-loans-md.md data/library-loans-md.ttl
+```
+
+From there on a published fact is like any other. In
+[Reminders for overdue loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-md)
+the loans come from the library and the fee from a table on the page. Numbers, dates and
+links keep their meaning, and other values become text. `--explain` says which file each
+published fact comes from.
+
+Data can also arrive as RDF Messages. With `--stream-messages` the page answers each message
+separately, under a heading with its number, as in
+[Who may open the door](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-md).
+Without it the page reads the whole log, and can prove what it says. A relation then takes one
+more place, which holds the message, so that the sensor of one message is never paired with the temperature of
+another. [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-md)
+works that way. [Chapter 13](#13-messages-that-keep-coming) explains the two readings of a log.
+
+Published data often promises more than it says. A thesaurus that puts whales under biology,
+and biology under science, never states that whales belong to science. Add a profile of
+[Chapter 12](#12-vocabularies-that-promise-more), and the page reads what follows as well:
+
+```sh
+eyemind --skos --shacl reading-list-md.md data/reading-list-md.ttl
+```
+
+[Science books for the reading list](https://eyereasoner.github.io/eyemind/examples/deck/reading-list-md)
+finds the book on whales that way. It also reads the SHACL report as one more
+relation, so a book with an incomplete record has to wait. All five profiles work, alone or together,
+and the proof covers their rules along with those of the page.
+
+### 7.7 Pages to try
 
 [Can I get there before the doors close?](https://eyereasoner.github.io/eyemind/examples/deck/pickup-md)
 follows a parent from work to after-school care. The train reaches the
@@ -2139,11 +2186,11 @@ source view so you can choose when to render them.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
 defines the exact headings, values, blank nodes, calculations, existential rules, alternatives, recursion and negation.
-Give this mode only `.md` files. It has no RDF input or message streaming.
+Give this mode `.md` files and RDF data, with any of the RDF profiles, such as `--owl2rl`.
 Use the Questions section to ask a different question. The command rejects
 `--goal` here because it would bypass the expectations.
 
-### 7.7 Historical background
+### 7.8 Historical background
 
 In 1984 Donald Knuth asked programmers to change their attitude. "Instead of
 imagining that our main task is to instruct a computer what to do, let us
@@ -3293,7 +3340,7 @@ An *output contract* says which new triples you want, either as a Logic
 Script file of `query(rdf(S, P, O))` statements or as SHACL output shapes
 given with `--shacl-out`; the output then contains only those triples. The
 profiles combine with each other. A SPARQL query can ask the graph they
-entail, and a batch ODRL evaluation can use it. The RDF profiles can also
+entail, a Logic Markdown page can reason over it, and a batch ODRL evaluation can use it. The RDF profiles can also
 process streams of RDF Messages.
 [RDF profiles in detail](#19-rdf-profiles-in-detail)
 
@@ -3366,7 +3413,8 @@ eyemind --stream-messages alerts.n3 readings.nt                     # one answer
 tail -f readings.nt | eyemind --stream-messages alerts.n3 -         # from standard input
 ```
 
-[Message alerts](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3)
+[Message alerts](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
+[The same alerts on a page](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-md)
 
 ![Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.](assets/book/rdf-messages/03-contract.svg)
 
@@ -3872,7 +3920,7 @@ one that says two resources are `owl:sameAs`, those that need units the
 background lacks, and those checked by shapes that name rules with
 `sh:entailment` or read the clock. The answers are the
 same; `--stats` shows `specialized` for each message. eyemind trusts the
-input shapes supplied with `--shacl-in`. Logical English and ODRL read each
+input shapes supplied with `--shacl-in`. Logical English, Logic Markdown and ODRL read each
 message together with the other inputs.
 
 ### 15.8 General
@@ -4088,13 +4136,15 @@ document to the matching writer.
 | Language | Compile | Write answers |
 | --- | --- | --- |
 | Logical English | `compileLe([[text, filename], ...], io)` | `writeLe(result, loaded)` |
-| Logic Markdown | `compileMd([[text, filename], ...])` | `writeMd(result, loaded)` |
+| Logic Markdown | `compileMd([[text, filename], ...], data)` | `writeMd(result, loaded)` |
 | Datalog | `compileDl([[text, filename], ...])` | `writeDl(result, loaded)` |
 | Prolog | `compilePl([[text, filename], ...])` | `writePl(result, loaded)` |
 
 For Logical English, `explainLe(loaded, proof)` checks the proof and
 explains the answers in the document's language. For Logic Markdown,
 `explainMd(loaded, proof)` returns Markdown with the answers and their evidence.
+Its optional `data` lists RDF inputs as `{ name, quads }`, with quads as `parseRdf` returns them.
+`loadInputs` reads the files of a page and its data in one call.
 
 ### 16.5 Updating a dataset
 

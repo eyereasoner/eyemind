@@ -671,6 +671,50 @@ export const tests = [
     await p.select('mode', '');
   }],
 
+  ['Logic Markdown pages read RDF data and RDF Messages, and show their answers and proofs as pages', async (page, base) => {
+    const p = driver(page), shown = () => page.evaluate("document.getElementById('output-preview').hidden");
+    for (const width of [1280, 390]) {
+      const entry = manifest.find((example) => example.name === 'message-alerts-md');
+      await p.open(`${base}#example=message-alerts-md`, width, width === 390);
+      await p.run();
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+      await p.select('mode', '--proof');
+      assert.match(await page.evaluate("document.getElementById('command').textContent"), /--proof --to md /);
+      await p.run();
+      const proof = await p.output();
+      assert.equal(proof, readFileSync(artifactPath('proof', entry), 'utf8'));
+      assert.equal(await shown(), false);
+      await p.select('mode', '--check-proof');
+      await p.type('proof-input', proof);
+      await p.run();
+      assert.equal(await p.output(), readFileSync(artifactPath('check', entry), 'utf8'));
+      await p.select('mode', '');
+      await p.open(`${base}#example=badge-requests-md`, width, width === 390);
+      assert.equal(await page.evaluate("document.getElementById('mode').value"), '--stream-messages');
+      await p.run();
+      assert.match(await p.status(), /^Done · exit 0/, await p.messages());
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry).replace('message-alerts', 'badge-requests'), 'utf8'));
+      assert.equal(await shown(), false);
+      assert.deepEqual(await page.evaluate("[...document.querySelectorAll('#output-preview h1')].map((node) => node.textContent)"), ['Message 1', 'Message 2', 'Message 3']);
+    }
+    await p.select('mode', '');
+  }],
+
+  ['a Logic Markdown page runs with the RDF profiles its example sets', async (page, base) => {
+    const p = driver(page), entry = manifest.find((example) => example.name === 'reading-list-md');
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=reading-list-md`, width, width === 390);
+      assert.deepEqual(await page.evaluate("['skos', 'shacl', 'owl2rl'].map((id) => document.getElementById(id).checked)"), [true, true, false]);
+      await p.run();
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+      assert.equal(await page.evaluate("document.getElementById('output-preview').hidden"), false);
+      await p.select('mode', '--explain');
+      await p.run();
+      assert.match(await p.output(), /is given in reading-list-md\.ttl/);
+      await p.select('mode', '');
+    }
+  }],
+
   ['Logic Script examples run with their referenced documents', async (page, base) => {
     const p = driver(page);
     for (const name of ['audited-grants', 'delfour']) {

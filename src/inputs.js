@@ -21,7 +21,8 @@
 //   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English in its declared language, compiled to LS
 //   .dl                      Datalog, compiled to LS
-//   .md                      Logic Markdown, compiled to LS
+//   .md                      Logic Markdown, compiled to LS, with RDF data for
+//                            the relations of its Data section
 //   .pl                      Prolog, compiled to LS
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
@@ -259,11 +260,29 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return { quads, prefixes };
   };
   if (kinds.includes('md')) {
-    if (kinds.some((kind) => kind !== 'md') || odrl || profiles.length || messages || shaclIn || shaclOut) {
-      throw new EyemindError('Logic Markdown takes only .md files, without RDF profiles or message streaming');
+    if (kinds.some((kind) => kind !== 'md' && kind !== 'rdf') || shaclIn || shaclOut) {
+      throw new EyemindError('a Logic Markdown run takes .md files, and RDF data for the relations under ## Data, without other input formats, --shacl-in or --shacl-out');
     }
     if (goals.length) throw new EyemindError('Logic Markdown uses ## Questions and ## Expectations, which --goal would replace');
-    return optional.md.compileMd(inputs);
+    const data = inputs.flatMap(([text, name], k) => {
+      if (kinds[k] !== 'rdf') return [];
+      const { quads, messages: log } = dataset(text, name, k);
+      return [{ name, quads, log: log !== undefined && !messageInputs?.has(name) }];
+    });
+    const pages = inputs.filter((_, k) => kinds[k] === 'md');
+    if (!odrl && !profiles.length) return optional.md.compileMd(pages, data);
+    // The page reads the working graph of the profiles and their reports.
+    const names = [...(odrl ? ['--odrl'] : []), ...profiles.map((p) => '--' + p)].join(' ');
+    if (!data.length) throw new EyemindError(`${names} reasons over RDF data; give an RDF input beside the Logic Markdown page`);
+    if (odrl && data.some(({ log }) => log)) throw new EyemindError('--odrl reads an RDF Message Log one message at a time, with --stream-messages');
+    const graph = { quads: data.flatMap(({ quads }) => quads), prefixes: {} }, source = data.map(({ name }) => name).join(', ');
+    if (odrl) optional.odrl.checkOdrlInput(graph.quads);
+    warnOwl(graph.quads);
+    const logic = profiles.length ? optional.rdfLogic.compileRdfLogic(graph, { profiles, source, context: srlContext, odrl, stream: !odrl })
+      : optional.odrl.compileOdrl(graph, { source });
+    const triples = profiles.length ? [{ name: 'rdf', arity: 4 }, { name: 'ent_report', arity: 4 }] : [{ name: 'odrl_input', arity: 3 }];
+    if (odrl) triples.push({ name: 'rdf', arity: 3 });
+    return optional.md.compileMd(pages, data, { program: logic.program, text: logic.text, triples, switches: names });
   }
   if (kinds.includes('dl')) {
     if (kinds.some((kind) => kind !== 'dl') || odrl || profiles.length || messages || shaclIn || shaclOut) {

@@ -28,9 +28,12 @@ export function* markdownLines(text) {
 // Quoted strings, links and web addresses in angle brackets are one value,
 // whatever separators or operators they contain. A link needs a plain label.
 const quoted = '"(?:[^"\\\\]|\\\\.)*"';
-const address = 'https?://[^\\s()<>"|\\\\`]+';
+// An address is a web address or a URN. Schemes such as javascript: would make
+// a link that runs something. In angle brackets an address can have
+// parentheses, which would end the address of a link.
+const scheme = '(?:https?://|urn:)', address = scheme + '[^\\s()<>"|\\\\`]+';
 const local = '#[^\\s()<>"|\\\\`#]+';
-const link = '\\[[^\\[\\]"|*<>\\\\`]+\\]\\((?:' + address + '|' + local + ')\\)|<' + address + '>';
+const link = '\\[[^\\[\\]"|*<>\\\\`]+\\]\\((?:' + address + '|' + local + ')\\)|<' + scheme + '[^\\s<>"|\\\\`]+>';
 export const VALUES = quoted + '|' + link;
 
 // The label and address of a link, or null for other text.

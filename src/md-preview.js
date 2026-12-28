@@ -39,7 +39,7 @@ function literal(node, text) {
 // In answers every punctuation mark of the data is escaped, so an unescaped
 // link or emphasis is one that writeMd wrote.
 function answer(node, text) {
-  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\(((?:https?:\/\/|[^\s()#]*#)[^\s()]+)\)|<(https?:\/\/[^\s<>]+)>|\*((?:[^\\*]|\\.)+)\*/g;
+  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\(((?:https?:\/\/|urn:|[^\s()#]*#)[^\s()]+)\)|<((?:https?:\/\/|urn:)[^\s<>]+)>|\*((?:[^\\*]|\\.)+)\*/g;
   let index = 0;
   for (const match of text.matchAll(spans)) {
     node.append(text.slice(index, match.index));
@@ -138,7 +138,7 @@ export function renderMarkdown(panel, text, output) {
       table = null;
       if (/^[-*+]\s+/.test(s)) {
         if (block?.localName !== 'ul') block = element(root, 'ul');
-        listItem(block, s.slice(1).trim(), output || ['Questions', 'Rules', 'Expectations'].includes(section) ? show : prose);
+        listItem(block, s.slice(1).trim(), output || ['Data', 'Questions', 'Rules', 'Expectations'].includes(section) ? show : prose);
       } else {
         if (block?.localName !== 'p') block = element(root, 'p');
         else block.append(' ');

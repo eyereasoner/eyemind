@@ -611,7 +611,7 @@ for (const entry of MANIFEST) {
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
             : args.includes('--stream-messages') ? savedTurtle(entry) : readFileSync(artifactPath('output', entry), 'utf8');
           if (explicitFormat === 'jelly') assert.equal(result.stdout, saved);
-          else if (args.includes('--stream-messages') && !/\.le$/.test(artifactPath('output', entry))) {
+          else if (args.includes('--stream-messages') && !/\.(?:le|md)$/.test(artifactPath('output', entry))) {
             const triples = (text) => parseN3(text).triples.map((t) => tripleToEyemind(t).map((term) => write(term)));
             assert.deepEqual(triples(result.stdout), triples(saved));
           } else if (explicitFormat === 'turtle' && args.some((arg) => compiled.has(arg))) {

@@ -1,8 +1,12 @@
-import { readFileSync } from 'node:fs';
-import { checkProof, compileMd, explainMd, loadText, run, writeMd } from '../src/index.js';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { rdfValue, valueRules } from '../src/md-data.js';
+import { mdDecimalRules } from '../src/md-decimal.js';
 import { loadCases } from '../md-conformance/run.js';
-import { assert, cli } from './helpers.js';
+import { assert, caseInputs, cli } from './helpers.js';
 
 const file = 'examples/discount-md.md';
 const discount = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -11,7 +15,8 @@ const compile = (source) => compileMd([[source, 'fare.md']]);
 export const tests = {
   'every successful Logic Markdown case has a standalone LS translation and a checked explanation'() {
     for (const item of loadCases().filter((item) => item.exit === 0)) {
-      const loaded = compileMd(item.args.split(' ').map((path) => [item.files[path], path]));
+      if (item.args.startsWith('--stream-messages')) continue;
+      const { inputs, options } = caseInputs(item), loaded = loadInputs(inputs, null, options);
       const result = run(loaded.program, { proof: true });
       assert.equal(writeMd(result, loaded), item.stdout, item.name);
       assert.ok(explainMd(loaded, result.proof).startsWith(item.stdout), item.name);
@@ -277,10 +282,108 @@ export const tests = {
     assert.equal(cli(['--to', 'md', file]).stdout, cli([file]).stdout);
     assert.match(cli(['--to', 'md', 'examples/socrates-dl.dl']).stderr, /Logic Markdown run/);
     assert.match(cli(['--goal', "'true'", file]).stderr, /would replace/);
-    assert.throws(() => loadInputs([[discount, file], ['', 'other.ttl']]), /only .md files/);
-    assert.throws(() => loadInputs([[discount, file]], null, { shacl: true }), /only .md files/);
+    assert.throws(() => loadInputs([[discount, file], ['', 'other.ttl']]), /^EyemindError: other\.ttl: .*## Data section/);
+    assert.throws(() => loadInputs([[discount, file], ['', 'other.n3']]), /takes \.md files, and RDF data/);
+    assert.throws(() => loadInputs([[discount, file]], null, { shacl: true }), /--shacl reasons over RDF data; give an RDF input/);
+    assert.throws(() => loadInputs([[discount, file]], null, { shacl: true, shaclOut: [['', 'out.ttl']] }), /without other input formats, --shacl-in or --shacl-out/);
     const json = cli(['--program', '--to', 'ls-jsonld', file]);
     const translated = loadInputs([[json.stdout, 'translated.jsonld']]);
     assert.deepEqual(run(translated.program).answers, run(compile(discount).program).answers);
+  },
+
+  'published loans join the tables of a page, whose explanation names the data and whose proof is about these data'() {
+    const page = 'examples/library-loans-md.md', data = 'examples/data/library-loans-md.ttl';
+    const [text, turtle] = [page, data].map((path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
+    const explained = cli(['--explain', page, data]).stdout;
+    assert.match(explained, /price\(<https:\/\/example\.org\/library#emma>, 12\.95\) is given in library-loans-md\.ttl\./);
+    assert.match(explained, /fee\(2\.5\) is a given fact\./);
+    const proof = cli(['--proof', '--to', 'md', page, data]);
+    assert.equal(cli(['--check-proof', '-', page, data], proof.stdout).code, 0);
+    assert.equal(cli(['--check-proof', '-', page, data], proof.stdout.replaceAll('12.95', '11.95')).code, 2);
+    const prove = (source) => loadInputs([[text, page], [source, data]]);
+    const loaded = prove(turtle), ls = run(loaded.program, { proof: true }).proof;
+    assert.ok(checkProof(loaded.program, ls).valid);
+    // Another price, or a return of the overdue loan, makes it another program.
+    assert.ok(!checkProof(prove(turtle.replace('12.95', '13.95')).program, ls).valid);
+    assert.ok(!checkProof(prove(turtle + 'lib:loan1 lib:returnedOn "2026-11-27"^^xsd:date .').program, ls).valid);
+  },
+
+  'a Logic Markdown page says how to read a replayed log it has no place for'() {
+    const args = ['examples/badge-requests-md.md', 'examples/data/badge-requests-md.jelly'];
+    assert.match(cli(args).stderr, /badge-requests-md\.jelly: no relation under ## Data can read this replayed RDF Message Log; .*--stream-messages/);
+    assert.match(cli(['--stream-messages', '--proof', ...args]).stderr, /replay the whole log/);
+  },
+
+  'a page reads what the RDF profiles entail and report, in a proof that covers their rules'() {
+    const root = (path) => readFileSync(new URL('../examples/' + path, import.meta.url), 'utf8');
+    const items = (...lines) => '## Data\n' + lines.map((line) => '- ' + line + '\n').join('') + '## Questions\n' + lines.map((line) => '- ' + line.split(' is ')[0] + '\n').join('');
+    const cases = [
+      [{ owl2rl: true }, 'people-owl2rl.ttl', items('person(?x) is a <https://example.org/people#Person>', 'knows(?a, ?b) is <https://example.org/people#knows>'), /person[^]*#Alice>[^]*#Bob>[^]*knows[^]*#Alice> \| <[^>]*#Bob>/],
+      [{ skos: true }, 'thesaurus-skos.ttl', items('under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /#cycling> \| <[^>]*#travel>/],
+      [{ qudt: true }, 'quantities-qudt.ttl', items('value(?q, ?n) is <http://qudt.org/schema/qudt/numericValue>'), /blank node \d+\* \| 10\.0e0/],
+      [{ shacl: true }, 'people-shacl.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'about(?r, ?who) is <http://www.w3.org/ns/shacl#focusNode>'), /\| false \|[^]*#Bob>/],
+      [{ odrl: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey> \| <[^>]*#Undetermined>/],
+      [{ owl2rl: true, skos: true, shacl: true }, 'thesaurus-skos.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /\| true \|[^]*#cycling> \| <[^>]*#travel>/],
+      [{ odrl: true, skos: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey> \| <[^>]*#Undetermined>/],
+    ];
+    for (const [options, data, page, expected] of cases) {
+      const load = (source) => loadInputs([[page, 'page.md'], [source, data]], null, options);
+      const loaded = load(root(data)), result = run(loaded.program, { proof: true, maxInferences: 100_000_000 });
+      const name = JSON.stringify(options);
+      assert.match(writeMd(result, loaded), expected, name);
+      assert.ok(checkProof(loaded.program, result.proof).valid, name);
+      assert.ok(checkProof(loaded.program, mdToProof(loaded, proofToMd(loaded, result.proof))).valid, name);
+      const explained = explainMd(loaded, result.proof);
+      assert.match(explained, new RegExp('is given in ' + data.replace('.', '\\.') + '|is a result of --'), name);
+      assert.doesNotMatch(explained, /ent_|md:|literal\(/, name);
+      // The proof is about these data and these profiles.
+      assert.ok(!checkProof(loadInputs([[page, 'page.md'], [root(data), data]]).program, result.proof).valid, name);
+    }
+  },
+
+  'a value that a profile makes agrees with the value of the same term in the data'() {
+    const XSD = 'http://www.w3.org/2001/XMLSchema#';
+    const literals = [['1', 'integer'], ['01', 'integer'], ['+5', 'int'], [' 7 ', 'long'], ['1.5', 'integer'], ['abc', 'integer'], ['1.50', 'decimal'], ['2.0', 'decimal'], ['-0.0', 'decimal'],
+      ['.5', 'decimal'], ['x', 'decimal'], ['1e3', 'double'], ['1E-7', 'float'], ['-0', 'double'], ['INF', 'double'], ['NaN', 'double'], ['1e999', 'double'], ['0x10', 'double'], ['', 'double'],
+      ['true', 'boolean'], [' 1 ', 'boolean'], ['0', 'boolean'], ['yes', 'boolean'], ['2026-01-31', 'date'], ['2026-04-31', 'date'], ['2024-02-29', 'date'], ['1900-02-29', 'date'], ['2000-02-29', 'date'],
+      ['2026-08-31', 'date'], ['2026-13-01', 'date'], ['0000-01-01', 'date'], ['2026-01-02Z', 'date'], ['text', 'string']]
+      .map(([text, type]) => `literal(${write(text)}, datatype('${XSD}${type}'))`).concat("literal('chat', lang('fr'))");
+    const text = [mdDecimalRules(), valueRules([]).rules, ...literals.map((literal) => `implies(struct('md:value', ${literal}, V), value(${literal}, V))`), 'query(value(L, V))'].join('\n');
+    const answers = new Set(run(loadText(text)).answers);
+    assert.deepEqual([...answers].sort(), literals.map((literal) => `value(${literal}, ${write(rdfValue(readTerm(literal)))})`).sort());
+  },
+
+  'a contradiction of OWL 2 RL leaves the questions of a page unanswered'() {
+    const directory = mkdtempSync(join(tmpdir(), 'eyemind-md-'));
+    try {
+      const page = join(directory, 'p.md'), data = join(directory, 'd.ttl');
+      writeFileSync(page, '## Data\n- person(?x) is a <https://e.org/Person>\n## Questions\n- person(?x)\n');
+      writeFileSync(data, '@prefix : <https://e.org/> . @prefix owl: <http://www.w3.org/2002/07/owl#> .\n:Person owl:disjointWith :Robot . :r a :Person, :Robot .\n');
+      const result = cli(['--owl2rl', page, data]);
+      assert.equal(result.code, 65);
+      assert.match(result.stdout, /contradict each other/);
+      assert.match(cli(['--explain', '--owl2rl', page, data]).stdout, /--owl2rl finds a contradiction in .*disjointWith/);
+      assert.equal(cli([page, data]).code, 0);
+    } finally {
+      rmSync(directory, { recursive: true });
+    }
+  },
+
+  'streamed messages reach a page or a query through the RDF profiles'() {
+    const directory = mkdtempSync(join(tmpdir(), 'eyemind-md-'));
+    try {
+      const at = (name, text) => (writeFileSync(join(directory, name), text), join(directory, name));
+      const background = at('b.ttl', '<https://e.org/Whale> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://e.org/Animal> .');
+      const log = at('log.trig', 'VERSION "1.2-messages"\n<https://e.org/moby> a <https://e.org/Whale> .\nMESSAGE\n<https://e.org/ned> a <https://e.org/Sailor> .\n');
+      const page = at('p.md', '## Data\n- animal(?x) is a <https://e.org/Animal>\n## Questions\n- animal(?x)\n');
+      const query = at('q.rq', 'ASK { ?x a <https://e.org/Animal> }');
+      const answer = cli(['--stream-messages', '--owl2rl', page, background, log]).stdout.split('# Message 2');
+      assert.match(answer[0], /moby/);
+      assert.doesNotMatch(answer[1], /moby|ned/);
+      assert.deepEqual(cli(['--stream-messages', '--owl2rl', query, background, log]).stdout.match(/"boolean": \w+/g), ['"boolean": true', '"boolean": false']);
+      assert.match(cli(['--stream-messages', '--owl2rl', '--shacl-in', background, page, log]).stderr, /selects what it reads itself/);
+    } finally {
+      rmSync(directory, { recursive: true });
+    }
   },
 };

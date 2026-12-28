@@ -1,0 +1,112 @@
+# Who may open the door
+
+*A page answers each badge request of a Jelly stream under its own heading, with the department requirements as background.*
+
+[badge-requests-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/badge-requests-md.md) · [data/badge-requests-md.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/badge-requests-md.ttl) · [data/badge-requests-md.jelly](https://github.com/eyereasoner/eyemind/blob/main/examples/data/badge-requests-md.jelly) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/badge-requests-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=badge-requests-md)
+
+## The question
+
+Badge readers send each request to open a department's door as an RDF
+Message, in a [Jelly](https://w3id.org/jelly/) stream. Which requests are
+granted, and which refused?
+
+## Historical background
+
+On 14 August 1973 Charles A. Walton received a United States patent for an
+electronic identification system in which a detector recognizes an object
+that comes near it, without touching. The patent names locks and keys among
+its uses. A badge reader only says who is there. Whether the door opens is a
+matter of policy, and here that policy is a page that the people it concerns can read.
+[US patent 3,752,960](https://patents.google.com/patent/US3752960A/en)
+
+## What we tell eyemind
+
+The Turtle file is the background, with the clearance each department
+requires:
+
+```turtle
+ex:hr ex:requiredClearance 2 .
+ex:finance ex:requiredClearance 3 .
+```
+
+The Jelly file holds three messages. The first, written as Turtle, is
+
+```turtle
+ex:request1 ex:requester ex:alice ; ex:department ex:hr .
+ex:alice ex:clearance 3 .
+```
+
+The page names the four properties and states the policy.
+
+```markdown
+<!-- Badge readers send each request to open a department's door as an RDF
+     Message: who asks, for which department, and the clearance on their badge.
+     A request is granted when the clearance meets what the department requires.
+     The answers come message by message: Alice's request is granted, Bob's
+     refused, and of the third message Dave's is granted and Erin's refused.
+     It shows a Logic Markdown page over a Jelly stream of RDF Messages, with
+     the requirements of the departments as background. -->
+
+# Who may open the door
+
+A request is granted when the clearance on the badge is at least what the
+department requires. Every other request is refused.
+
+## Data
+
+- requester(?request, ?person) is [requester](https://example.org/badges#requester)
+- department(?request, ?department) is [department](https://example.org/badges#department)
+- clearance(?person, ?level) is [clearance](https://example.org/badges#clearance)
+- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+
+## Rules
+
+### granted(?request, ?person)
+
+- requester(?request, ?person)
+- department(?request, ?department)
+- clearance(?person, ?level)
+- requires(?department, ?minimum)
+- ?level >= ?minimum
+
+### refused(?request, ?person)
+
+- requester(?request, ?person)
+- not granted(?request, ?person)
+
+## Questions
+
+- granted(?request, ?person)
+- refused(?request, ?person)
+```
+
+## What eyemind concludes
+
+With `--stream-messages` each message gets an answer of its own. The second refuses Bob:
+
+```text
+# Message 2
+
+### refused(?request, ?person)
+
+| request | person |
+| --- | --- |
+| <https://example.org/badges#request2> | <https://example.org/badges#bob> |
+```
+
+Bob's clearance of 2 is below the 3 that finance requires. Alice is let in by
+the first message. In the third, Dave's 2 meets what HR requires and Erin's 1
+does not meet finance's.
+
+"Not granted" is decided within one message and its background, which are
+complete when the message is. A clearance reported in an earlier message
+does not count for a later one.
+
+## Try it
+
+```sh
+node bin/eyemind.js --stream-messages examples/badge-requests-md.md examples/data/badge-requests-md.ttl examples/data/badge-requests-md.jelly
+```
+
+Lower the clearance finance requires to 2 in the background, and Bob's
+request is granted too.

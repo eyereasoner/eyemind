@@ -9,7 +9,7 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 **Abstract**
 
 Logic Markdown gives a small set of Markdown constructs a precise reading
-as Logic Script (LS). A table supplies facts, a list supplies the conditions
+as Logic Script (LS). A table supplies facts, RDF data can supply more, a list supplies the conditions
 of a rule and a task list tests the results. The rest of the document can
 explain the policy. What the reader sees is what the program says. Text
 needs no quotes, and a link names a thing on the web or a blank node of its page.
@@ -21,6 +21,9 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 - [1. Scope](#1-scope)
 - [2. Documents](#2-documents)
 - [3. Facts](#3-facts)
+  - [3.1 RDF data](#31-rdf-data)
+  - [3.2 RDF Messages](#32-rdf-messages)
+  - [3.3 RDF profiles](#33-rdf-profiles)
 - [4. Rules](#4-rules)
   - [4.1 Alternatives and cases](#41-alternatives-and-cases)
   - [4.2 Unknown amounts](#42-unknown-amounts)
@@ -48,14 +51,16 @@ defines what a proof establishes.
 
 One or more files form one program in input order. Each file starts outside
 a section. Definitions and uses can occur in either order across the files.
-Only Logic Markdown inputs participate. At least one question is required.
+RDF inputs can accompany them and supply facts as Section 3.1 describes. No other
+input participates. At least one question is required.
 
 A heading has one to six leading hashes, whitespace and a title. Ignore
 optional trailing hashes preceded by whitespace. A level one or two heading
-ends the preceding section. Four exact level two titles open logical sections.
+ends the preceding section. Five exact level two titles open logical sections.
 
 | Heading | Meaning |
 | --- | --- |
+| `## Data` | Each bullet names a relation for an RDF property or class. |
 | `## Facts` | Each level three heading names a table. |
 | `## Rules` | Each level three heading gives one rule head, or alternatives. |
 | `## Questions` | Each bullet asks one question. |
@@ -82,14 +87,14 @@ or fact changes the answers. Reject the following lines outside fences and comme
     unless it starts with `*` and has another `*`;
   - a line of prose directly after a bullet, without a blank line, comment or fence between them.
 - In `## Facts`, a bullet, and a line of prose with a pipe outside values and code spans.
-- In the other three sections, a line that starts with a pipe.
-- A heading that resembles one of the four titles without being that level two heading. Headings below
+- In the other four sections, a line that starts with a pipe.
+- A heading that resembles one of the five titles without being that level two heading. Headings below
   level two inside a logical section are exempt.
-- A line of only `=` or only `-` directly after a line that resembles one of the four titles.
+- A line of only `=` or only `-` directly after a line that resembles one of the five titles.
 
 A list marker is `-`, `+`, `*`, or one to nine digits with a period or closing parenthesis.
 A title resembles a reserved one when, in lower case and without periods, colons
-and whitespace at its end, it equals that title in lower case or the title without its final `s`. For `Questions` and
+and whitespace at its end, it equals that title in lower case or, except for `Data`, the title without its final `s`. For `Questions` and
 `Expectations` it also does when both have at least six letters and at most two
 insertions, deletions or replacements of a letter turn one into the other.
 
@@ -142,9 +147,9 @@ float or date that is refused above, text that
 starts with `http://` or `https://`, and text where `?` precedes an ASCII
 letter without a Unicode letter or digit before it. Such text needs quotes.
 
-An IRI starts with `http://` or `https://` and has no whitespace, parentheses,
-angle brackets, double quotes, backticks, backslashes or pipes. Write these
-characters percent-encoded. A link label is nonempty and has no square or
+An IRI starts with `http://`, `https://` or `urn:`. It has no
+whitespace, angle brackets, double quotes, backticks, backslashes or pipes, and within a
+link no parentheses. Write these characters percent-encoded. A link label is nonempty and has no square or
 angle brackets, double quotes, backticks, asterisks, backslashes or pipes.
 Two links denote the same value exactly when their IRIs have the same
 characters. So `https://example.org` and `https://example.org/` are different names, as in RDF. A label only affects presentation. An IRI differs from every string.
@@ -170,12 +175,109 @@ Every row has the same positive number of cells. Each following row gives
 one value per column, in order. A table may have no data rows. Repeating
 a fact has no effect.
 
+### 3.1 RDF data
+
+Each bullet under `## Data` selects triples of the RDF inputs as facts of a relation.
+
+```markdown
+## Data
+
+- loan(?loan) is a [Loan](https://example.org/library#Loan)
+- due(?loan, ?date) is [due on](https://example.org/library#dueOn)
+- score(?place, ?score, ?graph) is [score](https://example.org/score)
+```
+
+| Form | Facts |
+| --- | --- |
+| `name(?s, ?o) is LINK` | The subject and object of each triple whose predicate is the IRI, in every graph. |
+| `name(?s, ?o, ?g) is LINK` | The same for named graphs only, with the name of the graph. |
+| `name(?s) is a LINK` | The subject of each `rdf:type` triple whose object is the IRI, in every graph. `is an` means the same. |
+| `name(?s, ?g) is a LINK` | The same for named graphs only, with the name of the graph. |
+
+`LINK` is a link or an address with an IRI. The places are different variables, whose
+names only inform the reader. Several items may name one relation, and one IRI may occur in several items. Such a
+relation can also have a table and rules, and then has the facts of all of them. Without RDF inputs the items
+state no facts. RDF inputs without any item under `## Data` are an error. Triples that no item
+selects have no effect. No subclass, subproperty or other entailment is added, unless a run asks for a profile of
+Section 3.3.
+
+An RDF term denotes a value as follows.
+
+| RDF term | Value |
+| --- | --- |
+| IRI | The IRI, with any scheme. |
+| Blank node | A blank node, different from those of links and of other inputs. |
+| `xsd:integer` and the types derived from it | The integer. |
+| `xsd:decimal` | The exact decimal number. |
+| `xsd:double`, `xsd:float` | The nearest 64-bit floating-point number, when finite. |
+| `xsd:date` without a time zone, of a day that Section 3 can write | The date. |
+| `xsd:boolean` | The string `true` or `false`. |
+| Any other literal | Its lexical form as a string, in Normalization Form C. |
+| Triple term | A triple of these values. |
+
+The last kinds include `xsd:string`, language-tagged strings, `xsd:dateTime` and literals that are ill-typed. Their
+datatype and language tag are not kept, so `"chat"@en` and `"chat"@fr` are the same string. A
+comparison that needs a number or a date stops with an error on such a string.
+
+### 3.2 RDF Messages
+
+An [RDF Message Log](https://w3c-cg.github.io/rsp/spec/messages) is read in one of two ways.
+
+A processor that **streams** the log runs the program once per message, in order. The facts of a run are
+those of the program, of the triples in that message and of the other RDF inputs. Nothing is kept from one message for the next.
+The answer to message N starts with the line `# Message N` and an empty line, and an empty line
+separates two answers. Every expectation is tested in every run.
+
+Otherwise the log is **replayed** as one graph in the vocabulary
+`https://eyereasoner.github.io/eyemind/vocab/message#`. An envelope for each message has its number as
+`offset` and its content as `payload`, and the envelopes are linked in order by `nextEnvelope`.
+The payload describes the triples of its message and does not assert them. So only an item whose last place is `?g`
+in Section 3.1 selects a triple of a message, and that place holds the payload.
+A named graph of a message has a node of its own in that place, which `namedGraph` links from the payload and
+`graphName` links to its name.
+
+```markdown
+- temperature(?reading, ?degrees, ?payload) is [temperature](https://example.org/alerts#temperature)
+- payload(?message, ?payload) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
+```
+
+A blank node label names a different node in every message. A replayed log is an error when no item has a place for the graph
+and none names a property of the message vocabulary, because the program could not read it.
+
+### 3.3 RDF profiles
+
+A processor may offer profiles, which derive triples from the RDF inputs before the program reads them. A run
+names the profiles it applies. eyemind has these:
+
+| Switch | Triples that the items under `## Data` can also select |
+| --- | --- |
+| `--owl2rl` | The entailments of OWL 2 RL, including RDFS. |
+| `--skos` | The entailments of SKOS Core. |
+| `--qudt` | Quantities converted to SI units. |
+| `--shacl` | The SHACL validation report. |
+| `--odrl` | The evaluation report of an ODRL snapshot. |
+
+- Profiles combine, and each then reads what the others entail. An item under `## Data` selects the
+  given and the derived triples alike, and a value counts once however many triples state it.
+- The program reads the triples of the profiles and adds none to them. Its own facts and conclusions have no effect on
+  an entailment or a report, so a rule can use `not` on a relation of derived triples.
+- A blank node that a profile creates, such as a validation report, is a blank node of its own.
+- A literal that a profile computes has the value of Section 3.1, but its string is not normalized. A triple whose subject is a literal is
+  not selected.
+- A contradiction that a profile finds contradicts the program, so no question has an answer
+  ([Section 5](#5-answers)).
+- A profile needs RDF inputs. `--odrl` reads a message log only when it is streamed.
+- With streaming, the profiles reason over each message together with the other RDF inputs. In a
+  replayed log they see the envelopes, and not the triples that a payload describes.
+
+A proof covers the program, the data and the rules of the profiles together. It must be checked with the same profiles.
+
 ## 4. Rules
 
 An atom is a name followed by one or more comma-separated values or
 variables in parentheses. Commas inside quoted strings and links do not
 separate arguments. Whitespace around arguments is optional.
-Every relation must have a table or rule head and one consistent arity.
+Every relation must have a table, a rule head or an item under `## Data`, and one consistent arity.
 
 Each bullet below a rule head is a positive atom, `not` followed by
 whitespace and an atom, `some` followed by whitespace and a variable, a
@@ -402,15 +504,17 @@ a decimal with a period and without zeros at its end, so `2.50` becomes `2.5` an
 becomes `2`. Write a float as an LS float and add `e0` when that has no exponent, as in
 `3.0e0`. Write a date as in Section 3. Each of them then reads back as the same value.
 Write a string bare when it is plain text by Section 3 with no run of
-spaces to shorten and no comma, and otherwise as a JSON string. A value
+spaces to shorten, no space at its end and no comma, and otherwise as a JSON string. A value
 copied from the rendered answer then reads the same in a question. Write an IRI as
 a link with the first label given to it in input order, or in angle
-brackets when it has none. Write the blank node of a local link as a local link in the same
+brackets when it has none. Escape these brackets when Section 3 does not accept the scheme, such as `mailto:` or `javascript:`, so that
+RDF data cannot place such a link in an answer. Write the blank node of a local link as a local link in the same
 way. When its local name is used in more than one input file, put the name of
 its file before `#`, with percent-encoding. Such an answer is a relative link and not a value that
 Section 3 reads. Write a blank node of an existential rule as its variable's name without the question mark,
 a space and a number, in single asterisks. Number the blank nodes of each variable name
-from 1 in the order in which the document first shows them. Emphasis is
+from 1 in the order in which the document first shows them. A blank node of RDF data has the name `blank node`,
+as in `*blank node 1*`. A triple is its three values between `<<(` and `)>>`. Emphasis is
 no value of Section 3, so such a blank node cannot be mistaken for text. Escape Markdown punctuation in headings, labels
 and other data so a value cannot add a column, make a link or start HTML.
 Links in the text of a question remain links.
@@ -420,10 +524,10 @@ so no question has an answer.` on one line in place of the questions, and the ex
 
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
 `'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
-`'$date'(Year, Month, Day)`. A blank
+`'$date'(Year, Month, Day)`. A blank node of RDF data is `bnode(Scope, Label)`, whose scope tells its input and message, and a triple term `triple(S, P, O)`. A blank
 node of an existential rule is the Skolem term of LS Section 8.2 for a head variable
 that the body leaves open. The translation prefixes relation names with
-`$md:` and numbers variables from `V0` within each rule and question. It emits all facts, then all rules,
+`$md:` and numbers variables from `V0` within each rule and question. It emits the facts of tables, those of RDF data in input order, then all rules,
 then one projection rule and query per question. Projection predicates
 are `$answer:0`, `$answer:1` and so on. The case of an `open` question is their last argument. A ground projection is a nullary atom.
 The proof checks these projections before presentation and sorting.
@@ -464,7 +568,7 @@ sections, of which the last three are left out when empty.
 | Section | Contents |
 | --- | --- |
 | `## Answers` | The claims, under their questions as in Section 5. Claims of a contradiction are a list. |
-| `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, a table with the value of each variable, and the conditions with these values. |
+| `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, or the input of a fact of RDF data, a table with the value of each variable, and the conditions with these values. A disjunction in a rule of a profile (Section 3.3) has `By its parts:` and the goals that solved it instead. |
 | `## Derived facts` | Each listing, with the pattern as heading and its facts in a table. |
 | `## Calls` | Each call table in the same form. `Yes.` and `No.` answer a call without variables. |
 

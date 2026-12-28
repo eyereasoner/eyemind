@@ -5,16 +5,17 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkProof, compileMd, mdToProof, proofToMd, run } from '../src/index.js';
+import { checkProof, mdToProof, proofToMd, run } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
 import { loadCases } from '../md-conformance/run.js';
 import { readTerms } from '../src/reader.js';
 import { write } from '../src/writer.js';
-import { cli } from './helpers.js';
+import { caseInputs, cli } from './helpers.js';
 
 const LIMITS = { proof: true, maxInferences: 100_000_000 };
 const example = (name) => [readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8'), name];
-const proved = (inputs) => {
-  const loaded = compileMd(inputs);
+const proved = (inputs, options = {}) => {
+  const loaded = loadInputs(inputs, null, options);
   return { loaded, proof: run(loaded.program, LIMITS).proof };
 };
 
@@ -25,8 +26,8 @@ function statements(proof) {
   return claims < 0 ? all.sort() : [...all.slice(0, claims).sort(), ...all.slice(claims)];
 }
 
-function roundTrip(inputs, name) {
-  const { loaded, proof } = proved(inputs), document = proofToMd(loaded, proof), back = mdToProof(loaded, document);
+function roundTrip(inputs, name, options) {
+  const { loaded, proof } = proved(inputs, options), document = proofToMd(loaded, proof), back = mdToProof(loaded, document);
   assert.deepEqual(statements(back), statements(proof), name);
   assert.ok(checkProof(loaded.program, back).valid, name);
   return document;
@@ -38,8 +39,9 @@ const CASES = '## Rules\n\n### green(car) or blue(car)\n\n### bright(?c)\n\n- gr
 
 export const tests = {
   'the Logic Markdown proof of every conformance case holds its whole LS proof'() {
-    for (const item of loadCases().filter(({ exit }) => exit === 0 || exit === 65)) {
-      roundTrip(item.args.split(' ').map((path) => [item.files[path], path]), item.name);
+    for (const item of loadCases().filter(({ exit, args }) => (exit === 0 || exit === 65) && !args.startsWith('--stream-messages'))) {
+      const { inputs, options } = caseInputs(item);
+      roundTrip(inputs, item.name, options);
     }
   },
 
@@ -56,8 +58,30 @@ export const tests = {
     assert.equal(document.split('## Steps')[0].split('\n').filter((line) => line.startsWith('| ')).length, strange.length + 2);
   },
 
+  'a proof with an RDF profile rejects other conclusions, other data and a disjunction with other parts'() {
+    const page = example('reading-list-md.md'), [turtle, name] = example('data/reading-list-md.ttl'), profiles = { skos: true, shacl: true };
+    const { loaded, proof } = proved([page, [turtle, name]], profiles), document = proofToMd(loaded, proof);
+    const accepted = (program, text) => {
+      try { return checkProof(program.program, mdToProof(program, text)).valid; } catch { return false; }
+    };
+    assert.ok(accepted(loaded, document));
+    assert.ok(!accepted(loaded, document.replaceAll('Moby Whale', 'Rivers of Ice')));
+    for (const other of [turtle.replace('t:whales skos:broader t:biology .\n', ''), turtle.replace(' ; dct:creator "A. Shore"', '')]) {
+      assert.notEqual(other, turtle);
+      const changed = loadInputs([page, [other, name]], null, profiles);
+      assert.ok(!checkProof(changed.program, proof).valid);
+    }
+    const policy = '## Data\n\n- decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>\n\n## Questions\n\n- decision(?q, ?d)\n';
+    const odrl = proved([[policy, 'policy.md'], example('unclear-purpose-odrl.ttl')], { odrl: true }), text = proofToMd(odrl.loaded, odrl.proof);
+    const parts = [...text.matchAll(/^By its parts:\n\n(- .*\n)/gm)];
+    assert.ok(parts.length && accepted(odrl.loaded, text));
+    for (const { 0: whole, 1: first, index } of parts.slice(0, 3)) {
+      assert.ok(!accepted(odrl.loaded, text.slice(0, index) + whole.replace(first, '') + text.slice(index + whole.length)));
+    }
+  },
+
   'no line of a Logic Markdown proof can be changed'() {
-    for (const inputs of [[discount], [example('existential-rules-md.md')], [[CASES, 'cases.md']]]) {
+    for (const inputs of [[discount], [example('existential-rules-md.md')], [[CASES, 'cases.md']], [example('message-alerts-md.md'), example('data/message-alerts-md.nt')]]) {
       const { loaded, proof } = proved(inputs), lines = proofToMd(loaded, proof).split('\n');
       const accepted = (changed) => {
         try {

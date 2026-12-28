@@ -19,7 +19,8 @@ to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS,
 with links as IRIs, `#name` links as blank nodes of one file, `some ?x` for existential
-rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions.
+rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions,
+and facts from RDF data and RDF Messages through the properties and classes under `## Data`.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -106,6 +107,8 @@ instead.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
     `md-lines.js` reads lines, quoted fields and links for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
+    `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message;
+    with RDF profiles, rules read their working graph and reports instead, and state RDF values as `rdfValue` does.
     `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
@@ -217,7 +220,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  Logic Markdown uses `name-md.md` for programs, answers, proofs and checks.
+  Logic Markdown uses `name-md.md` for programs, answers, proofs and checks, and `data/name-md.ttl` for RDF data.
   Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it

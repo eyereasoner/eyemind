@@ -1862,6 +1862,29 @@
     "description": "Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine"
   },
   {
+    "name": "library-loans-md",
+    "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
+    "description": "Published loans in RDF join the fee table of a page, which finds the overdue loan and what a lost copy would cost"
+  },
+  {
+    "name": "reading-list-md",
+    "files": ["reading-list-md.md", "data/reading-list-md.ttl"],
+    "skos": true,
+    "shacl": true,
+    "description": "A page reads what SKOS adds to a library's topics and what SHACL reports about its records, to choose science books for a school"
+  },
+  {
+    "name": "message-alerts-md",
+    "files": ["message-alerts-md.md", "data/message-alerts-md.nt"],
+    "description": "A last place for the message keeps the readings of a replayed log apart, so only the 29-degree message raises an alert"
+  },
+  {
+    "name": "badge-requests-md",
+    "files": ["badge-requests-md.md", "data/badge-requests-md.ttl", "data/badge-requests-md.jelly"],
+    "stream_messages": true,
+    "description": "A page answers each badge request of a Jelly stream under its own heading, with the department requirements as background"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a passenger table and check who qualifies for a discount"

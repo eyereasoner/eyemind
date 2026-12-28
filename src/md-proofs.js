@@ -14,6 +14,7 @@ import { EyemindError, Struct, Var, compareTerms, isTerm, listFromItems, properL
 import { quote, write } from './writer.js';
 
 const HEADING = '# Proof in Logic Markdown';
+const CONTROL = 'By its parts:';
 const HALTED = 'The facts and rules contradict each other, so no question has an answer.';
 const SECTIONS = ['## Answers', '## Steps', '## Derived facts', '## Calls'];
 
@@ -213,7 +214,7 @@ function writer(loaded) {
     const clause = clauseOf(id), source = program.sources[(clause.origin || id) - 1], file = compiled.files.indexOf(source?.file) + 1;
     return {
       uses: (clause.body ?? []).map((goal) => instance(goal, values)),
-      place: source?.line ? ', line ' + source.line + (compiled.files.length > 1 ? ' of file ' + file : '') : '',
+      place: source?.line ? ', line ' + source.line + (compiled.files.length > 1 ? ' of file ' + file : '') : source?.file ? ', from ' + escape(source.file.replace(/[\r\n]+/g, ' ')) : '',
       heads: conclusions(clause, values),
     };
   };
@@ -221,6 +222,8 @@ function writer(loaded) {
   const step = (statement) => {
     const [goal, by, bindingList, useList] = statement.args;
     const values = new Map(properListItems(bindingList).map(({ args }) => args));
+    // A disjunction or a call that an RDF profile makes, solved by its parts.
+    if (by === 'control' && !values.size) return ['### ' + say(goal), '', CONTROL, '', ...properListItems(useList).map((use) => '- ' + say(use))];
     if (!isTerm(by, 'clause', 1)) fail('cannot hold a step by ' + write(by));
     const id = Number(by.args[0]), { uses, place, heads } = stepParts(id, values);
     const stated = heads.find(([, head]) => same(head, goal));
@@ -315,6 +318,7 @@ function writer(loaded) {
     })));
   }
   function stepOf(block) {
+    if (block.text[0] === CONTROL) return new Struct('step', [hear(block.heading), 'control', listFromItems([]), listFromItems(block.items.map(hear))]);
     const id = Number(/^Clause (\d+)/.exec(block.text[0] ?? '')?.[1] ?? fail('needs the clause of each step'));
     const names = new Map([...labelsOf(id)].map(([name, label]) => [label, name]));
     const values = new Map();
