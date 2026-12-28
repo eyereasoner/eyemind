@@ -10,7 +10,12 @@ Welche Nachrichten treten ins Fenster ein oder fallen heraus? Wann steht der Zus
 
 ## Historischer Hintergrund
 
-Bei der Verarbeitung von Datenströmen halten Fenster aktuelle Daten vor. In diesem Beispiel wird die Größe in Nachrichten gemessen. [Historische Quelle](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Um 2003 entstanden Systeme wie Aurora, die Fragen über ständig eintreffende
+Daten beantworten. Ein solcher Strom hat kein Ende, also betrachtet das
+System immer nur einen Teil davon. Ein gleitendes Fenster ist ein solcher
+Teil. Die neueste Nachricht kommt hinzu, die älteste fällt weg. Diese
+Türüberwachung merkt sich so die letzten drei Nachrichten.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Was wir eyemind mitteilen
 

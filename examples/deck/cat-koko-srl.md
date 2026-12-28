@@ -14,11 +14,12 @@ Do separate rule heads create distinct witnesses when they have the same premise
 
 ## Historical background
 
-The SPARQL 1.2 RL working draft defines how rule heads instantiate blank
-nodes. Its rule application makes witness identity part of the derivation.
-This example exercises that provision with two rule heads that each introduce
-a fresh witness.
-[W3C, SPARQL 1.2 RL Working Draft](https://www.w3.org/TR/2026/WD-sparql12-rl-20261012/)
+What does a node without a name mean? The RDF Semantics of 2004, edited by
+Pat Hayes, answers that it simply indicates that a thing exists, without
+saying anything about its name. Two such nodes may therefore be two things
+or one. SPARQL rules make a choice when they create them: every rule
+application brings its own fresh node, and that is what this example tests.
+[RDF Semantics, blank nodes](https://www.w3.org/TR/2004/REC-rdf-mt-20040210/) · [SPARQL 1.2 RL Working Draft](https://www.w3.org/TR/2026/WD-sparql12-rl-20261012/)
 
 ---
 

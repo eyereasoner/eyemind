@@ -12,10 +12,12 @@ démontrer tout en préservant sa vie privée ?
 
 ## Contexte historique
 
-Avec une preuve à divulgation nulle de connaissance, Bo peut montrer au
-vérificateur qu'une condition est remplie sans révéler sa date de naissance
-ni son revenu. Le test d'âge est aussi un exemple du guide du W3C.
-[Le W3C sur les preuves de prédicats](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+En 1982, Andrew Yao demanda comment deux millionnaires peuvent savoir lequel
+est le plus riche sans se révéler leur fortune. De cette énigme est née une
+recherche sur le calcul avec des nombres qui restent secrets. La question de
+Bo a la même forme. Un revenu caché est-il inférieur à une limite, et une
+date de naissance cachée antérieure à un certain jour ?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Ce que nous indiquons à eyemind
 

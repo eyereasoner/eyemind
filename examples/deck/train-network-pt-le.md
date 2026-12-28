@@ -10,7 +10,12 @@ A que cidades se pode chegar de comboio a partir de Amesterdão? É possível re
 
 ## Contexto histórico
 
-Roy e Warshall estudaram o fecho transitivo, que reúne as ligações formadas por ligações diretas sucessivas. O exemplo formula essa relação com regras. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+O primeiro caminho de ferro dos Países Baixos abriu em 1839 no curto trajeto
+entre Amesterdão e Haarlem. Em 1847 chegava a Haia e a Roterdão. Desde
+então, um viajante pode perguntar a que cidades leva uma cadeia de comboios.
+Em matemática, é o fecho transitivo das ligações diretas, e as regras
+calculam-no aqui.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## O que dizemos ao eyemind
 

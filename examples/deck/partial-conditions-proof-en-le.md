@@ -12,10 +12,12 @@ privacy?
 
 ## Historical background
 
-With a zero-knowledge proof, Bo can show the verifier that a condition holds
-without revealing his birth date or income. The age test is also an example
-in the W3C implementation guide.
-[W3C on predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+In 1982 Andrew Yao asked how two millionaires, Alice and Bob, can find out
+which of them is richer without telling each other what they own. The puzzle
+opened a field of research into computing with numbers that stay secret.
+Bo's question has the same form. Is a hidden income below a limit, and a
+hidden birth date before a certain day?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C on predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## What we tell eyemind
 

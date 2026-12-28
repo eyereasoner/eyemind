@@ -9,11 +9,13 @@ Which cities on the network are unreachable from there?
 
 ## Historical background
 
-Tabling in logic programming records calls and their answers. A recursive
-call that repeats a tabled call can consume answers from its table, which
-supports searches such as reachability even when the network has cycles.
-The trains between Amsterdam, Brussels and Paris exercise that case.
-[SWI-Prolog manual on tabled execution](https://www.swi-prolog.org/pldoc/man?section=tabling)
+On 4 June 1996 Thalys began running fast trains between Paris, Brussels and
+Amsterdam, three of the cities in this example. A network that runs both
+ways is full of loops, which can trap a naive recursive search. David H. D.
+Warren described a way out in an unpublished note of 1975: remember the
+questions already asked. Tamaki and Sato worked the idea out for logic
+programs, and it became known as tabling.
+[Thalys](https://en.wikipedia.org/wiki/Thalys) · [Tabled logic programming](https://en.wikipedia.org/wiki/Tabling)
 
 ## What we tell eyemind
 

@@ -13,9 +13,12 @@ claims his score was 4? What score was recorded as the measurement?
 
 ## Historical background
 
-Notation3 lets a statement use an entire quoted graph as a value.
-Dörthe Arndt and Pierre-Antoine Champin describe how graph terms let
-statements refer to what a graph says. [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+The double quotation mark began in the margin. Scribes of the fifteenth
+century put a sign in the outside margin of the page, beside every line of
+an important passage, which was not always a quotation. The marks came to
+say: these are someone else's words. The reports here need that distinction.
+A report can claim a score of 4 while the measurement says something else.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## What we tell eyemind
 

@@ -12,10 +12,12 @@ zachowując prywatność?
 
 ## Tło historyczne
 
-Dzięki dowodowi z wiedzą zerową Bo może pokazać weryfikatorowi, że warunek
-jest spełniony, nie ujawniając swojej daty urodzenia ani dochodu. Sprawdzenie
-wieku jest też przykładem w przewodniku implementacyjnym W3C.
-[W3C o dowodach predykatów](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+W 1982 roku Andrew Yao zapytał, jak dwaj milionerzy mogą ustalić, który z
+nich jest bogatszy, nie zdradzając sobie, ile mają. Z tej zagadki wyrosły
+badania nad obliczeniami na liczbach, które pozostają tajne. Pytanie Bo ma
+tę samą postać. Czy ukryty dochód jest poniżej granicy, a ukryta data
+urodzenia przypada przed określonym dniem?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Co mówimy eyemind
 

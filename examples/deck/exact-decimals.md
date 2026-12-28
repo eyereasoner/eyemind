@@ -10,11 +10,13 @@ doubles. How do rules over JSON-LD data keep the two kinds of number apart?
 
 ## Historical background
 
-XML Schema distinguished exact decimal values from the finite binary
-floating-point values of double. SPARQL adopted numeric operations over
-these datatypes. Keeping the distinction matters when an invoice total
-should add up in decimal and a measurement arrives as a double.
-[W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [SPARQL 1.1 operators](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
+In 1585 Simon Stevin from Bruges published *De Thiende*, twenty-nine pages
+on calculating with decimal fractions. Stevin wrote it for stargazers,
+surveyors, carpet-makers, wine-gaugers, mint-masters and "all kind of
+merchants", and expected that money, measures and weights would become
+decimal too. The invoice in this example is for those merchants. Its tenths
+stay tenths, while the sensors may use doubles.
+[Simon Stevin](https://mathshistory.st-andrews.ac.uk/Biographies/Stevin/) · [XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/)
 
 ## What we tell eyemind
 

@@ -15,11 +15,13 @@ Does every possible route give Alex access to the exhibit?
 
 ## Historical background
 
-Proof by cases is one of the inference forms formalized in Gentzen's natural
-deduction. A routing decision gives it a practical reading. Each allowed
-branch has to lead to the exhibit before the rules can guarantee that a pass
-is sufficient.
-[Gentzen, Untersuchungen über das logische Schließen I](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+The Stoic philosopher Chrysippus held that a dog can reason. When the scent
+leads to a place where the path divides, it sniffs at the other ways, finds
+nothing, and runs down the last one. Alex's situation is the reverse. No
+route is ruled out, so access is certain only if every one of them leads to
+the exhibit. Gerhard Gentzen made that proof by cases a rule of logic in
+1935.
+[Chrysippus](https://en.wikipedia.org/wiki/Chrysippus) · [Gentzen, *Untersuchungen über das logische Schließen I*](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
 
 ## What we tell eyemind
 

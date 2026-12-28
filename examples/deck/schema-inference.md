@@ -11,11 +11,11 @@ Bob?
 
 ## Historical background
 
-W3C's RDF Schema gave Web vocabularies standard terms for subclass,
-subproperty, domain and range relationships. Because a schema is itself
-RDF data, rules can read it from the same graph as the facts it describes.
-This example states the schema with those standard terms in JSON-LD and
-applies it with five rules.
+In 2004 W3C's RDF Schema gave Web vocabularies standard terms for subclass,
+subproperty, domain and range relationships. Because a schema is itself RDF
+data, rules can read it from the same graph as the facts it describes. This
+example states the schema with those standard terms in JSON-LD and applies
+it with five rules.
 [W3C, RDF Schema 1.1](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
 
 ## What we tell eyemind

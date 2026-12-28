@@ -10,7 +10,13 @@ Um processo diz respeito a uma árvore na zona postal 1012. Um segundo processo 
 
 ## Contexto histórico
 
-O artigo 42 do Livro 5 do Código Civil neerlandês fixa dois metros para árvores e deixa margem para uma distância local menor. Os limites de código postal e o regulamento de Amesterdão do exemplo são dados de teste fictícios. [Código Civil neerlandês, Livro 5, artigo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Os Países Baixos tiveram o seu próprio Código Civil em 1838, com forte
+influência francesa. O atual Livro 5, sobre os direitos reais, está em vigor
+desde 1 de janeiro de 1992. O artigo 42 mantém as árvores a dois metros do
+limite e deixa que uma regra local reduza essa distância. Por isso, o
+processo de uma árvore de Amesterdão começa pela morada. As zonas postais e
+a regra de Amesterdão do exemplo são fictícias.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Livro 5, artigo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## O que dizemos ao eyemind
 

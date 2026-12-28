@@ -12,11 +12,12 @@ normalized to SI?
 
 ## Historical background
 
-SI expresses derived units by combining base units with prefixes and powers.
-QUDT encodes unit dimensions and conversions so that software can use that
-structure too. The example carries the factors through a conversion, including
-units whose combination encodes a rate or a density.
-[BIPM, the International System of Units](https://www.bipm.org/en/measurement-units/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html)
+The International System of Units was published in 1960. One reason for
+making it was that the older centimetre–gram–second units had split into
+several systems that did not agree on electricity. The new system kept a few
+base units and composed all others from them. The same recipe helps here. A
+unit missing from the catalog can still be built from units that are in it.
+[International System of Units](https://en.wikipedia.org/wiki/International_System_of_Units) · [QUDT](https://www.qudt.org/pages/QUDToverviewPage.html)
 
 ## What we tell eyemind
 

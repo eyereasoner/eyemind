@@ -10,10 +10,13 @@ Which items are below the minimum? Which still need an order?
 
 ## Historical background
 
-The [PostgreSQL 9.1 manual](https://www.postgresql.org/docs/9.1/queries-table-expressions.html)
-describes the database practice of joining tables and filtering rows.
-Here the shared item name joins two tables, and a comparison selects
-the rows that fall below the shop’s threshold.
+In 1913 Ford W. Harris worked out how much a business should order at a
+time, by weighing the cost of ordering against the cost of keeping goods in
+stock. The consultant R. H. Wilson later applied the formula so widely that
+it often carries Wilson's name. When to order is the companion question.
+This shop answers it with a minimum for each item, and leaves out what is
+already on its way.
+[Economic order quantity](https://en.wikipedia.org/wiki/Economic_order_quantity)
 
 ## What we tell eyemind
 

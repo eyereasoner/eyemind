@@ -14,11 +14,13 @@ Should a traveller cross the bridge when reports disagree?
 
 ## Historical background
 
-RDF 1.2's annotation design gives each report a place to attach its own source
-and confidence. That extends earlier ways of describing RDF statements. The
-example uses those annotations only after the reports are represented, so the
-rule for ranking reports is explicit.
-[W3C, RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261105/)
+What to do when witnesses contradict each other is a question for
+mathematicians as well as judges. Arthur Dempster proposed a rule for
+combining evidence in 1967, on which Glenn Shafer built a theory. In 1979
+Lotfi Zadeh showed that the rule can give odd answers when the sources
+disagree strongly. This traveller uses something simpler and easier to
+defend: rank the reports by trust and confidence.
+[Dempster–Shafer theory](https://en.wikipedia.org/wiki/Dempster%E2%80%93Shafer_theory) · [RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261105/)
 
 ---
 

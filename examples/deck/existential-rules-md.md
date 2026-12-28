@@ -11,11 +11,11 @@ How can a rule say so when nobody has named the parent or the invoice?
 
 ## Historical background
 
-The chase grew out of work on database dependencies. Maier, Mendelzon and
-Sagiv used it to test what follows when dependencies constrain the rows a
-database may contain. Rules that require another object have a similar
-constructive reading. Applying the rule supplies a witness, as with the
-parents and invoices here.
+The chase grew out of work on database dependencies. In 1979 Maier,
+Mendelzon and Sagiv used it to test what follows when dependencies constrain
+the rows a database may contain. Rules that require another object have a
+similar constructive reading. Applying the rule supplies a witness, as with
+the parents and invoices here.
 [Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
 
 ## What we tell eyemind

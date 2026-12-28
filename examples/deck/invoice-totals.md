@@ -8,15 +8,12 @@ Which invoice is large when all its recorded line amounts are added?
 
 ## Historical background
 
-The Notation3 builtins are defined in the W3C N3 Community Group's report
-*Notation3 Builtin Functions*, edited by William Van Woensel and Patrick
-Hochstenbach; it is not a W3C Standard. There `log:collectAllIn`
-"collects all values matching a given clause and adds them to a list", and
-`math:greaterThan` checks that one number is greater than another. The
-Notation3 version totals and classifies invoices with them; here a
-collection over a JSON-LD graph pattern and the RDF functions `rdf_sum`
-and `rdf_order` do the same.
-[Notation3 Builtin Functions, W3C N3 Community Group](https://w3c-cg.github.io/n3Builtins/)
+In 1494 Luca Pacioli published the *Summa de arithmetica* in Venice, a
+textbook for the schools of northern Italy. It gathered the mathematics of
+its time and described double-entry bookkeeping, which made Pacioli known as
+the father of accounting. The rule here adds up an invoice. It collects all
+the amounts first, since a sum is only right when no line is missing.
+[Luca Pacioli](https://en.wikipedia.org/wiki/Luca_Pacioli) · [Notation3 Builtin Functions](https://w3c-cg.github.io/n3Builtins/)
 
 ## What we tell eyemind
 

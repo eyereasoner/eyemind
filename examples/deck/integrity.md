@@ -9,13 +9,13 @@ records satisfy the constraint?
 
 ## Historical background
 
-Among Edgar F. Codd's twelve rules for relational database systems is
-integrity independence: integrity constraints specific to a database must be
-definable in its own data language and stored in its catalog, not in
-application programs. SQL's check constraint is one such declaration, and a
-standard example requires prices and quantities to be non-negative. The
-constraint here is of the same kind, stated beside the JSON-LD data as a
-rule rather than inside a program.
+Edgar F. Codd introduced the relational model of data in 1970. Among Codd's
+twelve rules for relational database systems is integrity independence:
+integrity constraints specific to a database must be definable in its own
+data language and stored in its catalog, not in application programs. SQL's
+check constraint is one such declaration, and a standard example requires
+prices and quantities to be non-negative. The constraint here is of the same
+kind, stated beside the JSON-LD data as a rule rather than inside a program.
 [Codd's 12 rules, Wikipedia](https://en.wikipedia.org/wiki/Codd%27s_12_rules) · [Check constraint, Wikipedia](https://en.wikipedia.org/wiki/Check_constraint)
 
 ## What we tell eyemind

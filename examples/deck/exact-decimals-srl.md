@@ -14,11 +14,13 @@ Does 0.1 plus 0.2 make exactly 0.3?
 
 ## Historical background
 
-XML Schema distinguished exact decimal values from the finite binary
-floating-point values of double. SPARQL adopted numeric operations over these
-datatypes. Keeping the distinction matters when an invoice total should add up
-in decimal and a measurement arrives as a double.
-[W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [SPARQL 1.1 operators](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
+Early computers each rounded in their own way, and the same program could
+give different answers on another machine. The IEEE standard for
+floating-point numbers ended much of that in 1985. It settled how a tenth is
+rounded in binary, but a tenth still has no exact binary form. The revision
+of 2008 therefore added decimal formats. SPARQL has both kinds, and this
+example shows the difference on an invoice.
+[IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) · [SPARQL 1.1 operators](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
 
 ---
 

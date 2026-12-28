@@ -10,7 +10,12 @@ Que crachá recebe cada visitante registado? Quem tem o crachá de Bob?
 
 ## Contexto histórico
 
-Na skolemização, uma testemunha da existência depende de valores já escolhidos. Neste exemplo, o nome do visitante determina o crachá. [Fonte histórica](https://en.wikipedia.org/wiki/Skolem_normal_form)
+O lógico norueguês Thoralf Skolem publicou em 1920 uma demonstração
+influente sobre a lógica de primeira ordem. O seu nome perdura na
+skolemização: em vez de «existe um cartão», escreve-se um nome construído a
+partir do valor de que esse cartão depende. Aqui é o nome do visitante. Cada
+visitante recebe assim o seu próprio cartão.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## O que dizemos ao eyemind
 

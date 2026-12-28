@@ -10,7 +10,13 @@ Un expediente trata de un árbol en la zona postal 1012. Un segundo expediente e
 
 ## Contexto histórico
 
-El artículo 42 del Libro 5 del Código Civil neerlandés fija dos metros para los árboles y deja margen para una distancia local menor. Los límites de código postal y la regulación de Ámsterdam del ejemplo son datos de prueba ficticios. [Código Civil neerlandés, Libro 5, artículo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Los Países Bajos tuvieron su propio Código Civil en 1838, con una fuerte
+influencia francesa. El Libro 5 actual, sobre los derechos reales, está en
+vigor desde el 1 de enero de 1992. Su artículo 42 mantiene los árboles a dos
+metros del límite y permite que una norma local reduzca esa distancia. Por
+eso el expediente de un árbol de Ámsterdam empieza por la dirección. Las
+zonas postales y la norma de Ámsterdam del ejemplo son ficticias.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Libro 5, artículo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Qué le decimos a eyemind
 

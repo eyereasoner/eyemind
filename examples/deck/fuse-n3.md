@@ -14,11 +14,12 @@ What happens when the same door is both locked and open?
 
 ## Historical background
 
-In Notation3 logic, a formula can imply false. This gives an RDF rule document
-a way to state an integrity condition that should never be triggered. The
-example uses an inconsistent door state to show what happens when the body
-does hold.
-[Berners-Lee, Notation3 Logic](https://www.w3.org/DesignIssues/Notation3)
+In the nineteenth century Louis Breguet advised telegraph stations to use a
+stretch of thinner wire. When lightning struck, that wire melted, and the
+apparatus in the building was saved. A rule that concludes `false` protects
+a program in the same way. As long as nothing is wrong it does nothing. When
+a door is both locked and open, it blows, and eyemind stops.
+[Fuse](https://en.wikipedia.org/wiki/Fuse_(electrical)) · [Berners-Lee, Notation3 Logic](https://www.w3.org/DesignIssues/Notation3)
 
 ---
 

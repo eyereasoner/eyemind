@@ -14,11 +14,13 @@ Which relationships follow, and which assertions conflict?
 
 ## Historical background
 
-OWL 2 included the RL profile to support rule-based entailment. Family
-relationships make the rule patterns easy to see, since a declared property
-can imply another relationship between the same people or connect
-relationships along a chain.
-[W3C, OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)
+Not every ontology can be handled by rules alone. When W3C published OWL 2
+in 2009, it came with profiles, subsets chosen for one kind of use. The RL
+profile is the one for rule engines, and its specification prints the rules
+in tables. This family uses three of them. A chain gives a grandparent, a
+functional property makes two fathers one, and a stated difference between
+those two is then a contradiction.
+[OWL 2 Profiles, 2009](https://www.w3.org/TR/2009/REC-owl2-profiles-20091027/)
 
 ## What we tell eyemind
 

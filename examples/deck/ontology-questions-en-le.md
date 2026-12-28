@@ -14,9 +14,11 @@ that link them.
 
 ## Historical background
 
-Grüninger and Fox used competency questions to express what an ontology
-should enable users to ask. Here the schema is the input and the rules
-derive candidate questions for review. [Grüninger and Fox, *Methodology for the Design and Evaluation of Ontologies*](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)
+In 1995 Michael Grüninger and Mark Fox used competency questions to express
+what an ontology should enable users to ask. Here the schema is the input
+and the rules derive candidate questions for review. [Grüninger and Fox,
+*Methodology for the Design and Evaluation of
+Ontologies*](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)
 
 ## What we tell eyemind
 

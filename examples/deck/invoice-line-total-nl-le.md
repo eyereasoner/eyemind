@@ -10,7 +10,12 @@ Wat is het totaal van Factuur-A?
 
 ## Historische achtergrond
 
-De specificatie Peppol BIS Billing onderscheidt bedragen per factuurregel en hun totaal. Dit voorbeeld past die optelling toe op een kleine factuur. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol begon in mei 2008 als een Europees project van elf landen, zodat een
+bedrijf ook met een overheid in een ander land elektronisch zaken kon doen.
+De regels voor facturen leggen vast hoe de bedragen samenhangen. Het totaal
+van de regels is de som van hun nettobedragen, en die som maakt dit
+voorbeeld.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Wat we eyemind vertellen
 

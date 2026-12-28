@@ -12,10 +12,12 @@ demostrar sin renunciar a la privacidad?
 
 ## Contexto histórico
 
-Con una prueba de conocimiento cero, Bo puede mostrar al verificador que una
-condición se cumple sin revelar su fecha de nacimiento ni sus ingresos. La
-comprobación de edad también es un ejemplo de la guía del W3C.
-[El W3C sobre pruebas de predicados](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+En 1982 Andrew Yao preguntó cómo pueden dos millonarios averiguar cuál es
+más rico sin decirse cuánto tienen. De ese acertijo surgió una investigación
+sobre el cálculo con números que permanecen secretos. La pregunta de Bo
+tiene la misma forma. ¿Está un ingreso oculto por debajo de un límite, y una
+fecha de nacimiento oculta antes de cierto día?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Qué le decimos a eyemind
 

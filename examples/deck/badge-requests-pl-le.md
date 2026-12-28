@@ -10,7 +10,12 @@ Które wnioski dają dostęp do wskazanego działu?
 
 ## Tło historyczne
 
-Jelly opracowano jako binarny format RDF między innymi dla strumieni. Każdy komunikat zawiera jeden lub więcej wniosków o dostęp. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+14 sierpnia 1973 roku Charles A. Walton otrzymał amerykański patent na
+system, w którym detektor rozpoznaje pobliski przedmiot bez dotykania go.
+Patent wymienia wśród zastosowań zamki i klucze. Czytnik identyfikatorów
+przy drzwiach jest takim detektorem. Mówi tylko, kto przed nim stoi. O tym,
+czy drzwi się otworzą, decydują reguły.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Co mówimy eyemind
 

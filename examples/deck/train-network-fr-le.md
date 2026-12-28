@@ -10,7 +10,12 @@ Quelles villes peut-on rejoindre en train depuis Amsterdam ? Peut-on revenir au
 
 ## Contexte historique
 
-Roy et Warshall ont étudié la fermeture transitive, qui réunit les liaisons obtenues en enchaînant les connexions directes. L’exemple exprime cette relation par des règles. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+Le premier chemin de fer des Pays-Bas a ouvert en 1839 sur le court trajet
+entre Amsterdam et Haarlem. En 1847, il atteignait La Haye et Rotterdam.
+Depuis, un voyageur peut demander quelles villes une suite de trains permet
+d’atteindre. En mathématiques, c’est la fermeture transitive des liaisons
+directes, et les règles la calculent ici.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Ce que nous indiquons à eyemind
 

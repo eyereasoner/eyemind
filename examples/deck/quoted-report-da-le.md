@@ -10,7 +10,12 @@ Hvilken rapport giver Milan gangscoren 4? Hvilken score blev registreret?
 
 ## Historisk baggrund
 
-Dörthe Arndt og Pierre-Antoine Champin beskriver, hvordan Notation3 bruger citerede grafer som værdier. Her citerer hver rapport en graf med sin påstand. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Det dobbelte citationstegn begyndte i margenen. I håndskrifter fra
+1400-tallet stod der et tegn udenfor ud for hver linje i et vigtigt afsnit,
+som ikke altid var et citat. Senere kom tegnene til at sige: det er en
+andens ord. Den forskel har rapporterne her brug for. En rapport kan hævde
+en score på 4, mens målingen siger noget andet.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Hvad vi fortæller eyemind
 

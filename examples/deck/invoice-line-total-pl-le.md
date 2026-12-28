@@ -10,7 +10,12 @@ Ile wynosi łączna kwota Faktury-A?
 
 ## Tło historyczne
 
-Specyfikacja Peppol BIS Billing rozróżnia kwoty pozycji faktury i ich sumę. Przykład oblicza tę sumę dla małej faktury. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol rozpoczął się w maju 2008 roku jako europejski projekt jedenastu
+krajów, aby firma mogła elektronicznie załatwiać sprawy także z
+administracją innego kraju. Zasady fakturowania określają, jak kwoty łączą
+się ze sobą. Suma pozycji to suma ich kwot netto i właśnie ją oblicza ten
+przykład.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Co mówimy eyemind
 

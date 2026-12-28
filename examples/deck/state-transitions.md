@@ -10,11 +10,13 @@ balance?
 
 ## Historical background
 
-An account ledger preserves the sequence of changes from which a balance
-can be reconstructed. The software pattern called event sourcing gives that
-idea a general form, recording changes as events and rebuilding state by
-replaying them. The example reconstructs the balance from its ordered log.
-[Martin Fowler, Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+The merchant Amatino Manucci kept the ledger of the firm of Giovannino
+Farolfi in 1299 and 1300, and it is among the first that show full
+double-entry bookkeeping. Such a book does not erase. It adds a line, and
+the balance is what the lines amount to. Programmers call the same idea
+event sourcing. The balance in this example is computed from the log each
+time.
+[Double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping) · [Martin Fowler, Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
 
 ## What we tell eyemind
 

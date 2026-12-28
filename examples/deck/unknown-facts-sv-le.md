@@ -14,14 +14,13 @@ redan beräkna?
 
 ## Historisk bakgrund
 
-Jan Łukasiewicz och Clarence Irving Lewis lade grunden till den
-trevärda logiken; Łukasiewicz utvecklade den för problemet med framtida
-kontingenta utsagor. Kleene använde ett tredje värde för det som ingen
-algoritm kan avgöra som sant eller falskt. I hans starka logik är sant
-ELLER okänt sant, och falskt OCH okänt falskt. SQL använder en del av
-den logiken för jämförelser med NULL. Det här exemplet avgör en
-konjunktion och en disjunktion på samma sätt när hyran är okänd.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+Jan Łukasiewicz publicerade 1920 den första uttryckliga trevärda logiken. År
+1938 använde Stephen Kleene ett tredje värde för det som ingen algoritm kan
+avgöra som sant eller falskt. I hans starka logik är sant ELLER okänt sant,
+och falskt OCH okänt falskt. SQL använder en del av den logiken för
+jämförelser med NULL. Det här exemplet avgör en konjunktion och en
+disjunktion på samma sätt när hyran är okänd.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Vad vi berättar för eyemind
 

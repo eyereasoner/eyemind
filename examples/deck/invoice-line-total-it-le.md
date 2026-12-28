@@ -10,7 +10,12 @@ Qual è il totale della Fattura-A?
 
 ## Contesto storico
 
-La specifica Peppol BIS Billing distingue gli importi delle singole righe dal loro totale. L’esempio applica la somma a una piccola fattura. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol cominciò nel maggio 2008 come progetto europeo di undici paesi,
+perché un’impresa potesse trattare per via elettronica anche con
+l’amministrazione di un altro paese. Le sue regole per le fatture
+stabiliscono come si legano gli importi. Il totale delle righe è la somma
+dei loro importi netti, ed è la somma di questo esempio.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Che cosa diciamo a eyemind
 

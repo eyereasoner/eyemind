@@ -18,9 +18,10 @@ a chain and two disjoint triangles.
 
 ## Historical background
 
-Euler analyzed the Königsberg bridge problem by counting the bridges
-incident to each land mass. In a closed walk, each arrival at a vertex
-pairs with a departure. The same parity condition is used here.
+In 1735 Leonhard Euler told the Academy in St. Petersburg why nobody could
+cross each of the seven bridges of Königsberg once. The argument counts the
+bridges at each land mass. In a closed walk, each arrival at a vertex pairs
+with a departure. The same parity condition is used here.
 [Euler's original paper, Euler Archive](https://scholarlycommons.pacific.edu/euler-works/53/)
 
 ## What we tell eyemind

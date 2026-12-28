@@ -10,11 +10,11 @@ What about 22:00, when a fresh forecast promises clear skies?
 
 ## Historical background
 
-James Allen’s work on time intervals distinguishes periods that meet
-at a boundary from periods that overlap. The W3C’s
-[Time Ontology in OWL](https://www.w3.org/TR/owl-time/) describes these
-relations. That distinction matters here. If the sky clears the instant
-Mira’s access ends, she gets zero minutes at the telescope.
+James Allen’s calculus of time intervals, from 1983, distinguishes periods
+that meet at a boundary from periods that overlap. The W3C’s [Time Ontology
+in OWL](https://www.w3.org/TR/owl-time/) describes these relations. That
+distinction matters here. If the sky clears the instant Mira’s access ends,
+she gets zero minutes at the telescope.
 
 [RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/) describes triple
 terms and reifiers. They let us give the same statement several periods

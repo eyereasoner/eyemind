@@ -14,11 +14,12 @@ What follows from a human and a subclass relation in a DATA block?
 
 ## Historical background
 
-The Socrates syllogism predates rule languages, but its two premises translate
-directly into the RDF vocabulary for class membership and subclasses. RDF
-Schema standardized that vocabulary. The SPARQL rule in this example states
-the membership consequence as a rule over graph patterns.
-[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
+In *The Laws of Thought* of 1854 George Boole turned Aristotle's logic into
+algebra. "All humans are mortal" became an equation between classes, and
+drawing a conclusion became calculating. RDF Schema has the same classes,
+with `rdfs:subClassOf` between them. The rule in this example does Boole's
+calculation for a single member, Socrates.
+[George Boole](https://en.wikipedia.org/wiki/George_Boole) · [RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_subclassof)
 
 ---
 

@@ -10,7 +10,12 @@ Welke meldingen komen bij de schuivende grens binnen of vallen weg, en wanneer b
 
 ## Historische achtergrond
 
-Verwerking van gegevensstromen gebruikt vensters om recente gegevens te bewaren. Dit voorbeeld gebruikt aantallen berichten als venstergrens. [Historische bron](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Rond 2003 ontstonden systemen zoals Aurora, die vragen beantwoorden over
+gegevens die blijven binnenkomen. Zo’n stroom heeft geen einde, dus kijkt
+het systeem telkens naar een stuk ervan. Een schuivend venster is zo’n stuk.
+Het nieuwste bericht komt erbij en het oudste valt eraf. Deze deurbewaking
+onthoudt zo de laatste drie berichten.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Wat we eyemind vertellen
 

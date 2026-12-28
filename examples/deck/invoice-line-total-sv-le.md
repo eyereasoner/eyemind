@@ -10,7 +10,12 @@ Hur stort är totalbeloppet för Faktura-A?
 
 ## Historisk bakgrund
 
-Specifikationen Peppol BIS Billing skiljer mellan fakturaradernas belopp och deras summa. Exemplet beräknar denna summa för en liten faktura. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol började i maj 2008 som ett europeiskt projekt mellan elva länder, så
+att ett företag kunde göra affärer elektroniskt även med en myndighet i ett
+annat land. Reglerna för fakturor bestämmer hur beloppen hänger ihop.
+Radernas total är summan av deras nettobelopp, och det är den summan som
+exemplet beräknar.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Vad vi berättar för eyemind
 

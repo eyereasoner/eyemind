@@ -10,7 +10,12 @@ Que pedidos dão acesso ao departamento solicitado?
 
 ## Contexto histórico
 
-Jelly foi criado como formato binário RDF para fluxos e outros usos. Cada mensagem deste exemplo transporta um ou mais pedidos de acesso. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Em 14 de agosto de 1973, Charles A. Walton obteve uma patente
+norte-americana para um sistema em que um detetor reconhece um objeto
+próximo sem lhe tocar. A patente refere fechaduras e chaves entre as
+utilizações. Um leitor de cartões junto a uma porta é um detetor desse tipo.
+Diz apenas quem está ali. Se a porta se abre, decidem-no as regras.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## O que dizemos ao eyemind
 

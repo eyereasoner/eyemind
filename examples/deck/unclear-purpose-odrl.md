@@ -19,12 +19,13 @@ can the archive decide now, and about which one must it ask a question?
 
 ## Historical background
 
-The General Data Protection Regulation requires that personal data are
-“collected for specified, explicit and legitimate purposes”. ODRL gives
-policies a term for this: `odrl:purpose` is a “defined purpose for exercising
-the action” of a rule. The Data Privacy Vocabulary arranges purposes under
-broader ones, so a policy about research also covers academic research. The
-example asks what such a policy decides when the purpose is not yet specific.
+The General Data Protection Regulation, made in 2016 and applied since 25
+May 2018, requires that personal data are “collected for specified, explicit
+and legitimate purposes”. ODRL gives policies a term for this:
+`odrl:purpose` is a “defined purpose for exercising the action” of a rule.
+The Data Privacy Vocabulary arranges purposes under broader ones, so a
+policy about research also covers academic research. The example asks what
+such a policy decides when the purpose is not yet specific.
 [GDPR, Article 5](https://gdpr-info.eu/art-5-gdpr/) ·
 [W3C, ODRL Vocabulary](https://www.w3.org/TR/odrl-vocab/) ·
 [DPV 2.3 purposes](https://github.com/w3c/dpv/blob/master/2.3/dpv/modules/purposes.ttl)

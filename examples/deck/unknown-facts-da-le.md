@@ -14,14 +14,13 @@ allerede beregne?
 
 ## Historisk baggrund
 
-Jan Łukasiewicz og Clarence Irving Lewis lagde grunden til den
-treværdige logik; Łukasiewicz udviklede den til problemet om fremtidige
-kontingente udsagn. Kleene brugte en tredje værdi for det, som ingen
+Jan Łukasiewicz offentliggjorde i 1920 den første udtrykkelige treværdige
+logik. I 1938 brugte Stephen Kleene en tredje værdi for det, som ingen
 algoritme kan afgøre som sandt eller falsk. I hans stærke logik er sand
-ELLER ukendt sand, og falsk OG ukendt falsk. SQL bruger en del af den
-logik til sammenligninger med NULL. Dette eksempel afgør en konjunktion
-og en disjunktion på samme måde, når huslejen er ukendt.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+ELLER ukendt sand, og falsk OG ukendt falsk. SQL bruger en del af den logik
+til sammenligninger med NULL. Dette eksempel afgør en konjunktion og en
+disjunktion på samme måde, når huslejen er ukendt.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Hvad vi fortæller eyemind
 

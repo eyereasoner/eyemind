@@ -9,11 +9,13 @@ and what are the smallest and largest recorded stock quantities?
 
 ## Historical background
 
-The W3C SPARQL 1.1 Recommendation specifies aggregates such as `COUNT`,
-`SUM`, `MIN` and `MAX` over multisets. A multiset can count two records that
-hold the same quantity twice. The stock rule uses that distinction by
-counting distinct places while adding every recorded amount.
-[SPARQL 1.1 aggregates](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#aggregates)
+Counting stock is older than writing. In the ancient Near East small clay
+tokens stood for amounts of livestock and goods, and they were in use from
+the ninth millennium BC. Later the tokens were pressed into clay envelopes
+and then into flat tablets, and out of those marks came cuneiform. The
+question has not changed: how much is there of each product, and in how many
+places?
+[Cuneiform](https://en.wikipedia.org/wiki/Cuneiform) · [SPARQL 1.1 aggregates](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#aggregates)
 
 ## What we tell eyemind
 

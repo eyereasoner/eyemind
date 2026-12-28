@@ -18,11 +18,12 @@ granted, and which refused?
 
 ## Historical background
 
-RDF streams bring a sequence of graph-shaped records into a system. Jelly was
-designed as a compact format for transmitting that data. A badge request is a
-small case where event boundaries matter: each decision needs the request's
-own clearance alongside the standing department rules.
-[Jelly, design and evaluation](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+On 14 August 1973 Charles A. Walton received a United States patent for an
+electronic identification system in which a detector recognizes an object
+that comes near it, without touching. The patent names locks and keys among
+its uses. A badge reader at a door is such a detector. It only says who is
+there. Whether the door opens is for the rules to decide.
+[US patent 3,752,960](https://patents.google.com/patent/US3752960A/en) · [Jelly, design and evaluation](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ---
 

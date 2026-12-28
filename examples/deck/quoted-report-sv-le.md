@@ -10,7 +10,12 @@ Vilken rapport ger Milan gångpoängen 4? Vilken poäng registrerades?
 
 ## Historisk bakgrund
 
-Dörthe Arndt och Pierre-Antoine Champin beskriver hur Notation3 använder citerade grafer som värden. Här citerar varje rapport en graf med sitt påstående. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Det dubbla citattecknet började i marginalen. I handskrifter från 1400-talet
+stod ett tecken utanför vid varje rad av ett viktigt stycke, som inte alltid
+var ett citat. Senare kom tecknen att säga: det här är någon annans ord. Den
+skillnaden behöver rapporterna här. En rapport kan påstå poängen 4 medan
+mätningen säger något annat.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Vad vi berättar för eyemind
 

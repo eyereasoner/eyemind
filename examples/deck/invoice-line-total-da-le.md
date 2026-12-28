@@ -10,7 +10,12 @@ Hvor stort er det samlede beløb for Faktura-A?
 
 ## Historisk baggrund
 
-Specifikationen Peppol BIS Billing skelner mellem beløbene på fakturalinjerne og deres sum. Eksemplet beregner denne sum for en lille faktura. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol begyndte i maj 2008 som et europæisk projekt mellem elleve lande, så
+en virksomhed også kunne handle elektronisk med en myndighed i et andet
+land. Reglerne for fakturaer fastlægger, hvordan beløbene hænger sammen.
+Linjernes total er summen af deres nettobeløb, og det er den sum, eksemplet
+beregner.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Hvad vi fortæller eyemind
 

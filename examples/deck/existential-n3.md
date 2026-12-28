@@ -15,10 +15,12 @@ deterministically and use the same names in later inferences?
 
 ## Historical background
 
-RDF 1.1 described when a fresh IRI can stand in for a blank node. Giving a
-witness an identifier lets another statement refer to it. The example uses
-that pattern for the mother witness and the link back to the child.
-[RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+Thoralf Skolem published an influential proof about first-order logic in
+1920. The name lives on in *Skolemization*, which replaces "there is a
+mother" by a name built from the child. Every child then has its own mother,
+and the name can be used again. That is what the rule here does. Ann's
+mother is named after Ann, so a later rule can link her back to the child.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ---
 

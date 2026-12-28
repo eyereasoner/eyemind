@@ -14,14 +14,13 @@ Which invoice is large when all its recorded line amounts are added?
 
 ## Historical background
 
-The Notation3 builtins are defined in the W3C N3 Community Group's report
-*Notation3 Builtin Functions*, edited by William Van Woensel and Patrick
-Hochstenbach; it is not a W3C Standard. There `log:collectAllIn` "collects
-all values matching a given clause and adds them to a list", within a scope
-that defaults to the current document, and `math:greaterThan` checks that
-one number is greater than another. This example combines the two with
-`math:sum` to total and classify invoices.
-[Notation3 Builtin Functions, W3C N3 Community Group](https://w3c-cg.github.io/n3Builtins/)
+Blaise Pascal built a calculating machine in 1642, to spare his father, a
+supervisor of taxes in Rouen, laborious calculations. It could add and
+subtract, and carried the tens by itself. A sum over data has a difficulty
+of its own. The machine must know when it has seen every amount.
+`log:collectAllIn` answers that by collecting all matches in a list before
+the addition starts.
+[Pascaline](https://en.wikipedia.org/wiki/Pascaline) · [Notation3 Builtin Functions](https://w3c-cg.github.io/n3Builtins/)
 
 ---
 

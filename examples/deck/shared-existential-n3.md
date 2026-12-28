@@ -16,11 +16,12 @@ same unnamed individual. Does eyemind keep that witness shared?
 
 ## Historical background
 
-Notation3's original design allowed formulas and explicit quantification in
-the same document. Declaring a witness at document scope lets several
-statements refer to that same unknown individual. The example uses a universal
-rule to show the difference scope makes to witness identity.
-[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+Charles Sanders Peirce and his student Oscar Howard Mitchell arrived at
+quantifiers independently of Frege. In a paper of 1885 Peirce wrote Π for
+"every" and Σ for "some", in front of the formula, so that their order
+shows. Someone whom everybody loves needs the "some" first. Bob and Liz must
+then love the same person, and this example checks that they do.
+[Peirce's logic](https://plato.stanford.edu/entries/peirce-logic/) · [Quantifier](https://en.wikipedia.org/wiki/Quantifier_(logic))
 
 ---
 

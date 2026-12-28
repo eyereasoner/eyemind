@@ -14,11 +14,12 @@ Which quoted graph describes social links, and whom does each quoted graph menti
 
 ## Historical background
 
-Notation3 introduced quoted formulas as terms. RDF Schema also defined a
-vocabulary for representing lists. This example uses that list vocabulary to
-carry a quoted graph into SPARQL rules, which traverse the list and recover
-metadata about the represented statements.
-[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/) · [W3C, RDF Schema collections](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_collectionvocab)
+In 1931 Kurt Gödel gave every formula of arithmetic a number, so that
+arithmetic, which only knows numbers, could talk about its own formulas. The
+trick is general. A language that cannot quote can describe a quotation in
+the things it does have. SPARQL rules have lists, and so a quoted graph
+becomes a list of its triples here.
+[Gödel numbering](https://en.wikipedia.org/wiki/G%C3%B6del_numbering) · [RDF Schema collections](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_collectionvocab)
 
 ---
 

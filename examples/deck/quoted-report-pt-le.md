@@ -10,7 +10,12 @@ Qual relatório atribui a Milan a pontuação de marcha 4? Que pontuação foi r
 
 ## Contexto histórico
 
-Dörthe Arndt e Pierre-Antoine Champin descrevem como Notation3 usa grafos citados como valores. Neste exemplo cada relatório cita um grafo com a sua afirmação. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+As aspas duplas começaram na margem. Nos manuscritos do século XV, um sinal
+acompanhava por fora cada linha de uma passagem importante, que nem sempre
+era uma citação. Mais tarde, os sinais passaram a dizer: estas são palavras
+de outra pessoa. Os relatórios precisam aqui dessa distinção. Um relatório
+pode afirmar uma pontuação de 4 enquanto a medição diz outra coisa.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## O que dizemos ao eyemind
 

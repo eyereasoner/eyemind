@@ -14,11 +14,12 @@ Who may read the report when the membership policy is active?
 
 ## Historical background
 
-In the Notation3 submission, antecedents and consequents of implications are
-themselves formulas. Formulas can contain implications too, so an enabled
-policy can yield a rule. This deck uses that structure to give the policy an
-effect on later membership inferences.
-[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+In 1982 the philosopher Peter Suber invented Nomic, a game in which a move
+is a change to the rules. The players vote on it, and an adopted rule counts
+from then on. Laws and policies work that way as well. In this example the
+active policy is a fact, and what follows from it is a rule, which then
+decides who may read the report.
+[Nomic](https://en.wikipedia.org/wiki/Nomic) · [W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
 
 ---
 

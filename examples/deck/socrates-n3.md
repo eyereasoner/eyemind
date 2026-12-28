@@ -14,11 +14,13 @@ What follows when Socrates is human and humans are mortal?
 
 ## Historical background
 
-The Socrates syllogism makes a compact test of a modern vocabulary for
-describing classes. RDF Schema gave subclass links a standard meaning for the
-Web. The example expresses the inference as an N3 rule and uses the same class
-relation for humans and mortals.
-[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
+John Stuart Mill was not impressed by the argument about the mortal
+Socrates. Nothing, Mill wrote in *A System of Logic*, was ever proved by a
+syllogism that was not known, or assumed to be known, before. That is a fair
+description of a program too, and yet the program is useful. The graph says
+that Socrates is human and that humans are mortal, and the third statement
+appears only when a rule puts it there.
+[Mill, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/mill/) · [RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_subclassof)
 
 ---
 

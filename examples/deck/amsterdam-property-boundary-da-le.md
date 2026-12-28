@@ -10,7 +10,12 @@ En sag angår et træ i postnummerområde 1012. En anden sag ligger i 1019. Hvil
 
 ## Historisk baggrund
 
-Artikel 42 i bog 5 af den nederlandske borgerlige lovbog angiver to meter for træer og giver plads til en mindre lokal afstand. Postnummergrænserne og Amsterdam-ordningen i eksemplet er fiktive testdata. [Den nederlandske borgerlige lovbog, bog 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Nederlandene fik deres egen borgerlige lovbog i 1838 med stærk fransk
+indflydelse. Den nuværende Bog 5 om tingsrettigheder trådte i kraft den 1.
+januar 1992. Artikel 42 holder træer to meter fra skellet og lader en lokal
+regel tillade mindre. Derfor begynder en sag om et træ i Amsterdam med
+adressen. Postnummerområderne og Amsterdam-reglen i eksemplet er opdigtede.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Bog 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Hvad vi fortæller eyemind
 

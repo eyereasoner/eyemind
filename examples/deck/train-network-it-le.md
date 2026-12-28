@@ -10,7 +10,12 @@ Quali città si raggiungono in treno da Amsterdam? Si può tornare al punto di p
 
 ## Contesto storico
 
-Roy e Warshall hanno studiato la chiusura transitiva, che raccoglie i collegamenti ottenuti concatenando tratte dirette. L’esempio esprime questa relazione con regole. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+La prima ferrovia dei Paesi Bassi aprì nel 1839 sul breve tratto tra
+Amsterdam e Haarlem. Nel 1847 arrivava all’Aia e a Rotterdam. Da allora un
+viaggiatore può chiedere quali città raggiunge una catena di treni. In
+matematica è la chiusura transitiva dei collegamenti diretti, e qui la
+calcolano le regole.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Che cosa diciamo a eyemind
 

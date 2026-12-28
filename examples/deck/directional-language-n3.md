@@ -14,11 +14,13 @@ Can display labels preserve Arabic and English writing directions?
 
 ## Historical background
 
-JSON-LD 1.1 introduced explicit base direction so a string could carry a
-display direction alongside its language. RDF 1.2 added directional
-language-tagged strings to the graph model itself. The example checks that the
-direction survives a rule that passes a label through to a display value.
-[W3C, JSON-LD 1.1](https://www.w3.org/TR/json-ld11/#base-direction) · [W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+The ancient Greeks sometimes carved their lines alternately from left to
+right and from right to left. They called it *boustrophedon*, as the ox
+turns while ploughing. Arabic and English fixed their directions, and so a
+page that mixes them has to know which is which. JSON-LD 1.1 and RDF 1.2
+record it with the text. Here the direction survives the rule that copies a
+label.
+[Boustrophedon](https://en.wikipedia.org/wiki/Boustrophedon) · [Unicode Bidirectional Algorithm](https://www.unicode.org/reports/tr9/) · [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/)
 
 ---
 

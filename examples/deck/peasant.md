@@ -22,10 +22,10 @@ the computer show each row?**
 
 ## Historical background
 
-The Rhind Mathematical Papyrus preserves Egyptian calculations that make
-successive multiples by doubling and add selected rows. The example uses a
-related two-column procedure. Halving one factor and testing for oddness tells
-which of the doubled multiples to add.
+The Rhind Mathematical Papyrus, written about 1550 BC, preserves Egyptian
+calculations that make successive multiples by doubling and add selected
+rows. The example uses a related two-column procedure. Halving one factor
+and testing for oddness tells which of the doubled multiples to add.
 [University of St Andrews, Egyptian Papyri](https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/)
 
 ---

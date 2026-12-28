@@ -10,7 +10,12 @@ Welche Städte sind von Amsterdam aus mit der Bahn erreichbar? Ist auch die Rüc
 
 ## Historischer Hintergrund
 
-Roy und Warshall untersuchten die transitive Hülle. Sie enthält alle Verbindungen, die sich aus aufeinanderfolgenden direkten Strecken ergeben. Hier beschreiben Regeln diese Beziehung. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+Die erste Eisenbahn der Niederlande fuhr 1839 auf der kurzen Strecke
+zwischen Amsterdam und Haarlem. Bis 1847 reichte sie nach Den Haag und
+Rotterdam. Seitdem kann ein Reisender fragen, welche Städte eine Kette von
+Zügen erreicht. In der Mathematik heißt das die transitive Hülle der
+direkten Verbindungen, und die Regeln hier berechnen sie.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Was wir eyemind mitteilen
 

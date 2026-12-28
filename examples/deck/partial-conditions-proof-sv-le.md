@@ -12,10 +12,11 @@ sin integritet?
 
 ## Historisk bakgrund
 
-Med ett nollkunskapsbevis kan Bo visa kontrollanten att ett villkor är
-uppfyllt utan att avslöja sitt födelsedatum eller sin inkomst. Ålderskontrollen
-är också ett exempel i W3C:s implementeringsguide.
-[W3C om predikatbevis](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+År 1982 frågade Andrew Yao hur två miljonärer kan ta reda på vem som är
+rikast utan att berätta för varandra vad de äger. Ur gåtan växte forskning
+om att räkna med tal som förblir hemliga. Bos fråga har samma form. Ligger
+en dold inkomst under en gräns, och ett dolt födelsedatum före en viss dag?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Vad vi berättar för eyemind
 

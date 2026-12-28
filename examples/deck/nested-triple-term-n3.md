@@ -14,10 +14,13 @@ Which relationship sits inside the claim inside the review?
 
 ## Historical background
 
-RDF 1.2 allows a triple term to occur inside another triple term. A
-description can therefore reach through a review to the statement it concerns
-with a nested pattern. The example makes both levels visible.
-[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+A review of a claim is a statement about a statement about a statement. With
+the reification of 1999 each level cost four extra triples, and a query had
+to put them together again. The alternative that Olaf Hartig and Bryan
+Thompson published in 2014 was meant to make such metadata usable. In RDF
+1.2 a triple term may hold another, so the review contains the claim, and
+the claim the relationship.
+[Hartig and Thompson, *Foundations of an Alternative Approach to Reification in RDF*](https://arxiv.org/abs/1406.3399) · [RDF 1.2 Concepts](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
 
 ---
 

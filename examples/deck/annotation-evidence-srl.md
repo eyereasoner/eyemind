@@ -14,11 +14,12 @@ Can the statement, its identifier, its author and its recording date all be reco
 
 ## Historical background
 
-RDF 1.2 added triple terms and generalized the connection between a statement
-and a reifier. A named reifier can carry an author and recording date about
-the statement associated with it. The rules here join those facts to the
-original statement.
-[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+Who said it, and when? On 30 April 2013 W3C published PROV, a family of
+documents for recording where data comes from: the things involved, the
+activities that made them and the people responsible. RDF 1.2 makes it
+possible to attach such facts to a single statement. Here the statement's
+reifier carries its author and its date.
+[PROV Overview](https://www.w3.org/TR/prov-overview/) · [RDF 1.2 Concepts](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
 
 ---
 

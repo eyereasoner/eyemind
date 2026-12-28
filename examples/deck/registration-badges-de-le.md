@@ -10,7 +10,12 @@ Welchen Ausweis erhält jede registrierte Person? Wer trägt Bobs Ausweis?
 
 ## Historischer Hintergrund
 
-Bei der Skolemisierung hängt ein Existenzzeuge von zuvor festgelegten Werten ab. Hier bestimmt der Name der Person den Ausweis. [Historische Quelle](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Der norwegische Logiker Thoralf Skolem veröffentlichte 1920 einen
+einflussreichen Beweis über die Logik erster Stufe. Sein Name lebt in der
+Skolemisierung fort: Statt „es gibt einen Ausweis“ steht dort ein Name, der
+aus dem Wert gebildet ist, von dem der Ausweis abhängt. Hier ist das der
+Name des Besuchers. So bekommt jeder Besucher einen eigenen Ausweis.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Was wir eyemind mitteilen
 

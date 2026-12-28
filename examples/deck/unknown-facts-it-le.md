@@ -14,14 +14,13 @@ risultati possiamo già calcolare?
 
 ## Contesto storico
 
-Jan Łukasiewicz e Clarence Irving Lewis posero le basi della logica a
-tre valori; Łukasiewicz la sviluppò per il problema dei futuri
-contingenti. Kleene usò un terzo valore per ciò che nessun algoritmo può
+Jan Łukasiewicz pubblicò nel 1920 la prima logica a tre valori esplicita.
+Nel 1938 Stephen Kleene usò un terzo valore per ciò che nessun algoritmo può
 decidere come vero o falso. Nella sua logica forte vero O sconosciuto è
 vero, e falso E sconosciuto è falso. SQL usa parte di questa logica nei
 confronti con NULL. Questo esempio decide una congiunzione e una
 disgiunzione allo stesso modo quando l’affitto è sconosciuto.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Che cosa diciamo a eyemind
 

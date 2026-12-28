@@ -12,10 +12,12 @@ und dabei seine Privatsphäre wahren?
 
 ## Historischer Hintergrund
 
-Mit einem Zero-Knowledge-Beweis kann Bo dem Prüfer zeigen, dass eine
-Bedingung erfüllt ist, ohne sein Geburtsdatum oder sein Einkommen
-preiszugeben. Die Altersprüfung ist auch ein Beispiel im W3C-Leitfaden.
-[W3C über Prädikatbeweise](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+1982 fragte Andrew Yao, wie zwei Millionäre herausfinden können, wer von
+ihnen reicher ist, ohne einander ihr Vermögen zu verraten. Aus dem Rätsel
+entstand die Forschung zum Rechnen mit Zahlen, die geheim bleiben. Bos Frage
+hat dieselbe Form. Liegt ein verborgenes Einkommen unter einer Grenze und
+ein verborgenes Geburtsdatum vor einem bestimmten Tag?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Was wir eyemind mitteilen
 

@@ -10,7 +10,12 @@ Hvilke beskeder kommer ind i eller falder ud af vinduet? Hvornår er dørens til
 
 ## Historisk baggrund
 
-Ved behandling af strømme gemmer vinduer de seneste data. Her måles vinduets størrelse i antal beskeder. [Historisk kilde](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Omkring 2003 opstod systemer som Aurora, der besvarer spørgsmål om data, som
+bliver ved med at komme. Sådan en strøm har ingen ende, så systemet ser kun
+på et stykke ad gangen. Et glidende vindue er sådan et stykke. Den nyeste
+besked kommer ind, og den ældste falder ud. Denne dørovervågning husker på
+den måde de seneste tre beskeder.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Hvad vi fortæller eyemind
 

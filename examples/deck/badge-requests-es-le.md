@@ -10,7 +10,12 @@
 
 ## Contexto histórico
 
-Jelly se creó como formato binario RDF para flujos y otros usos. Cada mensaje del ejemplo contiene una o varias solicitudes de acceso. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+El 14 de agosto de 1973 Charles A. Walton obtuvo una patente estadounidense
+para un sistema en el que un detector reconoce un objeto cercano sin
+tocarlo. La patente menciona cerraduras y llaves entre sus usos. Un lector
+de tarjetas junto a una puerta es un detector de ese tipo. Solo dice quién
+está ahí. Si la puerta se abre, lo deciden las reglas.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Qué le decimos a eyemind
 

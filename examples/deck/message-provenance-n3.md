@@ -14,11 +14,12 @@ How can a report stay tied to its station when successive messages use the same 
 
 ## Historical background
 
-Named graphs allow provenance about a graph to be written outside its
-contents. RDF Messages add a boundary around each dataset sent in a stream.
-This example relies on both distinctions when matching a named graph's
-reporter to its readings.
-[Named Graphs, Provenance and Trust](https://tjkopena.com/wiki/uploads/Papers/carroll-2005.pdf) · [RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
+In 2005 Jeremy Carroll, Christian Bizer, Pat Hayes and Patrick Stickler gave
+RDF graphs names, so that a graph could be the subject of statements about
+who vouched for it. SPARQL took named graphs up, and TriG writes them down.
+This example adds the boundary of a message around them. When two stations
+use the same graph name, each name still means the graph in its own message.
+[Named Graphs, Provenance and Trust](https://tjkopena.com/wiki/uploads/Papers/carroll-2005.pdf) · [Named graph](https://en.wikipedia.org/wiki/Named_graph)
 
 ---
 

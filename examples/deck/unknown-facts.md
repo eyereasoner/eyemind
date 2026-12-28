@@ -11,10 +11,10 @@ each open outcome lack?
 
 ## Historical background
 
-Jan Łukasiewicz and Stephen Cole Kleene gave logics with a third truth
-value between true and false. In Kleene's strong logic, false AND unknown
-is false and true OR unknown is true, since either answer for the unknown
-value gives the same result. SQL uses a fragment of that logic for
+Jan Łukasiewicz published a logic with a third truth value in 1920, and
+Stephen Cole Kleene another in 1938. In Kleene's strong logic, false AND
+unknown is false and true OR unknown is true, since either answer for the
+unknown value gives the same result. SQL uses a fragment of that logic for
 comparisons with NULL. Here, the rules decide a conjunction and a
 disjunction the same way while the rent is still unknown.
 [Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)

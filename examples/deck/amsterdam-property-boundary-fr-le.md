@@ -10,7 +10,13 @@ Un dossier concerne un arbre de la zone postale 1012. Un second dossier se trouv
 
 ## Contexte historique
 
-L’article 42 du livre 5 du Code civil néerlandais fixe deux mètres pour les arbres et laisse place à une distance locale plus petite. Les bornes de code postal et le règlement d’Amsterdam de l’exemple sont des données de test fictives. [Code civil néerlandais, livre 5, article 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Les Pays-Bas ont reçu leur propre Code civil en 1838, sous une forte
+influence française. L’actuel Livre 5, sur les droits réels, est en vigueur
+depuis le 1er janvier 1992. Son article 42 tient les arbres à deux mètres de
+la limite et permet à une règle locale de réduire cette distance. C’est
+pourquoi un dossier sur un arbre d’Amsterdam commence par l’adresse. Les
+zones postales et la règle d’Amsterdam de l’exemple sont fictives.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Livre 5, article 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Ce que nous indiquons à eyemind
 

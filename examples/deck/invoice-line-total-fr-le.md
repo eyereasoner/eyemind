@@ -10,7 +10,12 @@ Quel est le total de la Facture-A ?
 
 ## Contexte historique
 
-La spécification Peppol BIS Billing distingue les montants des lignes et leur total. L’exemple applique cette somme à une petite facture. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol a commencé en mai 2008 comme un projet européen de onze pays, pour
+qu’une entreprise puisse aussi traiter par voie électronique avec
+l’administration d’un autre pays. Ses règles de facturation fixent les liens
+entre les montants. Le total des lignes est la somme de leurs montants nets,
+et c’est cette somme que calcule l’exemple.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Ce que nous indiquons à eyemind
 

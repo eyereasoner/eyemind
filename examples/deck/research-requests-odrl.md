@@ -17,11 +17,13 @@ recorded. Requests arrive one by one, as RDF Messages in a
 
 ## Historical background
 
-ODRL 2.2 standardized a way to express policy rules independently of the data
-carrying the request. RDF streaming formats later made it practical to deliver
-a succession of such requests. Here each Jelly message supplies its own
-request and evidence for the same standing research policy.
-[W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/) · [Jelly serialization specification](https://jelly-rdf.github.io/dev/specification/serialization/)
+In 2002 the first Creative Commons licences appeared, in a few standard
+forms. Most of them allow reuse on one condition, that the maker is named.
+ODRL calls such a condition a *duty*, and version 2.2 became a W3C
+Recommendation in 2018. The archive here works the same way. Research is
+allowed once the attribution is on record, so one request has to wait for
+its evidence.
+[Creative Commons license](https://en.wikipedia.org/wiki/Creative_Commons_license) · [ODRL 2.2](https://www.w3.org/TR/odrl-model/)
 
 ---
 

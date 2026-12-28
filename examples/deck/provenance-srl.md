@@ -14,11 +14,12 @@ Which places connect through strong evidence, and who reported each link?
 
 ## Historical background
 
-RDF 1.2 introduced triple terms to let statements participate in the graph
-data model as terms. This makes it possible to attach evidence to a statement
-through a reifier and to query that relationship. The example uses the
-distinction to carry a source across a rule that accepts strong links.
-[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+*Provenance* comes from the French *provenir*, to come from. Museums use it
+for the chain of owners behind a work. Titian's *Diana and Actaeon* has a
+complete one, back to Philip II of Spain, for whom it was painted in the
+1550s. The links in this example keep a chain as well. Each connection a
+rule derives still says who reported it.
+[Provenance](https://en.wikipedia.org/wiki/Provenance) · [RDF 1.2 Concepts](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
 
 ---
 

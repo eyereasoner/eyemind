@@ -10,12 +10,13 @@ coprime, and what are 84/126, 1071/462, 17/51 and 10/7 in lowest terms?
 
 ## Historical background
 
-Book VII of Euclid's Elements finds the greatest common measure of two
-numbers by repeatedly subtracting the smaller from the larger, then
-continuing with the remainder, until a remainder measures the number before
-it (Proposition 2). Proposition 1 shows that when the process ends at the
-unit, the numbers are prime to one another. Taking a remainder does a whole
-run of those subtractions at once, which is the step the rules recurse on.
+Book VII of Euclid's Elements, from about 300 BC, finds the greatest common
+measure of two numbers by repeatedly subtracting the smaller from the
+larger, then continuing with the remainder, until a remainder measures the
+number before it (Proposition 2). Proposition 1 shows that when the process
+ends at the unit, the numbers are prime to one another. Taking a remainder
+does a whole run of those subtractions at once, which is the step the rules
+recurse on.
 [Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)
 
 ## What we tell eyemind

@@ -19,11 +19,12 @@ mothers apart?
 
 ## Historical background
 
-Notation3's explicit quantifiers can occur with nested formulas. The outer
-universal and the inner existential play the familiar roles of a statement
-about every individual and a corresponding witness for each one. This example
-makes their scopes visible in the derived instances.
-[W3C Team Submission, Notation3 quantification](https://www.w3.org/TeamSubmission/n3/)
+"Everyone has a mother" puts one quantifier inside another. Aristotle's
+syllogisms had no way to do that. Gottlob Frege's *Begriffsschrift* of 1879
+did, and made the order of "every" and "some" part of the notation. The
+order matters here. For every person there is a mother, but not one mother
+for every person, and the program has to keep them apart.
+[Frege](https://plato.stanford.edu/entries/frege/) · [W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
 
 ---
 

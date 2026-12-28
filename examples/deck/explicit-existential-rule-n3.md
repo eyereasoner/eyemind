@@ -15,12 +15,12 @@ give each a deterministically named mother?
 
 ## Historical background
 
-Notation3's quantifiers originally let rule authors mark universal variables
-and existential witnesses in formulas. RDF 1.1 also described using fresh
-Skolem IRIs when applications need an identifier in place of a blank node.
-This example combines explicit scope with a computed identifier for each
-witness.
-[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/) · [RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+The signs of logic are younger than its ideas. Giuseppe Peano wrote ∃x for
+"there is an x" in 1897. It took until 1935 before Gerhard Gentzen turned
+the A of "all" upside down to match it. Notation3 can also declare its
+variables explicitly, with `@forAll` and `@forSome`. In this example every
+human is declared, and the mother gets a computed name.
+[Quantifier](https://en.wikipedia.org/wiki/Quantifier_(logic)) · [W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
 
 ---
 

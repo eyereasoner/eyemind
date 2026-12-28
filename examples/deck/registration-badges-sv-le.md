@@ -10,7 +10,12 @@ Vilken bricka får varje registrerad besökare? Vem har Bobs bricka?
 
 ## Historisk bakgrund
 
-Vid skolemisering beror ett existensvittne på redan valda värden. Här bestämmer besökarens namn vilken bricka som tilldelas. [Historisk källa](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Den norske logikern Thoralf Skolem publicerade 1920 ett inflytelserikt bevis
+om första ordningens logik. Hans namn lever kvar i skolemisering: i stället
+för "det finns en bricka" skriver man ett namn som är bildat av det värde
+brickan beror på. Här är det besökarens namn. Varje besökare får på så sätt
+sin egen bricka.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Vad vi berättar för eyemind
 

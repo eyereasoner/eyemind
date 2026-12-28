@@ -11,12 +11,13 @@ also stated to be different. What follows, and where is the conflict?
 
 ## Historical background
 
-OWL 2 included the RL profile to support rule-based entailment, and its
-specification lists the entailment as a table of named rules. Family
-relationships make the rule patterns easy to see, since a declared property
-can imply another relationship between the same people or connect
-relationships along a chain.
-[W3C, OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)
+Family relations show quickly what an ontology language can say. The first
+OWL, of 2004, had inverse and functional properties, but could not define a
+relationship as a chain of others, such as uncle. OWL 2 added that in 2009,
+and its RL profile lists the rules by which such statements lead to
+conclusions. The grandparent here follows from a chain. The two fathers
+clash, because a person has only one and these two are said to be different.
+[OWL 2 New Features and Rationale](https://www.w3.org/TR/owl2-new-features/#F8:_Property_Chain_Inclusion) · [OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)
 
 ## What we tell eyemind
 

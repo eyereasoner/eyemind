@@ -22,10 +22,13 @@ the top class `n0`. At every level the path splits three ways: a member of
 
 ## Historical background
 
-The Deep Taxonomy benchmark dates to the WellnessRules project. Scaling it to
-100 levels keeps the rule pattern fixed while increasing the depth of one
-backward proof.
-[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+The third-century philosopher Porphyry introduced Aristotle's *Categories*
+with a classification in which every class falls under a wider one. Later
+editors drew it as a tree, and through Boethius's Latin it became standard
+teaching. The Deep Taxonomy benchmark, from the WellnessRules project of
+2009, is such a tree with most of its branches cut off. This version has a
+hundred levels.
+[Porphyrian tree](https://en.wikipedia.org/wiki/Porphyrian_tree) · [Boley, Osmun and Craig, *WellnessRules*](https://link.springer.com/chapter/10.1007/978-3-642-04985-9_7)
 
 ---
 

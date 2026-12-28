@@ -10,7 +10,13 @@ Quels messages entrent dans la fenêtre ou en sortent, et quand peut-on détermi
 
 ## Contexte historique
 
-Le traitement de flux utilise des fenêtres pour conserver les données récentes. Dans cet exemple la taille est exprimée en nombre de messages. [Source historique](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Vers 2003 sont apparus des systèmes comme Aurora, qui répondent à des
+questions sur des données arrivant sans cesse. Un tel flux n’a pas de fin,
+et le système n’en regarde donc qu’une partie à la fois. Une fenêtre
+glissante est une telle partie. Le message le plus récent y entre et le plus
+ancien en sort. Cette surveillance de porte retient ainsi les trois derniers
+messages.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Ce que nous indiquons à eyemind
 

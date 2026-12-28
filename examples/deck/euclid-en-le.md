@@ -18,10 +18,10 @@ what are 84/126, 1071/462, 17/51 and 10/7 in lowest terms?
 
 ## Historical background
 
-Book VII of Euclid's Elements gives the ancient procedure of repeatedly
-subtracting the smaller number and uses it to find the greatest common
-measure. Computing a remainder performs a whole run of those subtractions at
-once.
+Book VII of Euclid's Elements, from about 300 BC, gives the ancient
+procedure of repeatedly subtracting the smaller number and uses it to find
+the greatest common measure. Computing a remainder performs a whole run of
+those subtractions at once.
 [Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)
 
 ---

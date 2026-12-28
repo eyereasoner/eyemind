@@ -10,7 +10,12 @@ Vilka meddelanden går in i och ut ur fönstret? När blir dörrens tillstånd e
 
 ## Historisk bakgrund
 
-Vid strömbehandling behåller fönster aktuella data. Här mäts fönstrets storlek i antal meddelanden. [Historisk källa](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Omkring 2003 kom system som Aurora, som besvarar frågor om data som hela
+tiden fylls på. En sådan ström har inget slut, så systemet ser bara på en
+del i taget. Ett glidande fönster är en sådan del. Det nyaste meddelandet
+kommer in och det äldsta faller bort. Den här dörrövervakningen minns på så
+sätt de tre senaste meddelandena.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Vad vi berättar för eyemind
 

@@ -10,7 +10,12 @@ Quel badge reçoit chaque visiteur inscrit ? Qui porte le badge de Bob ?
 
 ## Contexte historique
 
-Dans la skolémisation, un témoin d’existence dépend de valeurs choisies auparavant. Ici, le nom du visiteur détermine son badge. [Source historique](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Le logicien norvégien Thoralf Skolem publia en 1920 une preuve influente sur
+la logique du premier ordre. Son nom survit dans la skolémisation : au lieu
+de « il existe un badge », on écrit un nom construit à partir de la valeur
+dont ce badge dépend. Ici, c’est le nom du visiteur. Chaque visiteur reçoit
+ainsi son propre badge.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Ce que nous indiquons à eyemind
 

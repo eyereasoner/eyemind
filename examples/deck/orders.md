@@ -9,11 +9,13 @@ own invoice and attach both details to the appropriate invoice?
 
 ## Historical background
 
-SPARQL 1.1 describes how a blank node in a `CONSTRUCT` template denotes a
-fresh node for each solution and can appear together in several triples of
-that solution. The invoice rule uses the same grouping of triples. A new
-invoice node holds both its customer and its total.
-[SPARQL 1.1 graph templates](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#construct)
+A web of data needs new things as well as links between known ones. The
+first SPARQL Recommendation of January 2008 had a way to make them: a blank
+node in the template of `CONSTRUCT` stands for a fresh node in every
+solution. SPARQL 1.1 kept that in 2013. The invoice rule follows the same
+principle. Two orders with the same customer and total still get two
+invoices.
+[SPARQL Query Language for RDF, 2008](https://www.w3.org/TR/rdf-sparql-query/) · [SPARQL 1.1 graph templates](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#templatesWithBNodes)
 
 ## What we tell eyemind
 

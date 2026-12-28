@@ -14,11 +14,13 @@ Can two observations reuse a blank-node label without becoming the same observat
 
 ## Historical background
 
-The RDF Stream Processing Community Group described RDF Messages as a way to
-exchange a sequence of separately scoped RDF payloads. Here an empty payload
-has a place in that sequence, and blank-node labels reused across payloads
-still identify separate nodes.
-[RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
+Telling where one message stops and the next begins is an old problem in
+communication. Among the control characters of ASCII are *start of heading*,
+*start of text* and *end of text*. They print nothing, and only mark the
+borders. RDF Messages give a stream of graphs such borders. Even an empty
+message then counts as one, and so a heartbeat can say no more than "still
+here".
+[C0 and C1 control codes](https://en.wikipedia.org/wiki/C0_and_C1_control_codes) · [RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
 
 ---
 

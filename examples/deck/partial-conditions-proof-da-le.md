@@ -12,10 +12,12 @@ privatliv?
 
 ## Historisk baggrund
 
-Med et nulvidensbevis kan Bo vise kontrollanten, at en betingelse er opfyldt,
-uden at afsløre sin fødselsdato eller sin indkomst. Alderstesten er også et
-eksempel i W3C's implementeringsvejledning.
-[W3C om prædikatbeviser](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+I 1982 spurgte Andrew Yao, hvordan to millionærer kan finde ud af, hvem der
+er rigest, uden at fortælle hinanden, hvad de ejer. Af den gåde voksede
+forskning i at regne med tal, der forbliver hemmelige. Bos spørgsmål har
+samme form. Ligger en skjult indkomst under en grænse, og en skjult
+fødselsdato før en bestemt dag?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Hvad vi fortæller eyemind
 

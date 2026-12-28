@@ -10,7 +10,12 @@
 
 ## Contexto histórico
 
-En la skolemización, un testigo de la existencia depende de valores fijados antes. Aquí el nombre del visitante determina la credencial. [Fuente histórica](https://en.wikipedia.org/wiki/Skolem_normal_form)
+El lógico noruego Thoralf Skolem publicó en 1920 una demostración influyente
+sobre la lógica de primer orden. Su nombre pervive en la skolemización: en
+lugar de «existe una tarjeta» se escribe un nombre construido con el valor
+del que depende esa tarjeta. Aquí es el nombre del visitante. Cada visitante
+recibe así su propia tarjeta.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Qué le decimos a eyemind
 

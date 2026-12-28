@@ -14,14 +14,13 @@ outcomes can we already compute?
 
 ## Historical background
 
-Jan Łukasiewicz and Clarence Irving Lewis laid the foundations of
-three-valued logic; Łukasiewicz developed it for the problem of future
-contingents. Kleene used a third value for what no algorithm can decide
-as true or false. In his strong logic, true OR unknown is true, and false
-AND unknown is false. SQL uses part of that logic for comparisons with
-NULL. This example decides a conjunction and a disjunction the same way
-when the rent is unknown.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+Jan Łukasiewicz published the first explicit three-valued logic in 1920. In
+1938 Stephen Kleene used a third value for what no algorithm can decide as
+true or false. In his strong logic, true OR unknown is true, and false AND
+unknown is false. SQL uses part of that logic for comparisons with NULL.
+This example decides a conjunction and a disjunction the same way when the
+rent is unknown.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## What we tell eyemind
 

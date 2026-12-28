@@ -14,11 +14,13 @@ Which observation raises an alarm when a sensor reports 21, 29 and 22 degrees?
 
 ## Historical background
 
-The RDF Messages design gives event-oriented RDF data explicit boundaries. The
-observation example shows why those boundaries matter. A temperature and the
-observation it qualifies travel in the same message, so applying the alert
-rule to one observation cannot pick up another observation's reading.
-[RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
+When the International Meteorological Organization was agreed on in Vienna
+in September 1873, its purpose was to exchange observations between
+countries. A temperature is worth little in such an exchange without its
+station and its time. The same holds for the sensors here. Each message
+keeps a reading together with the observation it belongs to, so an alert
+cannot land on the wrong one.
+[International Meteorological Organization](https://en.wikipedia.org/wiki/International_Meteorological_Organization) · [RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
 
 ---
 

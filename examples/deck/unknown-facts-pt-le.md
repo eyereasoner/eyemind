@@ -14,15 +14,13 @@ calcular?
 
 ## Contexto histórico
 
-Jan Łukasiewicz e Clarence Irving Lewis lançaram as bases da lógica
-trivalente; Łukasiewicz desenvolveu-a para o problema dos futuros
-contingentes. Kleene usou um terceiro valor para aquilo que nenhum
-algoritmo consegue decidir como verdadeiro ou falso. Na sua lógica forte,
-verdadeiro OU desconhecido é verdadeiro, e falso E desconhecido é falso.
-O SQL usa parte dessa lógica nas comparações com NULL. Este exemplo
-decide uma conjunção e uma disjunção da mesma forma quando a renda é
-desconhecida.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+Jan Łukasiewicz publicou em 1920 a primeira lógica trivalente explícita. Em
+1938, Stephen Kleene usou um terceiro valor para o que nenhum algoritmo pode
+decidir como verdadeiro ou falso. Na sua lógica forte, verdadeiro OU
+desconhecido é verdadeiro, e falso E desconhecido é falso. O SQL usa parte
+dessa lógica nas comparações com NULL. Este exemplo decide uma conjunção e
+uma disjunção da mesma forma quando a renda é desconhecida.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## O que dizemos ao eyemind
 

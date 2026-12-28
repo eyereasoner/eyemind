@@ -23,10 +23,13 @@ thousand steps be shown and checked?**
 
 ## Historical background
 
-Deep Taxonomy was developed for WellnessRules and reused in research on rule
-reasoning. At 1,000 levels the test keeps the same one-fact starting point
-while extending the chain the proof has to follow.
-[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+In 1735 Carl Linnaeus published the first edition of *Systema Naturae*,
+during a stay in the Netherlands. It ordered nature in kingdoms, classes,
+orders, genera and species. Five levels were enough for all animals, plants
+and minerals. The Deep Taxonomy benchmark, from the WellnessRules project of
+2009, asks what happens when the levels keep coming. Here there are a
+thousand.
+[Systema Naturae](https://en.wikipedia.org/wiki/Systema_Naturae) · [Boley, Osmun and Craig, *WellnessRules*](https://link.springer.com/chapter/10.1007/978-3-642-04985-9_7)
 
 ---
 

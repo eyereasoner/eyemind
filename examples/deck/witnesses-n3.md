@@ -15,11 +15,12 @@ record use the same name, while different orders get different records?
 
 ## Historical background
 
-RDF 1.1 recorded the practice of replacing blank nodes with fresh IRIs when
-applications need stable references. Here a delivery witness gets an
-identifier computed for its paid order, so later statements can describe the
-delivery itself.
-[RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+About 1750 BC a customer in Mesopotamia sent a clay tablet to the copper
+merchant Ea-nāṣir to complain about a delivery. Someone named Arbituram
+wrote that the copper had not come at all. A record per delivery settles
+such a dispute, provided everyone means the same delivery. Here each paid
+order gets one record, and both statements about it use the same name.
+[Complaint tablet to Ea-nāṣir](https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir) · [RDF 1.1, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
 
 ---
 

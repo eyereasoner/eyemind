@@ -10,7 +10,12 @@ Quelles demandes donnent accès au service demandé ?
 
 ## Contexte historique
 
-Jelly a été conçu comme format binaire RDF pour les flux, entre autres usages. Chaque message de cet exemple transporte une ou plusieurs demandes d’accès. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Le 14 août 1973, Charles A. Walton obtint un brevet américain pour un
+système dans lequel un détecteur reconnaît un objet proche sans le toucher.
+Le brevet cite les serrures et les clés parmi ses usages. Un lecteur de
+badges près d’une porte est un tel détecteur. Il dit seulement qui est là.
+Ce sont les règles qui décident si la porte s’ouvre.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Ce que nous indiquons à eyemind
 

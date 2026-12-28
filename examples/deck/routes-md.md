@@ -10,10 +10,12 @@ Can we get to Hill from the Depot while Museum is closed?
 
 ## Historical background
 
-The [SWI-Prolog manual](https://www.swi-prolog.org/pldoc/man?section=tabling-non-termination)
-uses rail connections to explain how a recursive search can revisit the
-same question. Its example uses tabling. Here forward rules add each stop
-once, even when two trains make a loop.
+Konrad Zuse invented breadth-first search in 1945, in a rejected doctoral
+thesis that was not published until 1972. Edward F. Moore found the method
+again in 1959 and used it for the shortest way out of a maze. It visits
+every place once, so a loop cannot hold it up. The rounds of rules in this
+example do the same with the stops of the line.
+[Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search)
 
 ## What we tell eyemind
 

@@ -10,7 +10,13 @@ Welcher Bericht gibt für Milan den Gehwert 4 an? Welcher Messwert wurde aufgeze
 
 ## Historischer Hintergrund
 
-Dörthe Arndt und Pierre-Antoine Champin beschreiben, wie Notation3 zitierte Graphen als Werte verwendet. Hier zitiert jeder Bericht einen Graphen mit seiner Aussage. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Das doppelte Anführungszeichen begann am Rand. In Handschriften des 15.
+Jahrhunderts stand außen neben jeder Zeile einer wichtigen Stelle ein
+Zeichen, und nicht immer war sie ein Zitat. Später sagten die Zeichen: Das
+sind die Worte eines anderen. Diesen Unterschied brauchen die Berichte hier.
+Ein Bericht kann einen Wert von 4 behaupten, während die Messung etwas
+anderes sagt.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Was wir eyemind mitteilen
 

@@ -9,7 +9,7 @@ can we be sure of, and what would we have to look at the car for?
 
 ## Historical background
 
-Gerhard Gentzen's natural deduction of 1934 has a rule for reasoning from
+Gerhard Gentzen's natural deduction of 1935 has a rule for reasoning from
 "A or B": what follows from each of the two follows from the
 disjunction. See the
 [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/).

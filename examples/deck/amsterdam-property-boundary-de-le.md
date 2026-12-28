@@ -10,7 +10,13 @@ Ein Dossier betrifft einen Baum im Postleitzahlgebiet 1012. Ein zweites Dossier 
 
 ## Historischer Hintergrund
 
-Artikel 42 von Buch 5 des niederländischen Bürgerlichen Gesetzbuchs nennt zwei Meter für Bäume und lässt Raum für einen kleineren örtlichen Abstand. Die Postleitzahlgrenzen und die Amsterdamer Regelung im Beispiel sind fiktive Testdaten. [Niederländisches Bürgerliches Gesetzbuch, Buch 5, Artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Die Niederlande erhielten 1838 ein eigenes Bürgerliches Gesetzbuch mit
+starkem französischem Einfluss. Das heutige Buch 5 über Sachenrechte gilt
+seit dem 1. Januar 1992. Artikel 42 hält Bäume zwei Meter von der Grenze
+fern und lässt örtliche Regeln mit kleinerem Abstand zu. Deshalb beginnt
+eine Akte über einen Amsterdamer Baum mit der Adresse. Die
+Postleitzahlgebiete und die Amsterdamer Regelung im Beispiel sind fiktiv.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Buch 5, Artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Was wir eyemind mitteilen
 

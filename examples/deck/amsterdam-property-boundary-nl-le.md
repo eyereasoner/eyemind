@@ -14,11 +14,13 @@ welke gegevens zijn nodig voor de vervolgvragen?
 
 ## Historische achtergrond
 
-Artikel 42 van Boek 5 van het Burgerlijk Wetboek noemt twee meter
-voor bomen en laat ruimte voor een kleinere plaatselijke afstand. De
-postcodegrenzen en de Amsterdamse regeling in het voorbeeld zijn
-fictieve testgegevens.
-[Burgerlijk Wetboek Boek 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Nederland kreeg in 1838 een eigen Burgerlijk Wetboek, met veel Franse
+invloed. Het huidige Boek 5, over zakelijke rechten, geldt sinds 1 januari
+1992. Artikel 42 houdt bomen op twee meter van de grens en laat een
+plaatselijke regel minder toe. Daarom begint een dossier over een
+Amsterdamse boom met het adres. De postcodegebieden en de Amsterdamse
+regeling in het voorbeeld zijn fictief.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Burgerlijk Wetboek Boek 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Wat we eyemind vertellen
 

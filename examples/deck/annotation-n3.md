@@ -14,11 +14,12 @@ Which asserted statement has both an identified source and a recorded date?
 
 ## Historical background
 
-RDF 1.2 developed a compact syntax for writing an asserted triple and its
-annotation together. A reifier identifies the statement for the purposes of
-attaching facts such as a speaker or date. This example follows that
-connection back to the triple being annotated.
-[W3C, RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261105/)
+Scribes of the fifteenth century marked an important passage in the margin,
+beside the text and without touching it. W3C's Annotea project brought that
+habit to web pages, and the Web Annotation Recommendations followed on 23
+February 2017. An RDF annotation works at the smallest scale. The statement
+stands, and a note beside it says who stated it and when.
+[Quotation mark, History](https://en.wikipedia.org/wiki/Quotation_mark) · [Annotea](https://www.w3.org/2001/Annotea/) · [Web annotation](https://en.wikipedia.org/wiki/Web_annotation)
 
 ---
 

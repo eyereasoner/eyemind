@@ -12,13 +12,12 @@ list, and which lines request at least ten units?
 
 ## Historical background
 
-ISO Prolog has all-solutions predicates, `findall/3`, `bagof/3` and
-`setof/3`, that collect the answers of a query in a list. The
-`library(aggregate)`, credited to Richard O'Keefe and placed in the public
-domain from the DEC-10 library, generalizes them with templates such as
-`count`, `sum`, `bag` and `set`. This example uses `aggregate_all/3` with
-`list(...)`, and under set semantics a repeated fact is collected once.
-[Prolog](https://en.wikipedia.org/wiki/Prolog) · [SWI-Prolog library(aggregate)](https://www.swi-prolog.org/pldoc/man?section=aggregate)
+Prolog gives its answers one at a time, which is awkward when you want them
+together. Veronica Dahl's database work of the 1970s collected them with a
+predicate called `list/3`, which is now `setof/3`. Fernando Pereira and Luís
+Moniz Pereira helped make `setof/3` and `bagof/3` part of DEC-10 Prolog. The
+pick lists here are gathered with a later relative, `aggregate_all/3`.
+[Körner et al., *Fifty Years of Prolog and Beyond*](https://arxiv.org/abs/2201.10816)
 
 ## What we tell eyemind
 

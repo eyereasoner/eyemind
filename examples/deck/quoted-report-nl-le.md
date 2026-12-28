@@ -13,10 +13,13 @@ vermeldt 4? Welke score is als meting geregistreerd?
 
 ## Historische achtergrond
 
-Notation3 kan een hele geciteerde graaf als waarde in een uitspraak
-gebruiken. Dörthe Arndt en Pierre-Antoine Champin beschrijven hoe je met
-graph terms uitspraken over de inhoud van een graaf kunt doen.
-[Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Het dubbele aanhalingsteken begon in de kantlijn. In vijftiende-eeuwse
+handschriften stond buiten de tekst een teken naast elke regel van een
+belangrijke passage, die niet altijd een citaat was. Later gingen de tekens
+zeggen: dit zijn de woorden van een ander. Dat onderscheid hebben de
+rapporten hier nodig. Een rapport kan een score van 4 beweren terwijl de
+meting iets anders zegt.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Wat we eyemind vertellen
 

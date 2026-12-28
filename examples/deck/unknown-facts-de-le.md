@@ -14,15 +14,14 @@ Welche Ergebnisse können wir schon berechnen?
 
 ## Historischer Hintergrund
 
-Jan Łukasiewicz und Clarence Irving Lewis legten die Grundlagen der
-dreiwertigen Logik; Łukasiewicz entwickelte sie für das Problem der
-zukünftigen Kontingenzen. Kleene verwendete einen dritten Wert für das,
-was kein Algorithmus als wahr oder falsch entscheiden kann. In seiner
-starken Logik ist wahr ODER unbekannt wahr und falsch UND unbekannt
-falsch. SQL verwendet einen Teil dieser Logik für Vergleiche mit NULL.
-Dieses Beispiel entscheidet eine Konjunktion und eine Disjunktion auf
-dieselbe Weise, wenn die Miete unbekannt ist.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+Jan Łukasiewicz veröffentlichte 1920 die erste ausgearbeitete dreiwertige
+Logik. 1938 verwendete Stephen Kleene einen dritten Wert für das, was kein
+Algorithmus als wahr oder falsch entscheiden kann. In seiner starken Logik
+ist wahr ODER unbekannt wahr und falsch UND unbekannt falsch. SQL verwendet
+einen Teil dieser Logik für Vergleiche mit NULL. Dieses Beispiel entscheidet
+eine Konjunktion und eine Disjunktion auf dieselbe Weise, wenn die Miete
+unbekannt ist.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Was wir eyemind mitteilen
 

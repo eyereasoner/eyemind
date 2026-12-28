@@ -14,11 +14,13 @@ Which relationship follows when a claim about who knows whom is accepted?
 
 ## Historical background
 
-RDF 1.1 already had a vocabulary for describing statements through
-reification. RDF 1.2 adds triple terms and a relation connecting them to
-reifiers. The example uses a triple term to name the content of a claim and an
-explicit rule to assert the triple when the claim is accepted.
-[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+RDF could talk about its own statements from the start. The 1999
+Recommendation rebuilt a statement as a resource with four properties, a
+process it called reification. That took four triples to mention one. In
+2014 Olaf Hartig and Bryan Thompson proposed a more compact alternative, and
+RDF 1.2 now has the triple term. As in 1999, mentioning a statement does not
+assert it.
+[RDF Model and Syntax, 1999](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [Hartig and Thompson](https://arxiv.org/abs/1406.3399) · [RDF 1.2 Concepts](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
 
 ---
 

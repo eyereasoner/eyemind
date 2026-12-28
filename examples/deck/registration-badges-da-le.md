@@ -10,7 +10,12 @@ Hvilket kort får hver registreret besøgende? Hvem har Bobs kort?
 
 ## Historisk baggrund
 
-Ved skolemisering afhænger et eksistensvidne af allerede valgte værdier. Her bestemmer den besøgendes navn, hvilket kort vedkommende får. [Historisk kilde](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Den norske logiker Thoralf Skolem offentliggjorde i 1920 et indflydelsesrigt
+bevis om førsteordenslogik. Hans navn lever videre i skolemisering: I stedet
+for "der findes et adgangskort" skriver man et navn, der er dannet af den
+værdi, kortet afhænger af. Her er det den besøgendes navn. Hver besøgende
+får på den måde sit eget kort.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Hvad vi fortæller eyemind
 

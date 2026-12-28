@@ -19,11 +19,12 @@ stand for?
 
 ## Historical background
 
-Tim Berners-Lee and Dan Connolly's Notation3 submission extended RDF with
-formulas that can occur as terms. This made it possible to include a graph in
-a statement about information, or to use formulas on the two sides of an
-implication. The example exercises quoted formulas with quantified variables.
-[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+In 1892 Gottlob Frege asked why it can be news that the morning star is the
+evening star, when both names stand for the planet Venus. Frege's answer was
+that a name has a *sense* besides its reference: the way in which it
+presents the thing. A quoted graph keeps the names as they were written.
+`owl:sameAs` outside the quote changes nothing inside it.
+[Sense and reference](https://en.wikipedia.org/wiki/Sense_and_reference) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ---
 

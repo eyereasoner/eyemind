@@ -10,7 +10,12 @@
 
 ## Contexto histórico
 
-Roy y Warshall estudiaron el cierre transitivo, que reúne las conexiones que resultan de encadenar enlaces directos. El ejemplo expresa esa relación mediante reglas. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+El primer ferrocarril de los Países Bajos se abrió en 1839 en el corto
+trayecto entre Ámsterdam y Haarlem. En 1847 llegaba a La Haya y Róterdam.
+Desde entonces un viajero puede preguntar a qué ciudades lleva una cadena de
+trenes. En matemáticas es la clausura transitiva de las conexiones directas,
+y las reglas la calculan aquí.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Qué le decimos a eyemind
 

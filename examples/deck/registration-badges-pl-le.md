@@ -10,7 +10,12 @@ Jaki identyfikator otrzymuje każdy zarejestrowany gość? Kto ma identyfikator 
 
 ## Tło historyczne
 
-W skolemizacji świadek istnienia zależy od wcześniej wybranych wartości. Tutaj nazwa gościa określa jego identyfikator. [Źródło historyczne](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Norweski logik Thoralf Skolem opublikował w 1920 roku wpływowy dowód
+dotyczący logiki pierwszego rzędu. Jego nazwisko przetrwało w skolemizacji:
+zamiast „istnieje identyfikator” zapisuje się nazwę zbudowaną z wartości, od
+której ten identyfikator zależy. Tutaj jest to imię gościa. Każdy gość
+dostaje w ten sposób własny identyfikator.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Co mówimy eyemind
 

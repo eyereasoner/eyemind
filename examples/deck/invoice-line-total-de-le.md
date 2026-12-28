@@ -10,7 +10,12 @@ Wie hoch ist der Gesamtbetrag von Rechnung-A?
 
 ## Historischer Hintergrund
 
-Die Spezifikation Peppol BIS Billing unterscheidet die Beträge der Rechnungspositionen und ihre Summe. Das Beispiel berechnet diese Summe für eine kleine Rechnung. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol begann im Mai 2008 als europäisches Projekt von elf Ländern, damit
+ein Unternehmen auch mit einer Behörde in einem anderen Land elektronisch
+Geschäfte machen kann. Die Regeln für Rechnungen legen fest, wie die Beträge
+zusammenhängen. Die Summe der Positionen ist die Summe ihrer Nettobeträge,
+und genau sie berechnet dieses Beispiel.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Was wir eyemind mitteilen
 

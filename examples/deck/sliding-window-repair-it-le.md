@@ -10,7 +10,12 @@ Quali messaggi entrano nella finestra o ne escono? Quando si stabilisce lo stato
 
 ## Contesto storico
 
-L’elaborazione dei flussi usa finestre per conservare i dati recenti. Qui la dimensione della finestra dipende dal numero di messaggi. [Fonte storica](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Intorno al 2003 nacquero sistemi come Aurora, che rispondono a domande su
+dati che continuano ad arrivare. Un flusso del genere non ha fine, perciò il
+sistema ne guarda solo una parte alla volta. Una finestra scorrevole è una
+di queste parti. Entra il messaggio più recente ed esce il più vecchio.
+Questo controllo di una porta ricorda così gli ultimi tre messaggi.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Che cosa diciamo a eyemind
 

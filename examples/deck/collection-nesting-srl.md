@@ -14,11 +14,12 @@ What can a rule recover from a list containing a number, a described blank node 
 
 ## Historical background
 
-RDF Schema standardized the links for the first item and rest of a list.
-SPARQL 1.1's property paths made it possible to traverse those links in graph
-patterns. In the example the paths reach into nested collections to recover
-their members.
-[W3C, RDF Schema collections](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_collectionvocab) · [SPARQL 1.1 Property Paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+John McCarthy began developing Lisp at MIT in 1958. Its lists are built from
+pairs, a first item and the rest, and an item can be a list itself. RDF
+Schema's `rdf:first` and `rdf:rest` still follow that pattern. SPARQL 1.1
+added property paths in 2013, so that a pattern can walk down such a chain,
+as the rules here do.
+[Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) · [RDF Schema collections](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_collectionvocab) · [SPARQL 1.1 property paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
 
 ---
 

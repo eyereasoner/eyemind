@@ -10,10 +10,10 @@ and repeat. Which numbers up to 100 are prime?
 
 ## Historical background
 
-Nicomachus of Gerasa's Introduction to Arithmetic, Book I, Chapter 13,
-gives the earliest surviving account of the method and says that
-Eratosthenes named it a sieve: the odd numbers are set out in order and the
-multiples of each one left standing are struck out. The example performs
+Nicomachus of Gerasa's Introduction to Arithmetic, from about AD 100, Book
+I, Chapter 13, gives the earliest surviving account of the method and says
+that Eratosthenes named it a sieve: the odd numbers are set out in order and
+the multiples of each one left standing are struck out. The example performs
 the same striking out on a list, number by number.
 [Nicomachus, Introduction to Arithmetic, Book I, Chapter 13](https://geometor.github.io/nicomachus/introductio_arithmetica/book_01/ch_13/)
 

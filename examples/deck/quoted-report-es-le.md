@@ -10,7 +10,13 @@
 
 ## Contexto histórico
 
-Dörthe Arndt y Pierre-Antoine Champin describen cómo Notation3 usa grafos citados como valores. Aquí cada informe cita un grafo con su afirmación. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Las comillas dobles empezaron en el margen. En los manuscritos del siglo XV,
+un signo acompañaba por fuera cada línea de un pasaje importante, que no
+siempre era una cita. Más tarde los signos pasaron a decir: estas son
+palabras de otra persona. Los informes necesitan aquí esa distinción. Un
+informe puede afirmar una puntuación de 4 mientras la medición dice otra
+cosa.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Qué le decimos a eyemind
 

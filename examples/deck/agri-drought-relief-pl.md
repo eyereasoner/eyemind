@@ -14,13 +14,13 @@ approved, and does it get a payment record?
 
 ## Historical background
 
-Tabling keeps a table of the goals called during execution, with their
-answers, and reuses those answers when the same goal recurs. Tamaki and
-Sato developed an interpretation method based on tabling as a refinement of
-SLD resolution, and tabled Prolog was first introduced in XSB. For pure
-Prolog programs without function symbols, tabling guarantees total
-correctness. The qualification test here is declared with `table`.
-[Tabled logic programming, Wikipedia](https://en.wikipedia.org/wiki/Tabled_logic_programming)
+In the 1880s the British Indian government drew up the Famine Codes, among
+the first scales for the shortage of food. They distinguished near-scarcity,
+scarcity and famine, so that relief could start from agreed signs instead of
+a quarrel about words. A present-day programme for drought relief needs such
+agreed conditions too. The rules here state them and show for every farm
+which ones are met.
+[Indian Famine Codes](https://en.wikipedia.org/wiki/Indian_Famine_Codes)
 
 ## What we tell eyemind
 

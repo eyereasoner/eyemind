@@ -10,7 +10,12 @@
 
 ## Contexto histórico
 
-El procesamiento de flujos usa ventanas para conservar datos recientes. Este ejemplo limita la ventana por número de mensajes. [Fuente histórica](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Hacia 2003 aparecieron sistemas como Aurora, que responden preguntas sobre
+datos que no dejan de llegar. Un flujo así no tiene fin, y el sistema mira
+solo una parte cada vez. Una ventana deslizante es una de esas partes. Entra
+el mensaje más reciente y sale el más antiguo. Este control de una puerta
+recuerda así los tres últimos mensajes.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Qué le decimos a eyemind
 

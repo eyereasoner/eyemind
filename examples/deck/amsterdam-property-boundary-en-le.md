@@ -10,7 +10,13 @@ One file concerns a tree in postcode area 1012. A second file lies in 1019. Whic
 
 ## Historical background
 
-Article 42 of Book 5 of the Dutch Civil Code sets two metres for trees and leaves room for a smaller local distance. The postcode bounds and the Amsterdam regulation in the example are fictional test data. [Dutch Civil Code Book 5, article 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+The Netherlands got its own Civil Code in 1838, with a strong French
+influence. The present Book 5, on property, came into force on 1 January
+1992. Its Article 42 keeps trees two metres from the boundary and lets a
+local rule allow less. That last clause is why a file about an Amsterdam
+tree starts with its address. The postcode areas and the Amsterdam rule in
+the example are fictional.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Dutch Civil Code Book 5, article 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## What we tell eyemind
 

@@ -21,10 +21,12 @@ computer show all ten thousand steps, and have them checked?
 
 ## Historical background
 
-The WellnessRules benchmark used depth as a variable in tests of rule systems.
-This variant raises it to 10,000 and keeps two dead ends per level, so the
-depth grows without changing the branching pattern.
-[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+In 1969 Allan Collins and M. Ross Quillian measured how long people take to
+decide whether a sentence is true. Their model stored "is yellow" with the
+canary, "has wings" with the bird and "can move" with the animal, so some
+answers need more steps up the hierarchy. This example is that question for
+a machine: ten thousand steps up, with every one of them checked.
+[Allan M. Collins](https://en.wikipedia.org/wiki/Allan_M._Collins) · [Semantic memory](https://en.wikipedia.org/wiki/Semantic_memory)
 
 ---
 

@@ -10,7 +10,12 @@ Quali richieste danno accesso al reparto indicato?
 
 ## Contesto storico
 
-Jelly è stato progettato come formato RDF binario anche per i flussi. Ogni messaggio dell’esempio trasporta una o più richieste di accesso. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Il 14 agosto 1973 Charles A. Walton ottenne un brevetto statunitense per un
+sistema in cui un rilevatore riconosce un oggetto vicino senza toccarlo. Il
+brevetto cita serrature e chiavi tra gli usi. Un lettore di badge accanto a
+una porta è un rilevatore di questo tipo. Dice soltanto chi è lì. Se la
+porta si apre, lo decidono le regole.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Che cosa diciamo a eyemind
 

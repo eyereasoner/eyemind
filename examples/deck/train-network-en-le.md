@@ -10,7 +10,12 @@ Which cities can you reach from Amsterdam? Can a trip return to Amsterdam?
 
 ## Historical background
 
-Work by Roy and Warshall on transitive closure gives a way to find all connections obtained by combining direct links. This example expresses the same reachability relation as rules. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+The first railway in the Netherlands opened in 1839 on the short stretch
+between Amsterdam and Haarlem. Within eight years it reached The Hague and
+Rotterdam. From then on a traveller could ask which cities a chain of trains
+reaches. Mathematically that is the *transitive closure* of the direct
+links, and the rules here compute it.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## What we tell eyemind
 

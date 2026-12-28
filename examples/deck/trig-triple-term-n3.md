@@ -14,11 +14,12 @@ Where does an accepted claim belong when its source is a named graph?
 
 ## Historical background
 
-TriG already expressed named graphs in RDF 1.1. RDF 1.2's triple terms add a
-way to refer to the content of an individual statement. The example brings
-them together, tracking both which triple is accepted and which named graph
-holds the claim.
-[W3C, RDF 1.1 TriG](https://www.w3.org/TR/2014/REC-trig-20140225/) · [W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+A name for a graph came before a compact name for a statement. Jeremy
+Carroll and others defined named graphs in 2005, and Chris Bizer and Richard
+Cyganiak designed the TriG syntax for them, a Recommendation since 2014. RDF
+1.2 adds triple terms. This example needs both: the claim is a triple term,
+and the source that makes it is a named graph.
+[Named graph](https://en.wikipedia.org/wiki/Named_graph) · [TriG](https://www.w3.org/TR/2014/REC-trig-20140225/) · [RDF 1.2 Concepts](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
 
 ---
 

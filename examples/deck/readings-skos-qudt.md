@@ -19,12 +19,13 @@ concepts lie above each station code?
 
 ## Historical background
 
-SKOS standardized concept schemes as RDF, and QUDT developed an RDF vocabulary
-for quantities and their units. Binary RDF streaming later supplied a
-transport for ongoing readings. The weather example brings the strands
-together by sending normalized readings and their SKOS concepts back out in
-Jelly.
-[W3C, 2009 SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html) · [Jelly serialization specification](https://jelly-rdf.github.io/dev/specification/serialization/)
+Weather services had to agree on what they measure before they could share
+it. The congress in Vienna in September 1873 began the preparations for an
+International Meteorological Organization. In 1905 Léon Teisserenc de Bort
+proposed a worldwide network of stations linked by telegraph. The station in
+this example has codes and units of its own, which SKOS and QUDT translate
+into shared concepts and SI.
+[International Meteorological Organization](https://en.wikipedia.org/wiki/International_Meteorological_Organization) · [SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) · [Jelly serialization](https://w3id.org/jelly/dev/specification/serialization/)
 
 ---
 

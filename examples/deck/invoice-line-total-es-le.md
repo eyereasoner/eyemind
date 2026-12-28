@@ -10,7 +10,12 @@
 
 ## Contexto histórico
 
-La especificación Peppol BIS Billing distingue los importes de cada línea y su total. El ejemplo realiza esa suma en una factura pequeña. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol comenzó en mayo de 2008 como un proyecto europeo de once países, para
+que una empresa pudiera tratar por vía electrónica también con la
+administración de otro país. Sus reglas de facturación fijan cómo se
+relacionan los importes. El total de las líneas es la suma de sus importes
+netos, y esa es la suma de este ejemplo.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## Qué le decimos a eyemind
 

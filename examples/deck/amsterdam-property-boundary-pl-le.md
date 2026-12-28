@@ -10,7 +10,13 @@ Jedna sprawa dotyczy drzewa w strefie pocztowej 1012. Druga sprawa leży w 1019.
 
 ## Tło historyczne
 
-Artykuł 42 księgi 5 niderlandzkiego Kodeksu cywilnego przewiduje dwa metry dla drzew i zostawia miejsce na mniejszą odległość lokalną. Granice kodów pocztowych i regulacja Amsterdamu w przykładzie są fikcyjnymi danymi testowymi. [Niderlandzki Kodeks cywilny, księga 5, artykuł 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Niderlandy otrzymały własny kodeks cywilny w 1838 roku, z silnym wpływem
+francuskim. Obecna Księga 5, o prawach rzeczowych, obowiązuje od 1 stycznia
+1992 roku. Artykuł 42 wymaga, by drzewa rosły dwa metry od granicy, i
+pozwala lokalnym przepisom zmniejszyć tę odległość. Dlatego sprawa drzewa w
+Amsterdamie zaczyna się od adresu. Obszary kodów pocztowych i przepis
+amsterdamski w przykładzie są fikcyjne.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Księga 5, artykuł 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Co mówimy eyemind
 

@@ -10,7 +10,12 @@ Vilka städer går att nå från Amsterdam med tåg? Går det att återvända ti
 
 ## Historisk bakgrund
 
-Roy och Warshall undersökte det transitiva höljet, som omfattar alla förbindelser som kan bildas av direkta länkar i följd. Här uttrycks samma relation med regler. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+Den första järnvägen i Nederländerna öppnade 1839 på den korta sträckan
+mellan Amsterdam och Haarlem. År 1847 nådde den Haag och Rotterdam. Sedan
+dess kan en resenär fråga vilka städer en kedja av tåg når. I matematiken är
+det det transitiva höljet av de direkta förbindelserna, och reglerna
+beräknar det här.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Vad vi berättar för eyemind
 

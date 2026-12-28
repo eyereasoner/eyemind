@@ -8,12 +8,13 @@ Alice is Bob's parent and Bob is Carol's parent. Who descends from Alice?
 
 ## Historical background
 
-When W3C revised JSON-LD 1.0, its 1.1 Recommendation described how to map a
-JSON array to an ordered RDF list using `@container` with `@list`. The
-ancestry program uses this mapping for its ordered statements and the
-patterns in each rule, so a JSON-LD processor can expand the file and
-preserve the structure eyemind needs to compile it.
-[W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/#representing-lists-as-arrays)
+In 1590 the historian Michaël Eytzinger published a way to number a person's
+ancestors, with Henry III of France as number 1. A father gets twice the
+number of the child, and a mother one more. The scheme is still in use, also
+under the name of Jerónimo de Sosa, who popularized it in 1676. Like the two
+rules in this example, it builds every ancestor out of a single step, from
+child to parent.
+[Ahnentafel](https://en.wikipedia.org/wiki/Ahnentafel)
 
 ## What we tell eyemind
 

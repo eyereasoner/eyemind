@@ -10,7 +10,12 @@ Que mensagens entram ou saem da janela e quando se resolve o estado da porta?
 
 ## Contexto histórico
 
-O processamento de fluxos usa janelas para guardar dados recentes. Neste exemplo a janela é limitada pelo número de mensagens. [Fonte histórica](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Por volta de 2003 surgiram sistemas como o Aurora, que respondem a perguntas
+sobre dados que não param de chegar. Um fluxo assim não tem fim, por isso o
+sistema olha apenas para uma parte de cada vez. Uma janela deslizante é uma
+dessas partes. Entra a mensagem mais recente e sai a mais antiga. Este
+controlo de uma porta recorda assim as três últimas mensagens.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## O que dizemos ao eyemind
 

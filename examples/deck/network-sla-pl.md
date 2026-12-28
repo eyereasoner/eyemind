@@ -12,13 +12,12 @@ jitter adds 8 more. Its service-level agreement allows strictly less than
 
 ## Historical background
 
-XSB, developed at Stony Brook University by David S. Warren, Theresa
-Swift and Kostis Sagonas from SB-Prolog, was the first implementation of
-tabled resolution. Tabling is a memoization method: subgoals met during
-a query are kept in a table with their answers, and recursive predicates
-are supported through SLG resolution or linear tabling. Here
-`:- table latency_sum/2` tables the recursion that totals the link delays.
-[XSB](https://en.wikipedia.org/wiki/XSB) · [Prolog](https://en.wikipedia.org/wiki/Prolog)
+In 1983 Mike Muuss wrote *ping*, a small program that sends a packet to
+another computer and measures how long the answer takes. It is still the
+first thing many people try when a connection is slow. An agreement about a
+network needs such numbers as well as a limit. This example adds the delays
+of the links and tests the total against it.
+[Ping](https://en.wikipedia.org/wiki/Ping_(networking_utility)) · [XSB](https://en.wikipedia.org/wiki/XSB)
 
 ## What we tell eyemind
 

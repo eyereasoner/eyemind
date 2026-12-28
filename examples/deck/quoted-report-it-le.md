@@ -10,7 +10,12 @@ Quale rapporto attribuisce a Milan un punteggio di camminata pari a 4? Quale pun
 
 ## Contesto storico
 
-Dörthe Arndt e Pierre-Antoine Champin descrivono come Notation3 usi grafi citati come valori. In questo esempio ogni rapporto cita un grafo che contiene la sua affermazione. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Le virgolette doppie cominciarono nel margine. Nei manoscritti del XV secolo
+un segno accompagnava all’esterno ogni riga di un passo importante, che non
+sempre era una citazione. Più tardi i segni passarono a dire: queste sono
+parole di qualcun altro. I rapporti qui hanno bisogno di questa distinzione.
+Un rapporto può affermare un punteggio di 4 mentre la misura dice altro.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Che cosa diciamo a eyemind
 

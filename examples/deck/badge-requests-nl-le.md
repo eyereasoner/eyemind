@@ -10,7 +10,12 @@ Welke aanvragen geven toegang tot de gevraagde afdeling?
 
 ## Historische achtergrond
 
-Jelly is ontwikkeld als binaire RDF-serialisatie voor onder meer stromen. Hier draagt elk bericht één of meer badgeaanvragen. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Op 14 augustus 1973 kreeg Charles A. Walton een Amerikaans octrooi op een
+systeem waarin een detector een voorwerp in de buurt herkent zonder het aan
+te raken. Het octrooi noemt sloten en sleutels als toepassing. Een
+badgelezer bij een deur is zo’n detector. Hij zegt alleen wie er staat. Of
+de deur opengaat, beslissen de regels.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Wat we eyemind vertellen
 

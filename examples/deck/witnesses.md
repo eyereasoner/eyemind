@@ -10,12 +10,13 @@ recompute, rather than a blank node?
 
 ## Historical background
 
-The database chase was introduced to test the consequences of data
-dependencies. A dependency can require that a related record exist and that
-several fields refer to the same value. This example shows the
-corresponding rule pattern, where several conclusions from one firing share
-a witness, here one the rule names itself.
-[Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
+How can two computers name the same thing without asking each other? Apollo
+Computer used unique identifiers in its Network Computing System of 1987.
+The Internet standard for them, RFC 4122 of July 2005, includes a kind that
+is computed from a name, so that anyone who knows the name finds the same
+identifier. The record IRIs in this example are made in that spirit, from
+the person they belong to.
+[UUID, History](https://en.wikipedia.org/wiki/Universally_unique_identifier#History) · [RFC 4122](https://www.rfc-editor.org/rfc/rfc4122)
 
 ## What we tell eyemind
 

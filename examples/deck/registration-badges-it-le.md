@@ -10,7 +10,12 @@ Quale tesserino riceve ogni visitatore registrato? Chi ha il tesserino di Bob?
 
 ## Contesto storico
 
-Nella skolemizzazione un testimone di esistenza dipende da valori scelti in precedenza. Qui il nome del visitatore determina il suo tesserino. [Fonte storica](https://en.wikipedia.org/wiki/Skolem_normal_form)
+Il logico norvegese Thoralf Skolem pubblicò nel 1920 una dimostrazione
+influente sulla logica del primo ordine. Il suo nome sopravvive nella
+skolemizzazione: al posto di «esiste un badge» si scrive un nome costruito
+dal valore da cui quel badge dipende. Qui è il nome del visitatore. Ogni
+visitatore riceve così il proprio badge.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Che cosa diciamo a eyemind
 

@@ -10,7 +10,12 @@ Który raport przypisuje Milanowi wynik chodu 4? Jaki wynik zarejestrowano?
 
 ## Tło historyczne
 
-Dörthe Arndt i Pierre-Antoine Champin opisują, jak Notation3 używa cytowanych grafów jako wartości. Tu każdy raport cytuje graf zawierający swoje twierdzenie. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Podwójny cudzysłów zaczął się na marginesie. W rękopisach z XV wieku znak
+stał na zewnątrz przy każdym wierszu ważnego fragmentu, który nie zawsze był
+cytatem. Później znaki zaczęły mówić: to są cudze słowa. Raporty potrzebują
+tu tego rozróżnienia. Raport może twierdzić, że wynik wynosi 4, choć pomiar
+mówi co innego.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Co mówimy eyemind
 

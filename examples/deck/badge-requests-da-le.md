@@ -10,7 +10,12 @@ Hvilke anmodninger giver adgang til den ønskede afdeling?
 
 ## Historisk baggrund
 
-Jelly blev udviklet som et binært RDF-format blandt andet til strømme. Hver besked rummer en eller flere adgangsanmodninger. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Den 14. august 1973 fik Charles A. Walton et amerikansk patent på et system,
+hvor en detektor genkender en genstand i nærheden uden at røre den. Patentet
+nævner låse og nøgler blandt anvendelserne. En kortlæser ved en dør er sådan
+en detektor. Den siger kun, hvem der står der. Om døren åbner, afgør
+reglerne.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Hvad vi fortæller eyemind
 

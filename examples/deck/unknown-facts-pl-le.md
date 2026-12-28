@@ -13,15 +13,14 @@ i czynsz partnera są wciąż nieznane. Jakie wyniki możemy już obliczyć?
 
 ## Tło historyczne
 
-Jan Łukasiewicz i Clarence Irving Lewis położyli podwaliny logiki
-trójwartościowej; Łukasiewicz rozwinął ją z myślą o problemie przyszłych
-zdarzeń przypadkowych. Kleene użył trzeciej wartości dla tego, czego
-żaden algorytm nie potrafi rozstrzygnąć jako prawdy lub fałszu. W jego
+Jan Łukasiewicz opublikował w 1920 roku pierwszą jawnie sformułowaną logikę
+trójwartościową. W 1938 roku Stephen Kleene użył trzeciej wartości dla tego,
+czego żaden algorytm nie może rozstrzygnąć jako prawdy lub fałszu. W jego
 mocnej logice prawda LUB nieznane daje prawdę, a fałsz I nieznane daje
 fałsz. SQL używa części tej logiki w porównaniach z NULL. Ten przykład
 rozstrzyga koniunkcję i alternatywę w ten sam sposób, gdy czynsz jest
 nieznany.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Co mówimy eyemind
 

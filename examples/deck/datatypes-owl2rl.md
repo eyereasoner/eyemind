@@ -10,11 +10,12 @@ Can two numeric spellings denote the same value, and can a range assertion make 
 
 ## Historical background
 
-XML Schema standardized datatypes with distinct lexical and value spaces. OWL
-2 carried that distinction into its rules for RDF literals. The examples here
-show how two written forms can represent one value and why a value outside a
-datatype's range can cause a contradiction.
-[W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [OWL 2 RL datatype rules](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules)
+Werner Buchholz coined the word *byte* in June 1956, during the design of
+the IBM Stretch computer. It is a respelling of *bite*, to keep a typing
+error from turning it into *bit*. XML Schema gave the name to a datatype
+that runs from -128 to 127. That is why calling 129 a byte is a
+contradiction here, while two spellings of one number are simply equal.
+[Byte](https://en.wikipedia.org/wiki/Byte) · [XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [OWL 2 RL datatype rules](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules)
 
 ## What we tell eyemind
 

@@ -10,7 +10,12 @@ Ett ärende gäller ett träd i postnummerområde 1012. Ett andra ärende ligger
 
 ## Historisk bakgrund
 
-Artikel 42 i bok 5 av Nederländernas civillag anger två meter för träd och lämnar utrymme för ett mindre lokalt avstånd. Postnummergränserna och Amsterdamregleringen i exemplet är fiktiva testdata. [Nederländernas civillag, bok 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+Nederländerna fick en egen civillagbok 1838, med starkt franskt inflytande.
+Den nuvarande Bok 5 om sakrätter trädde i kraft den 1 januari 1992. Artikel
+42 håller träd två meter från gränsen och låter en lokal regel tillåta
+mindre. Därför börjar ett ärende om ett träd i Amsterdam med adressen.
+Postnummerområdena och Amsterdamregeln i exemplet är påhittade.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Bok 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Vad vi berättar för eyemind
 

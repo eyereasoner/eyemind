@@ -504,22 +504,33 @@ supposed, something different from those supposed results of necessity".
 That is still a fair description of what a rule does. Socrates appears
 in Aristotle's examples too, although the famous syllogism about his
 mortality does not seem to be there. Two thousand years later Gottfried
-Leibniz wrote to the Electress Sophia of Hanover about a way of
-reasoning so exact that one could always say: let us calculate.
+Leibniz planned a way of reasoning so exact that one could always say: let
+us calculate. In 1706, writing to the Electress Sophia of Hanover, Leibniz
+looked back on that plan and doubted whether it would ever be carried out.
 [Aristotle's logic](https://plato.stanford.edu/entries/aristotle-logic/) ·
 [Leibniz's universal characteristic](https://en.wikipedia.org/wiki/Characteristica_universalis)
 
-The step that made rules such as "every human is mortal" fit for
-calculation came in 1879, when Gottlob Frege published his
-*Begriffsschrift*, a formula language for pure thought. Its
-two-dimensional notation puzzled readers, and the book was neither
-widely understood nor well received. Yet it contained the first
-predicate calculus, in which "every" and "some" are part of the logic.
-The variables in a Logic Script rule descend from it. The stable names
-that eyemind gives to unnamed individuals recall the Norwegian logician
+The son of an English shoemaker took a first step. In *The Laws of Thought*
+of 1854 George Boole turned logic into algebra: classes got letters, and
+drawing a conclusion became solving an equation. That worked for "every
+human is mortal". It did not work for "everyone has a mother", in which
+one person is linked to another.
+[George Boole](https://en.wikipedia.org/wiki/George_Boole)
+
+The step that made such sentences fit for calculation came in 1879, when
+Gottlob Frege published his *Begriffsschrift*, a formula language for
+pure thought. Its two-dimensional notation puzzled readers, and the book
+was neither widely understood nor well received. Yet it contained the
+first predicate calculus, in which "every" and "some" are part of the
+logic. The variables in a Logic Script rule descend from it. In America
+Charles Sanders Peirce and his student Oscar Howard Mitchell found
+quantifiers on their own, and the notation of Peirce's paper of 1885
+reached Giuseppe Peano, whose ∃ we still write. The stable names that
+eyemind gives to unnamed individuals recall the Norwegian logician
 Thoralf Skolem, whose name is also attached to a normal form in which
 such names replace "there is".
 [Frege](https://plato.stanford.edu/entries/frege/) ·
+[Quantifier](https://en.wikipedia.org/wiki/Quantifier_(logic)) ·
 [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 Jacques Herbrand's 1930 thesis laid the groundwork for proving a set
@@ -533,14 +544,15 @@ terms.
 [History of automated reasoning](https://plato.stanford.edu/entries/reasoning-automated/) ·
 [Robinson, *A Machine-Oriented Logic Based on the Resolution Principle*](https://web.stanford.edu/class/linguist289/robinson65.pdf)
 
-In Marseille, Alain Colmerauer and Philippe Roussel were building a
-system that could answer questions in French. Their collaboration with
-Robert Kowalski helped shape early Prolog, which ran in 1972. Kowalski's
-1974 paper explains how a clause can serve as a procedure. To establish
-its conclusion, establish its premises. In 1976 Maarten van Emden and
-Kowalski gave definite programs a semantics in which repeatedly applying
-the consequence operator yields the least model. That is the idea behind
-the forward rounds for positive, function-free rules.
+Prolog ran in Marseille in 1972, a story for [chapter
+6](#68-historical-background). Robert Kowalski, whose collaboration with
+Marseille helped shape it, gave the reason why such a language works.
+Kowalski's 1974 paper explains how a clause can serve as a procedure. To
+establish its conclusion, establish its premises. In 1976 Maarten van
+Emden and Kowalski gave definite programs a semantics in which
+repeatedly applying the consequence operator yields the least model.
+That is the idea behind the forward rounds for positive, function-free
+rules.
 [Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf) ·
 [Kowalski, *Predicate Logic as Programming Language*](https://www.doc.ic.ac.uk/~rak/papers/IFIP74.pdf) ·
 [Van Emden and Kowalski, *The Semantics of Predicate Logic as a Programming Language*](https://www.doc.ic.ac.uk/~rak/papers/kowalski-van_emden.pdf)
@@ -1146,12 +1158,6 @@ satisfied the host's safety policy. The host could check the proof before
 letting the extension run.
 [Necula and Lee, *Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)
 
-An eyemind proof carries evidence about an answer. Checker expands the
-recorded calls one level at a time and replays the recorded firings
-against the source program. That evidence lets it check the claims
-without calling the reasoner to reconstruct the search.
-[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
-
 In 2020 Patrick Lewis and his colleagues combined a language model with
 retrieval from documents, and named providing provenance for its decisions
 as an open problem. The same year Artur d'Avila Garcez and Luis Lamb argued
@@ -1162,20 +1168,19 @@ provenance of each conclusion, in a form anyone can verify.
 [Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401) ·
 [Garcez and Lamb, *Neurosymbolic AI: The 3rd Wave*](https://arxiv.org/abs/2012.05876)
 
-In 1985 Shafi Goldwasser, Silvio Micali and Charles Rackoff conceived
-zero-knowledge proofs, which convey nothing beyond the truth of what they
-prove. eyemind's range proofs are of that kind, over Pedersen commitments,
-which hide a value information-theoretically. The W3C Verifiable
-Credentials Data Model v2.0, a Recommendation since May 2025, names the
-issuer, holder and verifier roles in this example, and calls a
-holder's fine-grained choice of what to share selective disclosure.
-Also in 1985, David Chaum proposed in *Security without Identification* that
-people be known by a different pseudonym to each organization, even one
-used a single time.
-[Chaum, *Security without Identification*](https://www.cs.ru.nl/~jhh/pub/secsem/chaum1985bigbrother.pdf) ·
+An eyemind proof carries evidence about an answer. Checker expands the
+recorded calls one level at a time and replays the recorded firings
+against the source program. That evidence lets it check the claims
+without calling the reasoner to reconstruct the search.
+[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+
+A proof can also show less than it knows. In 1985 Shafi Goldwasser, Silvio
+Micali and Charles Rackoff conceived zero-knowledge proofs, which convey
+nothing beyond the truth of what they prove. In the same year David Chaum
+proposed in *Security without Identification* that people be known by a
+different pseudonym to each organization, even one used a single time.
 [Zero-knowledge proof, History](https://en.wikipedia.org/wiki/Zero-knowledge_proof#History) ·
-[Commitment scheme](https://en.wikipedia.org/wiki/Commitment_scheme) ·
-[Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
+[Chaum, *Security without Identification*](https://www.cs.ru.nl/~jhh/pub/secsem/chaum1985bigbrother.pdf)
 
 The best-known explanation is a children's story. In 1990 Jean-Jacques
 Quisquater and others published *How to Explain Zero-Knowledge Protocols
@@ -1189,14 +1194,22 @@ and a film of the event would convince nobody else, as the two could
 have agreed on the calls beforehand. The faked half of Ana's
 conversation is of that kind.
 
-Amos Fiat and Adi Shamir showed in 1986 how to do without Victor, by
-letting a hash function make the calls. The short proofs of knowledge
-that Ana's envelopes need go back to Claus Schnorr's work on signatures
-for smart cards, and the envelopes themselves are named after Torben
-Pedersen.
+In 1986 Amos Fiat and Adi Shamir had already shown how to do without
+Victor, by letting a hash function make the calls. The short proofs of
+knowledge that Ana's envelopes need go back to Claus Schnorr's work on
+signatures for smart cards, and the envelopes themselves are named after
+Torben Pedersen.
 [The Ali Baba cave](https://en.wikipedia.org/wiki/Zero-knowledge_proof) ·
 [Fiat–Shamir heuristic](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_heuristic) ·
 [Schnorr signature](https://en.wikipedia.org/wiki/Schnorr_signature)
+
+eyemind's range proofs are zero-knowledge proofs as well, over Pedersen
+commitments, which hide a value information-theoretically. The W3C
+Verifiable Credentials Data Model v2.0, a Recommendation since May 2025,
+names the issuer, holder and verifier roles in this example, and calls a
+holder's fine-grained choice of what to share selective disclosure.
+[Commitment scheme](https://en.wikipedia.org/wiki/Commitment_scheme) ·
+[Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
 
 # Part II — Rules in human words
 
@@ -1523,10 +1536,11 @@ a formal representation with a defined reading.
 [Kuhn, *A Survey and Classification of Controlled Natural Languages*](https://aclanthology.org/J14-1005.pdf)
 
 Such languages have been invented more often than one might think.
-Tobias Kuhn's survey describes a hundred of them, from 1930 to 2014.
-Some were made for learners, some for the manuals of aircraft mechanics,
-and some for computers. They all look for the same balance between the
-freedom of ordinary language and the precision of a formula.
+Tobias Kuhn's survey describes a hundred of them based on English alone,
+from 1930 to 2014. Some were made for learners, some for the manuals of
+aircraft mechanics, and some for computers. They all look for the same
+balance between the freedom of ordinary language and the precision of a
+formula.
 
 In a 2020 position paper Robert Kowalski described Logical English as a
 way to write logic programs in sentences that people without programming
@@ -2609,22 +2623,31 @@ it began.
 Stanisław Jaśkowski and Gerhard Gentzen independently published systems
 of natural deduction in the 1930s. In modern notation their tradition
 gives us *disjunction elimination*. If one of two cases must hold, and
-each case establishes the same conclusion, that conclusion holds.
-In 1961 Martin Davis, George Logemann and Donald Loveland had a machine
+each case establishes the same conclusion, that conclusion holds. In
+1961 Martin Davis, George Logemann and Donald Loveland had a machine
 follow forced choices first and split into cases only when it must, as
-`certain` does.
+`certain` does. Charles Sanders Peirce preferred to draw logic. In the
+existential graphs Peirce developed from 1896 on, whatever stands on the
+sheet is asserted, and a closed curve around it denies it. Pat Hayes
+took the idea to the Web of data in the 2009 lecture *BLOGIC*, and RDF
+Surfaces works it out in Notation3.
 [Natural deduction, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/) ·
-[DPLL algorithm](https://en.wikipedia.org/wiki/DPLL_algorithm)
+[DPLL algorithm](https://en.wikipedia.org/wiki/DPLL_algorithm) ·
+[Existential graph](https://en.wikipedia.org/wiki/Existential_graph) ·
+[RDF Surfaces](https://w3c-cg.github.io/rdfsurfaces/)
 
-In 1638 Galileo Galilei published his last book, *Two New Sciences*. One of
-the two was the strength of materials: when does a beam break? The
-Inquisition had forbidden the publication of anything he wrote, and
-attempts to have the book printed in France, Germany and Poland failed. It
-finally appeared in Leiden, where the Inquisition had little to say. The
-weighing of causes in the printer example goes back to Thomas Bayes. His
+The question of the beam example is old. In 1638 Galileo Galilei
+published his last book, *Two New Sciences*. One of the two was the
+strength of materials: when does a beam break? The Inquisition had
+forbidden the publication of anything he wrote, and attempts to have the
+book printed in France, Germany and Poland failed. It finally appeared
+in Leiden, where the Inquisition had little to say.
+[Two New Sciences](https://en.wikipedia.org/wiki/Two_New_Sciences)
+
+The weighing of causes in the printer example goes back to Thomas Bayes. His
 essay came out in 1763, after his death. His family had given his papers to
-his friend Richard Price, who spent two years editing it.
-[Two New Sciences](https://en.wikipedia.org/wiki/Two_New_Sciences) ·
+his friend Richard Price, who spent two years editing it. The question was
+how to reason from what is seen back to the chance of what caused it.
 [Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem)
 
 Markov chains began as a quarrel. In 1902 Pavel Nekrasov, a
@@ -2929,6 +2952,17 @@ uses the same notation for its rules, with variables in the patterns.
 [W3C on the 2001 Semantic Web article](https://www.w3.org/news/2001/semantic-web-featured-in-scientific-american/) ·
 [Notation3 Team Submission](https://www.w3.org/TeamSubmission/n3/) ·
 [JSON-LD 1.0](https://www.w3.org/TR/2014/REC-json-ld-20140116/)
+
+Rules for this Web soon had programs to run them. From 2000 on Tim
+Berners-Lee and Dan Connolly wrote cwm in Python, a forward reasoner that
+read Notation3 and could be used on data as `sed` and `awk` are used on
+text. EYE, by the author of this book, reasons both forward and backward
+with Notation3 rules. Its name stands for *Euler yet another proof engine*.
+To keep out of loops it follows Leonhard Euler's paths, or roughly: do not
+step in your own steps. eyemind is a later step on the same road.
+[cwm](https://www.w3.org/2000/10/swap/doc/cwm.html) ·
+[cwm, Wikipedia](https://en.wikipedia.org/wiki/Cwm_(software)) ·
+[EYE](https://github.com/eyereasoner/eye)
 
 In May 2024 W3C published RDF Dataset Canonicalization as a
 Recommendation. The algorithm assigns canonical blank node labels so
@@ -3501,13 +3535,15 @@ grew out of work in the SPECIAL research project.
 [ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/) ·
 [SPECIAL and W3C standardization](https://specialprivacy.ercim.eu/dpvcg/176-special-activity-in-w3c-standardisation)
 
-The third answer besides yes and no has a respectable past as well. In
-1938 the American logician Stephen Kleene needed it for computations
-that never finish. Is a statement about their outcome true or false?
-Neither, so he added a third value, *undefined*, and worked out how it
-behaves with "and" and "or". An "or" with one true side is true,
-whatever the other side turns out to be. That is exactly how an ODRL
-request can be allowed while part of its file is still empty.
+The third answer besides yes and no has a respectable past as well. Jan
+Łukasiewicz published the first explicit three-valued logic in 1920,
+with the third value for what is merely possible. In 1938 the American
+logician Stephen Kleene needed it for computations that never finish. Is
+a statement about their outcome true or false? Neither, so he added a
+third value, *undefined*, and worked out how it behaves with "and" and
+"or". An "or" with one true side is true, whatever the other side turns
+out to be. That is exactly how an ODRL request can be allowed while part
+of its file is still empty.
 [Many-valued logic, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 In 2005 John Ioannidis used a statistical model to examine when a

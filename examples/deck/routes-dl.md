@@ -10,9 +10,13 @@ Where can a passenger go from the depot, and which of those stops has no onward 
 
 ## Historical background
 
-The [Soufflé tutorial](https://souffle-lang.github.io/tutorial) uses Datalog to
-track which definitions can reach a point in a computer program. Station
-links give us a small version of that graph problem, including a loop.
+In 1977 Hervé Gallaire and Jack Minker organized a workshop on logic and
+databases, and the two subjects have shared a field ever since. David Maier
+is credited with the name *Datalog* for the language that came out of it.
+Which stops can be reached is the kind of question that needs its recursion:
+the answer takes as many joins as the route has legs, and nobody knows that
+number beforehand.
+[Datalog, History](https://en.wikipedia.org/wiki/Datalog#History)
 
 ## What we tell eyemind
 

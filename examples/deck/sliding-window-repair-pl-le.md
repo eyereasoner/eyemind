@@ -10,7 +10,12 @@ Które komunikaty wchodzą do okna lub z niego wypadają i kiedy stan drzwi staj
 
 ## Tło historyczne
 
-W przetwarzaniu strumieni okna przechowują ostatnie dane. W tym przykładzie rozmiar okna mierzy się liczbą komunikatów. [Źródło historyczne](https://en.wikipedia.org/wiki/Data_stream_management_system)
+Około 2003 roku pojawiły się systemy takie jak Aurora, które odpowiadają na
+pytania o dane wciąż napływające. Taki strumień nie ma końca, więc system
+patrzy za każdym razem tylko na jego część. Okno przesuwne jest taką
+częścią. Najnowszy komunikat wchodzi, a najstarszy wypada. Ten nadzór drzwi
+pamięta w ten sposób trzy ostatnie komunikaty.
+[Data stream management system](https://en.wikipedia.org/wiki/Data_stream_management_system)
 
 ## Co mówimy eyemind
 

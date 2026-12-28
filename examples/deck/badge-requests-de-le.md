@@ -10,7 +10,12 @@ Welche Anfragen erlauben den Zutritt zur gewünschten Abteilung?
 
 ## Historischer Hintergrund
 
-Jelly wurde als binäres RDF-Format unter anderem für Datenströme entwickelt. Jede Nachricht enthält eine oder mehrere Zutrittsanfragen. [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+Am 14. August 1973 erhielt Charles A. Walton ein US-Patent für ein System,
+in dem ein Detektor einen nahen Gegenstand erkennt, ohne ihn zu berühren.
+Das Patent nennt Schlösser und Schlüssel als Anwendung. Ein Ausweisleser an
+einer Tür ist ein solcher Detektor. Er sagt nur, wer davorsteht. Ob die Tür
+aufgeht, entscheiden die Regeln.
+[US 3752960](https://patents.google.com/patent/US3752960A/en) · [Jelly](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
 
 ## Was wir eyemind mitteilen
 

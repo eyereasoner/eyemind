@@ -10,7 +10,13 @@ Quel rapport attribue un score de marche de 4 à Milan ? Quel score a été enr
 
 ## Contexte historique
 
-Dörthe Arndt et Pierre-Antoine Champin expliquent comment Notation3 utilise des graphes cités comme valeurs. Ici, chaque rapport cite un graphe qui contient son affirmation. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+Le guillemet double a commencé dans la marge. Dans les manuscrits du XVe
+siècle, un signe accompagnait à l’extérieur chaque ligne d’un passage
+important, qui n’était pas toujours une citation. Plus tard, les signes ont
+voulu dire : ce sont les mots de quelqu’un d’autre. Les rapports ont ici
+besoin de cette distinction. Un rapport peut affirmer un score de 4 alors
+que la mesure dit autre chose.
+[Quotation mark](https://en.wikipedia.org/wiki/Quotation_mark) · [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
 ## Ce que nous indiquons à eyemind
 

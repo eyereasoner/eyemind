@@ -14,14 +14,13 @@ uitkomsten kunnen we al berekenen?
 
 ## Historische achtergrond
 
-Jan Łukasiewicz en Clarence Irving Lewis legden de basis van de
-driewaardige logica; Łukasiewicz ontwikkelde ze voor het probleem van
-toekomstige contingenties. Kleene gebruikte een derde waarde voor
-wat geen algoritme als waar of onwaar kan beslissen. In zijn sterke logica
-is waar OF onbekend waar, en onwaar EN onbekend onwaar. SQL gebruikt een
-deel van die logica voor vergelijkingen met NULL. Dit voorbeeld beslist een
-conjunctie en een disjunctie op dezelfde manier als de huur onbekend is.
-[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+Jan Łukasiewicz publiceerde in 1920 de eerste uitgewerkte driewaardige
+logica. In 1938 gebruikte Stephen Kleene een derde waarde voor wat geen
+algoritme als waar of onwaar kan beslissen. In zijn sterke logica is waar OF
+onbekend waar, en onwaar EN onbekend onwaar. SQL gebruikt een deel van die
+logica voor vergelijkingen met NULL. Dit voorbeeld beslist een conjunctie en
+een disjunctie op dezelfde manier als de huur onbekend is.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic) · [Many-valued logic](https://plato.stanford.edu/entries/logic-manyvalued/)
 
 ## Wat we eyemind vertellen
 

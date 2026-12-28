@@ -33,11 +33,13 @@ Its meaning here is supplied by the three explicit rules below.
 
 ## Historical background
 
-RDF Schema provided machine-readable descriptions of property hierarchies.
-Notation3 made it possible to write the resulting inferences as explicit rules
-alongside the graph. In this example, those rules make links written with
-different property names usable by the same reachability query.
-[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/) · [Notation3 submission](https://www.w3.org/TeamSubmission/n3/)
+Four generations of the Cassini family worked for more than six decades on
+the first map of the whole of France based on triangulation. Before that,
+the distance between two towns was often estimated from the length of the
+journey. The roads on the map are precise enough to match a satellite photo.
+This example needs far less of France: only which city leads directly to
+which, and what follows from that.
+[Cassini map](https://en.wikipedia.org/wiki/Cassini_map)
 
 ---
 

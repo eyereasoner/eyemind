@@ -10,10 +10,12 @@ Can both Eli and Finn descend from Alice even though Ben is an ancestor of only 
 
 ## Historical background
 
-The [Soufflé tutorial](https://souffle-lang.github.io/tutorial) introduces
-transitive closure by extending a path in a directed graph. A family tree
-gives that classic Datalog example a direction in time. Each edge leads
-from a parent to a child.
+Counting descendants is harder than counting ancestors, since nobody knows
+beforehand how many children there will be. In 1870 the *New England
+Historical and Genealogical Register* introduced a numbering that lists a
+family generation by generation from one forebear down. Alice's family is
+followed in the same direction here, across both of its branches.
+[Genealogical numbering systems](https://en.wikipedia.org/wiki/Genealogical_numbering_systems)
 
 ## What we tell eyemind
 

@@ -10,7 +10,12 @@ What is the total for Invoice-A?
 
 ## Historical background
 
-Peppol BIS Billing distinguishes the net amounts of individual invoice lines and their sum. The example uses that sum for a small invoice. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+Peppol began in May 2008 as a European project of eleven countries, so that
+a company could send its invoice to a government in another country. Its
+rules spell out how the amounts on an invoice fit together. One of them says
+that the total of the lines is the sum of their net amounts, which is the
+sum in this example.
+[Peppol](https://en.wikipedia.org/wiki/PEPPOL) · [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
 
 ## What we tell eyemind
 

@@ -10,7 +10,12 @@ Do których miast można dojechać pociągiem z Amsterdamu? Czy można wrócić 
 
 ## Tło historyczne
 
-Roy i Warshall badali domknięcie przechodnie, które zbiera wszystkie połączenia złożone z kolejnych odcinków bezpośrednich. Przykład wyraża tę relację za pomocą reguł. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+Pierwszą kolej w Niderlandach otwarto w 1839 roku na krótkim odcinku między
+Amsterdamem a Haarlemem. W 1847 roku docierała do Hagi i Rotterdamu. Od
+tamtej pory podróżny może pytać, do jakich miast prowadzi łańcuch pociągów.
+W matematyce jest to domknięcie przechodnie połączeń bezpośrednich, a
+obliczają je tutaj reguły.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Co mówimy eyemind
 

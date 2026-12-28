@@ -12,13 +12,12 @@ hold?
 
 ## Historical background
 
-In traditional Prolog, single-quoted text is an atom, while double-quoted
-text is read as a list of character codes or characters. From version 7,
-SWI-Prolog reads double-quoted text as a string, a type of its own: a list
-of codes cannot be told apart from text at run time, and atoms are costly
-for temporary text. The records here keep the atom '42', the string "42"
-and the integer 42 apart.
-[Strings, SWI-Prolog manual](https://www.swi-prolog.org/pldoc/man?section=string)
+Is text an atom, a list of characters or a string? In traditional Prolog
+double-quoted text was a list. ISO standardized the language in 1995, and
+SWI-Prolog later departed from that standard in favour of real strings, from
+version 7 on. The three records here show why it matters. An atom, a string
+and a number that all look like 42 are three different values.
+[Körner et al., *Fifty Years of Prolog and Beyond*](https://arxiv.org/abs/2201.10816) · [SWI-Prolog manual on strings](https://www.swi-prolog.org/pldoc/man?section=strings)
 
 ## What we tell eyemind
 

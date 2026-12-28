@@ -10,7 +10,12 @@ Hvilke byer kan man nå med tog fra Amsterdam? Kan man vende tilbage til Amsterd
 
 ## Historisk baggrund
 
-Roy og Warshall undersøgte den transitive lukning, som samler alle forbindelser dannet af direkte forbindelser i rækkefølge. Eksemplet udtrykker relationen med regler. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+Den første jernbane i Nederlandene åbnede i 1839 på den korte strækning
+mellem Amsterdam og Haarlem. I 1847 nåede den til Haag og Rotterdam. Siden
+har en rejsende kunnet spørge, hvilke byer en kæde af tog når frem til. I
+matematikken er det den transitive lukning af de direkte forbindelser, og
+reglerne beregner den her.
+[Rail transport in the Netherlands](https://en.wikipedia.org/wiki/Rail_transport_in_the_Netherlands) · [Transitive closure](https://en.wikipedia.org/wiki/Transitive_closure)
 
 ## Hvad vi fortæller eyemind
 

@@ -10,7 +10,13 @@ Una pratica riguarda un albero nella zona postale 1012. Una seconda pratica si t
 
 ## Contesto storico
 
-L’articolo 42 del Libro 5 del Codice civile olandese fissa due metri per gli alberi e lascia spazio a una distanza locale minore. I limiti di codice postale e il regolamento di Amsterdam dell’esempio sono dati di prova fittizi. [Codice civile olandese, Libro 5, articolo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+I Paesi Bassi ebbero un proprio Codice civile nel 1838, con una forte
+influenza francese. L’attuale Libro 5, sui diritti reali, è in vigore dal 1º
+gennaio 1992. L’articolo 42 tiene gli alberi a due metri dal confine e
+consente a una norma locale di ridurre la distanza. Per questo la pratica di
+un albero di Amsterdam comincia dall’indirizzo. Le zone postali e la norma
+di Amsterdam dell’esempio sono fittizie.
+[Burgerlijk Wetboek](https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)) · [Libro 5, articolo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
 ## Che cosa diciamo a eyemind
 

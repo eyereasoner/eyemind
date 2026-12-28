@@ -14,10 +14,12 @@ je privacy?
 
 ## Historische achtergrond
 
-Met een zero-knowledge proof kan Bo de controleur aantonen dat een
-voorwaarde klopt zonder zijn geboortedatum of inkomen te onthullen.
-De leeftijdstoets is ook een voorbeeld in de W3C-handleiding.
-[W3C over predicaatbewijzen](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+In 1982 vroeg Andrew Yao hoe twee miljonairs kunnen uitzoeken wie van hen de
+rijkste is, zonder elkaar te vertellen wat ze bezitten. Uit die puzzel
+groeide onderzoek naar rekenen met getallen die geheim blijven. De vraag van
+Bo heeft dezelfde vorm. Ligt een verborgen inkomen onder een grens, en een
+verborgen geboortedatum voor een bepaalde dag?
+[Yao's Millionaires' problem](https://en.wikipedia.org/wiki/Yao%27s_Millionaires%27_problem) · [W3C, predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
 ## Wat we eyemind vertellen
 

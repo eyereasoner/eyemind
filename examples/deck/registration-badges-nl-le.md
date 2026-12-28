@@ -10,7 +10,12 @@ Welke badge krijgt elke geregistreerde bezoeker? Wie heeft de badge van Bob?
 
 ## Historische achtergrond
 
-Bij skolemisatie hangt een getuige voor het bestaan af van eerder gekozen waarden. In dit voorbeeld bepaalt de naam van de bezoeker de bijbehorende badge. [Historische bron](https://en.wikipedia.org/wiki/Skolem_normal_form)
+De Noorse logicus Thoralf Skolem publiceerde in 1920 een invloedrijk bewijs
+over de eerste-ordelogica. Zijn naam leeft voort in de skolemisatie: in
+plaats van "er bestaat een badge" komt een naam die is opgebouwd uit de
+waarde waarvan die badge afhangt. Hier is dat de naam van de bezoeker. Elke
+bezoeker krijgt zo een eigen badge.
+[Thoralf Skolem](https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
 
 ## Wat we eyemind vertellen
 

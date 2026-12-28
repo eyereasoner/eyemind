@@ -23,11 +23,13 @@ what does it conclude about the quoted graph?**
 
 ## Historical background
 
-RDF's graph model standardized the use of triples for Web data. Notation3's
-early extension added formulas that can be used as terms, allowing one
-statement to quote a graph. The example gives those ideas a representation
-made out of ordinary Logic Script terms.
-[Original RDF Model and Syntax](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+The RDF Recommendation of 1999 could describe the web with three-part
+statements, and could mention a statement only by taking it apart. Tim
+Berners-Lee's Notation3 put a graph between braces instead and made it a
+term like any other. The 2004 RDF Semantics settled what a nameless node
+means: that something exists. This example builds all three from ordinary
+Logic Script terms.
+[RDF Model and Syntax, 1999](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [Notation3](https://www.w3.org/TeamSubmission/n3/) · [RDF Semantics](https://www.w3.org/TR/2004/REC-rdf-mt-20040210/)
 
 ---
 

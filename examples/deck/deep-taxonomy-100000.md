@@ -22,10 +22,13 @@ have them checked?
 
 ## Historical background
 
-The Deep Taxonomy design from WellnessRules isolates the size of a chain of
-rule applications. At 100,000 levels it also tests whether search and checking
-can carry that chain through a very large proof.
-[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+Some proofs are too long for anyone to read. In 2016 a computer solved the
+Boolean Pythagorean triples problem in two days, with a proof of 200
+terabytes, compressed to 68 gigabytes. Such a proof is only worth something
+when another program can check it. The hundred thousand steps here are
+modest in comparison, but the question is the same: can every one of them be
+checked?
+[Boolean Pythagorean triples problem](https://en.wikipedia.org/wiki/Boolean_Pythagorean_triples_problem)
 
 ---
 
