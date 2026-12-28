@@ -3420,11 +3420,12 @@ everything, and until it is answered the request stays undetermined. One
 condition that is certainly not met settles the matter at once, however
 much else is unknown.
 
-Sometimes we know a little more: the purpose is one of two. Rules in
-Notation3 can then [reason by cases](#81-either-way) about an ODRL policy. If the
-policy treats both purposes alike, the request is decided without knowing
-which it is. Otherwise the open cases show what to ask the applicant.
-[An unclear purpose](https://eyereasoner.github.io/eyemind/examples/deck/unclear-purpose-n3)
+Sometimes we know a little more: the purpose is one of two. eyemind then
+decides the request once for each purpose. If the policy treats both alike, the
+request is decided without knowing which it is. Otherwise it is
+undetermined, and the report shows the decision in each case, so it is clear
+what to ask the applicant.
+[An unclear purpose](https://eyereasoner.github.io/eyemind/examples/deck/unclear-purpose-odrl)
 
 *Not applicable* is different again. All is known, and the policies
 simply have nothing to say about this request. Whether that amounts to a
@@ -4340,6 +4341,20 @@ Each rule has one assignee, one action and one target. Constraints compare
 properties of the state with plain values or with DPV categories, and can be
 combined with `odrl:and`, `odrl:or` or `odrl:xone`. A permission can require
 duties, and each request carries the evidence that its duties are fulfilled.
+
+A category constraint uses `odrl:isA` or `eval:withinCategory`, on
+`odrl:purpose`, `dpv:hasPurpose`, `dpv:hasData` or `dpv:hasPersonalData`.
+
+A state can leave a value open, as in
+`odrl:purpose [ eval:oneOf ( dpv:AcademicResearch dpv:CommercialResearch ) ]`.
+The property then has exactly one of these values, and the request is decided
+once for every combination of the open values that a constraint reads.
+A decision, applicable rule or conflict is reported for the request when it
+holds in every case. When the decisions differ, the request is `Undetermined`,
+and each `eval:openCase` gives the values of one case with its decision and
+rules. A request can have at most 64 cases. A conflict that makes a policy void in
+one case leaves every request of the snapshot undetermined.
+[An unclear purpose](https://eyereasoner.github.io/eyemind/examples/deck/unclear-purpose-odrl) shows both outcomes.
 
 With `--stream-messages`, each RDF Message of a log, such as a Jelly stream,
 is combined with the other inputs into a snapshot of its own and gets its

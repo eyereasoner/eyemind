@@ -14,10 +14,10 @@ PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
 :ready eval:fulfilledDuty :credit .
 :evaluation1 eval:validationStatus eval:Valid .
 :ready eval:permission :researchUse .
-:evaluation1 eval:conflictCount 0 .
 :evaluation1 eval:request :ready .
 :ready eval:decision eval:Allowed .
 :evaluation1 eval:canHappen :ready .
+:evaluation1 eval:conflictCount 0 .
 PREFIX : <https://example.org/research-requests#>
 PREFIX eval: <https://eyereasoner.github.io/eyemind/odrl#>
 PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
@@ -37,9 +37,9 @@ _:m2_b0 a eval:Uncertainty .
 _:m2_b0 eval:duty :credit .
 _:m2_b0 eval:rule :researchUse .
 _:m2_b0 eval:reason eval:MissingDutyEvidence .
-:evaluation2 eval:conflictCount 0 .
 :evaluation2 eval:request :pending .
 :pending eval:decision eval:Undetermined .
+:evaluation2 eval:conflictCount 0 .
 PREFIX : <https://example.org/research-requests#>
 PREFIX eval: <https://eyereasoner.github.io/eyemind/odrl#>
 PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
@@ -56,6 +56,6 @@ PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
 :marketing eval:fulfilledDuty :credit .
 :evaluation3 eval:validationStatus eval:Valid .
 :marketing eval:unmetConstraint :scope .
-:evaluation3 eval:conflictCount 0 .
 :evaluation3 eval:request :marketing .
 :marketing eval:decision eval:NotApplicable .
+:evaluation3 eval:conflictCount 0 .

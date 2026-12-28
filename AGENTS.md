@@ -174,7 +174,7 @@ instead.
     nodes inside them read and written as the document's, and their values for Logical English.
   - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling a snapshot of
     policies, requests and SOTW, one Turtle input or the union of the RDF inputs, and
-    with `--stream-messages` each message with the others, into LS validation and evaluation rules; with
+    with `--stream-messages` each message with the others, into LS validation and evaluation rules, which decide a state with `eval:oneOf` once per value; with
     RDF profiles, `rdf-logic.js` adds them as `odrlProfileRules` over the entailed graph.
     `dpv.js`: DPV category rules over SKOS `broader` and `narrower` links, used by
     `odrl.js`.

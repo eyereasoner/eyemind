@@ -19,10 +19,10 @@ PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
 :issueBob eval:subject :Bob .
 :issueBob eval:state :bobState .
 :evaluation eval:validationStatus eval:Valid .
-:issueAlice eval:unmetConstraint :held .
 :issueAlice eval:permission :mayIssue .
 :issueBob eval:permission :mayIssue .
 :issueBob eval:prohibition :mustWait .
+:issueAlice eval:unmetConstraint :held .
 :evaluation eval:conflict _:b0 .
 _:b0 a eval:Conflict .
 _:b0 eval:request :issueBob .
@@ -30,9 +30,9 @@ _:b0 eval:permissionPolicy :eligibility .
 _:b0 eval:permissionRule :mayIssue .
 _:b0 eval:prohibitionPolicy :administrativeHold .
 _:b0 eval:prohibitionRule :mustWait .
-:evaluation eval:conflictCount 1 .
 :evaluation eval:request :issueAlice .
 :issueAlice eval:decision eval:Allowed .
 :evaluation eval:request :issueBob .
 :issueBob eval:decision eval:Prohibited .
 :evaluation eval:canHappen :issueAlice .
+:evaluation eval:conflictCount 1 .

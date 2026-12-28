@@ -109,43 +109,31 @@
     },
     {
       "@type": "Claim",
-      "term": "rdf(:marketing, eval:unmetConstraint, :scope)"
-    },
-    {
-      "@type": "Claim",
       "term": "rdf(:ready, eval:permission, :researchUse)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(:pending, eval:uncertainty, skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))"
+      "term": "rdf(:marketing, eval:unmetConstraint, :scope)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)"
+      "term": "rdf(:pending, eval:uncertainty, skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)"
+      "term": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)"
+      "term": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)"
+      "term": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(:evaluation, eval:conflictCount, 0)"
-    },
-    {
-      "@type": "Claim",
-      "term": "rdf(:evaluation, eval:request, :pending)"
-    },
-    {
-      "@type": "Claim",
-      "term": "rdf(:pending, eval:decision, eval:Undetermined)"
+      "term": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)"
     },
     {
       "@type": "Claim",
@@ -154,6 +142,14 @@
     {
       "@type": "Claim",
       "term": "rdf(:ready, eval:decision, eval:Allowed)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(:evaluation, eval:request, :pending)"
+    },
+    {
+      "@type": "Claim",
+      "term": "rdf(:pending, eval:decision, eval:Undetermined)"
     },
     {
       "@type": "Claim",
@@ -168,9 +164,13 @@
       "term": "rdf(:evaluation, eval:canHappen, :ready)"
     },
     {
+      "@type": "Claim",
+      "term": "rdf(:evaluation, eval:conflictCount, 0)"
+    },
+    {
       "@type": "Step",
       "fact": "rdf(:evaluation, rdf:type, eval:EvaluationReport)",
-      "by": "clause(271)",
+      "by": "clause(303)",
       "bindings": [
         {
           "variable": "E",
@@ -198,7 +198,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:policy, :agreement1)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -217,7 +217,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:conflictStrategy, odrl:prohibit)",
-      "by": "clause(273)",
+      "by": "clause(305)",
       "bindings": [
         {
           "variable": "E",
@@ -236,7 +236,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, rdf:type, eval:Request)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -283,7 +283,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, odrl:assignee, :researcher)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -311,7 +311,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, odrl:action, odrl:use)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -339,7 +339,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, odrl:target, :directory)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -367,7 +367,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, eval:subject, :visitor)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -395,7 +395,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, eval:state, :researchState)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -423,7 +423,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, eval:fulfilledDuty, :credit)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -451,7 +451,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, rdf:type, eval:Request)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -498,7 +498,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, odrl:assignee, :researcher)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -526,7 +526,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, odrl:action, odrl:use)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -554,7 +554,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, odrl:target, :directory)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -582,7 +582,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, eval:subject, :visitor)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -610,7 +610,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:pending, eval:state, :researchState)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -638,7 +638,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, rdf:type, eval:Request)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -685,7 +685,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, odrl:assignee, :researcher)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -713,7 +713,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, odrl:action, odrl:use)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -741,7 +741,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, odrl:target, :directory)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -769,7 +769,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, eval:subject, :visitor)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -797,7 +797,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, eval:state, :marketingState)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -825,7 +825,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, eval:fulfilledDuty, :credit)",
-      "by": "clause(278)",
+      "by": "clause(310)",
       "bindings": [
         {
           "variable": "E",
@@ -853,7 +853,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-      "by": "clause(274)",
+      "by": "clause(306)",
       "bindings": [
         {
           "variable": "E",
@@ -867,8 +867,285 @@
     },
     {
       "@type": "Step",
+      "fact": "rdf(:ready, eval:permission, :researchUse)",
+      "by": "clause(311)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        }
+      ],
+      "uses": [
+        "odrl_shared(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))",
+      "by": "clause(301)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":ready"
+        },
+        {
+          "variable": "Finding",
+          "value": "applies(:agreement1, :researchUse, 'permission')"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_finding(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))",
+        "not(odrl_lacks(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_case(:evaluation, :ready, :ready, [])",
+      "by": "clause(226)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        }
+      ],
+      "uses": [
+        "odrl_choices(:evaluation, :ready, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_choices(:evaluation, :ready, [])",
+      "by": "clause(219)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "N",
+          "value": "B"
+        },
+        {
+          "variable": "Values",
+          "value": "C"
+        },
+        {
+          "variable": "S",
+          "value": "D"
+        },
+        {
+          "variable": "Choices",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :ready, 'request')",
+        "findall_sorted(choice(A, B, C), and(odrl_alternatives(:evaluation, :ready, D, A, B), odrl_tested(:evaluation, A), odrl_one_of(B, C)), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))",
+      "by": "clause(296)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        }
+      ],
+      "uses": [
+        "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
+      "by": "clause(272)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        }
+      ],
+      "uses": [
+        "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
+        "not(odrl_failed(:evaluation, :ready, :researchUse))",
+        "not(odrl_unknown(:evaluation, :ready, :researchUse))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
+      "by": "clause(246)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        },
+        {
+          "variable": "A",
+          "value": ":ready"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        },
+        {
+          "variable": "Who",
+          "value": ":researcher"
+        },
+        {
+          "variable": "Act",
+          "value": "odrl:use"
+        },
+        {
+          "variable": "Target",
+          "value": ":directory"
+        }
+      ],
+      "uses": [
+        "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "not(odrl_syntax_error(:evaluation))",
+        "odrl_input(:researchUse, odrl:assignee, :researcher)",
+        "odrl_input(:ready, odrl:assignee, :researcher)",
+        "odrl_input(:researchUse, odrl:action, odrl:use)",
+        "odrl_input(:ready, odrl:action, odrl:use)",
+        "odrl_input(:researchUse, odrl:target, :directory)",
+        "odrl_input(:ready, odrl:target, :directory)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
+      "by": "clause(75)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :agreement1, 'policy')",
+        "odrl_input(:agreement1, odrl:permission, :researchUse)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_node(:evaluation, :agreement1, 'policy')",
+      "by": "clause(73)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        }
+      ],
+      "uses": [
+        "odrl_evaluation(:evaluation)",
+        "odrl_input(:evaluation, eval:policy, :agreement1)"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "rdf(:marketing, eval:unmetConstraint, :scope)",
-      "by": "clause(283)",
+      "by": "clause(315)",
       "bindings": [
         {
           "variable": "E",
@@ -896,13 +1173,140 @@
         }
       ],
       "uses": [
+        "odrl_shared(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))",
+      "by": "clause(301)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":marketing"
+        },
+        {
+          "variable": "Finding",
+          "value": "condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
+        "odrl_finding(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))",
+        "not(odrl_lacks(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_case(:evaluation, :marketing, :marketing, [])",
+      "by": "clause(226)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        }
+      ],
+      "uses": [
+        "odrl_choices(:evaluation, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_choices(:evaluation, :marketing, [])",
+      "by": "clause(219)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "N",
+          "value": "B"
+        },
+        {
+          "variable": "Values",
+          "value": "C"
+        },
+        {
+          "variable": "S",
+          "value": "D"
+        },
+        {
+          "variable": "Choices",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :marketing, 'request')",
+        "findall_sorted(choice(A, B, C), and(odrl_alternatives(:evaluation, :marketing, D, A, B), odrl_tested(:evaluation, A), odrl_one_of(B, C)), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))",
+      "by": "clause(298)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "C",
+          "value": ":scope"
+        },
+        {
+          "variable": "Status",
+          "value": "'unmet'"
+        },
+        {
+          "variable": "Why",
+          "value": "eval:UnsatisfiedLogicalConstraint"
+        },
+        {
+          "variable": "Left",
+          "value": "odrl:and"
+        }
+      ],
+      "uses": [
         "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)",
-      "by": "clause(242)",
+      "by": "clause(262)",
       "bindings": [
         {
           "variable": "E",
@@ -950,11 +1354,11 @@
         },
         {
           "variable": "A",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "_0",
-          "value": "B"
+          "value": "F"
         },
         {
           "variable": "Yes",
@@ -966,7 +1370,7 @@
         },
         {
           "variable": "_1",
-          "value": "C"
+          "value": "G"
         },
         {
           "variable": "Maybe",
@@ -996,9 +1400,9 @@
         "odrl_logical(:scope, odrl:and, [:research, :contactData])",
         "odrl_count([:research, :contactData], 2)",
         "odrl_group_bounds(odrl:and, 2, 2, 2)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :marketing, :researchUse, A, 'met', B)), [:contactData])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :marketing, :researchUse, E, 'met', F)), [:contactData])",
         "odrl_count([:contactData], 1)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :marketing, :researchUse, A, 'unknown', C)), [])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :marketing, :researchUse, E, 'unknown', G)), [])",
         "odrl_count([], 0)",
         "is(1, add(1, 0))",
         "odrl_group_status(1, 1, 2, 2, 'unmet', eval:UnsatisfiedLogicalConstraint)"
@@ -1007,7 +1411,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(:evaluation, :marketing, :agreement1, :researchUse, 'permission')",
-      "by": "clause(226)",
+      "by": "clause(246)",
       "bindings": [
         {
           "variable": "E",
@@ -1026,8 +1430,16 @@
           "value": "'permission'"
         },
         {
+          "variable": "A",
+          "value": ":marketing"
+        },
+        {
           "variable": "Q",
           "value": ":marketing"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         },
         {
           "variable": "Who",
@@ -1044,7 +1456,7 @@
       ],
       "uses": [
         "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
-        "odrl_node(:evaluation, :marketing, 'request')",
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
         "not(odrl_syntax_error(:evaluation))",
         "odrl_input(:researchUse, odrl:assignee, :researcher)",
         "odrl_input(:marketing, odrl:assignee, :researcher)",
@@ -1052,48 +1464,6 @@
         "odrl_input(:marketing, odrl:action, odrl:use)",
         "odrl_input(:researchUse, odrl:target, :directory)",
         "odrl_input(:marketing, odrl:target, :directory)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
-      "by": "clause(75)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        }
-      ],
-      "uses": [
-        "odrl_node(:evaluation, :agreement1, 'policy')",
-        "odrl_input(:agreement1, odrl:permission, :researchUse)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_node(:evaluation, :agreement1, 'policy')",
-      "by": "clause(73)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        }
-      ],
-      "uses": [
-        "odrl_evaluation(:evaluation)",
-        "odrl_input(:evaluation, eval:policy, :agreement1)"
       ]
     },
     {
@@ -1148,116 +1518,8 @@
     },
     {
       "@type": "Step",
-      "fact": "rdf(:ready, eval:permission, :researchUse)",
-      "by": "clause(279)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":ready"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        }
-      ],
-      "uses": [
-        "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
-      "by": "clause(252)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":ready"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        },
-        {
-          "variable": "K",
-          "value": "'permission'"
-        }
-      ],
-      "uses": [
-        "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
-        "not(odrl_failed(:evaluation, :ready, :researchUse))",
-        "not(odrl_unknown(:evaluation, :ready, :researchUse))"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
-      "by": "clause(226)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        },
-        {
-          "variable": "K",
-          "value": "'permission'"
-        },
-        {
-          "variable": "Q",
-          "value": ":ready"
-        },
-        {
-          "variable": "Who",
-          "value": ":researcher"
-        },
-        {
-          "variable": "Act",
-          "value": "odrl:use"
-        },
-        {
-          "variable": "Target",
-          "value": ":directory"
-        }
-      ],
-      "uses": [
-        "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
-        "odrl_node(:evaluation, :ready, 'request')",
-        "not(odrl_syntax_error(:evaluation))",
-        "odrl_input(:researchUse, odrl:assignee, :researcher)",
-        "odrl_input(:ready, odrl:assignee, :researcher)",
-        "odrl_input(:researchUse, odrl:action, odrl:use)",
-        "odrl_input(:ready, odrl:action, odrl:use)",
-        "odrl_input(:researchUse, odrl:target, :directory)",
-        "odrl_input(:ready, odrl:target, :directory)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "rdf(:pending, eval:uncertainty, skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
-      "by": "clause(286)",
+      "fact": "rdf(:pending, eval:uncertainty, skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
+      "by": "clause(318)",
       "bindings": [
         {
           "variable": "E",
@@ -1281,18 +1543,106 @@
         },
         {
           "variable": "Issue",
-          "value": "skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
+          "value": "skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
         }
       ],
       "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))"
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-      "by": "clause(246)",
+      "fact": "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))",
+      "by": "clause(301)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "Finding",
+          "value": "unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence)"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_finding(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))",
+        "not(odrl_lacks(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_case(:evaluation, :pending, :pending, [])",
+      "by": "clause(226)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        }
+      ],
+      "uses": [
+        "odrl_choices(:evaluation, :pending, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_choices(:evaluation, :pending, [])",
+      "by": "clause(219)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "N",
+          "value": "B"
+        },
+        {
+          "variable": "Values",
+          "value": "C"
+        },
+        {
+          "variable": "S",
+          "value": "D"
+        },
+        {
+          "variable": "Choices",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :pending, 'request')",
+        "findall_sorted(choice(A, B, C), and(odrl_alternatives(:evaluation, :pending, D, A, B), odrl_tested(:evaluation, A), odrl_one_of(B, C)), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))",
+      "by": "clause(300)",
       "bindings": [
         {
           "variable": "E",
@@ -1309,10 +1659,50 @@
         {
           "variable": "D",
           "value": ":credit"
+        },
+        {
+          "variable": "Why",
+          "value": "eval:MissingDutyEvidence"
+        }
+      ],
+      "uses": [
+        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
+        "not(odrl_failed(:evaluation, :pending, :researchUse))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
+      "by": "clause(266)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "D",
+          "value": ":credit"
+        },
+        {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         }
       ],
       "uses": [
         "odrl_required_duty(:evaluation, :pending, :researchUse, :credit)",
+        "odrl_case(:evaluation, :pending, :pending, [])",
         "not(odrl_input(:pending, eval:fulfilledDuty, :credit))",
         "not(odrl_input(:pending, eval:unfulfilledDuty, :credit))"
       ]
@@ -1320,7 +1710,7 @@
     {
       "@type": "Step",
       "fact": "odrl_required_duty(:evaluation, :pending, :researchUse, :credit)",
-      "by": "clause(244)",
+      "by": "clause(264)",
       "bindings": [
         {
           "variable": "E",
@@ -1351,7 +1741,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
-      "by": "clause(226)",
+      "by": "clause(246)",
       "bindings": [
         {
           "variable": "E",
@@ -1370,8 +1760,16 @@
           "value": "'permission'"
         },
         {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
           "variable": "Q",
           "value": ":pending"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         },
         {
           "variable": "Who",
@@ -1388,7 +1786,7 @@
       ],
       "uses": [
         "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')",
-        "odrl_node(:evaluation, :pending, 'request')",
+        "odrl_case(:evaluation, :pending, :pending, [])",
         "not(odrl_syntax_error(:evaluation))",
         "odrl_input(:researchUse, odrl:assignee, :researcher)",
         "odrl_input(:pending, odrl:assignee, :researcher)",
@@ -1400,8 +1798,8 @@
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
-      "by": "clause(286)",
+      "fact": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
+      "by": "clause(318)",
       "bindings": [
         {
           "variable": "E",
@@ -1425,18 +1823,17 @@
         },
         {
           "variable": "Issue",
-          "value": "skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
+          "value": "skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
         }
       ],
       "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))"
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
-      "by": "clause(286)",
+      "fact": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
+      "by": "clause(318)",
       "bindings": [
         {
           "variable": "E",
@@ -1460,18 +1857,17 @@
         },
         {
           "variable": "Issue",
-          "value": "skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
+          "value": "skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
         }
       ],
       "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))"
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
-      "by": "clause(286)",
+      "fact": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
+      "by": "clause(318)",
       "bindings": [
         {
           "variable": "E",
@@ -1495,18 +1891,17 @@
         },
         {
           "variable": "Issue",
-          "value": "skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
+          "value": "skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
         }
       ],
       "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))"
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
-      "by": "clause(286)",
+      "fact": "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
+      "by": "clause(318)",
       "bindings": [
         {
           "variable": "E",
@@ -1530,190 +1925,17 @@
         },
         {
           "variable": "Issue",
-          "value": "skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
+          "value": "skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence])"
         }
       ],
       "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "rdf(:evaluation, eval:conflictCount, 0)",
-      "by": "clause(289)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": "D"
-        },
-        {
-          "variable": "PP",
-          "value": "E"
-        },
-        {
-          "variable": "PR",
-          "value": "F"
-        },
-        {
-          "variable": "NP",
-          "value": "G"
-        },
-        {
-          "variable": "NR",
-          "value": "H"
-        },
-        {
-          "variable": "Cs",
-          "value": "[]"
-        },
-        {
-          "variable": "N",
-          "value": "0"
-        }
-      ],
-      "uses": [
-        "odrl_evaluation(:evaluation)",
-        "findall_sorted(conflict(D, E, F, G, H), odrl_conflict(:evaluation, D, E, F, G, H), [])",
-        "odrl_count([], 0)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "rdf(:evaluation, eval:request, :pending)",
-      "by": "clause(276)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":pending"
-        },
-        {
-          "variable": "Status",
-          "value": "eval:Undetermined"
-        }
-      ],
-      "uses": [
-        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
-        "odrl_resource(:pending)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_decision(:evaluation, :pending, eval:Undetermined)",
-      "by": "clause(267)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":pending"
-        }
-      ],
-      "uses": [
-        "odrl_node(:evaluation, :pending, 'request')",
-        "not(odrl_blocked(:evaluation))",
-        "odrl_uncertain(:evaluation, :pending)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_uncertain(:evaluation, :pending)",
-      "by": "clause(253)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":pending"
-        },
-        {
-          "variable": "P",
-          "value": ":agreement1"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        },
-        {
-          "variable": "K",
-          "value": "'permission'"
-        }
-      ],
-      "uses": [
-        "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
-        "not(odrl_failed(:evaluation, :pending, :researchUse))",
-        "odrl_unknown(:evaluation, :pending, :researchUse)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_unknown(:evaluation, :pending, :researchUse)",
-      "by": "clause(251)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":pending"
-        },
-        {
-          "variable": "R",
-          "value": ":researchUse"
-        },
-        {
-          "variable": "_0",
-          "value": ":credit"
-        },
-        {
-          "variable": "_1",
-          "value": "eval:MissingDutyEvidence"
-        }
-      ],
-      "uses": [
-        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "rdf(:pending, eval:decision, eval:Undetermined)",
-      "by": "clause(276)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":pending"
-        },
-        {
-          "variable": "Status",
-          "value": "eval:Undetermined"
-        }
-      ],
-      "uses": [
-        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
-        "odrl_resource(:pending)"
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
       ]
     },
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:request, :ready)",
-      "by": "clause(276)",
+      "by": "clause(308)",
       "bindings": [
         {
           "variable": "E",
@@ -1736,19 +1958,81 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(:evaluation, :ready, eval:Allowed)",
-      "by": "clause(268)",
+      "by": "clause(293)",
       "bindings": [
         {
           "variable": "E",
           "value": ":evaluation"
         },
         {
-          "variable": "Q",
+          "variable": "A",
           "value": ":ready"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Allowed"
         }
       ],
       "uses": [
-        "odrl_node(:evaluation, :ready, 'request')",
+        "odrl_result(:evaluation, :ready, eval:Allowed)",
+        "not(odrl_open(:evaluation, :ready))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_result(:evaluation, :ready, eval:Allowed)",
+      "by": "clause(291)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":ready"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Allowed"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_outcome(:evaluation, :ready, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_outcome(:evaluation, :ready, eval:Allowed)",
+      "by": "clause(288)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "_0",
+          "value": ":ready"
+        },
+        {
+          "variable": "Q",
+          "value": ":ready"
+        },
+        {
+          "variable": "_1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
         "not(odrl_blocked(:evaluation))",
         "not(odrl_uncertain(:evaluation, :ready))",
         "odrl_retained_kind(:evaluation, :ready, 'permission')",
@@ -1758,7 +2042,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(:evaluation, :ready, 'permission')",
-      "by": "clause(261)",
+      "by": "clause(281)",
       "bindings": [
         {
           "variable": "E",
@@ -1788,7 +2072,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
-      "by": "clause(259)",
+      "by": "clause(279)",
       "bindings": [
         {
           "variable": "E",
@@ -1834,7 +2118,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:ready, eval:decision, eval:Allowed)",
-      "by": "clause(276)",
+      "by": "clause(308)",
       "bindings": [
         {
           "variable": "E",
@@ -1856,8 +2140,198 @@
     },
     {
       "@type": "Step",
+      "fact": "rdf(:evaluation, eval:request, :pending)",
+      "by": "clause(308)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Undetermined"
+        }
+      ],
+      "uses": [
+        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
+        "odrl_resource(:pending)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_decision(:evaluation, :pending, eval:Undetermined)",
+      "by": "clause(293)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Undetermined"
+        }
+      ],
+      "uses": [
+        "odrl_result(:evaluation, :pending, eval:Undetermined)",
+        "not(odrl_open(:evaluation, :pending))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_result(:evaluation, :pending, eval:Undetermined)",
+      "by": "clause(291)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Undetermined"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_outcome(:evaluation, :pending, eval:Undetermined)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_outcome(:evaluation, :pending, eval:Undetermined)",
+      "by": "clause(287)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "_0",
+          "value": ":pending"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "_1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "not(odrl_blocked(:evaluation))",
+        "odrl_uncertain(:evaluation, :pending)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_uncertain(:evaluation, :pending)",
+      "by": "clause(273)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "P",
+          "value": ":agreement1"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        }
+      ],
+      "uses": [
+        "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
+        "not(odrl_failed(:evaluation, :pending, :researchUse))",
+        "odrl_unknown(:evaluation, :pending, :researchUse)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_unknown(:evaluation, :pending, :researchUse)",
+      "by": "clause(271)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "R",
+          "value": ":researchUse"
+        },
+        {
+          "variable": "_0",
+          "value": ":credit"
+        },
+        {
+          "variable": "_1",
+          "value": "eval:MissingDutyEvidence"
+        }
+      ],
+      "uses": [
+        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(:pending, eval:decision, eval:Undetermined)",
+      "by": "clause(308)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":pending"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Undetermined"
+        }
+      ],
+      "uses": [
+        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
+        "odrl_resource(:pending)"
+      ]
+    },
+    {
+      "@type": "Step",
       "fact": "rdf(:evaluation, eval:request, :marketing)",
-      "by": "clause(276)",
+      "by": "clause(308)",
       "bindings": [
         {
           "variable": "E",
@@ -1880,19 +2354,81 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(:evaluation, :marketing, eval:NotApplicable)",
-      "by": "clause(270)",
+      "by": "clause(293)",
       "bindings": [
         {
           "variable": "E",
           "value": ":evaluation"
         },
         {
-          "variable": "Q",
+          "variable": "A",
           "value": ":marketing"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:NotApplicable"
         }
       ],
       "uses": [
-        "odrl_node(:evaluation, :marketing, 'request')",
+        "odrl_result(:evaluation, :marketing, eval:NotApplicable)",
+        "not(odrl_open(:evaluation, :marketing))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_result(:evaluation, :marketing, eval:NotApplicable)",
+      "by": "clause(291)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":marketing"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:NotApplicable"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
+        "odrl_outcome(:evaluation, :marketing, eval:NotApplicable)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_outcome(:evaluation, :marketing, eval:NotApplicable)",
+      "by": "clause(290)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "_0",
+          "value": ":marketing"
+        },
+        {
+          "variable": "Q",
+          "value": ":marketing"
+        },
+        {
+          "variable": "_1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
         "not(odrl_blocked(:evaluation))",
         "not(odrl_uncertain(:evaluation, :marketing))",
         "not(odrl_retained_kind(:evaluation, :marketing, 'permission'))",
@@ -1902,7 +2438,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:marketing, eval:decision, eval:NotApplicable)",
-      "by": "clause(276)",
+      "by": "clause(308)",
       "bindings": [
         {
           "variable": "E",
@@ -1925,7 +2461,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:canHappen, :ready)",
-      "by": "clause(277)",
+      "by": "clause(309)",
       "bindings": [
         {
           "variable": "E",
@@ -1938,6 +2474,50 @@
       ],
       "uses": [
         "odrl_decision(:evaluation, :ready, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(:evaluation, eval:conflictCount, 0)",
+      "by": "clause(321)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": "H"
+        },
+        {
+          "variable": "PP",
+          "value": "I"
+        },
+        {
+          "variable": "PR",
+          "value": "J"
+        },
+        {
+          "variable": "NP",
+          "value": "K"
+        },
+        {
+          "variable": "NR",
+          "value": "L"
+        },
+        {
+          "variable": "Cs",
+          "value": "[]"
+        },
+        {
+          "variable": "N",
+          "value": "0"
+        }
+      ],
+      "uses": [
+        "odrl_evaluation(:evaluation)",
+        "findall_sorted(conflict(H, I, J, K, L), odrl_shared(:evaluation, H, conflict(I, J, K, L)), [])",
+        "odrl_count([], 0)"
       ]
     },
     {
@@ -2151,7 +2731,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :ready, :researchUse, :scope, 'met', eval:Satisfied, odrl:and)",
-      "by": "clause(242)",
+      "by": "clause(262)",
       "bindings": [
         {
           "variable": "E",
@@ -2199,11 +2779,11 @@
         },
         {
           "variable": "A",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "_0",
-          "value": "B"
+          "value": "F"
         },
         {
           "variable": "Yes",
@@ -2215,7 +2795,7 @@
         },
         {
           "variable": "_1",
-          "value": "C"
+          "value": "G"
         },
         {
           "variable": "Maybe",
@@ -2245,9 +2825,9 @@
         "odrl_logical(:scope, odrl:and, [:research, :contactData])",
         "odrl_count([:research, :contactData], 2)",
         "odrl_group_bounds(odrl:and, 2, 2, 2)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :ready, :researchUse, A, 'met', B)), [:contactData, :research])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :ready, :researchUse, E, 'met', F)), [:contactData, :research])",
         "odrl_count([:contactData, :research], 2)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :ready, :researchUse, A, 'unknown', C)), [])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :ready, :researchUse, E, 'unknown', G)), [])",
         "odrl_count([], 0)",
         "is(2, add(2, 0))",
         "odrl_group_status(2, 2, 2, 2, 'met', eval:Satisfied)"
@@ -2256,7 +2836,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :pending, :researchUse, :scope, 'met', eval:Satisfied, odrl:and)",
-      "by": "clause(242)",
+      "by": "clause(262)",
       "bindings": [
         {
           "variable": "E",
@@ -2304,11 +2884,11 @@
         },
         {
           "variable": "A",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "_0",
-          "value": "B"
+          "value": "F"
         },
         {
           "variable": "Yes",
@@ -2320,7 +2900,7 @@
         },
         {
           "variable": "_1",
-          "value": "C"
+          "value": "G"
         },
         {
           "variable": "Maybe",
@@ -2350,9 +2930,9 @@
         "odrl_logical(:scope, odrl:and, [:research, :contactData])",
         "odrl_count([:research, :contactData], 2)",
         "odrl_group_bounds(odrl:and, 2, 2, 2)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :pending, :researchUse, A, 'met', B)), [:contactData, :research])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :pending, :researchUse, E, 'met', F)), [:contactData, :research])",
         "odrl_count([:contactData, :research], 2)",
-        "findall_sorted(A, and(odrl_member(A, [:research, :contactData]), odrl_condition(:evaluation, :pending, :researchUse, A, 'unknown', C)), [])",
+        "findall_sorted(E, and(odrl_member(E, [:research, :contactData]), odrl_condition(:evaluation, :pending, :researchUse, E, 'unknown', G)), [])",
         "odrl_count([], 0)",
         "is(2, add(2, 0))",
         "odrl_group_status(2, 2, 2, 2, 'met', eval:Satisfied)"
@@ -2423,7 +3003,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :ready, :researchUse, :research, 'met', eval:Satisfied)",
-      "by": "clause(234)",
+      "by": "clause(254)",
       "bindings": [
         {
           "variable": "E",
@@ -2478,7 +3058,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :ready, :researchUse, :research, [dpv:AcademicResearch])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -2501,12 +3081,20 @@
           "value": "dpv:hasPurpose"
         },
         {
+          "variable": "A",
+          "value": ":ready"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":researchState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -2516,14 +3104,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :ready, :researchUse, :research)",
         "odrl_input(:research, odrl:leftOperand, dpv:hasPurpose)",
+        "odrl_case(:evaluation, :ready, :ready, [])",
         "odrl_input(:ready, eval:state, :researchState)",
-        "findall_sorted(I, odrl_input(:researchState, dpv:hasPurpose, I), [dpv:AcademicResearch])"
+        "findall_sorted(M, odrl_observed(:researchState, dpv:hasPurpose, [], M), [dpv:AcademicResearch])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :ready, :researchUse, :research)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2573,8 +3162,12 @@
     {
       "@type": "Step",
       "fact": "odrl_compare(eval:withinCategory, 'iri', 'https://w3id.org/dpv#AcademicResearch', 'https://w3id.org/dpv#ResearchAndDevelopment')",
-      "by": "clause(225)",
+      "by": "clause(245)",
       "bindings": [
+        {
+          "variable": "Op",
+          "value": "eval:withinCategory"
+        },
         {
           "variable": "V",
           "value": "'https://w3id.org/dpv#AcademicResearch'"
@@ -2585,6 +3178,7 @@
         }
       ],
       "uses": [
+        "odrl_category_operator(eval:withinCategory)",
         "struct('dpv:within', dpv:AcademicResearch, dpv:ResearchAndDevelopment)"
       ]
     },
@@ -2627,7 +3221,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'met', eval:Satisfied)",
-      "by": "clause(234)",
+      "by": "clause(254)",
       "bindings": [
         {
           "variable": "E",
@@ -2682,7 +3276,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :ready, :researchUse, :contactData, [pd:EmailAddressWork])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -2705,12 +3299,20 @@
           "value": "dpv:hasPersonalData"
         },
         {
+          "variable": "A",
+          "value": ":ready"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":researchState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -2720,14 +3322,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :ready, :researchUse, :contactData)",
         "odrl_input(:contactData, odrl:leftOperand, dpv:hasPersonalData)",
+        "odrl_case(:evaluation, :ready, :ready, [])",
         "odrl_input(:ready, eval:state, :researchState)",
-        "findall_sorted(I, odrl_input(:researchState, dpv:hasPersonalData, I), [pd:EmailAddressWork])"
+        "findall_sorted(M, odrl_observed(:researchState, dpv:hasPersonalData, [], M), [pd:EmailAddressWork])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :ready, :researchUse, :contactData)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2777,8 +3380,12 @@
     {
       "@type": "Step",
       "fact": "odrl_compare(eval:withinCategory, 'iri', 'https://w3id.org/dpv/pd#EmailAddressWork', 'https://w3id.org/dpv/pd#Contact')",
-      "by": "clause(225)",
+      "by": "clause(245)",
       "bindings": [
+        {
+          "variable": "Op",
+          "value": "eval:withinCategory"
+        },
         {
           "variable": "V",
           "value": "'https://w3id.org/dpv/pd#EmailAddressWork'"
@@ -2789,6 +3396,7 @@
         }
       ],
       "uses": [
+        "odrl_category_operator(eval:withinCategory)",
         "struct('dpv:within', pd:EmailAddressWork, pd:Contact)"
       ]
     },
@@ -2872,7 +3480,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :pending, :researchUse, :research, 'met', eval:Satisfied)",
-      "by": "clause(234)",
+      "by": "clause(254)",
       "bindings": [
         {
           "variable": "E",
@@ -2927,7 +3535,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :pending, :researchUse, :research, [dpv:AcademicResearch])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -2950,12 +3558,20 @@
           "value": "dpv:hasPurpose"
         },
         {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":researchState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -2965,14 +3581,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :pending, :researchUse, :research)",
         "odrl_input(:research, odrl:leftOperand, dpv:hasPurpose)",
+        "odrl_case(:evaluation, :pending, :pending, [])",
         "odrl_input(:pending, eval:state, :researchState)",
-        "findall_sorted(I, odrl_input(:researchState, dpv:hasPurpose, I), [dpv:AcademicResearch])"
+        "findall_sorted(M, odrl_observed(:researchState, dpv:hasPurpose, [], M), [dpv:AcademicResearch])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :pending, :researchUse, :research)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -3022,7 +3639,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'met', eval:Satisfied)",
-      "by": "clause(234)",
+      "by": "clause(254)",
       "bindings": [
         {
           "variable": "E",
@@ -3077,7 +3694,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :pending, :researchUse, :contactData, [pd:EmailAddressWork])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -3100,12 +3717,20 @@
           "value": "dpv:hasPersonalData"
         },
         {
+          "variable": "A",
+          "value": ":pending"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":researchState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -3115,14 +3740,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :pending, :researchUse, :contactData)",
         "odrl_input(:contactData, odrl:leftOperand, dpv:hasPersonalData)",
+        "odrl_case(:evaluation, :pending, :pending, [])",
         "odrl_input(:pending, eval:state, :researchState)",
-        "findall_sorted(I, odrl_input(:researchState, dpv:hasPersonalData, I), [pd:EmailAddressWork])"
+        "findall_sorted(M, odrl_observed(:researchState, dpv:hasPersonalData, [], M), [pd:EmailAddressWork])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :pending, :researchUse, :contactData)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -3172,7 +3798,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'met', eval:Satisfied)",
-      "by": "clause(234)",
+      "by": "clause(254)",
       "bindings": [
         {
           "variable": "E",
@@ -3227,7 +3853,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :marketing, :researchUse, :contactData, [pd:EmailAddressWork])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -3250,12 +3876,20 @@
           "value": "dpv:hasPersonalData"
         },
         {
+          "variable": "A",
+          "value": ":marketing"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":marketingState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -3265,14 +3899,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :marketing, :researchUse, :contactData)",
         "odrl_input(:contactData, odrl:leftOperand, dpv:hasPersonalData)",
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
         "odrl_input(:marketing, eval:state, :marketingState)",
-        "findall_sorted(I, odrl_input(:marketingState, dpv:hasPersonalData, I), [pd:EmailAddressWork])"
+        "findall_sorted(M, odrl_observed(:marketingState, dpv:hasPersonalData, [], M), [pd:EmailAddressWork])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :marketing, :researchUse, :contactData)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -3322,7 +3957,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :marketing, :researchUse, :research, 'unmet', eval:Unsatisfied)",
-      "by": "clause(235)",
+      "by": "clause(255)",
       "bindings": [
         {
           "variable": "E",
@@ -3377,7 +4012,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :marketing, :researchUse, :research, [dpv:Marketing])",
-      "by": "clause(229)",
+      "by": "clause(249)",
       "bindings": [
         {
           "variable": "E",
@@ -3400,12 +4035,20 @@
           "value": "dpv:hasPurpose"
         },
         {
+          "variable": "A",
+          "value": ":marketing"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":marketingState"
         },
         {
           "variable": "V",
-          "value": "I"
+          "value": "M"
         },
         {
           "variable": "Values",
@@ -3415,14 +4058,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :marketing, :researchUse, :research)",
         "odrl_input(:research, odrl:leftOperand, dpv:hasPurpose)",
+        "odrl_case(:evaluation, :marketing, :marketing, [])",
         "odrl_input(:marketing, eval:state, :marketingState)",
-        "findall_sorted(I, odrl_input(:marketingState, dpv:hasPurpose, I), [dpv:Marketing])"
+        "findall_sorted(M, odrl_observed(:marketingState, dpv:hasPurpose, [], M), [dpv:Marketing])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :marketing, :researchUse, :research)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -3472,7 +4116,7 @@
     {
       "@type": "Step",
       "fact": "odrl_required_duty(:evaluation, :ready, :researchUse, :credit)",
-      "by": "clause(244)",
+      "by": "clause(264)",
       "bindings": [
         {
           "variable": "E",
@@ -3503,7 +4147,7 @@
     {
       "@type": "Step",
       "fact": "odrl_required_duty(:evaluation, :marketing, :researchUse, :credit)",
-      "by": "clause(244)",
+      "by": "clause(264)",
       "bindings": [
         {
           "variable": "E",
@@ -3533,7 +4177,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "rdf(J, K, L)",
+      "pattern": "rdf(N, O, P)",
       "facts": [
         "rdf(:evaluation, rdf:type, eval:EvaluationReport)",
         "rdf(:evaluation, eval:policy, :agreement1)",
@@ -3559,47 +4203,47 @@
         "rdf(:marketing, eval:state, :marketingState)",
         "rdf(:marketing, eval:fulfilledDuty, :credit)",
         "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-        "rdf(:marketing, eval:unmetConstraint, :scope)",
         "rdf(:ready, eval:permission, :researchUse)",
-        "rdf(:pending, eval:uncertainty, skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
-        "rdf(:evaluation, eval:conflictCount, 0)",
-        "rdf(:evaluation, eval:request, :pending)",
-        "rdf(:pending, eval:decision, eval:Undetermined)",
+        "rdf(:marketing, eval:unmetConstraint, :scope)",
+        "rdf(:pending, eval:uncertainty, skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
         "rdf(:evaluation, eval:request, :ready)",
         "rdf(:ready, eval:decision, eval:Allowed)",
+        "rdf(:evaluation, eval:request, :pending)",
+        "rdf(:pending, eval:decision, eval:Undetermined)",
         "rdf(:evaluation, eval:request, :marketing)",
         "rdf(:marketing, eval:decision, eval:NotApplicable)",
-        "rdf(:evaluation, eval:canHappen, :ready)"
+        "rdf(:evaluation, eval:canHappen, :ready)",
+        "rdf(:evaluation, eval:conflictCount, 0)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_evaluation(J)",
+      "pattern": "odrl_evaluation(N)",
       "facts": [
         "odrl_evaluation(:evaluation)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_problem(J, K, L, M)",
+      "pattern": "odrl_problem(N, O, P, Q)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_decision(J, K, L)",
+      "pattern": "odrl_decision(N, O, P)",
       "facts": [
-        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
         "odrl_decision(:evaluation, :ready, eval:Allowed)",
+        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
         "odrl_decision(:evaluation, :marketing, eval:NotApplicable)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_node(J, K, L)",
+      "pattern": "odrl_node(N, O, P)",
       "facts": [
         "odrl_node(:evaluation, :evaluation, 'evaluation')",
         "odrl_node(:evaluation, :agreement1, 'policy')",
@@ -3618,19 +4262,28 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_applies(J, K, L, M, N)",
+      "pattern": "odrl_case(N, O, P, Q)",
+      "facts": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_applies(N, O, P, Q, R)",
       "facts": [
         "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_conflict(J, K, L, M, N, O)",
+      "pattern": "odrl_conflict(N, O, P, Q, R, S)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_rule_condition(J, K, L, M, N, O, P)",
+      "pattern": "odrl_rule_condition(N, O, P, Q, R, S, T)",
       "facts": [
         "odrl_rule_condition(:evaluation, :ready, :researchUse, :scope, 'met', eval:Satisfied, odrl:and)",
         "odrl_rule_condition(:evaluation, :pending, :researchUse, :scope, 'met', eval:Satisfied, odrl:and)",
@@ -3639,26 +4292,36 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_unmet_duty(J, K, L, M)",
+      "pattern": "odrl_unmet_duty(N, O, P, Q)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_unknown_duty(J, K, L, M, N)",
+      "pattern": "odrl_unknown_duty(N, O, P, Q, R)",
       "facts": [
         "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_rule(J, K, L, M)",
+      "pattern": "odrl_open(N, O)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_case_node(N, O, P)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_rule(N, O, P, Q)",
       "facts": [
         "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_entity(J, K)",
+      "pattern": "odrl_entity(N, O)",
       "facts": [
         "odrl_entity(:evaluation, :researcher)",
         "odrl_entity(:evaluation, :directory)"
@@ -3666,14 +4329,37 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_root_constraint(J, K)",
+      "pattern": "odrl_alternatives(N, O, P, Q, R)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_choices(N, O, P)",
+      "facts": [
+        "odrl_choices(:evaluation, :ready, [])",
+        "odrl_choices(:evaluation, :pending, [])",
+        "odrl_choices(:evaluation, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_root_constraint(N, O)",
       "facts": [
         "odrl_root_constraint(:evaluation, :scope)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_candidate(J, K, L, M, N)",
+      "pattern": "odrl_outcome(N, O, P)",
+      "facts": [
+        "odrl_outcome(:evaluation, :pending, eval:Undetermined)",
+        "odrl_outcome(:evaluation, :ready, eval:Allowed)",
+        "odrl_outcome(:evaluation, :marketing, eval:NotApplicable)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_candidate(N, O, P, Q, R)",
       "facts": [
         "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
         "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
@@ -3682,14 +4368,14 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_retained(J, K, L, M, N)",
+      "pattern": "odrl_retained(N, O, P, Q, R)",
       "facts": [
         "odrl_retained(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_condition(J, K, L, M, N, O)",
+      "pattern": "odrl_condition(N, O, P, Q, R, S)",
       "facts": [
         "odrl_condition(:evaluation, :ready, :researchUse, :research, 'met', eval:Satisfied)",
         "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'met', eval:Satisfied)",
@@ -3701,7 +4387,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_observation(J, K, L, M, N)",
+      "pattern": "odrl_observation(N, O, P, Q, R)",
       "facts": [
         "odrl_observation(:evaluation, :ready, :researchUse, :research, [dpv:AcademicResearch])",
         "odrl_observation(:evaluation, :ready, :researchUse, :contactData, [pd:EmailAddressWork])",
@@ -3713,7 +4399,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "struct('dpv:broader', J, K)",
+      "pattern": "struct('dpv:broader', N, O)",
       "facts": [
         "struct('dpv:broader', dpv:AcademicResearch, dpv:ResearchAndDevelopment)",
         "struct('dpv:broader', pd:EmailAddressWork, pd:EmailAddress)",
@@ -3723,7 +4409,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_atomic(J, K, L, M)",
+      "pattern": "odrl_atomic(N, O, P, Q)",
       "facts": [
         "odrl_atomic(:evaluation, :ready, :researchUse, :research)",
         "odrl_atomic(:evaluation, :ready, :researchUse, :contactData)",
@@ -3735,7 +4421,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_required_duty(J, K, L, M)",
+      "pattern": "odrl_required_duty(N, O, P, Q)",
       "facts": [
         "odrl_required_duty(:evaluation, :ready, :researchUse, :credit)",
         "odrl_required_duty(:evaluation, :pending, :researchUse, :credit)",
@@ -3770,21 +4456,21 @@
         "rdf(:marketing, eval:state, :marketingState)",
         "rdf(:marketing, eval:fulfilledDuty, :credit)",
         "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-        "rdf(:marketing, eval:unmetConstraint, :scope)",
         "rdf(:ready, eval:permission, :researchUse)",
-        "rdf(:pending, eval:uncertainty, skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
-        "rdf(skolem(286, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
-        "rdf(:evaluation, eval:conflictCount, 0)",
-        "rdf(:evaluation, eval:request, :pending)",
-        "rdf(:pending, eval:decision, eval:Undetermined)",
+        "rdf(:marketing, eval:unmetConstraint, :scope)",
+        "rdf(:pending, eval:uncertainty, skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]))",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), rdf:type, eval:Uncertainty)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:duty, :credit)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:rule, :researchUse)",
+        "rdf(skolem(318, 'Issue', [:pending, :credit, :researchUse, eval:MissingDutyEvidence]), eval:reason, eval:MissingDutyEvidence)",
         "rdf(:evaluation, eval:request, :ready)",
         "rdf(:ready, eval:decision, eval:Allowed)",
+        "rdf(:evaluation, eval:request, :pending)",
+        "rdf(:pending, eval:decision, eval:Undetermined)",
         "rdf(:evaluation, eval:request, :marketing)",
         "rdf(:marketing, eval:decision, eval:NotApplicable)",
-        "rdf(:evaluation, eval:canHappen, :ready)"
+        "rdf(:evaluation, eval:canHappen, :ready)",
+        "rdf(:evaluation, eval:conflictCount, 0)"
       ]
     },
     {
@@ -3818,16 +4504,9 @@
       "@type": "CallTable",
       "goal": "odrl_decision(M, N, O)",
       "answers": [
-        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
         "odrl_decision(:evaluation, :ready, eval:Allowed)",
+        "odrl_decision(:evaluation, :pending, eval:Undetermined)",
         "odrl_decision(:evaluation, :marketing, eval:NotApplicable)"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "odrl_resource(:pending)",
-      "answers": [
-        "odrl_resource(:pending)"
       ]
     },
     {
@@ -3835,6 +4514,13 @@
       "goal": "odrl_resource(:ready)",
       "answers": [
         "odrl_resource(:ready)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_resource(:pending)",
+      "answers": [
+        "odrl_resource(:pending)"
       ]
     },
     {
@@ -3862,46 +4548,289 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(T, U, V, W, 'permission')",
+      "goal": "odrl_shared(T, U, applies(V, W, 'permission'))",
+      "answers": [
+        "odrl_shared(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(X, Y, Z, _26)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, applies(B1, C1, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :ready, D1, E1, 'permission')",
       "answers": [
         "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(X, Y, Z, A1, 'prohibition')",
+      "goal": "odrl_lacks(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_void_policy(B1, C1)",
+      "goal": "odrl_case(:evaluation, :ready, F1, _32)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :ready, applies(:agreement1, :researchUse, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
+      "answers": [
+        "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, applies(B1, C1, 'permission'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(D1, E1, F1, G1, F1, H1)",
+      "goal": "odrl_applies(:evaluation, :pending, H1, I1, 'permission')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(I1, J1, K1, L1, 'unmet', M1, N1)",
+      "goal": "odrl_finding(:evaluation, :marketing, applies(B1, C1, 'permission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :marketing, J1, K1, 'permission')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(L1, M1, applies(N1, O1, 'prohibition'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, applies(P1, Q1, 'prohibition'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :ready, R1, S1, 'prohibition')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, applies(P1, Q1, 'prohibition'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :pending, T1, U1, 'prohibition')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, applies(P1, Q1, 'prohibition'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :marketing, V1, W1, 'prohibition')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_void_policy(X1, Y1)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(Z1, A2, B2, C2, B2, D2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(E2, F2, condition(G2, H2, 'unmet', I2, J2))",
+      "answers": [
+        "odrl_shared(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, condition(K2, L2, 'unmet', M2, N2))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :ready, O2, P2, 'unmet', Q2, R2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, condition(K2, L2, 'unmet', M2, N2))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :pending, S2, T2, 'unmet', U2, V2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, condition(K2, L2, 'unmet', M2, N2))",
+      "answers": [
+        "odrl_finding(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :marketing, W2, X2, 'unmet', Y2, Z2)",
       "answers": [
         "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(O1, P1, Q1, R1, 'unknown', S1, T1)",
+      "goal": "odrl_lacks(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(U1, V1, W1, X1)",
+      "goal": "odrl_case(:evaluation, :marketing, A3, _79)",
+      "answers": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))",
+      "answers": [
+        "odrl_finding(:evaluation, :marketing, condition(:researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)",
+      "answers": [
+        "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(C3, D3, condition(E3, F3, 'unknown', G3, H3))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(Y1, Z1, A2, B2, C2)",
+      "goal": "odrl_finding(:evaluation, :ready, condition(I3, J3, 'unknown', K3, L3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :ready, M3, N3, 'unknown', O3, P3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, condition(I3, J3, 'unknown', K3, L3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :pending, Q3, R3, 'unknown', S3, T3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, condition(I3, J3, 'unknown', K3, L3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :marketing, U3, V3, 'unknown', W3, X3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(Y3, Z3, unmet_duty(A4, B4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, unmet_duty(C4, D4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unmet_duty(:evaluation, :ready, E4, F4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, unmet_duty(C4, D4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unmet_duty(:evaluation, :pending, G4, H4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, unmet_duty(C4, D4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unmet_duty(:evaluation, :marketing, I4, J4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(K4, L4, unknown_duty(M4, N4, O4))",
+      "answers": [
+        "odrl_shared(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, unknown_duty(P4, Q4, R4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unknown_duty(:evaluation, :ready, S4, T4, U4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, unknown_duty(P4, Q4, R4))",
+      "answers": [
+        "odrl_finding(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unknown_duty(:evaluation, :pending, V4, W4, X4)",
       "answers": [
         "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
       ]
@@ -3913,39 +4842,124 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :pending, :researchUse, _55, 'unmet', _56, _57)",
+      "goal": "odrl_rule_condition(:evaluation, :pending, :researchUse, _128, 'unmet', _129, _130)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :pending, :researchUse, _58)",
+      "goal": "odrl_unmet_duty(:evaluation, :pending, :researchUse, _131)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_problem(H2, I2, J2, K2)",
+      "goal": "odrl_lacks(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(L2, M2, N2, O2, P2, Q2)",
+      "goal": "odrl_case(:evaluation, :pending, C5, _133)",
+      "answers": [
+        "odrl_case(:evaluation, :pending, :pending, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))",
+      "answers": [
+        "odrl_finding(:evaluation, :pending, unknown_duty(:researchUse, :credit, eval:MissingDutyEvidence))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)",
+      "answers": [
+        "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, unknown_duty(P4, Q4, R4))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, R2, S2, T2, U2, V2)",
+      "goal": "odrl_unknown_duty(:evaluation, :marketing, E5, F5, G5)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([], W2)",
+      "goal": "odrl_problem(H5, I5, J5, K5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(L5, M5, conflict(N5, O5, P5, Q5))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :ready, conflict(R5, S5, T5, U5))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :ready, V5, W5, X5, Y5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :pending, conflict(R5, S5, T5, U5))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :pending, Z5, A6, B6, C6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :marketing, conflict(R5, S5, T5, U5))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :marketing, D6, E6, F6, G6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(:evaluation, H6, conflict(I6, J6, K6, L6))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, M6, N6, _170)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_count([], P6)",
       "answers": [
         "odrl_count([], 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(X2, Y2, Z2)",
+      "goal": "odrl_open(Q6, R6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case_node(S6, T6, U6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_node(V6, W6, X6)",
       "answers": [
         "odrl_node(:evaluation, :evaluation, 'evaluation')",
         "odrl_node(:evaluation, :agreement1, 'policy')",
@@ -3964,217 +4978,217 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:Evaluation], A3)",
+      "goal": "odrl_count([eval:Evaluation], Y6)",
       "answers": [
         "odrl_count([eval:Evaluation], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:agreement1], A3)",
+      "goal": "odrl_count([:agreement1], Y6)",
       "answers": [
         "odrl_count([:agreement1], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:marketing, :pending, :ready], A3)",
+      "goal": "odrl_count([:marketing, :pending, :ready], Y6)",
       "answers": [
         "odrl_count([:marketing, :pending, :ready], 3)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:pending, :ready], B3)",
+      "goal": "odrl_count([:pending, :ready], Z6)",
       "answers": [
         "odrl_count([:pending, :ready], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:ready], C3)",
+      "goal": "odrl_count([:ready], A7)",
       "answers": [
         "odrl_count([:ready], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:prohibit], A3)",
+      "goal": "odrl_count([odrl:prohibit], Y6)",
       "answers": [
         "odrl_count([odrl:prohibit], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Agreement], A3)",
+      "goal": "odrl_count([odrl:Agreement], Y6)",
       "answers": [
         "odrl_count([odrl:Agreement], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:SnapshotProfile], A3)",
+      "goal": "odrl_count([eval:SnapshotProfile], Y6)",
       "answers": [
         "odrl_count([eval:SnapshotProfile], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:researchUse], A3)",
+      "goal": "odrl_count([:researchUse], Y6)",
       "answers": [
         "odrl_count([:researchUse], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:archive], A3)",
+      "goal": "odrl_count([:archive], Y6)",
       "answers": [
         "odrl_count([:archive], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:Request], A3)",
+      "goal": "odrl_count([eval:Request], Y6)",
       "answers": [
         "odrl_count([eval:Request], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:researcher], A3)",
+      "goal": "odrl_count([:researcher], Y6)",
       "answers": [
         "odrl_count([:researcher], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:use], A3)",
+      "goal": "odrl_count([odrl:use], Y6)",
       "answers": [
         "odrl_count([odrl:use], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:directory], A3)",
+      "goal": "odrl_count([:directory], Y6)",
       "answers": [
         "odrl_count([:directory], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:visitor], A3)",
+      "goal": "odrl_count([:visitor], Y6)",
       "answers": [
         "odrl_count([:visitor], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:researchState], A3)",
+      "goal": "odrl_count([:researchState], Y6)",
       "answers": [
         "odrl_count([:researchState], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:credit], A3)",
+      "goal": "odrl_count([:credit], Y6)",
       "answers": [
         "odrl_count([:credit], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:marketingState], A3)",
+      "goal": "odrl_count([:marketingState], Y6)",
       "answers": [
         "odrl_count([:marketingState], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Permission], A3)",
+      "goal": "odrl_count([odrl:Permission], Y6)",
       "answers": [
         "odrl_count([odrl:Permission], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:scope], A3)",
+      "goal": "odrl_count([:scope], Y6)",
       "answers": [
         "odrl_count([:scope], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:LogicalConstraint], A3)",
+      "goal": "odrl_count([odrl:LogicalConstraint], Y6)",
       "answers": [
         "odrl_count([odrl:LogicalConstraint], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([bnode('research-snapshot-odrl.ttl', 'list1')], A3)",
+      "goal": "odrl_count([bnode('research-snapshot-odrl.ttl', 'list1')], Y6)",
       "answers": [
         "odrl_count([bnode('research-snapshot-odrl.ttl', 'list1')], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Duty], A3)",
+      "goal": "odrl_count([odrl:Duty], Y6)",
       "answers": [
         "odrl_count([odrl:Duty], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:attribute], A3)",
+      "goal": "odrl_count([odrl:attribute], Y6)",
       "answers": [
         "odrl_count([odrl:attribute], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:State], A3)",
+      "goal": "odrl_count([eval:State], Y6)",
       "answers": [
         "odrl_count([eval:State], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Constraint], A3)",
+      "goal": "odrl_count([odrl:Constraint], Y6)",
       "answers": [
         "odrl_count([odrl:Constraint], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([dpv:hasPurpose], A3)",
+      "goal": "odrl_count([dpv:hasPurpose], Y6)",
       "answers": [
         "odrl_count([dpv:hasPurpose], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:withinCategory], A3)",
+      "goal": "odrl_count([eval:withinCategory], Y6)",
       "answers": [
         "odrl_count([eval:withinCategory], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([dpv:ResearchAndDevelopment], A3)",
+      "goal": "odrl_count([dpv:ResearchAndDevelopment], Y6)",
       "answers": [
         "odrl_count([dpv:ResearchAndDevelopment], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([dpv:hasPersonalData], A3)",
+      "goal": "odrl_count([dpv:hasPersonalData], Y6)",
       "answers": [
         "odrl_count([dpv:hasPersonalData], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([pd:Contact], A3)",
+      "goal": "odrl_count([pd:Contact], Y6)",
       "answers": [
         "odrl_count([pd:Contact], 1)"
       ]
@@ -4461,7 +5475,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, _81, _82)",
+      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, _183, _184)",
       "answers": [
         "odrl_scalar(dpv:ResearchAndDevelopment, 'iri', 'https://w3id.org/dpv#ResearchAndDevelopment')"
       ]
@@ -4482,7 +5496,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(pd:Contact, _83, _84)",
+      "goal": "odrl_scalar(pd:Contact, _185, _186)",
       "answers": [
         "odrl_scalar(pd:Contact, 'iri', 'https://w3id.org/dpv/pd#Contact')"
       ]
@@ -4722,7 +5736,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(H3, I3, 'policy')",
+      "goal": "odrl_node(F7, G7, 'policy')",
       "answers": [
         "odrl_node(:evaluation, :agreement1, 'policy')"
       ]
@@ -4736,28 +5750,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(J3, K3, 'logical')",
+      "goal": "odrl_node(H7, I7, 'logical')",
       "answers": [
         "odrl_node(:evaluation, :scope, 'logical')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_logical(:scope, _89, _90)",
+      "goal": "odrl_logical(:scope, _191, _192)",
       "answers": [
         "odrl_logical(:scope, odrl:and, [:research, :contactData])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_operand_value(:scope, N3, O3)",
+      "goal": "odrl_operand_value(:scope, L7, M7)",
       "answers": [
         "odrl_operand_value(:scope, odrl:and, bnode('research-snapshot-odrl.ttl', 'list1'))"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_list(bnode('research-snapshot-odrl.ttl', 'list1'), [], P3)",
+      "goal": "odrl_list(bnode('research-snapshot-odrl.ttl', 'list1'), [], N7)",
       "answers": [
         "odrl_list(bnode('research-snapshot-odrl.ttl', 'list1'), [], [:research, :contactData])"
       ]
@@ -4776,7 +5790,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_list(bnode('research-snapshot-odrl.ttl', 'list2'), [bnode('research-snapshot-odrl.ttl', 'list1')], Q3)",
+      "goal": "odrl_list(bnode('research-snapshot-odrl.ttl', 'list2'), [bnode('research-snapshot-odrl.ttl', 'list1')], O7)",
       "answers": [
         "odrl_list(bnode('research-snapshot-odrl.ttl', 'list2'), [bnode('research-snapshot-odrl.ttl', 'list1')], [:contactData])"
       ]
@@ -4807,7 +5821,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_list(rdf:nil, [bnode('research-snapshot-odrl.ttl', 'list2'), bnode('research-snapshot-odrl.ttl', 'list1')], R3)",
+      "goal": "odrl_list(rdf:nil, [bnode('research-snapshot-odrl.ttl', 'list2'), bnode('research-snapshot-odrl.ttl', 'list1')], P7)",
       "answers": [
         "odrl_list(rdf:nil, [bnode('research-snapshot-odrl.ttl', 'list2'), bnode('research-snapshot-odrl.ttl', 'list1')], [])"
       ]
@@ -4843,26 +5857,26 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:evaluation], S3)",
+      "goal": "odrl_count([:evaluation], Q7)",
       "answers": [
         "odrl_count([:evaluation], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(T3, U3, V3, 'permission')",
+      "goal": "odrl_rule(R7, S7, T7, 'permission')",
       "answers": [
         "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(:evaluation, W3, :researchUse, 'prohibition')",
+      "goal": "odrl_rule(:evaluation, U7, :researchUse, 'prohibition')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_entity(X3, Y3)",
+      "goal": "odrl_entity(V7, W7)",
       "answers": [
         "odrl_entity(:evaluation, :researcher)",
         "odrl_entity(:evaluation, :directory)"
@@ -4870,7 +5884,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(Z3, A4, 'constraint')",
+      "goal": "odrl_alternatives(X7, Y7, Z7, A8, B8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_choices(C8, D8, E8)",
+      "answers": [
+        "odrl_choices(:evaluation, :ready, [])",
+        "odrl_choices(:evaluation, :pending, [])",
+        "odrl_choices(:evaluation, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_cases([], F8)",
+      "answers": [
+        "odrl_cases([], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_node(G8, H8, 'constraint')",
       "answers": [
         "odrl_node(:evaluation, :research, 'constraint')",
         "odrl_node(:evaluation, :contactData, 'constraint')"
@@ -4878,7 +5913,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, B4, C4)",
+      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, I8, J8)",
       "answers": [
         "odrl_scalar(dpv:ResearchAndDevelopment, 'iri', 'https://w3id.org/dpv#ResearchAndDevelopment')"
       ]
@@ -4892,35 +5927,35 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(pd:Contact, B4, C4)",
+      "goal": "odrl_scalar(pd:Contact, I8, J8)",
       "answers": [
         "odrl_scalar(pd:Contact, 'iri', 'https://w3id.org/dpv/pd#Contact')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(D4, E4, F4, G4)",
+      "goal": "odrl_rule(K8, L8, M8, N8)",
       "answers": [
         "odrl_rule(:evaluation, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_root_constraint(H4, I4)",
+      "goal": "odrl_root_constraint(O8, P8)",
       "answers": [
         "odrl_root_constraint(:evaluation, :scope)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_logical(:scope, J4, K4)",
+      "goal": "odrl_logical(:scope, Q8, R8)",
       "answers": [
         "odrl_logical(:scope, odrl:and, [:research, :contactData])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_member(L4, [:research, :contactData])",
+      "goal": "odrl_member(S8, [:research, :contactData])",
       "answers": [
         "odrl_member(:research, [:research, :contactData])",
         "odrl_member(:contactData, [:research, :contactData])"
@@ -4928,15 +5963,105 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_member(M4, [:contactData])",
+      "goal": "odrl_member(T8, [:contactData])",
       "answers": [
         "odrl_member(:contactData, [:contactData])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_member(N4, [])",
+      "goal": "odrl_member(U8, [])",
       "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_alternatives(:evaluation, :ready, V8, W8, X8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_alternatives(:evaluation, :pending, V8, W8, X8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_alternatives(:evaluation, :marketing, V8, W8, X8)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(Y8, Z8, A9)",
+      "answers": [
+        "odrl_result(:evaluation, :ready, eval:Allowed)",
+        "odrl_result(:evaluation, :pending, eval:Undetermined)",
+        "odrl_result(:evaluation, :marketing, eval:NotApplicable)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_outcome(:evaluation, :ready, B9)",
+      "answers": [
+        "odrl_outcome(:evaluation, :ready, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_outcome(:evaluation, :pending, B9)",
+      "answers": [
+        "odrl_outcome(:evaluation, :pending, eval:Undetermined)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_outcome(:evaluation, :marketing, B9)",
+      "answers": [
+        "odrl_outcome(:evaluation, :marketing, eval:NotApplicable)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_open(:evaluation, :ready)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_open(:evaluation, :pending)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_open(:evaluation, :marketing)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :ready, _236, _237)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :pending, _236, _237)",
+      "answers": [
+        "odrl_case(:evaluation, :pending, :pending, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :marketing, _236, _237)",
+      "answers": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(E9, _239, G9, _241)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])",
+        "odrl_case(:evaluation, :pending, :pending, [])",
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
     },
     {
       "@type": "CallTable",
@@ -4945,12 +6070,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_void_policy(:evaluation, _118)",
+      "goal": "odrl_void_policy(:evaluation, _242)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, P4, Q4, R4, Q4, S4)",
+      "goal": "odrl_conflict(:evaluation, J9, K9, L9, K9, M9)",
       "answers": []
     },
     {
@@ -4960,7 +6085,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(:evaluation, :ready, T4, U4, V4)",
+      "goal": "odrl_candidate(:evaluation, :ready, N9, O9, P9)",
       "answers": [
         "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
       ]
@@ -4972,12 +6097,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :ready, :researchUse, _126, 'unmet', _127, _128)",
+      "goal": "odrl_rule_condition(:evaluation, :ready, :researchUse, _250, 'unmet', _251, _252)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :ready, :researchUse, _129)",
+      "goal": "odrl_unmet_duty(:evaluation, :ready, :researchUse, _253)",
       "answers": []
     },
     {
@@ -4987,12 +6112,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :ready, :researchUse, _130, 'unknown', _131, _132)",
+      "goal": "odrl_rule_condition(:evaluation, :ready, :researchUse, _254, 'unknown', _255, _256)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(:evaluation, :ready, :researchUse, _133, _134)",
+      "goal": "odrl_unknown_duty(:evaluation, :ready, :researchUse, _257, _258)",
       "answers": []
     },
     {
@@ -5004,7 +6129,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(:evaluation, :pending, F5, G5, H5)",
+      "goal": "odrl_candidate(:evaluation, :pending, Z9, A10, B10)",
       "answers": [
         "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')"
       ]
@@ -5018,12 +6143,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :pending, :researchUse, _138, 'unknown', _139, _140)",
+      "goal": "odrl_rule_condition(:evaluation, :pending, :researchUse, _262, 'unknown', _263, _264)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(:evaluation, :pending, :researchUse, _141, _142)",
+      "goal": "odrl_unknown_duty(:evaluation, :pending, :researchUse, _265, _266)",
       "answers": [
         "odrl_unknown_duty(:evaluation, :pending, :researchUse, :credit, eval:MissingDutyEvidence)"
       ]
@@ -5035,7 +6160,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(:evaluation, :marketing, N5, O5, P5)",
+      "goal": "odrl_candidate(:evaluation, :marketing, H10, I10, J10)",
       "answers": [
         "odrl_candidate(:evaluation, :marketing, :agreement1, :researchUse, 'permission')"
       ]
@@ -5049,14 +6174,14 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :marketing, :researchUse, _146, 'unmet', _147, _148)",
+      "goal": "odrl_rule_condition(:evaluation, :marketing, :researchUse, _270, 'unmet', _271, _272)",
       "answers": [
         "odrl_rule_condition(:evaluation, :marketing, :researchUse, :scope, 'unmet', eval:UnsatisfiedLogicalConstraint, odrl:and)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :marketing, :researchUse, _149)",
+      "goal": "odrl_unmet_duty(:evaluation, :marketing, :researchUse, _273)",
       "answers": []
     },
     {
@@ -5068,7 +6193,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :ready, _150, _151, 'permission')",
+      "goal": "odrl_retained(:evaluation, :ready, _274, _275, 'permission')",
       "answers": [
         "odrl_retained(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
       ]
@@ -5080,7 +6205,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :ready, _152, _153, 'prohibition')",
+      "goal": "odrl_retained(:evaluation, :ready, _276, _277, 'prohibition')",
       "answers": []
     },
     {
@@ -5090,7 +6215,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :marketing, _154, _155, 'permission')",
+      "goal": "odrl_retained(:evaluation, :marketing, _278, _279, 'permission')",
       "answers": []
     },
     {
@@ -5100,30 +6225,37 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :marketing, _156, _157, 'prohibition')",
+      "goal": "odrl_retained(:evaluation, :marketing, _280, _281, 'prohibition')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :ready, C6, D6, 'prohibition')",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "odrl_candidate(E6, F6, G6, H6, I6)",
+      "goal": "odrl_choices(W10, X10, [])",
       "answers": [
-        "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
-        "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
-        "odrl_candidate(:evaluation, :marketing, :agreement1, :researchUse, 'permission')"
+        "odrl_choices(:evaluation, :ready, [])",
+        "odrl_choices(:evaluation, :pending, [])",
+        "odrl_choices(:evaluation, :marketing, [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(:evaluation, J6, 'request')",
+      "goal": "odrl_choices(Y10, Z10, [A11, ...B11])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(C11, D11, E11, F11, 'permission')",
       "answers": [
-        "odrl_node(:evaluation, :ready, 'request')",
-        "odrl_node(:evaluation, :pending, 'request')",
-        "odrl_node(:evaluation, :marketing, 'request')"
+        "odrl_applies(:evaluation, :ready, :agreement1, :researchUse, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_candidate(G11, H11, I11, J11, K11)",
+      "answers": [
+        "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
+        "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
+        "odrl_candidate(:evaluation, :marketing, :agreement1, :researchUse, 'permission')"
       ]
     },
     {
@@ -5135,134 +6267,134 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:research, :contactData], K6)",
+      "goal": "odrl_count([:research, :contactData], L11)",
       "answers": [
         "odrl_count([:research, :contactData], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:contactData], L6)",
+      "goal": "odrl_count([:contactData], M11)",
       "answers": [
         "odrl_count([:contactData], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :research, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :research, 'met', _299)",
       "answers": [
         "odrl_condition(:evaluation, :ready, :researchUse, :research, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'met', _299)",
       "answers": [
         "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:contactData, :research], N6)",
+      "goal": "odrl_count([:contactData, :research], O11)",
       "answers": [
         "odrl_count([:contactData, :research], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:research], O6)",
+      "goal": "odrl_count([:research], P11)",
       "answers": [
         "odrl_count([:research], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :research, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :research, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :ready, :researchUse, :contactData, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_group_status(2, 2, 2, 2, Q6, R6)",
+      "goal": "odrl_group_status(2, 2, 2, 2, R11, S11)",
       "answers": [
         "odrl_group_status(2, 2, 2, 2, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :research, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :research, 'met', _299)",
       "answers": [
         "odrl_condition(:evaluation, :pending, :researchUse, :research, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'met', _299)",
       "answers": [
         "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :research, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :research, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :pending, :researchUse, :contactData, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :research, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :research, 'met', _299)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'met', _168)",
+      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'met', _299)",
       "answers": [
         "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'met', eval:Satisfied)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :research, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :research, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'unknown', _171)",
+      "goal": "odrl_condition(:evaluation, :marketing, :researchUse, :contactData, 'unknown', _302)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_group_status(1, 1, 2, 2, Q6, R6)",
+      "goal": "odrl_group_status(1, 1, 2, 2, R11, S11)",
       "answers": [
         "odrl_group_status(1, 1, 2, 2, 'unmet', eval:UnsatisfiedLogicalConstraint)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(S6, T6, :researchUse, :scope, U6, V6)",
+      "goal": "odrl_condition(T11, U11, :researchUse, :scope, V11, W11)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(W6, X6, Y6, Z6, [])",
+      "goal": "odrl_observation(X11, Y11, Z11, A12, [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(A7, B7, C7, D7, [E7, F7, ...G7])",
+      "goal": "odrl_observation(B12, C12, D12, E12, [F12, G12, ...H12])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(H7, I7, J7, K7, [L7])",
+      "goal": "odrl_observation(I12, J12, K12, L12, [M12])",
       "answers": [
         "odrl_observation(:evaluation, :ready, :researchUse, :research, [dpv:AcademicResearch])",
         "odrl_observation(:evaluation, :ready, :researchUse, :contactData, [pd:EmailAddressWork])",
@@ -5274,49 +6406,49 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:AcademicResearch, _194, _195)",
+      "goal": "odrl_scalar(dpv:AcademicResearch, _325, _326)",
       "answers": [
         "odrl_scalar(dpv:AcademicResearch, 'iri', 'https://w3id.org/dpv#AcademicResearch')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(pd:EmailAddressWork, _194, _195)",
+      "goal": "odrl_scalar(pd:EmailAddressWork, _325, _326)",
       "answers": [
         "odrl_scalar(pd:EmailAddressWork, 'iri', 'https://w3id.org/dpv/pd#EmailAddressWork')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:Marketing, _194, _195)",
+      "goal": "odrl_scalar(dpv:Marketing, _325, _326)",
       "answers": [
         "odrl_scalar(dpv:Marketing, 'iri', 'https://w3id.org/dpv#Marketing')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:AcademicResearch, O7, P7)",
+      "goal": "odrl_scalar(dpv:AcademicResearch, P12, Q12)",
       "answers": [
         "odrl_scalar(dpv:AcademicResearch, 'iri', 'https://w3id.org/dpv#AcademicResearch')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(pd:EmailAddressWork, O7, P7)",
+      "goal": "odrl_scalar(pd:EmailAddressWork, P12, Q12)",
       "answers": [
         "odrl_scalar(pd:EmailAddressWork, 'iri', 'https://w3id.org/dpv/pd#EmailAddressWork')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:Marketing, O7, P7)",
+      "goal": "odrl_scalar(dpv:Marketing, P12, Q12)",
       "answers": [
         "odrl_scalar(dpv:Marketing, 'iri', 'https://w3id.org/dpv#Marketing')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, 'iri', Q7)",
+      "goal": "odrl_scalar(dpv:ResearchAndDevelopment, 'iri', R12)",
       "answers": [
         "odrl_scalar(dpv:ResearchAndDevelopment, 'iri', 'https://w3id.org/dpv#ResearchAndDevelopment')"
       ]
@@ -5344,7 +6476,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(pd:Contact, 'iri', Q7)",
+      "goal": "odrl_scalar(pd:Contact, 'iri', R12)",
       "answers": [
         "odrl_scalar(pd:Contact, 'iri', 'https://w3id.org/dpv/pd#Contact')"
       ]
@@ -5387,7 +6519,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_atomic(R7, S7, T7, U7)",
+      "goal": "odrl_atomic(S12, T12, U12, V12)",
       "answers": [
         "odrl_atomic(:evaluation, :ready, :researchUse, :research)",
         "odrl_atomic(:evaluation, :ready, :researchUse, :contactData)",
@@ -5399,12 +6531,86 @@
     },
     {
       "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, W12, :ready, X12)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:researchState, dpv:hasPurpose, [], Y12)",
+      "answers": [
+        "odrl_observed(:researchState, dpv:hasPurpose, [], dpv:AcademicResearch)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(dpv:hasPurpose, dpv:AcademicResearch, _337), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(dpv:hasPurpose, A13, B13), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:researchState, dpv:hasPersonalData, [], Y12)",
+      "answers": [
+        "odrl_observed(:researchState, dpv:hasPersonalData, [], pd:EmailAddressWork)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(dpv:hasPersonalData, pd:EmailAddressWork, _340), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(dpv:hasPersonalData, D13, E13), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, W12, :pending, X12)",
+      "answers": [
+        "odrl_case(:evaluation, :pending, :pending, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, W12, :marketing, X12)",
+      "answers": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:marketingState, dpv:hasPurpose, [], Y12)",
+      "answers": [
+        "odrl_observed(:marketingState, dpv:hasPurpose, [], dpv:Marketing)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(dpv:hasPurpose, dpv:Marketing, _343), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:marketingState, dpv:hasPersonalData, [], Y12)",
+      "answers": [
+        "odrl_observed(:marketingState, dpv:hasPersonalData, [], pd:EmailAddressWork)"
+      ]
+    },
+    {
+      "@type": "CallTable",
       "goal": "odrl_node(:evaluation, :scope, 'constraint')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('dpv:broader', V7, W7)",
+      "goal": "struct('dpv:broader', G13, H13)",
       "answers": [
         "struct('dpv:broader', dpv:AcademicResearch, dpv:ResearchAndDevelopment)",
         "struct('dpv:broader', pd:EmailAddressWork, pd:EmailAddress)",
@@ -5414,24 +6620,24 @@
     },
     {
       "@type": "CallTable",
-      "goal": "struct('dpv:broader', dpv:ResearchAndDevelopment, X7)",
+      "goal": "struct('dpv:broader', dpv:ResearchAndDevelopment, I13)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "struct('dpv:broader', pd:EmailAddress, X7)",
+      "goal": "struct('dpv:broader', pd:EmailAddress, I13)",
       "answers": [
         "struct('dpv:broader', pd:EmailAddress, pd:Contact)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "struct('dpv:broader', pd:Contact, X7)",
+      "goal": "struct('dpv:broader', pd:Contact, I13)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_required_duty(Y7, Z7, A8, B8)",
+      "goal": "odrl_required_duty(J13, K13, L13, M13)",
       "answers": [
         "odrl_required_duty(:evaluation, :ready, :researchUse, :credit)",
         "odrl_required_duty(:evaluation, :pending, :researchUse, :credit)",
@@ -5440,7 +6646,28 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(C8, D8, E8, F8, 'permission')",
+      "goal": "odrl_case(:evaluation, N13, :ready, _352)",
+      "answers": [
+        "odrl_case(:evaluation, :ready, :ready, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, N13, :pending, _352)",
+      "answers": [
+        "odrl_case(:evaluation, :pending, :pending, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, N13, :marketing, _352)",
+      "answers": [
+        "odrl_case(:evaluation, :marketing, :marketing, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_candidate(P13, Q13, R13, S13, 'permission')",
       "answers": [
         "odrl_candidate(:evaluation, :ready, :agreement1, :researchUse, 'permission')",
         "odrl_candidate(:evaluation, :pending, :agreement1, :researchUse, 'permission')",
@@ -5454,7 +6681,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, G8, :agreement1, H8, :agreement1, I8)",
+      "goal": "odrl_conflict(:evaluation, T13, :agreement1, U13, :agreement1, V13)",
       "answers": []
     },
     {
@@ -5469,8 +6696,34 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :ready, :agreement1, _217, 'prohibition')",
+      "goal": "odrl_applies(:evaluation, :ready, :agreement1, _360, 'prohibition')",
       "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(X13, Y13, Z13, A14, 'prohibition')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(:evaluation, :ready, B14)",
+      "answers": [
+        "odrl_result(:evaluation, :ready, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(:evaluation, :pending, B14)",
+      "answers": [
+        "odrl_result(:evaluation, :pending, eval:Undetermined)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(:evaluation, :marketing, B14)",
+      "answers": [
+        "odrl_result(:evaluation, :marketing, eval:NotApplicable)"
+      ]
     }
   ]
 }

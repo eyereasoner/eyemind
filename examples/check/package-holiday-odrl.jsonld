@@ -12,7 +12,7 @@
   "outcome": "earl:passed",
   "valid": true,
   "claims": 85,
-  "steps": 424,
+  "steps": 472,
   "answers": [
     "result_rdf(skolem(721, 'Report', ['default_graph']), rdf:type, sh:ValidationReport, 'default_graph')",
     "result_rdf(skolem(721, 'Report', ['default_graph']), sh:conforms, literal('true', datatype(xsd:boolean)), 'default_graph')",
@@ -68,15 +68,14 @@
     "rdf(:r8, eval:subject, :bk8)",
     "rdf(:r8, eval:state, :r8State)",
     "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-    "rdf(:r7, eval:unmetConstraint, :conditions)",
-    "rdf(:r8, eval:unmetConstraint, :conditions)",
     "rdf(:r1, eval:permission, :cancellation)",
     "rdf(:r2, eval:permission, :cancellation)",
     "rdf(:r3, eval:permission, :cancellation)",
     "rdf(:r4, eval:permission, :cancellation)",
     "rdf(:r5, eval:permission, :cancellation)",
     "rdf(:r6, eval:permission, :cancellation)",
-    "rdf(:evaluation, eval:conflictCount, 0)",
+    "rdf(:r7, eval:unmetConstraint, :conditions)",
+    "rdf(:r8, eval:unmetConstraint, :conditions)",
     "rdf(:evaluation, eval:request, :r1)",
     "rdf(:r1, eval:decision, eval:Allowed)",
     "rdf(:evaluation, eval:request, :r2)",
@@ -98,7 +97,8 @@
     "rdf(:evaluation, eval:canHappen, :r3)",
     "rdf(:evaluation, eval:canHappen, :r4)",
     "rdf(:evaluation, eval:canHappen, :r5)",
-    "rdf(:evaluation, eval:canHappen, :r6)"
+    "rdf(:evaluation, eval:canHappen, :r6)",
+    "rdf(:evaluation, eval:conflictCount, 0)"
   ],
   "halted": false,
   "failures": []

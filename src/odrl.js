@@ -135,7 +135,9 @@ for (const predicate of [
 ]) fact(odrl_metadata(iri(predicate)));
 for (const name of ['perm', 'prohibit', 'invalid']) fact(odrl_strategy_value(o(name)));
 for (const name of ['eq', 'neq', 'gt', 'gteq', 'lt', 'lteq']) fact(odrl_operator(o(name)));
-fact(odrl_operator(e('withinCategory')));
+fact(odrl_operator(e('withinCategory')), odrl_operator(o('isA')));
+fact(odrl_category_operator(e('withinCategory')), odrl_category_operator(o('isA')));
+fact(odrl_category_property(o('purpose')));
 for (const property of ${JSON.stringify(Object.keys(DPV_PROPERTIES).map((name) => DPV + name))}) {
   fact(odrl_category_property(iri(property)));
 }
@@ -211,15 +213,45 @@ implies([odrl_entity(E, S), odrl_input(S, iri(P), V), atom_concat(odrlNS, _, P)]
 for (const name of ['AssetCollection', 'PartyCollection']) {
   implies([odrl_entity(E, S), odrl_input(S, rdfType, o(name))], odrl_problem(E, S, rdfType, e('UnsupportedType')));
 }
+
+// A state can leave a value open, as in odrl:purpose [ eval:oneOf (V W) ]:
+// it has exactly one of the listed values. The request is then decided once for
+// every case, a choice of one value for each property that a constraint reads.
+// A request without open values is its own and only case.
+implies([odrl_node(E, C, 'constraint'), odrl_input(C, o('leftOperand'), P)], odrl_tested(E, P));
+implies([odrl_node(E, Q, 'request'), odrl_input(Q, e('state'), S), odrl_input(S, P, N), odrl_input(N, e('oneOf'), L)],
+  odrl_alternatives(E, Q, S, P, N));
+implied_by(odrl_one_of(N, Values), [findall_sorted(L, odrl_input(N, e('oneOf'), L), Ls), unify(Ls, [Head]),
+  odrl_values(Head, 64, Values), unify(Values, [A, ...Tail])]);
+// Counting down ends a long or circular list, which then has no values.
+fact(odrl_values(rdfNil, Left, []));
+implied_by(odrl_values(Cell, Left, [V, ...Tail]), [not_identical(Cell, rdfNil), gt(Left, 0),
+  findall_sorted(A, odrl_input(Cell, rdfFirst, A), First), unify(First, [V]), once(odrl_scalar(V, _, _)),
+  findall_sorted(A, odrl_input(Cell, rdfRest, A), Rest), unify(Rest, [Next]),
+  is(More, sub(Left, 1)), odrl_values(Next, More, Tail), not(odrl_member(V, Tail))]);
+implies([odrl_alternatives(E, Q, S, P, N), or(not(odrl_one_of(N, _)), [odrl_input(N, Other, _), not_identical(Other, e('oneOf'))])],
+  odrl_problem(E, S, P, e('InvalidAlternatives')));
+implies([odrl_node(E, Q, 'request'), findall_sorted(choice(P, N, Values),
+  [odrl_alternatives(E, Q, S, P, N), odrl_tested(E, P), odrl_one_of(N, Values)], Choices)], odrl_choices(E, Q, Choices));
+fact(odrl_cases([], 1));
+implied_by(odrl_cases([choice(P, N, Values), ...Tail], Product), [odrl_cases(Tail, M), odrl_count(Values, K), is(Product, mul(M, K))]);
+implies([odrl_choices(E, Q, Choices), odrl_cases(Choices, N), gt(N, 64)], odrl_problem(E, Q, e('state'), e('TooManyCases')));
+fact(odrl_pick([], []));
+implied_by(odrl_pick([choice(P, N, Values), ...Tail], [chosen(P, N, V), ...Rest]), [odrl_member(V, Values), odrl_pick(Tail, Rest)]);
 implied_by(odrl_syntax_error(E), odrl_problem(E, _, _, _));
+implies(odrl_choices(E, Q, []), odrl_case(E, Q, Q, []));
+implies([odrl_choices(E, Q, [Choice, ...More]), not(odrl_syntax_error(E)), odrl_pick([Choice, ...More], Chosen)],
+  odrl_case(E, Q, case_of(Q, Chosen), Chosen));
+implied_by(odrl_observed(S, P, Chosen, V), [odrl_input(S, P, V), not(odrl_member(chosen(P, V, _), Chosen))]);
+implied_by(odrl_observed(S, P, Chosen, V), odrl_member(chosen(P, N, V), Chosen));
 
 // Constraints read exactly one observation from the request's state.
 // Missing, ambiguous or unsupported observations stay unknown.
 implied_by(odrl_order_kind(o('eq'), K), 'true');
 implied_by(odrl_order_kind(o('neq'), K), 'true');
 for (const name of ['gt', 'gteq', 'lt', 'lteq']) fact(odrl_order_kind(o(name), 'integer'));
-fact(odrl_order_kind(e('withinCategory'), 'iri'));
-implies([odrl_node(E, C, 'constraint'), odrl_input(C, o('operator'), e('withinCategory')),
+implied_by(odrl_order_kind(Op, 'iri'), odrl_category_operator(Op));
+implies([odrl_node(E, C, 'constraint'), odrl_input(C, o('operator'), Op), odrl_category_operator(Op),
   odrl_input(C, o('leftOperand'), P), not(odrl_category_property(P))],
   odrl_problem(E, C, o('leftOperand'), e('UnsupportedCategoryProperty')));
 implies([odrl_node(E, C, 'constraint'), odrl_input(C, o('operator'), Op),
@@ -231,18 +263,19 @@ implied_by(odrl_compare(o('gt'), 'integer', V, W), gt(V, W));
 implied_by(odrl_compare(o('gteq'), 'integer', V, W), ge(V, W));
 implied_by(odrl_compare(o('lt'), 'integer', V, W), lt(V, W));
 implied_by(odrl_compare(o('lteq'), 'integer', V, W), le(V, W));
-implied_by(odrl_compare(e('withinCategory'), 'iri', V, W), struct('dpv:within', iri(V), iri(W)));
-implies([odrl_rule(E, P, R, K), odrl_node(E, Q, 'request'), not(odrl_syntax_error(E)),
-  odrl_input(R, o('assignee'), Who), odrl_input(Q, o('assignee'), Who),
-  odrl_input(R, o('action'), Act), odrl_input(Q, o('action'), Act),
-  odrl_input(R, o('target'), Target), odrl_input(Q, o('target'), Target)], odrl_candidate(E, Q, P, R, K));
+implied_by(odrl_compare(Op, 'iri', V, W), [odrl_category_operator(Op), struct('dpv:within', iri(V), iri(W))]);
+// From here on Q is a case, and A the request it is a case of.
+implies([odrl_rule(E, P, R, K), odrl_case(E, A, Q, _), not(odrl_syntax_error(E)),
+  odrl_input(R, o('assignee'), Who), odrl_input(A, o('assignee'), Who),
+  odrl_input(R, o('action'), Act), odrl_input(A, o('action'), Act),
+  odrl_input(R, o('target'), Target), odrl_input(A, o('target'), Target)], odrl_candidate(E, Q, P, R, K));
 implies([odrl_candidate(E, Q, P, R, K), odrl_input(R, o('constraint'), C), odrl_node(E, C, 'constraint')],
   odrl_atomic(E, Q, R, C));
 implies([odrl_candidate(E, Q, P, R, K), odrl_input(R, o('constraint'), C), odrl_node(E, C, 'logical'),
   odrl_logical(C, Op, Members), odrl_member(A, Members)], odrl_atomic(E, Q, R, A));
 implies([odrl_atomic(E, Q, R, C),
-  odrl_input(C, o('leftOperand'), Left), odrl_input(Q, e('state'), S),
-  findall_sorted(V, odrl_input(S, Left, V), Values)], odrl_observation(E, Q, R, C, Values));
+  odrl_input(C, o('leftOperand'), Left), odrl_case(E, A, Q, Chosen), odrl_input(A, e('state'), S),
+  findall_sorted(V, odrl_observed(S, Left, Chosen, V), Values)], odrl_observation(E, Q, R, C, Values));
 implies(odrl_observation(E, Q, R, C, []), odrl_condition(E, Q, R, C, 'unknown', e('MissingObservation')));
 implies(odrl_observation(E, Q, R, C, [A, B, ...Rest]), odrl_condition(E, Q, R, C, 'unknown', e('AmbiguousObservation')));
 implies([odrl_observation(E, Q, R, C, [V]), not(odrl_scalar(V, _, _))],
@@ -278,12 +311,12 @@ implies([odrl_input(R, o('constraint'), C), odrl_condition(E, Q, R, C, Status, R
 // Fulfillment is evidence scoped to a request and a named duty. A missing
 // or contradictory record leaves that permission uncertain.
 implies([odrl_candidate(E, Q, P, R, 'permission'), odrl_input(R, o('duty'), D)], odrl_required_duty(E, Q, R, D));
-implies([odrl_required_duty(E, Q, R, D), odrl_input(Q, e('unfulfilledDuty'), D),
-  not(odrl_input(Q, e('fulfilledDuty'), D))], odrl_unmet_duty(E, Q, R, D));
-implies([odrl_required_duty(E, Q, R, D), not(odrl_input(Q, e('fulfilledDuty'), D)),
-  not(odrl_input(Q, e('unfulfilledDuty'), D))], odrl_unknown_duty(E, Q, R, D, e('MissingDutyEvidence')));
-implies([odrl_required_duty(E, Q, R, D), odrl_input(Q, e('fulfilledDuty'), D),
-  odrl_input(Q, e('unfulfilledDuty'), D)], odrl_unknown_duty(E, Q, R, D, e('ConflictingDutyEvidence')));
+implies([odrl_required_duty(E, Q, R, D), odrl_case(E, A, Q, _), odrl_input(A, e('unfulfilledDuty'), D),
+  not(odrl_input(A, e('fulfilledDuty'), D))], odrl_unmet_duty(E, Q, R, D));
+implies([odrl_required_duty(E, Q, R, D), odrl_case(E, A, Q, _), not(odrl_input(A, e('fulfilledDuty'), D)),
+  not(odrl_input(A, e('unfulfilledDuty'), D))], odrl_unknown_duty(E, Q, R, D, e('MissingDutyEvidence')));
+implies([odrl_required_duty(E, Q, R, D), odrl_case(E, A, Q, _), odrl_input(A, e('fulfilledDuty'), D),
+  odrl_input(A, e('unfulfilledDuty'), D)], odrl_unknown_duty(E, Q, R, D, e('ConflictingDutyEvidence')));
 implied_by(odrl_failed(E, Q, R), odrl_rule_condition(E, Q, R, _, 'unmet', _, _));
 implied_by(odrl_failed(E, Q, R), odrl_unmet_duty(E, Q, R, _));
 implied_by(odrl_unknown(E, Q, R), odrl_rule_condition(E, Q, R, _, 'unknown', _, _));
@@ -309,19 +342,38 @@ implied_by(odrl_cross_conflict(E), [odrl_retained_kind(E, Q, 'permission'), odrl
 implied_by(odrl_blocked(E), odrl_syntax_error(E));
 implied_by(odrl_blocked(E), odrl_void_policy(E, _));
 implied_by(odrl_blocked(E), [odrl_input(E, e('conflictStrategy'), o('invalid')), odrl_cross_conflict(E)]);
-implies([odrl_node(E, Q, 'request'), odrl_blocked(E)], odrl_decision(E, Q, e('Undetermined')));
-implies([odrl_node(E, Q, 'request'), not(odrl_blocked(E)), odrl_uncertain(E, Q)], odrl_decision(E, Q, e('Undetermined')));
-implies([odrl_node(E, Q, 'request'), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
+implies([odrl_case(E, _, Q, _), odrl_blocked(E)], odrl_outcome(E, Q, e('Undetermined')));
+implies([odrl_case(E, _, Q, _), not(odrl_blocked(E)), odrl_uncertain(E, Q)], odrl_outcome(E, Q, e('Undetermined')));
+implies([odrl_case(E, _, Q, _), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
   odrl_retained_kind(E, Q, 'permission'),
   or(odrl_input(E, e('conflictStrategy'), o('perm')), not(odrl_retained_kind(E, Q, 'prohibition')))],
-  odrl_decision(E, Q, e('Allowed')));
-implies([odrl_node(E, Q, 'request'), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
+  odrl_outcome(E, Q, e('Allowed')));
+implies([odrl_case(E, _, Q, _), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
   odrl_retained_kind(E, Q, 'prohibition'),
   or(odrl_input(E, e('conflictStrategy'), o('prohibit')), not(odrl_retained_kind(E, Q, 'permission')))],
-  odrl_decision(E, Q, e('Prohibited')));
-implies([odrl_node(E, Q, 'request'), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
+  odrl_outcome(E, Q, e('Prohibited')));
+implies([odrl_case(E, _, Q, _), not(odrl_blocked(E)), not(odrl_uncertain(E, Q)),
   not(odrl_retained_kind(E, Q, 'permission')), not(odrl_retained_kind(E, Q, 'prohibition'))],
-  odrl_decision(E, Q, e('NotApplicable')));
+  odrl_outcome(E, Q, e('NotApplicable')));
+
+// A decision that every case shares is the decision of the request. When the
+// cases differ the request is undetermined, and each case is reported.
+// Cases need a valid snapshot; without one the request is undetermined.
+implied_by(odrl_result(E, A, Status), [odrl_case(E, A, Q, _), odrl_outcome(E, Q, Status)]);
+implies([odrl_result(E, A, Status), odrl_result(E, A, Other), not_identical(Other, Status)], odrl_open(E, A));
+implies([odrl_result(E, A, Status), not(odrl_open(E, A))], odrl_decision(E, A, Status));
+implies(odrl_open(E, A), odrl_decision(E, A, e('Undetermined')));
+implies([odrl_node(E, A, 'request'), not(odrl_case(E, A, _, _))], odrl_decision(E, A, e('Undetermined')));
+
+// What the report says of a request holds in every case of it.
+implied_by(odrl_finding(E, Q, applies(P, R, K)), odrl_applies(E, Q, P, R, K));
+implied_by(odrl_finding(E, Q, conflict(PP, PR, NP, NR)), odrl_conflict(E, Q, PP, PR, NP, NR));
+implied_by(odrl_finding(E, Q, condition(R, C, Status, Why, Left)), odrl_rule_condition(E, Q, R, C, Status, Why, Left));
+implied_by(odrl_finding(E, Q, unmet_duty(R, D)), odrl_unmet_duty(E, Q, R, D));
+implied_by(odrl_finding(E, Q, unknown_duty(R, D, Why)), [odrl_unknown_duty(E, Q, R, D, Why), not(odrl_failed(E, Q, R))]);
+implied_by(odrl_shared(E, A, Finding), [odrl_case(E, A, Q, _), odrl_finding(E, Q, Finding),
+  not(odrl_lacks(E, A, Finding))]);
+implied_by(odrl_lacks(E, A, Finding), [odrl_case(E, A, Q, _), not(odrl_finding(E, Q, Finding))]);
 
 // One RDF report, including an explicit conflict count and links back to
 // the requests, policies, rules and constraints that explain each result.
@@ -333,19 +385,19 @@ implies(odrl_syntax_error(E), rdf(E, e('validationStatus'), e('Invalid')));
 implies([odrl_decision(E, Q, Status), odrl_resource(Q)], [rdf(E, e('request'), Q), rdf(Q, e('decision'), Status)]);
 implies(odrl_decision(E, Q, e('Allowed')), rdf(E, e('canHappen'), Q));
 implies([odrl_node(E, Q, 'request'), odrl_resource(Q), odrl_input(Q, P, V)], rdf(Q, P, V));
-implies(odrl_applies(E, Q, P, R, 'permission'), rdf(Q, e('permission'), R));
-implies(odrl_applies(E, Q, P, R, 'prohibition'), rdf(Q, e('prohibition'), R));
+implies(odrl_shared(E, Q, applies(P, R, 'permission')), rdf(Q, e('permission'), R));
+implies(odrl_shared(E, Q, applies(P, R, 'prohibition')), rdf(Q, e('prohibition'), R));
 implies(odrl_void_policy(E, P), rdf(E, e('invalidPolicy'), P));
 implies([odrl_input(E, e('conflictStrategy'), o('invalid')), odrl_cross_conflict(E)], rdf(E, e('reason'), e('ConflictingPolicies')));
-implies(odrl_rule_condition(E, Q, R, C, 'unmet', Why, Left), rdf(Q, e('unmetConstraint'), C));
-implies(odrl_rule_condition(E, Q, R, C, 'unknown', Why, Left), [
+implies(odrl_shared(E, Q, condition(R, C, 'unmet', Why, Left)), rdf(Q, e('unmetConstraint'), C));
+implies(odrl_shared(E, Q, condition(R, C, 'unknown', Why, Left)), [
   rdf(Q, e('uncertainty'), Issue), rdf(Issue, rdfType, e('Uncertainty')),
   rdf(Issue, e('constraint'), C), rdf(Issue, e('rule'), R),
   rdf(Issue, e('property'), Left), rdf(Issue, e('reason'), Why),
 ]);
-implies(odrl_unmet_duty(E, Q, R, D), rdf(Q, e('unmetDuty'), D));
+implies(odrl_shared(E, Q, unmet_duty(R, D)), rdf(Q, e('unmetDuty'), D));
 // Missing duty evidence matters only to a rule its constraints do not fail.
-implies([odrl_unknown_duty(E, Q, R, D, Why), not(odrl_failed(E, Q, R))], [
+implies(odrl_shared(E, Q, unknown_duty(R, D, Why)), [
   rdf(Q, e('uncertainty'), Issue), rdf(Issue, rdfType, e('Uncertainty')),
   rdf(Issue, e('duty'), D), rdf(Issue, e('rule'), R), rdf(Issue, e('reason'), Why),
 ]);
@@ -353,12 +405,20 @@ implies(odrl_problem(E, S, P, Code), [
   rdf(E, e('validationError'), Issue), rdf(Issue, rdfType, e('ValidationError')),
   rdf(Issue, e('focus'), S), rdf(Issue, e('property'), P), rdf(Issue, e('code'), Code),
 ]);
-implies(odrl_conflict(E, Q, PP, PR, NP, NR), [
+implies(odrl_shared(E, Q, conflict(PP, PR, NP, NR)), [
   rdf(E, e('conflict'), Conflict), rdf(Conflict, rdfType, e('Conflict')),
   rdf(Conflict, e('request'), Q), rdf(Conflict, e('permissionPolicy'), PP), rdf(Conflict, e('permissionRule'), PR),
   rdf(Conflict, e('prohibitionPolicy'), NP), rdf(Conflict, e('prohibitionRule'), NR),
 ]);
-implies([odrl_evaluation(E), findall_sorted(conflict(Q, PP, PR, NP, NR), odrl_conflict(E, Q, PP, PR, NP, NR), Cs),
+implies([odrl_evaluation(E), findall_sorted(conflict(Q, PP, PR, NP, NR), odrl_shared(E, Q, conflict(PP, PR, NP, NR)), Cs),
   odrl_count(Cs, N)], rdf(E, e('conflictCount'), N));
+// An open case has the values chosen, its decision and the rules that apply.
+implies([odrl_open(E, A), odrl_case(E, A, Q, Chosen), odrl_outcome(E, Q, Status)], [
+  rdf(A, e('openCase'), Case), rdf(Case, rdfType, e('Case')), rdf(Case, e('decision'), Status), odrl_case_node(E, Q, Case),
+]);
+implies([odrl_case_node(E, Q, Case), odrl_case(E, _, Q, Chosen), odrl_member(chosen(P, N, V), Chosen)], rdf(Case, P, V));
+for (const kind of ['permission', 'prohibition']) {
+  implies([odrl_case_node(E, Q, Case), odrl_applies(E, Q, P, R, kind)], rdf(Case, e(kind), R));
+}
 query(rdf(S, P, O));
 `;

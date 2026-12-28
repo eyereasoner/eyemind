@@ -57,15 +57,14 @@ _:b0 sh:conforms true .
 :r8 eval:subject :bk8 .
 :r8 eval:state :r8State .
 :evaluation eval:validationStatus eval:Valid .
-:r7 eval:unmetConstraint :conditions .
-:r8 eval:unmetConstraint :conditions .
 :r1 eval:permission :cancellation .
 :r2 eval:permission :cancellation .
 :r3 eval:permission :cancellation .
 :r4 eval:permission :cancellation .
 :r5 eval:permission :cancellation .
 :r6 eval:permission :cancellation .
-:evaluation eval:conflictCount 0 .
+:r7 eval:unmetConstraint :conditions .
+:r8 eval:unmetConstraint :conditions .
 :evaluation eval:request :r1 .
 :r1 eval:decision eval:Allowed .
 :evaluation eval:request :r2 .
@@ -88,3 +87,4 @@ _:b0 sh:conforms true .
 :evaluation eval:canHappen :r4 .
 :evaluation eval:canHappen :r5 .
 :evaluation eval:canHappen :r6 .
+:evaluation eval:conflictCount 0 .

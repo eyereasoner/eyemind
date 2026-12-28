@@ -79,10 +79,6 @@
     },
     {
       "@type": "Claim",
-      "term": "rdf(:issueAlice, eval:unmetConstraint, :held)"
-    },
-    {
-      "@type": "Claim",
       "term": "rdf(:issueAlice, eval:permission, :mayIssue)"
     },
     {
@@ -95,35 +91,35 @@
     },
     {
       "@type": "Claim",
-      "term": "rdf(:evaluation, eval:conflict, skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))"
+      "term": "rdf(:issueAlice, eval:unmetConstraint, :held)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)"
+      "term": "rdf(:evaluation, eval:conflict, skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)"
     },
     {
       "@type": "Claim",
-      "term": "rdf(:evaluation, eval:conflictCount, 1)"
+      "term": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)"
     },
     {
       "@type": "Claim",
@@ -146,9 +142,13 @@
       "term": "rdf(:evaluation, eval:canHappen, :issueAlice)"
     },
     {
+      "@type": "Claim",
+      "term": "rdf(:evaluation, eval:conflictCount, 1)"
+    },
+    {
       "@type": "Step",
       "fact": "rdf(:evaluation, rdf:type, eval:EvaluationReport)",
-      "by": "clause(265)",
+      "by": "clause(297)",
       "bindings": [
         {
           "variable": "E",
@@ -176,7 +176,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:policy, :eligibility)",
-      "by": "clause(266)",
+      "by": "clause(298)",
       "bindings": [
         {
           "variable": "E",
@@ -195,7 +195,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:policy, :administrativeHold)",
-      "by": "clause(266)",
+      "by": "clause(298)",
       "bindings": [
         {
           "variable": "E",
@@ -214,7 +214,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:conflictStrategy, odrl:prohibit)",
-      "by": "clause(267)",
+      "by": "clause(299)",
       "bindings": [
         {
           "variable": "E",
@@ -233,7 +233,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, rdf:type, eval:Request)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -280,7 +280,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, odrl:assignee, :CivicOffice)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -308,7 +308,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, odrl:action, :issueHandicapCard)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -336,7 +336,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, odrl:target, :HandicapCardService)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -364,7 +364,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, eval:subject, :Alice)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -392,7 +392,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, eval:state, :aliceState)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -420,7 +420,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, rdf:type, eval:Request)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -467,7 +467,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, odrl:assignee, :CivicOffice)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -495,7 +495,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, odrl:action, :issueHandicapCard)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -523,7 +523,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, odrl:target, :HandicapCardService)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -551,7 +551,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, eval:subject, :Bob)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -579,7 +579,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, eval:state, :bobState)",
-      "by": "clause(272)",
+      "by": "clause(304)",
       "bindings": [
         {
           "variable": "E",
@@ -607,7 +607,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-      "by": "clause(268)",
+      "by": "clause(300)",
       "bindings": [
         {
           "variable": "E",
@@ -621,360 +621,8 @@
     },
     {
       "@type": "Step",
-      "fact": "rdf(:issueAlice, eval:unmetConstraint, :held)",
-      "by": "clause(277)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        },
-        {
-          "variable": "Why",
-          "value": "eval:Unsatisfied"
-        },
-        {
-          "variable": "Left",
-          "value": ":administrativeHold"
-        }
-      ],
-      "uses": [
-        "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)",
-      "by": "clause(237)",
-      "bindings": [
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        },
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "Status",
-          "value": "'unmet'"
-        },
-        {
-          "variable": "Reason",
-          "value": "eval:Unsatisfied"
-        },
-        {
-          "variable": "Left",
-          "value": ":administrativeHold"
-        }
-      ],
-      "uses": [
-        "odrl_input(:mustWait, odrl:constraint, :held)",
-        "odrl_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied)",
-        "odrl_input(:held, odrl:leftOperand, :administrativeHold)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied)",
-      "by": "clause(229)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        },
-        {
-          "variable": "V",
-          "value": "literal('false', datatype(xsd:boolean))"
-        },
-        {
-          "variable": "K",
-          "value": "'boolean'"
-        },
-        {
-          "variable": "VN",
-          "value": "'false'"
-        },
-        {
-          "variable": "W",
-          "value": "literal('true', datatype(xsd:boolean))"
-        },
-        {
-          "variable": "WN",
-          "value": "'true'"
-        },
-        {
-          "variable": "Op",
-          "value": "odrl:eq"
-        }
-      ],
-      "uses": [
-        "odrl_observation(:evaluation, :issueAlice, :mustWait, :held, [literal('false', datatype(xsd:boolean))])",
-        "odrl_scalar(literal('false', datatype(xsd:boolean)), 'boolean', 'false')",
-        "odrl_input(:held, odrl:rightOperand, literal('true', datatype(xsd:boolean)))",
-        "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', 'true')",
-        "odrl_input(:held, odrl:operator, odrl:eq)",
-        "not(odrl_compare(odrl:eq, 'boolean', 'false', 'true'))"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_observation(:evaluation, :issueAlice, :mustWait, :held, [literal('false', datatype(xsd:boolean))])",
-      "by": "clause(223)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        },
-        {
-          "variable": "Left",
-          "value": ":administrativeHold"
-        },
-        {
-          "variable": "S",
-          "value": ":aliceState"
-        },
-        {
-          "variable": "V",
-          "value": "A"
-        },
-        {
-          "variable": "Values",
-          "value": "[literal('false', datatype(xsd:boolean))]"
-        }
-      ],
-      "uses": [
-        "odrl_atomic(:evaluation, :issueAlice, :mustWait, :held)",
-        "odrl_input(:held, odrl:leftOperand, :administrativeHold)",
-        "odrl_input(:issueAlice, eval:state, :aliceState)",
-        "findall_sorted(A, odrl_input(:aliceState, :administrativeHold, A), [literal('false', datatype(xsd:boolean))])"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_atomic(:evaluation, :issueAlice, :mustWait, :held)",
-      "by": "clause(221)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "P",
-          "value": ":administrativeHold"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "K",
-          "value": "'prohibition'"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        }
-      ],
-      "uses": [
-        "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')",
-        "odrl_input(:mustWait, odrl:constraint, :held)",
-        "odrl_node(:evaluation, :held, 'constraint')"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')",
-      "by": "clause(220)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":administrativeHold"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "K",
-          "value": "'prohibition'"
-        },
-        {
-          "variable": "Q",
-          "value": ":issueAlice"
-        },
-        {
-          "variable": "Who",
-          "value": ":CivicOffice"
-        },
-        {
-          "variable": "Act",
-          "value": ":issueHandicapCard"
-        },
-        {
-          "variable": "Target",
-          "value": ":HandicapCardService"
-        }
-      ],
-      "uses": [
-        "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
-        "odrl_node(:evaluation, :issueAlice, 'request')",
-        "not(odrl_syntax_error(:evaluation))",
-        "odrl_input(:mustWait, odrl:assignee, :CivicOffice)",
-        "odrl_input(:issueAlice, odrl:assignee, :CivicOffice)",
-        "odrl_input(:mustWait, odrl:action, :issueHandicapCard)",
-        "odrl_input(:issueAlice, odrl:action, :issueHandicapCard)",
-        "odrl_input(:mustWait, odrl:target, :HandicapCardService)",
-        "odrl_input(:issueAlice, odrl:target, :HandicapCardService)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
-      "by": "clause(70)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":administrativeHold"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        }
-      ],
-      "uses": [
-        "odrl_node(:evaluation, :administrativeHold, 'policy')",
-        "odrl_input(:administrativeHold, odrl:prohibition, :mustWait)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_node(:evaluation, :administrativeHold, 'policy')",
-      "by": "clause(67)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":administrativeHold"
-        }
-      ],
-      "uses": [
-        "odrl_evaluation(:evaluation)",
-        "odrl_input(:evaluation, eval:policy, :administrativeHold)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_node(:evaluation, :held, 'constraint')",
-      "by": "clause(74)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        }
-      ],
-      "uses": [
-        "odrl_root_constraint(:evaluation, :held)",
-        "not(odrl_input(:held, rdf:type, odrl:LogicalConstraint))"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "odrl_root_constraint(:evaluation, :held)",
-      "by": "clause(72)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "P",
-          "value": ":administrativeHold"
-        },
-        {
-          "variable": "R",
-          "value": ":mustWait"
-        },
-        {
-          "variable": "K",
-          "value": "'prohibition'"
-        },
-        {
-          "variable": "C",
-          "value": ":held"
-        }
-      ],
-      "uses": [
-        "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
-        "odrl_input(:mustWait, odrl:constraint, :held)"
-      ]
-    },
-    {
-      "@type": "Step",
       "fact": "rdf(:issueAlice, eval:permission, :mayIssue)",
-      "by": "clause(273)",
+      "by": "clause(305)",
       "bindings": [
         {
           "variable": "E",
@@ -994,13 +642,132 @@
         }
       ],
       "uses": [
+        "odrl_shared(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+      "by": "clause(295)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Finding",
+          "value": "applies(:eligibility, :mayIssue, 'permission')"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_finding(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+        "not(odrl_lacks(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+      "by": "clause(220)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        }
+      ],
+      "uses": [
+        "odrl_choices(:evaluation, :issueAlice, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_choices(:evaluation, :issueAlice, [])",
+      "by": "clause(213)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "N",
+          "value": "B"
+        },
+        {
+          "variable": "Values",
+          "value": "C"
+        },
+        {
+          "variable": "S",
+          "value": "D"
+        },
+        {
+          "variable": "Choices",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :issueAlice, 'request')",
+        "findall_sorted(choice(A, B, C), and(odrl_alternatives(:evaluation, :issueAlice, D, A, B), odrl_tested(:evaluation, A), odrl_one_of(B, C)), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+      "by": "clause(290)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "P",
+          "value": ":eligibility"
+        },
+        {
+          "variable": "R",
+          "value": ":mayIssue"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        }
+      ],
+      "uses": [
         "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(246)",
+      "by": "clause(266)",
       "bindings": [
         {
           "variable": "E",
@@ -1032,7 +799,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(220)",
+      "by": "clause(240)",
       "bindings": [
         {
           "variable": "E",
@@ -1051,8 +818,16 @@
           "value": "'permission'"
         },
         {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
           "variable": "Q",
           "value": ":issueAlice"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         },
         {
           "variable": "Who",
@@ -1069,7 +844,7 @@
       ],
       "uses": [
         "odrl_rule(:evaluation, :eligibility, :mayIssue, 'permission')",
-        "odrl_node(:evaluation, :issueAlice, 'request')",
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
         "not(odrl_syntax_error(:evaluation))",
         "odrl_input(:mayIssue, odrl:assignee, :CivicOffice)",
         "odrl_input(:issueAlice, odrl:assignee, :CivicOffice)",
@@ -1124,7 +899,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, eval:permission, :mayIssue)",
-      "by": "clause(273)",
+      "by": "clause(305)",
       "bindings": [
         {
           "variable": "E",
@@ -1144,13 +919,132 @@
         }
       ],
       "uses": [
+        "odrl_shared(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))",
+      "by": "clause(295)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Finding",
+          "value": "applies(:eligibility, :mayIssue, 'permission')"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
+        "odrl_finding(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))",
+        "not(odrl_lacks(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_case(:evaluation, :issueBob, :issueBob, [])",
+      "by": "clause(220)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        }
+      ],
+      "uses": [
+        "odrl_choices(:evaluation, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_choices(:evaluation, :issueBob, [])",
+      "by": "clause(213)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "P",
+          "value": "A"
+        },
+        {
+          "variable": "N",
+          "value": "B"
+        },
+        {
+          "variable": "Values",
+          "value": "C"
+        },
+        {
+          "variable": "S",
+          "value": "D"
+        },
+        {
+          "variable": "Choices",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :issueBob, 'request')",
+        "findall_sorted(choice(A, B, C), and(odrl_alternatives(:evaluation, :issueBob, D, A, B), odrl_tested(:evaluation, A), odrl_one_of(B, C)), [])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))",
+      "by": "clause(290)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "P",
+          "value": ":eligibility"
+        },
+        {
+          "variable": "R",
+          "value": ":mayIssue"
+        },
+        {
+          "variable": "K",
+          "value": "'permission'"
+        }
+      ],
+      "uses": [
         "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(246)",
+      "by": "clause(266)",
       "bindings": [
         {
           "variable": "E",
@@ -1182,7 +1076,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(220)",
+      "by": "clause(240)",
       "bindings": [
         {
           "variable": "E",
@@ -1201,8 +1095,16 @@
           "value": "'permission'"
         },
         {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
           "variable": "Q",
           "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         },
         {
           "variable": "Who",
@@ -1219,7 +1121,7 @@
       ],
       "uses": [
         "odrl_rule(:evaluation, :eligibility, :mayIssue, 'permission')",
-        "odrl_node(:evaluation, :issueBob, 'request')",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "not(odrl_syntax_error(:evaluation))",
         "odrl_input(:mayIssue, odrl:assignee, :CivicOffice)",
         "odrl_input(:issueBob, odrl:assignee, :CivicOffice)",
@@ -1232,7 +1134,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, eval:prohibition, :mustWait)",
-      "by": "clause(274)",
+      "by": "clause(306)",
       "bindings": [
         {
           "variable": "E",
@@ -1252,13 +1154,75 @@
         }
       ],
       "uses": [
+        "odrl_shared(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))",
+      "by": "clause(295)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Finding",
+          "value": "applies(:administrativeHold, :mustWait, 'prohibition')"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
+        "odrl_finding(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))",
+        "not(odrl_lacks(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition')))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))",
+      "by": "clause(290)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "K",
+          "value": "'prohibition'"
+        }
+      ],
+      "uses": [
         "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')",
-      "by": "clause(246)",
+      "by": "clause(266)",
       "bindings": [
         {
           "variable": "E",
@@ -1290,7 +1254,7 @@
     {
       "@type": "Step",
       "fact": "odrl_candidate(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')",
-      "by": "clause(220)",
+      "by": "clause(240)",
       "bindings": [
         {
           "variable": "E",
@@ -1309,8 +1273,16 @@
           "value": "'prohibition'"
         },
         {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
           "variable": "Q",
           "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
         },
         {
           "variable": "Who",
@@ -1327,7 +1299,7 @@
       ],
       "uses": [
         "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
-        "odrl_node(:evaluation, :issueBob, 'request')",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "not(odrl_syntax_error(:evaluation))",
         "odrl_input(:mustWait, odrl:assignee, :CivicOffice)",
         "odrl_input(:issueBob, odrl:assignee, :CivicOffice)",
@@ -1339,8 +1311,447 @@
     },
     {
       "@type": "Step",
-      "fact": "rdf(:evaluation, eval:conflict, skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
-      "by": "clause(282)",
+      "fact": "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
+      "by": "clause(70)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        }
+      ],
+      "uses": [
+        "odrl_node(:evaluation, :administrativeHold, 'policy')",
+        "odrl_input(:administrativeHold, odrl:prohibition, :mustWait)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_node(:evaluation, :administrativeHold, 'policy')",
+      "by": "clause(67)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        }
+      ],
+      "uses": [
+        "odrl_evaluation(:evaluation)",
+        "odrl_input(:evaluation, eval:policy, :administrativeHold)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(:issueAlice, eval:unmetConstraint, :held)",
+      "by": "clause(309)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        },
+        {
+          "variable": "Why",
+          "value": "eval:Unsatisfied"
+        },
+        {
+          "variable": "Left",
+          "value": ":administrativeHold"
+        }
+      ],
+      "uses": [
+        "odrl_shared(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))",
+      "by": "clause(295)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Finding",
+          "value": "condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_finding(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))",
+        "not(odrl_lacks(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))",
+      "by": "clause(292)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        },
+        {
+          "variable": "Status",
+          "value": "'unmet'"
+        },
+        {
+          "variable": "Why",
+          "value": "eval:Unsatisfied"
+        },
+        {
+          "variable": "Left",
+          "value": ":administrativeHold"
+        }
+      ],
+      "uses": [
+        "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)",
+      "by": "clause(257)",
+      "bindings": [
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        },
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Status",
+          "value": "'unmet'"
+        },
+        {
+          "variable": "Reason",
+          "value": "eval:Unsatisfied"
+        },
+        {
+          "variable": "Left",
+          "value": ":administrativeHold"
+        }
+      ],
+      "uses": [
+        "odrl_input(:mustWait, odrl:constraint, :held)",
+        "odrl_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied)",
+        "odrl_input(:held, odrl:leftOperand, :administrativeHold)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied)",
+      "by": "clause(249)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        },
+        {
+          "variable": "V",
+          "value": "literal('false', datatype(xsd:boolean))"
+        },
+        {
+          "variable": "K",
+          "value": "'boolean'"
+        },
+        {
+          "variable": "VN",
+          "value": "'false'"
+        },
+        {
+          "variable": "W",
+          "value": "literal('true', datatype(xsd:boolean))"
+        },
+        {
+          "variable": "WN",
+          "value": "'true'"
+        },
+        {
+          "variable": "Op",
+          "value": "odrl:eq"
+        }
+      ],
+      "uses": [
+        "odrl_observation(:evaluation, :issueAlice, :mustWait, :held, [literal('false', datatype(xsd:boolean))])",
+        "odrl_scalar(literal('false', datatype(xsd:boolean)), 'boolean', 'false')",
+        "odrl_input(:held, odrl:rightOperand, literal('true', datatype(xsd:boolean)))",
+        "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', 'true')",
+        "odrl_input(:held, odrl:operator, odrl:eq)",
+        "not(odrl_compare(odrl:eq, 'boolean', 'false', 'true'))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_observation(:evaluation, :issueAlice, :mustWait, :held, [literal('false', datatype(xsd:boolean))])",
+      "by": "clause(243)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        },
+        {
+          "variable": "Left",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
+          "variable": "S",
+          "value": ":aliceState"
+        },
+        {
+          "variable": "V",
+          "value": "E"
+        },
+        {
+          "variable": "Values",
+          "value": "[literal('false', datatype(xsd:boolean))]"
+        }
+      ],
+      "uses": [
+        "odrl_atomic(:evaluation, :issueAlice, :mustWait, :held)",
+        "odrl_input(:held, odrl:leftOperand, :administrativeHold)",
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_input(:issueAlice, eval:state, :aliceState)",
+        "findall_sorted(E, odrl_observed(:aliceState, :administrativeHold, [], E), [literal('false', datatype(xsd:boolean))])"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_atomic(:evaluation, :issueAlice, :mustWait, :held)",
+      "by": "clause(241)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "K",
+          "value": "'prohibition'"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        }
+      ],
+      "uses": [
+        "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')",
+        "odrl_input(:mustWait, odrl:constraint, :held)",
+        "odrl_node(:evaluation, :held, 'constraint')"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')",
+      "by": "clause(240)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "K",
+          "value": "'prohibition'"
+        },
+        {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        },
+        {
+          "variable": "Who",
+          "value": ":CivicOffice"
+        },
+        {
+          "variable": "Act",
+          "value": ":issueHandicapCard"
+        },
+        {
+          "variable": "Target",
+          "value": ":HandicapCardService"
+        }
+      ],
+      "uses": [
+        "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "not(odrl_syntax_error(:evaluation))",
+        "odrl_input(:mustWait, odrl:assignee, :CivicOffice)",
+        "odrl_input(:issueAlice, odrl:assignee, :CivicOffice)",
+        "odrl_input(:mustWait, odrl:action, :issueHandicapCard)",
+        "odrl_input(:issueAlice, odrl:action, :issueHandicapCard)",
+        "odrl_input(:mustWait, odrl:target, :HandicapCardService)",
+        "odrl_input(:issueAlice, odrl:target, :HandicapCardService)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_node(:evaluation, :held, 'constraint')",
+      "by": "clause(74)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        }
+      ],
+      "uses": [
+        "odrl_root_constraint(:evaluation, :held)",
+        "not(odrl_input(:held, rdf:type, odrl:LogicalConstraint))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_root_constraint(:evaluation, :held)",
+      "by": "clause(72)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "P",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "R",
+          "value": ":mustWait"
+        },
+        {
+          "variable": "K",
+          "value": "'prohibition'"
+        },
+        {
+          "variable": "C",
+          "value": ":held"
+        }
+      ],
+      "uses": [
+        "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')",
+        "odrl_input(:mustWait, odrl:constraint, :held)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(:evaluation, eval:conflict, skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1368,7 +1779,73 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+        }
+      ],
+      "uses": [
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))",
+      "by": "clause(295)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Finding",
+          "value": "conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
+        "odrl_finding(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))",
+        "not(odrl_lacks(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait)))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_finding(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))",
+      "by": "clause(291)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "PP",
+          "value": ":eligibility"
+        },
+        {
+          "variable": "PR",
+          "value": ":mayIssue"
+        },
+        {
+          "variable": "NP",
+          "value": ":administrativeHold"
+        },
+        {
+          "variable": "NR",
+          "value": ":mustWait"
         }
       ],
       "uses": [
@@ -1378,7 +1855,7 @@
     {
       "@type": "Step",
       "fact": "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)",
-      "by": "clause(248)",
+      "by": "clause(268)",
       "bindings": [
         {
           "variable": "E",
@@ -1412,8 +1889,8 @@
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1441,17 +1918,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1479,17 +1956,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1517,17 +1994,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1555,17 +2032,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1593,17 +2070,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
-      "fact": "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
-      "by": "clause(282)",
+      "fact": "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
+      "by": "clause(314)",
       "bindings": [
         {
           "variable": "E",
@@ -1631,61 +2108,17 @@
         },
         {
           "variable": "Conflict",
-          "value": "skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
+          "value": "skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait])"
         }
       ],
       "uses": [
-        "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
-      ]
-    },
-    {
-      "@type": "Step",
-      "fact": "rdf(:evaluation, eval:conflictCount, 1)",
-      "by": "clause(283)",
-      "bindings": [
-        {
-          "variable": "E",
-          "value": ":evaluation"
-        },
-        {
-          "variable": "Q",
-          "value": "B"
-        },
-        {
-          "variable": "PP",
-          "value": "C"
-        },
-        {
-          "variable": "PR",
-          "value": "D"
-        },
-        {
-          "variable": "NP",
-          "value": "E"
-        },
-        {
-          "variable": "NR",
-          "value": "F"
-        },
-        {
-          "variable": "Cs",
-          "value": "[conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)]"
-        },
-        {
-          "variable": "N",
-          "value": "1"
-        }
-      ],
-      "uses": [
-        "odrl_evaluation(:evaluation)",
-        "findall_sorted(conflict(B, C, D, E, F), odrl_conflict(:evaluation, B, C, D, E, F), [conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)])",
-        "odrl_count([conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)], 1)"
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
       ]
     },
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:request, :issueAlice)",
-      "by": "clause(270)",
+      "by": "clause(302)",
       "bindings": [
         {
           "variable": "E",
@@ -1708,19 +2141,81 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(:evaluation, :issueAlice, eval:Allowed)",
-      "by": "clause(262)",
+      "by": "clause(287)",
       "bindings": [
         {
           "variable": "E",
           "value": ":evaluation"
         },
         {
-          "variable": "Q",
+          "variable": "A",
           "value": ":issueAlice"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Allowed"
         }
       ],
       "uses": [
-        "odrl_node(:evaluation, :issueAlice, 'request')",
+        "odrl_result(:evaluation, :issueAlice, eval:Allowed)",
+        "not(odrl_open(:evaluation, :issueAlice))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_result(:evaluation, :issueAlice, eval:Allowed)",
+      "by": "clause(285)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Allowed"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_outcome(:evaluation, :issueAlice, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_outcome(:evaluation, :issueAlice, eval:Allowed)",
+      "by": "clause(282)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "_0",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "_1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
         "not(odrl_blocked(:evaluation))",
         "not(odrl_uncertain(:evaluation, :issueAlice))",
         "odrl_retained_kind(:evaluation, :issueAlice, 'permission')",
@@ -1730,7 +2225,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(:evaluation, :issueAlice, 'permission')",
-      "by": "clause(255)",
+      "by": "clause(275)",
       "bindings": [
         {
           "variable": "E",
@@ -1760,7 +2255,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(253)",
+      "by": "clause(273)",
       "bindings": [
         {
           "variable": "E",
@@ -1806,7 +2301,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueAlice, eval:decision, eval:Allowed)",
-      "by": "clause(270)",
+      "by": "clause(302)",
       "bindings": [
         {
           "variable": "E",
@@ -1829,7 +2324,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:request, :issueBob)",
-      "by": "clause(270)",
+      "by": "clause(302)",
       "bindings": [
         {
           "variable": "E",
@@ -1852,19 +2347,81 @@
     {
       "@type": "Step",
       "fact": "odrl_decision(:evaluation, :issueBob, eval:Prohibited)",
-      "by": "clause(263)",
+      "by": "clause(287)",
       "bindings": [
         {
           "variable": "E",
           "value": ":evaluation"
         },
         {
-          "variable": "Q",
+          "variable": "A",
           "value": ":issueBob"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Prohibited"
         }
       ],
       "uses": [
-        "odrl_node(:evaluation, :issueBob, 'request')",
+        "odrl_result(:evaluation, :issueBob, eval:Prohibited)",
+        "not(odrl_open(:evaluation, :issueBob))"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_result(:evaluation, :issueBob, eval:Prohibited)",
+      "by": "clause(285)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Status",
+          "value": "eval:Prohibited"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "_0",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
+        "odrl_outcome(:evaluation, :issueBob, eval:Prohibited)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "odrl_outcome(:evaluation, :issueBob, eval:Prohibited)",
+      "by": "clause(283)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "_0",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Q",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "_1",
+          "value": "[]"
+        }
+      ],
+      "uses": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "not(odrl_blocked(:evaluation))",
         "not(odrl_uncertain(:evaluation, :issueBob))",
         "odrl_retained_kind(:evaluation, :issueBob, 'prohibition')",
@@ -1874,7 +2431,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained_kind(:evaluation, :issueBob, 'prohibition')",
-      "by": "clause(255)",
+      "by": "clause(275)",
       "bindings": [
         {
           "variable": "E",
@@ -1904,7 +2461,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')",
-      "by": "clause(254)",
+      "by": "clause(274)",
       "bindings": [
         {
           "variable": "E",
@@ -1950,7 +2507,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:issueBob, eval:decision, eval:Prohibited)",
-      "by": "clause(270)",
+      "by": "clause(302)",
       "bindings": [
         {
           "variable": "E",
@@ -1973,7 +2530,7 @@
     {
       "@type": "Step",
       "fact": "rdf(:evaluation, eval:canHappen, :issueAlice)",
-      "by": "clause(271)",
+      "by": "clause(303)",
       "bindings": [
         {
           "variable": "E",
@@ -1986,6 +2543,50 @@
       ],
       "uses": [
         "odrl_decision(:evaluation, :issueAlice, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "Step",
+      "fact": "rdf(:evaluation, eval:conflictCount, 1)",
+      "by": "clause(315)",
+      "bindings": [
+        {
+          "variable": "E",
+          "value": ":evaluation"
+        },
+        {
+          "variable": "Q",
+          "value": "F"
+        },
+        {
+          "variable": "PP",
+          "value": "G"
+        },
+        {
+          "variable": "PR",
+          "value": "H"
+        },
+        {
+          "variable": "NP",
+          "value": "I"
+        },
+        {
+          "variable": "NR",
+          "value": "J"
+        },
+        {
+          "variable": "Cs",
+          "value": "[conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)]"
+        },
+        {
+          "variable": "N",
+          "value": "1"
+        }
+      ],
+      "uses": [
+        "odrl_evaluation(:evaluation)",
+        "findall_sorted(conflict(F, G, H, I, J), odrl_shared(:evaluation, F, conflict(G, H, I, J)), [conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)])",
+        "odrl_count([conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)], 1)"
       ]
     },
     {
@@ -2234,7 +2835,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, :approved, 'met', eval:Satisfied, :assessmentApproved)",
-      "by": "clause(237)",
+      "by": "clause(257)",
       "bindings": [
         {
           "variable": "R",
@@ -2274,7 +2875,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :issueAlice, :mayIssue, :approved, 'met', eval:Satisfied)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2329,7 +2930,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :issueAlice, :mayIssue, :approved, [literal('true', datatype(xsd:boolean))])",
-      "by": "clause(223)",
+      "by": "clause(243)",
       "bindings": [
         {
           "variable": "E",
@@ -2352,12 +2953,20 @@
           "value": ":assessmentApproved"
         },
         {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":aliceState"
         },
         {
           "variable": "V",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "Values",
@@ -2367,14 +2976,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :approved)",
         "odrl_input(:approved, odrl:leftOperand, :assessmentApproved)",
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
         "odrl_input(:issueAlice, eval:state, :aliceState)",
-        "findall_sorted(A, odrl_input(:aliceState, :assessmentApproved, A), [literal('true', datatype(xsd:boolean))])"
+        "findall_sorted(E, odrl_observed(:aliceState, :assessmentApproved, [], E), [literal('true', datatype(xsd:boolean))])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :approved)",
-      "by": "clause(221)",
+      "by": "clause(241)",
       "bindings": [
         {
           "variable": "E",
@@ -2410,7 +3020,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, :approved, 'met', eval:Satisfied, :assessmentApproved)",
-      "by": "clause(237)",
+      "by": "clause(257)",
       "bindings": [
         {
           "variable": "R",
@@ -2450,7 +3060,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :issueBob, :mayIssue, :approved, 'met', eval:Satisfied)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2505,7 +3115,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :issueBob, :mayIssue, :approved, [literal('true', datatype(xsd:boolean))])",
-      "by": "clause(223)",
+      "by": "clause(243)",
       "bindings": [
         {
           "variable": "E",
@@ -2528,12 +3138,20 @@
           "value": ":assessmentApproved"
         },
         {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":bobState"
         },
         {
           "variable": "V",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "Values",
@@ -2543,14 +3161,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :issueBob, :mayIssue, :approved)",
         "odrl_input(:approved, odrl:leftOperand, :assessmentApproved)",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "odrl_input(:issueBob, eval:state, :bobState)",
-        "findall_sorted(A, odrl_input(:bobState, :assessmentApproved, A), [literal('true', datatype(xsd:boolean))])"
+        "findall_sorted(E, odrl_observed(:bobState, :assessmentApproved, [], E), [literal('true', datatype(xsd:boolean))])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :issueBob, :mayIssue, :approved)",
-      "by": "clause(221)",
+      "by": "clause(241)",
       "bindings": [
         {
           "variable": "E",
@@ -2586,7 +3205,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, :resident, 'met', eval:Satisfied, :residenceVerified)",
-      "by": "clause(237)",
+      "by": "clause(257)",
       "bindings": [
         {
           "variable": "R",
@@ -2626,7 +3245,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :issueAlice, :mayIssue, :resident, 'met', eval:Satisfied)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2681,7 +3300,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :issueAlice, :mayIssue, :resident, [literal('true', datatype(xsd:boolean))])",
-      "by": "clause(223)",
+      "by": "clause(243)",
       "bindings": [
         {
           "variable": "E",
@@ -2704,12 +3323,20 @@
           "value": ":residenceVerified"
         },
         {
+          "variable": "A",
+          "value": ":issueAlice"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":aliceState"
         },
         {
           "variable": "V",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "Values",
@@ -2719,14 +3346,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :resident)",
         "odrl_input(:resident, odrl:leftOperand, :residenceVerified)",
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
         "odrl_input(:issueAlice, eval:state, :aliceState)",
-        "findall_sorted(A, odrl_input(:aliceState, :residenceVerified, A), [literal('true', datatype(xsd:boolean))])"
+        "findall_sorted(E, odrl_observed(:aliceState, :residenceVerified, [], E), [literal('true', datatype(xsd:boolean))])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :resident)",
-      "by": "clause(221)",
+      "by": "clause(241)",
       "bindings": [
         {
           "variable": "E",
@@ -2762,7 +3390,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, :resident, 'met', eval:Satisfied, :residenceVerified)",
-      "by": "clause(237)",
+      "by": "clause(257)",
       "bindings": [
         {
           "variable": "R",
@@ -2802,7 +3430,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :issueBob, :mayIssue, :resident, 'met', eval:Satisfied)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -2857,7 +3485,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :issueBob, :mayIssue, :resident, [literal('true', datatype(xsd:boolean))])",
-      "by": "clause(223)",
+      "by": "clause(243)",
       "bindings": [
         {
           "variable": "E",
@@ -2880,12 +3508,20 @@
           "value": ":residenceVerified"
         },
         {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":bobState"
         },
         {
           "variable": "V",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "Values",
@@ -2895,14 +3531,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :issueBob, :mayIssue, :resident)",
         "odrl_input(:resident, odrl:leftOperand, :residenceVerified)",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "odrl_input(:issueBob, eval:state, :bobState)",
-        "findall_sorted(A, odrl_input(:bobState, :residenceVerified, A), [literal('true', datatype(xsd:boolean))])"
+        "findall_sorted(E, odrl_observed(:bobState, :residenceVerified, [], E), [literal('true', datatype(xsd:boolean))])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :issueBob, :mayIssue, :resident)",
-      "by": "clause(221)",
+      "by": "clause(241)",
       "bindings": [
         {
           "variable": "E",
@@ -2938,7 +3575,7 @@
     {
       "@type": "Step",
       "fact": "odrl_rule_condition(:evaluation, :issueBob, :mustWait, :held, 'met', eval:Satisfied, :administrativeHold)",
-      "by": "clause(237)",
+      "by": "clause(257)",
       "bindings": [
         {
           "variable": "R",
@@ -2978,7 +3615,7 @@
     {
       "@type": "Step",
       "fact": "odrl_condition(:evaluation, :issueBob, :mustWait, :held, 'met', eval:Satisfied)",
-      "by": "clause(228)",
+      "by": "clause(248)",
       "bindings": [
         {
           "variable": "E",
@@ -3033,7 +3670,7 @@
     {
       "@type": "Step",
       "fact": "odrl_observation(:evaluation, :issueBob, :mustWait, :held, [literal('true', datatype(xsd:boolean))])",
-      "by": "clause(223)",
+      "by": "clause(243)",
       "bindings": [
         {
           "variable": "E",
@@ -3056,12 +3693,20 @@
           "value": ":administrativeHold"
         },
         {
+          "variable": "A",
+          "value": ":issueBob"
+        },
+        {
+          "variable": "Chosen",
+          "value": "[]"
+        },
+        {
           "variable": "S",
           "value": ":bobState"
         },
         {
           "variable": "V",
-          "value": "A"
+          "value": "E"
         },
         {
           "variable": "Values",
@@ -3071,14 +3716,15 @@
       "uses": [
         "odrl_atomic(:evaluation, :issueBob, :mustWait, :held)",
         "odrl_input(:held, odrl:leftOperand, :administrativeHold)",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])",
         "odrl_input(:issueBob, eval:state, :bobState)",
-        "findall_sorted(A, odrl_input(:bobState, :administrativeHold, A), [literal('true', datatype(xsd:boolean))])"
+        "findall_sorted(E, odrl_observed(:bobState, :administrativeHold, [], E), [literal('true', datatype(xsd:boolean))])"
       ]
     },
     {
       "@type": "Step",
       "fact": "odrl_atomic(:evaluation, :issueBob, :mustWait, :held)",
-      "by": "clause(221)",
+      "by": "clause(241)",
       "bindings": [
         {
           "variable": "E",
@@ -3176,7 +3822,7 @@
     {
       "@type": "Step",
       "fact": "odrl_retained(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
-      "by": "clause(253)",
+      "by": "clause(273)",
       "bindings": [
         {
           "variable": "E",
@@ -3212,7 +3858,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "rdf(G, H, I)",
+      "pattern": "rdf(K, L, M)",
       "facts": [
         "rdf(:evaluation, rdf:type, eval:EvaluationReport)",
         "rdf(:evaluation, eval:policy, :eligibility)",
@@ -3231,40 +3877,40 @@
         "rdf(:issueBob, eval:subject, :Bob)",
         "rdf(:issueBob, eval:state, :bobState)",
         "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-        "rdf(:issueAlice, eval:unmetConstraint, :held)",
         "rdf(:issueAlice, eval:permission, :mayIssue)",
         "rdf(:issueBob, eval:permission, :mayIssue)",
         "rdf(:issueBob, eval:prohibition, :mustWait)",
-        "rdf(:evaluation, eval:conflict, skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
-        "rdf(:evaluation, eval:conflictCount, 1)",
+        "rdf(:issueAlice, eval:unmetConstraint, :held)",
+        "rdf(:evaluation, eval:conflict, skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
         "rdf(:evaluation, eval:request, :issueAlice)",
         "rdf(:issueAlice, eval:decision, eval:Allowed)",
         "rdf(:evaluation, eval:request, :issueBob)",
         "rdf(:issueBob, eval:decision, eval:Prohibited)",
-        "rdf(:evaluation, eval:canHappen, :issueAlice)"
+        "rdf(:evaluation, eval:canHappen, :issueAlice)",
+        "rdf(:evaluation, eval:conflictCount, 1)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_evaluation(G)",
+      "pattern": "odrl_evaluation(K)",
       "facts": [
         "odrl_evaluation(:evaluation)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_problem(G, H, I, J)",
+      "pattern": "odrl_problem(K, L, M, N)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_decision(G, H, I)",
+      "pattern": "odrl_decision(K, L, M)",
       "facts": [
         "odrl_decision(:evaluation, :issueAlice, eval:Allowed)",
         "odrl_decision(:evaluation, :issueBob, eval:Prohibited)"
@@ -3272,7 +3918,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_node(G, H, I)",
+      "pattern": "odrl_node(K, L, M)",
       "facts": [
         "odrl_node(:evaluation, :evaluation, 'evaluation')",
         "odrl_node(:evaluation, :eligibility, 'policy')",
@@ -3291,7 +3937,15 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_applies(G, H, I, J, K)",
+      "pattern": "odrl_case(K, L, M, N)",
+      "facts": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_applies(K, L, M, N, O)",
       "facts": [
         "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
@@ -3300,14 +3954,14 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_conflict(G, H, I, J, K, L)",
+      "pattern": "odrl_conflict(K, L, M, N, O, P)",
       "facts": [
         "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
       ]
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_rule_condition(G, H, I, J, K, L, M)",
+      "pattern": "odrl_rule_condition(K, L, M, N, O, P, Q)",
       "facts": [
         "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, :approved, 'met', eval:Satisfied, :assessmentApproved)",
         "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, :approved, 'met', eval:Satisfied, :assessmentApproved)",
@@ -3319,17 +3973,27 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_unmet_duty(G, H, I, J)",
+      "pattern": "odrl_unmet_duty(K, L, M, N)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_unknown_duty(G, H, I, J, K)",
+      "pattern": "odrl_unknown_duty(K, L, M, N, O)",
       "facts": []
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_rule(G, H, I, J)",
+      "pattern": "odrl_open(K, L)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_case_node(K, L, M)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_rule(K, L, M, N)",
       "facts": [
         "odrl_rule(:evaluation, :eligibility, :mayIssue, 'permission')",
         "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')"
@@ -3337,7 +4001,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_entity(G, H)",
+      "pattern": "odrl_entity(K, L)",
       "facts": [
         "odrl_entity(:evaluation, :CivicOffice)",
         "odrl_entity(:evaluation, :HandicapCardService)"
@@ -3345,7 +4009,20 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_root_constraint(G, H)",
+      "pattern": "odrl_alternatives(K, L, M, N, O)",
+      "facts": []
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_choices(K, L, M)",
+      "facts": [
+        "odrl_choices(:evaluation, :issueAlice, [])",
+        "odrl_choices(:evaluation, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_root_constraint(K, L)",
       "facts": [
         "odrl_root_constraint(:evaluation, :approved)",
         "odrl_root_constraint(:evaluation, :resident)",
@@ -3354,7 +4031,15 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_candidate(G, H, I, J, K)",
+      "pattern": "odrl_outcome(K, L, M)",
+      "facts": [
+        "odrl_outcome(:evaluation, :issueAlice, eval:Allowed)",
+        "odrl_outcome(:evaluation, :issueBob, eval:Prohibited)"
+      ]
+    },
+    {
+      "@type": "Listing",
+      "pattern": "odrl_candidate(K, L, M, N, O)",
       "facts": [
         "odrl_candidate(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
@@ -3364,7 +4049,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_retained(G, H, I, J, K)",
+      "pattern": "odrl_retained(K, L, M, N, O)",
       "facts": [
         "odrl_retained(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_retained(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
@@ -3373,7 +4058,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_condition(G, H, I, J, K, L)",
+      "pattern": "odrl_condition(K, L, M, N, O, P)",
       "facts": [
         "odrl_condition(:evaluation, :issueAlice, :mayIssue, :approved, 'met', eval:Satisfied)",
         "odrl_condition(:evaluation, :issueAlice, :mayIssue, :resident, 'met', eval:Satisfied)",
@@ -3385,7 +4070,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_observation(G, H, I, J, K)",
+      "pattern": "odrl_observation(K, L, M, N, O)",
       "facts": [
         "odrl_observation(:evaluation, :issueAlice, :mayIssue, :approved, [literal('true', datatype(xsd:boolean))])",
         "odrl_observation(:evaluation, :issueAlice, :mayIssue, :resident, [literal('true', datatype(xsd:boolean))])",
@@ -3397,7 +4082,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_atomic(G, H, I, J)",
+      "pattern": "odrl_atomic(K, L, M, N)",
       "facts": [
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :approved)",
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :resident)",
@@ -3409,7 +4094,7 @@
     },
     {
       "@type": "Listing",
-      "pattern": "odrl_required_duty(G, H, I, J)",
+      "pattern": "odrl_required_duty(K, L, M, N)",
       "facts": []
     },
     {
@@ -3433,23 +4118,23 @@
         "rdf(:issueBob, eval:subject, :Bob)",
         "rdf(:issueBob, eval:state, :bobState)",
         "rdf(:evaluation, eval:validationStatus, eval:Valid)",
-        "rdf(:issueAlice, eval:unmetConstraint, :held)",
         "rdf(:issueAlice, eval:permission, :mayIssue)",
         "rdf(:issueBob, eval:permission, :mayIssue)",
         "rdf(:issueBob, eval:prohibition, :mustWait)",
-        "rdf(:evaluation, eval:conflict, skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
-        "rdf(skolem(282, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
-        "rdf(:evaluation, eval:conflictCount, 1)",
+        "rdf(:issueAlice, eval:unmetConstraint, :held)",
+        "rdf(:evaluation, eval:conflict, skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]))",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), rdf:type, eval:Conflict)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:request, :issueBob)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionPolicy, :eligibility)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:permissionRule, :mayIssue)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionPolicy, :administrativeHold)",
+        "rdf(skolem(314, 'Conflict', [:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait]), eval:prohibitionRule, :mustWait)",
         "rdf(:evaluation, eval:request, :issueAlice)",
         "rdf(:issueAlice, eval:decision, eval:Allowed)",
         "rdf(:evaluation, eval:request, :issueBob)",
         "rdf(:issueBob, eval:decision, eval:Prohibited)",
-        "rdf(:evaluation, eval:canHappen, :issueAlice)"
+        "rdf(:evaluation, eval:canHappen, :issueAlice)",
+        "rdf(:evaluation, eval:conflictCount, 1)"
       ]
     },
     {
@@ -3518,87 +4203,382 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(T, U, V, W, 'permission')",
+      "goal": "odrl_shared(T, U, applies(V, W, 'permission'))",
       "answers": [
-        "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
+        "odrl_shared(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+        "odrl_shared(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(X, Y, Z, _26)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, applies(B1, C1, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueAlice, D1, E1, 'permission')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_lacks(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :issueAlice, F1, _32)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueAlice, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, applies(B1, C1, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueBob, H1, I1, 'permission')",
+      "answers": [
         "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(X, Y, Z, A1, 'prohibition')",
+      "goal": "odrl_lacks(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :issueBob, J1, _36)",
+      "answers": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, applies(:eligibility, :mayIssue, 'permission'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(L1, M1, applies(N1, O1, 'prohibition'))",
+      "answers": [
+        "odrl_shared(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, applies(P1, Q1, 'prohibition'))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueAlice, R1, S1, 'prohibition')",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, applies(P1, Q1, 'prohibition'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueBob, T1, U1, 'prohibition')",
       "answers": [
         "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_void_policy(B1, C1)",
+      "goal": "odrl_lacks(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(D1, E1, F1, G1, F1, H1)",
+      "goal": "odrl_finding(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, applies(:administrativeHold, :mustWait, 'prohibition'))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_void_policy(V1, W1)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(I1, J1, K1, L1, 'unmet', M1, N1)",
+      "goal": "odrl_conflict(X1, Y1, Z1, A2, Z1, B2)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(C2, D2, condition(E2, F2, 'unmet', G2, H2))",
+      "answers": [
+        "odrl_shared(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, condition(I2, J2, 'unmet', K2, L2))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, M2, N2, 'unmet', O2, P2)",
       "answers": [
         "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(O1, P1, Q1, R1, 'unknown', S1, T1)",
+      "goal": "odrl_lacks(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(U1, V1, W1, X1)",
+      "goal": "odrl_finding(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueAlice, condition(:mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)",
+      "answers": [
+        "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, condition(I2, J2, 'unmet', K2, L2))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(Y1, Z1, A2, B2, C2)",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, Q2, R2, 'unmet', S2, T2)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_problem(D2, E2, F2, G2)",
+      "goal": "odrl_shared(U2, V2, condition(W2, X2, 'unknown', Y2, Z2))",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(H2, I2, J2, K2, L2, M2)",
+      "goal": "odrl_finding(:evaluation, :issueAlice, condition(A3, B3, 'unknown', C3, D3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, E3, F3, 'unknown', G3, H3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, condition(A3, B3, 'unknown', C3, D3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, I3, J3, 'unknown', K3, L3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(M3, N3, unmet_duty(O3, P3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, unmet_duty(Q3, R3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unmet_duty(:evaluation, :issueAlice, S3, T3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, unmet_duty(Q3, R3))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unmet_duty(:evaluation, :issueBob, U3, V3)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(W3, X3, unknown_duty(Y3, Z3, A4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, unknown_duty(B4, C4, D4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unknown_duty(:evaluation, :issueAlice, E4, F4, G4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, unknown_duty(B4, C4, D4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_unknown_duty(:evaluation, :issueBob, H4, I4, J4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_problem(K4, L4, M4, N4)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_shared(O4, P4, conflict(Q4, R4, S4, T4))",
+      "answers": [
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueAlice, conflict(U4, V4, W4, X4))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :issueAlice, Y4, Z4, A5, B5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, conflict(U4, V4, W4, X4))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :issueBob, C5, D5, E5, F5)",
       "answers": [
         "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, N2, O2, P2, Q2, R2)",
+      "goal": "odrl_lacks(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_finding(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))",
+      "answers": [
+        "odrl_finding(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)",
       "answers": [
         "odrl_conflict(:evaluation, :issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)], S2)",
+      "goal": "odrl_shared(:evaluation, G5, conflict(H5, I5, J5, K5))",
+      "answers": [
+        "odrl_shared(:evaluation, :issueBob, conflict(:eligibility, :mayIssue, :administrativeHold, :mustWait))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, L5, M5, _143)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_count([conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)], O5)",
       "answers": [
         "odrl_count([conflict(:issueBob, :eligibility, :mayIssue, :administrativeHold, :mustWait)], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([], T2)",
+      "goal": "odrl_count([], P5)",
       "answers": [
         "odrl_count([], 0)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(U2, V2, W2)",
+      "goal": "odrl_open(Q5, R5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case_node(S5, T5, U5)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_node(V5, W5, X5)",
       "answers": [
         "odrl_node(:evaluation, :evaluation, 'evaluation')",
         "odrl_node(:evaluation, :eligibility, 'policy')",
@@ -3617,210 +4597,210 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:Evaluation], X2)",
+      "goal": "odrl_count([eval:Evaluation], Y5)",
       "answers": [
         "odrl_count([eval:Evaluation], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:administrativeHold, :eligibility], X2)",
+      "goal": "odrl_count([:administrativeHold, :eligibility], Y5)",
       "answers": [
         "odrl_count([:administrativeHold, :eligibility], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:eligibility], Y2)",
+      "goal": "odrl_count([:eligibility], Z5)",
       "answers": [
         "odrl_count([:eligibility], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:issueAlice, :issueBob], X2)",
+      "goal": "odrl_count([:issueAlice, :issueBob], Y5)",
       "answers": [
         "odrl_count([:issueAlice, :issueBob], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:issueBob], Z2)",
+      "goal": "odrl_count([:issueBob], A6)",
       "answers": [
         "odrl_count([:issueBob], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:prohibit], X2)",
+      "goal": "odrl_count([odrl:prohibit], Y5)",
       "answers": [
         "odrl_count([odrl:prohibit], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Set], X2)",
+      "goal": "odrl_count([odrl:Set], Y5)",
       "answers": [
         "odrl_count([odrl:Set], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:SnapshotProfile], X2)",
+      "goal": "odrl_count([eval:SnapshotProfile], Y5)",
       "answers": [
         "odrl_count([eval:SnapshotProfile], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:mayIssue], X2)",
+      "goal": "odrl_count([:mayIssue], Y5)",
       "answers": [
         "odrl_count([:mayIssue], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:mustWait], X2)",
+      "goal": "odrl_count([:mustWait], Y5)",
       "answers": [
         "odrl_count([:mustWait], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:Request], X2)",
+      "goal": "odrl_count([eval:Request], Y5)",
       "answers": [
         "odrl_count([eval:Request], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:CivicOffice], X2)",
+      "goal": "odrl_count([:CivicOffice], Y5)",
       "answers": [
         "odrl_count([:CivicOffice], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:issueHandicapCard], X2)",
+      "goal": "odrl_count([:issueHandicapCard], Y5)",
       "answers": [
         "odrl_count([:issueHandicapCard], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:HandicapCardService], X2)",
+      "goal": "odrl_count([:HandicapCardService], Y5)",
       "answers": [
         "odrl_count([:HandicapCardService], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:Alice], X2)",
+      "goal": "odrl_count([:Alice], Y5)",
       "answers": [
         "odrl_count([:Alice], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:aliceState], X2)",
+      "goal": "odrl_count([:aliceState], Y5)",
       "answers": [
         "odrl_count([:aliceState], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:Bob], X2)",
+      "goal": "odrl_count([:Bob], Y5)",
       "answers": [
         "odrl_count([:Bob], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:bobState], X2)",
+      "goal": "odrl_count([:bobState], Y5)",
       "answers": [
         "odrl_count([:bobState], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Permission], X2)",
+      "goal": "odrl_count([odrl:Permission], Y5)",
       "answers": [
         "odrl_count([odrl:Permission], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:approved, :resident], X2)",
+      "goal": "odrl_count([:approved, :resident], Y5)",
       "answers": [
         "odrl_count([:approved, :resident], 2)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:resident], A3)",
+      "goal": "odrl_count([:resident], B6)",
       "answers": [
         "odrl_count([:resident], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Prohibition], X2)",
+      "goal": "odrl_count([odrl:Prohibition], Y5)",
       "answers": [
         "odrl_count([odrl:Prohibition], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:held], X2)",
+      "goal": "odrl_count([:held], Y5)",
       "answers": [
         "odrl_count([:held], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:Constraint], X2)",
+      "goal": "odrl_count([odrl:Constraint], Y5)",
       "answers": [
         "odrl_count([odrl:Constraint], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:assessmentApproved], X2)",
+      "goal": "odrl_count([:assessmentApproved], Y5)",
       "answers": [
         "odrl_count([:assessmentApproved], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([odrl:eq], X2)",
+      "goal": "odrl_count([odrl:eq], Y5)",
       "answers": [
         "odrl_count([odrl:eq], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([literal('true', datatype(xsd:boolean))], X2)",
+      "goal": "odrl_count([literal('true', datatype(xsd:boolean))], Y5)",
       "answers": [
         "odrl_count([literal('true', datatype(xsd:boolean))], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:residenceVerified], X2)",
+      "goal": "odrl_count([:residenceVerified], Y5)",
       "answers": [
         "odrl_count([:residenceVerified], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:administrativeHold], X2)",
+      "goal": "odrl_count([:administrativeHold], Y5)",
       "answers": [
         "odrl_count([:administrativeHold], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([eval:State], X2)",
+      "goal": "odrl_count([eval:State], Y5)",
       "answers": [
         "odrl_count([eval:State], 1)"
       ]
@@ -4107,7 +5087,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), _79, _80)",
+      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), _158, _159)",
       "answers": [
         "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', 'true')"
       ]
@@ -4368,7 +5348,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(D3, E3, 'policy')",
+      "goal": "odrl_node(E6, F6, 'policy')",
       "answers": [
         "odrl_node(:evaluation, :eligibility, 'policy')",
         "odrl_node(:evaluation, :administrativeHold, 'policy')"
@@ -4390,31 +5370,31 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(F3, G3, 'logical')",
+      "goal": "odrl_node(G6, H6, 'logical')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_count([:evaluation], H3)",
+      "goal": "odrl_count([:evaluation], I6)",
       "answers": [
         "odrl_count([:evaluation], 1)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(I3, J3, K3, 'permission')",
+      "goal": "odrl_rule(J6, K6, L6, 'permission')",
       "answers": [
         "odrl_rule(:evaluation, :eligibility, :mayIssue, 'permission')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(:evaluation, L3, :mayIssue, 'prohibition')",
+      "goal": "odrl_rule(:evaluation, M6, :mayIssue, 'prohibition')",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_entity(M3, N3)",
+      "goal": "odrl_entity(N6, O6)",
       "answers": [
         "odrl_entity(:evaluation, :CivicOffice)",
         "odrl_entity(:evaluation, :HandicapCardService)"
@@ -4422,7 +5402,27 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_node(O3, P3, 'constraint')",
+      "goal": "odrl_alternatives(P6, Q6, R6, S6, T6)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_choices(U6, V6, W6)",
+      "answers": [
+        "odrl_choices(:evaluation, :issueAlice, [])",
+        "odrl_choices(:evaluation, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_cases([], X6)",
+      "answers": [
+        "odrl_cases([], 1)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_node(Y6, Z6, 'constraint')",
       "answers": [
         "odrl_node(:evaluation, :approved, 'constraint')",
         "odrl_node(:evaluation, :resident, 'constraint')",
@@ -4431,7 +5431,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), Q3, R3)",
+      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), A7, B7)",
       "answers": [
         "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', 'true')"
       ]
@@ -4445,7 +5445,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule(S3, T3, U3, V3)",
+      "goal": "odrl_rule(C7, D7, E7, F7)",
       "answers": [
         "odrl_rule(:evaluation, :eligibility, :mayIssue, 'permission')",
         "odrl_rule(:evaluation, :administrativeHold, :mustWait, 'prohibition')"
@@ -4453,11 +5453,75 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_root_constraint(W3, X3)",
+      "goal": "odrl_root_constraint(G7, H7)",
       "answers": [
         "odrl_root_constraint(:evaluation, :approved)",
         "odrl_root_constraint(:evaluation, :resident)",
         "odrl_root_constraint(:evaluation, :held)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_alternatives(:evaluation, :issueAlice, I7, J7, K7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_alternatives(:evaluation, :issueBob, I7, J7, K7)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(L7, M7, N7)",
+      "answers": [
+        "odrl_result(:evaluation, :issueAlice, eval:Allowed)",
+        "odrl_result(:evaluation, :issueBob, eval:Prohibited)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_outcome(:evaluation, :issueAlice, O7)",
+      "answers": [
+        "odrl_outcome(:evaluation, :issueAlice, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_outcome(:evaluation, :issueBob, O7)",
+      "answers": [
+        "odrl_outcome(:evaluation, :issueBob, eval:Prohibited)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_open(:evaluation, :issueAlice)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_open(:evaluation, :issueBob)",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :issueAlice, _197, _198)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, :issueBob, _197, _198)",
+      "answers": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(R7, _200, T7, _202)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])",
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
       ]
     },
     {
@@ -4467,12 +5531,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_void_policy(:evaluation, _102)",
+      "goal": "odrl_void_policy(:evaluation, _203)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, Z3, A4, B4, A4, C4)",
+      "goal": "odrl_conflict(:evaluation, W7, X7, Y7, X7, Z7)",
       "answers": []
     },
     {
@@ -4482,7 +5546,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(:evaluation, :issueAlice, D4, E4, F4)",
+      "goal": "odrl_candidate(:evaluation, :issueAlice, A8, B8, C8)",
       "answers": [
         "odrl_candidate(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')"
@@ -4495,12 +5559,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, _110, 'unmet', _111, _112)",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, _211, 'unmet', _212, _213)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :issueAlice, :mayIssue, _113)",
+      "goal": "odrl_unmet_duty(:evaluation, :issueAlice, :mayIssue, _214)",
       "answers": []
     },
     {
@@ -4510,12 +5574,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, _114, 'unknown', _115, _116)",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mayIssue, _215, 'unknown', _216, _217)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(:evaluation, :issueAlice, :mayIssue, _117, _118)",
+      "goal": "odrl_unknown_duty(:evaluation, :issueAlice, :mayIssue, _218, _219)",
       "answers": []
     },
     {
@@ -4527,14 +5591,14 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, _119, 'unmet', _120, _121)",
+      "goal": "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, _220, 'unmet', _221, _222)",
       "answers": [
         "odrl_rule_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied, :administrativeHold)"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :issueAlice, :mustWait, _122)",
+      "goal": "odrl_unmet_duty(:evaluation, :issueAlice, :mustWait, _223)",
       "answers": []
     },
     {
@@ -4544,7 +5608,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(:evaluation, :issueBob, T4, U4, V4)",
+      "goal": "odrl_candidate(:evaluation, :issueBob, Q8, R8, S8)",
       "answers": [
         "odrl_candidate(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
@@ -4557,12 +5621,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, _126, 'unmet', _127, _128)",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, _227, 'unmet', _228, _229)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :issueBob, :mayIssue, _129)",
+      "goal": "odrl_unmet_duty(:evaluation, :issueBob, :mayIssue, _230)",
       "answers": []
     },
     {
@@ -4572,12 +5636,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, _130, 'unknown', _131, _132)",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mayIssue, _231, 'unknown', _232, _233)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(:evaluation, :issueBob, :mayIssue, _133, _134)",
+      "goal": "odrl_unknown_duty(:evaluation, :issueBob, :mayIssue, _234, _235)",
       "answers": []
     },
     {
@@ -4587,12 +5651,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mustWait, _135, 'unmet', _136, _137)",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mustWait, _236, 'unmet', _237, _238)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unmet_duty(:evaluation, :issueBob, :mustWait, _138)",
+      "goal": "odrl_unmet_duty(:evaluation, :issueBob, :mustWait, _239)",
       "answers": []
     },
     {
@@ -4602,12 +5666,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mustWait, _139, 'unknown', _140, _141)",
+      "goal": "odrl_rule_condition(:evaluation, :issueBob, :mustWait, _240, 'unknown', _241, _242)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_unknown_duty(:evaluation, :issueBob, :mustWait, _142, _143)",
+      "goal": "odrl_unknown_duty(:evaluation, :issueBob, :mustWait, _243, _244)",
       "answers": []
     },
     {
@@ -4619,7 +5683,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :issueAlice, _144, _145, 'permission')",
+      "goal": "odrl_retained(:evaluation, :issueAlice, _245, _246, 'permission')",
       "answers": [
         "odrl_retained(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')"
       ]
@@ -4631,7 +5695,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :issueAlice, _146, _147, 'prohibition')",
+      "goal": "odrl_retained(:evaluation, :issueAlice, _247, _248, 'prohibition')",
       "answers": []
     },
     {
@@ -4643,7 +5707,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :issueBob, _148, _149, 'permission')",
+      "goal": "odrl_retained(:evaluation, :issueBob, _249, _250, 'permission')",
       "answers": [
         "odrl_retained(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
       ]
@@ -4657,39 +5721,40 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_retained(:evaluation, :issueBob, _150, _151, 'prohibition')",
+      "goal": "odrl_retained(:evaluation, :issueBob, _251, _252, 'prohibition')",
       "answers": [
         "odrl_retained(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :issueAlice, W5, X5, 'prohibition')",
-      "answers": []
-    },
-    {
-      "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :issueBob, W5, X5, 'prohibition')",
+      "goal": "odrl_choices(T9, U9, [])",
       "answers": [
-        "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
+        "odrl_choices(:evaluation, :issueAlice, [])",
+        "odrl_choices(:evaluation, :issueBob, [])"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(Y5, Z5, A6, B6, C6)",
+      "goal": "odrl_choices(V9, W9, [X9, ...Y9])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(Z9, A10, B10, C10, 'permission')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
+        "odrl_applies(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_candidate(D10, E10, F10, G10, H10)",
       "answers": [
         "odrl_candidate(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueAlice, :administrativeHold, :mustWait, 'prohibition')",
         "odrl_candidate(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
-      ]
-    },
-    {
-      "@type": "CallTable",
-      "goal": "odrl_node(:evaluation, D6, 'request')",
-      "answers": [
-        "odrl_node(:evaluation, :issueAlice, 'request')",
-        "odrl_node(:evaluation, :issueBob, 'request')"
       ]
     },
     {
@@ -4709,7 +5774,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(E6, F6, :mayIssue, :approved, G6, H6)",
+      "goal": "odrl_condition(I10, J10, :mayIssue, :approved, K10, L10)",
       "answers": [
         "odrl_condition(:evaluation, :issueAlice, :mayIssue, :approved, 'met', eval:Satisfied)",
         "odrl_condition(:evaluation, :issueBob, :mayIssue, :approved, 'met', eval:Satisfied)"
@@ -4717,7 +5782,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(E6, F6, :mayIssue, :resident, G6, H6)",
+      "goal": "odrl_condition(I10, J10, :mayIssue, :resident, K10, L10)",
       "answers": [
         "odrl_condition(:evaluation, :issueAlice, :mayIssue, :resident, 'met', eval:Satisfied)",
         "odrl_condition(:evaluation, :issueBob, :mayIssue, :resident, 'met', eval:Satisfied)"
@@ -4725,7 +5790,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_condition(E6, F6, :mustWait, :held, G6, H6)",
+      "goal": "odrl_condition(I10, J10, :mustWait, :held, K10, L10)",
       "answers": [
         "odrl_condition(:evaluation, :issueBob, :mustWait, :held, 'met', eval:Satisfied)",
         "odrl_condition(:evaluation, :issueAlice, :mustWait, :held, 'unmet', eval:Unsatisfied)"
@@ -4733,17 +5798,17 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(I6, J6, K6, L6, [])",
+      "goal": "odrl_observation(M10, N10, O10, P10, [])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(M6, N6, O6, P6, [Q6, R6, ...S6])",
+      "goal": "odrl_observation(Q10, R10, S10, T10, [U10, V10, ...W10])",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_observation(T6, U6, V6, W6, [X6])",
+      "goal": "odrl_observation(X10, Y10, Z10, A11, [B11])",
       "answers": [
         "odrl_observation(:evaluation, :issueAlice, :mayIssue, :approved, [literal('true', datatype(xsd:boolean))])",
         "odrl_observation(:evaluation, :issueAlice, :mayIssue, :resident, [literal('true', datatype(xsd:boolean))])",
@@ -4755,21 +5820,21 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(literal('false', datatype(xsd:boolean)), _180, _181)",
+      "goal": "odrl_scalar(literal('false', datatype(xsd:boolean)), _288, _289)",
       "answers": [
         "odrl_scalar(literal('false', datatype(xsd:boolean)), 'boolean', 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(literal('false', datatype(xsd:boolean)), A7, B7)",
+      "goal": "odrl_scalar(literal('false', datatype(xsd:boolean)), E11, F11)",
       "answers": [
         "odrl_scalar(literal('false', datatype(xsd:boolean)), 'boolean', 'false')"
       ]
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', C7)",
+      "goal": "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', G11)",
       "answers": [
         "odrl_scalar(literal('true', datatype(xsd:boolean)), 'boolean', 'true')"
       ]
@@ -4788,7 +5853,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_atomic(D7, E7, F7, G7)",
+      "goal": "odrl_atomic(H11, I11, J11, K11)",
       "answers": [
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :approved)",
         "odrl_atomic(:evaluation, :issueAlice, :mayIssue, :resident)",
@@ -4797,6 +5862,97 @@
         "odrl_atomic(:evaluation, :issueAlice, :mustWait, :held)",
         "odrl_atomic(:evaluation, :issueBob, :mustWait, :held)"
       ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, L11, :issueAlice, M11)",
+      "answers": [
+        "odrl_case(:evaluation, :issueAlice, :issueAlice, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:aliceState, :assessmentApproved, [], N11)",
+      "answers": [
+        "odrl_observed(:aliceState, :assessmentApproved, [], literal('true', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:assessmentApproved, literal('true', datatype(xsd:boolean)), _300), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:assessmentApproved, P11, Q11), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:aliceState, :residenceVerified, [], N11)",
+      "answers": [
+        "odrl_observed(:aliceState, :residenceVerified, [], literal('true', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:residenceVerified, literal('true', datatype(xsd:boolean)), _303), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:residenceVerified, S11, T11), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_case(:evaluation, L11, :issueBob, M11)",
+      "answers": [
+        "odrl_case(:evaluation, :issueBob, :issueBob, [])"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:bobState, :assessmentApproved, [], N11)",
+      "answers": [
+        "odrl_observed(:bobState, :assessmentApproved, [], literal('true', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:bobState, :residenceVerified, [], N11)",
+      "answers": [
+        "odrl_observed(:bobState, :residenceVerified, [], literal('true', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:aliceState, :administrativeHold, [], N11)",
+      "answers": [
+        "odrl_observed(:aliceState, :administrativeHold, [], literal('false', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:administrativeHold, literal('false', datatype(xsd:boolean)), _306), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:administrativeHold, V11, W11), [])",
+      "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_observed(:bobState, :administrativeHold, [], N11)",
+      "answers": [
+        "odrl_observed(:bobState, :administrativeHold, [], literal('true', datatype(xsd:boolean)))"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_member(chosen(:administrativeHold, literal('true', datatype(xsd:boolean)), _309), [])",
+      "answers": []
     },
     {
       "@type": "CallTable",
@@ -4821,12 +5977,12 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_required_duty(H7, I7, J7, K7)",
+      "goal": "odrl_required_duty(Y11, Z11, A12, B12)",
       "answers": []
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_candidate(L7, M7, N7, O7, 'permission')",
+      "goal": "odrl_candidate(C12, D12, E12, F12, 'permission')",
       "answers": [
         "odrl_candidate(:evaluation, :issueAlice, :eligibility, :mayIssue, 'permission')",
         "odrl_candidate(:evaluation, :issueBob, :eligibility, :mayIssue, 'permission')"
@@ -4839,7 +5995,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, P7, :eligibility, Q7, :eligibility, R7)",
+      "goal": "odrl_conflict(:evaluation, G12, :eligibility, H12, :eligibility, I12)",
       "answers": []
     },
     {
@@ -4854,7 +6010,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :issueAlice, :eligibility, _200, 'prohibition')",
+      "goal": "odrl_applies(:evaluation, :issueAlice, :eligibility, _321, 'prohibition')",
       "answers": []
     },
     {
@@ -4864,8 +6020,15 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :issueBob, :eligibility, _201, 'prohibition')",
+      "goal": "odrl_applies(:evaluation, :issueBob, :eligibility, _322, 'prohibition')",
       "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_applies(L12, M12, N12, O12, 'prohibition')",
+      "answers": [
+        "odrl_applies(:evaluation, :issueBob, :administrativeHold, :mustWait, 'prohibition')"
+      ]
     },
     {
       "@type": "CallTable",
@@ -4874,7 +6037,7 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_conflict(:evaluation, U7, :administrativeHold, V7, :administrativeHold, W7)",
+      "goal": "odrl_conflict(:evaluation, P12, :administrativeHold, Q12, :administrativeHold, R12)",
       "answers": []
     },
     {
@@ -4889,8 +6052,22 @@
     },
     {
       "@type": "CallTable",
-      "goal": "odrl_applies(:evaluation, :issueBob, :administrativeHold, _205, 'permission')",
+      "goal": "odrl_applies(:evaluation, :issueBob, :administrativeHold, _330, 'permission')",
       "answers": []
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(:evaluation, :issueAlice, T12)",
+      "answers": [
+        "odrl_result(:evaluation, :issueAlice, eval:Allowed)"
+      ]
+    },
+    {
+      "@type": "CallTable",
+      "goal": "odrl_result(:evaluation, :issueBob, T12)",
+      "answers": [
+        "odrl_result(:evaluation, :issueBob, eval:Prohibited)"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { checkProof, loadText, run } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { ODRL_EVAL } from '../src/odrl.js';
+import { write } from '../src/writer.js';
 import { parseRdf } from '../src/rdf.js';
 import { isomorphic } from './helpers.js';
 import { assert, cli } from './helpers.js';
@@ -11,7 +12,8 @@ const EX = 'https://example.org/handicap-card#';
 const loaded = (text = INPUT) => loadInputs([[text, 'handicap-card.ttl']], null, { odrl: true });
 const evaluated = (text = INPUT) => run(loaded(text).program, { proof: true });
 const field = (result, predicate) => result.conclusions.filter((t) => t.args[1]?.args[0] === ODRL_EVAL + predicate);
-const decisions = (result) => Object.fromEntries(field(result, 'decision')
+// The decisions on requests, without those of their open cases.
+const decisions = (result) => Object.fromEntries(field(result, 'decision').filter((t) => t.args[0].name === 'iri')
   .map((t) => [t.args[0].args[0].slice(EX.length), t.args[2].args[0].slice(ODRL_EVAL.length)]));
 const codes = (result, predicate = 'code') => field(result, predicate).map((t) => t.args[2].args[0].slice(ODRL_EVAL.length));
 const BASELINE = { issueAlice: 'Allowed', issueBob: 'Prohibited' };
@@ -245,6 +247,82 @@ export const tests = {
     assert.deepEqual(decisions(combined(category, { skos: true })), BASELINE);
     assert.match(cli(['--odrl', '--owl2rl', 'examples/handicap-card.ttl', 'examples/research-snapshot-odrl.ttl']).stderr, /takes one Turtle snapshot/);
     assert.match(cli(['--odrl', '--owl2rl', '--shacl-out', 'examples/shape-planning-owl2rl-shacl-out.ttl', 'examples/handicap-card.ttl']).stderr, /cannot be combined with --shacl-in or --shacl-out/);
+  },
+
+  'an open value decides as the snapshots with each of its values do'() {
+    const head = INPUT.slice(0, INPUT.indexOf('\n\n', INPUT.lastIndexOf('@prefix'))) + '\n@prefix dpv: <https://w3id.org/dpv#> .\n';
+    // Constraint a or b, or both in a group, on a permission with a duty and
+    // on a prohibition, for every conflict strategy.
+    const snapshot = ({ strategy, local, permission, prohibition, duty }, x, y) => `${head}
+:e a eval:Evaluation ; eval:policy :p ; eval:request :q ; eval:conflictStrategy odrl:${strategy} .
+:p a odrl:Set ; odrl:profile eval:SnapshotProfile ; odrl:conflict odrl:${local} ; odrl:permission :yes ; odrl:prohibition :no .
+:yes odrl:assignee :a ; odrl:action odrl:use ; odrl:target :t ; odrl:constraint ${permission} ; odrl:duty :pay .
+:no odrl:assignee :a ; odrl:action odrl:use ; odrl:target :t ; odrl:constraint ${prohibition} .
+:pay a odrl:Duty ; odrl:action odrl:compensate .
+:x odrl:leftOperand :level ; odrl:operator odrl:gteq ; odrl:rightOperand 2 .
+:y odrl:leftOperand :member ; odrl:operator odrl:eq ; odrl:rightOperand true .
+:both a odrl:LogicalConstraint ; odrl:and (:x :y) .
+:either a odrl:LogicalConstraint ; odrl:or (:x :y) .
+:one a odrl:LogicalConstraint ; odrl:xone (:x :y) .
+:q a eval:Request ; odrl:assignee :a ; odrl:action odrl:use ; odrl:target :t ; eval:subject :a ; eval:state :s${duty} .
+:s a eval:State ; eval:subject :a ; :level ${x} ; :member ${y} ; :unread [ eval:oneOf (1 2) ] .
+`;
+    const only = (result) => decisions(result).q;
+    const constraints = [':x', ':y', ':both', ':either', ':one'];
+    let open = 0, settled = 0;
+    for (const [i, permission] of constraints.entries()) for (const [j, prohibition] of constraints.entries()) {
+      const shape = { permission, prohibition, strategy: ['prohibit', 'perm', 'invalid'][(i + j) % 3], local: ['perm', 'prohibit'][i % 2],
+        duty: ['', ' ; eval:fulfilledDuty :pay', ' ; eval:unfulfilledDuty :pay'][(i + 2 * j) % 3] };
+      // Levels 2 and 3 both reach the bound, so that cases can agree.
+      const levels = (i + j) % 2 ? [2, 3] : [1, 2];
+      const members = j % 2 ? [true] : [true, false];
+      const cases = levels.flatMap((x) => members.map((y) => only(run(loaded(snapshot(shape, x, y)).program))));
+      const result = evaluated(snapshot(shape, `[ eval:oneOf (${levels.join(' ')}) ]`, `[ eval:oneOf (${members.join(' ')}) ]`));
+      const same = new Set(cases).size === 1;
+      assert.equal(only(result), same ? cases[0] : 'Undetermined', JSON.stringify([shape, cases]));
+      const reported = field(result, 'openCase').map((t) => t.args[2]);
+      const shown = reported.map((node) => field(result, 'decision').find((t) => write(t.args[0]) === write(node)).args[2].args[0].split('#')[1]);
+      // A value that no constraint reads makes no further cases.
+      assert.deepEqual([...new Set(shown)].sort(), same ? [] : [...new Set(cases)].sort());
+      if (same) settled++;
+      else open++;
+    }
+    assert.ok(open >= 5 && settled >= 5, `${open} open, ${settled} settled`);
+  },
+
+  'open values are read strictly, bounded, and decided with checked proofs'() {
+    const source = readFileSync(new URL('../examples/unclear-purpose-odrl.ttl', import.meta.url), 'utf8');
+    const program = loaded(source).program, result = run(program, { proof: true });
+    const byRequest = (r) => Object.fromEntries(['thesis', 'sponsored', 'mailing', 'survey'].map((name) =>
+      [name, field(r, 'decision').find((t) => write(t.args[0]).endsWith(`#${name}')`)).args[2].args[0].split('#')[1]]));
+    assert.deepEqual(byRequest(result), { thesis: 'Allowed', sponsored: 'Allowed', mailing: 'Prohibited', survey: 'Undetermined' });
+    assert.equal(field(result, 'openCase').length, 2);
+    assert.ok(result.proofReport.valid);
+    for (const [from, to] of [['Undetermined', 'Allowed'], ['Prohibited', 'Allowed']]) {
+      assert.ok(!checkProof(program, result.proof.replaceAll(ODRL_EVAL + from, ODRL_EVAL + to)).valid);
+    }
+    const survey = '( dpv:CommercialResearch dpv:DirectMarketing )';
+    for (const bad of ['()', '( dpv:Marketing dpv:Marketing )', '( 1.5 dpv:Marketing )', '( dpv:Marketing ) ; :note 1', '( dpv:Marketing ), ( dpv:Advertising )', ':notAList']) {
+      const invalid = evaluated(source.replace(survey, bad));
+      assert.ok(codes(invalid).includes('InvalidAlternatives'), bad);
+      assert.equal(byRequest(invalid).thesis, 'Undetermined');
+      assert.equal(field(invalid, 'canHappen').length, 0);
+    }
+    // At most 64 cases: longer or circular lists are invalid, and so are more
+    // combinations of values.
+    const values = (n) => `( ${Array.from({ length: n }, (_, i) => `:c${i}`).join(' ')} )`;
+    const longest = evaluated(source.replace(survey, values(64)));
+    assert.deepEqual([codes(longest), byRequest(longest).survey], [[], 'NotApplicable']);
+    assert.ok(codes(evaluated(source.replace(survey, values(65)))).includes('InvalidAlternatives'));
+    assert.ok(codes(evaluated(source.replace(`[ eval:oneOf ${survey} ]`, '[ eval:oneOf _:l ]') +
+      '\n_:l <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> :c ; <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:l .\n')).includes('InvalidAlternatives'));
+    const combined = source.replace(survey, `${values(33)} ] ; :level [ eval:oneOf ( 1 2 )`)
+      .replace('odrl:constraint :forMarketing', 'odrl:constraint :forMarketing, :levelled') + '\n:levelled odrl:leftOperand :level ; odrl:operator odrl:gt ; odrl:rightOperand 1 .\n';
+    assert.ok(codes(evaluated(combined)).includes('TooManyCases'));
+    // The SKOS profile supplies a category that decides an open value.
+    const mapped = source.replace(survey, '( dpv:CommercialResearch :pilot )') + '\n:pilot skos:broadMatch dpv:AcademicResearch .\n';
+    assert.equal(byRequest(evaluated(mapped)).survey, 'Undetermined');
+    assert.equal(byRequest(run(loadInputs([[mapped, 'snapshot.ttl']], null, { odrl: true, skos: true }).program)).survey, 'Allowed');
   },
 
   'a snapshot is the union of its RDF inputs, and each streamed message joins them'() {

@@ -1521,6 +1521,15 @@
     "description": "OWL 2 RL derives consent status and SKOS maps local purposes to DPV before an ODRL snapshot decides three research requests"
   },
   {
+    "name": "unclear-purpose-odrl",
+    "files": [
+      "unclear-purpose-odrl.ttl"
+    ],
+    "output": "ttl",
+    "odrl": true,
+    "description": "An ODRL snapshot decides requests whose purpose is one of two, and reports the open cases of the one it cannot decide"
+  },
+  {
     "name": "research-portal-odrl",
     "files": [
       "research-portal-odrl.ttl"
@@ -1756,14 +1765,6 @@
     "name": "beetle-conditional-md",
     "description": "Three vehicles need inspection, even when two checks must be combined within a single case",
     "files": ["beetle-conditional-md.md"]
-  },
-  {
-    "name": "unclear-purpose-n3",
-    "files": [
-      "data/unclear-purpose-n3.ttl",
-      "unclear-purpose-n3.n3"
-    ],
-    "description": "An archive's ODRL policy decides requests whose purpose is one of two, and shows the open cases of a request it cannot decide"
   },
   {
     "name": "beetle-conditional-n3",
