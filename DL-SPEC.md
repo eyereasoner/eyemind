@@ -2,7 +2,7 @@
 
 ```text
 Title:      Typed Datalog with Stratified Negation
-Version:    eyemind 1.2.12
+Version:    eyemind 1.2.13
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
