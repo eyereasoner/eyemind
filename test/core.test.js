@@ -280,6 +280,51 @@ implies([node(X), not(edge(X, _))], isolated(X))
     }
   },
 
+  'a match that makes a rule conclude its own premise is left, and changes no result'() {
+    // The search machine, without the join, follows every match to its end.
+    const both = (source) => {
+      const saved = Solver.prototype.joinable;
+      // A proof whose facts match either zero can be refused, in both alike.
+      const outcomes = () => [{}, { proof: true }].map((options) => {
+        try {
+          return run(source, options);
+        } catch (error) {
+          assert.match(error.message, /^cannot certify this result/);
+          return { answers: error.message };
+        }
+      });
+      const joined = outcomes();
+      Solver.prototype.joinable = () => false;
+      try {
+        const machine = outcomes();
+        joined.forEach((result, i) => assert.deepEqual([result.answers, result.proof], [machine[i].answers, machine[i].proof]));
+        if (joined[1].stats) assert.equal(joined[0].stats.inferences, joined[1].stats.inferences);
+        return [joined[0].stats.inferences, machine[0].stats.inferences];
+      } finally {
+        Solver.prototype.joinable = saved;
+      }
+    };
+    const { below } = random(31);
+    // Integers, and floats of either zero: those match each other, but a
+    // conclusion about one is no fact about the other.
+    for (const values of [['1', '2', '3', '4'], ['float(0)', 'float(-0)', '1', 'float(1)']]) {
+      for (let trial = 0; trial < 25; trial++) {
+        const pick = () => values[below(values.length)];
+        const facts = Array.from({ length: 3 + below(8) }, () => `t(${pick()}, ${['same', 'p', 'q'][below(3)]}, ${pick()})`);
+        both(program(`fact(${facts.join(', ')})
+implies(t(X, _, Y), [t(X, same, X), t(Y, same, Y)])
+implies([t(X, same, Y), t(X, P, Z)], t(Y, P, Z))
+implies([t(X, same, Y), t(Z, P, X)], t(Z, P, Y))
+implies([t(X, P, Y), t(Y, P, Z), t(Z, q, X)], t(X, P, Z))
+implies([t(X, p, Y), t(Z, q, Y), t(X, p, Z)], t(X, p, Y))`));
+      }
+    }
+    const [joined, machine] = both(program(`fact(${Array.from({ length: 200 }, (_, i) => `t(${i}, p, ${i + 1})`).join(', ')})
+implies(t(X, p, _), t(X, same, X))
+implies([t(X, same, Y), t(X, P, Z)], t(Y, P, Z))`));
+    assert.ok(joined + 150 < machine, `${joined} ${machine}`);
+  },
+
   'a rule searched again only after what it reads changed, and calls no answer can fit, change no result'() {
     const { below, pick } = random(23);
     const saved = { consulted: Solver.prototype.consulted, mayAnswer: Solver.prototype.mayAnswer };

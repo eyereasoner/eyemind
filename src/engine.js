@@ -10,7 +10,7 @@ import { checkRendered, clauseDisplay, renderProof } from './proof.js';
 import { CONTROL_KEYS, Program } from './program.js';
 import {
   Env, EyemindError, Struct, Var, compareTerms, compareText, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
-  identity, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, listFromItems,
+  identical, identity, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, listFromItems,
   match, properListItems, sortCollected, unify, variables,
 } from './terms.js';
 import { Lettering, SourceNaming, write } from './writer.js';
@@ -1294,6 +1294,7 @@ export class Solver {
       const forced = waiting.find((p) => isWhenGround(goals[p], env)) ?? waiting[0];
       return { ...started(forced, true), then: { next, waiting: waiting.filter((p) => p !== forced) } };
     };
+    const repeated = repeats(goals, keys, head, at);
     let level = 0;
     let entering = true;
     try {
@@ -1370,8 +1371,11 @@ export class Solver {
           env.undo(state.mark);
         }
         if (found) {
-          level++;
-          entering = true;
+          // Such a match only concludes one of its premises: try the next.
+          const barren = repeated !== null && repeated[level] !== undefined && !this.facts.ids.hasFloatZero &&
+            repeated[level].some((pairs) => pairs.every(([a, b]) => identical(a, b, env)));
+          entering = !barren;
+          if (entering) level++;
         } else {
           level--;
           entering = false;
@@ -1640,6 +1644,33 @@ export class Solver {
     }
     return changed;
   }
+}
+
+// When a join concludes one of its own premises, as replacing a term by itself
+// does: for each level but the last, the lists of argument pairs that, once
+// equal there, make the head the same as a goal. That premise is a known fact,
+// so nothing after it can add one. Null when no level has any, or when a goal
+// is no fact lookup, since skipping it could hide an error it raises.
+function repeats(goals, keys, head, at) {
+  if (goals.length < 2 || !(head instanceof Struct) || keys.includes(null)) return null;
+  const headKey = key(head);
+  if (!keys.includes(headKey)) return null;
+  const bound = new Map();
+  for (let level = 0; level < goals.length; level++) {
+    for (const name of variables(goals[at(level)]).keys()) if (!bound.has(name)) bound.set(name, level);
+  }
+  let levels = null;
+  goals.forEach((goal, position) => {
+    if (keys[position] !== headKey) return;
+    const pairs = goal.args.map((arg, i) => [arg, head.args[i]]).filter(([a, b]) => !(a instanceof Var && b instanceof Var && a.name === b.name));
+    let level = 0;
+    for (const term of pairs.flat()) {
+      if (term instanceof Var) level = Math.max(level, bound.get(term.name) ?? Infinity);
+      else if (!isGround(term)) return;
+    }
+    if (level < goals.length - 1) ((levels ??= [])[level] ??= []).push(pairs);
+  });
+  return levels;
 }
 
 // The Skolem terms for the variables a solution leaves unbound in a rule's

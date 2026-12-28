@@ -55,10 +55,13 @@ export class Facts {
     this.groups = new Map();
     this.indexes = new Map();
     this.ids = new TermIds();
-    // A ground fact's number maps to its position within its relation.
-    // A source fact prevents a duplicate but has no derived position.
-    this.positions = new Map();
-    for (const fact of program.sourceFactsForDerived()) this.positions.set(this.ids.of(fact), -1);
+    // Each ground fact's position within its relation, by its number: 0 for
+    // a term that is no fact, 1 for a source fact, which prevents a duplicate
+    // but has no derived position, and otherwise the position plus 2.
+    this.positions = new Int32Array(1024);
+    // The identities of facts that have no number.
+    this.unnumbered = new Set();
+    for (const fact of program.sourceFactsForDerived()) this.place(this.id(fact), -1);
     this.genericKeys = new Set();
     this.genericPredicates = new Set();
   }
@@ -68,7 +71,20 @@ export class Facts {
   }
 
   has(id) {
-    return this.positions.has(id);
+    return typeof id === 'number' ? this.positions[id] > 0 : this.unnumbered.has(id);
+  }
+
+  place(id, position) {
+    if (typeof id !== 'number') {
+      this.unnumbered.add(id);
+      return;
+    }
+    if (id >= this.positions.length) {
+      const larger = new Int32Array(Math.max(this.positions.length * 2, this.ids.count));
+      larger.set(this.positions);
+      this.positions = larger;
+    }
+    this.positions[id] = position + 2;
   }
 
   id(term) {
@@ -89,7 +105,7 @@ export class Facts {
     } else {
       const id = this.id(node.goal);
       if (this.has(id)) return false;
-      this.positions.set(id, facts?.length ?? 0);
+      this.place(id, facts?.length ?? 0);
     }
     if (facts === undefined) this.groups.set(goalKey, facts = []);
     facts.push(node);
@@ -121,8 +137,8 @@ export class Facts {
     // could unify. Keep the usual filters for the rule's unbound window
     // probe (env === null), which decides when to count a search.
     if (env !== null && keys.every((value) => value !== undefined) && !this.ids.hasFloatZero) {
-      const position = this.positions.get(this.ids.find(goal, env));
-      return position >= 0 ? [position] : NO_NODES;
+      const position = this.positions[this.ids.find(goal, env)];
+      return position > 1 ? [position - 2] : NO_NODES;
     }
     let indexes = this.indexes.get(goalKey);
     if (indexes === undefined) {
