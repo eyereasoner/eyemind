@@ -2,12 +2,19 @@
 import { appendFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { collect, jobsOf, takeJobs } from './divided.js';
+import { collect, jobsOf, postponed, takeJobs } from './divided.js';
 import { assert } from './helpers.js';
 
 const all = () => true;
 
 export const tests = {
+  'the large jobs run once they may, none lost and none twice'() {
+    let left = 2;
+    assert.deepEqual([...postponed([[8], [9]], [[0], [1], [2], [3]], () => left-- <= 0)], [[0], [1], [8], [9], [2], [3]]);
+    assert.deepEqual([...postponed([[8]], [[0], [1]], () => false)], [[0], [1], [8]]);
+    assert.deepEqual([...postponed([[8]], [], () => true)], [[8]]);
+  },
+
   'the tests of one example are one job, and the slowest job comes first'() {
     const listed = [['unit', 'a: one'], ['unit', 'a: two'], ['examples', 'examples/x.jsonld output: x'], ['examples', 'examples/x.jsonld proof'],
       ['examples', 'examples/y.jsonld output: y'], ['unit', 'b: three']];

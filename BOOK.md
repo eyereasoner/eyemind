@@ -4408,8 +4408,8 @@ machine with little memory, cap the full run:
 systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
 ```
 
-The unit tests, examples and playground tests are divided over two
-processes, while the other suites run. Set `EYEMIND_TEST_PROCESSES=1` to
+The unit tests and examples are divided over two processes, and the
+playground tests run in a small third one, while the other suites run. Set `EYEMIND_TEST_PROCESSES=1` to
 use one process and less memory.
 
 | Command | What runs |

@@ -22,19 +22,19 @@
 // it to REPORT.md.
 //
 // A run of many unit tests or examples divides them over two processes.
-// This one runs the other sections and the upstream suites first, the second
-// the playground and then the examples that need much memory, and each then
+// This one runs the other sections and the upstream suites first, and each
 // takes the next test nobody has taken, the slowest of the last run first,
-// as any further process does from the start. A third saves about a tenth of
-// the time and needs 1 GB more: eyemind's speed is that of the memory, which
-// they share. EYEMIND_TEST_PROCESSES sets how many there are. The divided tests are reported last.
+// as any further process does. The playground has a small process of its own,
+// which mostly waits for Chrome; once it is done, the second process runs the
+// examples that need much memory. A third saves about a tenth of the time and
+// needs 1 GB more: eyemind's speed is that of the memory, which they share. EYEMIND_TEST_PROCESSES sets how many there are. The divided tests are reported last.
 import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SECTIONS, SECTION_INFO, selectTests } from './selection.js';
-import { collect, jobsOf, outcomeOf, problemOf, takeJobs } from './divided.js';
+import { collect, jobsOf, outcomeOf, postponed, problemOf, takeJobs } from './divided.js';
 import { VERSION } from '../src/index.js';
 import { check, execute, shellSplit } from '../ls-conformance/run.js';
 import { isScriptCase } from '../ls-conformance/script-cli.js';
@@ -197,11 +197,13 @@ function divide(tests, sections, pattern, wanted) {
       resolve();
     });
   });
-  // The first process takes the playground and the large examples; without
-  // others, this one does.
+  // The first process takes the large examples; without others, this one
+  // does, after the playground.
   const others = processCount() - 1;
   const started = Array.from({ length: others }, (_, i) => start(i === 0 ? 'first' : `worker-${i}`));
+  if (others > 0 && playground) started.push(start('playground'));
   return async () => {
+    if (others === 0 && playground) await work(directory, 'playground');
     await work(directory, others === 0 ? 'first' : 'main', tests);
     await Promise.all(started);
     const events = collect(directory, jobs, tests, problems.join(''));
@@ -224,15 +226,18 @@ function divide(tests, sections, pattern, wanted) {
   };
 }
 
-// The part of one process in a divided run: take jobs until none is left.
+// The part of one process in a divided run: the playground, or jobs until
+// none is left. The large examples wait while Chrome needs memory too.
 async function work(directory, name, tests) {
   const { playground, pattern, large, rest } = JSON.parse(readFileSync(join(directory, 'jobs.json'), 'utf8'));
-  if (name === 'first' && playground) {
+  const played = join(directory, 'playground.json');
+  if (name === 'playground') {
     const recorder = new Recorder(pattern);
     await runPlayground(recorder);
-    writeFileSync(join(directory, 'playground.json'), JSON.stringify(recorder.events));
+    writeFileSync(played, JSON.stringify(recorder.events));
+    return;
   }
-  await takeJobs(directory, name, name === 'first' ? [...large, ...rest] : rest, tests);
+  await takeJobs(directory, name, name === 'first' ? postponed(large, rest, () => !playground || existsSync(played)) : rest, tests);
 }
 
 // Every test of the test modules, as [section, label, fn]. A module exports
@@ -405,7 +410,7 @@ async function runPlayground(reporter) {
 
 async function main(argv) {
   if (argv[0] === '--work') {
-    await work(argv[1], argv[2], await moduleTests());
+    await work(argv[1], argv[2], argv[2] === 'playground' ? [] : await moduleTests());
     return 0;
   }
   let selection;

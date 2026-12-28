@@ -57,12 +57,19 @@ function checkProofOf(entry) {
   assert.equal(proofText(stateOf(entry).loaded, provedOf(entry)), read(artifactPath('proof', entry)), CHANGED('proof'));
 }
 
+// A proof document without its comments and empty lines.
+const statements = (proof) => proof.split('\n').filter((line) => line && !line.startsWith('//')).join('\n');
+
 function checkCheck(entry) {
   try {
     const { loaded, program } = stateOf(entry);
     const proved = provedOf(entry);
     const saved = savedProof(entry, loaded);
     assert.equal(checkText(loaded, proved.proofReport), read(artifactPath('check', entry)), CHANGED('check'));
+    // The saved proof reads back as the proof it was written from, so with
+    // checkProofOf() above it round-trips. A Logic Markdown proof has tests
+    // of its own (md-proofs).
+    if (proofFormat(entry) !== 'md') assert.equal(statements(saved), statements(proved.proof));
     // The saved proof, checked from scratch, gives the same report.
     const again = checkProof(program, saved);
     // A Logic Markdown proof lists the answers by question.

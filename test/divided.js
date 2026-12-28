@@ -36,6 +36,19 @@ export function jobsOf(tests, wanted, times = {}) {
   return jobs.sort((a, b) => cost(b) - cost(a));
 }
 
+// The jobs, with the large ones as soon as ready() holds, or else at the end.
+export function* postponed(large, rest, ready) {
+  let waiting = large;
+  for (const job of rest) {
+    if (waiting.length && ready()) {
+      yield* waiting;
+      waiting = [];
+    }
+    yield job;
+  }
+  yield* waiting;
+}
+
 // Take jobs until none is left, as the process of this name.
 export async function takeJobs(directory, name, jobs, tests) {
   mkdirSync(join(directory, 'taken'), { recursive: true });

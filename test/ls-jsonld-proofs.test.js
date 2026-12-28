@@ -1,7 +1,7 @@
 // Proofs and check reports as Logic Script: a LS in JSON-LD proof holds its LS proof
 // exactly, checks as that proof does, and no text inside it can change the
 // shape of a statement.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isLsJsonProof, lsJsonToProof, proofToLsJson, reportToLsJson } from '../src/index.js';
 import { documentTerms } from '../src/ls-jsonld-proofs.js';
@@ -16,8 +16,11 @@ function exampleFiles(name) {
 }
 
 export const tests = {
-  'every saved JSON-LD example proof round-trips through canonical proof terms'() {
-    const proofs = readdirSync(join(ROOT, 'examples', 'proof')).filter((name) => name.endsWith('.jsonld'));
+  // The example tests compare every saved proof, also the larger ones, with
+  // the proof it was written from.
+  'every saved JSON-LD example proof up to 40 kB round-trips through canonical proof terms'() {
+    const directory = join(ROOT, 'examples', 'proof');
+    const proofs = readdirSync(directory).filter((name) => name.endsWith('.jsonld') && statSync(join(directory, name)).size <= 40_000);
     assert.ok(proofs.length > 100);
     for (const name of proofs) {
       const document = readFileSync(join(ROOT, 'examples', 'proof', name), 'utf8');
