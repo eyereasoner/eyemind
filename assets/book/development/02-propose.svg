@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>A small robot holds out a change with a few edited lines and says: this should work. Checker says: show me the tests. Quill, at the end of the row, says: and I decide.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <g transform="translate(16 96)"><rect class="hif" x="26" y="10" width="68" height="50" rx="8"/>
+          <path class="ln" d="M60 10 V-2"/><circle class="nol" cx="60" cy="-6" r="4"/>
+          <circle class="inkf" cx="46" cy="32" r="5"/><circle class="inkf" cx="74" cy="32" r="5"/><path class="ln thin" d="M46 48 H74"/>
+          <rect class="paperf" x="34" y="66" width="52" height="46" rx="6"/><path class="ln" d="M60 60 V66 M34 80 L14 94 M86 80 L106 72 M48 112 V132 M72 112 V132 M40 132 H52 M68 132 H80"/>
+          <path class="ln thin" d="M46 80 H74 M46 90 H66"/></g>
+        <use href="#checker" x="262" y="73" width="140" height="163"/>
+        <use href="#quill" x="488" y="73" width="140" height="163"/>
+        <g transform="translate(132 132) rotate(-5)"><rect class="paperf" width="112" height="58" rx="5"/>
+          <text class="mono" x="10" y="20" font-size="12" style="fill:#dc2626">- old line</text>
+          <text class="mono" x="10" y="38" font-size="12" style="fill:#16a34a">+ new line</text><path class="ln thin" d="M10 48 H70"/></g>
+        <path class="ln" d="M414 160 H470 M459 152 L471 160 L459 168"/>
+        <path class="paperf" d="M24 12 L190 12 Q202 12 202 24 L202 48 Q202 60 190 60 L86 60 L76 78 L70 60 L24 60 Q12 60 12 48 L12 24 Q12 12 24 12 Z"/>
+        <text class="hand" x="107" y="42" font-size="18" text-anchor="middle">This should work.</text>
+        <path class="paperf" d="M244 12 L426 12 Q438 12 438 24 L438 48 Q438 60 426 60 L342 60 L332 107 L326 60 L244 60 Q232 60 232 48 L232 24 Q232 12 244 12 Z"/>
+        <text class="hand" x="335" y="42" font-size="18" text-anchor="middle">Show me the tests.</text>
+        <path class="paperf" d="M486 12 L614 12 Q626 12 626 24 L626 48 Q626 60 614 60 L568 60 L558 97 L552 60 L486 60 Q474 60 474 48 L474 24 Q474 12 486 12 Z"/>
+        <text class="hand" x="550" y="42" font-size="18" text-anchor="middle">And I decide.</text>
+      </svg>

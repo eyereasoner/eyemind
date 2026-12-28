@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>A railway runs through the stops A, B and C. A table lists the journeys A to B and B to C, and Mind adds A to C with a change at B. Quill asks: can I get from A to C? Mind says: yes, change at B.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="6" y="73" width="140" height="163"/>
+        <use href="#mind" x="490" y="73" width="140" height="163"/>
+        <path class="ln" d="M160 196 H330"/>
+        <circle class="skyf" cx="160" cy="196" r="17"/><text class="hand" x="160" y="201" font-size="15" text-anchor="middle">A</text>
+        <circle class="skyf" cx="245" cy="196" r="17"/><text class="hand" x="245" y="201" font-size="15" text-anchor="middle">B</text>
+        <circle class="skyf" cx="330" cy="196" r="17"/><text class="hand" x="330" y="201" font-size="15" text-anchor="middle">C</text>
+        <path class="ln thin" d="M168 176 Q245 112 322 176" stroke-dasharray="6 6"/><path class="ln thin" d="M311 173 L323 177 L323 164"/>
+        <g transform="translate(376 90)"><rect class="paperf" width="104" height="116" rx="5"/>
+          <text class="hand" x="52" y="22" font-size="17" text-anchor="middle">path</text><path class="ln thin" d="M0 30 H104 M52 30 V116 M0 58 H104 M0 86 H104"/>
+          <rect class="hif" x="0" y="87" width="104" height="29" rx="4"/><path class="ln thin" d="M52 87 V116"/>
+          <text class="mono" x="26" y="50" font-size="14" text-anchor="middle">A</text>
+          <text class="mono" x="78" y="50" font-size="14" text-anchor="middle">B</text>
+          <text class="mono" x="26" y="78" font-size="14" text-anchor="middle">B</text>
+          <text class="mono" x="78" y="78" font-size="14" text-anchor="middle">C</text>
+          <text class="mono" x="26" y="106" font-size="14" text-anchor="middle">A</text>
+          <text class="mono" x="78" y="106" font-size="14" text-anchor="middle">C</text>
+        </g>
+        <path class="paperf" d="M22 8 L248 8 Q260 8 260 20 L260 42 Q260 54 248 54 L86 54 L76 97 L70 54 L22 54 Q10 54 10 42 L10 20 Q10 8 22 8 Z"/>
+        <text class="hand" x="135" y="37" font-size="18" text-anchor="middle">Can I get from A to C?</text>
+        <path class="paperf" d="M432 8 L614 8 Q626 8 626 20 L626 42 Q626 54 614 54 L570 54 L560 72 L554 54 L432 54 Q420 54 420 42 L420 20 Q420 8 432 8 Z"/>
+        <text class="hand" x="523" y="37" font-size="18" text-anchor="middle">Yes, change at B.</text>
+      </svg>

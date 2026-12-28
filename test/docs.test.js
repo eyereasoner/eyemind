@@ -1,7 +1,7 @@
 // Runnable documentation stays tied to what eyemind does.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { checkProof, checkReport, compileDl, compileLe, compilePl, loadText, run, writeDl, writeLe, writePl } from '../src/index.js';
+import { checkProof, checkReport, compileDl, compileLe, compileMd, compilePl, loadText, mdToProof, proofToMd, run, writeDl, writeLe, writePl } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { parseCases } from '../ls-conformance/run.js';
@@ -444,6 +444,20 @@ query shipping is:
     const result = run(loaded.program, { proof: true });
     assert.deepEqual(JSON.parse(writeConclusions(loaded, result, { format: 'json-ld' })), JSON.parse(expected));
     assert.ok(checkProof(loaded.program, result.proof).valid);
+  },
+
+  'the Logic Markdown chapter runs its page, quotes a step of its proof and tests Alice at 18'() {
+    const text = document(book), chapter = text.slice(text.search(/^## \d+\. Logic Markdown/m));
+    const [fare, step] = [...chapter.matchAll(/^```markdown\n([\s\S]*?)^```$/gm)].map(([, block]) => block);
+    const loaded = compileMd([[fare, 'fare.md']]);
+    const proof = proofToMd(loaded, run(loaded.program, { proof: true }).proof);
+    assert.ok(proof.includes(`\n${step}\n`));
+    assert.ok(checkProof(loaded.program, mdToProof(loaded, proof)).valid);
+    assert.throws(() => checkProof(loaded.program, mdToProof(loaded, proof.replace('16 \\< 18', '16 \\< 21'))), /is not what the program gives/);
+    const older = compileMd([[fare.replace('| 16 ', '| 18 '), 'fare.md']]);
+    let message;
+    assert.throws(() => run(older.program), (error) => { message = error.message; return true; });
+    assert.ok(chapter.includes(`eyemind: ${message}\n`), message);
   },
 
   'the contents link to the topics and every example has its deck and input language'() {

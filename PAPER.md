@@ -399,7 +399,7 @@ adds a rule for that combination, and the inspection becomes certain.
 satisfies every rule. The second shows that no case without an
 inspection is left. A rule can also state with `never` that something is false.
 That is more than failing to find it, and the difference decides what may be
-concluded from it. [Section 8.1 of the book](https://eyereasoner.github.io/eyemind/BOOK#81-either-way)
+concluded from it. [Section 9.1 of the book](https://eyereasoner.github.io/eyemind/BOOK#91-either-way)
 describes the method and its limits.
 
 ### Questions: SPARQL

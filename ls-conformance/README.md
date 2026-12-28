@@ -29,7 +29,7 @@ Add `w3c` to include the upstream suites and refresh the W3C reports.
 | `98-javascript-notation.js` | Optional JavaScript notation through the library. Omit this file if the implementation lacks that notation. |
 | `99-command-line.js` | The eyemind command-line interface. Cases tagged `README.` cover interface features. |
 
-An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#14-command-line)
+An adapter can translate the [command line](https://eyereasoner.github.io/eyemind/BOOK#15-command-line)
 for another implementation. [Logical English](https://eyereasoner.github.io/eyemind/le-conformance/), [Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/),
 [Datalog](https://eyereasoner.github.io/eyemind/dl-conformance/),
 [Logic Markdown](https://eyereasoner.github.io/eyemind/md-conformance/) and

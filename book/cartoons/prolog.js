@@ -36,3 +36,20 @@ writeFrame(OUT, '03-fibonacci.svg', {
     bubble({ x: 21, y: 17, w: 223, h: 49, tx: 83, lines: ['Compute it once.'] }) +
     bubble({ x: 397, y: 17, w: 224, h: 49, tx: 559, size: 17, lines: ['I can follow both links.'] }),
 });
+
+// Two links make a third journey, and a journey already in the table is not added again.
+const stop = (x, name) => `        <circle class="skyf" cx="${x}" cy="196" r="17"/><text class="hand" x="${x}" y="201" font-size="15" text-anchor="middle">${name}</text>\n`;
+writeFrame(OUT, '04-journeys.svg', {
+  title: 'A railway runs through the stops A, B and C. A table lists the journeys A to B and B to C, and Mind adds A to C with a change at B. Quill asks: can I get from A to C? Mind says: yes, change at B.',
+  cast: ['quill', 'mind'],
+  body: GROUND + character('quill', 6, 73) + character('mind', 490, 73) +
+    '        <path class="ln" d="M160 196 H330"/>\n' + stop(160, 'A') + stop(245, 'B') + stop(330, 'C') +
+    '        <path class="ln thin" d="M168 176 Q245 112 322 176" stroke-dasharray="6 6"/><path class="ln thin" d="M311 173 L323 177 L323 164"/>\n' +
+    '        <g transform="translate(376 90)"><rect class="paperf" width="104" height="116" rx="5"/>\n' +
+    '          <text class="hand" x="52" y="22" font-size="17" text-anchor="middle">path</text><path class="ln thin" d="M0 30 H104 M52 30 V116 M0 58 H104 M0 86 H104"/>\n' +
+    '          <rect class="hif" x="0" y="87" width="104" height="29" rx="4"/><path class="ln thin" d="M52 87 V116"/>\n' +
+    [['A', 'B'], ['B', 'C'], ['A', 'C']].map((row, i) => row.map((name, j) =>
+      `          <text class="mono" x="${26 + j * 52}" y="${50 + i * 28}" font-size="14" text-anchor="middle">${name}</text>\n`).join('')).join('') + '        </g>\n' +
+    bubble({ x: 10, y: 8, w: 250, h: 46, tx: 76, lines: ['Can I get from A to C?'], size: 18 }) +
+    bubble({ x: 420, y: 8, w: 206, h: 46, tx: 560, lines: ['Yes, change at B.'], size: 18 }),
+});

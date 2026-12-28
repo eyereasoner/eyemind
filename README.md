@@ -34,10 +34,10 @@ Look for `verdict('checked')` at the end of the report.
 | --- | --- |
 | Read a short introduction | [Answers that can be checked](https://eyereasoner.github.io/eyemind/PAPER), a white paper |
 | Learn how rules work | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
-| Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#14-command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#15-javascript-library) |
-| Understand an answer | [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check) · [Trace a missing answer with `--why-not`](https://eyereasoner.github.io/eyemind/BOOK#143-questions-and-explanations) · [What must change?](https://eyereasoner.github.io/eyemind/BOOK#what-must-change) |
-| Work with RDF | [Data with names](https://eyereasoner.github.io/eyemind/BOOK#9-data-with-names) · [RDF formats](https://eyereasoner.github.io/eyemind/BOOK#17-rdf-formats) · [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#11-vocabularies-that-promise-more) |
-| Contribute | [Testing and releasing](https://eyereasoner.github.io/eyemind/BOOK#21-testing-and-releasing) |
+| Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#15-command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#16-javascript-library) |
+| Understand an answer | [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check) · [Trace a missing answer with `--why-not`](https://eyereasoner.github.io/eyemind/BOOK#153-questions-and-explanations) · [What must change?](https://eyereasoner.github.io/eyemind/BOOK#what-must-change) |
+| Work with RDF | [Data with names](https://eyereasoner.github.io/eyemind/BOOK#10-data-with-names) · [RDF formats](https://eyereasoner.github.io/eyemind/BOOK#18-rdf-formats) · [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#12-vocabularies-that-promise-more) |
+| Contribute | [Testing and releasing](https://eyereasoner.github.io/eyemind/BOOK#22-testing-and-releasing) |
 
 ## Languages and formats
 
@@ -56,7 +56,7 @@ read it from standard input or build a program with the JavaScript library.
 Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
 A `.md` document states facts in tables and rules in lists. Its checkboxes
 test who qualifies. The playground renders the input and answers, with
-**Edit source** and **View source** to see the Markdown. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#67-logic-markdown).
+**Edit source** and **View source** to see the Markdown. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#7-logic-markdown-a-page-that-answers).
 
 Try [reachable stops in Datalog](https://eyereasoner.github.io/eyemind/playground/#example=routes-dl).
 A `.dl` program declares typed tables and uses `.output` to select the

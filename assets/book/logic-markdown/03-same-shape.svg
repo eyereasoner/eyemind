@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Two cards lie side by side. The rule says discount for a person whose age is under 18. The proof step says discount for Alice, 16 being under 18. Quill says: that is my rule. Checker says: with the values filled in.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="6" y="80" width="131.6" height="153.22"/>
+        <use href="#checker" x="506" y="80" width="131.6" height="153.22"/>
+        <g transform="translate(140 98)"><rect class="mintf" width="172" height="106" rx="5"/>
+          <text class="hand" x="12" y="24" font-size="17">rule, line 12</text>
+          <text class="mono" x="12" y="50" font-size="12">discount(?person)</text>
+          <text class="mono" x="12" y="70" font-size="12">- passenger(</text>
+          <text class="mono" x="26" y="85" font-size="12">?person, ?age)</text>
+          <text class="mono" x="12" y="100" font-size="12">- ?age &lt; 18</text>
+        </g>
+        <path class="ln" d="M317 151 H335 M327 144 L336 151 L327 158"/>
+        <g transform="translate(341 98)"><rect class="paperf" width="162" height="106" rx="5"/>
+          <text class="hand" x="12" y="24" font-size="17">step</text>
+          <text class="mono" x="12" y="50" font-size="12">discount(Alice)</text>
+          <text class="mono" x="12" y="70" font-size="12">- passenger(</text>
+          <text class="mono" x="26" y="85" font-size="12">Alice, 16)</text>
+          <text class="mono" x="12" y="100" font-size="12">- 16 &lt; 18</text>
+          <path class="okl" d="M124 18 L132 27 L148 7"/></g>
+        <path class="paperf" d="M26 12 L192 12 Q204 12 204 24 L204 48 Q204 60 192 60 L82 60 L72 103 L66 60 L26 60 Q14 60 14 48 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="109" y="42" font-size="18" text-anchor="middle">That is my rule.</text>
+        <path class="paperf" d="M390 12 L614 12 Q626 12 626 24 L626 48 Q626 60 614 60 L582 60 L572 112 L566 60 L390 60 Q378 60 378 48 L378 24 Q378 12 390 12 Z"/>
+        <text class="hand" x="502" y="42" font-size="18" text-anchor="middle">With the values filled in.</text>
+      </svg>
