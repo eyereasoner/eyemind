@@ -248,7 +248,7 @@ implies([path(X, Y), edge(Y, Z), lt(X, Z)], ahead(X, Z))
 
   'semi-naive forward reasoning concludes and proves as a full search does'() {
     const { below: next } = random(7);
-    const saved = Solver.prototype.directKeys;
+    const saved = { directKeys: Solver.prototype.directKeys, consulted: Solver.prototype.consulted };
     for (let trial = 0; trial < 12; trial++) {
       const nodes = 3 + next(6);
       const edges = new Set();
@@ -268,15 +268,79 @@ implies([node(X), not(edge(X, _))], isolated(X))
 `);
       const semi = run(source, { proof: true });
       Solver.prototype.directKeys = () => null;
+      Solver.prototype.consulted = () => null;
       let naive;
       try {
         naive = run(source, { proof: true });
       } finally {
-        Solver.prototype.directKeys = saved;
+        Object.assign(Solver.prototype, saved);
       }
       assert.deepEqual([semi.stdout, semi.proof], [naive.stdout, naive.proof]);
       assert.ok(semi.stats.inferences <= naive.stats.inferences);
     }
+  },
+
+  'a rule searched again only after what it reads changed, and calls no answer can fit, change no result'() {
+    const { below, pick } = random(23);
+    const saved = { consulted: Solver.prototype.consulted, mayAnswer: Solver.prototype.mayAnswer };
+    const outcome = (source, options) => {
+      try {
+        const { answers, proof, stats } = run(source, options);
+        return { result: [answers, proof], inferences: stats.inferences };
+      } catch (error) {
+        return { result: error.message, inferences: Infinity };
+      }
+    };
+    // Backward rules over values of every kind, limited by their heads, by
+    // tests or by each other, some raising errors, and forward rules that
+    // read them and derived facts, inside controls too.
+    const values = ['1', '2', 'float(1)', 'a', "'b'", 'box(1)', 'box(a)', 'box(box(2))', 'pair(1, a)', '[]', '[1]'];
+    const tests = ['is_int(X)', 'is_atom(X)', 'is_compound(X)', 'is_number(X)', 'is_var(X)', 'gt(X, 1)', 'not_identical(X, a)', 'is(_, add(X, 1))'];
+    const heads = ['X', 'box(X)', 'pair(X, _)', '1', 'a', '[X, ..._]'];
+    let shorter = 0, errors = 0;
+    for (let trial = 0; trial < 150; trial++) {
+      const lines = [`fact(${values.map((value) => `value(${value})`).join(', ')})`, 'fact(seed(0))'];
+      const names = ['k0', 'k1', 'k2', 'k3'];
+      for (const name of names) {
+        for (let i = 0; i < 1 + below(3); i++) {
+          const head = pick(heads);
+          const goals = Array.from({ length: below(3) }, () => pick([...tests, `${pick(names)}(X)`, 'value(X)', 'late(X)']));
+          if (name !== 'k3') goals.splice(0, goals.length, ...goals.filter((goal) => !/^k[0-2]/.test(goal)));
+          lines.push(goals.length ? `implied_by(${name}(${head}), [${goals.join(', ')}])` : `fact(${name}(${head.replace('X', '_')}))`);
+        }
+      }
+      const kind = pick(names);
+      lines.push('implies([seed(N), lt(N, 4), is(M, add(N, 1))], seed(M))', 'implies([seed(2), value(X)], late(X))',
+        `implies([value(X), ${kind}(X)], found(X))`, `implies([value(X), not(${kind}(X))], missing(X))`,
+        `implies([findall(X, and(value(X), ${pick(names)}(X)), L)], all(L))`,
+        `implies([seed(N), or(late(N), once(${pick(names)}(N)))], called(N))`);
+      let source;
+      try {
+        source = program(lines.join('\n'));
+      } catch {
+        continue;
+      }
+      for (const options of [{ maxInferences: 20000, maxDepth: 200 }, { maxInferences: 20000, maxDepth: 200, proof: true }]) {
+        const quick = outcome(source, options);
+        Solver.prototype.consulted = () => null;
+        Solver.prototype.mayAnswer = () => true;
+        let full;
+        try {
+          full = outcome(source, options);
+        } finally {
+          Object.assign(Solver.prototype, saved);
+        }
+        // A search that never ends can be cut short where nothing fits.
+        if (typeof full.result === 'string' && /exceeded/.test(full.result)) continue;
+        assert.deepEqual(quick.result, full.result, lines.join('\n'));
+        if (typeof full.result === 'string') errors++;
+        else {
+          assert.ok(quick.inferences <= full.inferences);
+          if (quick.inferences < full.inferences) shorter++;
+        }
+      }
+    }
+    assert.ok(shorter > 50 && errors > 10, `${shorter} shorter, ${errors} errors`);
   },
 
   'a semi-naive join starts from the goal with new facts and concludes as the written order does'() {
@@ -303,7 +367,7 @@ implies([edge(X, Y), r(Y), r(X)], both(X, Y))`);
 
   'rules with fixed backward goals search semi-naively and join as the search machine does'() {
     const { below: next } = random(11);
-    const saved = { directKeys: Solver.prototype.directKeys, joinable: Solver.prototype.joinable };
+    const saved = { directKeys: Solver.prototype.directKeys, consulted: Solver.prototype.consulted, joinable: Solver.prototype.joinable };
     for (let trial = 0; trial < 12; trial++) {
       const nodes = 3 + next(6);
       const edges = new Set();
@@ -326,7 +390,7 @@ implies([reach(X, Y), small(Y), edge(Y, Z)], path(Y, Z))
       const runs = {};
       for (const mode of ['join', 'machine', 'naive']) {
         if (mode !== 'join') Solver.prototype.joinable = () => false;
-        if (mode === 'naive') Solver.prototype.directKeys = () => null;
+        if (mode === 'naive') Solver.prototype.directKeys = Solver.prototype.consulted = () => null;
         try {
           runs[mode] = [run(source), run(source, { proof: true })];
         } finally {

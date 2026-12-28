@@ -118,6 +118,11 @@ function typeTest(clause) {
   return known;
 }
 
+// The kind of a bound argument that kindsAccepted() tells apart.
+const functorOf = (term) => (term instanceof Struct ? `${term.name}/${term.args.length}` : kindOf(term));
+// A relation with more clauses is not analyzed: its argument index serves it.
+const ANALYZED = 64;
+
 // Leave out the clauses that fail on their first goal, so that they stay no
 // untried alternatives, which would keep the whole search so far in memory.
 function withoutFailing(clauses, goal, env) {
@@ -384,6 +389,8 @@ export class Solver {
     this.snapshots = new Map();
     this.direct = new Map();
     this.groundCalls = new Map();
+    this.accepted = new Map();
+    this.consults = new Map();
     this.rules = new Map();
     this.ruleKeys = new Map();
     this.maxInferences = options.maxInferences || 1000000;
@@ -674,6 +681,7 @@ export class Solver {
       const facts = this.table(goal, env, frame.depth).nodes;
       point = new Point('resolve', frame, env.mark(), goal, NO_NODES, { facts, order: null, start: 0, stop: facts.length });
     } else {
+      if (!this.mayAnswer(goal, goalKey, env)) return null;
       const window = windowed ? this.window[frame.index] : null;
       const clauses = window === null || window[2] ? this.candidates(goal, env, goalKey) : NO_NODES;
       point = new Point('resolve', frame, env.mark(), goal, clauses, this.facts.range(goal, env, goalKey, window));
@@ -682,6 +690,58 @@ export class Solver {
     if (next === null) return null;
     if (point.kind === 'primitive' || point.position < point.count()) choices.push(point);
     return next;
+  }
+
+  // Whether the kinds of a goal's bound arguments leave it any answer.
+  mayAnswer(goal, goalKey, env) {
+    let kinds = this.accepted.get(goalKey);
+    if (kinds === undefined) kinds = this.kindsAccepted(goalKey);
+    if (kinds === null) return true;
+    for (let position = 0; position < kinds.length; position++) {
+      const accepted = kinds[position];
+      if (accepted === null) continue;
+      const argument = deref(goal.args[position], env);
+      if (!(argument instanceof Var) && !accepted.has(functorOf(argument)) && !accepted.has(kindOf(argument))) return false;
+    }
+    return true;
+  }
+
+  // For each argument of a backward relation, the kinds of term it can have
+  // in an answer, or null for any; null when no argument is limited. A
+  // clause limits an argument by its head, or by its first goal, when that is
+  // a type test or a relation so limited itself. Later goals do not count:
+  // an earlier one can raise an error, which the search must still meet.
+  kindsAccepted(goalKey) {
+    const { program } = this;
+    // While a relation is analyzed, a recursive call of it limits nothing.
+    this.accepted.set(goalKey, null);
+    const clauses = program.groups.get(goalKey);
+    if (clauses === undefined || clauses.length > ANALYZED || program.hasTemplates || program.derivedKeys.has(goalKey) || program.tabled.has(goalKey)) return null;
+    const limitOf = (clause, position) => {
+      const argument = clause.head.args[position];
+      if (!(argument instanceof Var)) return [functorOf(argument)];
+      const first = clause.body[0];
+      if (!(first instanceof Struct)) return null;
+      const at = first.args.findIndex((item) => item instanceof Var && item.name === argument.name);
+      if (at < 0) return null;
+      const firstKey = key(first);
+      if (KINDS.has(firstKey)) return KINDS.get(firstKey);
+      if (CONTROL_KEYS.has(firstKey) || PRIMITIVE_KEYS.has(firstKey) || INSPECTION_KEYS.has(firstKey)) return null;
+      const inner = this.accepted.has(firstKey) ? this.accepted.get(firstKey) : this.kindsAccepted(firstKey);
+      return inner === null ? null : inner[at];
+    };
+    const kinds = (clauses[0].head.args ?? []).map((_, position) => {
+      const accepted = new Set();
+      for (const clause of clauses) {
+        const limit = limitOf(clause, position);
+        if (limit === null) return null;
+        for (const kind of limit) accepted.add(kind);
+      }
+      return accepted;
+    });
+    const result = kinds.some((accepted) => accepted !== null) ? kinds : null;
+    this.accepted.set(goalKey, result);
+    return result;
   }
 
   // Whether a goal is the call a table is being made for, which is expanded
@@ -963,6 +1023,39 @@ export class Solver {
     return keys;
   }
 
+  // The relations with derived facts that a search of a rule's body can read,
+  // through backward clauses, controls, negations and collections; null when
+  // that is not known: a called variable, or rules made while reasoning.
+  consulted(clause) {
+    let found = this.consults.get(clause);
+    if (found !== undefined) return found;
+    found = null;
+    if (!this.program.hasTemplates && !this.program.inspectionEnabled) {
+      const reached = new Set();
+      const pending = [...clause.body];
+      let known = true;
+      while (pending.length && known) {
+        const goal = pending.pop();
+        if (!isCallable(goal)) {
+          known = false;
+          continue;
+        }
+        const inner = subgoals(goal);
+        if (inner !== null) {
+          for (const part of inner) pending.push(part);
+          continue;
+        }
+        const goalKey = key(goal);
+        if (reached.has(goalKey) || PRIMITIVE_KEYS.has(goalKey)) continue;
+        reached.add(goalKey);
+        for (const item of this.program.groups.get(goalKey) || NO_NODES) for (const part of item.body) pending.push(part);
+      }
+      if (known) found = [...reached].filter((goalKey) => this.program.derivedKeys.has(goalKey));
+    }
+    this.consults.set(clause, found);
+    return found;
+  }
+
   // Whether a goal has the same answers throughout reasoning: it calls only
   // primitives and backward clauses, through control, and no forward rule
   // concludes anything it calls. A rule's goal of this kind narrows its
@@ -1014,6 +1107,16 @@ export class Solver {
       now = keys.map((goalKey) => goalKey === null ? null : this.facts.get(goalKey).length);
       previous = this.snapshots.get(clause) || null;
       this.snapshots.set(clause, now);
+    } else {
+      // Any other rule is searched in full, unless no relation it can read
+      // has a new fact since: it would then only conclude the same again.
+      const consulted = this.consulted(clause);
+      if (consulted !== null) {
+        const sizes = consulted.map((goalKey) => this.facts.get(goalKey).length);
+        const before = this.snapshots.get(clause);
+        if (before !== undefined && sizes.every((size, i) => size === before[i])) return [];
+        this.snapshots.set(clause, sizes);
+      }
     }
     let positions = null;
     if (previous !== null) {
