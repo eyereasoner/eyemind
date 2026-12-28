@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "dc7b7d73b652777c330db66c8899092c44bc3fce",
+    "revision": "00b54c085de8091f72f0fd07309af9f04fafebb9",
     "cases": 1163
   },
   "rdf": {
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "81ce3541fe862689146945a6b65abb50f60f2b00",
+    "revision": "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "81ce3541fe862689146945a6b65abb50f60f2b00",
+    "revision": "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -85,7 +85,7 @@
   },
   "jelly": {
     "source": "https://github.com/Jelly-RDF/jelly-protobuf",
-    "revision": "9cf75ffba64d8e7001d0a4e962e83f38942a55eb",
+    "revision": "43560cd3d97583ec64700814cb5a4811dcfbaf66",
     "path": "test/rdf",
     "cases": 367
   },
@@ -167,9 +167,9 @@
   },
   "srltests": {
     "source": "https://codeberg.org/phochste/srltests",
-    "revision": "efb1040e9a933365c666c9da34b99a0f4770301b",
+    "revision": "f6f2f9e571f498eae7731fade8a6f8d19e0a524d",
     "path": "tests",
-    "cases": 52
+    "cases": 74
   },
   "cdts": {
     "source": "https://github.com/awslabs/SPARQL-CDTs",
@@ -192,10 +192,10 @@
   },
   "yamlld": {
     "source": "https://github.com/w3c/yaml-ld",
-    "revision": "23293f4b507832e6ce6e3d639e6f0012baf3fb82",
+    "revision": "d6398eeb2156d657a3587adbc7b9971a0b36a9b9",
     "manifests": [
       "tests/manifest.jsonld"
     ],
-    "cases": 92
+    "cases": 93
   }
 }
