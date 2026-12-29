@@ -513,10 +513,10 @@ export class RuleCompiler {
         if (typeof expr.value === 'boolean') return { goals: [], value: `literal(${q(String(expr.value))}, datatype(${q(`${XSD}boolean`)}))` };
         return { goals: [], value: `literal(${q(String(expr.value))}, datatype(${q(`${XSD}string`)}))` };
       case 'term':
-        if (expr.value.type === 'triple' || expr.value.type === 'var') {
-          const term = (t) => (t.type === 'var' ? scope.name(t.value) : t.type === 'triple'
-            ? `triple(${term(t.s)}, ${term(t.p)}, ${term(t.o)})` : this.terms.term(t));
-          return { goals: [], value: term(expr.value) };
+        if (expr.value.type === 'var') return { goals: [], value: scope.name(expr.value.value) };
+        // A triple term is an error when its parts make no RDF triple, as with TRIPLE.
+        if (expr.value.type === 'triple') {
+          return this.call('srl_triple', [expr.value.s, expr.value.p, expr.value.o].map((value) => this.expression({ type: 'term', value }, scope)));
         }
         return { goals: [], value: this.terms.term(expr.value) };
       case 'unary': {

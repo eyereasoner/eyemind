@@ -363,7 +363,7 @@ fact(srl_direction('ltr'), srl_direction('rtl'))`,
   },
   srl_triple: {
     text: String.raw`
-implied_by(srl_triple(S, iri(P), O, triple(S, iri(P), O)), [srl_term(S), srl_term(O)])
+implied_by(srl_triple(S, iri(P), O, triple(S, iri(P), O)), [srl_node(S), not_unify(S, triple(_, _, _)), srl_term(O)])
 implied_by(srl_subject(triple(S, _, _), S), 'true')
 implied_by(srl_predicate(triple(_, P, _), P), 'true')
 implied_by(srl_object(triple(_, _, O), O), 'true')`,

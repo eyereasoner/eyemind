@@ -637,12 +637,16 @@ class Parser {
       if (this.checkValue('(')) return this.parseFunctionCallAfterName(name);
       return { type: 'term', value: iri(name) };
     }
-    if (token.value === '<<(') return { type: 'term', value: this.parseTripleTermAfterOpen() };
+    if (token.value === '<<(') {
+      const value = this.parseTripleTermAfterOpen();
+      if (hasBlankNode(value)) throw this.error('an expression may not contain a blank node', token);
+      return { type: 'term', value };
+    }
     if (token.value === '<<') throw this.error('Use <<( s p o )>> for triple terms inside expressions', token);
     if (token.type === 'word') {
       if (token.value === 'true') return { type: 'literal', value: true };
       if (token.value === 'false') return { type: 'literal', value: false };
-      if (token.value.startsWith('_:')) return { type: 'term', value: blankNode(token.value.slice(2)) };
+      if (token.value.startsWith('_:')) throw this.error('an expression may not contain a blank node', token);
       if (this.checkValue('(')) {
         if (token.value.includes(':') && token.value !== 'a') {
           const name = this.expandPrefixedName(token.value, token);
@@ -824,6 +828,8 @@ function coerceLexicalLiteral(value, datatype) {
   if (datatype === XSD_BOOLEAN) return value === 'true' || value === '1';
   return value;
 }
+
+const hasBlankNode = (term) => term.type === 'blank' || (term.type === 'triple' && [term.s, term.p, term.o].some(hasBlankNode));
 
 function binaryPrecedence(op) {
   return {

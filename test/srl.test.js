@@ -397,7 +397,20 @@ test('term functions', () => {
   assert.equal(value('isIRI(:a)'), 'true');
   assert.equal(value('isNUMERIC("1")'), 'false');
   assert.equal(value('SUBJECT(TRIPLE(:a, :b, 3))'), ':a');
+  assert.equal(value('OBJECT(OBJECT(<<( :a :b <<( :c :d 3 )>> )>>))'), '3');
+  assert.equal(value('isTRIPLE(TRIPLE(BNODE(), :b, 3))'), 'true');
   assert.match(value('BNODE()'), /^_:b\d+$/);
+});
+test('a triple term needs an IRI or blank node as subject and an IRI as predicate', () => {
+  const ends = (expression) => reason(`DATA { :s :p 1 ; :t <<( :a :b :c )>> } RULE { :x :made true } WHERE { :s :p ?n ; :t ?t SET(?v := ${expression}) }`);
+  assert.match(ends('TRIPLE(:s, :p, ?n)'), /:made/);
+  assert.match(ends('<<( :s :p ?t )>>'), /:made/);
+  for (const expression of ['TRIPLE(?n, :p, :s)', 'TRIPLE(?t, :p, :s)', 'TRIPLE(:s, ?n, :s)', 'TRIPLE(:s, ?t, :s)', '<<( ?n :p :s )>>', '<<( ?t :p :s )>>', '<<( :s ?n :s )>>', '<<( 1 :p :s )>>', '<<( :s :p <<( ?n :p :s )>> )>>']) {
+    assert.doesNotMatch(ends(expression), /:made/, expression);
+  }
+  for (const expression of ['_:x', 'TRIPLE(:a, :b, _:x)', '<<( :a :b _:x )>>', '<<( :a :b <<( _:x :b :c )>> )>>']) {
+    assert.throws(() => parseRuleSet(`${P}RULE { :x :y 1 } WHERE { ?s :p ?o FILTER(${expression} = ?o) }`), /an expression may not contain a blank node/, expression);
+  }
 });
 test('numeric functions and casts', () => {
   assert.equal(value('ROUND(-2.5)'), '-2.0');
