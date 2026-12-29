@@ -113,7 +113,7 @@ instead.
     `md-credentials.js` lets a page sign, present or check private facts with `## Credential`, `## Presentation` and `## Verification` (MD-SPEC Section 8), as the LS statements of `credentials.js`.
     `data-integrity.js` checks the `eddsa-rdfc-2022` signatures of messages for a page that names `verifiedKey` (MD-SPEC Section 3.4),
     with keys from inputs that are no message, and refuses every proof that says something it does not check.
-    `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
+    `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check, and `md-totals.js` has `count`, `sum`, `min` and `max` over the facts that match.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
     compiled statements for Datalog, Prolog, Logic Markdown and Logical English.

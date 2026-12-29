@@ -185,10 +185,12 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five) (Logic Script) — A count over the criteria on an RDF-list checklist scores four submissions and qualifies the two that meet at least three
 - [Unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts) (Logic Script) — Negations over named-graph patterns separate unknown fields from confirmed absences and show which outcomes the register can already decide
+- [What did the stall take?](https://eyereasoner.github.io/eyemind/examples/deck/market-day-md) (Logic Markdown) — A market stall adds up its sales per day to the cent, and compares them with the money in the till
 - [When should the battery charge?](https://eyereasoner.github.io/eyemind/examples/deck/battery-dispatch) (Logic Script) — Cheapest four-slot battery schedule under energy and power limits
 - [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md) (Logic Markdown) — The cost of each school trip is calculated from a coach and tickets, and compared with the budget
 - [Which tasks determine the launch date?](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-schedule) (Logic Script) — Earliest task times and every critical predecessor in a launch schedule
 - [Which temperature evidence drives a quarantine?](https://eyereasoner.github.io/eyemind/examples/deck/cold-chain-recall) (Logic Script) — Conflicting temperature evidence, checkpoint filtering and a witnessed inspection task
+- [Who may borrow another tool?](https://eyereasoner.github.io/eyemind/examples/deck/loan-limit-md) (Logic Markdown) — Counting loans says how many more tools each member may borrow, also for a member without any
 - [Wind turbine maintenance](https://eyereasoner.github.io/eyemind/examples/deck/wind-turbine-pl) (Prolog) — Four rules give each wind turbine its reasons for maintenance, all four for t456 and none for t123
 
 ## Policy, rights and privacy
@@ -453,6 +455,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Teleportation](https://eyereasoner.github.io/eyemind/examples/deck/teleportation) (Logic Script) — Quantum teleportation in discrete quantum theory, checked for every state and outcome
 - [Two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md) (Logic Markdown) — Compare bird counts by species and garden across two days
 - [Weather readings in and out of Jelly](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt) (RDF) — Weather readings streamed as Jelly are normalized to SI units and placed in a SKOS hierarchy by rules that SHACL shapes specialize, and written back as Jelly
+- [When did the first swallow come?](https://eyereasoner.github.io/eyemind/examples/deck/first-swallow-md) (Logic Markdown) — The earliest and latest dates in the lists of three observers give the arrival and the stay of the swallows
 
 ## Logical English in ten languages
 

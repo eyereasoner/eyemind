@@ -414,6 +414,27 @@ export const tests = {
     }
   },
 
+  'a forged count or sum does not check, and an explanation names the facts'() {
+    const page = '## Facts\n- m(Ann)\n- m(Bob)\n- loan(Ann, saw, 0.10)\n- loan(Ann, drill, 0.20)\n## Rules\n### r(?p, ?n, ?s)\n- m(?p)\n- ?n = count(loan(?p, ?t, ?c))\n- ?s = sum(?c for loan(?p, ?t, ?c))\n## Questions\n- r(?p, ?n, ?s)\n';
+    const loaded = compile(page), { proof } = run(loaded.program, { proof: true });
+    assert.equal(checkProof(loaded.program, proof).valid, true);
+    for (const [from, to] of [["'Ann', 2, decimal(3, 1)", "'Ann', 1, decimal(3, 1)"], ["'Ann', 2, decimal(3, 1)", "'Ann', 2, decimal(4, 1)"], ["'Bob', 0, 0", "'Bob', 1, 0"], ["['drill', decimal(2, 1)], ", '']]) {
+      const forged = proof.replaceAll(from, to);
+      assert.notEqual(forged, proof, from);
+      assert.equal(checkProof(loaded.program, forged).valid, false, to);
+    }
+    const explained = explainMd(loaded, proof);
+    assert.match(explained, /2 = count\(loan\(Ann, \?t, \?c\)\) and 0\.3 = sum\(\?c for loan\(Ann, \?t, \?c\)\)/);
+    assert.match(explained, /loan\(Ann, saw, 0\.1\) is a given fact/);
+  },
+
+  'a total asked again for every match keeps its proof small'() {
+    const page = '## Facts\n' + Array.from({ length: 120 }, (_, i) => `- pay(p${i % 3}, x${i}, ${i}.25)\n`).join('') + '## Rules\n### r(?p, ?s)\n- pay(?p, ?x, ?v)\n- ?s = sum(?w for pay(?p, ?y, ?w))\n## Questions\n- r(?p, ?s)\n';
+    const { answers, proof } = run(compile(page).program, { proof: true });
+    assert.equal(answers.length, 3);
+    assert.ok(proof.length < 400_000, String(proof.length));
+  },
+
   'streamed messages reach a page or a query through the RDF profiles'() {
     const directory = mkdtempSync(join(tmpdir(), 'eyemind-md-'));
     try {

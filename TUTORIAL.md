@@ -330,6 +330,8 @@ coins were only a question of time.
 [De Thiende](https://en.wikipedia.org/wiki/De_Thiende) · [Simon Stevin](https://en.wikipedia.org/wiki/Simon_Stevin)
 
 **Next decks:** [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md) ·
+[Who may borrow another tool?](https://eyereasoner.github.io/eyemind/examples/deck/loan-limit-md), which counts loans ·
+[What did the stall take?](https://eyereasoner.github.io/eyemind/examples/deck/market-day-md), which adds up sales ·
 [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 
 ## 5. Follow the thread

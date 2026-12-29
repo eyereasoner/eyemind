@@ -1854,6 +1854,21 @@
     "description": "The cost of each school trip is calculated from a coach and tickets, and compared with the budget"
   },
   {
+    "name": "loan-limit-md",
+    "files": ["loan-limit-md.md"],
+    "description": "Counting loans says how many more tools each member may borrow, also for a member without any"
+  },
+  {
+    "name": "market-day-md",
+    "files": ["market-day-md.md"],
+    "description": "A market stall adds up its sales per day to the cent, and compares them with the money in the till"
+  },
+  {
+    "name": "first-swallow-md",
+    "files": ["first-swallow-md.md"],
+    "description": "The earliest and latest dates in the lists of three observers give the arrival and the stay of the swallows"
+  },
+  {
     "name": "existential-rules-md",
     "files": ["existential-rules-md.md"],
     "description": "Rules give each person a parent, each customer one invoice and two colleagues a shared meeting, all unnamed"

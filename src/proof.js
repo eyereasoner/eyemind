@@ -172,7 +172,7 @@ export function readProof(document) {
   const spellings = new Spellings();
   const [claims, steps, certificate] = readDocument(document, fail, spellings);
   if (fail.items.length) throw new EyemindError(fail.items[0][0]);
-  return { claims, certificate, stepOf: (goal) => steps.get(stepIdOf(steps, spellings, goal)) };
+  return { claims, certificate, stepOf: (goal) => steps.get(stepIdOf(steps, spellings, goal)), goals: () => [...steps.values()].map(({ goal }) => goal) };
 }
 
 // Check a proof as renderProof(..., true) gave it: the report checkProof()

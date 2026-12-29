@@ -1,0 +1,64 @@
+<!-- A tool library lends at most three tools to a member. Counting the loans
+     says how many more each member may take, also for a member with none.
+     It shows count in Logic Markdown: a number of facts, and 0 when no fact
+     matches. -->
+
+# Who may borrow another tool?
+
+A member can have **three tools** at home. Members bring tools back at different
+times, so the desk counts what is still out.
+
+## Facts
+
+- member(Sam)
+- member(Noor)
+- member(Ben)
+
+These tools are out.
+
+- loan(Sam, drill)
+- loan(Sam, ladder)
+- loan(Sam, saw)
+- loan(Noor, sander)
+
+- limit(3)
+
+## Rules
+
+Ben has no loan. The count is then 0, and the rule still applies.
+
+### loans(?member, ?number)
+
+- member(?member)
+- ?number = count(loan(?member, ?tool))
+
+### mayBorrow(?member, ?more)
+
+- loans(?member, ?number)
+- limit(?limit)
+- ?more = ?limit - ?number
+- ?more > 0
+
+### atLimit(?member)
+
+- loans(?member, ?number)
+- limit(?number)
+
+A count over all members needs no other condition.
+
+### toolsOut(?number)
+
+- ?number = count(loan(?member, ?tool))
+
+## Questions
+
+- mayBorrow(?member, ?more)
+- atLimit(?member)
+- toolsOut(?number)
+
+## Expectations
+
+- [x] mayBorrow(Ben, 3)
+- [x] mayBorrow(Noor, 2)
+- [x] atLimit(Sam)
+- [x] toolsOut(4)

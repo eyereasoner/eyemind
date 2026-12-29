@@ -2011,7 +2011,7 @@ than this page shows:
 | --- | --- | --- |
 | `## Data` | a property of RDF data | classes, messages, signatures and RDF profiles ([7.6](#76-published-facts-and-messages)) |
 | `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
-| `## Rules` | a conclusion with two conditions | `not`, calculations ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
+| `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
 
@@ -2115,6 +2115,24 @@ with a thousand prices can take several seconds to prove. The functions include
 are known. In [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 they raise i to the power i. A logarithm of zero has no value, so it ends the
 run with the line of the rule. A condition such as `?x > 0` before it prevents that.
+
+A rule can also speak about all facts that match. `count(loan(?member, ?tool))`
+is the number of loans of a member, and it is 0 for somebody without any.
+`sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))`
+adds up a day's sales, and `min` and `max` with `for` find the smallest and the
+largest number or date. A variable known from an earlier condition says what
+the total is for: one per member, one per day. The other variables stand for
+everything that matches, and mean nothing outside the parentheses.
+An average is a sum divided by a count. The examples are
+[Who may borrow another tool?](https://eyereasoner.github.io/eyemind/examples/deck/loan-limit-md),
+[What did the stall take?](https://eyereasoner.github.io/eyemind/examples/deck/market-day-md) and
+[When did the first swallow come?](https://eyereasoner.github.io/eyemind/examples/deck/first-swallow-md).
+
+A fact counts once, however often it is written. Two equal sales need something that
+tells them apart, such as a receipt number. A total is about the facts
+this page has, so a loan that nobody wrote down is not in it. It also waits until its facts
+are complete, so it cannot take part in its own result. In a proof it lists every value, and the checker
+finds them all again. A sum of a thousand prices takes a few megabytes of proof.
 
 ### 7.4 Names on this page and on others
 

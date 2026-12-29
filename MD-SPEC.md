@@ -400,12 +400,41 @@ the following parts. Other text in a calculation is an error.
 | `degrees(x)`, `radians(x)` | Conversion of an angle. |
 | `floor(x)`, `ceiling(x)`, `round(x)` | The integer below, above or nearest. A tie rounds to the even integer. |
 | `min(x, y)`, `max(x, y)` | The smaller or the larger. |
+| `count(A, ...)` | The number of ways to match one or more atoms. |
+| `sum(x for A, ...)` | The sum of `x` over the ways to match the atoms. |
+| `min(x for A, ...)`, `max(x for A, ...)` | The smallest or the largest `x`, a number or a date. |
 
 Whitespace surrounds each arithmetic operator. A minus sign directly before digits, where a
 number is expected, belongs to the number. Such a number needs parentheses as the base of `^`.
 Implementations must accept 100 nested parentheses, function calls and powers, and may refuse more.
 
-There must be at least one positive atom, except as stated in Sections 4.1 and 4.2.
+The last three rows are **totals**. A total speaks about all facts that match, as in this rule, which gives each day its takings:
+
+```markdown
+### takings(?day, ?total)
+
+- open(?day)
+- ?total = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
+```
+
+A variable of a total that occurs in a positive atom of the rule, or in an earlier assignment, has the value it has there, so the rule
+gives one total for each. Every other variable of its atoms is local to the total and stands
+for every value. A local variable must not occur in the head, in a negative atom, or elsewhere in the rule without a value of its own.
+Two totals of a rule can use one name for local variables of their own.
+On a page with an unknown amount called `count` or `sum` (Section 4.2), that name means the amount.
+
+A way to match is a choice of one fact for each atom that agrees on the variables. Facts are a set, so a fact that is stated or derived more than
+once counts once, while two facts that give the same `x` both count.
+A count or sum without a match is 0. Without a match, `min` and `max` have no value and the condition fails.
+Each `x` must be a number, and for `min` and `max` it can be a date. Another value, or a mix of numbers and dates, is an error that ends the run.
+A sum of exact numbers is exact. When some are floats, add those from the smallest to the largest,
+and then add the exact sum, converted to the nearest float.
+
+The atoms of a total are positive. Reject `not`, comparisons, the forms of Sections 4.1 and 4.2 and another total inside it: a helper relation can state any of these.
+Reject a total over a relation that cases decide, except through `certain` in a helper rule. A total waits until all facts of its relations are known,
+so reject a rule whose head its atoms depend on.
+
+There must be at least one positive atom or total, except as stated in Sections 4.1 and 4.2.
 Repeated occurrences of a variable denote one value. Variables are local to the rule.
 
 An equality is an **assignment** when its left side is a variable that occurs in
@@ -425,7 +454,7 @@ It differs from every value written in a document and from every other introduce
 blank node. The rule applies also when a known value would already satisfy its head.
 To introduce a blank node only where nothing is known, add a negative condition.
 
-Every other variable of the rule must occur in a positive atom. A comparison may use an assigned variable
+Every other variable of the rule must occur in a positive atom, or only inside totals. A comparison may use an assigned variable
 only after its assignment. The head and negative atoms may always use it.
 
 Match all positive atoms, then assignments and comparisons, then negative atoms,
@@ -444,7 +473,7 @@ So is comparing a date with a number by order. Such an error ends the run, becau
 failed would look like a negative answer. An earlier condition in the
 rule, such as `?price != free`, can exclude such values.
 
-On exact numbers, `+`, `-`, `*`, `abs`, `min`, `max`, `floor`, `ceiling`, `round` and
+On exact numbers, `+`, `-`, `*`, `abs`, `min`, `max`, `count`, `sum`, `floor`, `ceiling`, `round` and
 powers with an integral exponent of at least zero are exact, without a limit on
 the number of digits. A quotient of exact numbers is exact when it has a finite decimal
 expansion. Otherwise write it in lowest terms as P / Q, take the larger of 0 and

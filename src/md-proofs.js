@@ -8,7 +8,8 @@
 // is written again, and has to come out the same. So no line of it can say
 // anything other than what the checker checks. Terms Logic Markdown has no
 // notation for stand in their canonical LS text, as code.
-import { answers, describe, escape, instance, linked, literal, question, term } from './md.js';
+import { answers, describe, escape, guardText, instance, linked, literal, question, term } from './md.js';
+import { isCollection } from './md-totals.js';
 import { fullLinks, shortLinks } from './md-lines.js';
 import { readTerm, readTerms } from './reader.js';
 import { EyemindError, Struct, Var, compareTerms, isTerm, listFromItems, properListItems } from './terms.js';
@@ -190,11 +191,9 @@ function writer(loaded) {
   const { program, compiled } = loaded, { say, hear } = notation(loaded);
   const fail = (message) => { throw new EyemindError('a Logic Markdown proof ' + message); };
 
-  // A guard of a calculation states what its error message asks for.
   const condition = (goal) => {
-    const guard = isTerm(goal, 'once', 1) && isTerm(goal.args[0], 'or', 2) && goal.args[0].args[1];
-    return guard && isTerm(guard, 'raise_error', 1) ? escape(String(guard.args[0]).replace(/^arithmetic: /, ''))
-      : variablesOf(goal).size ? say(goal) : describe(goal, say, say);
+    const guard = goal instanceof Struct ? guardText(goal) : null;
+    return guard !== null ? guard : variablesOf(goal).size && !isCollection(goal) ? say(goal) : describe(goal, say, say);
   };
   const clauseOf = (id) => program.byId.get(id) ?? fail('cites clause ' + id + ', which the program does not have');
   // The conclusions a clause can have, each with a heading of its own.

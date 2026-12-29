@@ -5,6 +5,7 @@ import { caseStatements, connectedStatements } from './cases.js';
 import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
 import { compareNumeric, dateText, hasDate, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { RELATION, VALUES, fields, linkParts, markdownLines, references, shortLinks, withLinks } from './md-lines.js';
+import { TOTALS, conjuncts, factsOf, isCollection, partsBetween, relabeled, replaced, totalGoals, totalOf, totalRules, totalTables } from './md-totals.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
 import { DEFAULT_GRAPH } from './rdf.js';
@@ -134,8 +135,10 @@ function asked(text, at, variables, labels) {
 
 // One side of a comparison: a value, or a calculation. A calculation has a
 // spaced operator or starts with a parenthesis or one of the functions.
-const calculates = new RegExp('^\\(|^(?:' + [...functions.keys()].join('|') + ')\\(|\\s[-+*/^]\\s');
-function operand(text, at, { variables, labels, amounts, unknown }) {
+const calculates = new RegExp('^\\(|^(?:' + [...functions.keys(), 'count', 'sum'].join('|') + ')\\(|\\s[-+*/^]\\s');
+function operand(text, at, rule) {
+  const { variables, labels, amounts, unknown } = rule;
+  if (/^(?:avg|average|mean)\(/.test(text)) fail(at, 'divide a sum by a count for an average, as in sum(?price for price(?tool, ?price)) / count(price(?tool, ?price))');
   const [, word] = /^([A-Za-z]\w*)\(/.exec(text) ?? [];
   if (!amounts.has(word) && (new RegExp('^(?:' + VALUES + ')$').test(text) || !calculates.test(text))) {
     if (/^(?:\?\w+|\d+)[-+*/^](?:\?\w+|\d+)$/.test(text)) fail(at, 'put spaces around an arithmetic operator, or quote the text ' + text);
@@ -144,7 +147,7 @@ function operand(text, at, { variables, labels, amounts, unknown }) {
   }
   const used = new Set();
   const value = expression(text, at, used, (name) => term(name, at, variables, labels), (name, args) => {
-    if (!amounts.has(name)) return null;
+    if (!amounts.has(name)) return TOTALS.includes(name) ? total(name, args, at, rule) : null;
     const thing = call('$amount:' + name, ...split(args, ',', at).map((arg) => term(arg, at, variables, labels)));
     if (amounts.get(name) !== null && amounts.get(name) !== thing.args.length) fail(at, 'inconsistent arity for ' + name);
     amounts.set(name, thing.args.length);
@@ -152,6 +155,28 @@ function operand(text, at, { variables, labels, amounts, unknown }) {
     return thing;
   });
   return { value, calculated: true, variables: used };
+}
+
+// The relations between the parentheses of count, or after the word for in
+// sum, min and max, or null for min and max of two calculations.
+function total(name, text, at, rule) {
+  const written = (item) => name + '(' + item + ')', example = written(name === 'count' ? 'loan(?person, ?tool)' : '?price for price(?tool, ?price)');
+  const parts = partsBetween(text, '\\s+for\\s+', VALUES);
+  if (parts.length === 1 && functions.has(name)) return null;
+  if (parts.length !== (name === 'count' ? 1 : 2)) fail(at, 'write ' + name + ' as in ' + example);
+  const totals = rule.totals.length, unknown = rule.unknown.length;
+  const atoms = partsBetween(parts.at(-1), ',', VALUES).map((part) => {
+    const goal = part.trim();
+    if (/^(?:not|never|certain|some|open)\s/.test(goal) || comparisonIn(goal) || !startsAtom.test(goal)) fail(at, name + ' takes relations, as in ' + example + '; conclude anything else in a rule of its own, and use that relation');
+    return atom(goal, at, rule.variables, rule.labels);
+  });
+  const value = name === 'count' ? null : operand(parts[0].trim(), at, rule);
+  if (rule.totals.length > totals) fail(at, 'a total inside another needs a rule of its own');
+  if (rule.unknown.length > unknown) fail(at, name + ' takes known numbers, not an unknown amount');
+  if (value && !value.variables.size) fail(at, name + ' needs a variable before for, as in ' + example);
+  const found = { name, atoms, value, at, result: new Var('Total' + rule.totals.length) };
+  rule.totals.push(found);
+  return found.result;
 }
 
 const isAmount = (term) => term instanceof Struct && term.name.startsWith('$amount:');
@@ -183,9 +208,10 @@ function multiplied(factor, known) {
 // The comparison in a head or condition, when it is about unknown amounts.
 function comparison(text, at, rule) {
   const { symbol, index } = comparisonIn(text);
-  const before = rule.unknown.length;
+  const before = rule.unknown.length, totals = rule.totals.length;
   const [left, right] = [text.slice(0, index), text.slice(index + symbol.length)].map((side) => operand(side.trim(), at, rule));
-  return { symbol, left, right, at, unknown: rule.unknown.length > before };
+  if (rule.unknown.length > before && rule.totals.length > totals) fail(at, 'an unknown amount cannot be compared with a total; calculate the total in a rule of its own');
+  return { symbol, left, right, at, unknown: rule.unknown.length > before, totals: rule.totals.slice(totals) };
 }
 
 // Read a whole calculation by precedence: ^ from right to left, then * and /,
@@ -239,14 +265,14 @@ function expression(text, at, used, variable, amount) {
       if (word === 'pi' || word === 'e') return word;
       fail(at, 'arithmetic requires numbers, found ' + word);
     }
-    if (!functions.has(word)) {
+    if (!functions.has(word) || TOTALS.includes(word)) {
       const close = closing(text, index), thing = close < 0 ? null : amount(word, text.slice(index + 1, close));
       if (thing) {
         index = close + 1;
         return thing;
       }
     }
-    if (!functions.has(word)) fail(at, 'unknown function ' + word + '; the functions are ' + [...functions.keys()].join(', '));
+    if (!functions.has(word)) fail(at, 'unknown function ' + word + '; the functions are ' + [...functions.keys(), 'count', 'sum'].join(', '));
     if (++depth > 100) fail(at, 'a calculation can nest at most 100 parentheses');
     const [name, count] = functions.get(word), args = [];
     for (let i = 0; i < count; i++) {
@@ -349,7 +375,7 @@ function undatable(value, direct = true, found = new Set()) {
 // calculates it, and later conditions and the head can use the result. A
 // program with only integer calculations uses LS arithmetic as it is, and
 // one with decimals or floats the rules of md-decimal.js.
-function tests({ positive, tests, variables }, decimals, dates) {
+function tests({ positive, tests, variables, totals = [] }, decimals, dates, relation) {
   const known = new Set(positive.flatMap((goal) => goal.args).filter((arg) => arg instanceof Var));
   const label = (variable) => [...variables].find(([, other]) => other === variable)[0];
   const goals = [], numbers = new Set(), ordered = new Set();
@@ -358,8 +384,44 @@ function tests({ positive, tests, variables }, decimals, dates) {
   const require = (kind, variable, what) =>
     goals.push(call('once', call('or', call(kind, variable), call('raise_error', 'arithmetic: ' + label(variable) + ' must be ' + what))));
   let calculation = null;
-  for (const { symbol, left, right, at } of tests) {
+  const inside = new Map(), locals = [];
+  // The goals of a total. A variable that the rule does not know yet is its own.
+  const collect = (total) => {
+    const own = new Map();
+    for (const variable of new Set(total.atoms.flatMap(({ args }) => args.filter((arg) => arg instanceof Var)))) {
+      if (known.has(variable)) continue;
+      own.set(variable, new Var(variable.name + 'In' + totals.indexOf(total)));
+      inside.set(variable, total.name);
+      // A proof tells the variables of two totals apart, also with one name.
+      let name = label(variable);
+      while (locals.some(([other]) => other === name) || (name !== label(variable) && variables.has(name))) name += '_' + totals.indexOf(total);
+      locals.push([name, own.get(variable)]);
+    }
+    const body = total.atoms.map((goal) => replaced(relation(goal), own));
+    let item = null;
+    if (total.value) {
+      const { value, calculated } = total.value;
+      for (const variable of total.value.variables) if (!known.has(variable) && !own.has(variable)) fail(total.at, label(variable) + ' needs a relation after for');
+      item = calculated ? new Var('Value' + totals.indexOf(total)) : own.get(value) ?? value;
+      const inner = calculated ? testGoals({ positive: [{ args: [...known, ...own.keys()] }], tests: [{ symbol: '=', left: { value: item, variables: new Set() }, right: total.value, at: total.at, totals: [] }], variables }, decimals, dates).goals :
+        [call('once', call('or', call(total.name === 'sum' ? 'md:number' : 'md:ordered', item), call('raise_error', 'arithmetic: ' + label(value) + ' must be a number' + (total.name === 'sum' ? '' : ' or a date'))))];
+      body.push(...inner.map((goal) => replaced(goal, own)));
+    }
+    goals.push(...totalGoals({ ...total, value: item }, body, [...own.values()], new Var('List' + totals.indexOf(total))));
+    (['count', 'sum'].includes(total.name) ? numbers : ordered).add(total.result);
+  };
+  for (const { symbol, left, right, at, totals: before } of tests) {
     const assigned = symbol === '=' && right.calculated && left.value instanceof Var && !known.has(left.value);
+    if (assigned && inside.has(left.value)) fail(at, label(left.value) + ' already stands for the values inside ' + inside.get(left.value) + '; use another name');
+    // A variable for the total itself needs no calculation.
+    const [whole] = assigned ? before.filter(({ result }) => result === right.value) : [];
+    if (whole) whole.result = left.value;
+    for (const total of before) collect(total);
+    if (whole) {
+      known.add(left.value);
+      calculation ??= at;
+      continue;
+    }
     const used = new Set([...(assigned ? [] : left.variables), ...right.variables]);
     for (const variable of used) {
       if (!known.has(variable)) fail(at, label(variable) + ' needs a positive body relation or an earlier calculation');
@@ -398,8 +460,9 @@ function tests({ positive, tests, variables }, decimals, dates) {
       calculation ??= at;
     }
   }
-  return { goals, known, calculation };
+  return { goals, known, calculation, inside, locals };
 }
+const testGoals = tests;
 
 // The literals of a comparison about unknown amounts, with the goals that add
 // its products together. $sum(K, Terms) says that a sum is not negative, so
@@ -448,14 +511,15 @@ function introduced({ heads: [head], positive, negative, some, variables }, know
 
 // Recursion through a calculation or a new thing could go on forever. Every
 // other rule only recombines values, so refusing these keeps each run finite.
-function checkCreation({ heads, positive, negative }, at, what, rules) {
-  const pending = [...positive, ...negative].map((goal) => goal.name), seen = new Set();
+function checkCreation({ heads, positive, negative, totals }, at, what, rules) {
+  const bodyOf = ({ positive, negative, totals = [] }) => [...positive, ...negative, ...totals.flatMap(({ atoms }) => atoms)];
+  const pending = bodyOf({ positive, negative, totals }).map((goal) => goal.name), seen = new Set();
   for (const relation of pending) {
     if (heads.some((head) => head.name === relation)) fail(at, what + ' cannot depend on its own result through ' + relation);
     if (seen.has(relation)) continue;
     seen.add(relation);
     for (const rule of rules) {
-      if (rule.heads.some((head) => head.name === relation)) pending.push(...[...rule.positive, ...rule.negative].map((goal) => goal.name));
+      if (rule.heads.some((head) => head.name === relation)) pending.push(...bodyOf(rule).map((goal) => goal.name));
     }
   }
 }
@@ -550,7 +614,7 @@ function read(text, file, program) {
   let section, rule;
   const finish = () => {
     // Alternatives and denials about named things need no condition.
-    if (rule && !rule.positive.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
+    if (rule && !rule.positive.length && !rule.totals.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
       fail(rule.at, 'a rule needs a positive relation');
     }
     rule = null;
@@ -579,13 +643,14 @@ function read(text, file, program) {
       }
       else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
-        rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], some: new Map(), amounts: program.amounts, unknown: [] };
+        rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], totals: [], some: new Map(), amounts: program.amounts, unknown: [] };
         const parts = alternatives(whole(title, at));
         for (const part of parts) {
           if (!comparisonIn(part)) rule.heads.push(denial(part, at, variables, labels));
           else {
             if (/^never\s/.test(part)) fail(at, 'turn the comparison around instead of writing never');
             const bound = comparison(part, at, rule);
+            if (bound.totals.length) fail(at, 'calculate ' + bound.totals[0].name + ' in a condition, not in the rule head');
             if (!bound.unknown) fail(at, 'a comparison in a rule head is about an unknown amount such as income(?person)');
             if (bound.symbol === '=' && parts.length > 1) fail(at, 'an alternative cannot be an equality; write one rule with >= and one with <=');
             rule.bounds.push(bound);
@@ -698,23 +763,36 @@ export function compileMd(inputs, rdf = [], logic = null) {
   const { emit, clauses, sources, stateHelpers } = statements();
   const amounts = data.amounts.size > 0;
   // What a profile concludes can hold decimals that the data do not.
-  const decimals = amounts || rules.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+  const used = new Set(rules.flatMap(({ totals }) => totals.map(({ name }) => name)));
+  const decimals = amounts || [...used].some((name) => name !== 'count') || rules.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
     rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
   const dates = logic !== null || [...facts, ...published, ...rules.flatMap(({ heads, positive }) => [...heads, ...positive])].some(({ args }) => args.some(hasDate)) ||
-    rules.some((rule) => rule.tests.some(({ left, right }) => hasDate(left.value) || hasDate(right.value)));
+    rules.some((rule) => rule.tests.some(({ left, right }) => hasDate(left.value) || hasDate(right.value)) || rule.totals.some(({ value, atoms }) => (value && hasDate(value.value)) || atoms.some(({ args }) => args.some(hasDate))));
   const witnesses = new Map(), names = new Map();
   // The names a statement gives the variables of its clause, for its proofs.
   const named = (variables) => names.set(sources.length, new Map([...variables].map(([label, variable]) => [variable.name, label])));
-  for (const fact of facts) emit('fact', relation(fact), [], fact.at.line, fact.at.file);
-  for (const fact of published) emit('fact', new Struct('$md:' + fact.name, fact.args), [], null, fact.file);
+  // Facts are a set, and a total must not count one twice that is written twice.
+  const stated = new Set(), again = (fact) => used.size > 0 && stated.size === stated.add(write(fact)).size;
+  for (const fact of facts) {
+    const goal = relation(fact);
+    if (!again(goal)) emit('fact', goal, [], fact.at.line, fact.at.file);
+  }
+  for (const fact of published) {
+    const goal = new Struct('$md:' + fact.name, fact.args);
+    if (!again(goal)) emit('fact', goal, [], null, fact.file);
+  }
   for (const rule of rules) {
     const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
-    const { goals, known, calculation } = tests(rule, decimals, dates);
+    for (const { name, atoms } of rule.totals) for (const goal of atoms) settled(goal, 'use ' + name + ' on a relation that a rule concludes with certain ' + goal.name + '(...)');
+    const { goals, known, calculation, inside, locals } = tests(rule, decimals, dates, relation);
+    const outside = [...heads, ...negative, ...denied].flatMap(({ args }) => args);
     const serial = { next: 0 };
     const compared = rule.sums.flatMap((item) => sums(item, rule, known, serial, goals));
     const bounded = bounds.map((item) => sums(item, rule, known, serial, goals));
     for (const [label, variable] of variables) {
+      if (inside.has(variable) && !outside.includes(variable) && !rule.some.has(variable)) continue;
+      if (inside.has(variable)) fail(at, label + ' has a value only inside ' + inside.get(variable) + '; it also needs a positive body relation, which then gives one total for each ' + label);
       if (!known.has(variable) && !rule.some.has(variable)) fail(at, label + ' needs a positive body relation, a calculation or some ' + label);
     }
     for (const [label, variable] of variables) {
@@ -726,6 +804,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
     if (about && concluded) fail(about.at, 'a condition with certain cannot lead to ' + concluded.name + ', which a case decides');
     if (about && bounds.length) fail(about.at, 'a condition with certain cannot lead to a comparison of unknown amounts, which a case decides');
     introduced(rule, known, concluded !== undefined || bounds.length > 0);
+    if (rule.totals.length) checkCreation({ heads, positive: [], negative: [], totals: rule.totals }, rule.totals[0].at, rule.totals[0].name, rules);
     if (calculation) checkCreation(rule, calculation, 'a calculation', rules);
     if (rule.some.size) checkCreation(rule, rule.some.values().next().value, 'a new thing', rules);
     const body = positive.map(relation);
@@ -735,7 +814,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
     const literals = [...heads.map(relation), ...bounded.flat()];
     for (const conclusion of equality ? literals : [literals.length > 1 ? call('or', ...literals) : literals[0]]) {
       emit(body.length ? 'forward' : 'fact', conclusion, body, at.line, at.file);
-      named(variables);
+      named([...variables, ...locals]);
     }
     // A variable of the head that the body leaves open receives a Skolem term
     // with this rule's number and the variable's name in LS.
@@ -772,6 +851,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
   }
   const page = sources.length, items = new Set();
   if (decimals || logic) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules(dates));
+  if (used.size) stateHelpers('Logic Markdown totals', totalRules(used));
   if (amounts) stateHelpers('Logic Markdown unknown amounts', SUM_RULES);
   if (logic) {
     const { facts, rules } = valueRules(rdf);
@@ -789,6 +869,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
   if (open.size || amounts || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
     for (const source of sources.slice(0, page)) source.cases = true;
   }
+  if (totalTables(used)) stateHelpers('Tables of totals', totalTables(used));
   const program = new Program(sources);
   program.locate = ({ id }, message) => {
     const { file, line } = program.sources[id - 1];
@@ -831,6 +912,7 @@ function presenter({ compiled: { labels, witnesses, files } }) {
     if (thing.name === '$local') shared.set(thing.args[1], (shared.get(thing.args[1]) ?? 0) + 1);
   }
   const show = (arg) => {
+    if (arg instanceof Var) return '?' + escape(arg.name);
     if (!(arg instanceof Struct) || isDecimal(arg) || isDate(arg)) return escape(literal(arg));
     const key = write(arg);
     if (arg.name === 'iri') return linked(arg.args[0], labels.get(key));
@@ -955,6 +1037,12 @@ function exactQuotient(numerator, denominator) {
 // A triple of the data or of an RDF profile.
 const isTriple = (goal) => goal instanceof Struct && ['rdf', 'ent_report', 'odrl_input'].includes(goal.name);
 
+// A guard of a calculation states what its error message asks for.
+export function guardText({ name, args }) {
+  const guard = name === 'once' && args[0].name === 'or' ? args[0].args[1] : null;
+  return guard?.name === 'raise_error' ? escape(String(guard.args[0]).replace(/^arithmetic: /, '')) : null;
+}
+
 // Markdown for a premise, with its data escaped and its links live. A goal
 // that Logic Markdown cannot write is shown by other.
 export function describe(goal, show, other = (goal) => escape(write(goal))) {
@@ -963,6 +1051,11 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
   if (goal.name === 'md:compare') return describe(call(...goal.args), show, other);
   const inner = (arg) => describe(arg, show, other);
   if (!(goal instanceof Struct) || ['iri', '$local', 'skolem', 'bnode', 'triple', 'literal', 'decimal', '$date'].includes(goal.name)) return show(goal);
+  const collected = (list) => (list === '[]' ? '\\[\\]' : show(list));
+  if (isCollection(goal)) {
+    return 'every ' + show(goal.args[0]) + ' for ' + conjuncts(goal.args[1]).map((goal) => guardText(goal) ?? inner(goal)).join(', ') + ': ' + collected(goal.args[2]);
+  }
+  if (TOTALS.includes(goal.name.slice(3)) && goal.name.startsWith('md:') && goal.args.length === 2) return inner(goal.args[1]) + ' = ' + goal.name.slice(3) + '(' + collected(goal.args[0]) + ')';
   if (goal.name === 'cases:clause') {
     // Of the literals of which one holds, the denied atoms read as conditions.
     const clause = properListItems(goal.args[1]), denied = clause.filter(({ name }) => name === 'never');
@@ -997,17 +1090,28 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
   return spelled ? spelled[0] + '(' + goal.args.map(inner).join(', ') + ')' : other(goal);
 }
 
+// A total in a step as its rule writes it, with the values of the other
+// variables, and the facts that it is about.
+function describeTotal(total, show) {
+  const { name, item, atoms, body, result } = total, last = body.at(-1);
+  const calculated = item instanceof Var && last.name === 'once' && ['is', 'md:is'].includes(last.args[0].name) && last.args[0].args[0].name === item.name;
+  const value = name === 'count' ? '' : describe(calculated ? last.args[0].args[1] : item, show) + ' for ';
+  return show(result) + ' = ' + name + '(' + value + atoms.map((atom) => describe(atom, show)).join(', ') + ')';
+}
+
 // Follow only the steps reachable from answers. A shared premise needs
 // just one explanation, even when many paths reach it.
 export function explainMd(loaded, document) {
   const report = checkProof(loaded.program, document);
   if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
-  const { claims, certificate, stepOf } = readProof(document);
+  const { claims, certificate, stepOf, goals } = readProof(document);
   const { program } = loaded, show = presenter(loaded);
   const lines = [answers(report, loaded, show).trimEnd(), '', '## Evidence', ''];
   const pending = claims.includes('false') ? [] : claims.flatMap((claim) => stepOf(claim).uses);
   const { published, items, switches } = loaded.compiled;
   const shown = new Set();
+  let known = null;
+  const facts = () => (known ??= Map.groupBy([...program.sources.filter(({ kind }) => kind === 'fact').map(({ head }) => head), ...goals()].filter(({ name }) => name?.startsWith('$md:')), ({ name }) => name));
   const given = (statements) => statements.map((term) => describe(term, show)).join('; ');
   // A single literal of a case that holds is explained as that literal.
   const plainly = (goal) => {
@@ -1051,8 +1155,16 @@ export function explainMd(loaded, document) {
     else {
       const id = Number(step.by.args[0]);
       const source = program.sources[(program.byId.get(id).origin || id) - 1];
-      const uses = step.uses.filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
-      const reasons = uses.filter((term) => !items.has(source) || isTriple(term)).filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => describe(term, show));
+      const labels = loaded.compiled.variables.get(program.byId.get(id).origin || id), totals = new Map();
+      for (const i of step.uses.keys()) {
+        const total = totalOf(step.uses, i), written = total && totalOf(program.byId.get(id).body, i);
+        if (!total) continue;
+        totals.set(step.uses[i], describeTotal(written ? relabeled(total, written, labels) : total, show));
+        totals.set(step.uses[i - 1], null);
+        pending.push(...factsOf(total.atoms, facts()));
+      }
+      const uses = step.uses.filter((term) => totals.get(term) !== null).filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
+      const reasons = uses.filter((term) => !items.has(source) || isTriple(term)).filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => totals.get(term) ?? describe(term, show));
       const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
       lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);
       for (const premise of uses) if (premise.name.startsWith('$md:') || isTriple(premise) || ['never', 'certain'].includes(premise.name)) pending.push(premise);

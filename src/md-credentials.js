@@ -71,8 +71,8 @@ function operand(term, at) {
   fail(at, 'a comparison here is about whole numbers, with +, - and *');
 }
 
-function clause({ at, heads, bounds, positive, negative, denied, tests, sums, some, variables }) {
-  if (heads.length !== 1 || heads[0].never || bounds.length || negative.length || denied.length || sums.length || some.size || positive.some(({ asks }) => asks)) {
+function clause({ at, heads, bounds, positive, negative, denied, tests, sums, totals, some, variables }) {
+  if (heads.length !== 1 || heads[0].never || bounds.length || negative.length || denied.length || sums.length || totals.length || some.size || positive.some(({ asks }) => asks)) {
     fail(at, 'a rule about signed facts has one relation as its heading, and relations and comparisons as conditions');
   }
   const known = new Set(positive.flatMap(({ args }) => args));
