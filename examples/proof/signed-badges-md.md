@@ -30,7 +30,7 @@
 
 ### question 1([Alice](https://example.org/badges#alice), [finance](https://example.org/badges#finance))
 
-Clause 17, line 120:
+Clause 17, line 122:
 
 | ?person | ?department |
 | --- | --- |
@@ -40,7 +40,7 @@ Clause 17, line 120:
 
 ### granted([Alice](https://example.org/badges#alice), [finance](https://example.org/badges#finance))
 
-Clause 15, line 105:
+Clause 15, line 107:
 
 | ?person | ?department | ?request | ?level | ?message | ?minimum |
 | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Clause 15, line 105:
 
 ### asks([Alice](https://example.org/badges#alice), [finance](https://example.org/badges#finance), <https://example.org/badges#request1>)
 
-Clause 14, line 98:
+Clause 14, line 100:
 
 | ?request | ?person | ?message | ?department |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Clause 14, line 98:
 
 ### requester(<https://example.org/badges#request1>, [Alice](https://example.org/badges#alice), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 319, line 20:
+Clause 319, line 22:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Clause 432.
 
 ### department(<https://example.org/badges#request1>, [finance](https://example.org/badges#finance), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 322, line 21:
+Clause 322, line 23:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Clause 433.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester](https://example.org/badges#requester))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester](https://example.org/badges#requester))
 
-Clause 5, line 54:
+Clause 5, line 56:
 
 | ?request | ?person | ?message |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Clause 5, line 54:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, <https://example.org/badges#readerKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ Clause 502.
 
 ### holder(<https://example.org/badges#readerKey>, [badge readers](https://example.org/badges#readers))
 
-Clause 339, line 36:
+Clause 339, line 38:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -154,7 +154,7 @@ Clause 347.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department](https://example.org/badges#department))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department](https://example.org/badges#department))
 
-Clause 6, line 58:
+Clause 6, line 60:
 
 | ?request | ?department | ?message |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Clause 6, line 58:
 
 ### clearance([Alice](https://example.org/badges#alice), 3, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 325, line 22:
+Clause 325, line 24:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -192,7 +192,7 @@ Clause 421.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance](https://example.org/badges#clearance))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance](https://example.org/badges#clearance))
 
-Clause 7, line 62:
+Clause 7, line 64:
 
 | ?person | ?level | ?message |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ Clause 7, line 62:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, <https://example.org/badges#hrKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -231,7 +231,7 @@ Clause 501.
 
 ### holder(<https://example.org/badges#hrKey>, [HR office](https://example.org/badges#hrOffice))
 
-Clause 339, line 36:
+Clause 339, line 38:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -247,7 +247,7 @@ Clause 345.
 
 ### minimum([finance](https://example.org/badges#finance), 3)
 
-Clause 12, line 88:
+Clause 12, line 90:
 
 | ?department | ?level |
 | --- | --- |
@@ -257,7 +257,7 @@ Clause 12, line 88:
 
 ### requires([finance](https://example.org/badges#finance), 3)
 
-Clause 341, line 37:
+Clause 341, line 39:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -273,7 +273,7 @@ Clause 344.
 
 ### question 1([Alice](https://example.org/badges#alice), [payroll](https://example.org/badges#payroll))
 
-Clause 17, line 120:
+Clause 17, line 122:
 
 | ?person | ?department |
 | --- | --- |
@@ -283,7 +283,7 @@ Clause 17, line 120:
 
 ### granted([Alice](https://example.org/badges#alice), [payroll](https://example.org/badges#payroll))
 
-Clause 15, line 105:
+Clause 15, line 107:
 
 | ?person | ?department | ?request | ?level | ?message | ?minimum |
 | --- | --- | --- | --- | --- | --- |
@@ -299,7 +299,7 @@ Clause 15, line 105:
 
 ### asks([Alice](https://example.org/badges#alice), [payroll](https://example.org/badges#payroll), <https://example.org/badges#request4>)
 
-Clause 14, line 98:
+Clause 14, line 100:
 
 | ?request | ?person | ?message | ?department |
 | --- | --- | --- | --- |
@@ -312,7 +312,7 @@ Clause 14, line 98:
 
 ### requester(<https://example.org/badges#request4>, [Alice](https://example.org/badges#alice), <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 319, line 20:
+Clause 319, line 22:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -327,7 +327,7 @@ Clause 488.
 
 ### department(<https://example.org/badges#request4>, [payroll](https://example.org/badges#payroll), <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 322, line 21:
+Clause 322, line 23:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -342,7 +342,7 @@ Clause 489.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester](https://example.org/badges#requester))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -355,7 +355,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester](https://example.org/badges#requester))
 
-Clause 5, line 54:
+Clause 5, line 56:
 
 | ?request | ?person | ?message |
 | --- | --- | --- |
@@ -365,7 +365,7 @@ Clause 5, line 54:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, <https://example.org/badges#readerKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -381,7 +381,7 @@ Clause 506.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department](https://example.org/badges#department))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -394,7 +394,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department](https://example.org/badges#department))
 
-Clause 6, line 58:
+Clause 6, line 60:
 
 | ?request | ?department | ?message |
 | --- | --- | --- |
@@ -404,7 +404,7 @@ Clause 6, line 58:
 
 ### minimum([payroll](https://example.org/badges#payroll), 3)
 
-Clause 13, line 92:
+Clause 13, line 94:
 
 | ?department | ?other | ?message | ?level |
 | --- | --- | --- | --- |
@@ -416,7 +416,7 @@ Clause 13, line 92:
 
 ### sameAs([payroll](https://example.org/badges#payroll), [finance](https://example.org/badges#finance), <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 
-Clause 328, line 23:
+Clause 328, line 25:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -431,7 +431,7 @@ Clause 478.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as](http://www.w3.org/2002/07/owl#sameAs))
 
-Clause 10, line 74:
+Clause 10, line 76:
 
 | ?message | ?statement | ?key | ?party |
 | --- | --- | --- | --- |
@@ -444,7 +444,7 @@ Clause 10, line 74:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as](http://www.w3.org/2002/07/owl#sameAs))
 
-Clause 8, line 66:
+Clause 8, line 68:
 
 | ?department | ?other | ?message |
 | --- | --- | --- |
@@ -454,7 +454,7 @@ Clause 8, line 66:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, <https://example.org/badges#securityKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -470,7 +470,7 @@ Clause 505.
 
 ### holder(<https://example.org/badges#securityKey>, [security office](https://example.org/badges#security))
 
-Clause 339, line 36:
+Clause 339, line 38:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -486,7 +486,7 @@ Clause 349.
 
 ### asks([Mallory](https://example.org/badges#mallory), [finance](https://example.org/badges#finance), <https://example.org/badges#request2>)
 
-Clause 14, line 98:
+Clause 14, line 100:
 
 | ?request | ?person | ?message | ?department |
 | --- | --- | --- | --- |
@@ -499,7 +499,7 @@ Clause 14, line 98:
 
 ### requester(<https://example.org/badges#request2>, [Mallory](https://example.org/badges#mallory), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 319, line 20:
+Clause 319, line 22:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -514,7 +514,7 @@ Clause 434.
 
 ### department(<https://example.org/badges#request2>, [finance](https://example.org/badges#finance), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 322, line 21:
+Clause 322, line 23:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -529,7 +529,7 @@ Clause 435.
 
 ### asks([Bob](https://example.org/badges#bob), [finance](https://example.org/badges#finance), <https://example.org/badges#request3>)
 
-Clause 14, line 98:
+Clause 14, line 100:
 
 | ?request | ?person | ?message | ?department |
 | --- | --- | --- | --- |
@@ -542,7 +542,7 @@ Clause 14, line 98:
 
 ### requester(<https://example.org/badges#request3>, [Bob](https://example.org/badges#bob), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 319, line 20:
+Clause 319, line 22:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -557,7 +557,7 @@ Clause 436.
 
 ### department(<https://example.org/badges#request3>, [finance](https://example.org/badges#finance), <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 322, line 21:
+Clause 322, line 23:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -572,7 +572,7 @@ Clause 437.
 
 ### asks([Mallory](https://example.org/badges#mallory), [payroll](https://example.org/badges#payroll), <https://example.org/badges#request5>)
 
-Clause 14, line 98:
+Clause 14, line 100:
 
 | ?request | ?person | ?message | ?department |
 | --- | --- | --- | --- |
@@ -585,7 +585,7 @@ Clause 14, line 98:
 
 ### requester(<https://example.org/badges#request5>, [Mallory](https://example.org/badges#mallory), <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 319, line 20:
+Clause 319, line 22:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -600,7 +600,7 @@ Clause 490.
 
 ### department(<https://example.org/badges#request5>, [payroll](https://example.org/badges#payroll), <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 322, line 21:
+Clause 322, line 23:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -615,7 +615,7 @@ Clause 491.
 
 ### clearance([Mallory](https://example.org/badges#mallory), 2, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 325, line 22:
+Clause 325, line 24:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -630,7 +630,7 @@ Clause 422.
 
 ### clearance([Mallory](https://example.org/badges#mallory), 3, <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>)
 
-Clause 325, line 22:
+Clause 325, line 24:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -645,7 +645,7 @@ Clause 457.
 
 ### clearance([Bob](https://example.org/badges#bob), 3, <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>)
 
-Clause 325, line 22:
+Clause 325, line 24:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -660,7 +660,7 @@ Clause 467.
 
 ### minimum(<https://example.org/badges#hr>, 2)
 
-Clause 12, line 88:
+Clause 12, line 90:
 
 | ?department | ?level |
 | --- | --- |
@@ -670,7 +670,7 @@ Clause 12, line 88:
 
 ### requires(<https://example.org/badges#hr>, 2)
 
-Clause 341, line 37:
+Clause 341, line 39:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12454,7 +12454,7 @@ Clause 1236:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, [clearance](https://example.org/badges#clearance))
 
-Clause 7, line 62:
+Clause 7, line 64:
 
 | ?person | ?level | ?message |
 | --- | --- | --- |
@@ -12464,7 +12464,7 @@ Clause 7, line 62:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, [clearance](https://example.org/badges#clearance))
 
-Clause 7, line 62:
+Clause 7, line 64:
 
 | ?person | ?level | ?message |
 | --- | --- | --- |
@@ -12474,7 +12474,7 @@ Clause 7, line 62:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, [same as](http://www.w3.org/2002/07/owl#sameAs))
 
-Clause 8, line 66:
+Clause 8, line 68:
 
 | ?department | ?other | ?message |
 | --- | --- | --- |
@@ -12484,7 +12484,7 @@ Clause 8, line 66:
 
 ### sameAs([finance](https://example.org/badges#finance), <https://example.org/badges#hr>, <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>)
 
-Clause 328, line 23:
+Clause 328, line 25:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -12495,7 +12495,7 @@ Clause 328, line 23:
 
 ### says(<urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, [required clearance](https://example.org/badges#requiredClearance))
 
-Clause 9, line 70:
+Clause 9, line 72:
 
 | ?department | ?level | ?message |
 | --- | --- | --- |
@@ -12505,7 +12505,7 @@ Clause 9, line 70:
 
 ### claimedMinimum([finance](https://example.org/badges#finance), 1, <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>)
 
-Clause 331, line 24:
+Clause 331, line 26:
 
 | `M` | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- | --- |
@@ -12516,7 +12516,7 @@ Clause 331, line 24:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, <https://example.org/badges#hrKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12532,7 +12532,7 @@ Clause 503.
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, <https://example.org/badges#malloryKey>)
 
-Clause 337, line 31:
+Clause 337, line 33:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12548,7 +12548,7 @@ Clause 504.
 
 ### holder(<https://example.org/badges#malloryKey>, [Mallory](https://example.org/badges#mallory))
 
-Clause 339, line 36:
+Clause 339, line 38:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12560,7 +12560,7 @@ Clause 339, line 36:
 
 ### question 2([Mallory](https://example.org/badges#mallory), [finance](https://example.org/badges#finance))
 
-Clause 19, line 121:
+Clause 19, line 123:
 
 | ?person | ?department |
 | --- | --- |
@@ -12570,7 +12570,7 @@ Clause 19, line 121:
 
 ### refused([Mallory](https://example.org/badges#mallory), [finance](https://example.org/badges#finance))
 
-Clause 16, line 113:
+Clause 16, line 115:
 
 | ?person | ?department | ?request |
 | --- | --- | --- |
@@ -12581,7 +12581,7 @@ Clause 16, line 113:
 
 ### question 2([Bob](https://example.org/badges#bob), [finance](https://example.org/badges#finance))
 
-Clause 19, line 121:
+Clause 19, line 123:
 
 | ?person | ?department |
 | --- | --- |
@@ -12591,7 +12591,7 @@ Clause 19, line 121:
 
 ### refused([Bob](https://example.org/badges#bob), [finance](https://example.org/badges#finance))
 
-Clause 16, line 113:
+Clause 16, line 115:
 
 | ?person | ?department | ?request |
 | --- | --- | --- |
@@ -12602,7 +12602,7 @@ Clause 16, line 113:
 
 ### question 2([Mallory](https://example.org/badges#mallory), [payroll](https://example.org/badges#payroll))
 
-Clause 19, line 121:
+Clause 19, line 123:
 
 | ?person | ?department |
 | --- | --- |
@@ -12612,7 +12612,7 @@ Clause 19, line 121:
 
 ### refused([Mallory](https://example.org/badges#mallory), [payroll](https://example.org/badges#payroll))
 
-Clause 16, line 113:
+Clause 16, line 115:
 
 | ?person | ?department | ?request |
 | --- | --- | --- |
@@ -12623,7 +12623,7 @@ Clause 16, line 113:
 
 ### question 3(4, [clearance](https://example.org/badges#clearance))
 
-Clause 21, line 122:
+Clause 21, line 124:
 
 | ?number | ?statement |
 | --- | --- |
@@ -12633,7 +12633,7 @@ Clause 21, line 122:
 
 ### ignored(4, [clearance](https://example.org/badges#clearance))
 
-Clause 11, line 81:
+Clause 11, line 83:
 
 | ?message | ?statement | ?envelope | ?number |
 | --- | --- | --- | --- |
@@ -12646,7 +12646,7 @@ Clause 11, line 81:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message4>, <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12658,7 +12658,7 @@ Clause 333, line 29:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message4>, 4)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12670,7 +12670,7 @@ Clause 335, line 30:
 
 ### question 3(5, [clearance](https://example.org/badges#clearance))
 
-Clause 21, line 122:
+Clause 21, line 124:
 
 | ?number | ?statement |
 | --- | --- |
@@ -12680,7 +12680,7 @@ Clause 21, line 122:
 
 ### ignored(5, [clearance](https://example.org/badges#clearance))
 
-Clause 11, line 81:
+Clause 11, line 83:
 
 | ?message | ?statement | ?envelope | ?number |
 | --- | --- | --- | --- |
@@ -12693,7 +12693,7 @@ Clause 11, line 81:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message5>, <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12705,7 +12705,7 @@ Clause 333, line 29:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message5>, 5)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12717,7 +12717,7 @@ Clause 335, line 30:
 
 ### question 3(3, [same as](http://www.w3.org/2002/07/owl#sameAs))
 
-Clause 21, line 122:
+Clause 21, line 124:
 
 | ?number | ?statement |
 | --- | --- |
@@ -12727,7 +12727,7 @@ Clause 21, line 122:
 
 ### ignored(3, [same as](http://www.w3.org/2002/07/owl#sameAs))
 
-Clause 11, line 81:
+Clause 11, line 83:
 
 | ?message | ?statement | ?envelope | ?number |
 | --- | --- | --- | --- |
@@ -12740,7 +12740,7 @@ Clause 11, line 81:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message3>, <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12752,7 +12752,7 @@ Clause 333, line 29:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message3>, 3)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12768,7 +12768,7 @@ Clause 372.
 
 ### question 3(6, [required clearance](https://example.org/badges#requiredClearance))
 
-Clause 21, line 122:
+Clause 21, line 124:
 
 | ?number | ?statement |
 | --- | --- |
@@ -12778,7 +12778,7 @@ Clause 21, line 122:
 
 ### ignored(6, [required clearance](https://example.org/badges#requiredClearance))
 
-Clause 11, line 81:
+Clause 11, line 83:
 
 | ?message | ?statement | ?envelope | ?number |
 | --- | --- | --- | --- |
@@ -12791,7 +12791,7 @@ Clause 11, line 81:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message6>, <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12803,7 +12803,7 @@ Clause 333, line 29:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message6>, 6)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12815,7 +12815,7 @@ Clause 335, line 30:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message1>, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12827,7 +12827,7 @@ Clause 333, line 29:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message2>, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12839,7 +12839,7 @@ Clause 333, line 29:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message7>, <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12851,7 +12851,7 @@ Clause 333, line 29:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message8>, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 333, line 29:
+Clause 333, line 31:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12863,7 +12863,7 @@ Clause 333, line 29:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message1>, 1)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12875,7 +12875,7 @@ Clause 335, line 30:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message2>, 2)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12891,7 +12891,7 @@ Clause 366.
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message7>, 7)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |
@@ -12903,7 +12903,7 @@ Clause 335, line 30:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message8>, 8)
 
-Clause 335, line 30:
+Clause 335, line 32:
 
 | `S` | `O` | `G` | `V` |
 | --- | --- | --- | --- |

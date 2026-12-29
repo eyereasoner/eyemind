@@ -4,6 +4,8 @@
      It concludes that Alice enters finance and payroll and that Mallory and
      Bob do not, although HR signs that finance is the same as HR, Mallory
      signs a better clearance and somebody changes what HR signed about Bob.
+     That message, number 5, was changed on purpose, so eyemind warns that
+     its signature does not fit.
      It shows signatures that are checked before the reasoning, with OWL 2 RL
      switched on, and rules about who may state what. -->
 

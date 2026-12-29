@@ -720,7 +720,7 @@ export const tests = [
     await p.open(`${base}#example=signed-badges-md`, 1280, false);
     await p.run();
     assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
-    assert.match(await p.messages(), /message 5: the signature with .*hrKey does not fit the statements/);
+    assert.match(await p.messages(), /message 5: not counted as signed with .*hrKey, because the signature does not fit its statements/);
   }],
 
   ['Logic Script examples run with their referenced documents', async (page, base) => {

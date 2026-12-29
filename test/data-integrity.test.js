@@ -88,7 +88,7 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     const plain = cli(files);
     assert.equal(plain.code, 0);
     assert.equal(plain.stdout, cli(['--owl2rl', ...files]).stdout);
-    assert.match(plain.stderr, /message 5: the signature with https:\/\/example\.org\/badges#hrKey does not fit the statements/);
+    assert.match(plain.stderr, /message 5: not counted as signed with https:\/\/example\.org\/badges#hrKey, because the signature does not fit its statements/);
     assert.match(cli(['--explain', ...files]).stdout, /signed\(<urn:[^>]*message1\/payload>, .*is given in a verified signature in signed-badges-md\.trig/);
     // With the right to say it, HR's sameAs opens the door, so the page is what stops it.
     const page = example(`${name}.md`).replace(/## Expectations[^]*/, '');

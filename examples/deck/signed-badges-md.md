@@ -45,6 +45,8 @@ knows with which key a message was signed, and decides what that is worth.
      It concludes that Alice enters finance and payroll and that Mallory and
      Bob do not, although HR signs that finance is the same as HR, Mallory
      signs a better clearance and somebody changes what HR signed about Bob.
+     That message, number 5, was changed on purpose, so eyemind warns that
+     its signature does not fit.
      It shows signatures that are checked before the reasoning, with OWL 2 RL
      switched on, and rules about who may state what. -->
 
@@ -196,10 +198,10 @@ equate departments. Mallory signed message 4 with a known key that gives no righ
 clearances. Message 5 was changed after HR signed it, so its signature no longer fits.
 Nobody signed message 6.
 
-The command also says on standard error why it does not accept a signature:
+Message 5 was changed on purpose, and eyemind warns about it:
 
 ```
-eyemind: warning: examples/data/signed-badges-md.trig: message 5: the signature with https://example.org/badges#hrKey does not fit the statements
+eyemind: warning: examples/data/signed-badges-md.trig: message 5: not counted as signed with https://example.org/badges#hrKey, because the signature does not fit its statements
 ```
 
 A `sameAs` statement is not bad in itself. The security office may make

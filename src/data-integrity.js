@@ -124,7 +124,7 @@ export function verifiedMethods(quads, keys, refused = () => {}) {
         continue;
       }
       if (valid) methods.push(method);
-      else refused(`the signature with ${method.args[0]} does not fit the statements`);
+      else refused(`not counted as signed with ${method.args[0]}, because the signature does not fit its statements`);
     }
   }
   return methods;
