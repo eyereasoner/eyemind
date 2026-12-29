@@ -6,13 +6,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### ancestor(Alice, ?descendant)
 
-| descendant |
-| --- |
-| Ben |
-| Cleo |
-| Dana |
-| Eli |
-| Finn |
+- ancestor(Alice, Ben)
+- ancestor(Alice, Cleo)
+- ancestor(Alice, Dana)
+- ancestor(Alice, Eli)
+- ancestor(Alice, Finn)
 
 ### ancestor(Ben, Finn)
 

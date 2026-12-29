@@ -8,11 +8,7 @@ we say about the finish?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

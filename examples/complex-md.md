@@ -11,41 +11,30 @@ minus 1, and with angles we even get i to the power i.
 
 ## Facts
 
-These numbers have whole parts, so their products are exact.
+Each number has a name, a real part and an imaginary part. These parts are whole, so
+their products are exact.
 
-### whole
-
-| Number | Real | Imaginary |
-| --- | ---: | ---: |
-| 1 | 1 | 0 |
-| 2 | 2 | 0 |
-| i | 0 | 1 |
-| minus 1 | -1 | 0 |
-| minus i | 0 | -1 |
-| 2 + i | 2 | 1 |
-| minus 2 - i | -2 | -1 |
-| 3 + 4i | 3 | 4 |
-| minus 4 + 3i | -4 | 3 |
+- whole(1, 1, 0)
+- whole(2, 2, 0)
+- whole(i, 0, 1)
+- whole(minus 1, -1, 0)
+- whole(minus i, 0, -1)
+- whole(2 + i, 2, 1)
+- whole(minus 2 - i, -2, -1)
+- whole(3 + 4i, 3, 4)
+- whole(minus 4 + 3i, -4, 3)
 
 These have decimals. The last three are rounded values of e and of pi.
 
-### decimal
+- decimal(half, 0.5, 0)
+- decimal(e, 2.718281828459045, 0)
+- decimal(pi times i, 0, 3.141592653589793)
+- decimal(minus half pi, -1.5707963267948966, 0)
 
-| Number | Real | Imaginary |
-| --- | ---: | ---: |
-| half | 0.5 | 0 |
-| e | 2.718281828459045 | 0 |
-| pi times i | 0 | 3.141592653589793 |
-| minus half pi | -1.5707963267948966 | 0 |
+Which powers do we expect? A claim gives the base, the exponent and the result.
 
-Which powers do we expect?
-
-### claim
-
-| Base | Exponent | Result |
-| --- | --- | --- |
-| minus 1 | half | i |
-| e | pi times i | minus 1 |
+- claim(minus 1, half, i)
+- claim(e, pi times i, minus 1)
 
 ## Rules
 

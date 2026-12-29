@@ -17,8 +17,8 @@ LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
-Logic Markdown (`.md`) compiles tables, rules, questions and expectations to LS,
-with links as IRIs, `#name` links as blank nodes of one file, `some ?x` for existential
+Logic Markdown (`.md`) compiles lists of facts, rules, questions and expectations to LS,
+with links as IRIs, also as reference links whose addresses stand apart and as names of relations, `#name` links as blank nodes of one file, `some ?x` for existential
 rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions,
 and facts from RDF data and RDF Messages through the properties and classes under `## Data`.
 It runs as a command-line
@@ -105,7 +105,7 @@ instead.
     explained in English from its checked proof.
   - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
-    `md-lines.js` reads lines, quoted fields and links for the compiler and `md-preview.js`,
+    `md-lines.js` reads lines, quoted fields, links and their references for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
     `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message;
     with RDF profiles, rules read their working graph and reports instead, and state RDF values as `rdfValue` does.

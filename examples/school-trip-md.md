@@ -9,21 +9,15 @@ tickets, so the total decides.
 
 ## Facts
 
-All prices are in euros.
+An outing has the price of the coach and of one ticket. All prices are in euros.
 
-### outing
+- outing(Science museum, 240, 9)
+- outing(City farm, 310, 4)
+- outing(Planetarium, 180, 14)
 
-| Outing | Coach | Ticket per child |
-| --- | ---: | ---: |
-| Science museum | 240 | 9 |
-| City farm | 310 | 4 |
-| Planetarium | 180 | 14 |
+The group has 28 children and a budget.
 
-### group
-
-| Children | Budget |
-| ---: | ---: |
-| 28 | 500 |
+- group(28, 500)
 
 ## Rules
 

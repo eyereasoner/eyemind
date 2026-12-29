@@ -38,11 +38,7 @@ question without looking at the car?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -96,9 +92,7 @@ Every colour and every finish.
 ```text
 ### certain inspect(?car)
 
-| car |
-| --- |
-| beetle |
+- certain inspect(beetle)
 
 ### open inspect(?car)
 
@@ -106,9 +100,7 @@ No answers.
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), never green(beetle) |
+- open green(beetle): blue(beetle), never green(beetle)
 ```
 
 ## What the proof establishes

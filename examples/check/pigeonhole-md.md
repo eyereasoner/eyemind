@@ -6,9 +6,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### certain crowded(?place)
 
-| place |
-| --- |
-| loft |
+- certain crowded(loft)
 
 ## What was checked
 

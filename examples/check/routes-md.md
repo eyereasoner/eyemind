@@ -6,11 +6,9 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### reachable(?stop)
 
-| stop |
-| --- |
-| East Pier |
-| Market |
-| Park |
+- reachable(East Pier)
+- reachable(Market)
+- reachable(Park)
 
 ### reachable(Hill)
 

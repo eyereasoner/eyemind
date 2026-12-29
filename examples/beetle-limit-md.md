@@ -8,11 +8,7 @@ Is that enough to require one now?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

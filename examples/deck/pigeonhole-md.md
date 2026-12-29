@@ -23,7 +23,7 @@ of it: their length grows exponentially with the number of pigeons. Proofs that 
 
 ## What we tell eyemind
 
-A share says how much of a pigeon is in a hole. No table gives the shares, so
+A share says how much of a pigeon is in a hole. No fact gives the shares, so
 they are unknown amounts. The rules say only that none is negative, that the
 shares of one pigeon make one whole pigeon, and that the shares in one hole
 make at most one, or else the loft is crowded.
@@ -39,28 +39,20 @@ Nobody tells us who sleeps where. Is some hole crowded?
 
 ## Facts
 
-### pigeon
+- pigeon(Ada)
+- pigeon(Bas)
+- pigeon(Cleo)
+- pigeon(Dirk)
+- pigeon(Eva)
 
-| Pigeon |
-| --- |
-| Ada |
-| Bas |
-| Cleo |
-| Dirk |
-| Eva |
-
-### hole
-
-| Hole |
-| --- |
-| north |
-| east |
-| south |
-| west |
+- hole(north)
+- hole(east)
+- hole(south)
+- hole(west)
 
 ## Rules
 
-A share says how much of a pigeon is in a hole. No table gives it.
+A share says how much of a pigeon is in a hole. No fact gives it.
 
 ### share(?pigeon, ?hole) >= 0
 
@@ -93,9 +85,7 @@ A hole holds one pigeon at most, or the loft is crowded.
 ```text
 ### certain crowded(?place)
 
-| place |
-| --- |
-| loft |
+- certain crowded(loft)
 ```
 
 ## What the proof establishes
@@ -117,6 +107,6 @@ node bin/eyemind.js --explain examples/pigeonhole-md.md
 node bin/eyemind.js --prove-and-check --to md examples/pigeonhole-md.md
 ```
 
-Send Eva away: delete the row with Eva and ` + share(Eva, ?hole)` in the last
+Send Eva away: delete the fact about Eva and ` + share(Eva, ?hole)` in the last
 rule. Ask `open crowded(?place)` as well, and delete the section with the
 expectation. The answer now gives each of the four pigeons a hole of its own.

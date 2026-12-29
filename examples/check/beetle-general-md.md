@@ -6,21 +6,15 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### certain beautiful(?car)
 
-| car |
-| --- |
-| beetle |
+- certain beautiful(beetle)
 
 ### certain visible(?car)
 
-| car |
-| --- |
-| beetle |
+- certain visible(beetle)
 
 ### open nice(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle) |
+- open nice(beetle): beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle)
 
 ## What was checked
 

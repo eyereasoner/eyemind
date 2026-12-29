@@ -32,11 +32,7 @@ an extra step?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -88,21 +84,15 @@ Green reaches beauty through nice, and blue reaches it directly.
 ```text
 ### certain beautiful(?car)
 
-| car |
-| --- |
-| beetle |
+- certain beautiful(beetle)
 
 ### certain visible(?car)
 
-| car |
-| --- |
-| beetle |
+- certain visible(beetle)
 
 ### open nice(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle) |
+- open nice(beetle): beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle)
 ```
 
 ## What the proof establishes

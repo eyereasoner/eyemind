@@ -2,18 +2,16 @@
 
 ### handBack(?item, ?person)
 
-| item | person |
-| --- | --- |
-| [umbrella with a wooden handle](#umbrella-1) | Nora |
+- handBack([umbrella with a wooden handle], Nora)
 
 ### disputed(?item)
 
-| item |
-| --- |
-| [umbrella with a torn edge](#umbrella-2) |
+- disputed([umbrella with a torn edge])
 
 ### keep(?item)
 
-| item |
-| --- |
-| [scarf](#scarf) |
+- keep([scarf])
+
+[umbrella with a wooden handle]: #umbrella-1
+[umbrella with a torn edge]: #umbrella-2
+[scarf]: #scarf

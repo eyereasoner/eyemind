@@ -8,11 +8,7 @@ an extra step?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

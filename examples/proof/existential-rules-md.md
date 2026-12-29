@@ -4,133 +4,105 @@
 
 ### hasParent(?child, ?parent)
 
-| child | parent |
-| --- | --- |
-| Ann | some parent(Ann) |
-| Bob | some parent(Bob) |
-| Dan | Eve |
-| Fay | Eve |
+- hasParent(Ann, some parent(Ann))
+- hasParent(Bob, some parent(Bob))
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### sibling(?one, ?other)
 
-| one | other |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- sibling(Dan, Fay)
+- sibling(Fay, Dan)
 
 ### invoice(?customer, ?invoice)
 
-| customer | invoice |
-| --- | --- |
-| Carl | some invoice(Carl) |
-| Dora | some invoice(Dora) |
+- invoice(Carl, some invoice(Carl))
+- invoice(Dora, some invoice(Dora))
 
 ### attends(?person, ?meeting)
 
-| person | meeting |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
-| Dora | some meeting(Ann, Dora) |
+- attends(Ann, some meeting(Ann, Dora))
+- attends(Dora, some meeting(Ann, Dora))
 
 ## Steps
 
 ### question 1(Ann, some parent(Ann))
 
-Clause 16, line 83:
+Clause 16, line 69:
 
-| ?child | ?parent |
-| --- | --- |
-| Ann | some parent(Ann) |
+?child = Ann, ?parent = some parent(Ann)
 
 - hasParent(Ann, some parent(Ann))
 
 ### hasParent(Ann, some parent(Ann))
 
-Clause 9, line 44:
+Clause 9, line 30:
 
-| ?child | ?parent |
-| --- | --- |
-| Ann | some parent(Ann) |
+?child = Ann, ?parent = some parent(Ann)
 
 - person(Ann)
 
 ### question 1(Bob, some parent(Bob))
 
-Clause 16, line 83:
+Clause 16, line 69:
 
-| ?child | ?parent |
-| --- | --- |
-| Bob | some parent(Bob) |
+?child = Bob, ?parent = some parent(Bob)
 
 - hasParent(Bob, some parent(Bob))
 
 ### hasParent(Bob, some parent(Bob))
 
-Clause 9, line 44:
+Clause 9, line 30:
 
-| ?child | ?parent |
-| --- | --- |
-| Bob | some parent(Bob) |
+?child = Bob, ?parent = some parent(Bob)
 
 - person(Bob)
 
 ### question 1(Dan, Eve)
 
-Clause 16, line 83:
+Clause 16, line 69:
 
-| ?child | ?parent |
-| --- | --- |
-| Dan | Eve |
+?child = Dan, ?parent = Eve
 
 - hasParent(Dan, Eve)
 
 ### hasParent(Dan, Eve)
 
-Clause 10, line 49:
+Clause 10, line 35:
 
-| ?child | ?parent |
-| --- | --- |
-| Dan | Eve |
+?child = Dan, ?parent = Eve
 
 - knownParent(Dan, Eve)
 
 ### question 1(Fay, Eve)
 
-Clause 16, line 83:
+Clause 16, line 69:
 
-| ?child | ?parent |
-| --- | --- |
-| Fay | Eve |
+?child = Fay, ?parent = Eve
 
 - hasParent(Fay, Eve)
 
 ### hasParent(Fay, Eve)
 
-Clause 10, line 49:
+Clause 10, line 35:
 
-| ?child | ?parent |
-| --- | --- |
-| Fay | Eve |
+?child = Fay, ?parent = Eve
 
 - knownParent(Fay, Eve)
 
 ### question 2(Dan, Fay)
 
-Clause 18, line 84:
+Clause 18, line 70:
 
-| ?one | ?other |
-| --- | --- |
-| Dan | Fay |
+?one = Dan, ?other = Fay
 
 - sibling(Dan, Fay)
 
 ### sibling(Dan, Fay)
 
-Clause 11, line 53:
+Clause 11, line 39:
 
-| ?one | ?parent | ?other |
-| --- | --- | --- |
-| Dan | Eve | Fay |
+?one = Dan, ?parent = Eve, ?other = Fay
 
 - hasParent(Dan, Eve)
 - hasParent(Fay, Eve)
@@ -138,21 +110,17 @@ Clause 11, line 53:
 
 ### question 2(Fay, Dan)
 
-Clause 18, line 84:
+Clause 18, line 70:
 
-| ?one | ?other |
-| --- | --- |
-| Fay | Dan |
+?one = Fay, ?other = Dan
 
 - sibling(Fay, Dan)
 
 ### sibling(Fay, Dan)
 
-Clause 11, line 53:
+Clause 11, line 39:
 
-| ?one | ?parent | ?other |
-| --- | --- | --- |
-| Fay | Eve | Dan |
+?one = Fay, ?parent = Eve, ?other = Dan
 
 - hasParent(Fay, Eve)
 - hasParent(Dan, Eve)
@@ -160,91 +128,73 @@ Clause 11, line 53:
 
 ### question 3(Carl, some invoice(Carl))
 
-Clause 20, line 85:
+Clause 20, line 71:
 
-| ?customer | ?invoice |
-| --- | --- |
-| Carl | some invoice(Carl) |
+?customer = Carl, ?invoice = some invoice(Carl)
 
 - invoice(Carl, some invoice(Carl))
 
 ### invoice(Carl, some invoice(Carl))
 
-Clause 12, line 61:
+Clause 12, line 47:
 
-| ?customer | ?product | ?invoice |
-| --- | --- | --- |
-| Carl | lamp | some invoice(Carl) |
+?customer = Carl, ?product = lamp, ?invoice = some invoice(Carl)
 
 - ordered(Carl, lamp)
 
 ### question 3(Dora, some invoice(Dora))
 
-Clause 20, line 85:
+Clause 20, line 71:
 
-| ?customer | ?invoice |
-| --- | --- |
-| Dora | some invoice(Dora) |
+?customer = Dora, ?invoice = some invoice(Dora)
 
 - invoice(Dora, some invoice(Dora))
 
 ### invoice(Dora, some invoice(Dora))
 
-Clause 12, line 61:
+Clause 12, line 47:
 
-| ?customer | ?product | ?invoice |
-| --- | --- | --- |
-| Dora | chair | some invoice(Dora) |
+?customer = Dora, ?product = chair, ?invoice = some invoice(Dora)
 
 - ordered(Dora, chair)
 
 ### question 4(Ann, some meeting(Ann, Dora))
 
-Clause 22, line 86:
+Clause 22, line 72:
 
-| ?person | ?meeting |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
+?person = Ann, ?meeting = some meeting(Ann, Dora)
 
 - attends(Ann, some meeting(Ann, Dora))
 
 ### attends(Ann, some meeting(Ann, Dora))
 
-Clause 14, line 73:
+Clause 14, line 59:
 
-| ?person | ?other | ?meeting |
-| --- | --- | --- |
-| Ann | Dora | some meeting(Ann, Dora) |
+?person = Ann, ?other = Dora, ?meeting = some meeting(Ann, Dora)
 
 - meeting(Ann, Dora, some meeting(Ann, Dora))
 
 ### meeting(Ann, Dora, some meeting(Ann, Dora))
 
-Clause 13, line 68:
+Clause 13, line 54:
 
-| ?one | ?other | ?meeting |
-| --- | --- | --- |
-| Ann | Dora | some meeting(Ann, Dora) |
+?one = Ann, ?other = Dora, ?meeting = some meeting(Ann, Dora)
 
 - colleague(Ann, Dora)
 
 ### question 4(Dora, some meeting(Ann, Dora))
 
-Clause 22, line 86:
+Clause 22, line 72:
 
-| ?person | ?meeting |
-| --- | --- |
-| Dora | some meeting(Ann, Dora) |
+?person = Dora, ?meeting = some meeting(Ann, Dora)
 
 - attends(Dora, some meeting(Ann, Dora))
 
 ### attends(Dora, some meeting(Ann, Dora))
 
-Clause 15, line 77:
+Clause 15, line 63:
 
-| ?other | ?person | ?meeting |
-| --- | --- | --- |
-| Ann | Dora | some meeting(Ann, Dora) |
+?other = Ann, ?person = Dora, ?meeting = some meeting(Ann, Dora)
 
 - meeting(Ann, Dora, some meeting(Ann, Dora))
 
@@ -252,156 +202,114 @@ Clause 15, line 77:
 
 ### question 1(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Ann | some parent(Ann) |
-| Bob | some parent(Bob) |
-| Dan | Eve |
-| Fay | Eve |
+- question 1(Ann, some parent(Ann))
+- question 1(Bob, some parent(Bob))
+- question 1(Dan, Eve)
+- question 1(Fay, Eve)
 
 ### hasParent(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Ann | some parent(Ann) |
-| Bob | some parent(Bob) |
-| Dan | Eve |
-| Fay | Eve |
+- hasParent(Ann, some parent(Ann))
+- hasParent(Bob, some parent(Bob))
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### question 2(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- question 2(Dan, Fay)
+- question 2(Fay, Dan)
 
 ### sibling(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- sibling(Dan, Fay)
+- sibling(Fay, Dan)
 
 ### question 3(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Carl | some invoice(Carl) |
-| Dora | some invoice(Dora) |
+- question 3(Carl, some invoice(Carl))
+- question 3(Dora, some invoice(Dora))
 
 ### invoice(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Carl | some invoice(Carl) |
-| Dora | some invoice(Dora) |
+- invoice(Carl, some invoice(Carl))
+- invoice(Dora, some invoice(Dora))
 
 ### question 4(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
-| Dora | some meeting(Ann, Dora) |
+- question 4(Ann, some meeting(Ann, Dora))
+- question 4(Dora, some meeting(Ann, Dora))
 
 ### attends(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
-| Dora | some meeting(Ann, Dora) |
+- attends(Ann, some meeting(Ann, Dora))
+- attends(Dora, some meeting(Ann, Dora))
 
 ### meeting(?A, ?B, ?C)
 
-| ?A | ?B | ?C |
-| --- | --- | --- |
-| Ann | Dora | some meeting(Ann, Dora) |
+- meeting(Ann, Dora, some meeting(Ann, Dora))
 
 ## Calls
 
 ### question 1(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| Ann | some parent(Ann) |
-| Bob | some parent(Bob) |
-| Dan | Eve |
-| Fay | Eve |
+- question 1(Ann, some parent(Ann))
+- question 1(Bob, some parent(Bob))
+- question 1(Dan, Eve)
+- question 1(Fay, Eve)
 
 ### hasParent(?C, ?D)
 
-| ?C | ?D |
-| --- | --- |
-| Ann | some parent(Ann) |
-| Bob | some parent(Bob) |
-| Dan | Eve |
-| Fay | Eve |
+- hasParent(Ann, some parent(Ann))
+- hasParent(Bob, some parent(Bob))
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### question 2(?E, ?F)
 
-| ?E | ?F |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- question 2(Dan, Fay)
+- question 2(Fay, Dan)
 
 ### sibling(?G, ?H)
 
-| ?G | ?H |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- sibling(Dan, Fay)
+- sibling(Fay, Dan)
 
 ### hasParent(?I, some parent(Ann))
 
-| ?I |
-| --- |
-| Ann |
+- hasParent(Ann, some parent(Ann))
 
 ### hasParent(?I, some parent(Bob))
 
-| ?I |
-| --- |
-| Bob |
+- hasParent(Bob, some parent(Bob))
 
 ### hasParent(?I, Eve)
 
-| ?I |
-| --- |
-| Dan |
-| Fay |
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### question 3(?J, ?K)
 
-| ?J | ?K |
-| --- | --- |
-| Carl | some invoice(Carl) |
-| Dora | some invoice(Dora) |
+- question 3(Carl, some invoice(Carl))
+- question 3(Dora, some invoice(Dora))
 
 ### invoice(?L, ?M)
 
-| ?L | ?M |
-| --- | --- |
-| Carl | some invoice(Carl) |
-| Dora | some invoice(Dora) |
+- invoice(Carl, some invoice(Carl))
+- invoice(Dora, some invoice(Dora))
 
 ### question 4(?N, ?O)
 
-| ?N | ?O |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
-| Dora | some meeting(Ann, Dora) |
+- question 4(Ann, some meeting(Ann, Dora))
+- question 4(Dora, some meeting(Ann, Dora))
 
 ### attends(?P, ?Q)
 
-| ?P | ?Q |
-| --- | --- |
-| Ann | some meeting(Ann, Dora) |
-| Dora | some meeting(Ann, Dora) |
+- attends(Ann, some meeting(Ann, Dora))
+- attends(Dora, some meeting(Ann, Dora))
 
 ### meeting(?R, ?S, ?T)
 
-| ?R | ?S | ?T |
-| --- | --- | --- |
-| Ann | Dora | some meeting(Ann, Dora) |
+- meeting(Ann, Dora, some meeting(Ann, Dora))
 
 ### sibling(Dan, Fay)
 

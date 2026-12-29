@@ -3,7 +3,7 @@
      It concludes that one loan is overdue on the day the page names, who gets
      a reminder and what a lost copy would cost.
      It shows a Data section, which reads RDF properties and classes as
-     relations beside the tables of the page. -->
+     relations beside the facts of the page. -->
 
 # Reminders for overdue loans
 
@@ -16,28 +16,22 @@ ordering a new copy.
 The loans are published as RDF. Each item names a relation of this page and the
 property or class it stands for.
 
-- loan(?loan) is a [Loan](https://example.org/library#Loan)
-- borrower(?loan, ?member) is [borrower](https://example.org/library#borrower)
-- book(?loan, ?book) is [book](https://example.org/library#book)
-- due(?loan, ?date) is [due on](https://example.org/library#dueOn)
-- returned(?loan, ?date) is [returned on](https://example.org/library#returnedOn)
-- name(?member, ?name) is [name](https://example.org/library#name)
-- title(?book, ?title) is [title](https://example.org/library#title)
-- price(?book, ?price) is [price](https://example.org/library#price)
+- loan(?loan) is a [Loan]
+- borrower(?loan, ?member) is [borrower]
+- book(?loan, ?book) is [book]
+- due(?loan, ?date) is [due on]
+- returned(?loan, ?date) is [returned on]
+- name(?member, ?name) is [name]
+- title(?book, ?title) is [title]
+- price(?book, ?price) is [price]
 
 ## Facts
 
-### today
+- today(2026-11-28)
 
-| Date       |
-| ---------- |
-| 2026-11-28 |
+The fee is for ordering a copy.
 
-### fee
-
-| For ordering a copy |
-| ------------------- |
-| 2.50                |
+- fee(2.50)
 
 ## Rules
 
@@ -71,6 +65,18 @@ property or class it stands for.
 
 ## Expectations
 
-- [x] overdue([the first loan](https://example.org/library#loan1))
-- [ ] overdue([the second loan](https://example.org/library#loan2))
-- [ ] overdue([the third loan](https://example.org/library#loan3))
+- [x] overdue([the first loan])
+- [ ] overdue([the second loan])
+- [ ] overdue([the third loan])
+
+[Loan]: https://example.org/library#Loan
+[borrower]: https://example.org/library#borrower
+[book]: https://example.org/library#book
+[due on]: https://example.org/library#dueOn
+[returned on]: https://example.org/library#returnedOn
+[name]: https://example.org/library#name
+[title]: https://example.org/library#title
+[price]: https://example.org/library#price
+[the first loan]: https://example.org/library#loan1
+[the second loan]: https://example.org/library#loan2
+[the third loan]: https://example.org/library#loan3

@@ -8,11 +8,7 @@ other. Which loop has evidence behind it?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

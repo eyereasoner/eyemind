@@ -4,9 +4,7 @@
 
 ### granted(?request, ?person)
 
-| request | person |
-| --- | --- |
-| <https://example.org/badges#request1> | <https://example.org/badges#alice> |
+- granted(<https://example.org/badges#request1>, <https://example.org/badges#alice>)
 
 ### refused(?request, ?person)
 
@@ -22,9 +20,7 @@ No answers.
 
 ### refused(?request, ?person)
 
-| request | person |
-| --- | --- |
-| <https://example.org/badges#request2> | <https://example.org/badges#bob> |
+- refused(<https://example.org/badges#request2>, <https://example.org/badges#bob>)
 
 # Message 3
 
@@ -32,12 +28,8 @@ No answers.
 
 ### granted(?request, ?person)
 
-| request | person |
-| --- | --- |
-| <https://example.org/badges#request3> | <https://example.org/badges#dave> |
+- granted(<https://example.org/badges#request3>, <https://example.org/badges#dave>)
 
 ### refused(?request, ?person)
 
-| request | person |
-| --- | --- |
-| <https://example.org/badges#request4> | <https://example.org/badges#erin> |
+- refused(<https://example.org/badges#request4>, <https://example.org/badges#erin>)

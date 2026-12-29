@@ -2,9 +2,7 @@
 
 ### certain visible(?car)
 
-| car |
-| --- |
-| beetle |
+- certain visible(beetle)
 
 ### certain heavy(?car)
 
@@ -12,6 +10,4 @@ No answers.
 
 ### open bright(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), visible(beetle), never bright(beetle), never green(beetle) |
+- open bright(beetle): blue(beetle), visible(beetle), never bright(beetle), never green(beetle)

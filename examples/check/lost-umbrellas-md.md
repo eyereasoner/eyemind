@@ -6,21 +6,15 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### handBack(?item, ?person)
 
-| item | person |
-| --- | --- |
-| [umbrella with a wooden handle](#umbrella-1) | Nora |
+- handBack([umbrella with a wooden handle], Nora)
 
 ### disputed(?item)
 
-| item |
-| --- |
-| [umbrella with a torn edge](#umbrella-2) |
+- disputed([umbrella with a torn edge])
 
 ### keep(?item)
 
-| item |
-| --- |
-| [scarf](#scarf) |
+- keep([scarf])
 
 ## What was checked
 
@@ -29,3 +23,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - Every list of derived facts is complete under the rules.
 - Every step was repeated, with its calculations, comparisons and conditions.
 - Nothing in the proof is left unused.
+
+[umbrella with a wooden handle]: #umbrella-1
+[umbrella with a torn edge]: #umbrella-2
+[scarf]: #scarf

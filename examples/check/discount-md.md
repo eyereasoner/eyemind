@@ -6,10 +6,8 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### discount(?person)
 
-| person |
-| --- |
-| Alice |
-| Carol |
+- discount(Alice)
+- discount(Carol)
 
 ## What was checked
 

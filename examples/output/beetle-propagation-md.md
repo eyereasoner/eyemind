@@ -2,18 +2,12 @@
 
 ### certain varnished(?car)
 
-| car |
-| --- |
-| beetle |
+- certain varnished(beetle)
 
 ### open matte(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), glossy(beetle), varnished(beetle), never green(beetle), never matte(beetle) |
+- open matte(beetle): blue(beetle), glossy(beetle), varnished(beetle), never green(beetle), never matte(beetle)
 
 ### open glossy(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle) |
+- open glossy(beetle): green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle)

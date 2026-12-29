@@ -2,9 +2,7 @@
 
 ### certain inspect(?car)
 
-| car |
-| --- |
-| beetle |
+- certain inspect(beetle)
 
 ### open inspect(?car)
 
@@ -12,6 +10,4 @@ No answers.
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), never green(beetle) |
+- open green(beetle): blue(beetle), never green(beetle)

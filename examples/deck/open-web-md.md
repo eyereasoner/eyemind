@@ -1,6 +1,6 @@
 # What rests on this work? in Logic Markdown
 
-*Links name the projects in two tables, and recursion finds what rests on the work of Aaron Swartz.*
+*Links name the projects in two lists, and recursion finds what rests on the work of Aaron Swartz.*
 
 [open-web-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/open-web-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/open-web-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/open-web-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/open-web-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=open-web-md)
 
@@ -23,14 +23,14 @@ called Swartz [one of the early architects of Creative Commons](https://creative
 RDF names things with web addresses. In 2006 Tim Berners-Lee made that the
 first rule of [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html).
 A Markdown link already holds a name for people and an address for the
-web. In this example the address decides which thing a cell is about.
+web. In this example the address decides which thing a name is about.
 
 ## What we tell eyemind
 
-One table records contributions with a source for each. The other records
-what builds on what. The same address appears as `Markdown` in one row and
+One list records contributions with a source for each. The other records
+what builds on what. The same address appears as `Markdown` in one fact and
 `John Gruber's Markdown` in another. Both links name one thing, so the two
-rows join.
+facts join.
 
 ```markdown
 <!-- Work on the open web builds on earlier work. Linked names identify each
@@ -44,28 +44,22 @@ of RSS 1.0 include Swartz too. How far does that work reach?
 
 ## Facts
 
-Each link names one thing. Follow it to check the row. Several people
-contributed to all of these. The table follows one of them.
+Each link names one thing. Follow it to check the fact. Several people
+contributed to all of these. The list follows one of them, with a source for each.
 
-### contributed
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+- contributed([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- contributed([Aaron Swartz], [RDF], [RDF Core Working Group])
+- contributed([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
 
-| Person | Work | According to |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Markdown](https://daringfireball.net/projects/markdown/) | [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RDF](https://www.w3.org/RDF/) | [RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Creative Commons](https://creativecommons.org/) | [Remembering Aaron Swartz](https://creativecommons.org/2013/01/12/remembering-aaron-swartz/) |
+The first work builds on the second.
 
-### buildsOn
-
-| Work | Earlier work |
-| --- | --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) | [HTML](https://html.spec.whatwg.org/multipage/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) | [John Gruber's Markdown](https://daringfireball.net/projects/markdown/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) | [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) | [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [RDF](https://www.w3.org/RDF/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) | [RDF](https://www.w3.org/RDF/) |
+- buildsOn([Markdown], [HTML])
+- buildsOn([CommonMark], [John Gruber's Markdown])
+- buildsOn([GitHub Flavored Markdown], [CommonMark])
+- buildsOn([Logic Markdown], [GitHub Flavored Markdown])
+- buildsOn([RSS 1.0], [RDF])
+- buildsOn([JSON-LD], [RDF])
 
 ## Rules
 
@@ -82,42 +76,54 @@ Work rests on a person's contribution directly, or through anything it builds on
 
 ## Questions
 
-- restsOn(?work, [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn(?work, [Aaron Swartz])
 
 ## Expectations
 
 The last box stays empty. Markdown builds on HTML, and the rule never
 credits a contribution backwards.
 
-- [x] restsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [Aaron Swartz](http://www.aaronsw.com/))
-- [x] restsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [Aaron Swartz](http://www.aaronsw.com/))
-- [ ] restsOn([HTML](https://html.spec.whatwg.org/multipage/), [Aaron Swartz](http://www.aaronsw.com/))
+- [x] restsOn([Logic Markdown], [Aaron Swartz])
+- [x] restsOn([JSON-LD], [Aaron Swartz])
+- [ ] restsOn([HTML], [Aaron Swartz])
+
+[Aaron Swartz]: http://www.aaronsw.com/
+[Markdown]: https://daringfireball.net/projects/markdown/
+[CommonMark]: https://spec.commonmark.org/0.31.2/
+[RSS 1.0]: https://web.resource.org/rss/1.0/spec
+[RDF]: https://www.w3.org/RDF/
+[RDF Core Working Group]: https://www.w3.org/2001/sw/RDFCore/members.html
+[Creative Commons]: https://creativecommons.org/
+[Remembering Aaron Swartz]: https://creativecommons.org/2013/01/12/remembering-aaron-swartz/
+[HTML]: https://html.spec.whatwg.org/multipage/
+[John Gruber's Markdown]: https://daringfireball.net/projects/markdown/
+[GitHub Flavored Markdown]: https://github.github.com/gfm/
+[Logic Markdown]: https://eyereasoner.github.io/eyemind/MD-SPEC
+[JSON-LD]: https://www.w3.org/TR/json-ld11/
 ```
 
 ## What eyemind concludes
 
 ```text
-### restsOn(?work, [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn(?work, [Aaron Swartz])
 
-| work |
-| --- |
-| [Creative Commons](https://creativecommons.org/) |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [RDF](https://www.w3.org/RDF/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
+- restsOn([Creative Commons], [Aaron Swartz])
+- restsOn([Markdown], [Aaron Swartz])
+- restsOn([Logic Markdown], [Aaron Swartz])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- restsOn([CommonMark], [Aaron Swartz])
+- restsOn([RSS 1.0], [Aaron Swartz])
+- restsOn([RDF], [Aaron Swartz])
+- restsOn([JSON-LD], [Aaron Swartz])
 ```
 
 ## What the proof establishes
 
 The verdict is **checked**. CommonMark specifies the syntax of Markdown,
 GitHub Flavored Markdown extends CommonMark, and Logic Markdown takes its
-tables and task lists from there. JSON-LD arrives by the other road,
+task lists from there. JSON-LD arrives by the other road,
 through RDF. HTML is absent because the rule runs from later work to
-earlier work. The proof rests on the rows. Each link leads to the page
+earlier work. The proof rests on the facts. Each link leads to the page
 that a reader can check them against.
 
 ## Try it
@@ -128,5 +134,5 @@ node bin/eyemind.js --explain examples/open-web-md.md
 node bin/eyemind.js --prove-and-check --to md examples/open-web-md.md
 ```
 
-Add a row to `buildsOn` for a project of your own. Give it a link and see
+Add a `buildsOn` fact for a project of your own. Give it a link and see
 whether it reaches one of the four contributions.

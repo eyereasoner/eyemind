@@ -54,10 +54,10 @@ department requires. Every other request is refused.
 
 ## Data
 
-- requester(?request, ?person) is [requester](https://example.org/badges#requester)
-- department(?request, ?department) is [department](https://example.org/badges#department)
-- clearance(?person, ?level) is [clearance](https://example.org/badges#clearance)
-- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+- requester(?request, ?person) is [requester]
+- department(?request, ?department) is [department]
+- clearance(?person, ?level) is [clearance]
+- requires(?department, ?level) is [required clearance]
 
 ## Rules
 
@@ -78,6 +78,11 @@ department requires. Every other request is refused.
 
 - granted(?request, ?person)
 - refused(?request, ?person)
+
+[requester]: https://example.org/badges#requester
+[department]: https://example.org/badges#department
+[clearance]: https://example.org/badges#clearance
+[required clearance]: https://example.org/badges#requiredClearance
 ```
 
 ## What eyemind concludes
@@ -89,9 +94,7 @@ With `--stream-messages` each message gets an answer of its own. The second refu
 
 ### refused(?request, ?person)
 
-| request | person |
-| --- | --- |
-| <https://example.org/badges#request2> | <https://example.org/badges#bob> |
+- refused(<https://example.org/badges#request2>, <https://example.org/badges#bob>)
 ```
 
 Bob's clearance of 2 is below the 3 that finance requires. Alice is let in by

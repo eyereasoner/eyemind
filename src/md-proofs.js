@@ -8,7 +8,8 @@
 // is written again, and has to come out the same. So no line of it can say
 // anything other than what the checker checks. Terms Logic Markdown has no
 // notation for stand in their canonical LS text, as code.
-import { describe, escape, linked, literal, question, row, term, writeMd } from './md.js';
+import { answers, describe, escape, instance, linked, literal, question, term } from './md.js';
+import { fullLinks, shortLinks } from './md-lines.js';
 import { readTerm, readTerms } from './reader.js';
 import { EyemindError, Struct, Var, compareTerms, isTerm, listFromItems, properListItems } from './terms.js';
 import { quote, write } from './writer.js';
@@ -25,7 +26,7 @@ const ORIGINAL = new Map([...RENAMED].map(([name, shown]) => [shown, name]));
 
 // Quoted text, code, links and escaped characters, which the marks between
 // them do not separate.
-const TOKEN = /"(?:[^"\\]|\\\\(?:\\\\|[^\\])|\\[^\\])*"|`[^`]*`|\[(?:[^[\]\\]|\\.)*\]\([^()\s]*\)|<[^<>\s]*>|\\[<>]=?|\\.|[(),|+]/g;
+const TOKEN = /"(?:[^"\\]|\\\\(?:\\\\|[^\\])|\\[^\\])*"|`[^`]*`|\[(?:[^[\]\\]|\\.)*\]\([^()\s]*\)|<[^<>\s]*>|\\[<>]=?|\\.|[(),:+]/g;
 function split(text, separator) {
   const parts = [];
   let depth = 0, start = 0;
@@ -82,7 +83,7 @@ function notation({ compiled: { labels, witnesses } }) {
     }
     if (name === 'never' || name === 'certain') return name + ' ' + say(args[0]);
     if (name.startsWith('$answer:')) return 'question ' + (Number(name.slice(8)) + 1) + inner();
-    if (name.startsWith('$md:')) return escape(name.slice(4)) + inner();
+    if (name.startsWith('$md:')) return (name.includes(':', 4) ? say(new Struct('iri', [name.slice(4)])) : escape(name.slice(4))) + inner();
     if (name.startsWith('$amount:')) return 'amount:' + escape(name.slice(8)) + inner();
     if (RENAMED.has(name) || HELPER.test(name)) return escape(RENAMED.get(name) ?? name) + inner();
     return null;
@@ -120,6 +121,8 @@ function notation({ compiled: { labels, witnesses } }) {
       const [rule, variable] = key.split(' ');
       return new Struct('skolem', [BigInt(rule), variable, listFromItems(from ? split(from, ',').map(hear) : [])]);
     }
+    const [, property, bare, places] = /^(?:\[(?:[^[\]\\]|\\.)+\]\(([^()\s]+)\)|<([^<>\s]+)>)\((.*)\)$/.exec(text) ?? [];
+    if (places !== undefined) return new Struct('$md:' + (property ?? bare), split(places, ',').map(hear));
     const [, name, args] = /^(question \d+|(?:\w|:|\\_)+)\((.*)\)$/.exec(text) ?? [];
     if (name) {
       const plain = unescape(name), inner = split(args, ',').map(hear);
@@ -164,19 +167,11 @@ function rational(over, under) {
   return new Struct('value', [numerator, denominator]);
 }
 
-const table = (header, rows) => [row(header), row(header.map(() => '---')), ...rows.map(row)];
-const cells = (line) => split(line.slice(1, -1), '|');
-
 // The variables of a term, in the order they first appear.
 function variablesOf(value, found = new Map()) {
   if (value instanceof Var && !found.has(value.name)) found.set(value.name, value);
   if (value instanceof Struct) for (const arg of value.args) variablesOf(arg, found);
   return found;
-}
-
-function instance(value, values) {
-  if (value instanceof Var) return values.get(value.name) ?? value;
-  return value instanceof Struct ? new Struct(value.name, value.args.map((arg) => instance(arg, values))) : value;
 }
 
 // The values of a pattern's variables in an answer, or false when it is no instance.
@@ -209,7 +204,7 @@ function writer(loaded) {
     return heads.map((head, i) => [shown.indexOf(shown[i]) === shown.lastIndexOf(shown[i]) ? shown[i] : say(head), head]);
   };
   const labelsOf = (id) => compiled.variables.get(clauseOf(id).origin || id) ?? new Map();
-  const column = (id, name) => labelsOf(id).get(name) ?? '`' + name + '`';
+  const variable = (id, name) => labelsOf(id).get(name) ?? '`' + name + '`';
   const stepParts = (id, values) => {
     const clause = clauseOf(id), source = program.sources[(clause.origin || id) - 1], file = compiled.files.indexOf(source?.file) + 1;
     return {
@@ -229,37 +224,41 @@ function writer(loaded) {
     const stated = heads.find(([, head]) => same(head, goal));
     if (!stated || !same(listFromItems(uses), useList)) fail('cannot hold a step that is no instance of its clause ' + id);
     const lines = ['### ' + stated[0], '', 'Clause ' + id + place + (values.size || uses.length ? ':' : '.')];
-    if (values.size) lines.push('', ...table([...values.keys()].map((name) => column(id, name)), [[...values.values()].map(say)]));
+    if (values.size) lines.push('', [...values].map(([name, value]) => variable(id, name) + ' = ' + say(value)).join(', '));
     if (uses.length) lines.push('', ...uses.map((use) => '- ' + condition(use)));
     return lines;
   };
   // The answers of a call, or the facts of a listing, as those of a question.
   const listing = ({ args: [pattern, items] }) => {
-    const variables = variablesOf(pattern), answers = properListItems(items), rows = [];
-    for (const answer of answers) {
-      const values = new Map();
-      if (matching(pattern, answer, values)) rows.push([...values.values()].map(say));
-    }
+    const ground = !variablesOf(pattern).size, answers = properListItems(items);
     const lines = ['### ' + say(pattern), ''];
-    if (!answers.length) lines.push(variables.size ? 'No answers.' : 'No.');
-    else if (rows.length < answers.length) lines.push(...answers.map((answer) => '- ' + say(answer)));
-    else if (!variables.size) lines.push(...answers.map(() => 'Yes.'));
-    else lines.push(...table([...variables.keys()].map((name) => '?' + name), rows));
+    if (!answers.length) lines.push(ground ? 'No.' : 'No answers.');
+    else lines.push(...answers.map((answer) => (ground && same(pattern, answer) ? 'Yes.' : '- ' + say(answer))));
     return lines;
   };
-  // The case in an answer to open, without the brackets of a list.
-  const isCase = (value) => value instanceof Struct && value.name === '.';
-  const answer = (value) => (isCase(value) && say(value).startsWith('\\[') ? say(value).slice(2, -2) : say(value));
+  // An answer as its question with the values filled in. An answer to open
+  // has its case after a colon, without the brackets of a list.
+  const answer = (goal) => {
+    if (goal.name !== 'open_case') return say(goal);
+    const literals = say(goal.args[1]);
+    return 'open ' + say(goal.args[0]) + (literals === '\\[\\]' ? '' : ': ' + (literals.startsWith('\\[') ? literals.slice(2, -2) : literals));
+  };
+  const heardAnswer = (text, { name }) => {
+    if (name !== 'open_case') return hear(text);
+    if (!text.startsWith('open ')) fail('needs open before each answer to open');
+    const [about] = split(text.slice(5), ':'), literals = text.slice(5 + about.length + 1).trim();
+    return new Struct(name, [hear(about), literals.startsWith('`') ? hear(literals) : hear('\\[' + literals + '\\]')]);
+  };
 
   function claimLines(claims) {
     if (!claims.every((claim) => (claim.name ?? claim).startsWith('$answer:'))) return ['', HALTED, '', ...claims.map((claim) => '- ' + say(claim))];
     const lines = [];
-    for (const [key, { text, columns }] of compiled.outputs) {
+    for (const [key, { text, shown, pattern }] of compiled.outputs) {
       const found = claims.filter((claim) => (claim.name ?? claim) === key);
       lines.push('', '### ' + question(text), '');
-      if (!columns.length) lines.push(found.length ? 'Yes.' : 'No.');
+      if (!shown.length) lines.push(found.length ? 'Yes.' : 'No.');
       else if (!found.length) lines.push('No answers.');
-      else lines.push(...table(columns, found.map(({ args }) => args.map(answer))));
+      else lines.push(...found.map(({ args }) => '- ' + answer(instance(pattern, new Map(shown.map(({ name }, i) => [name, args[i]]))))));
     }
     return lines;
   }
@@ -284,12 +283,11 @@ function writer(loaded) {
     let section = null;
     for (const [index, line] of lines.entries()) {
       if (SECTIONS.includes(line)) section = SECTIONS.indexOf(line);
-      else if (line.startsWith('### ')) blocks.push({ section, heading: line.slice(4), line: index + 1, table: [], items: [], text: [] });
+      else if (line.startsWith('### ')) blocks.push({ section, heading: line.slice(4), line: index + 1, items: [], text: [] });
       else if (line && section !== null) {
-        if (!blocks.length) blocks.push({ section, heading: null, line: index + 1, table: [], items: [], text: [] });
+        if (!blocks.length) blocks.push({ section, heading: null, line: index + 1, items: [], text: [] });
         const block = blocks.at(-1);
-        if (line.startsWith('|')) block.table.push(line);
-        else if (line.startsWith('- ')) block.items.push(line.slice(2));
+        if (line.startsWith('- ')) block.items.push(line.slice(2));
         else block.text.push(line);
       }
     }
@@ -310,23 +308,23 @@ function writer(loaded) {
   }
   function claimsOf(block, output) {
     if (!output) fail('answers a question the program does not ask');
-    const [key, { columns }] = output;
-    if (!columns.length) return block.text[0] === 'Yes.' ? [key] : [];
-    return block.table.slice(2).map((line) => new Struct(key, cells(line).map((cell, i) => {
-      if (columns[i] !== 'open case' || cell.startsWith('`')) return hear(cell);
-      return hear('\\[' + cell + '\\]');
-    })));
+    const [key, { shown, pattern }] = output;
+    if (!shown.length) return block.text[0] === 'Yes.' ? [key] : [];
+    return block.items.map((item) => {
+      const values = new Map();
+      if (!matching(pattern, heardAnswer(item, pattern), values)) fail('has an answer to another question');
+      return new Struct(key, shown.map(({ name }) => values.get(name)));
+    });
   }
   function stepOf(block) {
     if (block.text[0] === CONTROL) return new Struct('step', [hear(block.heading), 'control', listFromItems([]), listFromItems(block.items.map(hear))]);
     const id = Number(/^Clause (\d+)/.exec(block.text[0] ?? '')?.[1] ?? fail('needs the clause of each step'));
     const names = new Map([...labelsOf(id)].map(([name, label]) => [label, name]));
     const values = new Map();
-    if (block.table.length) {
-      const header = cells(block.table[0]), row = cells(block.table[2] ?? '||');
-      for (const [i, label] of header.entries()) {
-        if (row[i] === undefined || row[i] === '') fail('needs a value for each variable');
-        values.set(names.get(label) ?? label.replace(/`/g, ''), hear(row[i]));
+    if (block.text[1]) {
+      for (const text of split(block.text[1], ',')) {
+        const [, label, value] = /^(\?\w+|`[^`]+`) = (.+)$/s.exec(text) ?? fail('needs a value for each variable');
+        values.set(names.get(label) ?? label.replace(/`/g, ''), hear(value));
       }
     }
     const { heads, uses } = stepParts(id, values);
@@ -336,15 +334,7 @@ function writer(loaded) {
   }
   function listingOf(block) {
     const pattern = hear(block.heading);
-    let answers;
-    if (block.table.length) {
-      const names = cells(block.table[0]).map((name) => name.slice(1));
-      answers = block.table.slice(2).map((line) => {
-        const row = cells(line);
-        if (row.length !== names.length) fail('needs a value in each column');
-        return instance(pattern, new Map(row.map((cell, i) => [names[i], hear(cell)])));
-      });
-    } else answers = block.items.length ? block.items.map(hear) : block.text.filter((line) => line === 'Yes.').map(() => pattern);
+    const answers = block.items.length ? block.items.map(hear) : block.text.filter((line) => line === 'Yes.').map(() => pattern);
     return [pattern, listFromItems(answers)];
   }
   return { document, read };
@@ -352,7 +342,7 @@ function writer(loaded) {
 
 // The Logic Markdown document of an LS proof of a Logic Markdown program.
 export function proofToMd(loaded, proof) {
-  return writer(loaded).document(readTerms(proof));
+  return shortLinks(writer(loaded).document(readTerms(proof)), loaded.compiled.labels);
 }
 
 export function isMdProof(text) {
@@ -362,8 +352,11 @@ export function isMdProof(text) {
 // The LS proof document a Logic Markdown proof holds, when every line of it
 // is what the program gives for the values it states.
 export function mdToProof(loaded, text) {
-  const { document, read } = writer(loaded), statements = read(text.replace(/^\uFEFF/, ''));
-  const expected = document(statements.map((statement) => [statement])).split('\n'), found = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  const given = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), whole = fullLinks(given);
+  const { document, read } = writer(loaded), statements = read(whole);
+  // A proof can also have its links in place, without references.
+  const again = document(statements.map((statement) => [statement]));
+  const expected = (whole === given ? again : shortLinks(again, loaded.compiled.labels)).split('\n'), found = given.split('\n');
   const line = expected.findIndex((text, i) => text !== found[i]);
   if (line >= 0 || found.length !== expected.length) {
     const at = line < 0 ? expected.length : line;
@@ -395,11 +388,11 @@ export function reportToMd(loaded, report) {
     return lines.join('\n') + '\n';
   }
   lines.push('The proof is **checked**. ' + (report.halted ? 'The facts and rules really contradict each other.' : 'These are all the answers, and they follow from the program.'));
-  lines.push('', writeMd(report, loaded).trimEnd(), '', '## What was checked', '');
+  lines.push('', answers(report, loaded).trimEnd(), '', '## What was checked', '');
   if (report.halted) lines.push('- Every claim follows, including the contradiction. Whether the claims are complete is not established.');
   else lines.push('- Every claim is an answer, and no answer is missing.');
   lines.push('- Every call has exactly the answers that the rules give it.', '- Every list of derived facts is complete under the rules.',
     '- Every step was repeated, with its calculations, comparisons and conditions.', '- Nothing in the proof is left unused.');
   if (report.note) lines.push('- ' + escape(report.note));
-  return lines.join('\n') + '\n';
+  return shortLinks(lines.join('\n') + '\n', loaded.compiled.labels);
 }

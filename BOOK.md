@@ -1932,28 +1932,24 @@ commercial databases such as IBM's DB2.
 
 ## 7. Logic Markdown: a page that answers
 
-![Quill holds a page with a table of two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.](assets/book/logic-markdown/01-page.svg)
+![Quill holds a page with two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.](assets/book/logic-markdown/01-page.svg)
 
-<p aria-hidden="true"><em>Quill holds a page with a table of two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</em></p>
+<p aria-hidden="true"><em>Quill holds a page with two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</em></p>
 
 A transport company gives passengers under 18 a discount. Somebody in the
-office writes that down on a page: where to find the online bookings, a table of
+office writes that down on a page: where to find the online bookings, the
 passengers who paid at the desk, the rule, and a short list of cases to test. In Logic
 Markdown that page *is* the program. Save it as `fare.md`.
 
 ```markdown
 ## Data
 
-- passenger(?person, ?age) is [age](https://example.org/travel#age)
+- passenger(?person, ?age) is [age]
 
 ## Facts
 
-### passenger
-
-| Name  | Age |
-| ----- | --- |
-| Alice | 16  |
-| Bob   | 42  |
+- passenger(Alice, 16)
+- passenger(Bob, 42)
 
 ## Rules
 
@@ -1970,12 +1966,14 @@ Markdown that page *is* the program. Save it as `fare.md`.
 
 - [x] discount(Alice)
 - [ ] discount(Bob)
+
+[age]: https://example.org/travel#age
 ```
 
-Run `eyemind fare.md`. The answer is a Markdown table with one column,
-`person`, and one row, Alice. A question mark introduces a variable. The
+Run `eyemind fare.md`. The answer repeats the question with a name filled in,
+`- discount(Alice)`. A question mark introduces a variable. The
 heading of the rule is its conclusion, and the bullets below it are its
-conditions. The first bullet takes both variables from a row of the table,
+conditions. The first bullet takes both variables from a passenger,
 and the second tests the age. Another heading with the same words gives a
 second way to qualify. A name with spaces, such as `Blue tit`, needs no
 quotes.
@@ -1990,9 +1988,14 @@ The online bookings are RDF data in a file of their own, `bookings.ttl`:
 ```
 
 Run `eyemind fare.md bookings.ttl`, and Carol gets the discount too. The line under
-`## Data` turns every `:age` in the file into one more row of `passenger`, so the
-rule needs no change. Carol appears as a web address, because that is the name the
-bookings use.
+`## Data` turns every `:age` in the file into one more fact about a `passenger`, so the
+rule needs no change. The last line of the page gives the full address of `[age]`, the
+way Markdown keeps addresses out of the text. Carol is still shown as a web address,
+because that is the name the bookings use. Add one more line at the end, and the answer says Carol:
+
+```text
+[Carol]: https://example.org/travel#carol
+```
 
 These five sections are all there is. Only `## Questions` is required, and each of them can do more
 than this page shows:
@@ -2000,13 +2003,13 @@ than this page shows:
 | Section | On this page | Also possible |
 | --- | --- | --- |
 | `## Data` | a property of RDF data | classes, messages, signatures and RDF profiles ([7.6](#76-published-facts-and-messages)) |
-| `## Facts` | a table with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links and local names ([7.4](#74-names-on-this-page-and-on-others)) |
+| `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
 | `## Rules` | a conclusion with two conditions | `not`, calculations ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
 
 All other text on the page is for readers. You can explain the policy
-between the tables and the lists, quote the law it comes from, or put an
+between the lists, quote the law it comes from, or put an
 example that should stay inert in a fenced code block.
 
 What if a line only looks like logic? A condition numbered `1.`, an
@@ -2016,9 +2019,9 @@ message says how to write it.
 
 ### 7.1 Boxes that test the policy
 
-![Quill has changed the age of Alice from 16 to 18 in the table. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.](assets/book/logic-markdown/02-box.svg)
+![Quill has changed the age of Alice from 16 to 18 on the page. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.](assets/book/logic-markdown/02-box.svg)
 
-<p aria-hidden="true"><em>Quill has changed the age of Alice from 16 to 18 in the table. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.</em></p>
+<p aria-hidden="true"><em>Quill has changed the age of Alice from 16 to 18 on the page. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.</em></p>
 
 The checkboxes say what the author expects. A ticked box means that the
 answer must be there, and a blank one that it must not. Change Alice's age
@@ -2026,7 +2029,7 @@ to 18, and the discount is gone. The run stops and names the box that no
 longer holds:
 
 ```text
-eyemind: fare.md: line 27: Logic Markdown: unmet expectation [x] discount(Alice)
+eyemind: fare.md: line 23: Logic Markdown: unmet expectation [x] discount(Alice)
 ```
 
 A box can catch an error in the policy without adding a single passenger to
@@ -2059,11 +2062,9 @@ Each step in it looks like the rule it uses, with the values filled in:
 ```markdown
 ### discount(Alice)
 
-Clause 3, line 16:
+Clause 3, line 12:
 
-| ?person | ?age |
-| --- | --- |
-| Alice | 16 |
+?person = Alice, ?age = 16
 
 - passenger(Alice, 16)
 - ?age must be a number or a date
@@ -2079,7 +2080,7 @@ those, `--explain` gives the short version.
 
 ### 7.3 Dates and sums
 
-A cell such as `2026-12-24` is a date, and `?due < 2026-12-24` finds what
+A value such as `2026-12-24` is a date, and `?due < 2026-12-24` finds what
 comes before that day. Comparing a date with a number, or ordering text,
 stops the run, because no answer would look like a real no. A code such as
 `"0475"` needs quotes to keep its zero.
@@ -2108,19 +2109,29 @@ run with the line of the rule. A condition such as `?x > 0` before it prevents t
 
 <p aria-hidden="true"><em>Two black umbrellas that look the same hang side by side, with the name tags #umbrella-1 and #umbrella-2. Quill says: they look the same. Mind says: their names keep them apart.</em></p>
 
-A name can also be a link. Write `[Ada](https://example.org/ada)` in a cell
+A name can also be a link. Write `[Ada](https://example.org/ada)` in a fact
 and the address says who is meant, while the label says what to show. If
-another author writes `[A. Lovelace](https://example.org/ada)`, the two rows
+another author writes `[A. Lovelace](https://example.org/ada)`, the two facts
 are about one person. eyemind compares the addresses and never opens them.
+
+A list full of addresses is hard to read. Write only `[Ada]` in the fact and give the address
+once, on a line of its own such as `[Ada]: https://example.org/ada`, after an empty line. These
+reference links are ordinary Markdown, so other viewers show the names as links and hide the list of addresses.
+eyemind writes its answers, explanations and proofs the same way, with the addresses at the end.
+A name in brackets that has no address stops the run. A typing mistake then cannot turn a person into a piece of text.
+
+[Is Socrates mortal?](https://eyereasoner.github.io/eyemind/examples/deck/socrates-md) is the smallest page written this way.
+A relation can have an address too. That page says `[type]([Socrates], [Human])`, where `[type]` is the property that RDF uses for
+class membership.
 [What rests on this work?](https://eyereasoner.github.io/eyemind/examples/deck/open-web-md)
 uses links to follow Markdown and RDF to what others built on them.
-Every row cites a page and every answer is a list of links.
+Every fact cites a page and every answer is a list of links.
 
 Most things have no web address. A link such as `[scarf](#scarf)` names a
 thing on this page alone, and the `#scarf` in another file is another scarf.
 RDF calls this a blank node. In
 [Whose umbrella is this?](https://eyereasoner.github.io/eyemind/examples/deck/lost-umbrellas-md)
-two black umbrellas would be hard to tell apart in a table, and their
+two black umbrellas would be hard to tell apart on paper, and their
 local names keep them separate.
 
 ### 7.5 Saying less than everything
@@ -2157,12 +2168,16 @@ publish its loans in the same way, and the page then only has to say what to cal
 ```markdown
 ## Data
 
-- due(?loan, ?date) is [due on](https://example.org/library#dueOn)
-- loan(?loan) is a [Loan](https://example.org/library#Loan)
+- due(?loan, ?date) is [due on]
+- loan(?loan) is a [Loan]
+
+[due on]: https://example.org/library#dueOn
+[Loan]: https://example.org/library#Loan
 ```
 
-The first item reads every triple of that property as a row of `due`, and the
-second lists the members of a class. Give the data next to the page:
+The first item reads every triple of that property as a fact of `due`, and the
+second lists the members of a class. A page can also do without these items and write the
+property itself in a rule, as in `[due on](?loan, ?date)`. It then reads the same triples. Give the data next to the page:
 
 ```sh
 eyemind library-loans-md.md data/library-loans-md.ttl
@@ -2170,7 +2185,7 @@ eyemind library-loans-md.md data/library-loans-md.ttl
 
 From there on a published fact is like any other. In
 [Reminders for overdue loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-md)
-the loans come from the library and the fee from a table on the page. Numbers, dates and
+the loans come from the library and the fee from the page. Numbers, dates and
 links keep their meaning, and other values become text. `--explain` says which file each
 published fact comes from.
 
@@ -2190,7 +2205,7 @@ the policy only from its own data. What a message says is then a quotation, like
 minutes of a meeting. The reasoner knows it was said and does not act on it.
 
 [Who may say so](https://eyereasoner.github.io/eyemind/examples/deck/signed-badges-md)
-goes one step further. The messages are signed, and an ordinary table on the page says
+goes one step further. The messages are signed, and an ordinary list on the page says
 which party may state what. HR may state clearances. Only the security office may
 declare two departments the same. eyemind checks the signatures before it reasons, and the page
 decides what each of them is worth. The signatures follow a W3C standard, but
@@ -2218,11 +2233,11 @@ Choose `--explain` to see which connection slips away by one minute. Try
 [three generations](https://eyereasoner.github.io/eyemind/examples/deck/family-md)
 for recursion, [a day of track repairs](https://eyereasoner.github.io/eyemind/examples/deck/routes-md)
 for negation or [two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md)
-to match two rows by garden and species.
+to match two sightings by garden and species.
 
 In the [playground](https://eyereasoner.github.io/eyemind/playground/#example=bird-count-md)
 the input opens as a page. Choose **Edit source** to change a count, then
-**Preview** to read the revised table. Answers, explanations, proofs and check
+**Preview** to read the revised page. Answers, explanations, proofs and check
 reports open as pages too, and **View source** shows the Markdown behind them.
 The preview treats HTML as text. Documents over 200,000 characters open in
 source view so you can choose when to render them.
@@ -2241,7 +2256,7 @@ concentrate rather on explaining to human beings what we want a computer to
 do." Knuth called this *literate programming*, and hoped that programs would
 be read as works of literature. In Knuth's WEB system the explanation and
 the code stood in one document, and tools took them apart. On a Logic
-Markdown page there is less to take apart, since the table that explains the
+Markdown page there is less to take apart, since the list that explains the
 case is also the data.
 [Knuth, *Literate Programming*](https://doi.org/10.1093/comjnl/27.2.97)
 
@@ -2268,7 +2283,7 @@ Swartz worked on both halves of this chapter. As a member of the W3C's
 [RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html)
 and the author of the [media type for RDF/XML](https://www.rfc-editor.org/rfc/rfc3870),
 Swartz helped give data on the Web a common form, in which addresses name
-things. In Logic Markdown a link in a table does the same. The page stays
+things. In Logic Markdown a link in a fact does the same. The page stays
 readable as text, and its names mean the same thing on another page.
 
 # Part III — Puzzles and models
@@ -3737,7 +3752,7 @@ Logic Script statements, including when read from standard input.
 | `.n3`, `.srl` | Notation3 and SPARQL RL. |
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
-| `.md` | Logic Markdown tables, rules, questions and expectations. |
+| `.md` | Logic Markdown facts, rules, questions and expectations. |
 | `.dl` | Typed Datalog facts, rules and output requests. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
 | `.json` | Supply credentials, keys, earlier presentations and revocation lists alongside an LS program with [`Present`](#37-proofs-that-keep-secrets). |

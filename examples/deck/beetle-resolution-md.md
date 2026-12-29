@@ -32,11 +32,7 @@ which does it establish?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -85,27 +81,19 @@ Two properties would make the car beautiful, and it is not.
 ```text
 ### certain green(?car)
 
-| car |
-| --- |
-| beetle |
+- certain green(beetle)
 
 ### certain nice(?car)
 
-| car |
-| --- |
-| beetle |
+- certain nice(beetle)
 
 ### certain never blue(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never blue(beetle)
 
 ### certain never pretty(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never pretty(beetle)
 ```
 
 ## What the proof establishes

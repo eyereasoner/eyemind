@@ -4,48 +4,38 @@
 
 ### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
 
-| train | bus | atStop | busLeaves | atSchool |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- take(1712, Express, 1734, 1735, 1750)
 
 ### whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
-| bus | reason | arrival | deadline |
-| --- | --- | --- | --- |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+- whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
+- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
+- whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
 ## Steps
 
 ### question 1(1712, Express, 1734, 1735, 1750)
 
-Clause 13, line 81:
+Clause 13, line 76:
 
-| ?train | ?bus | ?atStop | ?busLeaves | ?atSchool |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+?train = 1712, ?bus = Express, ?atStop = 1734, ?busLeaves = 1735, ?atSchool = 1750
 
 - take(1712, Express, 1734, 1735, 1750)
 
 ### take(1712, Express, 1734, 1735, 1750)
 
-Clause 12, line 74:
+Clause 12, line 69:
 
-| ?train | ?bus | ?atStop | ?busLeaves | ?atSchool |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+?train = 1712, ?bus = Express, ?atStop = 1734, ?busLeaves = 1735, ?atSchool = 1750
 
 - inTime(1712, Express, 1734, 1735, 1750)
 - not canLeaveLater(1712)
 
 ### inTime(1712, Express, 1734, 1735, 1750)
 
-Clause 10, line 58:
+Clause 10, line 53:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1712 | 1728 | 1734 | Express | 1735 | 1750 | 1800 |
+?train = 1712, ?arrived = 1728, ?atStop = 1734, ?bus = Express, ?leaves = 1735, ?atSchool = 1750, ?closing = 1800
 
 - train(1712, 1728, 1734)
 - bus(Express, 1735, 1750)
@@ -59,11 +49,9 @@ Clause 10, line 58:
 
 ### inTime(1705, Local, 1726, 1728, 1756)
 
-Clause 10, line 58:
+Clause 10, line 53:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1705 | 1720 | 1726 | Local | 1728 | 1756 | 1800 |
+?train = 1705, ?arrived = 1720, ?atStop = 1726, ?bus = Local, ?leaves = 1728, ?atSchool = 1756, ?closing = 1800
 
 - train(1705, 1720, 1726)
 - bus(Local, 1728, 1756)
@@ -77,11 +65,9 @@ Clause 10, line 58:
 
 ### inTime(1705, Express, 1726, 1735, 1750)
 
-Clause 10, line 58:
+Clause 10, line 53:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1705 | 1720 | 1726 | Express | 1735 | 1750 | 1800 |
+?train = 1705, ?arrived = 1720, ?atStop = 1726, ?bus = Express, ?leaves = 1735, ?atSchool = 1750, ?closing = 1800
 
 - train(1705, 1720, 1726)
 - bus(Express, 1735, 1750)
@@ -95,11 +81,9 @@ Clause 10, line 58:
 
 ### canLeaveLater(1705)
 
-Clause 11, line 68:
+Clause 11, line 63:
 
-| ?train | ?bus | ?stop | ?departure | ?time | ?later | ?otherBus | ?otherStop | ?otherDeparture | ?otherTime |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1705 | Local | 1726 | 1728 | 1756 | 1712 | Express | 1734 | 1735 | 1750 |
+?train = 1705, ?bus = Local, ?stop = 1726, ?departure = 1728, ?time = 1756, ?later = 1712, ?otherBus = Express, ?otherStop = 1734, ?otherDeparture = 1735, ?otherTime = 1750
 
 - inTime(1705, Local, 1726, 1728, 1756)
 - inTime(1712, Express, 1734, 1735, 1750)
@@ -109,21 +93,17 @@ Clause 11, line 68:
 
 ### question 2(Local, I reach the stop after the bus leaves, 1736, 1728)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
-| ?bus | ?reason | ?arrival | ?deadline |
-| --- | --- | --- | --- |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
+?bus = Local, ?reason = I reach the stop after the bus leaves, ?arrival = 1736, ?deadline = 1728
 
 - whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
 
 ### whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
 
-Clause 8, line 44:
+Clause 8, line 39:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool |
-| --- | --- | --- | --- | --- | --- |
-| 1720 | 1730 | 1736 | Local | 1728 | 1756 |
+?train = 1720, ?arrived = 1730, ?atStop = 1736, ?bus = Local, ?leaves = 1728, ?atSchool = 1756
 
 - train(1720, 1730, 1736)
 - bus(Local, 1728, 1756)
@@ -133,21 +113,17 @@ Clause 8, line 44:
 
 ### question 2(Express, I reach the stop after the bus leaves, 1736, 1735)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
-| ?bus | ?reason | ?arrival | ?deadline |
-| --- | --- | --- | --- |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
+?bus = Express, ?reason = I reach the stop after the bus leaves, ?arrival = 1736, ?deadline = 1735
 
 - whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
 
 ### whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
 
-Clause 8, line 44:
+Clause 8, line 39:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool |
-| --- | --- | --- | --- | --- | --- |
-| 1720 | 1730 | 1736 | Express | 1735 | 1750 |
+?train = 1720, ?arrived = 1730, ?atStop = 1736, ?bus = Express, ?leaves = 1735, ?atSchool = 1750
 
 - train(1720, 1730, 1736)
 - bus(Express, 1735, 1750)
@@ -157,21 +133,17 @@ Clause 8, line 44:
 
 ### question 2(Riverside, I reach school after it closes, 1803, 1800)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
-| ?bus | ?reason | ?arrival | ?deadline |
-| --- | --- | --- | --- |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+?bus = Riverside, ?reason = I reach school after it closes, ?arrival = 1803, ?deadline = 1800
 
 - whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
 ### whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
-Clause 9, line 50:
+Clause 9, line 45:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1720 | 1730 | 1736 | Riverside | 1740 | 1803 | 1800 |
+?train = 1720, ?arrived = 1730, ?atStop = 1736, ?bus = Riverside, ?leaves = 1740, ?atSchool = 1803, ?closing = 1800
 
 - train(1720, 1730, 1736)
 - bus(Riverside, 1740, 1803)
@@ -185,11 +157,9 @@ Clause 9, line 50:
 
 ### whyNot(1712, Local, I reach the stop after the bus leaves, 1734, 1728)
 
-Clause 8, line 44:
+Clause 8, line 39:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool |
-| --- | --- | --- | --- | --- | --- |
-| 1712 | 1728 | 1734 | Local | 1728 | 1756 |
+?train = 1712, ?arrived = 1728, ?atStop = 1734, ?bus = Local, ?leaves = 1728, ?atSchool = 1756
 
 - train(1712, 1728, 1734)
 - bus(Local, 1728, 1756)
@@ -199,11 +169,9 @@ Clause 8, line 44:
 
 ### whyNot(1705, Riverside, I reach school after it closes, 1803, 1800)
 
-Clause 9, line 50:
+Clause 9, line 45:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1705 | 1720 | 1726 | Riverside | 1740 | 1803 | 1800 |
+?train = 1705, ?arrived = 1720, ?atStop = 1726, ?bus = Riverside, ?leaves = 1740, ?atSchool = 1803, ?closing = 1800
 
 - train(1705, 1720, 1726)
 - bus(Riverside, 1740, 1803)
@@ -217,11 +185,9 @@ Clause 9, line 50:
 
 ### whyNot(1712, Riverside, I reach school after it closes, 1803, 1800)
 
-Clause 9, line 50:
+Clause 9, line 45:
 
-| ?train | ?arrived | ?atStop | ?bus | ?leaves | ?atSchool | ?closing |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1712 | 1728 | 1734 | Riverside | 1740 | 1803 | 1800 |
+?train = 1712, ?arrived = 1728, ?atStop = 1734, ?bus = Riverside, ?leaves = 1740, ?atSchool = 1803, ?closing = 1800
 
 - train(1712, 1728, 1734)
 - bus(Riverside, 1740, 1803)
@@ -237,70 +203,52 @@ Clause 9, line 50:
 
 ### question 1(?A, ?B, ?C, ?D, ?E)
 
-| ?A | ?B | ?C | ?D | ?E |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- question 1(1712, Express, 1734, 1735, 1750)
 
 ### take(?A, ?B, ?C, ?D, ?E)
 
-| ?A | ?B | ?C | ?D | ?E |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- take(1712, Express, 1734, 1735, 1750)
 
 ### inTime(?A, ?B, ?C, ?D, ?E)
 
-| ?A | ?B | ?C | ?D | ?E |
-| --- | --- | --- | --- | --- |
-| 1705 | Local | 1726 | 1728 | 1756 |
-| 1705 | Express | 1726 | 1735 | 1750 |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- inTime(1705, Local, 1726, 1728, 1756)
+- inTime(1705, Express, 1726, 1735, 1750)
+- inTime(1712, Express, 1734, 1735, 1750)
 
 ### canLeaveLater(?A)
 
-| ?A |
-| --- |
-| 1705 |
+- canLeaveLater(1705)
 
 ### question 2(?A, ?B, ?C, ?D)
 
-| ?A | ?B | ?C | ?D |
-| --- | --- | --- | --- |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+- question 2(Local, I reach the stop after the bus leaves, 1736, 1728)
+- question 2(Express, I reach the stop after the bus leaves, 1736, 1735)
+- question 2(Riverside, I reach school after it closes, 1803, 1800)
 
 ### whyNot(?A, ?B, ?C, ?D, ?E)
 
-| ?A | ?B | ?C | ?D | ?E |
-| --- | --- | --- | --- | --- |
-| 1712 | Local | I reach the stop after the bus leaves | 1734 | 1728 |
-| 1720 | Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| 1720 | Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| 1705 | Riverside | I reach school after it closes | 1803 | 1800 |
-| 1712 | Riverside | I reach school after it closes | 1803 | 1800 |
-| 1720 | Riverside | I reach school after it closes | 1803 | 1800 |
+- whyNot(1712, Local, I reach the stop after the bus leaves, 1734, 1728)
+- whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
+- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
+- whyNot(1705, Riverside, I reach school after it closes, 1803, 1800)
+- whyNot(1712, Riverside, I reach school after it closes, 1803, 1800)
+- whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
 ## Calls
 
 ### question 1(?A, ?B, ?C, ?D, ?E)
 
-| ?A | ?B | ?C | ?D | ?E |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- question 1(1712, Express, 1734, 1735, 1750)
 
 ### take(?F, ?G, ?H, ?I, ?J)
 
-| ?F | ?G | ?H | ?I | ?J |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- take(1712, Express, 1734, 1735, 1750)
 
 ### inTime(?K, ?L, ?M, ?N, ?O)
 
-| ?K | ?L | ?M | ?N | ?O |
-| --- | --- | --- | --- | --- |
-| 1705 | Local | 1726 | 1728 | 1756 |
-| 1705 | Express | 1726 | 1735 | 1750 |
-| 1712 | Express | 1734 | 1735 | 1750 |
+- inTime(1705, Local, 1726, 1728, 1756)
+- inTime(1705, Express, 1726, 1735, 1750)
+- inTime(1712, Express, 1734, 1735, 1750)
 
 ### canLeaveLater(1705)
 
@@ -312,19 +260,15 @@ No.
 
 ### question 2(?P, ?Q, ?R, ?S)
 
-| ?P | ?Q | ?R | ?S |
-| --- | --- | --- | --- |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+- question 2(Local, I reach the stop after the bus leaves, 1736, 1728)
+- question 2(Express, I reach the stop after the bus leaves, 1736, 1735)
+- question 2(Riverside, I reach school after it closes, 1803, 1800)
 
 ### whyNot(1720, ?T, ?U, ?V, ?W)
 
-| ?T | ?U | ?V | ?W |
-| --- | --- | --- | --- |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+- whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
+- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
+- whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
 ### inTime(1705, Local, 1726, 1728, 1756)
 

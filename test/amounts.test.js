@@ -93,11 +93,11 @@ function program(next) {
   rules.push(...ATOMS.map((atom) => `### ${atom}(it) or never ${atom}(it)\n`));
   for (const amount of ['x', 'y']) rules.push(`### ${amount}(it) >= 0\n`, `### ${amount}(it) <= 4\n`);
   const questions = ATOMS.flatMap((atom) => [`certain ${atom}(it)`, `certain never ${atom}(it)`, `open ${atom}(it)`, `open never ${atom}(it)`]);
-  return { clauses, text: `## Facts\n\n### thing\n\n| T |\n| --- |\n| it |\n\n## Rules\n\n${rules.join('\n')}\n## Questions\n\n${questions.map((q) => `- ${q}\n`).join('')}` };
+  return { clauses, text: `## Facts\n\n- thing(it)\n\n## Rules\n\n${rules.join('\n')}\n## Questions\n\n${questions.map((q) => `- ${q}\n`).join('')}` };
 }
 
 const document = (rules, questions) =>
-  `## Facts\n### parent\n| P | N |\n| --- | --- |\n| Ann | 2 |\n| Bob | 0.5 |\n## Rules\n### income(?p) >= 0\n- parent(?p, ?n)\n${rules}\n## Questions\n${questions}`;
+  `## Facts\n- parent(Ann, 2)\n- parent(Bob, 0.5)\n## Rules\n### income(?p) >= 0\n- parent(?p, ?n)\n${rules}\n## Questions\n${questions}`;
 const compiled = (text) => compileMd([[text, 'page.md']]);
 const answers = (text) => {
   const loaded = compiled(text);

@@ -1652,6 +1652,13 @@
     "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
+    "name": "socrates-md",
+    "files": [
+      "socrates-md.md"
+    ],
+    "description": "Class membership follows the subclass hierarchy in Logic Markdown, with short names for web addresses"
+  },
+  {
     "name": "beetle-general-md",
     "description": "Both colours guarantee beauty and visibility through different chains of properties",
     "files": ["beetle-general-md.md"]
@@ -1839,7 +1846,7 @@
   {
     "name": "open-web-md",
     "files": ["open-web-md.md"],
-    "description": "Links name the projects in two tables, and recursion finds what rests on the work of Aaron Swartz"
+    "description": "Links name the projects in two lists, and recursion finds what rests on the work of Aaron Swartz"
   },
   {
     "name": "school-trip-md",
@@ -1864,7 +1871,7 @@
   {
     "name": "library-loans-md",
     "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
-    "description": "Published loans in RDF join the fee table of a page, which finds the overdue loan and what a lost copy would cost"
+    "description": "Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost"
   },
   {
     "name": "reading-list-md",
@@ -1899,7 +1906,7 @@
   {
     "name": "discount-md",
     "files": ["discount-md.md"],
-    "description": "Use a passenger table and check who qualifies for a discount"
+    "description": "Use a list of passengers and check who qualifies for a discount"
   },
   {
     "name": "family-md",

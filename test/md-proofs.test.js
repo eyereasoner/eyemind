@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fullLinks } from '../src/md-lines.js';
 import { checkProof, mdToProof, proofToMd, run } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { loadCases } from '../md-conformance/run.js';
@@ -47,15 +48,15 @@ export const tests = {
 
   'a step reads as its rule with the values filled in'() {
     const document = roundTrip([discount], 'discount');
-    assert.ok(document.includes('### discount(Alice)\n\nClause 5, line 21:\n\n| ?person | ?age |\n| --- | --- |\n| Alice | 16 |\n\n- passenger(Alice, 16, true)\n'), document);
+    assert.ok(document.includes('### discount(Alice)\n\nClause 5, line 19:\n\n?person = Alice, ?age = 16\n\n- passenger(Alice, 16, true)\n'), document);
     assert.ok(!document.includes('`'), document);
   },
 
   'values that look like notation read back as themselves'() {
     const strange = ['discount(Alice)', 'never p(x)', 'question 1(x)', '`x`', 'a|b', 'a, b', '?x', '[x]', '\\', '"', 'x\ny', '16', '2026-12-28', 'some x(y)', 'a = 1', '<b>', '# x', 'x \\| y', 'income(A) <= 3', 'amount:x(a)', 'cases:x(a)', '(', 'a)', '\u2028', 'é'];
-    const rows = strange.map((text) => `| ${JSON.stringify(text).replace(/\|/g, '\\u007c')} |`).join('\n');
-    const document = roundTrip([[`## Facts\n\n### p\n\n| X |\n| --- |\n${rows}\n\n## Rules\n\n### q(?x)\n\n- p(?x)\n\n## Questions\n\n- q(?x)\n`, 'strange.md']], 'strange');
-    assert.equal(document.split('## Steps')[0].split('\n').filter((line) => line.startsWith('| ')).length, strange.length + 2);
+    const rows = strange.map((text) => `- p(${JSON.stringify(text)})`).join('\n');
+    const document = roundTrip([[`## Facts\n\n${rows}\n\n## Rules\n\n### q(?x)\n\n- p(?x)\n\n## Questions\n\n- q(?x)\n`, 'strange.md']], 'strange');
+    assert.equal(document.split('## Steps')[0].split('\n').filter((line) => line.startsWith('- ')).length, strange.length);
   },
 
   'a proof with an RDF profile rejects other conclusions, other data and a disjunction with other parts'() {
@@ -80,8 +81,23 @@ export const tests = {
     }
   },
 
+  'a proof can have its links whole or as references, and an address in it cannot be changed'() {
+    const { loaded, proof } = proved([example('socrates-md.md')]), document = proofToMd(loaded, proof), whole = fullLinks(document);
+    assert.ok(document.includes('### [type]([Socrates], [Mortal])') && document.includes('\n[Human]: http://example.org/socrates#Human\n'));
+    assert.ok(whole.includes('### [type](http://www.w3.org/1999/02/22-rdf-syntax-ns#type)([Socrates](http://example.org/socrates#Socrates), [Mortal](http://example.org/socrates#Mortal))') && !whole.includes(']: '));
+    assert.equal(mdToProof(loaded, whole), mdToProof(loaded, document));
+    assert.ok(checkProof(loaded.program, mdToProof(loaded, document)).valid);
+    const mortal = '[Mortal]: http://example.org/socrates#Mortal\n';
+    for (const forged of [document.replace(mortal, '[Mortal]: http://example.org/socrates#Immortal\n'), document.replace('22-rdf-syntax-ns#type', '22-rdf-syntax-ns#value'), document.replace(mortal, ''),
+      document + '[God]: http://example.org/socrates#God\n', document + mortal, document.replace('### [type]([Socrates], [Mortal])', '### [type]([Human], [Mortal])'),
+      mortal + document, document.replace('[Mortal]: ', '[mortal]: '), whole + '\n' + mortal]) {
+      assert.notEqual(forged, document);
+      assert.throws(() => mdToProof(loaded, forged), { name: 'EyemindError' }, forged.slice(-200));
+    }
+  },
+
   'no line of a Logic Markdown proof can be changed'() {
-    for (const inputs of [[discount], [example('existential-rules-md.md')], [[CASES, 'cases.md']], [example('message-alerts-md.md'), example('data/message-alerts-md.nt')]]) {
+    for (const inputs of [[discount], [example('existential-rules-md.md')], [example('socrates-md.md')], [[CASES, 'cases.md']], [example('message-alerts-md.md'), example('data/message-alerts-md.nt')]]) {
       const { loaded, proof } = proved(inputs), lines = proofToMd(loaded, proof).split('\n');
       const accepted = (changed) => {
         try {

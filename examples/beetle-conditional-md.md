@@ -9,13 +9,9 @@ checks together. Which vehicles must we inspect?
 
 ## Facts
 
-### kind
-
-| Vehicle | Kind |
-| --- | --- |
-| beetle | compact |
-| van | van |
-| truck | truck |
+- kind(beetle, compact)
+- kind(van, van)
+- kind(truck, truck)
 
 ## Rules
 

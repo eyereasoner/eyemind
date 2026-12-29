@@ -36,11 +36,7 @@ settle the colour and then to settle a property of that colour?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -88,21 +84,15 @@ Two properties would make a car beautiful, and no car is.
 ```text
 ### certain nice(?car)
 
-| car |
-| --- |
-| beetle |
+- certain nice(beetle)
 
 ### certain green(?car)
 
-| car |
-| --- |
-| beetle |
+- certain green(beetle)
 
 ### certain never pretty(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never pretty(beetle)
 ```
 
 ## What the proof establishes

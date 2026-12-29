@@ -2,12 +2,8 @@
 
 ### certain beautiful(?car)
 
-| car |
-| --- |
-| beetle |
+- certain beautiful(beetle)
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | beautiful(beetle), blue(beetle), never green(beetle) |
+- open green(beetle): beautiful(beetle), blue(beetle), never green(beetle)

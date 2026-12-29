@@ -8,28 +8,20 @@ Nobody tells us who sleeps where. Is some hole crowded?
 
 ## Facts
 
-### pigeon
+- pigeon(Ada)
+- pigeon(Bas)
+- pigeon(Cleo)
+- pigeon(Dirk)
+- pigeon(Eva)
 
-| Pigeon |
-| --- |
-| Ada |
-| Bas |
-| Cleo |
-| Dirk |
-| Eva |
-
-### hole
-
-| Hole |
-| --- |
-| north |
-| east |
-| south |
-| west |
+- hole(north)
+- hole(east)
+- hole(south)
+- hole(west)
 
 ## Rules
 
-A share says how much of a pigeon is in a hole. No table gives it.
+A share says how much of a pigeon is in a hole. No fact gives it.
 
 ### share(?pigeon, ?hole) >= 0
 

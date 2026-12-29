@@ -2,12 +2,10 @@
 
 ### overdue(?loan)
 
-| loan |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- overdue([the first loan])
 
 ### reminder(?name, ?title, ?cost)
 
-| name | title | cost |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- reminder(Ann, Emma, 15.45)
+
+[the first loan]: https://example.org/library#loan1

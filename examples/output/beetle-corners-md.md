@@ -2,24 +2,16 @@
 
 ### certain inspect(?car)
 
-| car |
-| --- |
-| beetle |
+- certain inspect(beetle)
 
 ### certain new(?car)
 
-| car |
-| --- |
-| beetle |
+- certain new(beetle)
 
 ### certain never old(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never old(beetle)
 
 ### open paint\_test(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle) |
+- open paint\_test(beetle): glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)

@@ -4,31 +4,23 @@
 
 ### certain accounted\_for(?car)
 
-| car |
-| --- |
-| beetle |
+- certain accounted\_for(beetle)
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle) |
+- open green(beetle): accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)
 
 ### open inspect(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle) |
+- open inspect(beetle): accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)
 
 ## Steps
 
 ### question 1(beetle)
 
-Clause 7, line 48:
+Clause 7, line 44:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - certain accounted\_for(beetle)
 
@@ -36,9 +28,7 @@ Clause 7, line 48:
 
 Clause 53:
 
-| `A` | `Cs` |
-| --- | --- |
-| accounted\_for(beetle) | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+`A` = accounted\_for(beetle), `Cs` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\]
 
 - cases:possible(accounted\_for(beetle))
 - cases:relevant(accounted\_for(beetle), \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
@@ -46,21 +36,17 @@ Clause 53:
 
 ### cases:possible(accounted\_for(beetle))
 
-Clause 18, line 38:
+Clause 18, line 34:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(green(beetle))
 
 ### cases:possible(green(beetle))
 
-Clause 2, line 21:
+Clause 2, line 17:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
@@ -68,9 +54,7 @@ Clause 2, line 21:
 
 Clause 37:
 
-| `L` | `Cs` | `M` | `_#0` |
-| --- | --- | --- | --- |
-| accounted\_for(beetle) | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | never accounted\_for(beetle) | ?A |
+`L` = accounted\_for(beetle), `Cs` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `M` = never accounted\_for(beetle), `_#0` = ?A
 
 - `once(or(unify(struct('$md:accounted_for', 'beetle'), never(never(struct('$md:accounted_for', 'beetle')))), and(not_unify(struct('$md:accounted_for', 'beetle'), never(A)), unify(never(struct('$md:accounted_for', 'beetle')), never(struct('$md:accounted_for', 'beetle'))))))`
 - cases:gather(\[accounted\_for(beetle)\], \[never accounted\_for(beetle)\], \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
@@ -79,9 +63,7 @@ Clause 37:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[accounted\_for(beetle)\] | \[never accounted\_for(beetle)\] | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all(struct('$md:accounted_for', 'beetle'))` | `old(never(struct('$md:accounted_for', 'beetle')))` | ?B | ?C | ?D | ?E | ?F | ?G | ?H | ?I | ?J | ?K | ?L | ?M | ?N | ?O | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\] | `all([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])` | ?P | ?Q | ?R | ?S | ?T | ?U | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\] | `set([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])` | ?V | ?W | ?X | ?Y | \[never accounted\_for(beetle), accounted\_for(beetle)\] | `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'))` | ?Z | ?A1 | ?B1 | ?C1 | ?D1 | ?E1 | ?F1 | ?G1 | ?H1 | ?I1 | \[green(beetle), inspect(beetle)\] | `all(struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))` | ?J1 | ?K1 | ?L1 | ?M1 | ?N1 | ?O1 | \[green(beetle), inspect(beetle)\] |
+`Ls` = \[accounted\_for(beetle)\], `Seen` = \[never accounted\_for(beetle)\], `Cs` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All` = `all(struct('$md:accounted_for', 'beetle'))`, `Old` = `old(never(struct('$md:accounted_for', 'beetle')))`, `C` = ?B, `_#0` = ?C, `Arity90` = ?D, `I` = ?E, `L` = ?F, `D` = ?G, `_#1` = ?H, `Arity91` = ?I, `J` = ?J, `K` = ?K, `_#2` = ?L, `Arity92` = ?M, `H` = ?N, `S` = ?O, `Cs0` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\], `All93` = `all([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])`, `Item96` = ?P, `_#3` = ?Q, `Arity98` = ?R, `I94` = ?S, `H95` = ?T, `Before97` = ?U, `New` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\], `Set` = `set([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])`, `_#4` = ?V, `Arity99` = ?W, `_#5` = ?X, `Arity100` = ?Y, `Next` = \[never accounted\_for(beetle), accounted\_for(beetle)\], `Met` = `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'))`, `M` = ?Z, `_#6` = ?A1, `Arity101` = ?B1, `_#7` = ?C1, `Arity102` = ?D1, `_#8` = ?E1, `_#9` = ?F1, `Arity104` = ?G1, `I103` = ?H1, `Item103` = ?I1, `Ms0` = \[green(beetle), inspect(beetle)\], `All105` = `all(struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))`, `Item108` = ?J1, `_#10` = ?K1, `Arity110` = ?L1, `I106` = ?M1, `H107` = ?N1, `Before109` = ?O1, `Ms` = \[green(beetle), inspect(beetle)\]
 
 - `univ(all(struct('$md:accounted_for', 'beetle')), ['all', struct('$md:accounted_for', 'beetle')])`
 - `univ(old(never(struct('$md:accounted_for', 'beetle'))), ['old', never(struct('$md:accounted_for', 'beetle'))])`
@@ -100,9 +82,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| green(beetle) | \[inspect(beetle)\] | \[never accounted\_for(beetle), accounted\_for(beetle)\] | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\] | \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `set([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])` | `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?P1 | ?Q1 | ?R1 | ?S1 | ?T1 | ?U1 |
+`L` = green(beetle), `Ls` = \[inspect(beetle)\], `Seen` = \[never accounted\_for(beetle), accounted\_for(beetle)\], `New` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\], `Cs` = \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Set` = `set([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `C` = ?P1, `_#0` = ?Q1, `Arity111` = ?R1, `I` = ?S1, `_#1` = ?T1, `Arity112` = ?U1
 
 - cases:gather(\[green(beetle), inspect(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 - `univ(set([struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))]), ['set', [struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle'))]])`
@@ -113,9 +93,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[green(beetle), inspect(beetle)\] | \[never accounted\_for(beetle), accounted\_for(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all(struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))` | `old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'))` | ?V1 | ?W1 | ?X1 | ?Y1 | ?Z1 | ?A2 | ?B2 | ?C2 | ?D2 | ?E2 | ?F2 | ?G2 | ?H2 | ?I2 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?J2 | ?K2 | ?L2 | ?M2 | ?N2 | ?O2 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?P2 | ?Q2 | ?R2 | ?S2 | \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\] | `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))` | ?T2 | ?U2 | ?V2 | ?W2 | ?X2 | ?Y2 | ?Z2 | ?A3 | ?B3 | ?C3 | \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\] | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?D3 | ?E3 | ?F3 | ?G3 | ?H3 | ?I3 | \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\] |
+`Ls` = \[green(beetle), inspect(beetle)\], `Seen` = \[never accounted\_for(beetle), accounted\_for(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All` = `all(struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'))`, `C` = ?V1, `_#0` = ?W1, `Arity90` = ?X1, `I` = ?Y1, `L` = ?Z1, `D` = ?A2, `_#1` = ?B2, `Arity91` = ?C2, `J` = ?D2, `K` = ?E2, `_#2` = ?F2, `Arity92` = ?G2, `H` = ?H2, `S` = ?I2, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `Item96` = ?J2, `_#3` = ?K2, `Arity98` = ?L2, `I94` = ?M2, `H95` = ?N2, `Before97` = ?O2, `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `_#4` = ?P2, `Arity99` = ?Q2, `_#5` = ?R2, `Arity100` = ?S2, `Next` = \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], `Met` = `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))`, `M` = ?T2, `_#6` = ?U2, `Arity101` = ?V2, `_#7` = ?W2, `Arity102` = ?X2, `_#8` = ?Y2, `_#9` = ?Z2, `Arity104` = ?A3, `I103` = ?B3, `Item103` = ?C3, `Ms0` = \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Item108` = ?D3, `_#10` = ?E3, `Arity110` = ?F3, `I106` = ?G3, `H107` = ?H3, `Before109` = ?I3, `Ms` = \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\]
 
 - `univ(all(struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle')), ['all', struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle')])`
 - `univ(old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle')), ['old', never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle')])`
@@ -134,9 +112,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| blue(beetle) | \[striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\] | \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | "\[\]" | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | more | ?J3 | ?K3 | ?L3 | ?M3 | ?N3 | ?O3 |
+`L` = blue(beetle), `Ls` = \[striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], `Seen` = \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `More` = more, `C` = ?J3, `_#0` = ?K3, `Arity111` = ?L3, `I` = ?M3, `_#1` = ?N3, `Arity112` = ?O3
 
 - cases:gather(\[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], "\[\]")
 - `univ(set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]), ['set', [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]])`
@@ -147,9 +123,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\] | \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\] | "\[\]" | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))` | `old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))` | ?P3 | ?Q3 | ?R3 | ?S3 | ?T3 | ?U3 | ?V3 | ?W3 | ?X3 | ?Y3 | ?Z3 | ?A4 | ?B4 | ?C4 | "\[\]" | all | ?D4 | ?E4 | ?F4 | ?G4 | ?H4 | ?I4 | "\[\]" | set | ?J4 | ?K4 | ?L4 | ?M4 | \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\] | `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?N4 | ?O4 | ?P4 | ?Q4 | ?R4 | ?S4 | ?T4 | ?U4 | ?V4 | ?W4 | "\[\]" | all | ?X4 | ?Y4 | ?Z4 | ?A5 | ?B5 | ?C5 | "\[\]" |
+`Ls` = \[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], `Seen` = \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], `Cs` = "\[\]", `All` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Old` = `old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'))`, `C` = ?P3, `_#0` = ?Q3, `Arity90` = ?R3, `I` = ?S3, `L` = ?T3, `D` = ?U3, `_#1` = ?V3, `Arity91` = ?W3, `J` = ?X3, `K` = ?Y3, `_#2` = ?Z3, `Arity92` = ?A4, `H` = ?B4, `S` = ?C4, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D4, `_#3` = ?E4, `Arity98` = ?F4, `I94` = ?G4, `H95` = ?H4, `Before97` = ?I4, `New` = "\[\]", `Set` = set, `_#4` = ?J4, `Arity99` = ?K4, `_#5` = ?L4, `Arity100` = ?M4, `Next` = \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], `Met` = `met(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle')))`, `M` = ?N4, `_#6` = ?O4, `Arity101` = ?P4, `_#7` = ?Q4, `Arity102` = ?R4, `_#8` = ?S4, `_#9` = ?T4, `Arity104` = ?U4, `I103` = ?V4, `Item103` = ?W4, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X4, `_#10` = ?Y4, `Arity110` = ?Z4, `I106` = ?A5, `H107` = ?B5, `Before109` = ?C5, `Ms` = "\[\]"
 
 - `univ(all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle'))), ['all', struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:inspect', 'beetle')), never(struct('$md:striped', 'beetle'))])`
 - `univ(old(never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle')), ['old', never(struct('$md:accounted_for', 'beetle')), struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle')])`
@@ -166,155 +140,125 @@ Clause 38:
 
 ### cases:possible(blue(beetle))
 
-Clause 2, line 21:
+Clause 2, line 17:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:possible(striped(beetle))
 
-Clause 3, line 25:
+Clause 3, line 21:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:possible(inspect(beetle))
 
-Clause 17, line 31:
+Clause 17, line 27:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(blue(beetle))
 - cases:possible(striped(beetle))
 
 ### cases:clause(green(beetle), \[green(beetle), blue(beetle)\])
 
-Clause 2, line 21:
+Clause 2, line 17:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:clause(blue(beetle), \[green(beetle), blue(beetle)\])
 
-Clause 2, line 21:
+Clause 2, line 17:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:clause(green(beetle), \[green(beetle), striped(beetle)\])
 
-Clause 3, line 25:
+Clause 3, line 21:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:clause(striped(beetle), \[green(beetle), striped(beetle)\])
 
-Clause 3, line 25:
+Clause 3, line 21:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - car(beetle)
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
-Clause 17, line 31:
+Clause 17, line 27:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(blue(beetle))
 - cases:possible(striped(beetle))
 
 ### cases:clause(never blue(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
-Clause 17, line 31:
+Clause 17, line 27:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(blue(beetle))
 - cases:possible(striped(beetle))
 
 ### cases:clause(never striped(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
-Clause 17, line 31:
+Clause 17, line 27:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(blue(beetle))
 - cases:possible(striped(beetle))
 
 ### cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never green(beetle)\])
 
-Clause 18, line 38:
+Clause 18, line 34:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(green(beetle))
 
 ### cases:clause(never green(beetle), \[accounted\_for(beetle), never green(beetle)\])
 
-Clause 18, line 38:
+Clause 18, line 34:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(green(beetle))
 
 ### cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
-Clause 19, line 42:
+Clause 19, line 38:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(inspect(beetle))
 
 ### cases:clause(never inspect(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
-Clause 19, line 42:
+Clause 19, line 38:
 
-| ?car |
-| --- |
-| beetle |
+?car = beetle
 
 - cases:possible(inspect(beetle))
 
 ### question 2(beetle, \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
-Clause 9, line 49:
+Clause 9, line 45:
 
-| ?car | `V1` |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+?car = beetle, `V1` = \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\]
 
 - open green(beetle)
 
@@ -322,9 +266,7 @@ Clause 9, line 49:
 
 Clause 55:
 
-| `A` | `Case` | `Cs` | `Ls` |
-| --- | --- | --- | --- |
-| green(beetle) | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+`A` = green(beetle), `Case` = \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Ls` = \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]
 
 - cases:possible(green(beetle))
 - cases:relevant(green(beetle), \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
@@ -335,9 +277,7 @@ Clause 55:
 
 Clause 37:
 
-| `L` | `Cs` | `M` | `_#0` |
-| --- | --- | --- | --- |
-| green(beetle) | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | never green(beetle) | ?D5 |
+`L` = green(beetle), `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `M` = never green(beetle), `_#0` = ?D5
 
 - `once(or(unify(struct('$md:green', 'beetle'), never(never(struct('$md:green', 'beetle')))), and(not_unify(struct('$md:green', 'beetle'), never(D5)), unify(never(struct('$md:green', 'beetle')), never(struct('$md:green', 'beetle'))))))`
 - cases:gather(\[green(beetle)\], \[never green(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
@@ -346,9 +286,7 @@ Clause 37:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[green(beetle)\] | \[never green(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all(struct('$md:green', 'beetle'))` | `old(never(struct('$md:green', 'beetle')))` | ?E5 | ?F5 | ?G5 | ?H5 | ?I5 | ?J5 | ?K5 | ?L5 | ?M5 | ?N5 | ?O5 | ?P5 | ?Q5 | ?R5 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | ?S5 | ?T5 | ?U5 | ?V5 | ?W5 | ?X5 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | ?Y5 | ?Z5 | ?A6 | ?B6 | \[never green(beetle), green(beetle)\] | `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'))` | ?C6 | ?D6 | ?E6 | ?F6 | ?G6 | ?H6 | ?I6 | ?J6 | ?K6 | ?L6 | \[never blue(beetle), never striped(beetle)\] | `all(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?M6 | ?N6 | ?O6 | ?P6 | ?Q6 | ?R6 | \[never blue(beetle), never striped(beetle)\] |
+`Ls` = \[green(beetle)\], `Seen` = \[never green(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All` = `all(struct('$md:green', 'beetle'))`, `Old` = `old(never(struct('$md:green', 'beetle')))`, `C` = ?E5, `_#0` = ?F5, `Arity90` = ?G5, `I` = ?H5, `L` = ?I5, `D` = ?J5, `_#1` = ?K5, `Arity91` = ?L5, `J` = ?M5, `K` = ?N5, `_#2` = ?O5, `Arity92` = ?P5, `H` = ?Q5, `S` = ?R5, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `Item96` = ?S5, `_#3` = ?T5, `Arity98` = ?U5, `I94` = ?V5, `H95` = ?W5, `Before97` = ?X5, `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `_#4` = ?Y5, `Arity99` = ?Z5, `_#5` = ?A6, `Arity100` = ?B6, `Next` = \[never green(beetle), green(beetle)\], `Met` = `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'))`, `M` = ?C6, `_#6` = ?D6, `Arity101` = ?E6, `_#7` = ?F6, `Arity102` = ?G6, `_#8` = ?H6, `_#9` = ?I6, `Arity104` = ?J6, `I103` = ?K6, `Item103` = ?L6, `Ms0` = \[never blue(beetle), never striped(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Item108` = ?M6, `_#10` = ?N6, `Arity110` = ?O6, `I106` = ?P6, `H107` = ?Q6, `Before109` = ?R6, `Ms` = \[never blue(beetle), never striped(beetle)\]
 
 - `univ(all(struct('$md:green', 'beetle')), ['all', struct('$md:green', 'beetle')])`
 - `univ(old(never(struct('$md:green', 'beetle'))), ['old', never(struct('$md:green', 'beetle'))])`
@@ -367,9 +305,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| never blue(beetle) | \[never striped(beetle)\] | \[never green(beetle), green(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | `more([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?S6 | ?T6 | ?U6 | ?V6 | ?W6 | ?X6 |
+`L` = never blue(beetle), `Ls` = \[never striped(beetle)\], `Seen` = \[never green(beetle), green(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Rest` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `More` = `more([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `C` = ?S6, `_#0` = ?T6, `Arity111` = ?U6, `I` = ?V6, `_#1` = ?W6, `Arity112` = ?X6
 
 - cases:gather(\[never blue(beetle), never striped(beetle)\], \[never green(beetle), green(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 - `univ(set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')]), ['set', [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')]])`
@@ -380,9 +316,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[never blue(beetle), never striped(beetle)\] | \[never green(beetle), green(beetle)\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))` | `old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'))` | ?Y6 | ?Z6 | ?A7 | ?B7 | ?C7 | ?D7 | ?E7 | ?F7 | ?G7 | ?H7 | ?I7 | ?J7 | ?K7 | ?L7 | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?M7 | ?N7 | ?O7 | ?P7 | ?Q7 | ?R7 | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?S7 | ?T7 | ?U7 | ?V7 | \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\] | `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?W7 | ?X7 | ?Y7 | ?Z7 | ?A8 | ?B8 | ?C8 | ?D8 | ?E8 | ?F8 | \[blue(beetle), striped(beetle), never inspect(beetle)\] | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))` | ?G8 | ?H8 | ?I8 | ?J8 | ?K8 | ?L8 | \[blue(beetle), striped(beetle), never inspect(beetle)\] |
+`Ls` = \[never blue(beetle), never striped(beetle)\], `Seen` = \[never green(beetle), green(beetle)\], `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Old` = `old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'))`, `C` = ?Y6, `_#0` = ?Z6, `Arity90` = ?A7, `I` = ?B7, `L` = ?C7, `D` = ?D7, `_#1` = ?E7, `Arity91` = ?F7, `J` = ?G7, `K` = ?H7, `_#2` = ?I7, `Arity92` = ?J7, `H` = ?K7, `S` = ?L7, `Cs0` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All93` = `all([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `Item96` = ?M7, `_#3` = ?N7, `Arity98` = ?O7, `I94` = ?P7, `H95` = ?Q7, `Before97` = ?R7, `New` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `_#4` = ?S7, `Arity99` = ?T7, `_#5` = ?U7, `Arity100` = ?V7, `Next` = \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], `Met` = `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))`, `M` = ?W7, `_#6` = ?X7, `Arity101` = ?Y7, `_#7` = ?Z7, `Arity102` = ?A8, `_#8` = ?B8, `_#9` = ?C8, `Arity104` = ?D8, `I103` = ?E8, `Item103` = ?F8, `Ms0` = \[blue(beetle), striped(beetle), never inspect(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))`, `Item108` = ?G8, `_#10` = ?H8, `Arity110` = ?I8, `I106` = ?J8, `H107` = ?K8, `Before109` = ?L8, `Ms` = \[blue(beetle), striped(beetle), never inspect(beetle)\]
 
 - `univ(all(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), ['all', never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`
 - `univ(old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle')), ['old', never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle')])`
@@ -401,9 +335,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| blue(beetle) | \[striped(beetle), never inspect(beetle)\] | \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | "\[\]" | `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | more | ?M8 | ?N8 | ?O8 | ?P8 | ?Q8 | ?R8 |
+`L` = blue(beetle), `Ls` = \[striped(beetle), never inspect(beetle)\], `Seen` = \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], `New` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `More` = more, `C` = ?M8, `_#0` = ?N8, `Arity111` = ?O8, `I` = ?P8, `_#1` = ?Q8, `Arity112` = ?R8
 
 - cases:gather(\[blue(beetle), striped(beetle), never inspect(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], "\[\]")
 - `univ(set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]), ['set', [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]])`
@@ -414,9 +346,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[blue(beetle), striped(beetle), never inspect(beetle)\] | \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\] | "\[\]" | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))` | `old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?S8 | ?T8 | ?U8 | ?V8 | ?W8 | ?X8 | ?Y8 | ?Z8 | ?A9 | ?B9 | ?C9 | ?D9 | ?E9 | ?F9 | "\[\]" | all | ?G9 | ?H9 | ?I9 | ?J9 | ?K9 | ?L9 | "\[\]" | set | ?M9 | ?N9 | ?O9 | ?P9 | \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle), blue(beetle), striped(beetle), never inspect(beetle)\] | `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))` | ?Q9 | ?R9 | ?S9 | ?T9 | ?U9 | ?V9 | ?W9 | ?X9 | ?Y9 | ?Z9 | "\[\]" | all | ?A10 | ?B10 | ?C10 | ?D10 | ?E10 | ?F10 | "\[\]" |
+`Ls` = \[blue(beetle), striped(beetle), never inspect(beetle)\], `Seen` = \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], `Cs` = "\[\]", `All` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))`, `Old` = `old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')))`, `C` = ?S8, `_#0` = ?T8, `Arity90` = ?U8, `I` = ?V8, `L` = ?W8, `D` = ?X8, `_#1` = ?Y8, `Arity91` = ?Z8, `J` = ?A9, `K` = ?B9, `_#2` = ?C9, `Arity92` = ?D9, `H` = ?E9, `S` = ?F9, `Cs0` = "\[\]", `All93` = all, `Item96` = ?G9, `_#3` = ?H9, `Arity98` = ?I9, `I94` = ?J9, `H95` = ?K9, `Before97` = ?L9, `New` = "\[\]", `Set` = set, `_#4` = ?M9, `Arity99` = ?N9, `_#5` = ?O9, `Arity100` = ?P9, `Next` = \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle), blue(beetle), striped(beetle), never inspect(beetle)\], `Met` = `met(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle')))`, `M` = ?Q9, `_#6` = ?R9, `Arity101` = ?S9, `_#7` = ?T9, `Arity102` = ?U9, `_#8` = ?V9, `_#9` = ?W9, `Arity104` = ?X9, `I103` = ?Y9, `Item103` = ?Z9, `Ms0` = "\[\]", `All105` = all, `Item108` = ?A10, `_#10` = ?B10, `Arity110` = ?C10, `I106` = ?D10, `H107` = ?E10, `Before109` = ?F10, `Ms` = "\[\]"
 
 - `univ(all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle'))), ['all', struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:inspect', 'beetle'))])`
 - `univ(old(never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), ['old', never(struct('$md:green', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`
@@ -435,9 +365,7 @@ Clause 38:
 
 Clause 57:
 
-| `Ls` | `Case` | `Old` | `K` | `_#0` | `Arity136` | `I` | `L` | `M` | `_#1` | `C` | `D` | `_#2` | `Arity137` | `J` | `_#3` | `Arity139` | `I138` | `Item138` | `_#4` | `Arity140` | `H` | `N` | `P` | `_#5` | `_#6` | `Arity142` | `I141` | `Item141` | `Ks0` | `All143` | `Item146` | `_#7` | `Arity148` | `I144` | `H145` | `Before147` | `Ks` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] | `old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))` | ?G10 | ?H10 | ?I10 | ?J10 | ?K10 | ?L10 | ?M10 | ?N10 | ?O10 | ?P10 | ?Q10 | ?R10 | ?S10 | ?T10 | ?U10 | ?V10 | ?W10 | ?X10 | ?Y10 | ?Z10 | ?A11 | ?B11 | ?C11 | ?D11 | ?E11 | ?F11 | \[accounted\_for(beetle)\] | `all(struct('$md:accounted_for', 'beetle'))` | ?G11 | ?H11 | ?I11 | ?J11 | ?K11 | ?L11 | \[accounted\_for(beetle)\] |
+`Ls` = \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], `Case` = \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\], `Old` = `old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))`, `K` = ?G10, `_#0` = ?H10, `Arity136` = ?I10, `I` = ?J10, `L` = ?K10, `M` = ?L10, `_#1` = ?M10, `C` = ?N10, `D` = ?O10, `_#2` = ?P10, `Arity137` = ?Q10, `J` = ?R10, `_#3` = ?S10, `Arity139` = ?T10, `I138` = ?U10, `Item138` = ?V10, `_#4` = ?W10, `Arity140` = ?X10, `H` = ?Y10, `N` = ?Z10, `P` = ?A11, `_#5` = ?B11, `_#6` = ?C11, `Arity142` = ?D11, `I141` = ?E11, `Item141` = ?F11, `Ks0` = \[accounted\_for(beetle)\], `All143` = `all(struct('$md:accounted_for', 'beetle'))`, `Item146` = ?G11, `_#7` = ?H11, `Arity148` = ?I11, `I144` = ?J11, `H145` = ?K11, `Before147` = ?L11, `Ks` = \[accounted\_for(beetle)\]
 
 - `univ(old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), ['old', never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')])`
 - `findall_sorted(G10, and(functor(old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), H10, I10), struct('amounts:upto', I10, J10), arg(J10, old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), K10), once(or(unify(K10, never(L10)), and(not_unify(K10, never(M10)), unify(L10, never(K10))))), struct('cases:clause', L10, N10), univ(O10, ['c', ...N10]), functor(O10, P10, Q10), struct('amounts:upto', Q10, R10), arg(R10, O10, G10), findall(1, and(functor(old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), S10, T10), struct('amounts:upto', T10, U10), arg(U10, old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), V10), identical(V10, G10)), []), findall(1, and(functor(O10, W10, X10), struct('amounts:upto', X10, Y10), arg(Y10, O10, Z10), not_identical(Z10, G10), once(or(unify(Z10, never(A11)), and(not_unify(Z10, never(B11)), unify(A11, never(Z10))))), findall(1, and(functor(old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), C11, D11), struct('amounts:upto', D11, E11), arg(E11, old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), F11), identical(F11, A11)), []), not(struct('cases:settled', A11))), [])), [struct('$md:accounted_for', 'beetle')])`
@@ -449,9 +377,7 @@ Clause 57:
 
 Clause 59:
 
-| `K` | `Ks` | `Ls` | `Case` | `New` | `Old` | `L` | `_#0` | `Arity150` | `I` | `_#1` | `Arity151` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| accounted\_for(beetle) | "\[\]" | \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] | `struct('new', struct('$md:accounted_for', 'beetle'))` | `old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))` | ?M11 | ?N11 | ?O11 | ?P11 | ?Q11 | ?R11 | \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+`K` = accounted\_for(beetle), `Ks` = "\[\]", `Ls` = \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], `Case` = \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\], `New` = `struct('new', struct('$md:accounted_for', 'beetle'))`, `Old` = `old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))`, `L` = ?M11, `_#0` = ?N11, `Arity150` = ?O11, `I` = ?P11, `_#1` = ?Q11, `Arity151` = ?R11, `Ms` = \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]
 
 - `univ(struct('new', struct('$md:accounted_for', 'beetle')), ['new', struct('$md:accounted_for', 'beetle')])`
 - `univ(old(never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), ['old', never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')])`
@@ -462,9 +388,7 @@ Clause 59:
 
 Clause 57:
 
-| `Ls` | `Case` | `Old` | `K` | `_#0` | `Arity136` | `I` | `L` | `M` | `_#1` | `C` | `D` | `_#2` | `Arity137` | `J` | `_#3` | `Arity139` | `I138` | `Item138` | `_#4` | `Arity140` | `H` | `N` | `P` | `_#5` | `_#6` | `Arity142` | `I141` | `Item141` | `Ks0` | `All143` | `Item146` | `_#7` | `Arity148` | `I144` | `H145` | `Before147` | `Ks` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] | `old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))` | ?S11 | ?T11 | ?U11 | ?V11 | ?W11 | ?X11 | ?Y11 | ?Z11 | ?A12 | ?B12 | ?C12 | ?D12 | ?E12 | ?F12 | ?G12 | ?H12 | ?I12 | ?J12 | ?K12 | ?L12 | ?M12 | ?N12 | ?O12 | ?P12 | ?Q12 | ?R12 | "\[\]" | all | ?S12 | ?T12 | ?U12 | ?V12 | ?W12 | ?X12 | "\[\]" |
+`Ls` = \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], `Case` = \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\], `Old` = `old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle'))`, `K` = ?S11, `_#0` = ?T11, `Arity136` = ?U11, `I` = ?V11, `L` = ?W11, `M` = ?X11, `_#1` = ?Y11, `C` = ?Z11, `D` = ?A12, `_#2` = ?B12, `Arity137` = ?C12, `J` = ?D12, `_#3` = ?E12, `Arity139` = ?F12, `I138` = ?G12, `Item138` = ?H12, `_#4` = ?I12, `Arity140` = ?J12, `H` = ?K12, `N` = ?L12, `P` = ?M12, `_#5` = ?N12, `_#6` = ?O12, `Arity142` = ?P12, `I141` = ?Q12, `Item141` = ?R12, `Ks0` = "\[\]", `All143` = all, `Item146` = ?S12, `_#7` = ?T12, `Arity148` = ?U12, `I144` = ?V12, `H145` = ?W12, `Before147` = ?X12, `Ks` = "\[\]"
 
 - `univ(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), ['old', struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')])`
 - `findall_sorted(S11, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), T11, U11), struct('amounts:upto', U11, V11), arg(V11, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), W11), once(or(unify(W11, never(X11)), and(not_unify(W11, never(Y11)), unify(X11, never(W11))))), struct('cases:clause', X11, Z11), univ(A12, ['c', ...Z11]), functor(A12, B12, C12), struct('amounts:upto', C12, D12), arg(D12, A12, S11), findall(1, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), E12, F12), struct('amounts:upto', F12, G12), arg(G12, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), H12), identical(H12, S11)), []), findall(1, and(functor(A12, I12, J12), struct('amounts:upto', J12, K12), arg(K12, A12, L12), not_identical(L12, S11), once(or(unify(L12, never(M12)), and(not_unify(L12, never(N12)), unify(M12, never(L12))))), findall(1, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), O12, P12), struct('amounts:upto', P12, Q12), arg(Q12, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:green', 'beetle')), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), struct('$md:inspect', 'beetle')), R12), identical(R12, M12)), []), not(struct('cases:settled', M12))), [])), [])`
@@ -474,11 +398,9 @@ Clause 57:
 
 ### question 3(beetle, \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
-Clause 11, line 50:
+Clause 11, line 46:
 
-| ?car | `V1` |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+?car = beetle, `V1` = \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\]
 
 - open inspect(beetle)
 
@@ -486,9 +408,7 @@ Clause 11, line 50:
 
 Clause 55:
 
-| `A` | `Case` | `Cs` | `Ls` |
-| --- | --- | --- | --- |
-| inspect(beetle) | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+`A` = inspect(beetle), `Case` = \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\], `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Ls` = \[never inspect(beetle), never blue(beetle), green(beetle)\]
 
 - cases:possible(inspect(beetle))
 - cases:relevant(inspect(beetle), \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
@@ -499,9 +419,7 @@ Clause 55:
 
 Clause 37:
 
-| `L` | `Cs` | `M` | `_#0` |
-| --- | --- | --- | --- |
-| inspect(beetle) | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | never inspect(beetle) | ?Y12 |
+`L` = inspect(beetle), `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `M` = never inspect(beetle), `_#0` = ?Y12
 
 - `once(or(unify(struct('$md:inspect', 'beetle'), never(never(struct('$md:inspect', 'beetle')))), and(not_unify(struct('$md:inspect', 'beetle'), never(Y12)), unify(never(struct('$md:inspect', 'beetle')), never(struct('$md:inspect', 'beetle'))))))`
 - cases:gather(\[inspect(beetle)\], \[never inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
@@ -510,9 +428,7 @@ Clause 37:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[inspect(beetle)\] | \[never inspect(beetle)\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `all(struct('$md:inspect', 'beetle'))` | `old(never(struct('$md:inspect', 'beetle')))` | ?Z12 | ?A13 | ?B13 | ?C13 | ?D13 | ?E13 | ?F13 | ?G13 | ?H13 | ?I13 | ?J13 | ?K13 | ?L13 | ?M13 | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `all([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?N13 | ?O13 | ?P13 | ?Q13 | ?R13 | ?S13 | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | ?T13 | ?U13 | ?V13 | ?W13 | \[never inspect(beetle), inspect(beetle)\] | `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))` | ?X13 | ?Y13 | ?Z13 | ?A14 | ?B14 | ?C14 | ?D14 | ?E14 | ?F14 | ?G14 | \[blue(beetle), striped(beetle)\] | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))` | ?H14 | ?I14 | ?J14 | ?K14 | ?L14 | ?M14 | \[blue(beetle), striped(beetle)\] |
+`Ls` = \[inspect(beetle)\], `Seen` = \[never inspect(beetle)\], `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `All` = `all(struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')))`, `C` = ?Z12, `_#0` = ?A13, `Arity90` = ?B13, `I` = ?C13, `L` = ?D13, `D` = ?E13, `_#1` = ?F13, `Arity91` = ?G13, `J` = ?H13, `K` = ?I13, `_#2` = ?J13, `Arity92` = ?K13, `H` = ?L13, `S` = ?M13, `Cs0` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `All93` = `all([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `Item96` = ?N13, `_#3` = ?O13, `Arity98` = ?P13, `I94` = ?Q13, `H95` = ?R13, `Before97` = ?S13, `New` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `_#4` = ?T13, `Arity99` = ?U13, `_#5` = ?V13, `Arity100` = ?W13, `Next` = \[never inspect(beetle), inspect(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `M` = ?X13, `_#6` = ?Y13, `Arity101` = ?Z13, `_#7` = ?A14, `Arity102` = ?B14, `_#8` = ?C14, `_#9` = ?D14, `Arity104` = ?E14, `I103` = ?F14, `Item103` = ?G14, `Ms0` = \[blue(beetle), striped(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))`, `Item108` = ?H14, `_#10` = ?I14, `Arity110` = ?J14, `I106` = ?K14, `H107` = ?L14, `Before109` = ?M14, `Ms` = \[blue(beetle), striped(beetle)\]
 
 - `univ(all(struct('$md:inspect', 'beetle')), ['all', struct('$md:inspect', 'beetle')])`
 - `univ(old(never(struct('$md:inspect', 'beetle'))), ['old', never(struct('$md:inspect', 'beetle'))])`
@@ -531,9 +447,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| blue(beetle) | \[striped(beetle)\] | \[never inspect(beetle), inspect(beetle)\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] | \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])` | `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | ?N14 | ?O14 | ?P14 | ?Q14 | ?R14 | ?S14 |
+`L` = blue(beetle), `Ls` = \[striped(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `New` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], `Cs` = \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `C` = ?N14, `_#0` = ?O14, `Arity111` = ?P14, `I` = ?Q14, `_#1` = ?R14, `Arity112` = ?S14
 
 - cases:gather(\[blue(beetle), striped(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 - `univ(set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]), ['set', [struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))]])`
@@ -544,9 +458,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[blue(beetle), striped(beetle)\] | \[never inspect(beetle), inspect(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))` | `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))` | ?T14 | ?U14 | ?V14 | ?W14 | ?X14 | ?Y14 | ?Z14 | ?A15 | ?B15 | ?C15 | ?D15 | ?E15 | ?F15 | ?G15 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | ?H15 | ?I15 | ?J15 | ?K15 | ?L15 | ?M15 | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | ?N15 | ?O15 | ?P15 | ?Q15 | \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\] | `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))` | ?R15 | ?S15 | ?T15 | ?U15 | ?V15 | ?W15 | ?X15 | ?Y15 | ?Z15 | ?A16 | \[never blue(beetle), never green(beetle), never green(beetle), never striped(beetle)\] | `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?B16 | ?C16 | ?D16 | ?E16 | ?F16 | ?G16 | \[never blue(beetle), never green(beetle), never striped(beetle)\] |
+`Ls` = \[blue(beetle), striped(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `All` = `all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `C` = ?T14, `_#0` = ?U14, `Arity90` = ?V14, `I` = ?W14, `L` = ?X14, `D` = ?Y14, `_#1` = ?Z14, `Arity91` = ?A15, `J` = ?B15, `K` = ?C15, `_#2` = ?D15, `Arity92` = ?E15, `H` = ?F15, `S` = ?G15, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `Item96` = ?H15, `_#3` = ?I15, `Arity98` = ?J15, `I94` = ?K15, `H95` = ?L15, `Before97` = ?M15, `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `_#4` = ?N15, `Arity99` = ?O15, `_#5` = ?P15, `Arity100` = ?Q15, `Next` = \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))`, `M` = ?R15, `_#6` = ?S15, `Arity101` = ?T15, `_#7` = ?U15, `Arity102` = ?V15, `_#8` = ?W15, `_#9` = ?X15, `Arity104` = ?Y15, `I103` = ?Z15, `Item103` = ?A16, `Ms0` = \[never blue(beetle), never green(beetle), never green(beetle), never striped(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Item108` = ?B16, `_#10` = ?C16, `Arity110` = ?D16, `I106` = ?E16, `H107` = ?F16, `Before109` = ?G16, `Ms` = \[never blue(beetle), never green(beetle), never striped(beetle)\]
 
 - `univ(all(struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle')), ['all', struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle')])`
 - `univ(old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle')), ['old', never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle')])`
@@ -565,9 +477,7 @@ Clause 38:
 
 Clause 40:
 
-| `L` | `Ls` | `Seen` | `New` | `Cs` | `Rest` | `Set` | `More` | `C` | `_#0` | `Arity111` | `I` | `_#1` | `Arity112` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| never blue(beetle) | \[never green(beetle), never striped(beetle)\] | \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] | "\[\]" | `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])` | more | ?H16 | ?I16 | ?J16 | ?K16 | ?L16 | ?M16 |
+`L` = never blue(beetle), `Ls` = \[never green(beetle), never striped(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')])`, `More` = more, `C` = ?H16, `_#0` = ?I16, `Arity111` = ?J16, `I` = ?K16, `_#1` = ?L16, `Arity112` = ?M16
 
 - cases:gather(\[never blue(beetle), never green(beetle), never striped(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], "\[\]")
 - `univ(set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')]), ['set', [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')]])`
@@ -578,9 +488,7 @@ Clause 40:
 
 Clause 38:
 
-| `Ls` | `Seen` | `Cs` | `All` | `Old` | `C` | `_#0` | `Arity90` | `I` | `L` | `D` | `_#1` | `Arity91` | `J` | `K` | `_#2` | `Arity92` | `H` | `S` | `Cs0` | `All93` | `Item96` | `_#3` | `Arity98` | `I94` | `H95` | `Before97` | `New` | `Set` | `_#4` | `Arity99` | `_#5` | `Arity100` | `Next` | `Met` | `M` | `_#6` | `Arity101` | `_#7` | `Arity102` | `_#8` | `_#9` | `Arity104` | `I103` | `Item103` | `Ms0` | `All105` | `Item108` | `_#10` | `Arity110` | `I106` | `H107` | `Before109` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[never blue(beetle), never green(beetle), never striped(beetle)\] | \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\] | "\[\]" | `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))` | `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))` | ?N16 | ?O16 | ?P16 | ?Q16 | ?R16 | ?S16 | ?T16 | ?U16 | ?V16 | ?W16 | ?X16 | ?Y16 | ?Z16 | ?A17 | "\[\]" | all | ?B17 | ?C17 | ?D17 | ?E17 | ?F17 | ?G17 | "\[\]" | set | ?H17 | ?I17 | ?J17 | ?K17 | \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never striped(beetle)\] | `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))` | ?L17 | ?M17 | ?N17 | ?O17 | ?P17 | ?Q17 | ?R17 | ?S17 | ?T17 | ?U17 | "\[\]" | all | ?V17 | ?W17 | ?X17 | ?Y17 | ?Z17 | ?A18 | "\[\]" |
+`Ls` = \[never blue(beetle), never green(beetle), never striped(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'))`, `C` = ?N16, `_#0` = ?O16, `Arity90` = ?P16, `I` = ?Q16, `L` = ?R16, `D` = ?S16, `_#1` = ?T16, `Arity91` = ?U16, `J` = ?V16, `K` = ?W16, `_#2` = ?X16, `Arity92` = ?Y16, `H` = ?Z16, `S` = ?A17, `Cs0` = "\[\]", `All93` = all, `Item96` = ?B17, `_#3` = ?C17, `Arity98` = ?D17, `I94` = ?E17, `H95` = ?F17, `Before97` = ?G17, `New` = "\[\]", `Set` = set, `_#4` = ?H17, `Arity99` = ?I17, `_#5` = ?J17, `Arity100` = ?K17, `Next` = \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never striped(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle')))`, `M` = ?L17, `_#6` = ?M17, `Arity101` = ?N17, `_#7` = ?O17, `Arity102` = ?P17, `_#8` = ?Q17, `_#9` = ?R17, `Arity104` = ?S17, `I103` = ?T17, `Item103` = ?U17, `Ms0` = "\[\]", `All105` = all, `Item108` = ?V17, `_#10` = ?W17, `Arity110` = ?X17, `I106` = ?Y17, `H107` = ?Z17, `Before109` = ?A18, `Ms` = "\[\]"
 
 - `univ(all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle'))), ['all', never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:striped', 'beetle'))])`
 - `univ(old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle')), ['old', never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:striped', 'beetle')])`
@@ -599,9 +507,7 @@ Clause 38:
 
 Clause 57:
 
-| `Ls` | `Case` | `Old` | `K` | `_#0` | `Arity136` | `I` | `L` | `M` | `_#1` | `C` | `D` | `_#2` | `Arity137` | `J` | `_#3` | `Arity139` | `I138` | `Item138` | `_#4` | `Arity140` | `H` | `N` | `P` | `_#5` | `_#6` | `Arity142` | `I141` | `Item141` | `Ks0` | `All143` | `Item146` | `_#7` | `Arity148` | `I144` | `H145` | `Before147` | `Ks` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] | `old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))` | ?B18 | ?C18 | ?D18 | ?E18 | ?F18 | ?G18 | ?H18 | ?I18 | ?J18 | ?K18 | ?L18 | ?M18 | ?N18 | ?O18 | ?P18 | ?Q18 | ?R18 | ?S18 | ?T18 | ?U18 | ?V18 | ?W18 | ?X18 | ?Y18 | ?Z18 | ?A19 | \[accounted\_for(beetle)\] | `all(struct('$md:accounted_for', 'beetle'))` | ?B19 | ?C19 | ?D19 | ?E19 | ?F19 | ?G19 | \[accounted\_for(beetle)\] |
+`Ls` = \[never inspect(beetle), never blue(beetle), green(beetle)\], `Case` = \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\], `Old` = `old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))`, `K` = ?B18, `_#0` = ?C18, `Arity136` = ?D18, `I` = ?E18, `L` = ?F18, `M` = ?G18, `_#1` = ?H18, `C` = ?I18, `D` = ?J18, `_#2` = ?K18, `Arity137` = ?L18, `J` = ?M18, `_#3` = ?N18, `Arity139` = ?O18, `I138` = ?P18, `Item138` = ?Q18, `_#4` = ?R18, `Arity140` = ?S18, `H` = ?T18, `N` = ?U18, `P` = ?V18, `_#5` = ?W18, `_#6` = ?X18, `Arity142` = ?Y18, `I141` = ?Z18, `Item141` = ?A19, `Ks0` = \[accounted\_for(beetle)\], `All143` = `all(struct('$md:accounted_for', 'beetle'))`, `Item146` = ?B19, `_#7` = ?C19, `Arity148` = ?D19, `I144` = ?E19, `H145` = ?F19, `Before147` = ?G19, `Ks` = \[accounted\_for(beetle)\]
 
 - `univ(old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), ['old', never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')])`
 - `findall_sorted(B18, and(functor(old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), C18, D18), struct('amounts:upto', D18, E18), arg(E18, old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), F18), once(or(unify(F18, never(G18)), and(not_unify(F18, never(H18)), unify(G18, never(F18))))), struct('cases:clause', G18, I18), univ(J18, ['c', ...I18]), functor(J18, K18, L18), struct('amounts:upto', L18, M18), arg(M18, J18, B18), findall(1, and(functor(old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), N18, O18), struct('amounts:upto', O18, P18), arg(P18, old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), Q18), identical(Q18, B18)), []), findall(1, and(functor(J18, R18, S18), struct('amounts:upto', S18, T18), arg(T18, J18, U18), not_identical(U18, B18), once(or(unify(U18, never(V18)), and(not_unify(U18, never(W18)), unify(V18, never(U18))))), findall(1, and(functor(old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), X18, Y18), struct('amounts:upto', Y18, Z18), arg(Z18, old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), A19), identical(A19, V18)), []), not(struct('cases:settled', V18))), [])), [struct('$md:accounted_for', 'beetle')])`
@@ -613,9 +519,7 @@ Clause 57:
 
 Clause 59:
 
-| `K` | `Ks` | `Ls` | `Case` | `New` | `Old` | `L` | `_#0` | `Arity150` | `I` | `_#1` | `Arity151` | `Ms` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| accounted\_for(beetle) | "\[\]" | \[never inspect(beetle), never blue(beetle), green(beetle)\] | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] | `struct('new', struct('$md:accounted_for', 'beetle'))` | `old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))` | ?H19 | ?I19 | ?J19 | ?K19 | ?L19 | ?M19 | \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\] |
+`K` = accounted\_for(beetle), `Ks` = "\[\]", `Ls` = \[never inspect(beetle), never blue(beetle), green(beetle)\], `Case` = \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\], `New` = `struct('new', struct('$md:accounted_for', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))`, `L` = ?H19, `_#0` = ?I19, `Arity150` = ?J19, `I` = ?K19, `_#1` = ?L19, `Arity151` = ?M19, `Ms` = \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\]
 
 - `univ(struct('new', struct('$md:accounted_for', 'beetle')), ['new', struct('$md:accounted_for', 'beetle')])`
 - `univ(old(never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), ['old', never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')])`
@@ -626,9 +530,7 @@ Clause 59:
 
 Clause 57:
 
-| `Ls` | `Case` | `Old` | `K` | `_#0` | `Arity136` | `I` | `L` | `M` | `_#1` | `C` | `D` | `_#2` | `Arity137` | `J` | `_#3` | `Arity139` | `I138` | `Item138` | `_#4` | `Arity140` | `H` | `N` | `P` | `_#5` | `_#6` | `Arity142` | `I141` | `Item141` | `Ks0` | `All143` | `Item146` | `_#7` | `Arity148` | `I144` | `H145` | `Before147` | `Ks` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\] | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] | `old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))` | ?N19 | ?O19 | ?P19 | ?Q19 | ?R19 | ?S19 | ?T19 | ?U19 | ?V19 | ?W19 | ?X19 | ?Y19 | ?Z19 | ?A20 | ?B20 | ?C20 | ?D20 | ?E20 | ?F20 | ?G20 | ?H20 | ?I20 | ?J20 | ?K20 | ?L20 | ?M20 | "\[\]" | all | ?N20 | ?O20 | ?P20 | ?Q20 | ?R20 | ?S20 | "\[\]" |
+`Ls` = \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\], `Case` = \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\], `Old` = `old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'))`, `K` = ?N19, `_#0` = ?O19, `Arity136` = ?P19, `I` = ?Q19, `L` = ?R19, `M` = ?S19, `_#1` = ?T19, `C` = ?U19, `D` = ?V19, `_#2` = ?W19, `Arity137` = ?X19, `J` = ?Y19, `_#3` = ?Z19, `Arity139` = ?A20, `I138` = ?B20, `Item138` = ?C20, `_#4` = ?D20, `Arity140` = ?E20, `H` = ?F20, `N` = ?G20, `P` = ?H20, `_#5` = ?I20, `_#6` = ?J20, `Arity142` = ?K20, `I141` = ?L20, `Item141` = ?M20, `Ks0` = "\[\]", `All143` = all, `Item146` = ?N20, `_#7` = ?O20, `Arity148` = ?P20, `I144` = ?Q20, `H145` = ?R20, `Before147` = ?S20, `Ks` = "\[\]"
 
 - `univ(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), ['old', struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')])`
 - `findall_sorted(N19, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), O19, P19), struct('amounts:upto', P19, Q19), arg(Q19, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), R19), once(or(unify(R19, never(S19)), and(not_unify(R19, never(T19)), unify(S19, never(R19))))), struct('cases:clause', S19, U19), univ(V19, ['c', ...U19]), functor(V19, W19, X19), struct('amounts:upto', X19, Y19), arg(Y19, V19, N19), findall(1, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), Z19, A20), struct('amounts:upto', A20, B20), arg(B20, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), C20), identical(C20, N19)), []), findall(1, and(functor(V19, D20, E20), struct('amounts:upto', E20, F20), arg(F20, V19, G20), not_identical(G20, N19), once(or(unify(G20, never(H20)), and(not_unify(G20, never(I20)), unify(H20, never(G20))))), findall(1, and(functor(old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), J20, K20), struct('amounts:upto', K20, L20), arg(L20, old(struct('$md:accounted_for', 'beetle'), never(struct('$md:inspect', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle')), M20), identical(M20, H20)), []), not(struct('cases:settled', H20))), [])), [])`
@@ -640,35 +542,29 @@ Clause 57:
 
 ### question 1(?T20)
 
-| ?T20 |
-| --- |
-| beetle |
+- question 1(beetle)
 
 ### cases:possible(?T20)
 
-| ?T20 |
-| --- |
-| green(beetle) |
-| blue(beetle) |
-| striped(beetle) |
-| inspect(beetle) |
-| accounted\_for(beetle) |
+- cases:possible(green(beetle))
+- cases:possible(blue(beetle))
+- cases:possible(striped(beetle))
+- cases:possible(inspect(beetle))
+- cases:possible(accounted\_for(beetle))
 
 ### cases:clause(?T20, ?U20)
 
-| ?T20 | ?U20 |
-| --- | --- |
-| green(beetle) | \[green(beetle), blue(beetle)\] |
-| blue(beetle) | \[green(beetle), blue(beetle)\] |
-| green(beetle) | \[green(beetle), striped(beetle)\] |
-| striped(beetle) | \[green(beetle), striped(beetle)\] |
-| inspect(beetle) | \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
-| never blue(beetle) | \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
-| never striped(beetle) | \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
-| accounted\_for(beetle) | \[accounted\_for(beetle), never green(beetle)\] |
-| never green(beetle) | \[accounted\_for(beetle), never green(beetle)\] |
-| accounted\_for(beetle) | \[accounted\_for(beetle), never inspect(beetle)\] |
-| never inspect(beetle) | \[accounted\_for(beetle), never inspect(beetle)\] |
+- cases:clause(green(beetle), \[green(beetle), blue(beetle)\])
+- cases:clause(blue(beetle), \[green(beetle), blue(beetle)\])
+- cases:clause(green(beetle), \[green(beetle), striped(beetle)\])
+- cases:clause(striped(beetle), \[green(beetle), striped(beetle)\])
+- cases:clause(inspect(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
+- cases:clause(never blue(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
+- cases:clause(never striped(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
+- cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never green(beetle)\])
+- cases:clause(never green(beetle), \[accounted\_for(beetle), never green(beetle)\])
+- cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
+- cases:clause(never inspect(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
 ### accounted\_for(?T20)
 
@@ -684,60 +580,42 @@ No answers.
 
 ### question 2(?T20, ?U20)
 
-| ?T20 | ?U20 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- question 2(beetle, \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### question 3(?T20, ?U20)
 
-| ?T20 | ?U20 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- question 3(beetle, \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ## Calls
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| beetle |
+- question 1(beetle)
 
 ### certain accounted\_for(?B)
 
-| ?B |
-| --- |
-| beetle |
+- certain accounted\_for(beetle)
 
 ### cases:possible(accounted\_for(?C))
 
-| ?C |
-| --- |
-| beetle |
+- cases:possible(accounted\_for(beetle))
 
 ### cases:relevant(accounted\_for(beetle), ?D)
 
-| ?D |
-| --- |
-| \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:relevant(accounted\_for(beetle), \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[accounted\_for(beetle)\], \[never accounted\_for(beetle)\], ?E)
 
-| ?E |
-| --- |
-| \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:gather(\[accounted\_for(beetle)\], \[never accounted\_for(beetle)\], \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### amounts:upto(1, ?F)
 
-| ?F |
-| --- |
-| 1 |
+- amounts:upto(1, 1)
 
 ### cases:helps(accounted\_for(beetle), ?G)
 
-| ?G |
-| --- |
-| \[accounted\_for(beetle), never green(beetle)\] |
-| \[accounted\_for(beetle), never inspect(beetle)\] |
+- cases:helps(accounted\_for(beetle), \[accounted\_for(beetle), never green(beetle)\])
+- cases:helps(accounted\_for(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
 ### cases:settled(accounted\_for(beetle))
 
@@ -749,17 +627,13 @@ No.
 
 ### cases:clause(accounted\_for(beetle), ?H)
 
-| ?H |
-| --- |
-| \[accounted\_for(beetle), never green(beetle)\] |
-| \[accounted\_for(beetle), never inspect(beetle)\] |
+- cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never green(beetle)\])
+- cases:clause(accounted\_for(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
 ### amounts:upto(2, ?I)
 
-| ?I |
-| --- |
-| 1 |
-| 2 |
+- amounts:upto(2, 1)
+- amounts:upto(2, 2)
 
 ### cases:settled(never green(beetle))
 
@@ -771,10 +645,8 @@ No.
 
 ### cases:clause(green(beetle), ?_9)
 
-| ?_9 |
-| --- |
-| \[green(beetle), blue(beetle)\] |
-| \[green(beetle), striped(beetle)\] |
+- cases:clause(green(beetle), \[green(beetle), blue(beetle)\])
+- cases:clause(green(beetle), \[green(beetle), striped(beetle)\])
 
 ### cases:settled(never inspect(beetle))
 
@@ -786,28 +658,20 @@ No.
 
 ### cases:clause(inspect(beetle), ?_9)
 
-| ?_9 |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(inspect(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:further(\[green(beetle), inspect(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle)\], \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\], ?K)
 
-| ?K |
-| --- |
-| \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:further(\[green(beetle), inspect(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle)\], \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\]\], \[\[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[green(beetle), inspect(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle)\], ?L)
 
-| ?L |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:gather(\[green(beetle), inspect(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:helps(green(beetle), ?M)
 
-| ?M |
-| --- |
-| \[green(beetle), blue(beetle)\] |
-| \[green(beetle), striped(beetle)\] |
+- cases:helps(green(beetle), \[green(beetle), blue(beetle)\])
+- cases:helps(green(beetle), \[green(beetle), striped(beetle)\])
 
 ### cases:settled(green(beetle))
 
@@ -819,10 +683,8 @@ No.
 
 ### cases:clause(green(beetle), ?N)
 
-| ?N |
-| --- |
-| \[green(beetle), blue(beetle)\] |
-| \[green(beetle), striped(beetle)\] |
+- cases:clause(green(beetle), \[green(beetle), blue(beetle)\])
+- cases:clause(green(beetle), \[green(beetle), striped(beetle)\])
 
 ### cases:settled(blue(beetle))
 
@@ -834,9 +696,7 @@ No.
 
 ### cases:clause(never blue(beetle), ?_14)
 
-| ?_14 |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(never blue(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:settled(striped(beetle))
 
@@ -848,15 +708,11 @@ No.
 
 ### cases:clause(never striped(beetle), ?_14)
 
-| ?_14 |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(never striped(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:helps(inspect(beetle), ?M)
 
-| ?M |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:helps(inspect(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:settled(inspect(beetle))
 
@@ -868,17 +724,13 @@ No.
 
 ### cases:clause(inspect(beetle), ?P)
 
-| ?P |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(inspect(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### amounts:upto(3, ?Q)
 
-| ?Q |
-| --- |
-| 1 |
-| 2 |
-| 3 |
+- amounts:upto(3, 1)
+- amounts:upto(3, 2)
+- amounts:upto(3, 3)
 
 ### cases:settled(never blue(beetle))
 
@@ -890,9 +742,7 @@ No.
 
 ### cases:clause(blue(beetle), ?_17)
 
-| ?_17 |
-| --- |
-| \[green(beetle), blue(beetle)\] |
+- cases:clause(blue(beetle), \[green(beetle), blue(beetle)\])
 
 ### cases:settled(never striped(beetle))
 
@@ -904,111 +754,81 @@ No.
 
 ### cases:clause(striped(beetle), ?_17)
 
-| ?_17 |
-| --- |
-| \[green(beetle), striped(beetle)\] |
+- cases:clause(striped(beetle), \[green(beetle), striped(beetle)\])
 
 ### amounts:upto(4, ?S)
 
-| ?S |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
+- amounts:upto(4, 1)
+- amounts:upto(4, 2)
+- amounts:upto(4, 3)
+- amounts:upto(4, 4)
 
 ### amounts:upto(7, ?T)
 
-| ?T |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
-| 5 |
-| 6 |
-| 7 |
+- amounts:upto(7, 1)
+- amounts:upto(7, 2)
+- amounts:upto(7, 3)
+- amounts:upto(7, 4)
+- amounts:upto(7, 5)
+- amounts:upto(7, 6)
+- amounts:upto(7, 7)
 
 ### amounts:upto(6, ?U)
 
-| ?U |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
-| 5 |
-| 6 |
+- amounts:upto(6, 1)
+- amounts:upto(6, 2)
+- amounts:upto(6, 3)
+- amounts:upto(6, 4)
+- amounts:upto(6, 5)
+- amounts:upto(6, 6)
 
 ### amounts:upto(5, ?V)
 
-| ?V |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
-| 5 |
+- amounts:upto(5, 1)
+- amounts:upto(5, 2)
+- amounts:upto(5, 3)
+- amounts:upto(5, 4)
+- amounts:upto(5, 5)
 
 ### cases:further(\[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], ?W)
 
-| ?W |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:further(\[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], ?X)
 
-| ?X |
-| --- |
-| "\[\]" |
+- cases:gather(\[blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle)\], "\[\]")
 
 ### cases:helps(blue(beetle), ?Y)
 
-| ?Y |
-| --- |
-| \[green(beetle), blue(beetle)\] |
+- cases:helps(blue(beetle), \[green(beetle), blue(beetle)\])
 
 ### cases:clause(blue(beetle), ?Z)
 
-| ?Z |
-| --- |
-| \[green(beetle), blue(beetle)\] |
+- cases:clause(blue(beetle), \[green(beetle), blue(beetle)\])
 
 ### cases:clause(never green(beetle), ?_26)
 
-| ?_26 |
-| --- |
-| \[accounted\_for(beetle), never green(beetle)\] |
+- cases:clause(never green(beetle), \[accounted\_for(beetle), never green(beetle)\])
 
 ### cases:helps(striped(beetle), ?Y)
 
-| ?Y |
-| --- |
-| \[green(beetle), striped(beetle)\] |
+- cases:helps(striped(beetle), \[green(beetle), striped(beetle)\])
 
 ### cases:clause(striped(beetle), ?B1)
 
-| ?B1 |
-| --- |
-| \[green(beetle), striped(beetle)\] |
+- cases:clause(striped(beetle), \[green(beetle), striped(beetle)\])
 
 ### cases:helps(never blue(beetle), ?Y)
 
-| ?Y |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:helps(never blue(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:clause(never blue(beetle), ?C1)
 
-| ?C1 |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(never blue(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:clause(never inspect(beetle), ?_29)
 
-| ?_29 |
-| --- |
-| \[accounted\_for(beetle), never inspect(beetle)\] |
+- cases:clause(never inspect(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
 ### cases:helps(never green(beetle), ?Y)
 
@@ -1016,9 +836,7 @@ No answers.
 
 ### cases:clause(never green(beetle), ?E1)
 
-| ?E1 |
-| --- |
-| \[accounted\_for(beetle), never green(beetle)\] |
+- cases:clause(never green(beetle), \[accounted\_for(beetle), never green(beetle)\])
 
 ### cases:clause(never accounted\_for(beetle), ?_31)
 
@@ -1030,21 +848,15 @@ No answers.
 
 ### cases:clause(never inspect(beetle), ?G1)
 
-| ?G1 |
-| --- |
-| \[accounted\_for(beetle), never inspect(beetle)\] |
+- cases:clause(never inspect(beetle), \[accounted\_for(beetle), never inspect(beetle)\])
 
 ### cases:helps(never striped(beetle), ?Y)
 
-| ?Y |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:helps(never striped(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### cases:clause(never striped(beetle), ?H1)
 
-| ?H1 |
-| --- |
-| \[inspect(beetle), never blue(beetle), never striped(beetle)\] |
+- cases:clause(never striped(beetle), \[inspect(beetle), never blue(beetle), never striped(beetle)\])
 
 ### amounts:upto(0, ?I1)
 
@@ -1052,9 +864,7 @@ No answers.
 
 ### cases:further("\[\]", \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], "\[\]", ?J1)
 
-| ?J1 |
-| --- |
-| "\[\]" |
+- cases:further("\[\]", \[never accounted\_for(beetle), accounted\_for(beetle), green(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never inspect(beetle), never striped(beetle)\], "\[\]", "\[\]")
 
 ### cases:solve(\[\[never accounted\_for(beetle)\], \[accounted\_for(beetle), never green(beetle)\], \[accounted\_for(beetle), never inspect(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], none)
 
@@ -1078,15 +888,11 @@ Yes.
 
 ### cases:search(`set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?K1)
 
-| ?K1 |
-| --- |
-| none |
+- cases:search(`set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:step(\[never green(beetle), never inspect(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?L1)
 
-| ?L1 |
-| --- |
-| none |
+- cases:step(\[never green(beetle), never inspect(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:clash(\[never green(beetle), never inspect(beetle)\])
 
@@ -1094,21 +900,15 @@ No.
 
 ### cases:branch(\[never green(beetle), never inspect(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?M1)
 
-| ?M1 |
-| --- |
-| none |
+- cases:branch(\[never green(beetle), never inspect(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?N1)
 
-| ?N1 |
-| --- |
-| none |
+- cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:step(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?O1)
 
-| ?O1 |
-| --- |
-| none |
+- cases:step(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:clash(\[blue(beetle), striped(beetle)\])
 
@@ -1116,33 +916,23 @@ No.
 
 ### cases:branch(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?P1)
 
-| ?P1 |
-| --- |
-| none |
+- cases:branch(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, none)
 
 ### cases:search(`set('c')`, ?Q1)
 
-| ?Q1 |
-| --- |
-| none |
+- cases:search(`set('c')`, none)
 
 ### cases:step("\[\]", `set('c')`, ?R1)
 
-| ?R1 |
-| --- |
-| none |
+- cases:step("\[\]", `set('c')`, none)
 
 ### cases:record(none, \[blue(beetle), striped(beetle)\], ?S1)
 
-| ?S1 |
-| --- |
-| none |
+- cases:record(none, \[blue(beetle), striped(beetle)\], none)
 
 ### cases:record(none, \[never green(beetle), never inspect(beetle)\], ?T1)
 
-| ?T1 |
-| --- |
-| none |
+- cases:record(none, \[never green(beetle), never inspect(beetle)\], none)
 
 ### cases:record(none, \[never accounted\_for(beetle)\], none)
 
@@ -1150,9 +940,7 @@ Yes.
 
 ### cases:possible(blue(?U1))
 
-| ?U1 |
-| --- |
-| beetle |
+- cases:possible(blue(beetle))
 
 ### cases:possible(striped(beetle))
 
@@ -1160,15 +948,11 @@ Yes.
 
 ### cases:possible(green(?V1))
 
-| ?V1 |
-| --- |
-| beetle |
+- cases:possible(green(beetle))
 
 ### cases:possible(inspect(?W1))
 
-| ?W1 |
-| --- |
-| beetle |
+- cases:possible(inspect(beetle))
 
 ### accounted\_for(?X1)
 
@@ -1180,75 +964,51 @@ No answers.
 
 ### question 2(?Z1, ?A2)
 
-| ?Z1 | ?A2 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- question 2(beetle, \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### `open_case(struct('$md:green', B2), C2)`
 
-| ?B2 | ?C2 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- `open_case(struct('$md:green', 'beetle'), [struct('$md:accounted_for', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:inspect', 'beetle'), struct('$md:striped', 'beetle'), never(struct('$md:green', 'beetle'))])`
 
 ### cases:relevant(green(beetle), ?D2)
 
-| ?D2 |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:relevant(green(beetle), \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[green(beetle)\], \[never green(beetle)\], ?E2)
 
-| ?E2 |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:gather(\[green(beetle)\], \[never green(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:further(\[never blue(beetle), never striped(beetle)\], \[never green(beetle), green(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], ?F2)
 
-| ?F2 |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:further(\[never blue(beetle), never striped(beetle)\], \[never green(beetle), green(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[never blue(beetle), never striped(beetle)\], \[never green(beetle), green(beetle)\], ?G2)
 
-| ?G2 |
-| --- |
-| \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:gather(\[never blue(beetle), never striped(beetle)\], \[never green(beetle), green(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:further(\[blue(beetle), striped(beetle), never inspect(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], ?H2)
 
-| ?H2 |
-| --- |
-| \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\] |
+- cases:further(\[blue(beetle), striped(beetle), never inspect(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\])
 
 ### cases:gather(\[blue(beetle), striped(beetle), never inspect(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], ?I2)
 
-| ?I2 |
-| --- |
-| "\[\]" |
+- cases:gather(\[blue(beetle), striped(beetle), never inspect(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle)\], "\[\]")
 
 ### cases:further("\[\]", \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle), blue(beetle), striped(beetle), never inspect(beetle)\], "\[\]", ?J2)
 
-| ?J2 |
-| --- |
-| "\[\]" |
+- cases:further("\[\]", \[never green(beetle), green(beetle), never blue(beetle), never striped(beetle), blue(beetle), striped(beetle), never inspect(beetle)\], "\[\]", "\[\]")
 
 ### cases:solve(\[\[never green(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], cases:open(?K2))
 
-| ?K2 |
-| --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+- cases:solve(\[\[never green(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\]\], cases:open(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:search(`set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(?L2))
 
-| ?L2 |
-| --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+- cases:search(`set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:step(\[never green(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(?M2))
 
-| ?M2 |
-| --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+- cases:step(\[never green(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:clash(\[never green(beetle)\])
 
@@ -1256,39 +1016,27 @@ No.
 
 ### cases:branch(\[never green(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(?N2))
 
-| ?N2 |
-| --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+- cases:branch(\[never green(beetle)\], `set(c(never(struct('$md:green', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?O2)
 
-| ?O2 |
-| --- |
-| cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]) |
+- cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:step(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?P2)
 
-| ?P2 |
-| --- |
-| cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]) |
+- cases:step(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:branch(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, ?Q2)
 
-| ?Q2 |
-| --- |
-| cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]) |
+- cases:branch(\[blue(beetle), striped(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:striped', 'beetle')), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))))`, cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:search(`set(c(struct('$md:inspect', 'beetle')))`, ?R2)
 
-| ?R2 |
-| --- |
-| cases:open(\[inspect(beetle)\]) |
+- cases:search(`set(c(struct('$md:inspect', 'beetle')))`, cases:open(\[inspect(beetle)\]))
 
 ### cases:step(\[inspect(beetle)\], `set(c(struct('$md:inspect', 'beetle')))`, ?S2)
 
-| ?S2 |
-| --- |
-| cases:open(\[inspect(beetle)\]) |
+- cases:step(\[inspect(beetle)\], `set(c(struct('$md:inspect', 'beetle')))`, cases:open(\[inspect(beetle)\]))
 
 ### cases:clash(\[inspect(beetle)\])
 
@@ -1296,45 +1044,31 @@ No.
 
 ### cases:branch(\[inspect(beetle)\], `set(c(struct('$md:inspect', 'beetle')))`, ?T2)
 
-| ?T2 |
-| --- |
-| cases:open(\[inspect(beetle)\]) |
+- cases:branch(\[inspect(beetle)\], `set(c(struct('$md:inspect', 'beetle')))`, cases:open(\[inspect(beetle)\]))
 
 ### cases:search(set, ?U2)
 
-| ?U2 |
-| --- |
-| cases:open("\[\]") |
+- cases:search(set, cases:open("\[\]"))
 
 ### cases:step("\[\]", set, ?V2)
 
-| ?V2 |
-| --- |
-| cases:open("\[\]") |
+- cases:step("\[\]", set, cases:open("\[\]"))
 
 ### cases:record(cases:open("\[\]"), \[inspect(beetle)\], ?W2)
 
-| ?W2 |
-| --- |
-| cases:open(\[inspect(beetle)\]) |
+- cases:record(cases:open("\[\]"), \[inspect(beetle)\], cases:open(\[inspect(beetle)\]))
 
 ### cases:record(cases:open(\[inspect(beetle)\]), \[blue(beetle), striped(beetle)\], ?X2)
 
-| ?X2 |
-| --- |
-| cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]) |
+- cases:record(cases:open(\[inspect(beetle)\]), \[blue(beetle), striped(beetle)\], cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:record(cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]), \[never green(beetle)\], cases:open(?Y2))
 
-| ?Y2 |
-| --- |
-| \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\] |
+- cases:record(cases:open(\[blue(beetle), striped(beetle), inspect(beetle)\]), \[never green(beetle)\], cases:open(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\]))
 
 ### cases:shown(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], ?Z2)
 
-| ?Z2 |
-| --- |
-| \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- cases:shown(\[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### cases:settled(never accounted\_for(beetle))
 
@@ -1346,15 +1080,11 @@ No.
 
 ### cases:completed(\[accounted\_for(beetle)\], \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], ?A3)
 
-| ?A3 |
-| --- |
-| \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- cases:completed(\[accounted\_for(beetle)\], \[never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### cases:shown(\[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], ?B3)
 
-| ?B3 |
-| --- |
-| \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- cases:shown(\[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### cases:clause(never accounted\_for(beetle), ?C3)
 
@@ -1362,81 +1092,55 @@ No answers.
 
 ### cases:completed("\[\]", \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], ?D3)
 
-| ?D3 |
-| --- |
-| \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\] |
+- cases:completed("\[\]", \[accounted\_for(beetle), never green(beetle), blue(beetle), striped(beetle), inspect(beetle)\], \[accounted\_for(beetle), blue(beetle), inspect(beetle), striped(beetle), never green(beetle)\])
 
 ### question 3(?E3, ?F3)
 
-| ?E3 | ?F3 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- question 3(beetle, \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ### `open_case(struct('$md:inspect', G3), H3)`
 
-| ?G3 | ?H3 |
-| --- | --- |
-| beetle | \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- `open_case(struct('$md:inspect', 'beetle'), [struct('$md:accounted_for', 'beetle'), struct('$md:green', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:inspect', 'beetle'))])`
 
 ### cases:relevant(inspect(beetle), ?I3)
 
-| ?I3 |
-| --- |
-| \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] |
+- cases:relevant(inspect(beetle), \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 
 ### cases:gather(\[inspect(beetle)\], \[never inspect(beetle)\], ?J3)
 
-| ?J3 |
-| --- |
-| \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] |
+- cases:gather(\[inspect(beetle)\], \[never inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 
 ### cases:further(\[blue(beetle), striped(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], ?K3)
 
-| ?K3 |
-| --- |
-| \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] |
+- cases:further(\[blue(beetle), striped(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\]\], \[\[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 
 ### cases:gather(\[blue(beetle), striped(beetle)\], \[never inspect(beetle), inspect(beetle)\], ?L3)
 
-| ?L3 |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] |
+- cases:gather(\[blue(beetle), striped(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 
 ### cases:further(\[never blue(beetle), never green(beetle), never striped(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], ?M3)
 
-| ?M3 |
-| --- |
-| \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\] |
+- cases:further(\[never blue(beetle), never green(beetle), never striped(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\])
 
 ### cases:gather(\[never blue(beetle), never green(beetle), never striped(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], ?N3)
 
-| ?N3 |
-| --- |
-| "\[\]" |
+- cases:gather(\[never blue(beetle), never green(beetle), never striped(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle)\], "\[\]")
 
 ### cases:further("\[\]", \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never striped(beetle)\], "\[\]", ?O3)
 
-| ?O3 |
-| --- |
-| "\[\]" |
+- cases:further("\[\]", \[never inspect(beetle), inspect(beetle), blue(beetle), striped(beetle), never blue(beetle), never green(beetle), never striped(beetle)\], "\[\]", "\[\]")
 
 ### cases:solve(\[\[never inspect(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], cases:open(?P3))
 
-| ?P3 |
-| --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+- cases:solve(\[\[never inspect(beetle)\], \[inspect(beetle), never blue(beetle), never striped(beetle)\], \[green(beetle), blue(beetle)\], \[green(beetle), striped(beetle)\]\], cases:open(\[never inspect(beetle), never blue(beetle), green(beetle)\]))
 
 ### cases:search(`set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(?Q3))
 
-| ?Q3 |
-| --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+- cases:search(`set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never inspect(beetle), never blue(beetle), green(beetle)\]))
 
 ### cases:step(\[never inspect(beetle)\], `set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(?R3))
 
-| ?R3 |
-| --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+- cases:step(\[never inspect(beetle)\], `set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never inspect(beetle), never blue(beetle), green(beetle)\]))
 
 ### cases:clash(\[never inspect(beetle)\])
 
@@ -1444,39 +1148,27 @@ No.
 
 ### cases:branch(\[never inspect(beetle)\], `set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(?S3))
 
-| ?S3 |
-| --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+- cases:branch(\[never inspect(beetle)\], `set(c(never(struct('$md:inspect', 'beetle'))), c(struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never inspect(beetle), never blue(beetle), green(beetle)\]))
 
 ### cases:search(`set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?T3)
 
-| ?T3 |
-| --- |
-| cases:open(\[never blue(beetle), green(beetle)\]) |
+- cases:search(`set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never blue(beetle), green(beetle)\]))
 
 ### cases:step("\[\]", `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?U3)
 
-| ?U3 |
-| --- |
-| cases:open(\[never blue(beetle), green(beetle)\]) |
+- cases:step("\[\]", `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never blue(beetle), green(beetle)\]))
 
 ### cases:branch(\[never blue(beetle)\], `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?V3)
 
-| ?V3 |
-| --- |
-| cases:open(\[never blue(beetle), green(beetle)\]) |
+- cases:branch(\[never blue(beetle)\], `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never blue(beetle), green(beetle)\]))
 
 ### cases:search(`set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?W3)
 
-| ?W3 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:search(`set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:step(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?X3)
 
-| ?X3 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:step(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:clash(\[green(beetle)\])
 
@@ -1484,57 +1176,39 @@ No.
 
 ### cases:branch(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?Y3)
 
-| ?Y3 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:branch(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:record(cases:open("\[\]"), \[green(beetle)\], ?Z3)
 
-| ?Z3 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:record(cases:open("\[\]"), \[green(beetle)\], cases:open(\[green(beetle)\]))
 
 ### cases:record(cases:open(\[green(beetle)\]), \[never blue(beetle)\], ?A4)
 
-| ?A4 |
-| --- |
-| cases:open(\[never blue(beetle), green(beetle)\]) |
+- cases:record(cases:open(\[green(beetle)\]), \[never blue(beetle)\], cases:open(\[never blue(beetle), green(beetle)\]))
 
 ### cases:otherwise(cases:open(\[never blue(beetle), green(beetle)\]), never blue(beetle), `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, ?B4)
 
-| ?B4 |
-| --- |
-| cases:open(\[never blue(beetle), green(beetle)\]) |
+- cases:otherwise(cases:open(\[never blue(beetle), green(beetle)\]), never blue(beetle), `set(c(never(struct('$md:blue', 'beetle')), never(struct('$md:striped', 'beetle'))), c(struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')), c(struct('$md:green', 'beetle'), struct('$md:striped', 'beetle')))`, cases:open(\[never blue(beetle), green(beetle)\]))
 
 ### cases:record(cases:open(\[never blue(beetle), green(beetle)\]), \[never inspect(beetle)\], cases:open(?C4))
 
-| ?C4 |
-| --- |
-| \[never inspect(beetle), never blue(beetle), green(beetle)\] |
+- cases:record(cases:open(\[never blue(beetle), green(beetle)\]), \[never inspect(beetle)\], cases:open(\[never inspect(beetle), never blue(beetle), green(beetle)\]))
 
 ### cases:shown(\[never inspect(beetle), never blue(beetle), green(beetle)\], ?D4)
 
-| ?D4 |
-| --- |
-| \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- cases:shown(\[never inspect(beetle), never blue(beetle), green(beetle)\], \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ### cases:completed(\[accounted\_for(beetle)\], \[never inspect(beetle), never blue(beetle), green(beetle)\], ?E4)
 
-| ?E4 |
-| --- |
-| \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- cases:completed(\[accounted\_for(beetle)\], \[never inspect(beetle), never blue(beetle), green(beetle)\], \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ### cases:shown(\[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\], ?F4)
 
-| ?F4 |
-| --- |
-| \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- cases:shown(\[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\], \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ### cases:completed("\[\]", \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\], ?G4)
 
-| ?G4 |
-| --- |
-| \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\] |
+- cases:completed("\[\]", \[accounted\_for(beetle), never inspect(beetle), never blue(beetle), green(beetle)\], \[accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)\])
 
 ### certain accounted\_for(beetle)
 
@@ -1606,33 +1280,23 @@ No.
 
 ### cases:relevant(striped(beetle), ?H4)
 
-| ?H4 |
-| --- |
-| \[\[green(beetle), striped(beetle)\]\] |
+- cases:relevant(striped(beetle), \[\[green(beetle), striped(beetle)\]\])
 
 ### cases:gather(\[striped(beetle)\], \[never striped(beetle)\], ?I4)
 
-| ?I4 |
-| --- |
-| \[\[green(beetle), striped(beetle)\]\] |
+- cases:gather(\[striped(beetle)\], \[never striped(beetle)\], \[\[green(beetle), striped(beetle)\]\])
 
 ### cases:further(\[never green(beetle)\], \[never striped(beetle), striped(beetle)\], \[\[green(beetle), striped(beetle)\]\], ?J4)
 
-| ?J4 |
-| --- |
-| \[\[green(beetle), striped(beetle)\]\] |
+- cases:further(\[never green(beetle)\], \[never striped(beetle), striped(beetle)\], \[\[green(beetle), striped(beetle)\]\], \[\[green(beetle), striped(beetle)\]\])
 
 ### cases:gather(\[never green(beetle)\], \[never striped(beetle), striped(beetle)\], ?K4)
 
-| ?K4 |
-| --- |
-| "\[\]" |
+- cases:gather(\[never green(beetle)\], \[never striped(beetle), striped(beetle)\], "\[\]")
 
 ### cases:further("\[\]", \[never striped(beetle), striped(beetle), never green(beetle)\], "\[\]", ?L4)
 
-| ?L4 |
-| --- |
-| "\[\]" |
+- cases:further("\[\]", \[never striped(beetle), striped(beetle), never green(beetle)\], "\[\]", "\[\]")
 
 ### cases:solve(\[\[never striped(beetle)\], \[green(beetle), striped(beetle)\]\], none)
 
@@ -1656,21 +1320,15 @@ No.
 
 ### cases:search(`set(c(struct('$md:green', 'beetle')))`, ?M4)
 
-| ?M4 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:search(`set(c(struct('$md:green', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:step(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')))`, ?N4)
 
-| ?N4 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:step(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:branch(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')))`, ?O4)
 
-| ?O4 |
-| --- |
-| cases:open(\[green(beetle)\]) |
+- cases:branch(\[green(beetle)\], `set(c(struct('$md:green', 'beetle')))`, cases:open(\[green(beetle)\]))
 
 ### cases:record(cases:open(\[green(beetle)\]), \[never striped(beetle)\], none)
 

@@ -13,10 +13,10 @@ department requires. Every other request is refused.
 
 ## Data
 
-- requester(?request, ?person) is [requester](https://example.org/badges#requester)
-- department(?request, ?department) is [department](https://example.org/badges#department)
-- clearance(?person, ?level) is [clearance](https://example.org/badges#clearance)
-- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+- requester(?request, ?person) is [requester]
+- department(?request, ?department) is [department]
+- clearance(?person, ?level) is [clearance]
+- requires(?department, ?level) is [required clearance]
 
 ## Rules
 
@@ -37,3 +37,8 @@ department requires. Every other request is refused.
 
 - granted(?request, ?person)
 - refused(?request, ?person)
+
+[requester]: https://example.org/badges#requester
+[department]: https://example.org/badges#department
+[clearance]: https://example.org/badges#clearance
+[required clearance]: https://example.org/badges#requiredClearance

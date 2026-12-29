@@ -15,7 +15,7 @@ Dan Bricklin conceived of [VisiCalc](https://en.wikipedia.org/wiki/VisiCalc)
 while watching a professor write a financial model on a ruled blackboard.
 When one number changed, others had to be corrected by hand. The program
 appeared in 1979 and recalculated them. A Logic Markdown page also computes
-its results from a table, and the formula stays readable beside the prices.
+its results from the facts, and the formula stays readable beside the prices.
 
 ## What we tell eyemind
 
@@ -36,21 +36,15 @@ tickets, so the total decides.
 
 ## Facts
 
-All prices are in euros.
+An outing has the price of the coach and of one ticket. All prices are in euros.
 
-### outing
+- outing(Science museum, 240, 9)
+- outing(City farm, 310, 4)
+- outing(Planetarium, 180, 14)
 
-| Outing | Coach | Ticket per child |
-| --- | ---: | ---: |
-| Science museum | 240 | 9 |
-| City farm | 310 | 4 |
-| Planetarium | 180 | 14 |
+The group has 28 children and a budget.
 
-### group
-
-| Children | Budget |
-| ---: | ---: |
-| 28 | 500 |
+- group(28, 500)
 
 ## Rules
 
@@ -93,16 +87,12 @@ The coach is one price for everybody. Each child needs a ticket.
 ```text
 ### affordable(?outing, ?total, ?left)
 
-| outing | total | left |
-| --- | --- | --- |
-| City farm | 422 | 78 |
-| Science museum | 492 | 8 |
+- affordable(City farm, 422, 78)
+- affordable(Science museum, 492, 8)
 
 ### tooExpensive(?outing, ?missing)
 
-| outing | missing |
-| --- | --- |
-| Planetarium | 72 |
+- tooExpensive(Planetarium, 72)
 ```
 
 ## What the proof establishes

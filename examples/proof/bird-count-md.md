@@ -4,10 +4,8 @@
 
 ### increase(?garden, ?bird, ?before, ?after)
 
-| garden | bird | before | after |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
-| Courtyard | Robin | 1 | 4 |
+- increase(Orchard, Blue tit, 2, 5)
+- increase(Courtyard, Robin, 1, 4)
 
 ### increase(Orchard, Robin, ?before, ?after)
 
@@ -17,21 +15,17 @@ No answers.
 
 ### question 1(Orchard, Blue tit, 2, 5)
 
-Clause 9, line 33:
+Clause 9, line 31:
 
-| ?garden | ?bird | ?before | ?after |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
+?garden = Orchard, ?bird = Blue tit, ?before = 2, ?after = 5
 
 - increase(Orchard, Blue tit, 2, 5)
 
 ### increase(Orchard, Blue tit, 2, 5)
 
-Clause 8, line 25:
+Clause 8, line 23:
 
-| ?garden | ?bird | ?before | ?after |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
+?garden = Orchard, ?bird = Blue tit, ?before = 2, ?after = 5
 
 - sighting(Orchard, Blue tit, Saturday, 2)
 - sighting(Orchard, Blue tit, Sunday, 5)
@@ -41,21 +35,17 @@ Clause 8, line 25:
 
 ### question 1(Courtyard, Robin, 1, 4)
 
-Clause 9, line 33:
+Clause 9, line 31:
 
-| ?garden | ?bird | ?before | ?after |
-| --- | --- | --- | --- |
-| Courtyard | Robin | 1 | 4 |
+?garden = Courtyard, ?bird = Robin, ?before = 1, ?after = 4
 
 - increase(Courtyard, Robin, 1, 4)
 
 ### increase(Courtyard, Robin, 1, 4)
 
-Clause 8, line 25:
+Clause 8, line 23:
 
-| ?garden | ?bird | ?before | ?after |
-| --- | --- | --- | --- |
-| Courtyard | Robin | 1 | 4 |
+?garden = Courtyard, ?bird = Robin, ?before = 1, ?after = 4
 
 - sighting(Courtyard, Robin, Saturday, 1)
 - sighting(Courtyard, Robin, Sunday, 4)
@@ -67,17 +57,13 @@ Clause 8, line 25:
 
 ### question 1(?A, ?B, ?C, ?D)
 
-| ?A | ?B | ?C | ?D |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
-| Courtyard | Robin | 1 | 4 |
+- question 1(Orchard, Blue tit, 2, 5)
+- question 1(Courtyard, Robin, 1, 4)
 
 ### increase(?A, ?B, ?C, ?D)
 
-| ?A | ?B | ?C | ?D |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
-| Courtyard | Robin | 1 | 4 |
+- increase(Orchard, Blue tit, 2, 5)
+- increase(Courtyard, Robin, 1, 4)
 
 ### question 2(?A, ?B)
 
@@ -87,17 +73,13 @@ No answers.
 
 ### question 1(?A, ?B, ?C, ?D)
 
-| ?A | ?B | ?C | ?D |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
-| Courtyard | Robin | 1 | 4 |
+- question 1(Orchard, Blue tit, 2, 5)
+- question 1(Courtyard, Robin, 1, 4)
 
 ### increase(?E, ?F, ?G, ?H)
 
-| ?E | ?F | ?G | ?H |
-| --- | --- | --- | --- |
-| Orchard | Blue tit | 2 | 5 |
-| Courtyard | Robin | 1 | 4 |
+- increase(Orchard, Blue tit, 2, 5)
+- increase(Courtyard, Robin, 1, 4)
 
 ### question 2(?I, ?J)
 

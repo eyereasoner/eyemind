@@ -2,13 +2,11 @@
 
 ### ancestor(Alice, ?descendant)
 
-| descendant |
-| --- |
-| Ben |
-| Cleo |
-| Dana |
-| Eli |
-| Finn |
+- ancestor(Alice, Ben)
+- ancestor(Alice, Cleo)
+- ancestor(Alice, Dana)
+- ancestor(Alice, Eli)
+- ancestor(Alice, Finn)
 
 ### ancestor(Ben, Finn)
 

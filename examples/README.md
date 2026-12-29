@@ -7,11 +7,12 @@ human, and every human is mortal. Look for both classes in the answers.
 **Compare the same question across languages.** Open the decks for
 [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le),
 [Logic Script (LS)](https://eyereasoner.github.io/eyemind/examples/deck/socrates),
+[Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/socrates-md),
 [Prolog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl),
 [Datalog](https://eyereasoner.github.io/eyemind/examples/deck/socrates-dl) or
 [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3).
 Each deck explains the result and links to the source and Playground.
-Where available, it also links to the saved proof and check report in JSON-LD.
+Where available, it also links to the saved proof and check report.
 
 **Find another example.** Browse by topic or search the online catalog
 by title, topic or format. Try `SPARQL` for queries, updates and rules,
@@ -126,6 +127,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-dl) (Datalog) — Follow class membership through two subclass links
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3) (Notation3) — Class membership follows the subclass hierarchy in Notation3
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) (Logical English) — Class membership follows the subclass hierarchy in Logical English
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-md) (Logic Markdown) — Class membership follows the subclass hierarchy in Logic Markdown, with short names for web addresses
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) (Logic Script) — A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL RL) — Class membership follows the subclass hierarchy in SPARQL RL
@@ -148,7 +150,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [A round-robin league table](https://eyereasoner.github.io/eyemind/examples/deck/tournament-standings) (Logic Script) — Collections over each club's matches total three points per win and goal difference, and a negation finds the league leader
 - [A school can look close on a map](https://eyereasoner.github.io/eyemind/examples/deck/school-placement-audit) (Logic Script) — Walking-route and preference scores audit provisional school placements
 - [A text invoice](https://eyereasoner.github.io/eyemind/examples/deck/report-n3) (Notation3) — A formatted text report of fruit quantities, prices and costs
-- [A travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md) (Logic Markdown) — Use a passenger table and check who qualifies for a discount
+- [A travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md) (Logic Markdown) — Use a list of passengers and check who qualifies for a discount
 - [A voucher of one's own](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers) (Logic Script) — A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-n3) (Notation3) — Collected line amounts produce invoice totals and a large-invoice classification
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals) (Logic Script) — A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large
@@ -397,7 +399,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths) (Logic Script) — A nested node without @id and @reverse express SPARQL's sequence and inverse property paths
 - [RDF-shaped triples](https://eyereasoner.github.io/eyemind/examples/deck/rdf-pl) (Prolog) — Socrates is of type Mortal by a subclass rule over RDF-shaped triples with full IRIs
 - [Reading a nested collection](https://eyereasoner.github.io/eyemind/examples/deck/collection-nesting-srl) (SPARQL RL) — Property paths read nested RDF lists and a blank node property
-- [Reminders for overdue loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-md) (Logic Markdown) — Published loans in RDF join the fee table of a page, which finds the overdue loan and what a lost copy would cost
+- [Reminders for overdue loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-md) (Logic Markdown) — Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost
 - [Science books for the reading list](https://eyereasoner.github.io/eyemind/examples/deck/reading-list-md) (Logic Markdown) — A page reads what SKOS adds to a library's topics and what SHACL reports about its records, to choose science books for a school
 - [SKOS thesaurus rules](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus) (Logic Script) — Numbered SKOS entailments close broader links and exact matches and read an ordered collection's members
 - [Sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le) (Logical English) — Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict
@@ -405,7 +407,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Trusted reopening reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports) (Logic Script) — A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher
 - [Validating a directory with SHACL shapes](https://eyereasoner.github.io/eyemind/examples/deck/people-validation) (Logic Script) — Rules for SHACL Core constraints report Bob's missing name and underage age as validation results
 - [What does the report claim?](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le) (Logical English) — Logical English finds a claim inside a quoted report and reads the recorded score from the outer data
-- [What rests on this work?](https://eyereasoner.github.io/eyemind/examples/deck/open-web-md) (Logic Markdown) — Links name the projects in two tables, and recursion finds what rests on the work of Aaron Swartz
+- [What rests on this work?](https://eyereasoner.github.io/eyemind/examples/deck/open-web-md) (Logic Markdown) — Links name the projects in two lists, and recursion finds what rests on the work of Aaron Swartz
 - [When can Mira use the telescope?](https://eyereasoner.github.io/eyemind/examples/deck/observing-windows-srl) (SPARQL RL) — RDF reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap
 - [When was Alice associated with Berlin?](https://eyereasoner.github.io/eyemind/examples/deck/temporal-association-srl) (SPARQL RL) — Two SPARQL RL patterns intersect the validity years of an employment and a headquarters, and each overlap gets its own reifier
 - [Which graph reported Milan's score?](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le) (Logical English) — Logical English reads the original and corrected walking scores with their TriG graph names attached

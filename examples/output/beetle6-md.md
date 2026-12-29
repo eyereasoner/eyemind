@@ -2,18 +2,12 @@
 
 ### certain nice(?car)
 
-| car |
-| --- |
-| beetle |
+- certain nice(beetle)
 
 ### certain green(?car)
 
-| car |
-| --- |
-| beetle |
+- certain green(beetle)
 
 ### certain never pretty(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never pretty(beetle)

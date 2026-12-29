@@ -5,11 +5,8 @@ conformance("MD: recursive paths", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### edge",
-    "| A | B |",
-    "| --- | --- |",
-    "| A | B |",
-    "| B | C |",
+    "- edge(A, B)",
+    "- edge(B, C)",
     "## Rules",
     "### path(?a, ?b)",
     "- edge(?a, ?b)",
@@ -20,7 +17,14 @@ conformance("MD: recursive paths", [
     "- path(A, ?end)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### path(A, ?end)", "", "| end |", "| --- |", "| B |", "| C |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### path(A, ?end)",
+    "",
+    "- path(A, B)",
+    "- path(A, C)",
+  ]),
 ])
 
 conformance("MD: numeric tests", [
@@ -28,11 +32,8 @@ conformance("MD: numeric tests", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| 17 |",
-    "| 18 |",
+    "- member(17)",
+    "- member(18)",
     "## Rules",
     "### chosen(?who)",
     "- member(?who)",
@@ -41,7 +42,13 @@ conformance("MD: numeric tests", [
     "- chosen(?who)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### chosen(?who)", "", "| who |", "| --- |", "| 17 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### chosen(?who)",
+    "",
+    "- chosen(17)",
+  ]),
 ])
 
 conformance("MD: absence after positive matches", [
@@ -49,11 +56,8 @@ conformance("MD: absence after positive matches", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| Bob |",
-    "| Alice |",
+    "- member(Bob)",
+    "- member(Alice)",
     "## Rules",
     "### chosen(?who)",
     "- member(?who)",
@@ -66,7 +70,13 @@ conformance("MD: absence after positive matches", [
     "- other(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### other(?x)", "", "| x |", "| --- |", "| Alice |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### other(?x)",
+    "",
+    "- other(Alice)",
+  ]),
 ])
 
 conformance("MD: unsafe head", [
@@ -74,11 +84,8 @@ conformance("MD: unsafe head", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| Bob |",
-    "| Alice |",
+    "- member(Bob)",
+    "- member(Alice)",
     "## Rules",
     "### chosen(?other)",
     "- member(?who)",
@@ -95,11 +102,8 @@ conformance("MD: empty rule", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| Bob |",
-    "| Alice |",
+    "- member(Bob)",
+    "- member(Alice)",
     "## Rules",
     "### chosen(?person)",
     "## Questions",
@@ -115,11 +119,8 @@ conformance("MD: wrong arity", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| Bob |",
-    "| Alice |",
+    "- member(Bob)",
+    "- member(Alice)",
     "## Questions",
     "- member(?x, ?y)",
   ]),
@@ -133,11 +134,8 @@ conformance("MD: unsafe comparison", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### member",
-    "| Name |",
-    "| --- |",
-    "| Bob |",
-    "| Alice |",
+    "- member(Bob)",
+    "- member(Alice)",
     "## Rules",
     "### chosen(?who)",
     "- member(?who)",
@@ -155,12 +153,9 @@ conformance("MD: multiplication before addition", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### total(?x, ?sum)",
     "- buy(?x, ?n, ?price)",
@@ -170,7 +165,14 @@ conformance("MD: multiplication before addition", [
     "- total(?x, ?sum)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### total(?x, ?sum)", "", "| x | sum |", "| --- | --- |", "| Ink | 30 |", "| Pen | 16 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### total(?x, ?sum)",
+    "",
+    "- total(Ink, 30)",
+    "- total(Pen, 16)",
+  ]),
 ])
 
 conformance("MD: subtraction from left to right", [
@@ -178,12 +180,9 @@ conformance("MD: subtraction from left to right", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### left(?x, ?rest)",
     "- buy(?x, ?n, ?price)",
@@ -193,7 +192,14 @@ conformance("MD: subtraction from left to right", [
     "- left(?x, ?rest)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### left(?x, ?rest)", "", "| x | rest |", "| --- | --- |", "| Ink | 1 |", "| Pen | 5 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### left(?x, ?rest)",
+    "",
+    "- left(Ink, 1)",
+    "- left(Pen, 5)",
+  ]),
 ])
 
 conformance("MD: a comparison of expressions and a later use of a result", [
@@ -201,12 +207,9 @@ conformance("MD: a comparison of expressions and a later use of a result", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### dear(?x, ?twice)",
     "- buy(?x, ?n, ?price)",
@@ -218,7 +221,13 @@ conformance("MD: a comparison of expressions and a later use of a result", [
     "- dear(?x, ?twice)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### dear(?x, ?twice)", "", "| x | twice |", "| --- | --- |", "| Ink | 40 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### dear(?x, ?twice)",
+    "",
+    "- dear(Ink, 40)",
+  ]),
 ])
 
 conformance("MD: an equality with an operator tests a known variable", [
@@ -226,12 +235,9 @@ conformance("MD: an equality with an operator tests a known variable", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### next(?x)",
     "- buy(?x, ?n, ?price)",
@@ -241,7 +247,13 @@ conformance("MD: an equality with an operator tests a known variable", [
     "- next(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### next(?x)", "", "| x |", "| --- |", "| Pen |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### next(?x)",
+    "",
+    "- next(Pen)",
+  ]),
 ])
 
 conformance("MD: plain text and a link in conditions", [
@@ -249,11 +261,8 @@ conformance("MD: plain text and a link in conditions", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### seen",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| Blue tit | [Park](https://example.org/a) |",
-    "| Robin | Yard |",
+    "- seen(Blue tit, [Park](https://example.org/a))",
+    "- seen(Robin, Yard)",
     "## Rules",
     "### found(?bird)",
     "- seen(?bird, [the park](https://example.org/a))",
@@ -262,7 +271,13 @@ conformance("MD: plain text and a link in conditions", [
     "- found(?bird)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### found(?bird)", "", "| bird |", "| --- |", "| Blue tit |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### found(?bird)",
+    "",
+    "- found(Blue tit)",
+  ]),
 ])
 
 conformance("MD: exact arithmetic beyond 64 bits", [
@@ -270,10 +285,7 @@ conformance("MD: exact arithmetic beyond 64 bits", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 9223372036854775807 |",
+    "- n(9223372036854775807)",
     "## Rules",
     "### square(?y)",
     "- n(?x)",
@@ -282,7 +294,13 @@ conformance("MD: exact arithmetic beyond 64 bits", [
     "- square(?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### square(?y)", "", "| y |", "| --- |", "| 85070591730234615847396907784232501249 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### square(?y)",
+    "",
+    "- square(85070591730234615847396907784232501249)",
+  ]),
 ])
 
 conformance("MD: a result cannot be used before its calculation", [
@@ -290,12 +308,9 @@ conformance("MD: a result cannot be used before its calculation", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### t(?s)",
     "- buy(?x, ?n, ?price)",
@@ -314,10 +329,7 @@ conformance("MD: a recursive calculation is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
+    "- n(1)",
     "## Rules",
     "### n(?y)",
     "- m(?x)",
@@ -337,12 +349,9 @@ conformance("MD: arithmetic on text is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### buy",
-    "| C0 | C1 | C2 |",
-    "| --- | --- | --- |",
-    "| Pen | 2 | 3 |",
-    "| Ink | 5 | 4 |",
-    "| Gift | 1 | free |",
+    "- buy(Pen, 2, 3)",
+    "- buy(Ink, 5, 4)",
+    "- buy(Gift, 1, free)",
     "## Rules",
     "### t(?s)",
     "- buy(?x, ?n, ?price)",
@@ -360,11 +369,8 @@ conformance("MD: a quotient is an exact decimal when it ends", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 3 |",
-    "| 16 |",
+    "- n(3)",
+    "- n(16)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -373,7 +379,14 @@ conformance("MD: a quotient is an exact decimal when it ends", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 3 | 0.375 |", "| 16 | 2 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(3, 0.375)",
+    "- r(16, 2)",
+  ]),
 ])
 
 conformance("MD: a quotient that does not end keeps 34 digits", [
@@ -381,12 +394,9 @@ conformance("MD: a quotient that does not end keeps 34 digits", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
-    "| 2 |",
-    "| 200 |",
+    "- n(1)",
+    "- n(2)",
+    "- n(200)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -395,7 +405,15 @@ conformance("MD: a quotient that does not end keeps 34 digits", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 0.3333333333333333333333333333333333 |", "| 2 | 0.6666666666666666666666666666666667 |", "| 200 | 66.66666666666666666666666666666667 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(1, 0.3333333333333333333333333333333333)",
+    "- r(2, 0.6666666666666666666666666666666667)",
+    "- r(200, 66.66666666666666666666666666666667)",
+  ]),
 ])
 
 conformance("MD: decimal sums, differences and products are exact", [
@@ -403,11 +421,8 @@ conformance("MD: decimal sums, differences and products are exact", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0.1 |",
-    "| 1.05 |",
+    "- n(0.1)",
+    "- n(1.05)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -416,7 +431,14 @@ conformance("MD: decimal sums, differences and products are exact", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.15 |", "| 1.05 | 1.1 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(0.1, 0.15)",
+    "- r(1.05, 1.1)",
+  ]),
 ])
 
 conformance("MD: a whole power of a decimal is exact", [
@@ -424,11 +446,8 @@ conformance("MD: a whole power of a decimal is exact", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| -0.5 |",
-    "| 1.1 |",
+    "- n(-0.5)",
+    "- n(1.1)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -437,7 +456,14 @@ conformance("MD: a whole power of a decimal is exact", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| -0.5 | -0.125 |", "| 1.1 | 1.331 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(-0.5, -0.125)",
+    "- r(1.1, 1.331)",
+  ]),
 ])
 
 conformance("MD: a whole power has an integral exponent however it is written", [
@@ -445,10 +471,7 @@ conformance("MD: a whole power has an integral exponent however it is written", 
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1.5 |",
+    "- n(1.5)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -457,7 +480,13 @@ conformance("MD: a whole power has an integral exponent however it is written", 
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1.5 | 2.25 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(1.5, 2.25)",
+  ]),
 ])
 
 conformance("MD: a calculation with a float gives a float", [
@@ -465,10 +494,7 @@ conformance("MD: a calculation with a float gives a float", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0.1 |",
+    "- n(0.1)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -477,7 +503,13 @@ conformance("MD: a calculation with a float gives a float", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.30000000000000004e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(0.1, 0.30000000000000004e0)",
+  ]),
 ])
 
 conformance("MD: a function beyond arithmetic gives a float", [
@@ -485,11 +517,8 @@ conformance("MD: a function beyond arithmetic gives a float", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2.25 |",
-    "| 9 |",
+    "- n(2.25)",
+    "- n(9)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -498,7 +527,14 @@ conformance("MD: a function beyond arithmetic gives a float", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2.25 | 1.5e0 |", "| 9 | 3.0e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(2.25, 1.5e0)",
+    "- r(9, 3.0e0)",
+  ]),
 ])
 
 conformance("MD: a decimal exponent gives a float", [
@@ -506,11 +542,8 @@ conformance("MD: a decimal exponent gives a float", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2.25 |",
-    "| 4 |",
+    "- n(2.25)",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -519,7 +552,14 @@ conformance("MD: a decimal exponent gives a float", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2.25 | 1.5e0 |", "| 4 | 2.0e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(2.25, 1.5e0)",
+    "- r(4, 2.0e0)",
+  ]),
 ])
 
 conformance("MD: exact numbers round to integers", [
@@ -527,13 +567,10 @@ conformance("MD: exact numbers round to integers", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| -2.5 |",
-    "| 0.5 |",
-    "| 1.5 |",
-    "| 2.51 |",
+    "- n(-2.5)",
+    "- n(0.5)",
+    "- n(1.5)",
+    "- n(2.51)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -542,7 +579,16 @@ conformance("MD: exact numbers round to integers", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| -2.5 | -232 |", "| 0.5 | 100 |", "| 1.5 | 212 |", "| 2.51 | 323 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(-2.5, -232)",
+    "- r(0.5, 100)",
+    "- r(1.5, 212)",
+    "- r(2.51, 323)",
+  ]),
 ])
 
 conformance("MD: minimum and maximum of exact numbers", [
@@ -550,11 +596,8 @@ conformance("MD: minimum and maximum of exact numbers", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
-    "| 1.5 |",
+    "- n(1)",
+    "- n(1.5)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -563,7 +606,14 @@ conformance("MD: minimum and maximum of exact numbers", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 0.25 |", "| 1.5 | 0.25 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(1, 0.25)",
+    "- r(1.5, 0.25)",
+  ]),
 ])
 
 conformance("MD: minimum with a float is a float", [
@@ -571,11 +621,8 @@ conformance("MD: minimum with a float is a float", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1.25 |",
-    "| 2 |",
+    "- n(1.25)",
+    "- n(2)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -584,7 +631,14 @@ conformance("MD: minimum with a float is a float", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1.25 | 1.25e0 |", "| 2 | 1.5e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(1.25, 1.25e0)",
+    "- r(2, 1.5e0)",
+  ]),
 ])
 
 conformance("MD: decimals compare exactly", [
@@ -592,11 +646,8 @@ conformance("MD: decimals compare exactly", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| 0.1 | 0.2 |",
-    "| 0.1 | 0.3 |",
+    "- n(0.1, 0.2)",
+    "- n(0.1, 0.3)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x, ?y)",
@@ -605,7 +656,13 @@ conformance("MD: decimals compare exactly", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.1 | 0.2 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(0.1, 0.2)",
+  ]),
 ])
 
 conformance("MD: a float compares with a converted decimal", [
@@ -613,12 +670,9 @@ conformance("MD: a float compares with a converted decimal", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1e-1 |",
-    "| 0.1 |",
-    "| 0.10000000000000000001 |",
+    "- n(1e-1)",
+    "- n(0.1)",
+    "- n(0.10000000000000000001)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -628,7 +682,15 @@ conformance("MD: a float compares with a converted decimal", [
     "- r(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 0.1 |", "| 0.10000000000000000001 |", "| 0.1e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x)",
+    "",
+    "- r(0.1)",
+    "- r(0.10000000000000000001)",
+    "- r(0.1e0)",
+  ]),
 ])
 
 conformance("MD: a calculated number matches a table", [
@@ -636,15 +698,9 @@ conformance("MD: a calculated number matches a table", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| 0.5 | 4 |",
-    "### size",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| 2 | two |",
-    "| 2e0 | float two |",
+    "- n(0.5, 4)",
+    "- size(2, two)",
+    "- size(2e0, float two)",
     "## Rules",
     "### r(?x, ?y)",
     "- product(?x, ?p)",
@@ -656,7 +712,13 @@ conformance("MD: a calculated number matches a table", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0.5 | two |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(0.5, two)",
+  ]),
 ])
 
 conformance("MD: zero to a negative power ends the run", [
@@ -664,10 +726,7 @@ conformance("MD: zero to a negative power ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0.0 |",
+    "- n(0.0)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -685,10 +744,7 @@ conformance("MD: dividing a decimal by zero ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0 |",
+    "- n(0)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -706,11 +762,8 @@ conformance("MD: powers apply first and from right to left", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2 |",
-    "| 3 |",
+    "- n(2)",
+    "- n(3)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -719,7 +772,14 @@ conformance("MD: powers apply first and from right to left", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2 | 15 |", "| 3 | 53 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(2, 15)",
+    "- r(3, 53)",
+  ]),
 ])
 
 conformance("MD: parentheses group", [
@@ -727,10 +787,7 @@ conformance("MD: parentheses group", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -739,7 +796,13 @@ conformance("MD: parentheses group", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 15 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(4, 15)",
+  ]),
 ])
 
 conformance("MD: an integer power is exact", [
@@ -747,10 +810,7 @@ conformance("MD: an integer power is exact", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 10 |",
+    "- n(10)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -759,7 +819,13 @@ conformance("MD: an integer power is exact", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 10 | 1000000000000000000000000000000 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(10, 1000000000000000000000000000000)",
+  ]),
 ])
 
 conformance("MD: a negative exponent gives a decimal", [
@@ -767,10 +833,7 @@ conformance("MD: a negative exponent gives a decimal", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -779,7 +842,13 @@ conformance("MD: a negative exponent gives a decimal", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 0.25 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(4, 0.25)",
+  ]),
 ])
 
 conformance("MD: a negative base in parentheses", [
@@ -787,11 +856,8 @@ conformance("MD: a negative base in parentheses", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2 |",
-    "| 3 |",
+    "- n(2)",
+    "- n(3)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -800,7 +866,14 @@ conformance("MD: a negative base in parentheses", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2 | 1 |", "| 3 | -1 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(2, 1)",
+    "- r(3, -1)",
+  ]),
 ])
 
 conformance("MD: roots and logarithms", [
@@ -808,11 +881,8 @@ conformance("MD: roots and logarithms", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
-    "| 9 |",
+    "- n(4)",
+    "- n(9)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -821,7 +891,14 @@ conformance("MD: roots and logarithms", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 5.0e0 |", "| 9 | 6.0e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(4, 5.0e0)",
+    "- r(9, 6.0e0)",
+  ]),
 ])
 
 conformance("MD: functions nest and take calculations", [
@@ -829,11 +906,8 @@ conformance("MD: functions nest and take calculations", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
-    "| 9 |",
+    "- n(4)",
+    "- n(9)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -842,7 +916,14 @@ conformance("MD: functions nest and take calculations", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 6 |", "| 9 | 3 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(4, 6)",
+    "- r(9, 3)",
+  ]),
 ])
 
 conformance("MD: constants and angles", [
@@ -850,10 +931,7 @@ conformance("MD: constants and angles", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
+    "- n(1)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -862,7 +940,13 @@ conformance("MD: constants and angles", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 1 | 89.0e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(1, 89.0e0)",
+  ]),
 ])
 
 conformance("MD: rounding gives integers", [
@@ -870,11 +954,8 @@ conformance("MD: rounding gives integers", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2.5 |",
-    "| 3.5 |",
+    "- n(2.5)",
+    "- n(3.5)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -883,7 +964,14 @@ conformance("MD: rounding gives integers", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 2.5 | 322 |", "| 3.5 | 434 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(2.5, 322)",
+    "- r(3.5, 434)",
+  ]),
 ])
 
 conformance("MD: exponential of a logarithm of e", [
@@ -891,10 +979,7 @@ conformance("MD: exponential of a logarithm of e", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0 |",
+    "- n(0)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -903,7 +988,13 @@ conformance("MD: exponential of a logarithm of e", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 0 | 2.0e0 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(0, 2.0e0)",
+  ]),
 ])
 
 conformance("MD: a function on the left of a comparison", [
@@ -911,11 +1002,8 @@ conformance("MD: a function on the left of a comparison", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
-    "| 25 |",
+    "- n(4)",
+    "- n(25)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -924,7 +1012,13 @@ conformance("MD: a function on the left of a comparison", [
     "- r(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 4 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x)",
+    "",
+    "- r(4)",
+  ]),
 ])
 
 conformance("MD: a calculation compares numerical values and a plain equality compares values", [
@@ -932,11 +1026,8 @@ conformance("MD: a calculation compares numerical values and a plain equality co
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
-    "| 1e0 |",
+    "- n(1)",
+    "- n(1e0)",
     "## Rules",
     "### same(?x)",
     "- n(?x)",
@@ -949,7 +1040,18 @@ conformance("MD: a calculation compares numerical values and a plain equality co
     "- equal(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### same(?x)", "", "| x |", "| --- |", "| 1 |", "", "### equal(?x)", "", "| x |", "| --- |", "| 1.0e0 |", "| 1 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### same(?x)",
+    "",
+    "- same(1)",
+    "",
+    "### equal(?x)",
+    "",
+    "- equal(1.0e0)",
+    "- equal(1)",
+  ]),
 ])
 
 conformance("MD: an earlier condition guards an undefined result", [
@@ -957,11 +1059,8 @@ conformance("MD: an earlier condition guards an undefined result", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0 |",
-    "| 4 |",
+    "- n(0)",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -971,7 +1070,13 @@ conformance("MD: an earlier condition guards an undefined result", [
     "- r(?x, ?y)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x, ?y)", "", "| x | y |", "| --- | --- |", "| 4 | 2 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y)",
+    "",
+    "- r(4, 2)",
+  ]),
 ])
 
 conformance("MD: text in a calculation ends the run", [
@@ -979,11 +1084,8 @@ conformance("MD: text in a calculation ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| one |",
-    "| 1 |",
+    "- n(one)",
+    "- n(1)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1001,10 +1103,7 @@ conformance("MD: division by zero ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0 |",
+    "- n(0)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1022,10 +1121,7 @@ conformance("MD: the logarithm of zero ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0 |",
+    "- n(0)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1043,10 +1139,7 @@ conformance("MD: a negative base needs parentheses", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2 |",
+    "- n(2)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1064,10 +1157,7 @@ conformance("MD: an operator needs spaces", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1085,10 +1175,7 @@ conformance("MD: an unknown function is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1106,10 +1193,7 @@ conformance("MD: a function with too few arguments is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 4 |",
+    "- n(4)",
     "## Rules",
     "### r(?x, ?y)",
     "- n(?x)",
@@ -1127,12 +1211,9 @@ conformance("MD: some introduces one thing for each head binding", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### ordered",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| Carl | lamp |",
-    "| Carl | desk |",
-    "| Dora | chair |",
+    "- ordered(Carl, lamp)",
+    "- ordered(Carl, desk)",
+    "- ordered(Dora, chair)",
     "## Rules",
     "### invoice(?who, ?invoice)",
     "- ordered(?who, ?what)",
@@ -1141,7 +1222,14 @@ conformance("MD: some introduces one thing for each head binding", [
     "- invoice(?who, ?invoice)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### invoice(?who, ?invoice)", "", "| who | invoice |", "| --- | --- |", "| Carl | *invoice 1* |", "| Dora | *invoice 2* |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### invoice(?who, ?invoice)",
+    "",
+    "- invoice(Carl, *invoice 1*)",
+    "- invoice(Dora, *invoice 2*)",
+  ]),
 ])
 
 conformance("MD: two rules introduce different things", [
@@ -1149,11 +1237,8 @@ conformance("MD: two rules introduce different things", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### key(?p, ?k)",
     "- person(?p)",
@@ -1170,7 +1255,21 @@ conformance("MD: two rules introduce different things", [
     "- spare(Ann, ?k)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### same(?p)", "", "No answers.", "", "### key(Ann, ?k)", "", "| k |", "| --- |", "| *k 1* |", "", "### spare(Ann, ?k)", "", "| k |", "| --- |", "| *k 2* |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### same(?p)",
+    "",
+    "No answers.",
+    "",
+    "### key(Ann, ?k)",
+    "",
+    "- key(Ann, *k 1*)",
+    "",
+    "### spare(Ann, ?k)",
+    "",
+    "- spare(Ann, *k 2*)",
+  ]),
 ])
 
 conformance("MD: an introduced thing takes part in further rules", [
@@ -1178,11 +1277,8 @@ conformance("MD: an introduced thing takes part in further rules", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### parent(?p, ?q)",
     "- person(?p)",
@@ -1198,7 +1294,17 @@ conformance("MD: an introduced thing takes part in further rules", [
     "- child(?q, Bob)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### sibling(?a, ?b)", "", "No answers.", "", "### child(?q, Bob)", "", "| q |", "| --- |", "| *q 1* |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### sibling(?a, ?b)",
+    "",
+    "No answers.",
+    "",
+    "### child(?q, Bob)",
+    "",
+    "- child(*q 1*, Bob)",
+  ]),
 ])
 
 conformance("MD: some after a negation", [
@@ -1206,15 +1312,9 @@ conformance("MD: some after a negation", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
-    "### known",
-    "| C0 |",
-    "| --- |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
+    "- known(Bob)",
     "## Rules",
     "### card(?p, ?c)",
     "- some ?c",
@@ -1224,7 +1324,13 @@ conformance("MD: some after a negation", [
     "- card(?p, ?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### card(?p, ?c)", "", "| p | c |", "| --- | --- |", "| Ann | *c 1* |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### card(?p, ?c)",
+    "",
+    "- card(Ann, *c 1*)",
+  ]),
 ])
 
 conformance("MD: recursion through some is refused", [
@@ -1232,11 +1338,8 @@ conformance("MD: recursion through some is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### parent(?p, ?q)",
     "- person(?p)",
@@ -1256,11 +1359,8 @@ conformance("MD: some for a variable of a positive atom is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### x(?p)",
     "- person(?p)",
@@ -1278,11 +1378,8 @@ conformance("MD: some for a variable outside the head is refused", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### x(?p)",
     "- person(?p)",
@@ -1300,11 +1397,8 @@ conformance("MD: a comparison of an introduced thing in its own rule is refused"
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### x(?p, ?q)",
     "- person(?p)",
@@ -1323,11 +1417,8 @@ conformance("MD: some alone is no positive atom", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### person",
-    "| C0 |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- person(Ann)",
+    "- person(Bob)",
     "## Rules",
     "### x(?q)",
     "- some ?q",
@@ -1344,10 +1435,7 @@ conformance("MD: an undefined result ends the run before a later comparison", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0.0 |",
+    "- n(0.0)",
     "",
     "## Rules",
     "### r(?x, ?y)",
@@ -1367,10 +1455,7 @@ conformance("MD: an undefined result ends the run before a later calculation", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 0.0 |",
+    "- n(0.0)",
     "",
     "## Rules",
     "### r(?x, ?y)",
@@ -1390,11 +1475,8 @@ conformance("MD: text in an ordering ends the run", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| one |",
-    "| 1 |",
+    "- n(one)",
+    "- n(1)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1412,11 +1494,8 @@ conformance("MD: an earlier condition excludes text", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| one |",
-    "| 1 |",
+    "- n(one)",
+    "- n(1)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1426,7 +1505,13 @@ conformance("MD: an earlier condition excludes text", [
     "- r(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 1 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x)",
+    "",
+    "- r(1)",
+  ]),
 ])
 
 conformance("MD: dates are ordered", [
@@ -1434,13 +1519,10 @@ conformance("MD: dates are ordered", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2025-12-31 |",
-    "| 2026-12-23 |",
-    "| 2026-12-24 |",
-    "| 2025-02-28 |",
+    "- n(2025-12-31)",
+    "- n(2026-12-23)",
+    "- n(2026-12-24)",
+    "- n(2025-02-28)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1450,7 +1532,14 @@ conformance("MD: dates are ordered", [
     "- r(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 2025-12-31 |", "| 2026-12-23 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x)",
+    "",
+    "- r(2025-12-31)",
+    "- r(2026-12-23)",
+  ]),
 ])
 
 conformance("MD: dates in two columns are compared", [
@@ -1458,11 +1547,8 @@ conformance("MD: dates in two columns are compared", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 | C1 |",
-    "| --- | --- |",
-    "| 2026-09-30 | 2026-10-01 |",
-    "| 2026-10-01 | 2026-09-30 |",
+    "- n(2026-09-30, 2026-10-01)",
+    "- n(2026-10-01, 2026-09-30)",
     "## Rules",
     "### r(?x)",
     "- n(?x, ?y)",
@@ -1471,7 +1557,13 @@ conformance("MD: dates in two columns are compared", [
     "- r(?x)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### r(?x)", "", "| x |", "| --- |", "| 2026-09-30 |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x)",
+    "",
+    "- r(2026-09-30)",
+  ]),
 ])
 
 conformance("MD: a date and a number have no order", [
@@ -1479,10 +1571,7 @@ conformance("MD: a date and a number have no order", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2026-12-24 |",
+    "- n(2026-12-24)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1500,10 +1589,7 @@ conformance("MD: dates have no arithmetic", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 2026-12-24 |",
+    "- n(2026-12-24)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1521,10 +1607,7 @@ conformance("MD: a written date has no arithmetic", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### n",
-    "| C0 |",
-    "| --- |",
-    "| 1 |",
+    "- n(1)",
     "## Rules",
     "### r(?x)",
     "- n(?x)",
@@ -1542,10 +1625,7 @@ conformance("MD: what follows from each alternative is certain", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1558,7 +1638,17 @@ conformance("MD: what follows from each alternative is certain", [
     "- certain green(beetle)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain seen(?c)", "", "| c |", "| --- |", "| beetle |", "", "### certain green(beetle)", "", "No."]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain seen(?c)",
+    "",
+    "- certain seen(beetle)",
+    "",
+    "### certain green(beetle)",
+    "",
+    "No.",
+  ]),
 ])
 
 conformance("MD: an open question shows a case without the literal", [
@@ -1566,10 +1656,7 @@ conformance("MD: an open question shows a case without the literal", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1578,7 +1665,17 @@ conformance("MD: an open question shows a case without the literal", [
     "- open green(beetle)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### open green(?c)", "", "| c | open case |", "| --- | --- |", "| beetle | blue(beetle), never green(beetle) |", "", "### open green(beetle)", "", "| open case |", "| --- |", "| blue(beetle), never green(beetle) |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### open green(?c)",
+    "",
+    "- open green(beetle): blue(beetle), never green(beetle)",
+    "",
+    "### open green(beetle)",
+    "",
+    "- open green(beetle): blue(beetle), never green(beetle)",
+  ]),
 ])
 
 conformance("MD: a denial eliminates an alternative", [
@@ -1586,10 +1683,7 @@ conformance("MD: a denial eliminates an alternative", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1600,7 +1694,21 @@ conformance("MD: a denial eliminates an alternative", [
     "- open blue(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain blue(?c)", "", "| c |", "| --- |", "| beetle |", "", "### certain never green(beetle)", "", "Yes.", "", "### open blue(?c)", "", "No answers."]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain blue(?c)",
+    "",
+    "- certain blue(beetle)",
+    "",
+    "### certain never green(beetle)",
+    "",
+    "Yes.",
+    "",
+    "### open blue(?c)",
+    "",
+    "No answers.",
+  ]),
 ])
 
 conformance("MD: a denial travels back through a rule", [
@@ -1608,10 +1716,7 @@ conformance("MD: a denial travels back through a rule", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1623,7 +1728,13 @@ conformance("MD: a denial travels back through a rule", [
     "- certain never green(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain never green(?c)", "", "| c |", "| --- |", "| beetle |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain never green(?c)",
+    "",
+    "- certain never green(beetle)",
+  ]),
 ])
 
 conformance("MD: a rule can start from a denial", [
@@ -1631,10 +1742,7 @@ conformance("MD: a rule can start from a denial", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1647,7 +1755,13 @@ conformance("MD: a rule can start from a denial", [
     "- certain dull(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain dull(?c)", "", "| c |", "| --- |", "| beetle |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain dull(?c)",
+    "",
+    "- certain dull(beetle)",
+  ]),
 ])
 
 conformance("MD: alternatives about named things need no condition", [
@@ -1661,7 +1775,13 @@ conformance("MD: alternatives about named things need no condition", [
     "- certain at(key, ?place)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain at(key, ?place)", "", "| place |", "| --- |", "| car |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain at(key, ?place)",
+    "",
+    "- certain at(key, car)",
+  ]),
 ])
 
 conformance("MD: a condition can test what is certain and what is not", [
@@ -1669,10 +1789,7 @@ conformance("MD: a condition can test what is certain and what is not", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1684,7 +1801,13 @@ conformance("MD: a condition can test what is certain and what is not", [
     "- undecided(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### undecided(?c)", "", "| c |", "| --- |", "| beetle |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### undecided(?c)",
+    "",
+    "- undecided(beetle)",
+  ]),
 ])
 
 conformance("MD: a certain relation without alternatives is what holds", [
@@ -1692,10 +1815,7 @@ conformance("MD: a certain relation without alternatives is what holds", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1704,7 +1824,17 @@ conformance("MD: a certain relation without alternatives is what holds", [
     "- open car(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain car(?c)", "", "| c |", "| --- |", "| beetle |", "", "### open car(?c)", "", "No answers."]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain car(?c)",
+    "",
+    "- certain car(beetle)",
+    "",
+    "### open car(?c)",
+    "",
+    "No answers.",
+  ]),
 ])
 
 conformance("MD: or inside a value is text", [
@@ -1717,7 +1847,13 @@ conformance("MD: or inside a value is text", [
     "- open likes(Ann, tea or coffee)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### open likes(Ann, tea or coffee)", "", "| open case |", "| --- |", "| likes(Ann, milk or water), never likes(Ann, tea or coffee) |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### open likes(Ann, tea or coffee)",
+    "",
+    "- open likes(Ann, tea or coffee): likes(Ann, milk or water), never likes(Ann, tea or coffee)",
+  ]),
 ])
 
 conformance("MD: never, certain and open name relations before a parenthesis", [
@@ -1725,10 +1861,7 @@ conformance("MD: never, certain and open name relations before a parenthesis", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### open",
-    "| Door |",
-    "| --- |",
-    "| front |",
+    "- open(front)",
     "## Rules",
     "### never(?d)",
     "- open(?d)",
@@ -1739,7 +1872,17 @@ conformance("MD: never, certain and open name relations before a parenthesis", [
     "- certain(front)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### open(?d)", "", "| d |", "| --- |", "| front |", "", "### certain(front)", "", "Yes."]),
+  stdout([
+    "## Answers",
+    "",
+    "### open(?d)",
+    "",
+    "- open(front)",
+    "",
+    "### certain(front)",
+    "",
+    "Yes.",
+  ]),
 ])
 
 conformance("MD: no case left is a contradiction", [
@@ -1747,10 +1890,7 @@ conformance("MD: no case left is a contradiction", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1769,11 +1909,8 @@ conformance("MD: no contradiction where another thing has a case", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
-    "| van |",
+    "- car(beetle)",
+    "- car(van)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1782,7 +1919,13 @@ conformance("MD: no contradiction where another thing has a case", [
     "- certain blue(?c)",
   ]),
   stderr("empty"),
-  stdout(["## Answers", "", "### certain blue(?c)", "", "| c |", "| --- |", "| beetle |"]),
+  stdout([
+    "## Answers",
+    "",
+    "### certain blue(?c)",
+    "",
+    "- certain blue(beetle)",
+  ]),
 ])
 
 conformance("MD: reject absence of what a case decides", [
@@ -1790,10 +1933,7 @@ conformance("MD: reject absence of what a case decides", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1813,10 +1953,7 @@ conformance("MD: reject a plain question about what a case decides", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1833,10 +1970,7 @@ conformance("MD: reject a plain question about what follows from a case", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1857,10 +1991,7 @@ conformance("MD: reject a plain expectation about what a case decides", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1879,10 +2010,7 @@ conformance("MD: reject or in a condition", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1901,10 +2029,7 @@ conformance("MD: reject or in a question", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1921,10 +2046,7 @@ conformance("MD: reject never in a question by itself", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1941,10 +2063,7 @@ conformance("MD: reject open in a condition", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1964,10 +2083,7 @@ conformance("MD: reject a denied variable without a positive atom", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -1989,10 +2105,7 @@ conformance("MD: reject a new thing in an alternative", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -2012,10 +2125,7 @@ conformance("MD: reject a certain condition for what a case decides", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -2034,10 +2144,7 @@ conformance("MD: reject a plain rule without conditions", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -2055,10 +2162,7 @@ conformance("MD: reject an alternative without a relation", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -2076,10 +2180,7 @@ conformance("MD: something certainly false is open", [
   args("p0.md"),
   file("p0.md", [
     "## Facts",
-    "### car",
-    "| C |",
-    "| --- |",
-    "| beetle |",
+    "- car(beetle)",
     "## Rules",
     "### green(?c) or blue(?c)",
     "- car(?c)",
@@ -2091,10 +2192,19 @@ conformance("MD: something certainly false is open", [
   ]),
   stderr("empty"),
   stdout([
-    "## Answers", "", "### open green(?car)", "",
-    "| car | open case |", "| --- | --- |", "| beetle | blue(beetle), never green(beetle) |", "",
-    "### certain never green(?car)", "", "| car |", "| --- |", "| beetle |", "",
-    "### open blue(?car)", "", "No answers.",
+    "## Answers",
+    "",
+    "### open green(?car)",
+    "",
+    "- open green(beetle): blue(beetle), never green(beetle)",
+    "",
+    "### certain never green(?car)",
+    "",
+    "- certain never green(beetle)",
+    "",
+    "### open blue(?car)",
+    "",
+    "No answers.",
   ]),
 ])
 
@@ -2102,8 +2212,14 @@ conformance("MD: a sum of unknown amounts stays within a limit", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### within(student)",
     "- income(Ann) + income(Bob) <= 48000",
     "## Questions",
@@ -2116,9 +2232,7 @@ conformance("MD: a sum of unknown amounts stays within a limit", [
     "",
     "### certain within(?s)",
     "",
-    "| s |",
-    "| --- |",
-    "| student |",
+    "- certain within(student)",
     "",
     "### open within(?s)",
     "",
@@ -2130,8 +2244,14 @@ conformance("MD: a limit just below the sum is not certain", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### within(student)",
     "- income(Ann) + income(Bob) <= 47999.99",
     "## Questions",
@@ -2151,8 +2271,14 @@ conformance("MD: a strict limit at the sum is not certain", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### within(student)",
     "- income(Ann) + income(Bob) < 48000",
     "## Questions",
@@ -2172,8 +2298,14 @@ conformance("MD: the only amount that is left is shown", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### rich(?p)",
     "- parent(?p)",
     "- 2 * income(?p) < 48000",
@@ -2186,9 +2318,7 @@ conformance("MD: the only amount that is left is shown", [
     "",
     "### open rich(Ann)",
     "",
-    "| open case |",
-    "| --- |",
-    "| income(Ann) = 24000, never rich(Ann) |",
+    "- open rich(Ann): income(Ann) = 24000, never rich(Ann)",
   ]),
 ])
 
@@ -2196,8 +2326,14 @@ conformance("MD: a value without an exact decimal is a fraction", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### 3 * income(?p) = 1",
     "- parent(?p)",
     "### rich(Ann)",
@@ -2211,9 +2347,7 @@ conformance("MD: a value without an exact decimal is a fraction", [
     "",
     "### open rich(Ann)",
     "",
-    "| open case |",
-    "| --- |",
-    "| income(Ann) = 1 / 3, never rich(Ann) |",
+    "- open rich(Ann): income(Ann) = 1 / 3, never rich(Ann)",
   ]),
 ])
 
@@ -2221,8 +2355,14 @@ conformance("MD: an amount follows from an alternative", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### single(home) or income(Bob) >= 1000",
     "### never single(home)",
     "### enough(home)",
@@ -2236,9 +2376,7 @@ conformance("MD: an amount follows from an alternative", [
     "",
     "### certain enough(?h)",
     "",
-    "| h |",
-    "| --- |",
-    "| home |",
+    "- certain enough(home)",
   ]),
 ])
 
@@ -2246,8 +2384,14 @@ conformance("MD: amounts that cannot exist together contradict", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### income(Ann) > income(Bob)",
     "### income(Bob) >= income(Ann)",
     "### ok(it)",
@@ -2268,8 +2412,14 @@ conformance("MD: a known number multiplies an unknown amount", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### rate(?p, 0.5)",
     "- parent(?p)",
     "### half(?p)",
@@ -2284,10 +2434,8 @@ conformance("MD: a known number multiplies an unknown amount", [
     "",
     "### certain half(?p)",
     "",
-    "| p |",
-    "| --- |",
-    "| Ann |",
-    "| Bob |",
+    "- certain half(Ann)",
+    "- certain half(Bob)",
   ]),
 ])
 
@@ -2295,8 +2443,14 @@ conformance("MD: a product of unknown amounts is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- income(Ann) * income(Bob) >= 0",
     "## Questions",
@@ -2311,8 +2465,14 @@ conformance("MD: a division of an unknown amount is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- income(Ann) / 2 >= 0",
     "## Questions",
@@ -2327,8 +2487,14 @@ conformance("MD: a denied comparison of unknown amounts is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- never income(Ann) > 3",
     "## Questions",
@@ -2343,8 +2509,14 @@ conformance("MD: a float with an unknown amount is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- income(Ann) >= 1e0",
     "## Questions",
@@ -2359,8 +2531,14 @@ conformance("MD: an amount no rule head compares is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- incme(Ann) >= 0",
     "## Questions",
@@ -2375,8 +2553,14 @@ conformance("MD: an unequal amount as a condition is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### ok(it)",
     "- income(Ann) != 3",
     "## Questions",
@@ -2391,8 +2575,14 @@ conformance("MD: an amount named as a relation is refused", [
   spec("MD-SPEC.4.2"),
   args("p0.md"),
   file("p0.md", [
-    "## Facts", "### parent", "| P |", "| --- |", "| Ann |", "| Bob |",
-    "## Rules", "### income(?p) >= 0", "- parent(?p)", "### income(?p) <= 24000", "- parent(?p)",
+    "## Facts",
+    "- parent(Ann)",
+    "- parent(Bob)",
+    "## Rules",
+    "### income(?p) >= 0",
+    "- parent(?p)",
+    "### income(?p) <= 24000",
+    "- parent(?p)",
     "### parent(?p) >= 1",
     "- parent(?p)",
     "## Questions",

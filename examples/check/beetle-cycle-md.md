@@ -6,9 +6,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### certain visible(?car)
 
-| car |
-| --- |
-| beetle |
+- certain visible(beetle)
 
 ### certain heavy(?car)
 
@@ -16,9 +14,7 @@ No answers.
 
 ### open bright(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), visible(beetle), never bright(beetle), never green(beetle) |
+- open bright(beetle): blue(beetle), visible(beetle), never bright(beetle), never green(beetle)
 
 ## What was checked
 

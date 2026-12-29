@@ -19,7 +19,7 @@ followed in the same direction here, across both of its branches.
 
 ## What we tell eyemind
 
-Each line of the table records one generation. Both rules have the same
+Each fact records one generation. Both rules have the same
 head. One starts a path and the other adds a child at its far end.
 
 ```markdown
@@ -32,15 +32,13 @@ Who descends from **Alice**? Follow each branch as far as the records go.
 
 ## Facts
 
-### parent
+Alice is a parent of Ben, and so on.
 
-| Parent | Child |
-| --- | --- |
-| Alice | Ben |
-| Alice | Cleo |
-| Ben | Dana |
-| Dana | Eli |
-| Cleo | Finn |
+- parent(Alice, Ben)
+- parent(Alice, Cleo)
+- parent(Ben, Dana)
+- parent(Dana, Eli)
+- parent(Cleo, Finn)
 
 ## Rules
 
@@ -70,13 +68,13 @@ A parent is an ancestor. The second rule extends that relationship one generatio
 ## What eyemind concludes
 
 ```text
-| descendant |
-| --- |
-| Ben |
-| Cleo |
-| Dana |
-| Eli |
-| Finn |
+### ancestor(Alice, ?descendant)
+
+- ancestor(Alice, Ben)
+- ancestor(Alice, Cleo)
+- ancestor(Alice, Dana)
+- ancestor(Alice, Eli)
+- ancestor(Alice, Finn)
 ```
 
 ## What the proof establishes
@@ -92,4 +90,4 @@ node bin/eyemind.js --explain examples/family-md.md
 node bin/eyemind.js --prove-and-check --to md examples/family-md.md
 ```
 
-Change the second question to `ancestor(Cleo, Finn)`. The first table stays the same and the second answer becomes Yes.
+Change the second question to `ancestor(Cleo, Finn)`. The first answer stays the same and the second answer becomes Yes.

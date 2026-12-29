@@ -147,7 +147,9 @@ for (const entry of MANIFEST) {
     const output = read(artifactPath('output', entry));
     if (proofFormat(entry) === 'md') {
       assert.equal(outputText(loadExampleInputs(entry), { answers: claims.map((term) => write(term)) }), output);
-      assert.ok(read(artifactPath('check', entry)).includes(`\n\n${output}\n`));
+      // The report has the addresses of the links at its own end.
+      const report = read(artifactPath('check', entry)), addresses = output.match(/\n(?:\[.*\]: \S+\n)+$/)?.[0] ?? '';
+      assert.ok(report.includes(`\n\n${output.slice(0, output.length - addresses.length)}\n`) && report.endsWith(addresses));
       return;
     }
     // The report writes IRIs with its prefixes; its terms have them in full.

@@ -291,19 +291,19 @@ or depend on side effects.
 on Markdown’s aim of keeping the source readable as plain text.
 [John Gruber credits Aaron Swartz](https://daringfireball.net/projects/markdown/)
 with helping shape Markdown’s syntax through his ideas, feedback and testing.
-A link in a table names the thing at its address, as RDF does, so pages by
+A link in a fact names the thing or the property at its address, as RDF does, so pages by
 different authors can speak about the same thing. A link to `#name` is a
 blank node of one page. Rules can calculate, and existential rules say that
 something exists without knowing what it is. A page can also name the
 properties and classes of published RDF data, and reason over those facts
-beside its own tables, for a whole graph or for each message of a stream.
+beside its own, for a whole graph or for each message of a stream.
 With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and
 reports too. It can quote messages instead of believing them, and say which
 signer may state what.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),
-a table lists passengers, their ages and whether they hold a valid ticket.
+the facts list passengers, their ages and whether they hold a valid ticket.
 The heading `discount(?person)` appears twice. One list of conditions
 covers passengers under 18, the other those aged 65 or over. Both lists
 require a valid ticket.

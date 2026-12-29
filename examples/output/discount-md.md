@@ -2,7 +2,5 @@
 
 ### discount(?person)
 
-| person |
-| --- |
-| Alice |
-| Carol |
+- discount(Alice)
+- discount(Carol)

@@ -497,17 +497,17 @@ export const tests = [
     assert.equal(await p.output(), '');
   }],
 
-  ['Logic Markdown renders editable examples and answer tables at both widths', async (page, base) => {
+  ['Logic Markdown renders editable examples and answers at both widths', async (page, base) => {
     const p = driver(page);
     for (const [name, width] of [['family-md', 1280], ['routes-md', 1280], ['bird-count-md', 390]]) {
       await p.open(`${base}#example=${name}`, width, width === 390);
-      assert.ok(await page.evaluate("document.querySelector('#input-preview table').offsetWidth > 0"));
+      assert.ok(await page.evaluate("document.querySelector('#input-preview ul').offsetWidth > 0 && !document.querySelector('#input-preview table')"));
       assert.ok(await page.evaluate("document.querySelector('#input-preview strong') !== null"));
       assert.equal(await page.evaluate("document.querySelectorAll('#input-preview .task').length"), 3);
       await p.run();
       const saved = readFileSync(new URL(`../examples/output/${name}.md`, import.meta.url), 'utf8');
       assert.equal(await p.output(), saved);
-      assert.ok(await page.evaluate("document.querySelector('#output-preview table').offsetWidth > 0"));
+      assert.ok(await page.evaluate("document.querySelector('#output-preview li').offsetWidth > 0"));
       assert.equal(await page.evaluate("document.querySelector('#output-preview p').textContent"), name === 'bird-count-md' ? 'No answers.' : 'No.');
       assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
       await page.evaluate("document.getElementById('output-toggle').click()");
@@ -515,8 +515,8 @@ export const tests = [
       await page.evaluate("document.getElementById('output-toggle').click()");
       assert.equal(await p.output(), saved);
     }
-    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('#output-preview tbody tr:first-child td')].map(td => td.textContent)"),
-      ['Courtyard', 'Robin', '1', '4']);
+    assert.equal(await page.evaluate("document.querySelector('#output-preview li').textContent"),
+      'increase(Courtyard, Robin, 1, 4)');
     await page.evaluate(`(() => {
       HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
       document.getElementById('save-output').click();
@@ -532,7 +532,7 @@ export const tests = [
     await p.open(`${base}#example=discount-md`);
     const program = [
       '# **Notes**', '<img src=x onerror=alert(1)>', '[unsafe](javascript:alert(1))', '<!-- hidden -->',
-      '~~~', '## Rules', '~~~', '## Facts', '### entry', '| Text |', '| --- |', '| "<tag>|a_b" |',
+      '~~~', '## Rules', '~~~', '## Facts', '- entry("<tag>|a_b")',
       '## Questions', '- entry(?text)',
     ].join('\n');
     const toggle = () => page.evaluate("document.getElementById('input-toggle').click()");
@@ -543,8 +543,8 @@ export const tests = [
     assert.ok(await page.evaluate("document.querySelector('#input-preview pre').textContent.includes('## Rules')"));
     assert.ok(await page.evaluate("!document.getElementById('input-preview').textContent.includes('hidden')"));
     await p.run();
-    for (const id of ['input-preview', 'output-preview']) {
-      assert.equal(await page.evaluate(`document.querySelector('#${id} td').textContent`), '"<tag>|a_b"');
+    for (const [id, cell, text] of [['input-preview', 'li', 'entry("<tag>|a_b")'], ['output-preview', 'li', 'entry("<tag>|a_b")']]) {
+      assert.equal(await page.evaluate(`document.querySelector('#${id} ${cell}').textContent`), text);
       assert.equal(await page.evaluate(`document.querySelectorAll('#${id} img, #${id} a, #${id} tag').length`), 0);
     }
     await toggle();
@@ -556,16 +556,18 @@ export const tests = [
     assert.ok(await page.evaluate("document.getElementById('input-preview').hidden && document.getElementById('output-preview').hidden"));
   }],
 
-  ['Logic Markdown links in tables, rules, answers and evidence open the pages they name', async (page, base) => {
+  ['Logic Markdown links in facts, rules, answers and evidence open the pages they name', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=open-web-md`, 390, true);
     const links = (selector) => page.evaluate(`[...document.querySelectorAll('${selector} a')].map((a) => [a.textContent, a.href])`);
-    assert.deepEqual((await links('#input-preview tbody'))[0], ['Aaron Swartz', 'http://www.aaronsw.com/']);
+    assert.deepEqual((await links('#input-preview ul'))[0], ['Aaron Swartz', 'http://www.aaronsw.com/']);
     assert.ok((await links('#input-preview .task')).some(([label]) => label === 'HTML'));
+    // The addresses of the references stay out of sight, as in other viewers.
+    assert.doesNotMatch(await page.evaluate("document.getElementById('input-preview').textContent"), /[\[\]]|https?:/);
     await p.select('mode', '--explain');
     await p.run();
     assert.deepEqual(await links('#output-preview h3'), [['Aaron Swartz', 'http://www.aaronsw.com/']]);
-    assert.equal((await links('#output-preview tbody')).length, 8);
+    assert.equal((await links('#output-preview ul:first-of-type')).filter(([label]) => label !== 'Aaron Swartz').length, 8);
     assert.ok((await links('#output-preview li')).some(([label]) => label === 'RSS 1.0'));
     assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
   }],
@@ -573,10 +575,10 @@ export const tests = [
   ['Logic Markdown shows local and introduced things without leaving the page', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=lost-umbrellas-md`);
-    assert.equal(await page.evaluate("document.querySelector('#input-preview tbody td span').title"), '#umbrella-1');
+    assert.equal(await page.evaluate("document.querySelector('#input-preview li span').title"), '#umbrella-1');
     assert.equal(await page.evaluate("document.querySelectorAll('#input-preview a').length"), 0);
     await p.run();
-    assert.equal(await page.evaluate("document.querySelector('#output-preview td').textContent"), 'umbrella with a wooden handle');
+    assert.equal(await page.evaluate("document.querySelector('#output-preview li span').textContent"), 'umbrella with a wooden handle');
     await p.open(`${base}#example=existential-rules-md`, 390, true);
     await p.run();
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('#output-preview em')].map((node) => node.textContent)"),
@@ -590,7 +592,7 @@ export const tests = [
     assert.equal(await p.output(), readFileSync(new URL('../examples/output/discount-md.md', import.meta.url), 'utf8'));
     await p.select('mode', '--explain');
     await p.run();
-    assert.ok(await page.evaluate("document.querySelector('#output-preview li').textContent.includes('16 < 18')"));
+    assert.ok(await page.evaluate("[...document.querySelectorAll('#output-preview li')].some((item) => item.textContent.includes('16 < 18'))"));
     assert.ok((await p.output()).includes('discount(Alice) follows from passenger(Alice, 16, true)'));
     await p.select('mode', '--prove-and-check');
     await p.run();

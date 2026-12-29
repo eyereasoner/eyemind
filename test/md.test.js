@@ -1,6 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fullLinks } from '../src/md-lines.js';
 import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
@@ -19,7 +20,8 @@ export const tests = {
       const { inputs, options } = caseInputs(item), loaded = loadInputs(inputs, null, options);
       const result = run(loaded.program, { proof: true });
       assert.equal(writeMd(result, loaded), item.stdout, item.name);
-      assert.ok(explainMd(loaded, result.proof).startsWith(item.stdout), item.name);
+      // Both end with the addresses of their own links.
+      assert.ok(fullLinks(explainMd(loaded, result.proof)).startsWith(fullLinks(item.stdout)), item.name);
       assert.deepEqual(run(loadText(loaded.text)).answers, result.answers, item.name);
     }
   },
@@ -31,17 +33,17 @@ export const tests = {
       return explainMd(loaded, run(loaded.program, { proof: true }).proof);
     };
     const original = explain(source);
-    assert.ok(original.includes('| Express | I reach the stop after the bus leaves | 1736 | 1735 |'));
-    assert.ok(original.includes('| Riverside | I reach school after it closes | 1803 | 1800 |'));
-    const delayed = source.replace('| Express | 1735 |', '| Express | 1736 |');
+    assert.ok(original.includes('- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)'));
+    assert.ok(original.includes('- whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)'));
+    const delayed = source.replace('bus(Express, 1735,', 'bus(Express, 1736,');
     assert.throws(() => explain(delayed), /unmet expectation .*take\(1712/);
     const revised = explain(delayed.split('## Expectations')[0]);
-    assert.ok(revised.includes('| 1720 | Express | 1736 | 1736 | 1750 |'));
+    assert.ok(revised.includes('- take(1720, Express, 1736, 1736, 1750)'));
     assert.ok(!revised.includes('whyNot(1720, Express,'));
   },
 
   'refusals about cases say what to write instead'() {
-    const car = '## Facts\n### car\n| C |\n| --- |\n| beetle |\n## Rules\n### green(?c) or blue(?c)\n- car(?c)\n';
+    const car = '## Facts\n- car(beetle)\n## Rules\n### green(?c) or blue(?c)\n- car(?c)\n';
     for (const [text, message] of [
       ['### r(?c)\n- car(?c)\n- not green(?c)\n## Questions\n- r(?c)', 'a case decides green'],
       ['## Questions\n- green(?c)', 'ask certain green(?c) or open green(?c)'],
@@ -90,36 +92,42 @@ export const tests = {
     assert.equal(checkProof(loaded.program, forged).valid, false);
     assert.throws(() => explainMd(loaded, forged), /invalid Logic Markdown proof/);
     const explanation = explainMd(loaded, proof);
-    assert.match(explanation, /discount\(Alice\) follows from passenger\(Alice, 16, true\).*fare.md, line 21/);
+    assert.match(explanation, /discount\(Alice\) follows from passenger\(Alice, 16, true\).*fare.md, line 19/);
     assert.match(explanation, /discount\(Carol\) follows from passenger\(Carol, 72, true\)/);
   },
 
   'Logic Markdown keeps names out of arithmetic and compares large integers exactly'() {
-    assert.throws(() => run(compile(discount.replace('16 ', 'pi ')).program), /^EyemindError: fare\.md: line 21: Logic Markdown: arithmetic: \?age must be a number or a date$/);
-    const source = discount.replace('72 ', '9007199254740993 ').replace('>= 65', '> 9007199254740992');
+    assert.throws(() => run(compile(discount.replace('16, ', 'pi, ')).program), /^EyemindError: fare\.md: line 19: Logic Markdown: arithmetic: \?age must be a number or a date$/);
+    const source = discount.replace('72, ', '9007199254740993, ').replace('>= 65', '> 9007199254740992');
     const loaded = compile(source);
-    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n| person |\n| --- |\n| Alice |\n| Carol |\n');
+    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n- discount(Alice)\n- discount(Carol)\n');
     assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires numbers/);
   },
 
   'Logic Markdown says how to repair lines that only look like logic'() {
     for (const [source, message] of [
-      [discount.replace('- ?age < 18', '1. ?age < 18'), /line 24: Logic Markdown: start a list item with - and not with a number/],
+      [discount.replace('- ?age < 18', '1. ?age < 18'), /line 22: Logic Markdown: start a list item with - and not with a number/],
       [discount.replace('- ?age < 18', '-?age < 18'), /put a space after the - of a list item/],
       [discount.replace('- ?age < 18', '    - ?age < 18'), /an indented line is not read; remove the indentation/],
       [discount.replace('- ?age < 18', '- ?age <\n18'), /Logic Markdown/],
       [discount.replace('- ?age < 18', '- ?age < 18\nor so'), /write a list item on one line/],
       [discount.replace('## Expectations', '## Expectation'), /write the heading as ## Expectations/],
-      [discount.replace('16 ', '016 '), /quote the code "016", or write the number without leading zeros/],
-      [discount.replace('16 ', '2026-13-01 '), /there is no date 2026-13-01/],
+      [discount.replace('16, ', '016, '), /quote the code "016", or write the number without leading zeros/],
+      [discount.replace('16, ', '2026-13-01, '), /there is no date 2026-13-01/],
+      [discount.replace('- passenger(Alice, 16, true)', '| Alice | 16 | true |'), /line 12: Logic Markdown: write each fact as a list item, such as - passenger\(Alice, 16\), and not in a table/],
+      [discount.replace('- passenger(Alice, 16, true)', '- [Human](Alice)'), /line 12: Logic Markdown: \[Human\] has one place here, .*write a class as in \[type\]\(Ann, \[Human\]\)/],
+      [discount.replace('Alice, 16', '?who, 16'), /line 12: Logic Markdown: a fact or expectation must be ground/],
+      [discount.replace('true)', 'true) or late(Alice)'), /line 12: Logic Markdown: a fact is one relation/],
+      [discount.replace('true)', 'true) = late(Alice)'), /line 12: Logic Markdown: a fact is one relation/],
+      [discount.replace('passenger(Alice', 'not passenger(Alice'), /line 12: Logic Markdown: a fact is one relation/],
     ]) assert.throws(() => compile(source), message);
   },
 
   'Logic Markdown explains a comparison of dates and rejects a proof with another date'() {
-    const loaded = compile(['## Facts', '### due', '| Bill | Day |', '| --- | --- |', '| Water | 2026-12-01 |', '| Gas | 2027-01-15 |',
+    const loaded = compile(['## Facts', '- due(Water, 2026-12-01)', '- due(Gas, 2027-01-15)',
       '## Rules', '### late(?bill)', '- due(?bill, ?day)', '- ?day < 2026-12-24', '## Questions', '- late(?bill)'].join('\n'));
     const { proof } = run(loaded.program, { proof: true });
-    assert.match(explainMd(loaded, proof), /late\(Water\) follows from due\(Water, 2026-12-01\) and 2026-12-01 \\< 2026-12-24 \(fare\.md, line 8\)/);
+    assert.match(explainMd(loaded, proof), /late\(Water\) follows from due\(Water, 2026-12-01\) and 2026-12-01 \\< 2026-12-24 \(fare\.md, line 5\)/);
     const forged = proof.replaceAll("struct('$date', 2026, 12, 1)", "struct('$date', 2026, 11, 1)");
     assert.notEqual(forged, proof);
     assert.equal(checkProof(loaded.program, forged).valid, false);
@@ -128,8 +136,9 @@ export const tests = {
   'Logic Markdown says how to repair values and arithmetic it does not read'() {
     const rule = (condition) => discount.replace('- ?age < 18', '- ' + condition);
     for (const [source, message] of [
-      [discount.replace('16 ', '1,5 '), /expected text, a quoted string, a link, a number or \?variable, found 1,5/],
-      [discount.replace('Alice |', 'https://example.org/ |'), /write a web address as <https:\/\/example\.org\/>/],
+      [discount.replace('16, ', '1,5, '), /inconsistent arity for passenger/],
+      [discount.replace('16, ', '1;5*, '), /expected text, a quoted string, a link, a number or \?variable, found 1;5\*/],
+      [discount.replace('(Alice, 16', '(https://example.org/, 16'), /write a web address as <https:\/\/example\.org\/>/],
       [rule('?age % 2 = 1'), /found \?age % 2/],
       [rule('(?age + 1 < 9'), /expected a relation or comparison/],
       [rule('root(?age) < 5 + 1'), /expected text/],
@@ -142,8 +151,8 @@ export const tests = {
       [rule('?age + young < 18'), /arithmetic requires numbers, found young/],
       [rule('?age < ?limit'), /\?limit needs a positive body relation or an earlier calculation/],
     ]) assert.throws(() => compile(source), message);
-    const recursive = '## Facts\n### n\n| N |\n| --- |\n| 1 |\n## Rules\n### n(?y)\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
-    assert.throws(() => compile(recursive), /line 9: .*cannot depend on its own result through n/);
+    const recursive = '## Facts\n- n(1)\n## Rules\n### n(?y)\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
+    assert.throws(() => compile(recursive), /line 6: .*cannot depend on its own result through n/);
     // A recursive rule can still compare expressions, which adds no value.
     assert.ok(run(compile(recursive.replace('?y = ?x + 1', '?x + 1 > 1').replace('n(?y)', 'n(?x)')).program));
   },
@@ -155,22 +164,35 @@ export const tests = {
     assert.equal(checkProof(loaded.program, proof.replaceAll('492', '491')).valid, false);
   },
 
+  'a reference in brackets means the same page as its link, and a wrong one names its line'() {
+    const page = (cell, end = '') => `## Facts\n- age(${cell}, 16)\n\n## Rules\n### young(?x)\n- age(?x, ?y)\n- ?y < 18\n## Questions\n- young(${cell})\n${end}`;
+    const link = compile(page('[Ada](https://example.org/ada)')), reference = compile(page('[Ada]', '\n[ada]: https://example.org/ada\n'));
+    assert.equal(reference.text, link.text);
+    assert.ok(checkProof(link.program, run(reference.program, { proof: true }).proof).valid);
+    assert.throws(() => compile(page('[Ada]')), /^EyemindError: fare\.md: line 2: Logic Markdown: give \[Ada\] an address on a line of its own after an empty line, as in \[Ada\]: https:\/\/example\.org\/name$/);
+    assert.throws(() => compile(page('[Ada]', '[Ada]: https://example.org/ada\n')), /line 2: Logic Markdown: give \[Ada\]/);
+    assert.throws(() => compile(page('[Ada]', '\n[Ada]: https://example.org/ada\n[ADA]: https://example.org/lovelace\n')), /line 12: Logic Markdown: \[ADA\] already has another address, on line 11/);
+    // Text in quotes and the box of an expectation are no references.
+    const boxed = compile(page('"[Ada]"', '## Expectations\n- [x] young("[Ada]")\n\n[x]: https://example.org/x\n'));
+    assert.equal(run(boxed.program).answers.length, 1);
+  },
+
   'Logic Markdown joins links of two authors by address and keeps their labels apart from data'() {
     const page = (rows) => ['## Facts', ...rows].join('\n');
-    const first = page(['### likes', '| Who | What |', '| --- | --- |', '| [Ada_L](https://example.org/a_(b) | Tea |']);
+    const first = page(['- likes([Ada_L](https://example.org/a_(b), Tea)']);
     assert.throws(() => compile(first + '\n## Questions\n- likes(?a, ?b)'), /expected text/);
     const inputs = [
-      [page(['### likes', '| Who | What |', '| --- | --- |', '| [Ada_L](https://example.org/a_b?x=1,2) | Tea |']), 'one.md'],
-      [page(['### lives', '| Who | Where |', '| --- | --- |', '| [Countess](https://example.org/a_b?x=1,2) | "[x](https://example.org/)" |']) +
+      [page(['- likes([Ada_L](https://example.org/a_b?x=1,2), Tea)']), 'one.md'],
+      [page(['- lives([Countess](https://example.org/a_b?x=1,2), "[x](https://example.org/)")']) +
         '\n## Rules\n### both(?who, ?what, ?where)\n- likes(?who, ?what)\n- lives(?who, ?where)\n## Questions\n- both(?who, ?what, ?where)', 'two.md'],
     ];
     const loaded = compileMd(inputs);
     const answer = writeMd(run(loaded.program), loaded);
-    assert.ok(answer.includes('| [Ada\\_L](https://example.org/a_b?x=1,2) | Tea | "\\[x\\](https://example.org/)" |'), answer);
+    assert.ok(answer.includes('- both([Ada\\_L], Tea, "\\[x\\](https://example.org/)")') && answer.endsWith('\n\n[Ada\\_L]: https://example.org/a_b?x=1,2\n'), answer);
   },
 
   'Logic Markdown writes a calculation back with the parentheses it needs and says where one is undefined'() {
-    const page = (condition, value = 4) => ['## Facts', '### n', '| N |', '| --- |', '| ' + value + ' |', '## Rules', '### r(?y)', '- n(?x)',
+    const page = (condition, value = 4) => ['## Facts', '- n(' + value + ')', '## Rules', '### r(?y)', '- n(?x)',
       '- ?y = ' + condition, '## Questions', '- r(?y)'].join('\n');
     for (const [source, shown] of [
       ['(?x + 1) * 2 ^ 3 ^ 1', '40 = (4 + 1) \\* 2 ^ 3 ^ 1'],
@@ -184,7 +206,7 @@ export const tests = {
       const text = explainMd(loaded, run(loaded.program, { proof: true }).proof);
       assert.ok(text.includes(' and ' + shown + ' ('), text);
     }
-    assert.throws(() => run(compile(page('ln(?x)', 0)).program), /^EyemindError: fare\.md: line 7: Logic Markdown: arithmetic: log math domain error$/);
+    assert.throws(() => run(compile(page('ln(?x)', 0)).program), /^EyemindError: fare\.md: line 4: Logic Markdown: arithmetic: log math domain error$/);
     assert.throws(() => compile(page('('.repeat(20000) + '?x' + ')'.repeat(20000))), /at most 100/);
   },
 
@@ -199,7 +221,7 @@ export const tests = {
     };
     const shortest = (text) => text.includes('.') ? text.replace(/0+$/, '').replace(/\.$/, '') : text;
     const rows = Array.from({ length: 60 }, () => [value(), value()]);
-    const page = ['## Facts', '### n', '| K | A | B |', '| --- | --- | --- |', ...rows.map(([a, b], k) => '| ' + [k, spell(a), spell(b)].join(' | ') + ' |'),
+    const page = ['## Facts', ...rows.map(([a, b], k) => '- n(' + [k, spell(a), spell(b)].join(', ') + ')'),
       '## Rules', '### r(?k, ?s, ?d, ?p, ?f)', '- n(?k, ?a, ?b)', '- ?s = ?a + ?b', '- ?d = ?a - ?b', '- ?p = ?a * ?b', '- ?f = floor(?a)',
       '### less(?k)', '- n(?k, ?a, ?b)', '- ?a < ?b', '## Questions', '- r(?k, ?s, ?d, ?p, ?f)', '- less(?k)'].join('\n');
     const loaded = compile(page), result = run(loaded.program, { proof: true }), text = writeMd(result, loaded);
@@ -209,18 +231,18 @@ export const tests = {
       const x = a * 10n ** BigInt(4 - s), y = b * 10n ** BigInt(4 - t);
       const show = (c, scale) => zero(shortest(spell([c, scale])));
       const unit = 10n ** BigInt(s), floor = a / unit - (a < 0n && a % unit ? 1n : 0n);
-      expected.push('| ' + [k, show(x + y, 4), show(x - y, 4), show(a * b, s + t), floor].join(' | ') + ' |');
-      if (x < y) less.push('| ' + k + ' |');
+      expected.push('- r(' + [k, show(x + y, 4), show(x - y, 4), show(a * b, s + t), floor].join(', ') + ')');
+      if (x < y) less.push('- less(' + k + ')');
     }
-    assert.deepEqual(text.split('\n').filter((line) => /^\| \d/.test(line)), [...expected, ...less]);
+    assert.deepEqual(text.split('\n').filter((line) => line.startsWith('- ')), [...expected, ...less]);
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
-    const [, sum] = /^\| 0 \| (\S+) /.exec(expected[0]);
+    const [, sum] = /^- r\(0, (\S+), /.exec(expected[0]);
     const other = compile(page.replace(spell(rows[0][0]), '123456.5'));
     assert.equal(checkProof(other.program, result.proof).valid, false, sum);
   },
 
   'Logic Markdown rejects a proof with another decimal total'() {
-    const loaded = compile(['## Facts', '### n', '| A |', '| --- |', '| 0.1 |', '## Rules', '### r(?y)', '- n(?x)', '- ?y = ?x + 0.2', '## Questions', '- r(?y)'].join('\n'));
+    const loaded = compile(['## Facts', '- n(0.1)', '## Rules', '### r(?y)', '- n(?x)', '- ?y = ?x + 0.2', '## Questions', '- r(?y)'].join('\n'));
     const proof = run(loaded.program, { proof: true }).proof;
     assert.equal(checkProof(loaded.program, proof).valid, true);
     assert.ok(proof.includes('decimal(3, 1)'));
@@ -231,7 +253,7 @@ export const tests = {
     const loaded = compile(readFileSync(new URL('../examples/existential-rules-md.md', import.meta.url), 'utf8'));
     const { proof } = run(loaded.program, { proof: true });
     const text = explainMd(loaded, proof);
-    assert.ok(text.includes('| Dora | *meeting 1* |'));
+    assert.ok(text.includes('- attends(Dora, *meeting 1*)'));
     assert.ok(text.includes('attends(Dora, *meeting 1*) follows from meeting(Ann, Dora, *meeting 1*)'));
     // Give Bob the parent that was introduced for Ann.
     const forged = proof.replace(/(skolem\(\d+, 'V1', \[)'Bob'/g, "$1'Ann'");
@@ -240,10 +262,10 @@ export const tests = {
   },
 
   'Logic Markdown says why it refuses an introduced thing'() {
-    const rule = (...conditions) => ['## Facts', '### person', '| N |', '| --- |', '| Ann |', '## Rules', '### has(?p, ?q)',
+    const rule = (...conditions) => ['## Facts', '- person(Ann)', '## Rules', '### has(?p, ?q)',
       ...conditions.map((text) => '- ' + text), '## Questions', '- has(?p, ?q)'].join('\n');
     assert.throws(() => compile(rule('person(?p)')), /\?q needs a positive body relation, a calculation or some \?q/);
-    assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?q')), /line 10: .*already introduced by some/);
+    assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?q')), /line 7: .*already introduced by some/);
     assert.throws(() => compile(rule('person(?p)', 'person(?q)', 'some ?q')), /no other condition can use \?q/);
     assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?r')), /some \?r needs \?r in the rule head/);
     assert.throws(() => compile(rule('person(?p)', 'has(?p, ?r)', 'some ?q')), /a new thing cannot depend on its own result through has/);
@@ -252,19 +274,19 @@ export const tests = {
   'Logic Markdown quotes data, preserves question order and never executes fenced text'() {
     const source = [
       '```js', 'throw Error("unreachable")', '## Questions', '- hidden(?x)', '```',
-      '## Facts', '### eq', '| left | right |', '| --- | --- |', '| "a|b" | "<tag>" |',
+      '## Facts', '- eq("a|b", "<tag>")',
       '## Questions', '- eq(?x, ?y)', '- eq("a|b", ?answer)', '- eq(?same, ?same)',
     ].join('\r\n');
     const loaded = compile(source);
     const answer = writeMd(run(loaded.program, { proof: true }), loaded);
-    assert.ok(answer.includes('| "a\\|b" | "\\<tag\\>" |'));
-    assert.ok(answer.includes('### eq("a\\|b", ?answer)\n\n| answer |'));
+    assert.ok(answer.includes('- eq("a\\|b", "\\<tag\\>")'));
+    assert.ok(answer.includes('### eq("a\\|b", ?answer)\n\n- eq("a\\|b", "\\<tag\\>")'));
     assert.ok(answer.endsWith('### eq(?same, ?same)\n\nNo answers.\n'));
   },
 
   'Logic Markdown distinguishes given edges from the steps of a recursive relation'() {
     const loaded = compile([
-      '## Facts', '### edge', '| a | b |', '| --- | --- |', '| A | B |', '| B | A |',
+      '## Facts', '- edge(A, B)', '- edge(B, A)',
       '## Rules', '### edge(?a, ?c)', '- edge(?a, ?b)', '- edge(?b, ?c)',
       '## Questions', '- edge(?x, ?y)', '- edge(A, ?p)', '## Expectations', '- [x] edge(A, A)',
     ].join('\n'));
@@ -272,7 +294,7 @@ export const tests = {
     const text = explainMd(loaded, result.proof);
     assert.ok(text.includes('edge(A, A) follows from edge(A, B) and edge(B, A)'));
     assert.ok(text.includes('edge(A, B) is a given fact.'));
-    assert.ok(text.includes('| A | A |\n| A | B |\n| B | A |\n| B | B |'));
+    assert.ok(text.includes('- edge(A, A)\n- edge(A, B)\n- edge(B, A)\n- edge(B, B)'));
   },
 
   'Logic Markdown runs from the command line and refuses unrelated input and output modes'() {
@@ -282,7 +304,7 @@ export const tests = {
     assert.equal(cli(['--to', 'md', file]).stdout, cli([file]).stdout);
     assert.match(cli(['--to', 'md', 'examples/socrates-dl.dl']).stderr, /Logic Markdown run/);
     assert.match(cli(['--goal', "'true'", file]).stderr, /would replace/);
-    assert.throws(() => loadInputs([[discount, file], ['', 'other.ttl']]), /^EyemindError: other\.ttl: .*## Data section/);
+    assert.throws(() => loadInputs([[discount, file], ['', 'other.ttl']]), /^EyemindError: other\.ttl: .*## Data/);
     assert.throws(() => loadInputs([[discount, file], ['', 'other.n3']]), /takes \.md files, and RDF data/);
     assert.throws(() => loadInputs([[discount, file]], null, { shacl: true }), /--shacl reasons over RDF data; give an RDF input/);
     assert.throws(() => loadInputs([[discount, file]], null, { shacl: true, shaclOut: [['', 'out.ttl']] }), /without other input formats, --shacl-in or --shacl-out/);
@@ -310,7 +332,7 @@ export const tests = {
 
   'a Logic Markdown page says how to read a replayed log it has no place for'() {
     const args = ['examples/badge-requests-md.md', 'examples/data/badge-requests-md.jelly'];
-    assert.match(cli(args).stderr, /badge-requests-md\.jelly: no relation under ## Data can read this replayed RDF Message Log; .*--stream-messages/);
+    assert.match(cli(args).stderr, /badge-requests-md\.jelly: no relation can read this replayed RDF Message Log; .*--stream-messages/);
     assert.match(cli(['--stream-messages', '--proof', ...args]).stderr, /replay the whole log/);
   },
 
@@ -318,13 +340,13 @@ export const tests = {
     const root = (path) => readFileSync(new URL('../examples/' + path, import.meta.url), 'utf8');
     const items = (...lines) => '## Data\n' + lines.map((line) => '- ' + line + '\n').join('') + '## Questions\n' + lines.map((line) => '- ' + line.split(' is ')[0] + '\n').join('');
     const cases = [
-      [{ owl2rl: true }, 'people-owl2rl.ttl', items('person(?x) is a <https://example.org/people#Person>', 'knows(?a, ?b) is <https://example.org/people#knows>'), /person[^]*#Alice>[^]*#Bob>[^]*knows[^]*#Alice> \| <[^>]*#Bob>/],
-      [{ skos: true }, 'thesaurus-skos.ttl', items('under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /#cycling> \| <[^>]*#travel>/],
-      [{ qudt: true }, 'quantities-qudt.ttl', items('value(?q, ?n) is <http://qudt.org/schema/qudt/numericValue>'), /blank node \d+\* \| 10\.0e0/],
-      [{ shacl: true }, 'people-shacl.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'about(?r, ?who) is <http://www.w3.org/ns/shacl#focusNode>'), /\| false \|[^]*#Bob>/],
-      [{ odrl: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey> \| <[^>]*#Undetermined>/],
-      [{ owl2rl: true, skos: true, shacl: true }, 'thesaurus-skos.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /\| true \|[^]*#cycling> \| <[^>]*#travel>/],
-      [{ odrl: true, skos: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey> \| <[^>]*#Undetermined>/],
+      [{ owl2rl: true }, 'people-owl2rl.ttl', items('person(?x) is a <https://example.org/people#Person>', 'knows(?a, ?b) is <https://example.org/people#knows>'), /person[^]*#Alice>[^]*#Bob>[^]*knows[^]*#Alice>, <[^>]*#Bob>/],
+      [{ skos: true }, 'thesaurus-skos.ttl', items('under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /#cycling>, <[^>]*#travel>/],
+      [{ qudt: true }, 'quantities-qudt.ttl', items('value(?q, ?n) is <http://qudt.org/schema/qudt/numericValue>'), /blank node \d+\*, 10\.0e0/],
+      [{ shacl: true }, 'people-shacl.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'about(?r, ?who) is <http://www.w3.org/ns/shacl#focusNode>'), /, false\)[^]*#Bob>/],
+      [{ odrl: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey>, <[^>]*#Undetermined>/],
+      [{ owl2rl: true, skos: true, shacl: true }, 'thesaurus-skos.ttl', items('conforms(?r, ?b) is <http://www.w3.org/ns/shacl#conforms>', 'under(?a, ?b) is <http://www.w3.org/2004/02/skos/core#broaderTransitive>'), /, true\)[^]*#cycling>, <[^>]*#travel>/],
+      [{ odrl: true, skos: true }, 'unclear-purpose-odrl.ttl', items('decision(?q, ?d) is <https://eyereasoner.github.io/eyemind/odrl#decision>'), /#survey>, <[^>]*#Undetermined>/],
     ];
     for (const [options, data, page, expected] of cases) {
       const load = (source) => loadInputs([[page, 'page.md'], [source, data]], null, options);

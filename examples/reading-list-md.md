@@ -14,19 +14,15 @@ waits until the library has repaired it.
 
 ## Data
 
-- title(?book, ?title) is [title](http://purl.org/dc/terms/title)
-- topic(?book, ?topic) is [subject](http://purl.org/dc/terms/subject)
-- under(?topic, ?theme) is [falls under](http://www.w3.org/2004/02/skos/core#broaderTransitive)
-- report(?problem, ?book) is [focus node](http://www.w3.org/ns/shacl#focusNode)
-- reason(?problem, ?text) is [message](http://www.w3.org/ns/shacl#resultMessage)
+- title(?book, ?title) is [title]
+- topic(?book, ?topic) is [subject]
+- under(?topic, ?theme) is [falls under]
+- report(?problem, ?book) is [focus node]
+- reason(?problem, ?text) is [message]
 
 ## Facts
 
-### theme
-
-| Topic                                         |
-| --------------------------------------------- |
-| [science](https://example.org/topics#science) |
+- theme([science])
 
 ## Rules
 
@@ -63,3 +59,10 @@ waits until the library has repaired it.
 - [x] onList(Moby Whale)
 - [ ] onList(Rivers of Ice)
 - [ ] onList(Bread for Beginners)
+
+[title]: http://purl.org/dc/terms/title
+[subject]: http://purl.org/dc/terms/subject
+[falls under]: http://www.w3.org/2004/02/skos/core#broaderTransitive
+[focus node]: http://www.w3.org/ns/shacl#focusNode
+[message]: http://www.w3.org/ns/shacl#resultMessage
+[science]: https://example.org/topics#science

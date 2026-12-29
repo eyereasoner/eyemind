@@ -1,6 +1,6 @@
 // A reading view of Logic Markdown. Input from URLs, shared documents and
 // answers stays text. Only this renderer creates elements and attributes.
-import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
+import { VALUES, fields, fullLinks, linkParts, markdownLines, references, withLinks } from './md-lines.js';
 
 function element(parent, tag, text = '') {
   const node = document.createElement(tag);
@@ -54,7 +54,7 @@ function answer(node, text) {
 
 // In prose
 // support code, emphasis and explicit web links without loading resources.
-function prose(node, text) {
+function proseText(node, text) {
   const spans = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\[\]]+)\]\(((?:https?:\/\/|#)[^\s)]+)\)/g;
   let index = 0;
   for (const match of text.matchAll(spans)) {
@@ -94,7 +94,11 @@ function listItem(list, text, show) {
 // keep their own escapes.
 export function renderMarkdown(panel, text, output) {
   const root = document.createDocumentFragment();
-  const show = output ? answer : literal;
+  // Markdown shows a reference as a link, and not the line with its address.
+  if (output) text = fullLinks(text);
+  const found = output ? new Map() : references(text), addresses = new Set([...found.values()].map(({ line }) => line));
+  const linked = (show) => (node, text) => show(node, withLinks(text, found));
+  const show = output ? answer : linked(literal), prose = linked(proseText);
   let block, section, table, alignment;
   for (const line of markdownLines(text)) {
     if (line.kind === 'code') {
@@ -103,7 +107,7 @@ export function renderMarkdown(panel, text, output) {
       block.append(line.text + '\n');
       continue;
     }
-    if (line.kind !== 'text') {
+    if (line.kind !== 'text' || addresses.has(line.line)) {
       block = table = null;
       continue;
     }
@@ -138,7 +142,7 @@ export function renderMarkdown(panel, text, output) {
       table = null;
       if (/^[-*+]\s+/.test(s)) {
         if (block?.localName !== 'ul') block = element(root, 'ul');
-        listItem(block, s.slice(1).trim(), output || ['Data', 'Questions', 'Rules', 'Expectations'].includes(section) ? show : prose);
+        listItem(block, s.slice(1).trim(), output || ['Data', 'Facts', 'Questions', 'Rules', 'Expectations'].includes(section) ? show : prose);
       } else {
         if (block?.localName !== 'p') block = element(root, 'p');
         else block.append(' ');

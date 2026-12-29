@@ -9,11 +9,7 @@ settle the colour and then to settle a property of that colour?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

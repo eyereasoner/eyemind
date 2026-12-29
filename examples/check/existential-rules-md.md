@@ -6,33 +6,25 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### hasParent(?child, ?parent)
 
-| child | parent |
-| --- | --- |
-| Ann | *parent 1* |
-| Bob | *parent 2* |
-| Dan | Eve |
-| Fay | Eve |
+- hasParent(Ann, *parent 1*)
+- hasParent(Bob, *parent 2*)
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### sibling(?one, ?other)
 
-| one | other |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- sibling(Dan, Fay)
+- sibling(Fay, Dan)
 
 ### invoice(?customer, ?invoice)
 
-| customer | invoice |
-| --- | --- |
-| Carl | *invoice 1* |
-| Dora | *invoice 2* |
+- invoice(Carl, *invoice 1*)
+- invoice(Dora, *invoice 2*)
 
 ### attends(?person, ?meeting)
 
-| person | meeting |
-| --- | --- |
-| Ann | *meeting 1* |
-| Dora | *meeting 1* |
+- attends(Ann, *meeting 1*)
+- attends(Dora, *meeting 1*)
 
 ## What was checked
 

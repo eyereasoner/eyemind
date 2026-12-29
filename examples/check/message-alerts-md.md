@@ -6,9 +6,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### alert(?number, ?sensor, ?degrees)
 
-| number | sensor | degrees |
-| --- | --- | --- |
-| 2 | [sensor A](https://example.org/alerts#sensorA) | 29 |
+- alert(2, [sensor A], 29)
 
 ## What was checked
 
@@ -17,3 +15,5 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - Every list of derived facts is complete under the rules.
 - Every step was repeated, with its calculations, comparisons and conditions.
 - Nothing in the proof is left unused.
+
+[sensor A]: https://example.org/alerts#sensorA

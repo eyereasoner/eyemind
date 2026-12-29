@@ -9,15 +9,14 @@ const mono = (x, y, text, size = 11, more = '') => `          <text class="mono"
 const box = (x, y, ticked) => `          <rect class="paperf" x="${x}" y="${y}" width="14" height="14" rx="2" style="stroke-width:2"/>\n` +
   (ticked ? `          <path class="okl" d="M${x + 2} ${y + 7} L${x + 6} ${y + 12} L${x + 14} ${y}"/>\n` : '');
 
-// One page holds the table, the rule and the checklist.
+// One page holds the facts, the rule and the checklist.
 writeFrame(OUT, '01-page.svg', {
-  title: 'Quill holds a page with a table of two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.',
+  title: 'Quill holds a page with two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.',
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 22, 73) + character('mind', 480, 73) +
     '        <g transform="translate(198 68)"><rect class="paperf" width="232" height="158" rx="6"/>\n' +
-    '          <rect class="hif" x="14" y="12" width="204" height="18" style="stroke-width:2"/>\n' +
-    '          <path class="ln thin" d="M14 30 V62 H218 V30 M14 46 H218 M116 12 V62"/>\n' +
-    mono(24, 25, 'Name') + mono(126, 25, 'Age') + mono(24, 42, 'Alice') + mono(126, 42, '16') + mono(24, 58, 'Bob') + mono(126, 58, '42') +
+    '          <rect class="hif" x="10" y="12" width="212" height="46" rx="4" style="stroke-width:2"/>\n' +
+    mono(18, 31, '- passenger(Alice, 16)', 12) + mono(18, 50, '- passenger(Bob, 42)', 12) +
     mono(14, 84, 'discount(?person)', 12) + mono(14, 102, '- ?age &lt; 18', 12) +
     box(14, 114, true) + mono(38, 126, 'discount(Alice)', 12) + box(14, 134, false) + mono(38, 146, 'discount(Bob)', 12) + '        </g>\n' +
     bubble({ x: 14, y: 8, w: 206, h: 46, tx: 92, lines: ['I only wrote a page.'], size: 18 }) +
@@ -26,7 +25,7 @@ writeFrame(OUT, '01-page.svg', {
 
 // A changed age makes a ticked box fail.
 writeFrame(OUT, '02-box.svg', {
-  title: 'Quill has changed the age of Alice from 16 to 18 in the table. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.',
+  title: 'Quill has changed the age of Alice from 16 to 18 on the page. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.',
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 22, 73) + character('mind', 480, 73) +
     '        <rect class="paperf" x="180" y="84" width="112" height="60" rx="5"/>\n' +

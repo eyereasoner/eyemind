@@ -4,76 +4,62 @@
 
 ### overdue(?loan)
 
-| loan |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- overdue([the first loan])
 
 ### reminder(?name, ?title, ?cost)
 
-| name | title | cost |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- reminder(Ann, Emma, 15.45)
 
 ## Steps
 
-### question 1([the first loan](https://example.org/library#loan1))
+### question 1([the first loan])
 
-Clause 25, line 69:
+Clause 25, line 63:
 
-| ?loan |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+?loan = [the first loan]
 
-- overdue([the first loan](https://example.org/library#loan1))
+- overdue([the first loan])
 
-### overdue([the first loan](https://example.org/library#loan1))
+### overdue([the first loan])
 
-Clause 23, line 48:
+Clause 23, line 42:
 
-| ?loan | ?date | ?today |
-| --- | --- | --- |
-| [the first loan](https://example.org/library#loan1) | 2026-11-20 | 2026-11-28 |
+?loan = [the first loan], ?date = 2026-11-20, ?today = 2026-11-28
 
-- loan([the first loan](https://example.org/library#loan1))
-- due([the first loan](https://example.org/library#loan1), 2026-11-20)
+- loan([the first loan])
+- due([the first loan], 2026-11-20)
 - today(2026-11-28)
 - ?today must be a number or a date
 - ?date must be a number or a date
 - 2026-11-28 \> 2026-11-20
-- not back([the first loan](https://example.org/library#loan1))
+- not back([the first loan])
 
-### back([the second loan](https://example.org/library#loan2))
+### back([the second loan])
 
-Clause 22, line 44:
+Clause 22, line 38:
 
-| ?loan | ?date |
-| --- | --- |
-| [the second loan](https://example.org/library#loan2) | 2026-11-14 |
+?loan = [the second loan], ?date = 2026-11-14
 
-- returned([the second loan](https://example.org/library#loan2), 2026-11-14)
+- returned([the second loan], 2026-11-14)
 
 ### question 2(Ann, Emma, 15.45)
 
-Clause 27, line 70:
+Clause 27, line 64:
 
-| ?name | ?title | ?cost |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+?name = Ann, ?title = Emma, ?cost = 15.45
 
 - reminder(Ann, Emma, 15.45)
 
 ### reminder(Ann, Emma, 15.45)
 
-Clause 24, line 56:
+Clause 24, line 50:
 
-| ?loan | ?member | ?name | ?book | ?title | ?price | ?fee | ?cost |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [the first loan](https://example.org/library#loan1) | <https://example.org/library#ann> | Ann | <https://example.org/library#emma> | Emma | 12.95 | 2.5 | 15.45 |
+?loan = [the first loan], ?member = <https://example.org/library#ann>, ?name = Ann, ?book = <https://example.org/library#emma>, ?title = Emma, ?price = 12.95, ?fee = 2.5, ?cost = 15.45
 
-- overdue([the first loan](https://example.org/library#loan1))
-- borrower([the first loan](https://example.org/library#loan1), <https://example.org/library#ann>)
+- overdue([the first loan])
+- borrower([the first loan], <https://example.org/library#ann>)
 - name(<https://example.org/library#ann>, Ann)
-- book([the first loan](https://example.org/library#loan1), <https://example.org/library#emma>)
+- book([the first loan], <https://example.org/library#emma>)
 - title(<https://example.org/library#emma>, Emma)
 - price(<https://example.org/library#emma>, 12.95)
 - fee(2.5)
@@ -85,47 +71,33 @@ Clause 24, line 56:
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- question 1([the first loan])
 
 ### overdue(?A)
 
-| ?A |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- overdue([the first loan])
 
 ### back(?A)
 
-| ?A |
-| --- |
-| [the second loan](https://example.org/library#loan2) |
+- back([the second loan])
 
 ### question 2(?A, ?B, ?C)
 
-| ?A | ?B | ?C |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- question 2(Ann, Emma, 15.45)
 
 ### reminder(?A, ?B, ?C)
 
-| ?A | ?B | ?C |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- reminder(Ann, Emma, 15.45)
 
 ## Calls
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- question 1([the first loan])
 
 ### overdue(?B)
 
-| ?B |
-| --- |
-| [the first loan](https://example.org/library#loan1) |
+- overdue([the first loan])
 
 ### md:ordered(2026-11-28)
 
@@ -149,17 +121,13 @@ Yes.
 
 ### md:order(2026-11-28, 2026-11-20, ?C)
 
-| ?C |
-| --- |
-| "\>" |
+- md:order(2026-11-28, 2026-11-20, "\>")
 
 ### md:srl\_compare(20261128, 20261120, ?D)
 
-| ?D |
-| --- |
-| "\>" |
+- md:srl\_compare(20261128, 20261120, "\>")
 
-### back([the first loan](https://example.org/library#loan1))
+### back([the first loan])
 
 No.
 
@@ -177,17 +145,13 @@ Yes.
 
 ### md:order(2026-11-28, 2026-11-15, ?E)
 
-| ?E |
-| --- |
-| "\>" |
+- md:order(2026-11-28, 2026-11-15, "\>")
 
 ### md:srl\_compare(20261128, 20261115, ?F)
 
-| ?F |
-| --- |
-| "\>" |
+- md:srl\_compare(20261128, 20261115, "\>")
 
-### back([the second loan](https://example.org/library#loan2))
+### back([the second loan])
 
 Yes.
 
@@ -205,27 +169,19 @@ No.
 
 ### md:order(2026-11-28, 2026-12-05, ?G)
 
-| ?G |
-| --- |
-| "\<" |
+- md:order(2026-11-28, 2026-12-05, "\<")
 
 ### md:srl\_compare(20261128, 20261205, ?H)
 
-| ?H |
-| --- |
-| "\<" |
+- md:srl\_compare(20261128, 20261205, "\<")
 
 ### question 2(?I, ?J, ?K)
 
-| ?I | ?J | ?K |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- question 2(Ann, Emma, 15.45)
 
 ### reminder(?L, ?M, ?N)
 
-| ?L | ?M | ?N |
-| --- | --- | --- |
-| Ann | Emma | 15.45 |
+- reminder(Ann, Emma, 15.45)
 
 ### md:number(12.95)
 
@@ -237,15 +193,11 @@ Yes.
 
 ### md:is(?O, md:native(`add(decimal(1295, 2), decimal(25, 1))`, \[12.95, 2.5\]))
 
-| ?O |
-| --- |
-| 15.45 |
+- md:is(15.45, md:native(`add(decimal(1295, 2), decimal(25, 1))`, \[12.95, 2.5\]))
 
 ### md:eval(md:native(`add(decimal(1295, 2), decimal(25, 1))`, \[12.95, 2.5\]), ?P)
 
-| ?P |
-| --- |
-| 15.45 |
+- md:eval(md:native(`add(decimal(1295, 2), decimal(25, 1))`, \[12.95, 2.5\]), 15.45)
 
 ### md:all\_native(\[12.95, 2.5\])
 
@@ -253,42 +205,36 @@ No.
 
 ### md:eval(`add(decimal(1295, 2), decimal(25, 1))`, ?Q)
 
-| ?Q |
-| --- |
-| 15.45 |
+- md:eval(`add(decimal(1295, 2), decimal(25, 1))`, 15.45)
 
 ### md:eval\_args(\[12.95, 2.5\], ?R)
 
-| ?R |
-| --- |
-| \[12.95, 2.5\] |
+- md:eval\_args(\[12.95, 2.5\], \[12.95, 2.5\])
 
 ### md:apply(add, \[12.95, 2.5\], ?S)
 
-| ?S |
-| --- |
-| 15.45 |
+- md:apply(add, \[12.95, 2.5\], 15.45)
 
 ### md:calculate(add, \[12.95, 2.5\], ?T)
 
-| ?T |
-| --- |
-| 15.45 |
+- md:calculate(add, \[12.95, 2.5\], 15.45)
 
 ### md:shortest(1545, 2, ?U)
 
-| ?U |
-| --- |
-| 15.45 |
+- md:shortest(1545, 2, 15.45)
 
-### overdue([the first loan](https://example.org/library#loan1))
+### overdue([the first loan])
 
 Yes.
 
-### overdue([the second loan](https://example.org/library#loan2))
+### overdue([the second loan])
 
 No.
 
-### overdue([the third loan](https://example.org/library#loan3))
+### overdue([the third loan])
 
 No.
+
+[the first loan]: https://example.org/library#loan1
+[the second loan]: https://example.org/library#loan2
+[the third loan]: https://example.org/library#loan3

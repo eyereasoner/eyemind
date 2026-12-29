@@ -6,27 +6,21 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### granted(?person, ?department)
 
-| person | department |
-| --- | --- |
-| [Alice](https://example.org/badges#alice) | [finance](https://example.org/badges#finance) |
-| [Alice](https://example.org/badges#alice) | [payroll](https://example.org/badges#payroll) |
+- granted([Alice], [finance])
+- granted([Alice], [payroll])
 
 ### refused(?person, ?department)
 
-| person | department |
-| --- | --- |
-| [Bob](https://example.org/badges#bob) | [finance](https://example.org/badges#finance) |
-| [Mallory](https://example.org/badges#mallory) | [finance](https://example.org/badges#finance) |
-| [Mallory](https://example.org/badges#mallory) | [payroll](https://example.org/badges#payroll) |
+- refused([Bob], [finance])
+- refused([Mallory], [finance])
+- refused([Mallory], [payroll])
 
 ### ignored(?number, ?statement)
 
-| number | statement |
-| --- | --- |
-| 3 | [same as](http://www.w3.org/2002/07/owl#sameAs) |
-| 4 | [clearance](https://example.org/badges#clearance) |
-| 5 | [clearance](https://example.org/badges#clearance) |
-| 6 | [required clearance](https://example.org/badges#requiredClearance) |
+- ignored(3, [same as])
+- ignored(4, [clearance])
+- ignored(5, [clearance])
+- ignored(6, [required clearance])
 
 ## What was checked
 
@@ -36,3 +30,12 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - Every step was repeated, with its calculations, comparisons and conditions.
 - Nothing in the proof is left unused.
 - This check does not show whether the program derives a contradiction.
+
+[Alice]: https://example.org/badges#alice
+[finance]: https://example.org/badges#finance
+[payroll]: https://example.org/badges#payroll
+[Bob]: https://example.org/badges#bob
+[Mallory]: https://example.org/badges#mallory
+[same as]: http://www.w3.org/2002/07/owl#sameAs
+[clearance]: https://example.org/badges#clearance
+[required clearance]: https://example.org/badges#requiredClearance

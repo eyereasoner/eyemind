@@ -9,33 +9,19 @@ cannot name** without mixing them up with anybody else?
 
 ## Facts
 
-### person
+- person(Ann)
+- person(Bob)
 
-| Name |
-| --- |
-| Ann |
-| Bob |
+Dan and Fay are children of Eve.
 
-### knownParent
+- knownParent(Dan, Eve)
+- knownParent(Fay, Eve)
 
-| Child | Parent |
-| --- | --- |
-| Dan | Eve |
-| Fay | Eve |
+- ordered(Carl, lamp)
+- ordered(Carl, desk)
+- ordered(Dora, chair)
 
-### ordered
-
-| Customer | Product |
-| --- | --- |
-| Carl | lamp |
-| Carl | desk |
-| Dora | chair |
-
-### colleague
-
-| One | Other |
-| --- | --- |
-| Ann | Dora |
+- colleague(Ann, Dora)
 
 ## Rules
 

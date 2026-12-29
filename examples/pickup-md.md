@@ -15,27 +15,22 @@ the bus stop. The bus drops me at the school gate.
 Today's times include the walk. Read 1736 as 17:36. These are
 illustrative times. I can board right up to the departure time.
 
-### train
+Each train: when it leaves work, when it arrives at Central, and when I am at the
+bus stop.
 
-| Leaves work | Arrives at Central | At bus stop after walk |
-| ---: | ---: | ---: |
-| 1705 | 1720 | 1726 |
-| 1712 | 1728 | 1734 |
-| 1720 | 1730 | 1736 |
+- train(1705, 1720, 1726)
+- train(1712, 1728, 1734)
+- train(1720, 1730, 1736)
 
-### bus
+Each bus: its name, when it leaves Central, and when it is at the school gate.
 
-| Bus | Leaves Central | At school gate |
-| --- | ---: | ---: |
-| Local | 1728 | 1756 |
-| Express | 1735 | 1750 |
-| Riverside | 1740 | 1803 |
+- bus(Local, 1728, 1756)
+- bus(Express, 1735, 1750)
+- bus(Riverside, 1740, 1803)
 
-### pickupBy
+The school closes at six.
 
-| Closing time |
-| ---: |
-| 1800 |
+- pickupBy(1800)
 
 ## Rules
 

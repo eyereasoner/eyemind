@@ -36,19 +36,14 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Quill holds a page with a table of two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</title>
+        <title>Quill holds a page with two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="22" y="73" width="140" height="163"/>
         <use href="#mind" x="480" y="73" width="140" height="163"/>
         <g transform="translate(198 68)"><rect class="paperf" width="232" height="158" rx="6"/>
-          <rect class="hif" x="14" y="12" width="204" height="18" style="stroke-width:2"/>
-          <path class="ln thin" d="M14 30 V62 H218 V30 M14 46 H218 M116 12 V62"/>
-          <text class="mono" x="24" y="25" font-size="11">Name</text>
-          <text class="mono" x="126" y="25" font-size="11">Age</text>
-          <text class="mono" x="24" y="42" font-size="11">Alice</text>
-          <text class="mono" x="126" y="42" font-size="11">16</text>
-          <text class="mono" x="24" y="58" font-size="11">Bob</text>
-          <text class="mono" x="126" y="58" font-size="11">42</text>
+          <rect class="hif" x="10" y="12" width="212" height="46" rx="4" style="stroke-width:2"/>
+          <text class="mono" x="18" y="31" font-size="12">- passenger(Alice, 16)</text>
+          <text class="mono" x="18" y="50" font-size="12">- passenger(Bob, 42)</text>
           <text class="mono" x="14" y="84" font-size="12">discount(?person)</text>
           <text class="mono" x="14" y="102" font-size="12">- ?age &lt; 18</text>
           <rect class="paperf" x="14" y="114" width="14" height="14" rx="2" style="stroke-width:2"/>

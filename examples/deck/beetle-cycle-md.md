@@ -31,11 +31,7 @@ other. Which loop has evidence behind it?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -93,9 +89,7 @@ Nothing leads into this loop.
 ```text
 ### certain visible(?car)
 
-| car |
-| --- |
-| beetle |
+- certain visible(beetle)
 
 ### certain heavy(?car)
 
@@ -103,9 +97,7 @@ No answers.
 
 ### open bright(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), visible(beetle), never bright(beetle), never green(beetle) |
+- open bright(beetle): blue(beetle), visible(beetle), never bright(beetle), never green(beetle)
 ```
 
 ## What the proof establishes

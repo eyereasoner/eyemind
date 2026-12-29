@@ -7,14 +7,12 @@ Passengers under 18 or aged 65 and over receive a discount if they have a valid 
 
 ## Facts
 
-### passenger
+Each passenger has an age, and a valid ticket or not.
 
-| Name  | Age | ValidTicket |
-| ----- | --- | ----------- |
-| Alice | 16  | true        |
-| Bob   | 42  | true        |
-| Carol | 72  | true        |
-| David | 15  | false       |
+- passenger(Alice, 16, true)
+- passenger(Bob, 42, true)
+- passenger(Carol, 72, true)
+- passenger(David, 15, false)
 
 ## Rules
 

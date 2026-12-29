@@ -18,10 +18,10 @@ cannot tell what a department requires.
 The first three properties are read from messages. The last place holds the
 message. The fourth has no such place, so only the background can state it.
 
-- requester(?request, ?person, ?message) is [requester](https://example.org/badges#requester)
-- department(?request, ?department, ?message) is [department](https://example.org/badges#department)
-- clearance(?person, ?level, ?message) is [clearance](https://example.org/badges#clearance)
-- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+- requester(?request, ?person, ?message) is [requester]
+- department(?request, ?department, ?message) is [department]
+- clearance(?person, ?level, ?message) is [clearance]
+- requires(?department, ?level) is [required clearance]
 
 ## Rules
 
@@ -45,6 +45,16 @@ message. The fourth has no such place, so only the background can state it.
 
 ## Expectations
 
-- [x] granted([request 1](https://example.org/badges#request1), [Dave](https://example.org/badges#dave))
-- [ ] granted([request 2](https://example.org/badges#request2), [Mallory](https://example.org/badges#mallory))
-- [ ] granted([request 3](https://example.org/badges#request3), [Mallory](https://example.org/badges#mallory))
+- [x] granted([request 1], [Dave])
+- [ ] granted([request 2], [Mallory])
+- [ ] granted([request 3], [Mallory])
+
+[requester]: https://example.org/badges#requester
+[department]: https://example.org/badges#department
+[clearance]: https://example.org/badges#clearance
+[required clearance]: https://example.org/badges#requiredClearance
+[request 1]: https://example.org/badges#request1
+[Dave]: https://example.org/badges#dave
+[request 2]: https://example.org/badges#request2
+[Mallory]: https://example.org/badges#mallory
+[request 3]: https://example.org/badges#request3

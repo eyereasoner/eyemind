@@ -16,13 +16,13 @@ cubic equations and called them as subtle as they are useless. Rafael Bombelli
 worked out the rules for calculating with them. In 1748 Leonhard Euler published the formula that joins the
 exponential function to the sine and the cosine. In 1799 Caspar Wessel described complex numbers
 as points in a plane, where multiplying by i is a quarter turn. [Complex number](https://en.wikipedia.org/wiki/Complex_number) ·
-Numbers with two whole parts, as in the first table, are called
+Numbers with two whole parts, as in the first list, are called
 [Gaussian integers](https://en.wikipedia.org/wiki/Gaussian_integer), after Gauss's
 work of 1832.
 
 ## What we tell eyemind
 
-The first half uses whole numbers. The rule for `product` multiplies two rows and
+The first half uses whole numbers. The rule for `product` multiplies two numbers and
 `times` looks up the name of the result. The second half works with
 lengths and angles, as the [Notation3 example](https://eyereasoner.github.io/eyemind/examples/deck/complex-n3) does. There the
 rules spell out each step as a triple. Here a formula such as
@@ -42,41 +42,30 @@ minus 1, and with angles we even get i to the power i.
 
 ## Facts
 
-These numbers have whole parts, so their products are exact.
+Each number has a name, a real part and an imaginary part. These parts are whole, so
+their products are exact.
 
-### whole
-
-| Number | Real | Imaginary |
-| --- | ---: | ---: |
-| 1 | 1 | 0 |
-| 2 | 2 | 0 |
-| i | 0 | 1 |
-| minus 1 | -1 | 0 |
-| minus i | 0 | -1 |
-| 2 + i | 2 | 1 |
-| minus 2 - i | -2 | -1 |
-| 3 + 4i | 3 | 4 |
-| minus 4 + 3i | -4 | 3 |
+- whole(1, 1, 0)
+- whole(2, 2, 0)
+- whole(i, 0, 1)
+- whole(minus 1, -1, 0)
+- whole(minus i, 0, -1)
+- whole(2 + i, 2, 1)
+- whole(minus 2 - i, -2, -1)
+- whole(3 + 4i, 3, 4)
+- whole(minus 4 + 3i, -4, 3)
 
 These have decimals. The last three are rounded values of e and of pi.
 
-### decimal
+- decimal(half, 0.5, 0)
+- decimal(e, 2.718281828459045, 0)
+- decimal(pi times i, 0, 3.141592653589793)
+- decimal(minus half pi, -1.5707963267948966, 0)
 
-| Number | Real | Imaginary |
-| --- | ---: | ---: |
-| half | 0.5 | 0 |
-| e | 2.718281828459045 | 0 |
-| pi times i | 0 | 3.141592653589793 |
-| minus half pi | -1.5707963267948966 | 0 |
+Which powers do we expect? A claim gives the base, the exponent and the result.
 
-Which powers do we expect?
-
-### claim
-
-| Base | Exponent | Result |
-| --- | --- | --- |
-| minus 1 | half | i |
-| e | pi times i | minus 1 |
+- claim(minus 1, half, i)
+- claim(e, pi times i, minus 1)
 
 ## Rules
 
@@ -190,69 +179,51 @@ A rounded result confirms a claim when it differs by less than a billionth.
 ```text
 ### squareRoot(?root, minus 1)
 
-| root |
-| --- |
-| i |
-| minus i |
+- squareRoot(i, minus 1)
+- squareRoot(minus i, minus 1)
 
 ### squareRoot(?root, 3 + 4i)
 
-| root |
-| --- |
-| 2 + i |
-| minus 2 - i |
+- squareRoot(2 + i, 3 + 4i)
+- squareRoot(minus 2 - i, 3 + 4i)
 
 ### times(i, ?x, ?turned)
 
-| x | turned |
-| --- | --- |
-| 1 | i |
-| 3 + 4i | minus 4 + 3i |
-| i | minus 1 |
-| minus 1 | minus i |
-| minus i | 1 |
+- times(i, 1, i)
+- times(i, 3 + 4i, minus 4 + 3i)
+- times(i, i, minus 1)
+- times(i, minus 1, minus i)
+- times(i, minus i, 1)
 
 ### power(minus 1, half, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 6.123233995736766e-17 | 1.0e0 |
+- power(minus 1, half, 6.123233995736766e-17, 1.0e0)
 
 ### power(e, pi times i, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| -1.0e0 | 1.2246467991473532e-16 |
+- power(e, pi times i, -1.0e0, 1.2246467991473532e-16)
 
 ### power(i, i, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.20787957635076193e0 | 0.0e0 |
+- power(i, i, 0.20787957635076193e0, 0.0e0)
 
 ### power(e, minus half pi, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.20787957635076193e0 | 0.0e0 |
+- power(e, minus half pi, 0.20787957635076193e0, 0.0e0)
 
 ### arcsine(2, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 1.5707963267948966e0 | 1.3169578969248166e0 |
+- arcsine(2, 1.5707963267948966e0, 1.3169578969248166e0)
 
 ### arccosine(2, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.0e0 | -1.3169578969248166e0 |
+- arccosine(2, 0.0e0, -1.3169578969248166e0)
 ```
 
 ## What the proof establishes
 
 The verdict is **checked**. Both i and minus i square to minus 1. These products are
-exact, and the roots are found among the nine whole numbers of the table. Multiplying
+exact, and the roots are found among the nine whole numbers of the list. Multiplying
 by i four times leads from 1 to i, minus 1, minus i and back.
 
 The powers are floats, rounded to 64 bits. Their exponent, as in `1.0e0`, shows it. The first has a real part of
@@ -268,9 +239,9 @@ node bin/eyemind.js --explain examples/complex-md.md
 node bin/eyemind.js --prove-and-check --to md examples/complex-md.md
 ```
 
-Add the row `| 1 + i | 1 | 1 |` and the row `| 2i | 0 | 2 |` to `whole`. Then ask
-`squareRoot(?root, 2i)`. One root is in the table. Which row is needed for
+Add the facts `- whole(1 + i, 1, 1)` and `- whole(2i, 0, 2)`. Then ask
+`squareRoot(?root, 2i)`. One root is in the list. Which fact is needed for
 the other?
 
-Then remove the condition `?length > 0` and add the row `| 0 | 0 | 0 |`. The run
+Then remove the condition `?length > 0` and add the fact `- whole(0, 0, 0)`. The run
 stops at the rule for `power`, because zero has no logarithm.

@@ -16,8 +16,8 @@ put Portland's public transport timetable into a journey planner.
 The timetable format grew into GTFS. Its
 [transfer rules](https://gtfs.org/documentation/schedule/reference/#transferstxt)
 can specify how much time a passenger needs to change services.
-Here we can do the same check with a watch. The third column of the
-train timetable tells us when we finish walking to the bus stop.
+Here we can do the same check with a watch. The third time of each
+train tells us when we finish walking to the bus stop.
 
 ## What we tell eyemind
 
@@ -43,27 +43,22 @@ the bus stop. The bus drops me at the school gate.
 Today's times include the walk. Read 1736 as 17:36. These are
 illustrative times. I can board right up to the departure time.
 
-### train
+Each train: when it leaves work, when it arrives at Central, and when I am at the
+bus stop.
 
-| Leaves work | Arrives at Central | At bus stop after walk |
-| ---: | ---: | ---: |
-| 1705 | 1720 | 1726 |
-| 1712 | 1728 | 1734 |
-| 1720 | 1730 | 1736 |
+- train(1705, 1720, 1726)
+- train(1712, 1728, 1734)
+- train(1720, 1730, 1736)
 
-### bus
+Each bus: its name, when it leaves Central, and when it is at the school gate.
 
-| Bus | Leaves Central | At school gate |
-| --- | ---: | ---: |
-| Local | 1728 | 1756 |
-| Express | 1735 | 1750 |
-| Riverside | 1740 | 1803 |
+- bus(Local, 1728, 1756)
+- bus(Express, 1735, 1750)
+- bus(Riverside, 1740, 1803)
 
-### pickupBy
+The school closes at six.
 
-| Closing time |
-| ---: |
-| 1800 |
+- pickupBy(1800)
 
 ## Rules
 
@@ -124,20 +119,20 @@ Take the **17:12 train**. I reach the stop at 17:34, catch the Express
 one minute later and get to school with ten minutes to spare.
 
 ```text
-| train | bus | atStop | busLeaves | atSchool |
-| --- | --- | --- | --- | --- |
-| 1712 | Express | 1734 | 1735 | 1750 |
+### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
+
+- take(1712, Express, 1734, 1735, 1750)
 ```
 
 Why leave work eight minutes earlier? On the 17:20 train I reach the
 platform at 17:30. By the time I get to the stop, the Express has gone.
 
 ```text
-| bus | reason | arrival | deadline |
-| --- | --- | --- | --- |
-| Express | I reach the stop after the bus leaves | 1736 | 1735 |
-| Local | I reach the stop after the bus leaves | 1736 | 1728 |
-| Riverside | I reach school after it closes | 1803 | 1800 |
+### whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
+
+- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
+- whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
+- whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 ```
 
 ## What the proof establishes
@@ -145,7 +140,7 @@ platform at 17:30. By the time I get to the stop, the Express has gone.
 The verdict is **checked**. No later train in this timetable has a bus
 that meets both deadlines. The Riverside bus is still there when I
 arrive, but it gets me to school three minutes late. The result assumes
-the times in the tables, including the walk.
+the times in the facts, including the walk.
 
 ## Try it
 
@@ -155,7 +150,7 @@ node bin/eyemind.js --prove-and-check --to md examples/pickup-md.md
 ```
 
 In the playground, choose **Edit source**. Change the Express departure
-from 1735 to 1736 in the bus table. Run it. The old expectation about
+from 1735 to 1736 in the bus facts. Run it. The old expectation about
 the 17:12 train fails. Remove the Expectations section and run again.
 Now the 17:20 train works. I reach the stop at the very minute the
 Express leaves, and I still get to school at 17:50.

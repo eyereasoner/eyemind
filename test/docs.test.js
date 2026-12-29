@@ -1,7 +1,7 @@
 // Runnable documentation stays tied to what eyemind does.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { checkProof, checkReport, compileDl, compileLe, compileMd, compilePl, loadText, mdToProof, proofToMd, run, writeDl, writeLe, writePl } from '../src/index.js';
+import { checkProof, checkReport, compileDl, compileLe, compileMd, compilePl, loadText, mdToProof, proofToMd, run, writeDl, writeLe, writeMd, writePl } from '../src/index.js';
 import { loadInputs, writeConclusions } from '../src/formats.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { parseCases } from '../ls-conformance/run.js';
@@ -454,7 +454,7 @@ query shipping is:
     assert.ok(proof.includes(`\n${step}\n`));
     assert.ok(checkProof(loaded.program, mdToProof(loaded, proof)).valid);
     assert.throws(() => checkProof(loaded.program, mdToProof(loaded, proof.replace('16 \\< 18', '16 \\< 21'))), /is not what the program gives/);
-    const older = compileMd([[fare.replace('| 16 ', '| 18 '), 'fare.md']]);
+    const older = compileMd([[fare.replace('Alice, 16', 'Alice, 18'), 'fare.md']]);
     let message;
     assert.throws(() => run(older.program), (error) => { message = error.message; return true; });
     assert.ok(chapter.includes(`eyemind: ${message}\n`), message);
@@ -463,6 +463,9 @@ query shipping is:
     const answers = (inputs) => run(loadInputs(inputs).program).answers.join('\n');
     assert.doesNotMatch(answers([[fare, 'fare.md']]), /carol|Bob/);
     assert.match(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /Alice[^]*#carol/);
+    const [, carol] = chapter.match(/^```text\n(\[Carol\]: [^]*?)^```$/m), named = [[fare + carol, 'fare.md'], [bookings, 'bookings.ttl']];
+    const inputs = loadInputs(named);
+    assert.match(writeMd(run(inputs.program), inputs), /- discount\(\[Carol\]\)\n\n\[Carol\]: https:\/\/example\.org\/travel#carol\n$/);
     assert.doesNotMatch(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /dave|Bob/);
     assert.deepEqual(fare.match(/^## .*/gm), ['## Data', '## Facts', '## Rules', '## Questions', '## Expectations']);
   },

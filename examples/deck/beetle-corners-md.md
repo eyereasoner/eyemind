@@ -30,7 +30,7 @@ Sanders Peirce. A negative surface there says that what is on it is false.
 
 A heading with `or` says that at least one of several things holds, and one with
 `never` that something is false. The questions `certain` and `open` ask about
-all cases together. Every corner of the table of colours and finishes leads
+all cases together. Every combination of a colour and a finish leads
 to an inspection, and two of them through a paint test.
 
 ```markdown
@@ -44,11 +44,7 @@ can we be sure of, and what would we have to look at the car for?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -123,27 +119,19 @@ An old car would be rusty, and this one is not.
 ```text
 ### certain inspect(?car)
 
-| car |
-| --- |
-| beetle |
+- certain inspect(beetle)
 
 ### certain new(?car)
 
-| car |
-| --- |
-| beetle |
+- certain new(beetle)
 
 ### certain never old(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never old(beetle)
 
 ### open paint\_test(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle) |
+- open paint\_test(beetle): glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)
 ```
 
 ## What the proof establishes

@@ -6,9 +6,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### certain inspect(?car)
 
-| car |
-| --- |
-| beetle |
+- certain inspect(beetle)
 
 ### open inspect(?car)
 
@@ -16,9 +14,7 @@ No answers.
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), never green(beetle) |
+- open green(beetle): blue(beetle), never green(beetle)
 
 ## What was checked
 

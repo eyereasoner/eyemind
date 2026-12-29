@@ -36,11 +36,7 @@ path lead to beauty?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -136,15 +132,11 @@ Every end of the tree is beautiful, and so is blue.
 ```text
 ### certain beautiful(?car)
 
-| car |
-| --- |
-| beetle |
+- certain beautiful(beetle)
 
 ### open nice(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | beautiful(beetle), green(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle) |
+- open nice(beetle): beautiful(beetle), green(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle)
 ```
 
 ## What the proof establishes

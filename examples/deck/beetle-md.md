@@ -34,11 +34,7 @@ and leave the colour open?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -75,15 +71,11 @@ Each colour is enough.
 ```text
 ### certain beautiful(?car)
 
-| car |
-| --- |
-| beetle |
+- certain beautiful(beetle)
 
 ### open green(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | beautiful(beetle), blue(beetle), never green(beetle) |
+- open green(beetle): beautiful(beetle), blue(beetle), never green(beetle)
 ```
 
 ## What the proof establishes

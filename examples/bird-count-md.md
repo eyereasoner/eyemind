@@ -8,17 +8,15 @@ The counts are illustrative.
 
 ## Facts
 
-### sighting
+Each line gives the garden, the species, the day and how many birds were seen.
 
-| Garden | Species | Day | Count |
-| --- | --- | --- | ---: |
-| Orchard | Blue tit | Saturday | 2 |
-| Orchard | Blue tit | Sunday | 5 |
-| Orchard | Robin | Saturday | 3 |
-| Orchard | Robin | Sunday | 1 |
-| Courtyard | Robin | Saturday | 1 |
-| Courtyard | Robin | Sunday | 4 |
-| Courtyard | Blue tit | Saturday | 6 |
+- sighting(Orchard, Blue tit, Saturday, 2)
+- sighting(Orchard, Blue tit, Sunday, 5)
+- sighting(Orchard, Robin, Saturday, 3)
+- sighting(Orchard, Robin, Sunday, 1)
+- sighting(Courtyard, Robin, Saturday, 1)
+- sighting(Courtyard, Robin, Sunday, 4)
+- sighting(Courtyard, Blue tit, Saturday, 6)
 
 ## Rules
 

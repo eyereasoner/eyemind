@@ -4,7 +4,7 @@ import { SUM_RULES, isSum } from './amounts.js';
 import { caseStatements, connectedStatements } from './cases.js';
 import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
 import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
-import { VALUES, fields, linkParts, markdownLines } from './md-lines.js';
+import { RELATION, VALUES, fields, linkParts, markdownLines, references, shortLinks, withLinks } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
 import { DEFAULT_GRAPH } from './rdf.js';
@@ -81,15 +81,28 @@ export function term(text, at, variables, labels) {
   fail(at, 'expected text, a quoted string, a link, a number or ?variable, found ' + (text || 'an empty field'));
 }
 
+// A relation named by an address is the RDF property with that address. A name
+// has no colon, so the address itself can stand for it.
+const relationAtom = new RegExp('^(' + RELATION + ')\\s*\\((.*)\\)$', 's'), startsAtom = new RegExp('^' + RELATION + '\\s*\\(');
+const isProperty = (name) => name.includes(':');
 function atom(text, at, variables, labels) {
-  const match = /^([A-Za-z]\w*)\s*\((.*)\)$/.exec(text);
-  if (!match) fail(at, 'expected a relation such as parent(Alice, ?child)');
-  return { name: match[1], at, args: split(match[2], ',', at).map((value) => term(value, at, variables, labels)) };
+  const match = relationAtom.exec(text);
+  if (!match) {
+    const [, label] = /^(\[[^\[\]]+\])\([^,]*\)$/.exec(text) ?? [];
+    if (label) fail(at, label + ' has one place here, and a property has a subject and a value; write a class as in [type](Ann, ' + label + '), with the address of rdf:type for [type]');
+    fail(at, 'expected a relation such as parent(Alice, ?child)');
+  }
+  const link = linkParts(match[1]), args = split(match[2], ',', at).map((value) => term(value, at, variables, labels));
+  if (!link) return { name: match[1], at, args };
+  if (link.href.startsWith('#')) fail(at, 'a relation is a name, or the address of an RDF property');
+  if (args.length !== 2 && args.length !== 3) fail(at, 'a property such as ' + match[1] + ' has a subject and a value, and can have a third place for their graph or message');
+  term(match[1], at, null, labels);
+  return { name: link.href, at, args };
 }
 
 // An atom, or with never its denial.
 function denial(text, at, variables, labels) {
-  const never = /^never\s+(?=[A-Za-z])/.exec(text);
+  const never = /^never\s+(?=[A-Za-z[<])/.exec(text);
   return { ...atom(never ? text.slice(never[0].length) : text, at, variables, labels), never: never !== null };
 }
 
@@ -111,7 +124,7 @@ function alternatives(text) {
 function asked(text, at, variables, labels) {
   if (comparisonIn(text)) fail(at, 'a question or expectation asks about a relation; conclude one from the comparison in a rule');
   if (alternatives(text).length > 1) fail(at, 'ask about one relation; or belongs in a rule head');
-  const [, asks, rest] = /^(?:(certain|open)\s+(?=[A-Za-z]))?(.*)$/.exec(text);
+  const [, asks, rest] = /^(?:(certain|open)\s+(?=[A-Za-z[<]))?(.*)$/.exec(text);
   const goal = denial(rest, at, variables, labels);
   if (goal.never && !asks) fail(at, 'ask certain ' + text + ' or open ' + text);
   return { ...goal, asks };
@@ -282,6 +295,12 @@ function comparisonIn(text) {
   return null;
 }
 
+// A fact is one relation of values.
+function fact(text, at, labels) {
+  if (comparisonIn(text) || alternatives(text).length > 1 || /^(?:not|never|certain|open)\s/.test(text)) fail(at, 'a fact is one relation such as parent(Alice, Ben); write anything else as a rule');
+  return atom(text, at, null, labels);
+}
+
 function condition(rule, text, at) {
   const { variables, labels } = rule;
   const some = /^some\s+(\?.*)$/.exec(text);
@@ -291,16 +310,16 @@ function condition(rule, text, at) {
     rule.some.set(variable, at);
     return;
   }
-  const [, not, certain, rest] = /^(not\s+)?(certain\s+(?=[A-Za-z]))?(.*)$/.exec(text);
-  if (/^open\s+[A-Za-z]/.test(rest)) fail(at, 'open asks a question; a condition can use certain or not certain');
-  if (not || certain || /^never\s+[A-Za-z]/.test(rest)) {
+  const [, not, certain, rest] = /^(not\s+)?(certain\s+(?=[A-Za-z[<]))?(.*)$/.exec(text);
+  if (/^open\s+[A-Za-z[<]/.test(rest)) fail(at, 'open asks a question; a condition can use certain or not certain');
+  if (not || certain || /^never\s+[A-Za-z[<]/.test(rest)) {
     const goal = { ...denial(rest, at, variables, labels), asks: certain && 'certain' };
     if (not && goal.never && !certain) fail(at, 'write not certain ' + rest + ', or the relation without not and never');
     (not ? rule.negative : certain ? rule.positive : rule.denied).push(goal);
   } else {
     const found = comparisonIn(text);
     if (!found && alternatives(text).length > 1) fail(at, 'or belongs in a rule head; write one rule for each alternative condition');
-    if (!found && /^[A-Za-z]\w*\s*\(/.test(text)) {
+    if (!found && startsAtom.test(text)) {
       rule.positive.push(atom(text, at, variables, labels));
       return;
     }
@@ -487,22 +506,23 @@ function checkProse(text, at, section, { indented, bullet }) {
   }
   if (/^\d{1,9}[.)]\s/.test(text)) fail(at, 'start a list item with - and not with a number');
   if (/^[-+](?=[?\p{L}([])/u.test(text) || /^\*(?=[?\p{L}([])[^*]*$/u.test(text)) fail(at, 'put a space after the ' + text[0] + ' of a list item');
-  if (row) fail(at, 'a table belongs under ## Facts');
-  if (section === 'Facts' && fields(text.replace(/`[^`]*`/g, ''), '|')?.length > 1) fail(at, 'start and end a table row with |');
+  if (row) fail(at, section === 'Facts' ? 'write each fact as a list item, such as - passenger(Alice, 16), and not in a table' : 'a table is not read here');
   if (bullet) fail(at, 'write a list item on one line, and leave an empty line before other text');
 }
 
 function read(text, file, program) {
   const { labels } = program;
   const number = BigInt(++program.files);
-  let section, table, rule;
+  const found = references(text, (label, line, first) => fail({ file, line }, label + ' already has another address, on line ' + first));
+  const whole = (text, at) => withLinks(text, found, (label) =>
+    fail(at, 'give ' + label + ' an address on a line of its own after an empty line, as in ' + label + ': https://example.org/name'));
+  let section, rule;
   const finish = () => {
-    if (table && !table.divider) fail(table.at, 'expected a header row and a separator row');
     // Alternatives and denials about named things need no condition.
     if (rule && !rule.positive.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
       fail(rule.at, 'a rule needs a positive relation');
     }
-    table = rule = null;
+    rule = null;
   };
   let previous = null;
   for (const { line, kind, text: s, indented } of markdownLines(text)) {
@@ -520,13 +540,10 @@ function read(text, file, program) {
       const meant = section && heading[1].length > 2 ? null : resembles(title);
       if (meant && (heading[1] !== '##' || title !== meant)) fail(at, 'write the heading as ## ' + meant);
       if (heading[1].length <= 2) section = heading[1] === '##' && SECTIONS.includes(title) ? title : null;
-      else if (heading[1] === '###' && section === 'Facts') {
-        if (!name.test(title)) fail(at, 'expected a table name');
-        table = { name: title, at };
-      } else if (heading[1] === '###' && section === 'Rules') {
+      else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
         rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], some: new Map(), amounts: program.amounts, unknown: [] };
-        const parts = alternatives(title);
+        const parts = alternatives(whole(title, at));
         for (const part of parts) {
           if (!comparisonIn(part)) rule.heads.push(denial(part, at, variables, labels));
           else {
@@ -539,21 +556,10 @@ function read(text, file, program) {
         }
         program.rules.push(rule);
       }
-    } else if (section === 'Facts' && s.startsWith('|')) {
-      if (!table || !s.endsWith('|')) fail(at, 'expected a named table with outer pipes');
-      const cells = split(s.slice(1, -1), '|', at);
-      if (!table.columns) {
-        if (cells.includes('') || new Set(cells).size !== cells.length) fail(at, 'expected distinct nonempty column labels');
-        table.columns = cells.length;
-        program.tables.push(table);
-      } else if (cells.length !== table.columns) fail(at, table.name + ' expects ' + table.columns + ' columns');
-      else if (!table.divider) {
-        if (!cells.every((cell) => /^:?-{3,}:?$/.test(cell))) fail(at, 'expected a table separator such as | --- |');
-        table.divider = true;
-      } else program.facts.push({ name: table.name, at, args: cells.map((cell) => term(cell, at, null, labels)) });
     } else if (/^[-*+]\s+/.test(s)) {
-      const item = s.slice(1).trim();
-      if (section === 'Facts') fail(at, 'write facts as the rows of a table');
+      const source = s.slice(1).trim(), box = section === 'Expectations' && /^\[([ xX])\]\s+(.+)$/.exec(source);
+      const item = section && !box ? whole(source, at) : source;
+      if (section === 'Facts') program.facts.push(fact(item, at, labels));
       if (section === 'Data') program.relations.push(selection(item, at, labels));
       if (section === 'Rules') {
         if (!rule) fail(at, 'give the rule head in a ### heading');
@@ -563,26 +569,28 @@ function read(text, file, program) {
         const variables = new Map();
         program.questions.push({ goal: asked(item, at, variables, labels), variables, text: item });
       } else if (section === 'Expectations') {
-        const box = /^\[([ xX])\]\s+(.+)$/.exec(item);
         if (!box) fail(at, 'expected [x] or [ ] before a ground relation');
-        program.checks.push({ goal: asked(box[2], at, null, labels), expected: box[1] !== ' ', text: item });
+        program.checks.push({ goal: asked(whole(box[2], at), at, null, labels), expected: box[1] !== ' ', text: item });
       }
     } else if (section) checkProse(s, at, section, { bullet: before?.bullet });
   }
   finish();
+  // An address without another label is shown with the one of its reference.
+  for (const { label, href, line } of found.values()) term('[' + label + '](' + href + ')', { file, line, number }, null, labels);
 }
 
 // The amounts nobody states: the names a comparison in a rule head uses.
 function amountNames(inputs) {
   const names = new Map();
   for (const [text] of inputs) {
+    const found = references(text);
     let rules = false;
     for (const { kind, text: line } of markdownLines(text)) {
       const heading = kind === 'text' && /^(#{1,6})\s+(.+)$/.exec(line);
       if (!heading) continue;
       if (heading[1].length <= 2) rules = heading[1] === '##' && heading[2].replace(/\s+#+$/, '') === 'Rules';
       else if (rules && heading[1] === '###') {
-        for (const part of alternatives(heading[2]).filter(comparisonIn)) {
+        for (const part of alternatives(withLinks(heading[2], found)).filter(comparisonIn)) {
           for (const [, found] of part.matchAll(new RegExp(VALUES + '|([A-Za-z]\\w*)\\(', 'g'))) if (found && !functions.has(found)) names.set(found, null);
         }
       }
@@ -591,13 +599,23 @@ function amountNames(inputs) {
   return names;
 }
 
+// With and without a place for the graph, a property is two relations.
+const relationKey = ({ name, args }) => (isProperty(name) ? name + ' ' + args.length : name);
+
 function readPages(inputs) {
-  const data = { amounts: amountNames(inputs), relations: [], tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
+  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
+  // A property needs no item under ## Data: its triples are its facts.
+  const properties = new Map();
+  for (const goal of [...data.facts, ...data.rules.flatMap(({ heads, positive, negative, denied }) => [...heads, ...positive, ...negative, ...denied]), ...[...data.questions, ...data.checks].map(({ goal }) => goal)]) {
+    const key = relationKey(goal);
+    if (isProperty(goal.name) && !properties.has(key)) properties.set(key, { name: goal.name, at: goal.at, args: goal.args, isClass: false, iri: goal.name });
+  }
+  data.relations.push(...properties.values());
   return data;
 }
 
-// The properties and classes that pages name under ## Data.
+// The properties and classes that pages read from RDF data.
 export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(({ iri }) => iri));
 
 // The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
@@ -606,14 +624,14 @@ export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(
 // the page reads the triples it concludes.
 export function compileMd(inputs, rdf = [], logic = null) {
   const data = readPages(inputs);
-  const { relations, tables, facts, rules, questions, checks } = data;
+  const { relations, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
   const published = logic ? [] : dataFacts(rdf, relations);
   const arities = new Map();
-  for (const { name, columns, args, at } of [...relations, ...tables, ...rules.flatMap((rule) => rule.heads)]) {
-    const count = columns ?? args.length;
-    if (arities.has(name) && count !== arities.get(name)) fail(at, 'inconsistent arity for ' + name);
-    arities.set(name, count);
+  for (const { name, args, at } of [...relations, ...facts, ...rules.flatMap((rule) => rule.heads)]) {
+    const key = relationKey({ name, args });
+    if (arities.has(key) && args.length !== arities.get(key)) fail(at, 'inconsistent arity for ' + name);
+    arities.set(key, args.length);
   }
   for (const { unknown, at } of rules) {
     const both = unknown.find((amount) => arities.has(amount.name.slice(8)));
@@ -621,8 +639,9 @@ export function compileMd(inputs, rdf = [], logic = null) {
   }
   const open = openRelations(data);
   const relation = ({ name, args, at, never, asks }) => {
-    if (!arities.has(name)) fail(at, 'unknown relation ' + name);
-    if (args.length !== arities.get(name)) fail(at, name + ' expects ' + arities.get(name) + ' arguments');
+    const count = arities.get(relationKey({ name, args }));
+    if (count === undefined) fail(at, 'unknown relation ' + name);
+    if (args.length !== count) fail(at, name + ' expects ' + count + ' arguments');
     const stated = new Struct('$md:' + name, args), about = never ? call('never', stated) : stated;
     return asks === 'certain' ? call('certain', about) : about;
   };
@@ -682,19 +701,17 @@ export function compileMd(inputs, rdf = [], logic = null) {
   for (const { goal, variables, text } of questions) {
     const key = '$answer:' + outputs.size;
     settled(goal, 'ask certain ' + text + ' or open ' + text);
-    const shown = [...variables.values()], columns = [...variables.keys()].map((v) => v.slice(1));
+    const shown = [...variables.values()];
     let pattern = relation(goal);
     if (goal.asks === 'open') {
-      // The case is a column of its own, with a name no variable can have.
       shown.push(new Var('V' + variables.size));
-      columns.push('open case');
       pattern = call('open_case', pattern, shown.at(-1));
     }
     const answer = shown.length ? new Struct(key, shown) : key;
     emit('forward', answer, [pattern], goal.at.line, goal.at.file);
     named(variables);
     emit('query', answer, [], null, null);
-    outputs.set(key, { text, columns });
+    outputs.set(key, { text, shown, pattern });
   }
   // A satisfied check has no solutions. A mismatch raises an error during
   // evaluation of the original questions, including in the proof checker.
@@ -749,7 +766,7 @@ function publishedIn(rdf, facts, logic) {
   return files;
 }
 
-// Protect the table structure and literal text in rendered Markdown.
+// Protect the literal text in rendered Markdown.
 export const escape = (text) => text.replace(/[\\|`*_[\]<>!&~]/g, '\\$&');
 // Write text bare when the compiler reads it back as the same string, also
 // as an argument, where a comma would split it.
@@ -792,7 +809,6 @@ export const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.',
   const link = linkParts(part);
   return link ? linked(link.href, link.label) : escape(part);
 });
-export const row = (cells) => '| ' + cells.join(' | ') + ' |';
 
 // The order of answers: the LS order of terms, with decimals among the numbers.
 function compareAnswers(left, right) {
@@ -806,10 +822,11 @@ function compareAnswers(left, right) {
 }
 
 export function writeMd(result, loaded) {
-  return answers(result, loaded, presenter(loaded));
+  return shortLinks(answers(result, loaded), loaded.compiled.labels);
 }
 
-function answers(result, loaded, show) {
+// The answers with whole links, for a document that shortens them itself.
+export function answers(result, loaded, show = presenter(loaded)) {
   if (result.answers.includes("'false'")) {
     return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n';
   }
@@ -821,24 +838,36 @@ function answers(result, loaded, show) {
     rows.get(key).push(answer);
   }
   const lines = ['## Answers'];
-  for (const [key, { text, columns }] of loaded.compiled.outputs) {
+  for (const [key, output] of loaded.compiled.outputs) {
     const found = rows.get(key);
-    lines.push('', '### ' + question(text), '');
-    if (!columns.length) lines.push(found.length ? 'Yes.' : 'No.');
+    lines.push('', '### ' + question(output.text), '');
+    if (!output.shown.length) lines.push(found.length ? 'Yes.' : 'No.');
     else if (!found.length) lines.push('No answers.');
     else {
-      lines.push(row(columns), row(columns.map(() => '---')));
-      for (const answer of found.sort(compareAnswers)) lines.push(row(answer.args.map((arg) => cell(arg, show))));
+      for (const answer of found.sort(compareAnswers)) {
+        const goal = answered(output, answer);
+        lines.push('- ' + describe(goal, show) + (goal.name === 'open_case' && goal.args[1] instanceof Struct ? ': ' + inCase(goal.args[1], show) : ''));
+      }
     }
   }
   return lines.join('\n') + '\n';
 }
 
-// A value, or in the column of an open case its literals, the denials last.
-function cell(arg, show) {
-  if (!(arg instanceof Struct && arg.name === '.')) return show(arg);
+// A question with the values of an answer in place of its variables.
+function answered({ shown, pattern }, answer) {
+  const values = new Map(shown.map(({ name }, i) => [name, answer.args[i]]));
+  return instance(pattern, values);
+}
+
+export function instance(value, values) {
+  if (value instanceof Var) return values.get(value.name) ?? value;
+  return value instanceof Struct ? new Struct(value.name, value.args.map((arg) => instance(arg, values))) : value;
+}
+
+// The literals of an open case, the denials last.
+function inCase(literals, show) {
   const denied = (goal) => goal.name === 'never';
-  return properListItems(arg).sort((left, right) => denied(left) - denied(right)).map((goal) => describe(goal, show)).join(', ');
+  return properListItems(literals).sort((left, right) => denied(left) - denied(right)).map((goal) => describe(goal, show)).join(', ');
 }
 
 // A comparison of sums as a reader writes it, with whole or decimal numbers
@@ -902,7 +931,7 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
   if (goal.name === 'open_case') return 'open ' + inner(goal.args[0]);
   if (['not', 'never', 'certain'].includes(goal.name)) return goal.name + ' ' + inner(goal.args[0]);
   if (isTriple(goal)) return goal.args.slice(0, 3).map(inner).join(' ') + (goal.args.length === 4 && goal.args[3] !== DEFAULT_GRAPH ? ' in ' + inner(goal.args[3]) : '');
-  if (goal.name.startsWith('$md:')) return escape(goal.name.slice(4)) + '(' + goal.args.map(inner).join(', ') + ')';
+  if (goal.name.startsWith('$md:')) return (isProperty(goal.name.slice(4)) ? show(call('iri', goal.name.slice(4))) : escape(goal.name.slice(4))) + '(' + goal.args.map(inner).join(', ') + ')';
   const symbol = goal.name === 'is' ? '=' : symbols.get(goal.name);
   if (goal.name in precedence) {
     // Keep only the parentheses that the order of the operators needs.
@@ -957,7 +986,7 @@ export function explainMd(loaded, document) {
       const statements = caseStatements(certificate, about)?.map(plainly);
       if (!statements) lines.push('- ' + label + ' because it holds without alternatives.');
       else if (goal.name === 'certain') lines.push('- ' + label + ' in every case, given ' + given(statements) + '.');
-      else lines.push('- ' + label + ' in the case ' + cell(goal.args[1], show) + ', given ' + given(statements) + '.');
+      else lines.push('- ' + label + ' in the case ' + inCase(goal.args[1], show) + ', given ' + given(statements) + '.');
       pending.push(...(statements ?? [about]));
       continue;
     }
@@ -982,5 +1011,5 @@ export function explainMd(loaded, document) {
     }
   }
   if (!claims.length) lines.push('No question has a matching fact.');
-  return lines.join('\n') + '\n';
+  return shortLinks(lines.join('\n') + '\n', loaded.compiled.labels);
 }

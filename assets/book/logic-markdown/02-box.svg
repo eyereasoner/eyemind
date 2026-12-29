@@ -36,7 +36,7 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Quill has changed the age of Alice from 16 to 18 in the table. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.</title>
+        <title>Quill has changed the age of Alice from 16 to 18 on the page. The ticked box beside discount(Alice) turns red. Mind says: your page expected a yes.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="22" y="73" width="140" height="163"/>
         <use href="#mind" x="480" y="73" width="140" height="163"/>

@@ -32,17 +32,15 @@ The counts are illustrative.
 
 ## Facts
 
-### sighting
+Each line gives the garden, the species, the day and how many birds were seen.
 
-| Garden | Species | Day | Count |
-| --- | --- | --- | ---: |
-| Orchard | Blue tit | Saturday | 2 |
-| Orchard | Blue tit | Sunday | 5 |
-| Orchard | Robin | Saturday | 3 |
-| Orchard | Robin | Sunday | 1 |
-| Courtyard | Robin | Saturday | 1 |
-| Courtyard | Robin | Sunday | 4 |
-| Courtyard | Blue tit | Saturday | 6 |
+- sighting(Orchard, Blue tit, Saturday, 2)
+- sighting(Orchard, Blue tit, Sunday, 5)
+- sighting(Orchard, Robin, Saturday, 3)
+- sighting(Orchard, Robin, Sunday, 1)
+- sighting(Courtyard, Robin, Saturday, 1)
+- sighting(Courtyard, Robin, Sunday, 4)
+- sighting(Courtyard, Blue tit, Saturday, 6)
 
 ## Rules
 
@@ -67,16 +65,16 @@ The counts are illustrative.
 ## What eyemind concludes
 
 ```text
-| garden | bird | before | after |
-| --- | --- | --- | --- |
-| Courtyard | Robin | 1 | 4 |
-| Orchard | Blue tit | 2 | 5 |
+### increase(?garden, ?bird, ?before, ?after)
+
+- increase(Courtyard, Robin, 1, 4)
+- increase(Orchard, Blue tit, 2, 5)
 ```
 
 ## What the proof establishes
 
 The blue tit count rose in the orchard and the robin count rose in the
-courtyard. The second question has no rows because the orchard robin
+courtyard. The second question has no answers because the orchard robin
 count fell from three to one. The verdict is **checked**.
 
 ## Try it
@@ -87,4 +85,4 @@ node bin/eyemind.js --explain examples/bird-count-md.md
 node bin/eyemind.js --prove-and-check --to md examples/bird-count-md.md
 ```
 
-Add `| Courtyard | Blue tit | Sunday | 7 |` to the table and look for the new comparison.
+Add `- sighting(Courtyard, Blue tit, Sunday, 7)` to the facts and look for the new comparison.

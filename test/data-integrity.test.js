@@ -91,11 +91,11 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     assert.match(plain.stderr, /message 5: not counted as signed with https:\/\/example\.org\/badges#hrKey, because the signature does not fit its statements/);
     assert.match(cli(['--explain', ...files]).stdout, /signed\(<urn:[^>]*message1\/payload>, .*is given in a verified signature in signed-badges-md\.trig/);
     // With the right to say it, HR's sameAs opens the door, so the page is what stops it.
-    const page = example(`${name}.md`).replace(/## Expectations[^]*/, '');
+    const page = example(`${name}.md`).replace(/## Expectations[^]*?(?=\n\[)/, '');
     const load = (text, log = LOG) => loadInputs([[text, 'page.md'], [KEYS, 'keys.ttl'], [log, 'log.trig']]);
     const granted = (loaded) => run(loaded.program).answers.filter((answer) => /answer:0'.*mallory/.test(answer));
     assert.equal(granted(load(page)).length, 0);
-    const lenient = page.replace('[security office](https://example.org/badges#security) ', '[HR office](https://example.org/badges#hrOffice) ');
+    const lenient = page.replace('mayState([security office], [same as])', 'mayState([HR office], [same as])');
     assert.notEqual(lenient, page);
     assert.equal(granted(load(lenient)).length, 1);
     // A proof is about these signatures.
@@ -112,7 +112,7 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
       .answers.some((term) => /answer:0'.*mallory/.test(term));
     // One message of a stream is asserted, and a log is quoted.
     const answer = (page, attack, options) => opens(page, `${prefixes.replace(/.*\n/, '')}${request} ${attack}`, options);
-    const quoted = (attack, options) => opens(example('quoted-badges-md.md').replace(/## Expectations[^]*/, ''), `${prefixes}${request} ${attack}`, options);
+    const quoted = (attack, options) => opens(example('quoted-badges-md.md').replace(/## Expectations[^]*?(?=\n\[)/, ''), `${prefixes}${request} ${attack}`, options);
     const page = example('badge-requests-md.md'), sameAs = 'ex:finance owl:sameAs ex:hr .', lower = 'ex:finance ex:requiredClearance 1 .';
     assert.equal(answer(page, '', { owl2rl: true }), false);
     assert.equal(answer(page, sameAs, {}), false);

@@ -1,20 +1,20 @@
 # A travel discount in Logic Markdown
 
-*Use a passenger table and check who qualifies for a discount.*
+*Use a list of passengers and check who qualifies for a discount.*
 
 [discount-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/discount-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/discount-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/discount-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/discount-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=discount-md)
 
 ## The question
 
 Alice and David are both under 18. Why does only Alice get the discount?
-The ticket column matters just as much as the age column.
+The ticket matters just as much as the age.
 
 ## Historical background
 
 The 2019 [GitHub Flavored Markdown specification](https://github.github.com/gfm/)
 describes two extensions to CommonMark that readers of project pages
-often encounter together, tables and task lists. Here the table records
-the passengers and the task list records what the author expects to find.
+often encounter together, tables and task lists. Here a plain list
+holds the passengers, and the task list records what the author expects to find.
 Changing a box changes a test of the policy.
 
 ## What we tell eyemind
@@ -32,14 +32,12 @@ Passengers under 18 or aged 65 and over receive a discount if they have a valid 
 
 ## Facts
 
-### passenger
+Each passenger has an age, and a valid ticket or not.
 
-| Name  | Age | ValidTicket |
-| ----- | --- | ----------- |
-| Alice | 16  | true        |
-| Bob   | 42  | true        |
-| Carol | 72  | true        |
-| David | 15  | false       |
+- passenger(Alice, 16, true)
+- passenger(Bob, 42, true)
+- passenger(Carol, 72, true)
+- passenger(David, 15, false)
 
 ## Rules
 
@@ -68,17 +66,17 @@ Passengers under 18 or aged 65 and over receive a discount if they have a valid 
 ## What eyemind concludes
 
 ```text
-| person |
-| --- |
-| Alice |
-| Carol |
+### discount(?person)
+
+- discount(Alice)
+- discount(Carol)
 ```
 
 ## What the proof establishes
 
 Alice qualifies at 16 and Carol at 72. Bob falls between the age bands.
 David has no valid ticket. The proof covers the complete answer and the
-four checks, including the two passengers absent from the table of answers.
+four checks, including the two passengers absent from the answers.
 The verdict is **checked**.
 
 ## Try it

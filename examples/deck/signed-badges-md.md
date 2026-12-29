@@ -16,8 +16,8 @@ changes a message on its way?
 In 1996 Matt Blaze, Joan Feigenbaum and Jack Lacy presented PolicyMaker, a system for
 [decentralized trust management](https://doi.org/10.1109/SECPRI.1996.502679). A certificate usually
 binds a key to a name. In trust management a policy says what a key is
-trusted for, as [RFC 2704](https://datatracker.ietf.org/doc/html/rfc2704) explains. The table `mayState`
-of this page is such a policy. The signatures follow the W3C Recommendation
+trusted for, as [RFC 2704](https://datatracker.ietf.org/doc/html/rfc2704) explains. The list of `mayState` facts
+on this page is such a policy. The signatures follow the W3C Recommendation
 [Data Integrity EdDSA Cryptosuites](https://www.w3.org/TR/vc-di-eddsa/) of 15 May 2025.
 
 ## What we tell eyemind
@@ -60,57 +60,53 @@ valid signature of a party that may make that kind of statement.
 
 What the messages say. The last place holds the message.
 
-- requester(?request, ?person, ?message) is [requester](https://example.org/badges#requester)
-- department(?request, ?department, ?message) is [department](https://example.org/badges#department)
-- clearance(?person, ?level, ?message) is [clearance](https://example.org/badges#clearance)
-- sameAs(?department, ?other, ?message) is [same as](http://www.w3.org/2002/07/owl#sameAs)
-- claimedMinimum(?department, ?level, ?message) is [required clearance](https://example.org/badges#requiredClearance)
+- requester(?request, ?person, ?message) is [requester]
+- department(?request, ?department, ?message) is [department]
+- clearance(?person, ?level, ?message) is [clearance]
+- sameAs(?department, ?other, ?message) is [same as]
+- claimedMinimum(?department, ?level, ?message) is [required clearance]
 
 What is known about the messages: their number, and the key of each signature
 that was checked.
 
-- payload(?envelope, ?message) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
-- number(?envelope, ?number) is [number](https://eyereasoner.github.io/eyemind/vocab/message#offset)
-- signed(?message, ?key) is [verified key](https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey)
+- payload(?envelope, ?message) is [payload]
+- number(?envelope, ?number) is [number]
+- signed(?message, ?key) is [verified key]
 
 What the owner of the doors says: who holds which key, and what the
 departments require.
 
-- holder(?key, ?party) is [controller](https://w3id.org/security#controller)
-- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+- holder(?key, ?party) is [controller]
+- requires(?department, ?level) is [required clearance]
 
 ## Facts
 
-### mayState
-
 Nobody may state a required clearance in a message.
 
-| Party                                                     | Statement                                              |
-| --------------------------------------------------------- | ------------------------------------------------------ |
-| [badge readers](https://example.org/badges#readers)       | [requester](https://example.org/badges#requester)      |
-| [badge readers](https://example.org/badges#readers)       | [department](https://example.org/badges#department)    |
-| [HR office](https://example.org/badges#hrOffice)          | [clearance](https://example.org/badges#clearance)      |
-| [security office](https://example.org/badges#security)    | [same as](http://www.w3.org/2002/07/owl#sameAs)        |
+- mayState([badge readers], [requester])
+- mayState([badge readers], [department])
+- mayState([HR office], [clearance])
+- mayState([security office], [same as])
 
 ## Rules
 
-### says(?message, [requester](https://example.org/badges#requester))
+### says(?message, [requester])
 
 - requester(?request, ?person, ?message)
 
-### says(?message, [department](https://example.org/badges#department))
+### says(?message, [department])
 
 - department(?request, ?department, ?message)
 
-### says(?message, [clearance](https://example.org/badges#clearance))
+### says(?message, [clearance])
 
 - clearance(?person, ?level, ?message)
 
-### says(?message, [same as](http://www.w3.org/2002/07/owl#sameAs))
+### says(?message, [same as])
 
 - sameAs(?department, ?other, ?message)
 
-### says(?message, [required clearance](https://example.org/badges#requiredClearance))
+### says(?message, [required clearance])
 
 - claimedMinimum(?department, ?level, ?message)
 
@@ -135,21 +131,21 @@ Nobody may state a required clearance in a message.
 ### minimum(?department, ?level)
 
 - sameAs(?department, ?other, ?message)
-- accepted(?message, [same as](http://www.w3.org/2002/07/owl#sameAs))
+- accepted(?message, [same as])
 - requires(?other, ?level)
 
 ### asks(?person, ?department, ?request)
 
 - requester(?request, ?person, ?message)
 - department(?request, ?department, ?message)
-- accepted(?message, [requester](https://example.org/badges#requester))
-- accepted(?message, [department](https://example.org/badges#department))
+- accepted(?message, [requester])
+- accepted(?message, [department])
 
 ### granted(?person, ?department)
 
 - asks(?person, ?department, ?request)
 - clearance(?person, ?level, ?message)
-- accepted(?message, [clearance](https://example.org/badges#clearance))
+- accepted(?message, [clearance])
 - minimum(?department, ?minimum)
 - ?level >= ?minimum
 
@@ -166,31 +162,49 @@ Nobody may state a required clearance in a message.
 
 ## Expectations
 
-- [x] granted([Alice](https://example.org/badges#alice), [payroll](https://example.org/badges#payroll))
-- [ ] granted([Mallory](https://example.org/badges#mallory), [finance](https://example.org/badges#finance))
-- [ ] granted([Bob](https://example.org/badges#bob), [finance](https://example.org/badges#finance))
+- [x] granted([Alice], [payroll])
+- [ ] granted([Mallory], [finance])
+- [ ] granted([Bob], [finance])
+
+[requester]: https://example.org/badges#requester
+[department]: https://example.org/badges#department
+[clearance]: https://example.org/badges#clearance
+[same as]: http://www.w3.org/2002/07/owl#sameAs
+[required clearance]: https://example.org/badges#requiredClearance
+[payload]: https://eyereasoner.github.io/eyemind/vocab/message#payload
+[number]: https://eyereasoner.github.io/eyemind/vocab/message#offset
+[verified key]: https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey
+[controller]: https://w3id.org/security#controller
+[badge readers]: https://example.org/badges#readers
+[HR office]: https://example.org/badges#hrOffice
+[security office]: https://example.org/badges#security
+[Alice]: https://example.org/badges#alice
+[payroll]: https://example.org/badges#payroll
+[Mallory]: https://example.org/badges#mallory
+[finance]: https://example.org/badges#finance
+[Bob]: https://example.org/badges#bob
 ```
 
 ## What eyemind concludes
 
 ```text
-| person | department |
-| --- | --- |
-| [Alice](https://example.org/badges#alice) | [finance](https://example.org/badges#finance) |
-| [Alice](https://example.org/badges#alice) | [payroll](https://example.org/badges#payroll) |
+### granted(?person, ?department)
 
-| person | department |
-| --- | --- |
-| [Bob](https://example.org/badges#bob) | [finance](https://example.org/badges#finance) |
-| [Mallory](https://example.org/badges#mallory) | [finance](https://example.org/badges#finance) |
-| [Mallory](https://example.org/badges#mallory) | [payroll](https://example.org/badges#payroll) |
+- granted([Alice], [finance])
+- granted([Alice], [payroll])
 
-| number | statement |
-| --- | --- |
-| 3 | [same as](http://www.w3.org/2002/07/owl#sameAs) |
-| 4 | [clearance](https://example.org/badges#clearance) |
-| 5 | [clearance](https://example.org/badges#clearance) |
-| 6 | [required clearance](https://example.org/badges#requiredClearance) |
+### refused(?person, ?department)
+
+- refused([Bob], [finance])
+- refused([Mallory], [finance])
+- refused([Mallory], [payroll])
+
+### ignored(?number, ?statement)
+
+- ignored(3, [same as])
+- ignored(4, [clearance])
+- ignored(5, [clearance])
+- ignored(6, [required clearance])
 ```
 
 Four messages are ignored, each for its own reason. HR signed message 3, but may not
@@ -226,6 +240,6 @@ node bin/eyemind.js --explain --owl2rl examples/signed-badges-md.md examples/dat
 node bin/eyemind.js --check-proof examples/proof/signed-badges-md.md --to md --owl2rl examples/signed-badges-md.md examples/data/signed-badges-md.ttl examples/data/signed-badges-md.trig
 ```
 
-Add a row to `mayState` that lets the HR office state `same as`. Message 3 then counts,
+Add the fact `- mayState([HR office], [same as])`. Message 3 then counts,
 Mallory enters finance, and the expectation that this does not happen fails. `tools/signed-badges.js` writes the
 signed messages, so you can change what they say.

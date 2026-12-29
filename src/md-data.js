@@ -14,7 +14,7 @@ const INTEGERS = new Set(['integer', 'long', 'int', 'short', 'byte', 'nonNegativ
   'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte']);
 const isIri = (term) => term instanceof Struct && term.name === 'iri';
 
-// Numbers and dates become those of tables. Every other literal is its text,
+// Numbers and dates become those of facts. Every other literal is its text,
 // so a comparison that needs a number or date stops instead of guessing.
 export function rdfValue(term) {
   if (typeof term === 'string') return term.normalize();
@@ -74,10 +74,10 @@ export function dataFacts(inputs, relations) {
 // Refuse data that no item can read.
 function checkData(inputs, relations) {
   const [first] = inputs;
-  if (first && !relations.length) throw new EyemindError(`${first.name}: Logic Markdown reads RDF data through a ## Data section, with items such as - age(?person, ?years) is [age](https://example.org/age)`);
+  if (first && !relations.length) throw new EyemindError(`${first.name}: Logic Markdown reads RDF data through a relation named by its property, such as [age](https://example.org/age)(?person, ?years), or an item under ## Data such as - age(?person, ?years) is [age](https://example.org/age)`);
   const log = inputs.find((input) => input.log);
   if (log && !relations.some((relation) => placed(relation) || relation.iri.startsWith(MESSAGE_NS))) {
-    throw new EyemindError(`${log.name}: no relation under ## Data can read this replayed RDF Message Log; give one a last place for the message, as in age(?person, ?years, ?message), or read each message on its own with --stream-messages`);
+    throw new EyemindError(`${log.name}: no relation can read this replayed RDF Message Log; give one a last place for the message, as in age(?person, ?years, ?message), or read each message on its own with --stream-messages`);
   }
 }
 

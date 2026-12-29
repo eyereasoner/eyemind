@@ -38,33 +38,19 @@ cannot name** without mixing them up with anybody else?
 
 ## Facts
 
-### person
+- person(Ann)
+- person(Bob)
 
-| Name |
-| --- |
-| Ann |
-| Bob |
+Dan and Fay are children of Eve.
 
-### knownParent
+- knownParent(Dan, Eve)
+- knownParent(Fay, Eve)
 
-| Child | Parent |
-| --- | --- |
-| Dan | Eve |
-| Fay | Eve |
+- ordered(Carl, lamp)
+- ordered(Carl, desk)
+- ordered(Dora, chair)
 
-### ordered
-
-| Customer | Product |
-| --- | --- |
-| Carl | lamp |
-| Carl | desk |
-| Dora | chair |
-
-### colleague
-
-| One | Other |
-| --- | --- |
-| Ann | Dora |
+- colleague(Ann, Dora)
 
 ## Rules
 
@@ -126,40 +112,32 @@ An unnamed thing can take part in further rules like any other.
 ```text
 ### hasParent(?child, ?parent)
 
-| child | parent |
-| --- | --- |
-| Ann | *parent 1* |
-| Bob | *parent 2* |
-| Dan | Eve |
-| Fay | Eve |
+- hasParent(Ann, *parent 1*)
+- hasParent(Bob, *parent 2*)
+- hasParent(Dan, Eve)
+- hasParent(Fay, Eve)
 
 ### sibling(?one, ?other)
 
-| one | other |
-| --- | --- |
-| Dan | Fay |
-| Fay | Dan |
+- sibling(Dan, Fay)
+- sibling(Fay, Dan)
 
 ### invoice(?customer, ?invoice)
 
-| customer | invoice |
-| --- | --- |
-| Carl | *invoice 1* |
-| Dora | *invoice 2* |
+- invoice(Carl, *invoice 1*)
+- invoice(Dora, *invoice 2*)
 
 ### attends(?person, ?meeting)
 
-| person | meeting |
-| --- | --- |
-| Ann | *meeting 1* |
-| Dora | *meeting 1* |
+- attends(Ann, *meeting 1*)
+- attends(Dora, *meeting 1*)
 ```
 
 ## What the proof establishes
 
 The verdict is **checked**. The checker rebuilds each unnamed thing from its
 rule and the values in the head. Ann and Bob have different parents, so
-nothing makes them siblings. Dan and Fay share Eve. The two rows for
+nothing makes them siblings. Dan and Fay share Eve. The two answers with
 `meeting 1` are about one meeting.
 
 The numbers belong to this answer. Another question can number the same
@@ -173,7 +151,7 @@ node bin/eyemind.js --explain examples/existential-rules-md.md
 node bin/eyemind.js --prove-and-check --to md examples/existential-rules-md.md
 ```
 
-Add the row `| Carl |` to `person`. Carl gets a parent and keeps the single invoice.
+Add the fact `- person(Carl)`. Carl gets a parent and keeps the single invoice.
 
 Then add a rule `person(?parent)` with the condition `hasParent(?child, ?parent)`.
 Every new parent would now need a parent. eyemind refuses the program and

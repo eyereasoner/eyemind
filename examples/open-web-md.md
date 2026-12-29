@@ -9,28 +9,22 @@ of RSS 1.0 include Swartz too. How far does that work reach?
 
 ## Facts
 
-Each link names one thing. Follow it to check the row. Several people
-contributed to all of these. The table follows one of them.
+Each link names one thing. Follow it to check the fact. Several people
+contributed to all of these. The list follows one of them, with a source for each.
 
-### contributed
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+- contributed([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- contributed([Aaron Swartz], [RDF], [RDF Core Working Group])
+- contributed([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
 
-| Person | Work | According to |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Markdown](https://daringfireball.net/projects/markdown/) | [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RDF](https://www.w3.org/RDF/) | [RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html) |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Creative Commons](https://creativecommons.org/) | [Remembering Aaron Swartz](https://creativecommons.org/2013/01/12/remembering-aaron-swartz/) |
+The first work builds on the second.
 
-### buildsOn
-
-| Work | Earlier work |
-| --- | --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) | [HTML](https://html.spec.whatwg.org/multipage/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) | [John Gruber's Markdown](https://daringfireball.net/projects/markdown/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) | [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) | [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [RDF](https://www.w3.org/RDF/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) | [RDF](https://www.w3.org/RDF/) |
+- buildsOn([Markdown], [HTML])
+- buildsOn([CommonMark], [John Gruber's Markdown])
+- buildsOn([GitHub Flavored Markdown], [CommonMark])
+- buildsOn([Logic Markdown], [GitHub Flavored Markdown])
+- buildsOn([RSS 1.0], [RDF])
+- buildsOn([JSON-LD], [RDF])
 
 ## Rules
 
@@ -47,13 +41,27 @@ Work rests on a person's contribution directly, or through anything it builds on
 
 ## Questions
 
-- restsOn(?work, [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn(?work, [Aaron Swartz])
 
 ## Expectations
 
 The last box stays empty. Markdown builds on HTML, and the rule never
 credits a contribution backwards.
 
-- [x] restsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [Aaron Swartz](http://www.aaronsw.com/))
-- [x] restsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [Aaron Swartz](http://www.aaronsw.com/))
-- [ ] restsOn([HTML](https://html.spec.whatwg.org/multipage/), [Aaron Swartz](http://www.aaronsw.com/))
+- [x] restsOn([Logic Markdown], [Aaron Swartz])
+- [x] restsOn([JSON-LD], [Aaron Swartz])
+- [ ] restsOn([HTML], [Aaron Swartz])
+
+[Aaron Swartz]: http://www.aaronsw.com/
+[Markdown]: https://daringfireball.net/projects/markdown/
+[CommonMark]: https://spec.commonmark.org/0.31.2/
+[RSS 1.0]: https://web.resource.org/rss/1.0/spec
+[RDF]: https://www.w3.org/RDF/
+[RDF Core Working Group]: https://www.w3.org/2001/sw/RDFCore/members.html
+[Creative Commons]: https://creativecommons.org/
+[Remembering Aaron Swartz]: https://creativecommons.org/2013/01/12/remembering-aaron-swartz/
+[HTML]: https://html.spec.whatwg.org/multipage/
+[John Gruber's Markdown]: https://daringfireball.net/projects/markdown/
+[GitHub Flavored Markdown]: https://github.github.com/gfm/
+[Logic Markdown]: https://eyereasoner.github.io/eyemind/MD-SPEC
+[JSON-LD]: https://www.w3.org/TR/json-ld11/

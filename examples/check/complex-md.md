@@ -6,63 +6,45 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### squareRoot(?root, minus 1)
 
-| root |
-| --- |
-| i |
-| minus i |
+- squareRoot(i, minus 1)
+- squareRoot(minus i, minus 1)
 
 ### squareRoot(?root, 3 + 4i)
 
-| root |
-| --- |
-| 2 + i |
-| minus 2 - i |
+- squareRoot(2 + i, 3 + 4i)
+- squareRoot(minus 2 - i, 3 + 4i)
 
 ### times(i, ?x, ?turned)
 
-| x | turned |
-| --- | --- |
-| 1 | i |
-| 3 + 4i | minus 4 + 3i |
-| i | minus 1 |
-| minus 1 | minus i |
-| minus i | 1 |
+- times(i, 1, i)
+- times(i, 3 + 4i, minus 4 + 3i)
+- times(i, i, minus 1)
+- times(i, minus 1, minus i)
+- times(i, minus i, 1)
 
 ### power(minus 1, half, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 6.123233995736766e-17 | 1.0e0 |
+- power(minus 1, half, 6.123233995736766e-17, 1.0e0)
 
 ### power(e, pi times i, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| -1.0e0 | 1.2246467991473532e-16 |
+- power(e, pi times i, -1.0e0, 1.2246467991473532e-16)
 
 ### power(i, i, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.20787957635076193e0 | 0.0e0 |
+- power(i, i, 0.20787957635076193e0, 0.0e0)
 
 ### power(e, minus half pi, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.20787957635076193e0 | 0.0e0 |
+- power(e, minus half pi, 0.20787957635076193e0, 0.0e0)
 
 ### arcsine(2, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 1.5707963267948966e0 | 1.3169578969248166e0 |
+- arcsine(2, 1.5707963267948966e0, 1.3169578969248166e0)
 
 ### arccosine(2, ?real, ?imaginary)
 
-| real | imaginary |
-| --- | --- |
-| 0.0e0 | -1.3169578969248166e0 |
+- arccosine(2, 0.0e0, -1.3169578969248166e0)
 
 ## What was checked
 

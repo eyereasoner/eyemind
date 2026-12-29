@@ -9,10 +9,10 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 **Abstract**
 
 Logic Markdown gives a small set of Markdown constructs a precise reading
-as Logic Script (LS). A table supplies facts, RDF data can supply more, a list supplies the conditions
+as Logic Script (LS). A list supplies facts, RDF data can supply more, another list supplies the conditions
 of a rule and a task list tests the results. The rest of the document can
 explain the policy. What the reader sees is what the program says. Text
-needs no quotes, and a link names a thing on the web or a blank node of its page.
+needs no quotes, and a link names a thing on the web, an RDF property or a blank node of its page.
 Rules can calculate, existential rules can say that something exists, and a heading with `or` keeps several possibilities open. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance/).
 
@@ -37,7 +37,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 ## 1. Scope
 
 This specification defines a line-oriented subset for UTF-8 `.md` files.
-It uses the appearance of tables and task lists in
+It uses the appearance of task lists in
 [GitHub Flavored Markdown](https://github.github.com/gfm/). It reads the
 source directly. It does not interpret HTML, execute code, retrieve links or
 parse natural language. Within values it reads links and refuses other inline
@@ -62,13 +62,13 @@ ends the preceding section. Five exact level two titles open logical sections.
 | Heading | Meaning |
 | --- | --- |
 | `## Data` | Each bullet names a relation for an RDF property or class. |
-| `## Facts` | Each level three heading names a table. |
+| `## Facts` | Each bullet states one fact. |
 | `## Rules` | Each level three heading gives one rule head, or alternatives. |
 | `## Questions` | Each bullet asks one question. |
 | `## Expectations` | Each bullet tests one ground question. |
 
-A heading ends the current table or rule. A bullet starts with `-`, `+`
-or `*` and whitespace. Each heading, bullet or table row occupies one
+A heading ends the current rule. A bullet starts with `-`, `+`
+or `*` and whitespace. Each heading or bullet occupies one
 line. Ignore surrounding whitespace, blank lines, lines indented by at least four
 spaces or a tab, and other prose, except as stated below. A fence of three or more backticks or
 tildes with up to three leading spaces hides lines through a closing fence
@@ -86,9 +86,8 @@ or fact changes the answers. Reject the following lines outside fences and comme
   - a line that starts with one to nine digits, a period or closing parenthesis, and whitespace;
   - a line that starts with `-`, `+` or `*` directly followed by a Unicode letter, `?`, `(` or `[`,
     unless it starts with `*` and has another `*`;
-  - a line of prose directly after a bullet, without a blank line, comment or fence between them.
-- In `## Facts`, a bullet, and a line of prose with a pipe outside values and code spans.
-- In the other four sections, a line that starts with a pipe.
+  - a line of prose directly after a bullet, without a blank line, comment or fence between them;
+  - a line that starts with a pipe, because facts are bullets and not table rows.
 - A heading that resembles one of the five titles without being that level two heading. Headings below
   level two inside a logical section are exempt.
 - A line of only `=` or only `-` directly after a line that resembles one of the five titles.
@@ -100,6 +99,22 @@ and whitespace at its end, it equals that title in lower case or, except for `Da
 insertions, deletions or replacements of a letter turn one into the other.
 
 ## 3. Facts
+
+A fact is a bullet with one ground atom: a relation followed by one or more values in parentheses, separated by commas. Repeating
+a fact has no effect.
+
+```markdown
+## Facts
+
+- passenger(Alice, 16)
+- [type]([Socrates], [Human])
+
+[type]: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+[Socrates]: http://example.org/socrates#Socrates
+[Human]: http://example.org/socrates#Human
+```
+
+Reject a fact with a variable, a comparison, `or`, `not`, `never`, `certain` or `open`. A level three heading in this section is prose.
 
 A name starts with an ASCII letter followed by ASCII letters, digits or
 underscores. Case matters. Relations and variables have names. A variable
@@ -118,6 +133,7 @@ A value has one of these forms.
 | Link | `[Ada](https://example.org/ada)` | The IRI in parentheses. |
 | Address | `<https://example.org/ada>` | The IRI in angle brackets. |
 | Local link | `[the museum](#museum)` | The blank node with this name in its file. |
+| Reference | `[Ada]` | The value of the link with this label and the address that the file gives it. |
 
 An integer is a sequence of decimal digits with an optional minus sign. A decimal
 adds a period and digits. A **float** is an integer or a decimal followed by `e`,
@@ -141,7 +157,7 @@ Strings and local names are compared in Unicode Normalization Form C, so an acce
 letter is the same whether it is written with one code point or two.
 Plain text starts with a Unicode letter or digit. It has no control character,
 line separator, double quote, backtick, asterisk, angle bracket, square
-bracket, backslash or pipe. It includes names, `true` and `false`. A run of
+bracket, backslash or pipe. In an atom a comma ends it. It includes names, `true` and `false`. A run of
 space separators denotes one space, as in rendered Markdown. Reject text
 made only of digits, commas and periods unless it is a number, text with the form of a
 float or date that is refused above, text that
@@ -165,16 +181,38 @@ have the same characters. The scope of the identifier is its file, as
 [RDF](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes) prescribes for a document.
 The name need not match a heading.
 
+A **reference** is the label of a link in square brackets, without an address. The file gives the address on a line of its own,
+the **definition** of the label, as Markdown does.
+
+```markdown
+- mayState([HR office], [clearance])
+
+[HR office]: https://example.org/badges#hrOffice
+[clearance]: https://example.org/badges#clearance
+```
+
+- A definition is a label in square brackets, a colon, optional whitespace, and an address that a link can have in parentheses. It can stand
+  anywhere in the file outside fences, comments and indented lines, before or after its use. It cannot directly follow a line of prose or a bullet, because
+  Markdown would read it as part of them. Such a line, and one with any other address, defines nothing.
+- Two labels are the same when they are equal in lower case and in Normalization Form C, with each run of whitespace as one space. Two definitions
+  of a label in one file must have the same address.
+- A reference can stand wherever a link can in the facts, rules, questions, expectations and `## Data` items, and means the link with its own label and
+  the defined address. Reject a reference without a definition. A bracket pair directly followed by `[`, or by an address in parentheses, is no
+  reference, and neither is the box of an expectation.
+- A definition also gives its address a label for the answers, when no link or reference in the file does.
+
 Blank nodes are compared as names. A blank node equals itself and differs from
 every other value, although RDF leaves open that two blank nodes denote one resource.
 
-A table begins with a name in a level three heading. Rows begin and end
-with a pipe. Split cells at pipes outside quoted strings and trim each cell.
-The first row gives distinct nonempty column labels. The second row has
-at least three dashes per cell, optionally with a colon at either end.
-Every row has the same positive number of cells. Each following row gives
-one value per column, in order. A table may have no data rows. Repeating
-a fact has no effect.
+A relation is named by a word, or by the IRI of an RDF property. In the second case it is written as a link, a reference or an address in angle brackets, directly before the
+parentheses.
+
+- Such an atom has two places, the subject and the value of the property. It can have a third for the graph or message, as in Section 3.1. Reject any other
+  number, and a local link as a relation. The members of a class are written with the property `rdf:type`, as in `[type](?x, [Human])`.
+- The IRI names the same relation in every file. With two and with three places it is two relations, and neither says anything about the other.
+- The triples of the RDF inputs with this property are facts of the relation, as if Section 3.1 had an item for it. No item is needed. Such a
+  relation is known even when neither the page nor the RDF inputs have a fact of it.
+- An item under `## Data` names a relation of its own. A fact or rule of the page for `age` adds nothing to the property that the item selects.
 
 ### 3.1 RDF data
 
@@ -183,9 +221,13 @@ Each bullet under `## Data` selects triples of the RDF inputs as facts of a rela
 ```markdown
 ## Data
 
-- loan(?loan) is a [Loan](https://example.org/library#Loan)
-- due(?loan, ?date) is [due on](https://example.org/library#dueOn)
-- score(?place, ?score, ?graph) is [score](https://example.org/score)
+- loan(?loan) is a [Loan]
+- due(?loan, ?date) is [due on]
+- score(?place, ?score, ?graph) is [score]
+
+[Loan]: https://example.org/library#Loan
+[due on]: https://example.org/library#dueOn
+[score]: https://example.org/score
 ```
 
 | Form | Facts |
@@ -195,10 +237,10 @@ Each bullet under `## Data` selects triples of the RDF inputs as facts of a rela
 | `name(?s) is a LINK` | The subject of each `rdf:type` triple whose object is the IRI, in every graph. `is an` means the same. |
 | `name(?s, ?g) is a LINK` | The same for named graphs only, with the name of the graph. |
 
-`LINK` is a link or an address with an IRI. The places are different variables, whose
+`LINK` is a link, a reference or an address with an IRI. The places are different variables, whose
 names only inform the reader. Several items may name one relation, and one IRI may occur in several items. Such a
-relation can also have a table and rules, and then has the facts of all of them. Without RDF inputs the items
-state no facts. RDF inputs without any item under `## Data` are an error. Triples that no item
+relation can also have facts and rules on the page, and then has the facts of all of them. Without RDF inputs the items
+state no facts. RDF inputs without any item under `## Data` or relation named by an address are an error. Triples that no item
 selects have no effect. No subclass, subproperty or other entailment is added, unless a run asks for a profile of
 Section 3.3.
 
@@ -317,10 +359,10 @@ checked with the messages and keys, whose signatures are verified again.
 
 ## 4. Rules
 
-An atom is a name followed by one or more comma-separated values or
+An atom is a relation, a name or an address as in Section 3, followed by one or more comma-separated values or
 variables in parentheses. Commas inside quoted strings and links do not
 separate arguments. Whitespace around arguments is optional.
-Every relation must have a table, a rule head or an item under `## Data`, and one consistent arity.
+Every relation named by a word must have a fact, a rule head or an item under `## Data`, and one consistent arity.
 
 Each bullet below a rule head is a positive atom, `not` followed by
 whitespace and an atom, `some` followed by whitespace and a variable, a
@@ -477,7 +519,7 @@ any of these forms, a document has a single case and none of this applies.
 
 ### 4.2 Unknown amounts
 
-A comparison can be about amounts that no table gives. A question then asks
+A comparison can be about amounts that no fact gives. A question then asks
 what holds whatever they are.
 
 ```markdown
@@ -494,7 +536,7 @@ what holds whatever they are.
 - income(Ann) + income(Bob) <= 49482.95
 ```
 
-With both parents in the table `parent`, `certain within(student)` holds. With a
+With both parents as facts of `parent`, `certain within(student)` holds. With a
 limit of 45000 it does not, and `open within(student)` gives a case with an
 amount for each income.
 
@@ -535,13 +577,13 @@ In order, write a level three heading with the question text and then the
 answer, separating blocks by one blank line. End with a newline.
 A ground question returns `Yes.` or `No.`. Otherwise project the distinct
 matching tuples onto the variables in first occurrence order. Write
-`No answers.` for an empty result. For a nonempty result write a table
-with the variable names without question marks, a separator row of `---`
-cells and one row per tuple in lexicographic order. Values follow the LS term order,
-with decimals placed among the numbers by their numerical value. Use outer
-pipes and one space on each side of every cell. The answer to an `open` question is always
-a table or `No answers.`. Its last column, `open case`, gives for each tuple the literals of
-one case without the literal asked about, separated by a comma and a space. Atoms come
+`No answers.` for an empty result. For a nonempty result write a list with one
+bullet per tuple, in the lexicographic order of the tuples. Values follow the LS term order,
+with decimals placed among the numbers by their numerical value. Each bullet starts with `-` and a space, and repeats the
+question with the values of the tuple in place of the variables, as in `- discount(Alice)` or `- certain inspect(beetle)`. Write a comma and a space
+between arguments, and every value and address of a relation, also those that the question gives itself, as below. An answer to an atom then has the form of a fact.
+The answer to an `open` question is always a list or `No answers.`. After each literal a colon and a space introduce the literals of
+one case without the literal asked about, separated by a comma and a space, as in `- open rented(cabin): free(barn), never rented(barn)`. Leave out the colon when there are none. Atoms come
 before denials, each in LS term order. Literals that it does not name can go either way. Write an integer in decimal digits. Write
 a decimal with a period and without zeros at its end, so `2.50` becomes `2.5` and `2.0`
 becomes `2`. Write a float as an LS float and add `e0` when that has no exponent, as in
@@ -559,8 +601,20 @@ a space and a number, in single asterisks. Number the blank nodes of each variab
 from 1 in the order in which the document first shows them. A blank node of RDF data has the name `blank node`,
 as in `*blank node 1*`. A triple is its three values between `<<(` and `)>>`. Emphasis is
 no value of Section 3, so such a blank node cannot be mistaken for text. Escape Markdown punctuation in headings, labels
-and other data so a value cannot add a column, make a link or start HTML.
-Links in the text of a question remain links.
+and other data so a value cannot end its bullet, make a link or start HTML.
+Links and references in the text of a question remain links.
+
+Then write each link with a label as a reference, its label in square brackets. After the answers write an empty line and the definition of each label as in
+[Section 3](#3-facts), each on one line, in the order in which the document first shows them. Keep a link whole when its label, compared as in Section 3,
+names more than one thing in the program or in the document, or is `x`, which could read as a checked box. A definition here can also have an address
+with the name of a file. With streaming, the answer to each message has its own definitions.
+
+```markdown
+- mayState([HR office], [clearance])
+
+[HR office]: https://example.org/badges#hrOffice
+[clearance]: https://example.org/badges#clearance
+```
 
 When no case is left, the document has the sentence `The facts and rules contradict each other,
 so no question has an answer.` on one line in place of the questions, and the exit status is 65.
@@ -570,7 +624,7 @@ The LS translation represents an IRI as `iri(Text)` and the blank node of a loca
 `'$date'(Year, Month, Day)`. A blank node of RDF data is `bnode(Scope, Label)`, whose scope tells its input and message, and a triple term `triple(S, P, O)`. A blank
 node of an existential rule is the Skolem term of LS Section 8.2 for a head variable
 that the body leaves open. The translation prefixes relation names with
-`$md:` and numbers variables from `V0` within each rule and question. It emits the facts of tables, those of RDF data in input order, then all rules,
+`$md:` and numbers variables from `V0` within each rule and question. For a relation named by an address, the name after `$md:` is the IRI. It emits the facts of the page, those of RDF data in input order, then all rules,
 then one projection rule and query per question. Projection predicates
 are `$answer:0`, `$answer:1` and so on. The case of an `open` question is their last argument. A ground projection is a nullary atom.
 The proof checks these projections before presentation and sorting.
@@ -594,11 +648,9 @@ holds the statements of the Logic Script proof, so checking it means the same.
 ```markdown
 ### discount(Alice)
 
-Clause 5, line 21:
+Clause 5, line 19:
 
-| ?person | ?age |
-| --- | --- |
-| Alice | 16 |
+?person = Alice, ?age = 16
 
 - passenger(Alice, 16, true)
 - ?age must be a number or a date
@@ -611,15 +663,16 @@ sections, of which the last three are left out when empty.
 | Section | Contents |
 | --- | --- |
 | `## Answers` | The claims, under their questions as in Section 5. Claims of a contradiction are a list. |
-| `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, or the input of a fact of RDF data, a table with the value of each variable, and the conditions with these values. A disjunction in a rule of a profile (Section 3.3) has `By its parts:` and the goals that solved it instead. |
-| `## Derived facts` | Each listing, with the pattern as heading and its facts in a table. |
+| `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, or the input of a fact of RDF data, a line with the value of each variable, and the conditions with these values. A disjunction in a rule of a profile (Section 3.3) has `By its parts:` and the goals that solved it instead. |
+| `## Derived facts` | Each listing, with the pattern as heading and its facts in a list. |
 | `## Calls` | Each call table in the same form. `Yes.` and `No.` answer a call without variables. |
 
 `question N(...)` is an answer to the Nth question, and `some x(...)` is the thing
 that a rule introduces for `some ?x` from the values in parentheses. Relations with a
 colon in their name, such as `cases:solve`, belong to the rules that
 implement Sections 4.1 and 4.2. A term without a notation here is written as Logic Script
-text in a code span.
+text in a code span. Links are written as references with their definitions at the end, as in Section 5. A document in which every
+link is whole, without any definition, is the same proof.
 
 A reader takes the claims, values, calls and listings from the document, and the
 conclusions and conditions of a step from the clause it cites in the program.

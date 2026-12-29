@@ -9,18 +9,14 @@ An alert belongs to the message that reports the high temperature.
 
 ## Data
 
-- sensor(?reading, ?sensor, ?payload) is [sensor](https://example.org/alerts#sensor)
-- temperature(?reading, ?degrees, ?payload) is [temperature](https://example.org/alerts#temperature)
-- payload(?message, ?payload) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
-- offset(?message, ?number) is [offset](https://eyereasoner.github.io/eyemind/vocab/message#offset)
+- sensor(?reading, ?sensor, ?payload) is [sensor]
+- temperature(?reading, ?degrees, ?payload) is [temperature]
+- payload(?message, ?payload) is [payload]
+- offset(?message, ?number) is [offset]
 
 ## Facts
 
-### limit
-
-| Degrees |
-| ------- |
-| 25      |
+- limit(25)
 
 ## Rules
 
@@ -39,4 +35,10 @@ An alert belongs to the message that reports the high temperature.
 
 ## Expectations
 
-- [x] alert(2, [sensor A](https://example.org/alerts#sensorA), 29)
+- [x] alert(2, [sensor A], 29)
+
+[sensor]: https://example.org/alerts#sensor
+[temperature]: https://example.org/alerts#temperature
+[payload]: https://eyereasoner.github.io/eyemind/vocab/message#payload
+[offset]: https://eyereasoner.github.io/eyemind/vocab/message#offset
+[sensor A]: https://example.org/alerts#sensorA

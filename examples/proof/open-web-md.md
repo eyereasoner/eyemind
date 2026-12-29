@@ -2,277 +2,240 @@
 
 ## Answers
 
-### restsOn(?work, [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn(?work, [Aaron Swartz])
 
-| work |
-| --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [RDF](https://www.w3.org/RDF/) |
-| [Creative Commons](https://creativecommons.org/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+- restsOn([Markdown], [Aaron Swartz])
+- restsOn([RSS 1.0], [Aaron Swartz])
+- restsOn([RDF], [Aaron Swartz])
+- restsOn([Creative Commons], [Aaron Swartz])
+- restsOn([CommonMark], [Aaron Swartz])
+- restsOn([JSON-LD], [Aaron Swartz])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- restsOn([Logic Markdown], [Aaron Swartz])
 
 ## Steps
 
-### question 1([Markdown](https://daringfireball.net/projects/markdown/))
+### question 1([Markdown])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
+?work = [Markdown]
 
-- restsOn([Markdown](https://daringfireball.net/projects/markdown/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([Markdown], [Aaron Swartz])
 
-### restsOn([Markdown](https://daringfireball.net/projects/markdown/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([Markdown], [Aaron Swartz])
 
-Clause 11, line 39:
+Clause 11, line 33:
 
-| ?person | ?work | ?source |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Markdown](https://daringfireball.net/projects/markdown/) | [CommonMark](https://spec.commonmark.org/0.31.2/) |
+?person = [Aaron Swartz], ?work = [Markdown], ?source = [CommonMark]
 
-- contributed([Aaron Swartz](http://www.aaronsw.com/), [Markdown](https://daringfireball.net/projects/markdown/), [CommonMark](https://spec.commonmark.org/0.31.2/))
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
 
-### question 1([RSS 1.0](https://web.resource.org/rss/1.0/spec))
+### question 1([RSS 1.0])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
+?work = [RSS 1.0]
 
-- restsOn([RSS 1.0](https://web.resource.org/rss/1.0/spec), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([RSS 1.0], [Aaron Swartz])
 
-### restsOn([RSS 1.0](https://web.resource.org/rss/1.0/spec), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([RSS 1.0], [Aaron Swartz])
 
-Clause 11, line 39:
+Clause 11, line 33:
 
-| ?person | ?work | ?source |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
+?person = [Aaron Swartz], ?work = [RSS 1.0], ?source = [RSS 1.0]
 
-- contributed([Aaron Swartz](http://www.aaronsw.com/), [RSS 1.0](https://web.resource.org/rss/1.0/spec), [RSS 1.0](https://web.resource.org/rss/1.0/spec))
+- contributed([Aaron Swartz], [RSS 1.0], [RSS 1.0])
 
-### question 1([RDF](https://www.w3.org/RDF/))
+### question 1([RDF])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [RDF](https://www.w3.org/RDF/) |
+?work = [RDF]
 
-- restsOn([RDF](https://www.w3.org/RDF/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([RDF], [Aaron Swartz])
 
-### restsOn([RDF](https://www.w3.org/RDF/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([RDF], [Aaron Swartz])
 
-Clause 11, line 39:
+Clause 11, line 33:
 
-| ?person | ?work | ?source |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [RDF](https://www.w3.org/RDF/) | [RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html) |
+?person = [Aaron Swartz], ?work = [RDF], ?source = [RDF Core Working Group]
 
-- contributed([Aaron Swartz](http://www.aaronsw.com/), [RDF](https://www.w3.org/RDF/), [RDF Core Working Group](https://www.w3.org/2001/sw/RDFCore/members.html))
+- contributed([Aaron Swartz], [RDF], [RDF Core Working Group])
 
-### question 1([Creative Commons](https://creativecommons.org/))
+### question 1([Creative Commons])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [Creative Commons](https://creativecommons.org/) |
+?work = [Creative Commons]
 
-- restsOn([Creative Commons](https://creativecommons.org/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([Creative Commons], [Aaron Swartz])
 
-### restsOn([Creative Commons](https://creativecommons.org/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([Creative Commons], [Aaron Swartz])
 
-Clause 11, line 39:
+Clause 11, line 33:
 
-| ?person | ?work | ?source |
-| --- | --- | --- |
-| [Aaron Swartz](http://www.aaronsw.com/) | [Creative Commons](https://creativecommons.org/) | [Remembering Aaron Swartz](https://creativecommons.org/2013/01/12/remembering-aaron-swartz/) |
+?person = [Aaron Swartz], ?work = [Creative Commons], ?source = [Remembering Aaron Swartz]
 
-- contributed([Aaron Swartz](http://www.aaronsw.com/), [Creative Commons](https://creativecommons.org/), [Remembering Aaron Swartz](https://creativecommons.org/2013/01/12/remembering-aaron-swartz/))
+- contributed([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
 
-### question 1([CommonMark](https://spec.commonmark.org/0.31.2/))
+### question 1([CommonMark])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
+?work = [CommonMark]
 
-- restsOn([CommonMark](https://spec.commonmark.org/0.31.2/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([CommonMark], [Aaron Swartz])
 
-### restsOn([CommonMark](https://spec.commonmark.org/0.31.2/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([CommonMark], [Aaron Swartz])
 
-Clause 12, line 43:
+Clause 12, line 37:
 
-| ?work | ?earlier | ?person |
-| --- | --- | --- |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) | [Markdown](https://daringfireball.net/projects/markdown/) | [Aaron Swartz](http://www.aaronsw.com/) |
+?work = [CommonMark], ?earlier = [Markdown], ?person = [Aaron Swartz]
 
-- buildsOn([CommonMark](https://spec.commonmark.org/0.31.2/), [Markdown](https://daringfireball.net/projects/markdown/))
-- restsOn([Markdown](https://daringfireball.net/projects/markdown/), [Aaron Swartz](http://www.aaronsw.com/))
+- buildsOn([CommonMark], [Markdown])
+- restsOn([Markdown], [Aaron Swartz])
 
-### question 1([JSON-LD](https://www.w3.org/TR/json-ld11/))
+### question 1([JSON-LD])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
+?work = [JSON-LD]
 
-- restsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([JSON-LD], [Aaron Swartz])
 
-### restsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([JSON-LD], [Aaron Swartz])
 
-Clause 12, line 43:
+Clause 12, line 37:
 
-| ?work | ?earlier | ?person |
-| --- | --- | --- |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) | [RDF](https://www.w3.org/RDF/) | [Aaron Swartz](http://www.aaronsw.com/) |
+?work = [JSON-LD], ?earlier = [RDF], ?person = [Aaron Swartz]
 
-- buildsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [RDF](https://www.w3.org/RDF/))
-- restsOn([RDF](https://www.w3.org/RDF/), [Aaron Swartz](http://www.aaronsw.com/))
+- buildsOn([JSON-LD], [RDF])
+- restsOn([RDF], [Aaron Swartz])
 
-### question 1([GitHub Flavored Markdown](https://github.github.com/gfm/))
+### question 1([GitHub Flavored Markdown])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
+?work = [GitHub Flavored Markdown]
 
-- restsOn([GitHub Flavored Markdown](https://github.github.com/gfm/), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 
-### restsOn([GitHub Flavored Markdown](https://github.github.com/gfm/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 
-Clause 12, line 43:
+Clause 12, line 37:
 
-| ?work | ?earlier | ?person |
-| --- | --- | --- |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) | [CommonMark](https://spec.commonmark.org/0.31.2/) | [Aaron Swartz](http://www.aaronsw.com/) |
+?work = [GitHub Flavored Markdown], ?earlier = [CommonMark], ?person = [Aaron Swartz]
 
-- buildsOn([GitHub Flavored Markdown](https://github.github.com/gfm/), [CommonMark](https://spec.commonmark.org/0.31.2/))
-- restsOn([CommonMark](https://spec.commonmark.org/0.31.2/), [Aaron Swartz](http://www.aaronsw.com/))
+- buildsOn([GitHub Flavored Markdown], [CommonMark])
+- restsOn([CommonMark], [Aaron Swartz])
 
-### question 1([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC))
+### question 1([Logic Markdown])
 
-Clause 13, line 50:
+Clause 13, line 44:
 
-| ?work |
-| --- |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+?work = [Logic Markdown]
 
-- restsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [Aaron Swartz](http://www.aaronsw.com/))
+- restsOn([Logic Markdown], [Aaron Swartz])
 
-### restsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([Logic Markdown], [Aaron Swartz])
 
-Clause 12, line 43:
+Clause 12, line 37:
 
-| ?work | ?earlier | ?person |
-| --- | --- | --- |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) | [GitHub Flavored Markdown](https://github.github.com/gfm/) | [Aaron Swartz](http://www.aaronsw.com/) |
+?work = [Logic Markdown], ?earlier = [GitHub Flavored Markdown], ?person = [Aaron Swartz]
 
-- buildsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [GitHub Flavored Markdown](https://github.github.com/gfm/))
-- restsOn([GitHub Flavored Markdown](https://github.github.com/gfm/), [Aaron Swartz](http://www.aaronsw.com/))
+- buildsOn([Logic Markdown], [GitHub Flavored Markdown])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 
 ## Derived facts
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [RDF](https://www.w3.org/RDF/) |
-| [Creative Commons](https://creativecommons.org/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+- question 1([Markdown])
+- question 1([RSS 1.0])
+- question 1([RDF])
+- question 1([Creative Commons])
+- question 1([CommonMark])
+- question 1([JSON-LD])
+- question 1([GitHub Flavored Markdown])
+- question 1([Logic Markdown])
 
 ### restsOn(?A, ?B)
 
-| ?A | ?B |
-| --- | --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [RDF](https://www.w3.org/RDF/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [Creative Commons](https://creativecommons.org/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) | [Aaron Swartz](http://www.aaronsw.com/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) | [Aaron Swartz](http://www.aaronsw.com/) |
+- restsOn([Markdown], [Aaron Swartz])
+- restsOn([RSS 1.0], [Aaron Swartz])
+- restsOn([RDF], [Aaron Swartz])
+- restsOn([Creative Commons], [Aaron Swartz])
+- restsOn([CommonMark], [Aaron Swartz])
+- restsOn([JSON-LD], [Aaron Swartz])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- restsOn([Logic Markdown], [Aaron Swartz])
 
 ## Calls
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [RDF](https://www.w3.org/RDF/) |
-| [Creative Commons](https://creativecommons.org/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+- question 1([Markdown])
+- question 1([RSS 1.0])
+- question 1([RDF])
+- question 1([Creative Commons])
+- question 1([CommonMark])
+- question 1([JSON-LD])
+- question 1([GitHub Flavored Markdown])
+- question 1([Logic Markdown])
 
-### restsOn(?B, [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn(?B, [Aaron Swartz])
 
-| ?B |
-| --- |
-| [Markdown](https://daringfireball.net/projects/markdown/) |
-| [RSS 1.0](https://web.resource.org/rss/1.0/spec) |
-| [RDF](https://www.w3.org/RDF/) |
-| [Creative Commons](https://creativecommons.org/) |
-| [CommonMark](https://spec.commonmark.org/0.31.2/) |
-| [JSON-LD](https://www.w3.org/TR/json-ld11/) |
-| [GitHub Flavored Markdown](https://github.github.com/gfm/) |
-| [Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC) |
+- restsOn([Markdown], [Aaron Swartz])
+- restsOn([RSS 1.0], [Aaron Swartz])
+- restsOn([RDF], [Aaron Swartz])
+- restsOn([Creative Commons], [Aaron Swartz])
+- restsOn([CommonMark], [Aaron Swartz])
+- restsOn([JSON-LD], [Aaron Swartz])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- restsOn([Logic Markdown], [Aaron Swartz])
 
-### restsOn([HTML](https://html.spec.whatwg.org/multipage/), ?C)
+### restsOn([HTML], ?C)
 
 No answers.
 
-### restsOn([Markdown](https://daringfireball.net/projects/markdown/), ?C)
+### restsOn([Markdown], ?C)
 
-| ?C |
-| --- |
-| [Aaron Swartz](http://www.aaronsw.com/) |
+- restsOn([Markdown], [Aaron Swartz])
 
-### restsOn([CommonMark](https://spec.commonmark.org/0.31.2/), ?C)
+### restsOn([CommonMark], ?C)
 
-| ?C |
-| --- |
-| [Aaron Swartz](http://www.aaronsw.com/) |
+- restsOn([CommonMark], [Aaron Swartz])
 
-### restsOn([GitHub Flavored Markdown](https://github.github.com/gfm/), ?C)
+### restsOn([GitHub Flavored Markdown], ?C)
 
-| ?C |
-| --- |
-| [Aaron Swartz](http://www.aaronsw.com/) |
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 
-### restsOn([RDF](https://www.w3.org/RDF/), ?C)
+### restsOn([RDF], ?C)
 
-| ?C |
-| --- |
-| [Aaron Swartz](http://www.aaronsw.com/) |
+- restsOn([RDF], [Aaron Swartz])
 
-### restsOn([Logic Markdown](https://eyereasoner.github.io/eyemind/MD-SPEC), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([Logic Markdown], [Aaron Swartz])
 
 Yes.
 
-### restsOn([JSON-LD](https://www.w3.org/TR/json-ld11/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([JSON-LD], [Aaron Swartz])
 
 Yes.
 
-### restsOn([HTML](https://html.spec.whatwg.org/multipage/), [Aaron Swartz](http://www.aaronsw.com/))
+### restsOn([HTML], [Aaron Swartz])
 
 No.
+
+[Aaron Swartz]: http://www.aaronsw.com/
+[Markdown]: https://daringfireball.net/projects/markdown/
+[RSS 1.0]: https://web.resource.org/rss/1.0/spec
+[RDF]: https://www.w3.org/RDF/
+[Creative Commons]: https://creativecommons.org/
+[CommonMark]: https://spec.commonmark.org/0.31.2/
+[JSON-LD]: https://www.w3.org/TR/json-ld11/
+[GitHub Flavored Markdown]: https://github.github.com/gfm/
+[Logic Markdown]: https://eyereasoner.github.io/eyemind/MD-SPEC
+[RDF Core Working Group]: https://www.w3.org/2001/sw/RDFCore/members.html
+[Remembering Aaron Swartz]: https://creativecommons.org/2013/01/12/remembering-aaron-swartz/
+[HTML]: https://html.spec.whatwg.org/multipage/

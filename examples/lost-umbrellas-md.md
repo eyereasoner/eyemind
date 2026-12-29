@@ -4,28 +4,22 @@
 
 # Whose umbrella is this?
 
-Two **black umbrellas** came in today. They look the same in a table, so
+Two **black umbrellas** came in today. They look the same on paper, so
 each one needs a name of its own.
 
 ## Facts
 
-A link that starts with `#` names a thing on this page.
+The addresses at the end start with `#`, so they name things on this page.
 
-### found
+Each thing has a kind, a colour and the place where it was found or lost.
 
-| Item | Kind | Colour | Place |
-| --- | --- | --- | --- |
-| [umbrella with a wooden handle](#umbrella-1) | umbrella | black | bus 5 |
-| [umbrella with a torn edge](#umbrella-2) | umbrella | black | library |
-| [scarf](#scarf) | scarf | red | library |
+- found([umbrella with a wooden handle], umbrella, black, bus 5)
+- found([umbrella with a torn edge], umbrella, black, library)
+- found([scarf], scarf, red, library)
 
-### lost
-
-| Person | Kind | Colour | Place |
-| --- | --- | --- | --- |
-| Nora | umbrella | black | bus 5 |
-| Omar | umbrella | black | library |
-| Lea | umbrella | black | library |
+- lost(Nora, umbrella, black, bus 5)
+- lost(Omar, umbrella, black, library)
+- lost(Lea, umbrella, black, library)
 
 ## Rules
 
@@ -66,6 +60,12 @@ Two candidates for one item means that somebody has to look closer.
 
 A name on this page is the same thing under any label.
 
-- [x] handBack([the first umbrella](#umbrella-1), Nora)
-- [x] disputed([the second umbrella](#umbrella-2))
-- [ ] handBack([the second umbrella](#umbrella-2), Omar)
+- [x] handBack([the first umbrella], Nora)
+- [x] disputed([the second umbrella])
+- [ ] handBack([the second umbrella], Omar)
+
+[umbrella with a wooden handle]: #umbrella-1
+[umbrella with a torn edge]: #umbrella-2
+[scarf]: #scarf
+[the first umbrella]: #umbrella-1
+[the second umbrella]: #umbrella-2

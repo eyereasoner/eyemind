@@ -19,57 +19,53 @@ valid signature of a party that may make that kind of statement.
 
 What the messages say. The last place holds the message.
 
-- requester(?request, ?person, ?message) is [requester](https://example.org/badges#requester)
-- department(?request, ?department, ?message) is [department](https://example.org/badges#department)
-- clearance(?person, ?level, ?message) is [clearance](https://example.org/badges#clearance)
-- sameAs(?department, ?other, ?message) is [same as](http://www.w3.org/2002/07/owl#sameAs)
-- claimedMinimum(?department, ?level, ?message) is [required clearance](https://example.org/badges#requiredClearance)
+- requester(?request, ?person, ?message) is [requester]
+- department(?request, ?department, ?message) is [department]
+- clearance(?person, ?level, ?message) is [clearance]
+- sameAs(?department, ?other, ?message) is [same as]
+- claimedMinimum(?department, ?level, ?message) is [required clearance]
 
 What is known about the messages: their number, and the key of each signature
 that was checked.
 
-- payload(?envelope, ?message) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
-- number(?envelope, ?number) is [number](https://eyereasoner.github.io/eyemind/vocab/message#offset)
-- signed(?message, ?key) is [verified key](https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey)
+- payload(?envelope, ?message) is [payload]
+- number(?envelope, ?number) is [number]
+- signed(?message, ?key) is [verified key]
 
 What the owner of the doors says: who holds which key, and what the
 departments require.
 
-- holder(?key, ?party) is [controller](https://w3id.org/security#controller)
-- requires(?department, ?level) is [required clearance](https://example.org/badges#requiredClearance)
+- holder(?key, ?party) is [controller]
+- requires(?department, ?level) is [required clearance]
 
 ## Facts
 
-### mayState
-
 Nobody may state a required clearance in a message.
 
-| Party                                                     | Statement                                              |
-| --------------------------------------------------------- | ------------------------------------------------------ |
-| [badge readers](https://example.org/badges#readers)       | [requester](https://example.org/badges#requester)      |
-| [badge readers](https://example.org/badges#readers)       | [department](https://example.org/badges#department)    |
-| [HR office](https://example.org/badges#hrOffice)          | [clearance](https://example.org/badges#clearance)      |
-| [security office](https://example.org/badges#security)    | [same as](http://www.w3.org/2002/07/owl#sameAs)        |
+- mayState([badge readers], [requester])
+- mayState([badge readers], [department])
+- mayState([HR office], [clearance])
+- mayState([security office], [same as])
 
 ## Rules
 
-### says(?message, [requester](https://example.org/badges#requester))
+### says(?message, [requester])
 
 - requester(?request, ?person, ?message)
 
-### says(?message, [department](https://example.org/badges#department))
+### says(?message, [department])
 
 - department(?request, ?department, ?message)
 
-### says(?message, [clearance](https://example.org/badges#clearance))
+### says(?message, [clearance])
 
 - clearance(?person, ?level, ?message)
 
-### says(?message, [same as](http://www.w3.org/2002/07/owl#sameAs))
+### says(?message, [same as])
 
 - sameAs(?department, ?other, ?message)
 
-### says(?message, [required clearance](https://example.org/badges#requiredClearance))
+### says(?message, [required clearance])
 
 - claimedMinimum(?department, ?level, ?message)
 
@@ -94,21 +90,21 @@ Nobody may state a required clearance in a message.
 ### minimum(?department, ?level)
 
 - sameAs(?department, ?other, ?message)
-- accepted(?message, [same as](http://www.w3.org/2002/07/owl#sameAs))
+- accepted(?message, [same as])
 - requires(?other, ?level)
 
 ### asks(?person, ?department, ?request)
 
 - requester(?request, ?person, ?message)
 - department(?request, ?department, ?message)
-- accepted(?message, [requester](https://example.org/badges#requester))
-- accepted(?message, [department](https://example.org/badges#department))
+- accepted(?message, [requester])
+- accepted(?message, [department])
 
 ### granted(?person, ?department)
 
 - asks(?person, ?department, ?request)
 - clearance(?person, ?level, ?message)
-- accepted(?message, [clearance](https://example.org/badges#clearance))
+- accepted(?message, [clearance])
 - minimum(?department, ?minimum)
 - ?level >= ?minimum
 
@@ -125,6 +121,24 @@ Nobody may state a required clearance in a message.
 
 ## Expectations
 
-- [x] granted([Alice](https://example.org/badges#alice), [payroll](https://example.org/badges#payroll))
-- [ ] granted([Mallory](https://example.org/badges#mallory), [finance](https://example.org/badges#finance))
-- [ ] granted([Bob](https://example.org/badges#bob), [finance](https://example.org/badges#finance))
+- [x] granted([Alice], [payroll])
+- [ ] granted([Mallory], [finance])
+- [ ] granted([Bob], [finance])
+
+[requester]: https://example.org/badges#requester
+[department]: https://example.org/badges#department
+[clearance]: https://example.org/badges#clearance
+[same as]: http://www.w3.org/2002/07/owl#sameAs
+[required clearance]: https://example.org/badges#requiredClearance
+[payload]: https://eyereasoner.github.io/eyemind/vocab/message#payload
+[number]: https://eyereasoner.github.io/eyemind/vocab/message#offset
+[verified key]: https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey
+[controller]: https://w3id.org/security#controller
+[badge readers]: https://example.org/badges#readers
+[HR office]: https://example.org/badges#hrOffice
+[security office]: https://example.org/badges#security
+[Alice]: https://example.org/badges#alice
+[payroll]: https://example.org/badges#payroll
+[Mallory]: https://example.org/badges#mallory
+[finance]: https://example.org/badges#finance
+[Bob]: https://example.org/badges#bob

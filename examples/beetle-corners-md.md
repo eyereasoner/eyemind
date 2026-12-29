@@ -8,11 +8,7 @@ can we be sure of, and what would we have to look at the car for?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 

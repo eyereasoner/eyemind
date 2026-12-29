@@ -16,7 +16,7 @@ different cars have no common proposition on which to resolve.
 
 ## What we tell eyemind
 
-The table lists the cars by number. Every car is green or blue, and each
+The facts list the cars by number. Every car is green or blue, and each
 colour requires an inspection. The car is the same throughout each rule, so
 the colour of car 7 cannot affect car 8.
 
@@ -31,74 +31,70 @@ single colour? Each number identifies one car.
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 4 |
-| 5 |
-| 6 |
-| 7 |
-| 8 |
-| 9 |
-| 10 |
-| 11 |
-| 12 |
-| 13 |
-| 14 |
-| 15 |
-| 16 |
-| 17 |
-| 18 |
-| 19 |
-| 20 |
-| 21 |
-| 22 |
-| 23 |
-| 24 |
-| 25 |
-| 26 |
-| 27 |
-| 28 |
-| 29 |
-| 30 |
-| 31 |
-| 32 |
-| 33 |
-| 34 |
-| 35 |
-| 36 |
-| 37 |
-| 38 |
-| 39 |
-| 40 |
-| 41 |
-| 42 |
-| 43 |
-| 44 |
-| 45 |
-| 46 |
-| 47 |
-| 48 |
-| 49 |
-| 50 |
-| 51 |
-| 52 |
-| 53 |
-| 54 |
-| 55 |
-| 56 |
-| 57 |
-| 58 |
-| 59 |
-| 60 |
-| 61 |
-| 62 |
-| 63 |
-| 64 |
+- car(1)
+- car(2)
+- car(3)
+- car(4)
+- car(5)
+- car(6)
+- car(7)
+- car(8)
+- car(9)
+- car(10)
+- car(11)
+- car(12)
+- car(13)
+- car(14)
+- car(15)
+- car(16)
+- car(17)
+- car(18)
+- car(19)
+- car(20)
+- car(21)
+- car(22)
+- car(23)
+- car(24)
+- car(25)
+- car(26)
+- car(27)
+- car(28)
+- car(29)
+- car(30)
+- car(31)
+- car(32)
+- car(33)
+- car(34)
+- car(35)
+- car(36)
+- car(37)
+- car(38)
+- car(39)
+- car(40)
+- car(41)
+- car(42)
+- car(43)
+- car(44)
+- car(45)
+- car(46)
+- car(47)
+- car(48)
+- car(49)
+- car(50)
+- car(51)
+- car(52)
+- car(53)
+- car(54)
+- car(55)
+- car(56)
+- car(57)
+- car(58)
+- car(59)
+- car(60)
+- car(61)
+- car(62)
+- car(63)
+- car(64)
 
 ## Rules
 
@@ -130,17 +126,15 @@ One of the two holds, and nobody says which.
 
 ## What eyemind concludes
 
-These are the first three rows of the answer and the last one.
+These are the first three answers and the last one.
 
 ```text
 ### certain inspect(?car)
 
-| car |
-| --- |
-| 1 |
-| 2 |
-| 3 |
-| 64 |
+- certain inspect(1)
+- certain inspect(2)
+- certain inspect(3)
+- certain inspect(64)
 ```
 
 ## What the proof establishes
@@ -160,5 +154,5 @@ node bin/eyemind.js --explain examples/beetle-independent-md.md
 node bin/eyemind.js --prove-and-check --to md examples/beetle-independent-md.md
 ```
 
-Keep only the first three rows of the table and delete the two expectations
+Keep only the first three facts and delete the two expectations
 for car 64. The answer has three inspections and no colours.

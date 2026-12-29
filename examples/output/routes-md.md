@@ -2,11 +2,9 @@
 
 ### reachable(?stop)
 
-| stop |
-| --- |
-| East Pier |
-| Market |
-| Park |
+- reachable(East Pier)
+- reachable(Market)
+- reachable(Park)
 
 ### reachable(Hill)
 

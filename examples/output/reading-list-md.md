@@ -2,13 +2,9 @@
 
 ### onList(?title)
 
-| title |
-| --- |
-| Counting Stars |
-| Moby Whale |
+- onList(Counting Stars)
+- onList(Moby Whale)
 
 ### waiting(?title, ?reason)
 
-| title | reason |
-| --- | --- |
-| Rivers of Ice | Name an author. |
+- waiting(Rivers of Ice, Name an author.)

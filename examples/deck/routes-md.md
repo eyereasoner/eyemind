@@ -19,8 +19,8 @@ example do the same with the stops of the line.
 
 ## What we tell eyemind
 
-A train counts as an open leg when its destination is absent from the
-closure table. Starting from the Depot, follow only those legs.
+A train counts as an open leg when its destination is not among
+the closed ones. Starting from the Depot, follow only those legs.
 
 ```markdown
 <!-- A rail line loops back to the market. A closed station blocks one branch.
@@ -33,22 +33,16 @@ Each train runs in the direction shown.
 
 ## Facts
 
-### train
+A train runs from the first stop to the second.
 
-| From | To |
-| --- | --- |
-| Depot | Market |
-| Market | Park |
-| Park | Market |
-| Park | East Pier |
-| Market | Museum |
-| Museum | Hill |
+- train(Depot, Market)
+- train(Market, Park)
+- train(Park, Market)
+- train(Park, East Pier)
+- train(Market, Museum)
+- train(Museum, Hill)
 
-### closed
-
-| Station |
-| --- |
-| Museum |
+- closed(Museum)
 
 ## Rules
 
@@ -81,11 +75,11 @@ Each train runs in the direction shown.
 ## What eyemind concludes
 
 ```text
-| stop |
-| --- |
-| East Pier |
-| Market |
-| Park |
+### reachable(?stop)
+
+- reachable(East Pier)
+- reachable(Market)
+- reachable(Park)
 ```
 
 ## What the proof establishes
@@ -101,4 +95,4 @@ node bin/eyemind.js --explain examples/routes-md.md
 node bin/eyemind.js --prove-and-check --to md examples/routes-md.md
 ```
 
-Remove the row for Museum from the closed table. Both unchecked expectations now need a tick. Run again to see five reachable stops.
+Remove the fact that the Museum is closed. Both unchecked expectations now need a tick. Run again to see five reachable stops.

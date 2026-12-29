@@ -4,30 +4,24 @@
 
 ### discount(?person)
 
-| person |
-| --- |
-| Alice |
-| Carol |
+- discount(Alice)
+- discount(Carol)
 
 ## Steps
 
 ### question 1(Alice)
 
-Clause 7, line 33:
+Clause 7, line 31:
 
-| ?person |
-| --- |
-| Alice |
+?person = Alice
 
 - discount(Alice)
 
 ### discount(Alice)
 
-Clause 5, line 21:
+Clause 5, line 19:
 
-| ?person | ?age |
-| --- | --- |
-| Alice | 16 |
+?person = Alice, ?age = 16
 
 - passenger(Alice, 16, true)
 - ?age must be a number or a date
@@ -35,21 +29,17 @@ Clause 5, line 21:
 
 ### question 1(Carol)
 
-Clause 7, line 33:
+Clause 7, line 31:
 
-| ?person |
-| --- |
-| Carol |
+?person = Carol
 
 - discount(Carol)
 
 ### discount(Carol)
 
-Clause 6, line 26:
+Clause 6, line 24:
 
-| ?person | ?age |
-| --- | --- |
-| Carol | 72 |
+?person = Carol, ?age = 72
 
 - passenger(Carol, 72, true)
 - ?age must be a number or a date
@@ -59,33 +49,25 @@ Clause 6, line 26:
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| Alice |
-| Carol |
+- question 1(Alice)
+- question 1(Carol)
 
 ### discount(?A)
 
-| ?A |
-| --- |
-| Alice |
-| Carol |
+- discount(Alice)
+- discount(Carol)
 
 ## Calls
 
 ### question 1(?A)
 
-| ?A |
-| --- |
-| Alice |
-| Carol |
+- question 1(Alice)
+- question 1(Carol)
 
 ### discount(?B)
 
-| ?B |
-| --- |
-| Alice |
-| Carol |
+- discount(Alice)
+- discount(Carol)
 
 ### discount(Alice)
 

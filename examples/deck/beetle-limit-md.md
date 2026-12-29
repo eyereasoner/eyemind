@@ -35,11 +35,7 @@ Is that enough to require one now?
 
 ## Facts
 
-### car
-
-| Vehicle |
-| --- |
-| beetle |
+- car(beetle)
 
 ## Rules
 
@@ -92,9 +88,7 @@ No answers.
 
 ### open inspect(?car)
 
-| car | open case |
-| --- | --- |
-| beetle | blue(beetle), glossy(beetle), never green(beetle), never inspect(beetle), never matte(beetle) |
+- open inspect(beetle): blue(beetle), glossy(beetle), never green(beetle), never inspect(beetle), never matte(beetle)
 ```
 
 ## What the proof establishes

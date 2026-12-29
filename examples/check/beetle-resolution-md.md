@@ -6,27 +6,19 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### certain green(?car)
 
-| car |
-| --- |
-| beetle |
+- certain green(beetle)
 
 ### certain nice(?car)
 
-| car |
-| --- |
-| beetle |
+- certain nice(beetle)
 
 ### certain never blue(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never blue(beetle)
 
 ### certain never pretty(?car)
 
-| car |
-| --- |
-| beetle |
+- certain never pretty(beetle)
 
 ## What was checked
 

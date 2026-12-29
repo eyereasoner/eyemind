@@ -50,13 +50,9 @@ checks together. Which vehicles must we inspect?
 
 ## Facts
 
-### kind
-
-| Vehicle | Kind |
-| --- | --- |
-| beetle | compact |
-| van | van |
-| truck | truck |
+- kind(beetle, compact)
+- kind(van, van)
+- kind(truck, truck)
 
 ## Rules
 
@@ -209,18 +205,14 @@ A truck needs two checks at once, unless it is blue.
 ```text
 ### certain inspect(?vehicle)
 
-| vehicle |
-| --- |
-| beetle |
-| truck |
-| van |
+- certain inspect(beetle)
+- certain inspect(truck)
+- certain inspect(van)
 
 ### open coating\_test(?vehicle)
 
-| vehicle | open case |
-| --- | --- |
-| beetle | green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle) |
-| van | green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van) |
+- open coating\_test(beetle): green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)
+- open coating\_test(van): green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)
 ```
 
 ## What the proof establishes

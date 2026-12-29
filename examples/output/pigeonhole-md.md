@@ -2,6 +2,4 @@
 
 ### certain crowded(?place)
 
-| place |
-| --- |
-| loft |
+- certain crowded(loft)

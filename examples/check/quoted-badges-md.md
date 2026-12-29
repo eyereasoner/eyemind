@@ -6,16 +6,12 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ### granted(?request, ?person)
 
-| request | person |
-| --- | --- |
-| [request 1](https://example.org/badges#request1) | [Dave](https://example.org/badges#dave) |
+- granted([request 1], [Dave])
 
 ### refused(?request, ?person)
 
-| request | person |
-| --- | --- |
-| [request 2](https://example.org/badges#request2) | [Mallory](https://example.org/badges#mallory) |
-| [request 3](https://example.org/badges#request3) | [Mallory](https://example.org/badges#mallory) |
+- refused([request 2], [Mallory])
+- refused([request 3], [Mallory])
 
 ## What was checked
 
@@ -25,3 +21,9 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - Every step was repeated, with its calculations, comparisons and conditions.
 - Nothing in the proof is left unused.
 - This check does not show whether the program derives a contradiction.
+
+[request 1]: https://example.org/badges#request1
+[Dave]: https://example.org/badges#dave
+[request 2]: https://example.org/badges#request2
+[Mallory]: https://example.org/badges#mallory
+[request 3]: https://example.org/badges#request3

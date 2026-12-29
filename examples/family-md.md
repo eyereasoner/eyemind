@@ -7,15 +7,13 @@ Who descends from **Alice**? Follow each branch as far as the records go.
 
 ## Facts
 
-### parent
+Alice is a parent of Ben, and so on.
 
-| Parent | Child |
-| --- | --- |
-| Alice | Ben |
-| Alice | Cleo |
-| Ben | Dana |
-| Dana | Eli |
-| Cleo | Finn |
+- parent(Alice, Ben)
+- parent(Alice, Cleo)
+- parent(Ben, Dana)
+- parent(Dana, Eli)
+- parent(Cleo, Finn)
 
 ## Rules
 
