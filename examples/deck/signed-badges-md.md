@@ -18,8 +18,7 @@ In 1996 Matt Blaze, Joan Feigenbaum and Jack Lacy presented PolicyMaker, a syste
 binds a key to a name. In trust management a policy says what a key is
 trusted for, as [RFC 2704](https://datatracker.ietf.org/doc/html/rfc2704) explains. The table `mayState`
 of this page is such a policy. The signatures follow the W3C Recommendation
-[Data Integrity EdDSA Cryptosuites](https://www.w3.org/TR/vc-di-eddsa/) of 15 May 2025. The case itself
-comes from a question by Pieter Colpaert about reasoning over statements that others send.
+[Data Integrity EdDSA Cryptosuites](https://www.w3.org/TR/vc-di-eddsa/) of 15 May 2025.
 
 ## What we tell eyemind
 

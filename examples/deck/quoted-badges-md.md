@@ -17,8 +17,7 @@ In 1988 Norm Hardy told the story of
 compiler at the company Tymshare could write statistics into a protected directory. A user
 named the billing file of that directory as the place for debugging output, and the
 compiler overwrote it. The compiler had the right to write there, and the user did not.
-A reasoner that merges every message into its own policy is such a deputy. Pieter Colpaert
-asked what eyemind does with an `owl:sameAs` statement in a message. This example answers that question.
+A reasoner that merges every message into its own policy is such a deputy.
 
 ## What we tell eyemind
 
