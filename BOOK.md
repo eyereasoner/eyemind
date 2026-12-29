@@ -2252,8 +2252,9 @@ In the [playground](https://eyereasoner.github.io/eyemind/playground/#example=bi
 the input opens as a page. Choose **Edit source** to change a count, then
 **Preview** to read the revised page. Answers, explanations, proofs and check
 reports open as pages too, and **View source** shows the Markdown behind them.
+The source has line numbers, so the line that an error or explanation names is easy to find.
 The preview treats HTML as text. Documents over 200,000 characters open in
-source view so you can choose when to render them. Data files that come with the page
+source view, without colors and numbers, so you can choose when to render them. Data files that come with the page
 are listed below it, where **Edit** opens each one.
 
 A page can also sign facts, or prove something about signed facts without showing them, as

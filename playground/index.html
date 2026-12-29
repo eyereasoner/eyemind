@@ -114,6 +114,13 @@
       .editor > textarea, .editor > .highlight { position: relative; z-index: 1; }
       .editor > .error-bar { position: absolute; left: 0; right: 0; z-index: 0; background: #fee2e2; box-shadow: inset 3px 0 0 #dc2626; pointer-events: none; }
       .editor > .highlight mark.error-line { background: transparent; color: inherit; }
+      /* Each line of the colored copy starts with an empty element that counts
+         it. The number hangs in the margin beside it, however the line wraps. */
+      .editor.numbered { --gutter: calc(var(--digits) * 1ch + 1.1rem); }
+      .editor.numbered > textarea, .editor.numbered > .highlight { padding-left: var(--gutter); }
+      .editor > .highlight { counter-reset: line; }
+      .editor .line-start { counter-increment: line; }
+      .editor .line-start::before { content: counter(line); box-sizing: border-box; position: absolute; left: 0; width: var(--gutter); padding-right: 0.6rem; text-align: right; color: var(--muted); }
       #proof-panel .editor { min-height: 15rem; }
       .companions .editor { min-height: 12rem; }
       .output-card .editor { min-height: 24rem; }
@@ -422,7 +429,8 @@
       ].map((part) => part.source).join('|'), 'gu');
       const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', date: 't-number', variable: 't-var',
         keyword: 't-keyword', operator: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
-      // Coloring a very large document would stall typing; it is shown plain.
+      // Coloring and numbering a very large document would stall typing; it is
+      // shown plain.
       const maxHighlighted = 200000;
 
       function tokensForFile(name, text = '') {
@@ -506,7 +514,14 @@
           const marked = markedLine === null ? null : lineRange(text, markedLine);
           const coloring = text.length <= maxHighlighted ? (typeof tokens === 'function' ? tokens(text) : tokens) : null;
           // A trailing space keeps a final empty line as tall as the textarea's.
-          if (marked !== null || coloring) {
+          const numbered = text.length <= maxHighlighted;
+          frame.classList.toggle('numbered', numbered);
+          if (numbered) {
+            const start = '<span class="line-start"></span>';
+            const colored = (start + highlight(text, marked, coloring)).replaceAll('\n', '\n' + start);
+            layer.innerHTML = colored + ' ';
+            frame.style.setProperty('--digits', String(text.split('\n').length).length);
+          } else if (marked !== null) {
             layer.innerHTML = highlight(text, marked, coloring) + ' ';
           } else layer.textContent = text + ' ';
           placeBar();

@@ -586,6 +586,38 @@ export const tests = [
       ['parent 1', 'parent 2', 'invoice 1', 'invoice 2', 'meeting 1', 'meeting 1']);
   }],
 
+  ['source views number their lines, also where a line wraps, up to the size that is colored', async (page, base) => {
+    const p = driver(page);
+    // The lines that are numbered, those of the text, whether the first number is a line and a half
+    // above the second, and whether the text field wraps as the colored copy does.
+    const numbers = (selector) => page.evaluate(`(() => {
+      const area = document.querySelector(${JSON.stringify(selector)}), layer = area.parentElement.querySelector('.highlight');
+      const starts = [...layer.querySelectorAll('.line-start')], [first, second] = starts.map((start) => start.getClientRects()[0].top);
+      return { count: starts.length, lines: area.value.split('\\n').length, wraps: second - first > 1.5 * parseFloat(getComputedStyle(layer).lineHeight),
+        aligned: Math.abs(area.scrollHeight - layer.scrollHeight) <= 1 && area.value + ' ' === layer.textContent && getComputedStyle(area).paddingLeft === getComputedStyle(layer).paddingLeft };
+    })()`);
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=library-loans-md`, width, width < 981);
+      await page.evaluate("document.getElementById('input-toggle').click(); document.querySelector('#companions summary').click()");
+      await p.until("document.querySelector('#companions textarea')", 'the data of the page');
+      await p.type('input', `<!-- ${'a long line '.repeat(30)} -->\n\n` + await page.evaluate("document.getElementById('input').value"));
+      await p.run();
+      await page.evaluate("document.getElementById('output-toggle').click()");
+      const { count, lines, wraps, aligned } = await numbers('#input');
+      assert.deepEqual([count, wraps, aligned], [lines, true, true], `the input at ${width} pixels`);
+      for (const view of ['#output', '#companions textarea']) {
+        const found = await numbers(view);
+        assert.deepEqual([found.count, found.aligned], [found.lines, true], `${view} at ${width} pixels`);
+      }
+    }
+    await p.select('mode', '--check-proof');
+    await p.type('proof-input', 'one\ntwo\n');
+    assert.equal((await numbers('#proof-input')).count, 3);
+    // A text too long to color keeps its place without numbers.
+    await p.type('input', 'a line\n'.repeat(30000));
+    assert.equal(await page.evaluate("document.querySelectorAll('.editor .line-start').length > 0 && document.getElementById('input').parentElement.querySelectorAll('.line-start').length"), 0);
+    assert.ok(await page.evaluate("(() => { const area = document.getElementById('input'); return getComputedStyle(area).paddingLeft === getComputedStyle(area.parentElement.querySelector('.highlight')).paddingLeft; })()"));
+  }],
   ['the files that come with a page can be read, changed and shared', async (page, base) => {
     const p = driver(page), runs = tutorialRuns(readFileSync(new URL('../TUTORIAL.md', import.meta.url), 'utf8'));
     const open = async (command, width) => { const { link } = runs.find((run) => run.command === command); await p.open(base + link.slice(link.indexOf('#')), width, width < 500); };
