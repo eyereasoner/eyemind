@@ -3,7 +3,7 @@
 import { SUM_RULES, isSum } from './amounts.js';
 import { caseStatements, connectedStatements } from './cases.js';
 import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
-import { compareNumeric, dateText, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
+import { compareNumeric, dateText, hasDate, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { RELATION, VALUES, fields, linkParts, markdownLines, references, shortLinks, withLinks } from './md-lines.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
@@ -81,6 +81,8 @@ export function term(text, at, variables, labels) {
   fail(at, 'expected text, a quoted string, a link, a number or ?variable, found ' + (text || 'an empty field'));
 }
 
+// Written with a parenthesis directly after its name, unlike a title such as Loans (2027).
+const directAtom = new RegExp('^' + RELATION + '\\(.*\\)$', 's');
 // A relation named by an address is the RDF property with that address. A name
 // has no colon, so the address itself can stand for it.
 const relationAtom = new RegExp('^(' + RELATION + ')\\s*\\((.*)\\)$', 's'), startsAtom = new RegExp('^' + RELATION + '\\s*\\(');
@@ -214,6 +216,11 @@ function expression(text, at, used, variable, amount) {
       depth--;
       return value;
     }
+    const [day] = /^\d{4}-\d{2}-\d{2}(?![\w-])/.exec(text.slice(index)) ?? [];
+    if (day) {
+      index += day.length;
+      return term(day, at);
+    }
     NUMBER.lastIndex = index;
     const digits = NUMBER.exec(text)?.[0];
     if (digits) {
@@ -330,14 +337,22 @@ function condition(rule, text, at) {
   }
 }
 
+// The variables of a calculation that must be numbers: all but those that are
+// added or subtracted as they are, or compared, which can be dates.
+function undatable(value, direct = true, found = new Set()) {
+  if (value instanceof Var) { if (!direct) found.add(value); }
+  else if (value instanceof Struct) for (const arg of value.args) undatable(arg, value.name === 'add' || value.name === 'sub', found);
+  return found;
+}
+
 // Order the tests as written. An equality that starts with a new variable
 // calculates it, and later conditions and the head can use the result. A
 // program with only integer calculations uses LS arithmetic as it is, and
 // one with decimals or floats the rules of md-decimal.js.
-function tests({ positive, tests, variables }, decimals) {
+function tests({ positive, tests, variables }, decimals, dates) {
   const known = new Set(positive.flatMap((goal) => goal.args).filter((arg) => arg instanceof Var));
   const label = (variable) => [...variables].find(([, other]) => other === variable)[0];
-  const goals = [], numbers = new Set();
+  const goals = [], numbers = new Set(), ordered = new Set();
   // A value of the wrong kind ends the run. Failing instead would give no
   // answer, which reads as a no.
   const require = (kind, variable, what) =>
@@ -354,14 +369,18 @@ function tests({ positive, tests, variables }, decimals) {
       // Arithmetic also recognizes constants such as pi. A value in Markdown
       // with that text is a string, so only numbers may reach it.
       for (const side of [left, right]) {
-        if (side.calculated || side.value instanceof Var || isNumber(side.value) || (isDate(side.value) && !calculated)) continue;
-        fail(at, symbol + (calculated ? ' requires numbers' : ' requires numbers or dates'));
+        if (side.calculated || side.value instanceof Var || isNumber(side.value) || isDate(side.value)) continue;
+        fail(at, symbol + ' requires numbers or dates');
       }
-      // One test per variable is enough, and a result is always a number.
+      // One test per variable is enough, and a result needs none: only adding
+      // and subtracting can give a date, and those rules check their parts.
+      const counted = dates ? new Set([left, right].flatMap(({ value }) => [...undatable(value)])) : used;
       for (const variable of used) {
         if (numbers.has(variable)) continue;
-        if (decimals && !calculated) require('md:ordered', variable, 'a number or a date');
-        else {
+        if (decimals && (!calculated || !counted.has(variable))) {
+          if (!ordered.has(variable)) require('md:ordered', variable, 'a number or a date');
+          if (calculated) ordered.add(variable);
+        } else {
           require(decimals ? 'md:number' : 'is_number', variable, calculated ? 'a number' : 'a number or a date');
           numbers.add(variable);
         }
@@ -375,7 +394,7 @@ function tests({ positive, tests, variables }, decimals) {
     } else goals.push(call(comparisons.get(symbol), left.value, right.value));
     if (assigned) {
       known.add(left.value);
-      numbers.add(left.value);
+      (dates && ['add', 'sub'].includes(right.value.name) ? ordered : numbers).add(left.value);
       calculation ??= at;
     }
   }
@@ -472,11 +491,15 @@ function selection(text, at, labels) {
   return { name, at, args, isClass: isClass !== undefined, iri: parts.href };
 }
 
+// The sections that make a page sign, present or check facts (md-credentials.js).
+const ROLES = ['Credential', 'Presentation', 'Verification'];
 const SECTIONS = ['Data', 'Facts', 'Rules', 'Questions', 'Expectations'];
 
 // The section a title seems to mean, although it is not written as one.
 function resembles(title) {
   const word = title.toLowerCase().replace(/[\s:.]+$/, '');
+  const role = ROLES.find((section) => word === section.toLowerCase());
+  if (role) return role;
   return SECTIONS.find((section) => {
     const singular = section === 'Data' ? 'data' : section.toLowerCase().slice(0, -1);
     if (section === 'Data') return word === singular;
@@ -510,6 +533,14 @@ function checkProse(text, at, section, { indented, bullet }) {
   if (bullet) fail(at, 'write a list item on one line, and leave an empty line before other text');
 }
 
+// A heading that reads as a rule head, where it states no rule. Answers have
+// their question as heading, so one relation above facts is no rule.
+function strayHead(title, section) {
+  const parts = alternatives(title);
+  if (section === 'Facts' && parts.length === 1 && !/^never\s/.test(title) && !comparisonIn(title)) return false;
+  return parts.every((part) => directAtom.test(part.replace(/^never\s+/, '')) || (comparisonIn(part) && /^[A-Za-z]\w*\(/.test(part)));
+}
+
 function read(text, file, program) {
   const { labels } = program;
   const number = BigInt(++program.files);
@@ -539,7 +570,13 @@ function read(text, file, program) {
       const title = heading[2].replace(/\s+#+$/, '');
       const meant = section && heading[1].length > 2 ? null : resembles(title);
       if (meant && (heading[1] !== '##' || title !== meant)) fail(at, 'write the heading as ## ' + meant);
-      if (heading[1].length <= 2) section = heading[1] === '##' && SECTIONS.includes(title) ? title : null;
+      if (heading[1].length <= 2) {
+        section = heading[1] === '##' && (SECTIONS.includes(title) || ROLES.includes(title)) ? title : null;
+        if (ROLES.includes(section)) {
+          if (program.roles.has(section)) fail(at, 'write ## ' + section + ' once');
+          program.roles.set(section, Object.assign([], { at }));
+        }
+      }
       else if (heading[1] === '###' && section === 'Rules') {
         const variables = new Map();
         rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], some: new Map(), amounts: program.amounts, unknown: [] };
@@ -555,9 +592,15 @@ function read(text, file, program) {
           }
         }
         program.rules.push(rule);
+      } else if (section && strayHead(withLinks(title, found), section)) {
+        fail(at, section === 'Rules' ? 'write this rule head as a ### heading' : 'write this rule under ## Rules, not under ## ' + section);
       }
     } else if (/^[-*+]\s+/.test(s)) {
       const source = s.slice(1).trim(), box = section === 'Expectations' && /^\[([ xX])\]\s+(.+)$/.exec(source);
+      if (ROLES.includes(section)) {
+        program.roles.get(section).push({ text: source, at });
+        continue;
+      }
       const item = section && !box ? whole(source, at) : source;
       if (section === 'Facts') program.facts.push(fact(item, at, labels));
       if (section === 'Data') program.relations.push(selection(item, at, labels));
@@ -602,8 +645,8 @@ function amountNames(inputs) {
 // With and without a place for the graph, a property is two relations.
 const relationKey = ({ name, args }) => (isProperty(name) ? name + ' ' + args.length : name);
 
-function readPages(inputs) {
-  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
+export function readPages(inputs) {
+  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], roles: new Map(), labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
   // A property needs no item under ## Data: its triples are its facts.
   const properties = new Map();
@@ -617,6 +660,9 @@ function readPages(inputs) {
 
 // The properties and classes that pages read from RDF data.
 export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(({ iri }) => iri));
+
+// Whether pages may have a section that signs, presents or checks facts.
+export const hasRole = (inputs) => inputs.some(([text]) => new RegExp('^\\s*##\\s+(?:' + ROLES.join('|') + ')\\b', 'm').test(text));
 
 // The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
 // whose triples are facts of the relations under ## Data. With RDF profiles,
@@ -655,6 +701,8 @@ export function compileMd(inputs, rdf = [], logic = null) {
   const decimals = amounts || rules.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
     rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
+  const dates = logic !== null || [...facts, ...published, ...rules.flatMap(({ heads, positive }) => [...heads, ...positive])].some(({ args }) => args.some(hasDate)) ||
+    rules.some((rule) => rule.tests.some(({ left, right }) => hasDate(left.value) || hasDate(right.value)));
   const witnesses = new Map(), names = new Map();
   // The names a statement gives the variables of its clause, for its proofs.
   const named = (variables) => names.set(sources.length, new Map([...variables].map(([label, variable]) => [variable.name, label])));
@@ -662,7 +710,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
   for (const fact of published) emit('fact', new Struct('$md:' + fact.name, fact.args), [], null, fact.file);
   for (const rule of rules) {
     const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
-    const { goals, known, calculation } = tests(rule, decimals);
+    const { goals, known, calculation } = tests(rule, decimals, dates);
     const serial = { next: 0 };
     const compared = rule.sums.flatMap((item) => sums(item, rule, known, serial, goals));
     const bounded = bounds.map((item) => sums(item, rule, known, serial, goals));
@@ -723,7 +771,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
   }
   const page = sources.length, items = new Set();
-  if (decimals || logic) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules());
+  if (decimals || logic) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules(dates));
   if (amounts) stateHelpers('Logic Markdown unknown amounts', SUM_RULES);
   if (logic) {
     const { facts, rules } = valueRules(rdf);

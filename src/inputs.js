@@ -217,7 +217,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
     : (rdfFormat(name) === 'json-ld' || name === '<stdin>' || ldPrograms.has(k)) && isProgramDocument(text) ? 'ls-jsonld' : cborData.has(k) ? 'rdf' : inputKind(name));
   // Keep credentials and keys out of the RDF dataset.
-  if (kinds.includes('ls-jsonld') && !profiles.length && !odrl) {
+  if ((kinds.includes('ls-jsonld') || kinds.includes('md')) && !profiles.length && !odrl) {
     inputs.forEach(([, name], k) => {
       if (kinds[k] === null && /\.json$/i.test(name)) kinds[k] = 'credential';
     });
@@ -260,6 +260,17 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return { quads, prefixes };
   };
   if (kinds.includes('md')) {
+    const documents = inputs.filter((_, k) => kinds[k] === 'credential'), written = inputs.filter((_, k) => kinds[k] === 'md');
+    if (optional.md.hasRole(written)) {
+      const read = optional.md.readPages(written);
+      if (read.roles.size) {
+        if (kinds.some((kind) => kind !== 'md' && kind !== 'credential') || goals.length || shaclIn || shaclOut || odrl || profiles.length) {
+          throw new EyemindError('a Logic Markdown page that signs, presents or checks facts takes .md files and JSON documents, without RDF data, RDF profiles and --goal');
+        }
+        return optional.mdCredentials.credentialPages(read, documents);
+      }
+    }
+    if (documents.length) throw new EyemindError(`${documents[0][1]}: a JSON document of a credential goes with a page that has ## Credential, ## Presentation or ## Verification`);
     if (kinds.some((kind) => kind !== 'md' && kind !== 'rdf') || shaclIn || shaclOut) {
       throw new EyemindError('a Logic Markdown run takes .md files, and RDF data for the relations under ## Data, without other input formats, --shacl-in or --shacl-out');
     }

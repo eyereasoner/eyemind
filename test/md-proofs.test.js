@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fullLinks } from '../src/md-lines.js';
 import { checkProof, mdToProof, proofToMd, run } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { hasRole } from '../src/md.js';
 import { loadCases } from '../md-conformance/run.js';
 import { readTerms } from '../src/reader.js';
 import { write } from '../src/writer.js';
@@ -42,7 +43,8 @@ export const tests = {
   'the Logic Markdown proof of every conformance case holds its whole LS proof'() {
     for (const item of loadCases().filter(({ exit, args }) => (exit === 0 || exit === 65) && !args.startsWith('--stream-messages'))) {
       const { inputs, options } = caseInputs(item);
-      roundTrip(inputs, item.name, options);
+      // A page about private facts writes its own documents, no proof.
+      if (!hasRole(inputs)) roundTrip(inputs, item.name, options);
     }
   },
 

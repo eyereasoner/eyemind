@@ -31,6 +31,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
 - [7. Proofs](#7-proofs)
+- [8. Private facts](#8-private-facts)
 
 ---
 
@@ -67,6 +68,9 @@ ends the preceding section. Five exact level two titles open logical sections.
 | `## Questions` | Each bullet asks one question. |
 | `## Expectations` | Each bullet tests one ground question. |
 
+Three more titles, `## Credential`, `## Presentation` and `## Verification`, make a page sign, present or
+check facts, as Section 8 describes. They too are logical sections.
+
 A heading ends the current rule. A bullet starts with `-`, `+`
 or `*` and whitespace. Each heading or bullet occupies one
 line. Ignore surrounding whitespace, blank lines, lines indented by at least four
@@ -88,8 +92,12 @@ or fact changes the answers. Reject the following lines outside fences and comme
     unless it starts with `*` and has another `*`;
   - a line of prose directly after a bullet, without a blank line, comment or fence between them;
   - a line that starts with a pipe, because facts are bullets and not table rows.
-- A heading that resembles one of the five titles without being that level two heading. Headings below
+- A heading that resembles one of the five titles, or equals one of the three except for case, periods, colons and whitespace at its end, without being that level two heading. Headings below
   level two inside a logical section are exempt.
+- A heading below level two in a logical section that reads as a rule head, except a level three heading under `## Rules`. It does when each of its
+  alternatives is a relation directly followed by its values in parentheses, with or without `never`, or a comparison that starts
+  with a name directly followed by an opening parenthesis. Under `## Facts`, a single relation without `never` is
+  exempt, because answers copied there have their question as heading.
 - A line of only `=` or only `-` directly after a line that resembles one of the five titles.
 
 A list marker is `-`, `+`, `*`, or one to nine digits with a period or closing parenthesis.
@@ -114,7 +122,7 @@ a fact has no effect.
 [Human]: http://example.org/socrates#Human
 ```
 
-Reject a fact with a variable, a comparison, `or`, `not`, `never`, `certain` or `open`. A level three heading in this section is prose.
+Reject a fact with a variable, a comparison, `or`, `not`, `never`, `certain` or `open`. Any other level three heading in this section is prose, except as Section 2 states.
 
 A name starts with an ASCII letter followed by ASCII letters, digits or
 underscores. Case matters. Relations and variables have names. A variable
@@ -423,8 +431,12 @@ Match all positive atoms, then assignments and comparisons, then negative atoms,
 in source order within each group. Equality `=` and inequality `!=` compare
 values, so `1 = 1.0` holds and `1 = 1e0` does not. Ordering `<`, `<=`, `>` and `>=` and
 every comparison with a calculation require numbers on both sides and compare their
-numerical values. Ordering also compares two dates, the earlier one being smaller.
-There is no arithmetic on dates.
+numerical values. Both also compare two dates, the earlier one being smaller.
+
+Dates count days. A date minus a date is an integer, the number of days from the second to the first, negative when the first
+comes earlier. A date plus or minus an integer, or an integer plus a date, is the date that many days later or earlier in the
+Gregorian calendar, which also holds for days before it was introduced. A result outside the years 0001 to 9999 is an error, and
+so is any other calculation with a date: a sum of two dates, a number minus a date, a decimal or float number of days, a product, a quotient, a power or a function.
 
 A value of another kind is an error, also when a variable is bound to it as the condition is reached.
 So is comparing a date with a number by order. Such an error ends the run, because a condition that merely
@@ -681,3 +693,81 @@ endings. Otherwise it is invalid. So each condition that a proof shows is one th
 program states, with the values that the checker uses.
 
 Sections with these headings contribute no clauses to a program.
+
+## 8. Private facts
+
+An issuer signs facts about a person, that person proves what follows from them, and a verifier checks it
+without seeing the hidden numbers. Pages state the `Issue`, `Present` and `Verify` statements of
+[LS-SPEC Section 24](https://eyereasoner.github.io/eyemind/LS-SPEC#24-selective-disclosure), which defines the documents, the
+cryptography, the search and the [threat model](https://eyereasoner.github.io/eyemind/LS-SPEC#2410-threat-model). The
+cryptography is unaudited, so use demonstration data only.
+
+A run has at most one of these sections. Each bullet is an item `name: value`, written once unless the table says otherwise.
+
+| Section | Required items | Optional items | LS statement |
+| --- | --- | --- | --- |
+| `## Credential` | `issuer`, `holder key`, `valid from`, `valid until` | `seed` | `Issue` |
+| `## Presentation` | `audience`, `nonce` | `hide`, `never use`, `seed`, `at` | `Present` |
+| `## Verification` | `audience`, `nonce`, `trust` | `revocation list`, `at` | `Verify` |
+
+`hide` is `neverReveal` and `never use` is `neverUse`. Each takes names of relations, separated by commas. The other items are the
+fields of the LS statement, as `holderKey` for `holder key`. A `trust` item has an issuer, its public key and any relations it is trusted for,
+separated by commas, and can be repeated. Without relations the issuer is trusted for all. A `revocation list` names trusted issuers
+whose current list is needed.
+
+```markdown
+## Rules
+
+### mayBorrow(?person, chainsaw)
+
+- born(?person, ?year)
+- 2027 - ?year > 18
+
+## Questions
+
+- mayBorrow(Noor, chainsaw)
+
+## Presentation
+
+- audience: tool library
+- nonce: 7f3a19c2
+- hide: born
+```
+
+The program has the facts in input order, then the rules as LS backward rules in input order, and then the question. A
+relation keeps its name. Text is an atom, a whole number an integer and an address `iri(Address)`. The conditions of a rule are its
+relations and then its comparisons, each in source order. `<`, `<=`, `>` and `>=` are `lt`, `le`, `gt` and `ge`, and `+`, `-` and `*`
+are `add`, `sub` and `mul`. The rules can stand in a file of their own, so that the holder and the verifier use the same one.
+
+A page with `## Credential` has facts and nothing else. The first value of each is the same text, the person they are about.
+The other two sections need exactly one question, a relation without variables. Reject the following.
+
+- `## Data` and `## Expectations`, RDF inputs and RDF profiles beside these sections.
+- A rule with anything besides one relation as its head and relations and comparisons as conditions, or with a head variable that occurs in no relation.
+- Another comparison or calculation, a relation named by an address, a date and a number that is not whole.
+- A name after `hide` or `never use` that the question and the conditions do not use, because a misspelled name would hide nothing.
+
+JSON inputs are the documents that the LS statement takes, such as a `Credential` or a `KeyPair`. `## Credential` writes a
+credential and `## Presentation` a presentation, byte for byte as the LS program does. `## Verification` needs `--check-proof` and
+the presentation. With `--to md` it writes this report.
+
+```markdown
+# Presentation check
+
+The presentation is **checked**. The answer follows from the rules and the signed facts.
+
+## Answers
+
+### mayBorrow(Noor, chainsaw)
+
+Yes.
+
+## What the verifier learns
+
+- born(Noor, ?V1), signed by town-hall
+- ?V1 \< 2009
+```
+
+It continues with a section `## What was checked`, which gives the holder's key, the time and the revocation lists. A presentation that rests on public
+facts alone has neither of the last two sections. A presentation that fails has the line "The presentation is **not
+valid**, so it establishes nothing." and a section `## Failures` with the reason.

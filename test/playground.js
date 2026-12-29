@@ -586,6 +586,48 @@ export const tests = [
       ['parent 1', 'parent 2', 'invoice 1', 'invoice 2', 'meeting 1', 'meeting 1']);
   }],
 
+  ['the files that come with a page can be read, changed and shared', async (page, base) => {
+    const p = driver(page), runs = tutorialRuns(readFileSync(new URL('../TUTORIAL.md', import.meta.url), 'utf8'));
+    const open = async (command, width) => { const { link } = runs.find((run) => run.command === command); await p.open(base + link.slice(link.indexOf('#')), width, width < 500); };
+    const edit = (change) => page.evaluate(`(() => { const area = document.querySelector('#companions textarea'); area.value = area.value.${change}; area.dispatchEvent(new Event('input')); })()`);
+    for (const width of [1280, 390]) {
+      await open('fetch.md stock.ttl', width);
+      assert.equal(await page.evaluate("document.querySelector('#companions summary').textContent"), 'Edit stock.ttl');
+      await page.evaluate("document.querySelector('#companions summary').click()");
+      await p.until("document.querySelector('#companions textarea')?.value.includes(':shelf \"B2\"')", 'the data');
+      assert.ok(await page.evaluate("document.querySelector('#companions textarea').offsetHeight > 100 && document.documentElement.scrollWidth <= innerWidth"));
+      await edit("replace('B2', 'D4')");
+      await p.run();
+      assert.match(await p.output(), /fetch\(Noor, \[saw 7\], D4\)/);
+    }
+    await page.evaluate("document.getElementById('share-link').click()");
+    await p.until("/#state=/.test(document.getElementById('share-url').value)", 'the share link');
+    const shared = await page.evaluate("document.getElementById('share-url').value");
+    await p.open(base + shared.slice(shared.indexOf('#')));
+    await p.run();
+    assert.match(await p.output(), /D4/);
+
+    // A malformed data file is marked itself, not the page.
+    await open('fetch.md stock.jsonld', 1280);
+    await page.evaluate("document.querySelector('#companions summary').click()");
+    await p.until("document.querySelector('#companions textarea')", 'the JSON-LD data');
+    await edit(`replace('"shelf": "C1"', '"shelf" "C1"')`);
+    await p.run();
+    assert.equal(await p.marked(), null);
+    assert.match(await page.evaluate("[...document.querySelectorAll('#companions mark.error-line')].map(mark => mark.textContent).join('')"), /saw9/);
+
+    // An edited example is shared with its change, and a binary file only named.
+    await p.open(`${base}#example=badge-requests-md`);
+    assert.match(await page.evaluate("document.querySelector('#companions p').textContent"), /jelly is a binary file/);
+    await page.evaluate("document.querySelector('#companions summary').click()");
+    await p.until("document.querySelector('#companions textarea')", 'the background data');
+    await edit("concat('# changed')");
+    await page.evaluate("document.getElementById('share-link').click()");
+    await p.until("/#state=/.test(document.getElementById('share-url').value)", 'a link that holds the change');
+    await p.open(`${base}#example=socrates-pl`);
+    assert.equal(await page.evaluate("document.getElementById('companions').hidden"), true);
+  }],
+
   ['every link of the tutorial opens its page, ready to run', async (page, base) => {
     const p = driver(page), runs = tutorialRuns(readFileSync(new URL('../TUTORIAL.md', import.meta.url), 'utf8')).filter(({ link }) => link);
     for (const [i, { command, link, answer, files, state }] of runs.entries()) {

@@ -477,12 +477,12 @@ export function main(argv, io, { load = loadInputs } = {}) {
     // An LS credential request writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
     if (loaded.request) {
-      if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || format !== null) {
+      if (options.proof || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || (format !== null && !(format === 'md' && proofFile !== null))) {
         throw new UsageError('a selective disclosure request writes a JSON document, or checks a presentation with --check-proof; reasoning and output options do not apply');
       }
       if (proofFile !== null) {
         const checked = loaded.request.verify(document);
-        stdout(checked.text);
+        stdout(format === 'md' ? optional.mdCredentials.checkReport(checked) : checked.text);
         return checked.valid ? 0 : 2;
       }
       stdout(loaded.request.output(options));

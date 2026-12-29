@@ -63,8 +63,8 @@ Clause 24, line 50:
 - title(<https://example.org/library#emma>, Emma)
 - price(<https://example.org/library#emma>, 12.95)
 - fee(2.5)
-- ?price must be a number
-- ?fee must be a number
+- ?price must be a number or a date
+- ?fee must be a number or a date
 - 15.45 = 12.95 + 2.5
 
 ## Derived facts
@@ -183,7 +183,15 @@ No.
 
 - reminder(Ann, Emma, 15.45)
 
+### md:ordered(12.95)
+
+Yes.
+
 ### md:number(12.95)
+
+Yes.
+
+### md:ordered(2.5)
 
 Yes.
 

@@ -16,6 +16,7 @@ const PARTS = {
   dataIntegrity: () => import('./data-integrity.js'),
   dl: () => import('./dl.js'),
   md: () => import('./md.js'),
+  mdCredentials: () => import('./md-credentials.js'),
   mdProofs: () => import('./md-proofs.js'),
   pl: () => import('./pl.js'),
   rdfLogic: () => import('./rdf-logic.js'),
@@ -31,7 +32,8 @@ const NEEDS = {
   jsonld: ['credentials'],
   le: ['le', 'leAnswers', 'leModel'],
   dl: ['dl'],
-  md: ['md', 'dataIntegrity'],
+  md: ['md', 'mdCredentials', 'dataIntegrity'],
+  json: [],
   pl: ['pl'],
   srl: ['srl'],
 };

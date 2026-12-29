@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fullLinks } from '../src/md-lines.js';
 import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { hasRole } from '../src/md.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
 import { mdDecimalRules } from '../src/md-decimal.js';
 import { loadCases } from '../md-conformance/run.js';
@@ -17,7 +18,9 @@ export const tests = {
   'every successful Logic Markdown case has a standalone LS translation and a checked explanation'() {
     for (const item of loadCases().filter((item) => item.exit === 0)) {
       if (item.args.startsWith('--stream-messages')) continue;
-      const { inputs, options } = caseInputs(item), loaded = loadInputs(inputs, null, options);
+      const { inputs, options } = caseInputs(item);
+      if (hasRole(inputs)) continue; // it writes a document or a check, not answers
+      const loaded = loadInputs(inputs, null, options);
       const result = run(loaded.program, { proof: true });
       assert.equal(writeMd(result, loaded), item.stdout, item.name);
       // Both end with the addresses of their own links.
@@ -112,6 +115,8 @@ export const tests = {
       [discount.replace('- ?age < 18', '- ?age <\n18'), /Logic Markdown/],
       [discount.replace('- ?age < 18', '- ?age < 18\nor so'), /write a list item on one line/],
       [discount.replace('## Expectations', '## Expectation'), /write the heading as ## Expectations/],
+      [discount + '\n### never discount(Bob)\n', /write this rule under ## Rules, not under ## Expectations/],
+      [discount.replace('## Questions', '#### never discount(Bob)\n\n## Questions'), /write this rule head as a ### heading/],
       [discount.replace('16, ', '016, '), /quote the code "016", or write the number without leading zeros/],
       [discount.replace('16, ', '2026-13-01, '), /there is no date 2026-13-01/],
       [discount.replace('- passenger(Alice, 16, true)', '| Alice | 16 | true |'), /line 12: Logic Markdown: write each fact as a list item, such as - passenger\(Alice, 16\), and not in a table/],
@@ -130,6 +135,24 @@ export const tests = {
     assert.match(explainMd(loaded, proof), /late\(Water\) follows from due\(Water, 2026-12-01\) and 2026-12-01 \\< 2026-12-24 \(fare\.md, line 5\)/);
     const forged = proof.replaceAll("struct('$date', 2026, 12, 1)", "struct('$date', 2026, 11, 1)");
     assert.notEqual(forged, proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+  },
+
+  'Logic Markdown counts days as the calendar does, and its proofs check the count'() {
+    const text = (day) => new Date(day * 864e5).toISOString().slice(0, 10), number = (date) => Date.parse(date) / 864e5;
+    const [first, last] = [number('0001-01-01'), number('9999-12-31')], facts = [], expected = [];
+    const add = (day, step) => {
+      facts.push(`- d(${text(day)}, ${step})`);
+      expected.push(`- r(${text(day)}, ${text(day + step)}, ${-step || 0})`);
+    };
+    for (const date of ['1900-02-28', '2000-02-28', '2000-02-29', '2024-02-28', '2023-12-31', '0004-02-29']) add(number(date), 1);
+    for (let i = 0; i < 60; i++) add(Math.floor(first + 5000 + (last - first - 10000) * (i * 0.6180339 % 1)), (i * 7919) % 5000 - 2500);
+    const loaded = compile(['## Facts', ...facts, '## Rules', '### r(?a, ?b, ?n)', '- d(?a, ?k)', '- ?b = ?a + ?k', '- ?n = ?a - ?b', '## Questions', '- r(?a, ?b, ?n)'].join('\n'));
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(writeMd(result, loaded).split('\n').filter((line) => line.startsWith('- ')).sort(), expected.sort());
+    assert.ok(checkProof(loaded.program, result.proof).valid);
+    const forged = result.proof.replaceAll("struct('$date', 1900, 3, 1)", "struct('$date', 1900, 2, 29)");
+    assert.notEqual(forged, result.proof);
     assert.equal(checkProof(loaded.program, forged).valid, false);
   },
 

@@ -89,8 +89,10 @@
       .markdown tbody tr:nth-child(even) { background: #f8fafc; }
       .example-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.75rem; }
       .input-source { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
-      .additional-input { margin-top: 1rem; }
-      .additional-input h3 { margin: 0 0 0.5rem; font-size: 0.9rem; }
+      .companions { margin: 0.75rem 0; }
+      .companions summary { cursor: pointer; color: #1d4ed8; font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
+      .companions details + details { margin-top: 0.5rem; }
+      .companions .editor { margin-top: 0.5rem; }
       .url-row { margin-bottom: 0.75rem; }
       .url-row input { flex: 1 1 14rem; }
       .proof-input { margin-top: 1rem; }
@@ -113,7 +115,7 @@
       .editor > .error-bar { position: absolute; left: 0; right: 0; z-index: 0; background: #fee2e2; box-shadow: inset 3px 0 0 #dc2626; pointer-events: none; }
       .editor > .highlight mark.error-line { background: transparent; color: inherit; }
       #proof-panel .editor { min-height: 15rem; }
-      .additional-input .editor { min-height: 18rem; }
+      .companions .editor { min-height: 12rem; }
       .output-card .editor { min-height: 24rem; }
       .t-comment { color: var(--muted); }
       .t-keyword { color: #b3261e; }
@@ -162,7 +164,8 @@
         .flags { gap: 0 1rem; }
         .editor { min-height: 22rem; min-height: clamp(16rem, 50svh, 28rem); }
         .editor > textarea, .editor > .highlight { font-size: 16px; }
-        .additional-input .editor, #proof-panel .editor { min-height: 16rem; }
+        #proof-panel .editor { min-height: 16rem; }
+        .companions .editor { min-height: 12rem; }
       }
     </style>
   </head>
@@ -235,6 +238,7 @@
           <p id="input-source" class="input-source" hidden></p>
           <article class="markdown" id="input-preview" aria-label="Rendered input" hidden></article>
           <textarea id="input" spellcheck="false" aria-label="Input text"></textarea>
+          <section id="companions" class="companions" aria-label="Files that come with the input" hidden></section>
           <p id="example-description" class="hint" hidden></p>
           <p class="hint">Choose an example or load a URL to replace the input. You can edit the source before running it.</p>
           <section id="proof-panel" class="proof-input" aria-labelledby="proof-heading" hidden>
@@ -615,11 +619,54 @@
           .find(Boolean) ?? null;
       }
 
+      // The files that come with the input each have an editor, made when first
+      // opened. An edit replaces its file, so the example it came from stays as loaded.
+      let companionEditors = [];
+      const isBinary = (text) => /[\0-\x08\x0e-\x1f]/.test(text);
+      function showCompanions() {
+        companionEditors = [];
+        const files = source.companions ?? [];
+        byId('companions').hidden = !files.length;
+        byId('companions').replaceChildren(...files.map((file, index) => {
+          if (isBinary(file.text)) {
+            const note = document.createElement('p');
+            note.className = 'hint';
+            note.textContent = `${file.name} is a binary file, which this page cannot edit.`;
+            return note;
+          }
+          const details = document.createElement('details');
+          details.append(Object.assign(document.createElement('summary'), { textContent: `Edit ${file.name}` }));
+          details.addEventListener('toggle', () => { if (details.open) companionEditor(details, index); });
+          return details;
+        }));
+      }
+
+      function companionEditor(details, index) {
+        if (companionEditors[index]) return companionEditors[index];
+        const area = document.createElement('textarea');
+        details.append(area);
+        const { name, text } = source.companions[index];
+        const editor = createEditor(area, { label: name, readOnly: busy });
+        editor.setValue(text, tokensForFile(name, text));
+        editor.on('change', () => {
+          source.companions = source.companions.map((file, i) => (i === index ? { ...file, text: editor.getValue() } : file));
+          scheduleSave();
+        });
+        return companionEditors[index] = editor;
+      }
+
+      function markCompanion(index, line) {
+        const details = byId('companions').children[index];
+        details.open = true;
+        companionEditor(details, index).markLine(line);
+      }
+
       function showSource() {
         const wasRestoring = restoring;
         restoring = true;
         input.setValue(source.text, (text) => tokensForFile(source.name, text));
         inputView.load(isMarkdown(source.name));
+        showCompanions();
         if (isMarkdown(outputName)) {
           output.setValue('');
           outputView.load(false);
@@ -711,6 +758,7 @@
         byId('save-output').disabled = !output.getValue();
         input.setReadOnly(value);
         proof.setReadOnly(value);
+        for (const editor of companionEditors) editor?.setReadOnly(value);
         updateShareButtons();
         updateOptions();
       }
@@ -967,6 +1015,11 @@
         worker = workerReady = workerUrl = null;
       }
 
+      function malformedJson({ name, text }) {
+        if (!/\.(?:jsonld|json|ndjsonld|ndjson)$/i.test(filePath(name))) return false;
+        try { JSON.parse(text); return false; } catch { return true; }
+      }
+
       async function run(args = argumentsForRun()) {
         if (busy) return;
         for (const id of ['max-depth', 'max-inferences']) {
@@ -984,6 +1037,7 @@
         outputView.load(false);
         output.setValue('', jsonReport ? null : markdown ? mdTokens : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName, source.text));
         input.markLine(null);
+        for (const editor of companionEditors) editor?.markLine(null);
         messages.hidden = true;
         messages.textContent = '';
         const started = performance.now();
@@ -999,7 +1053,11 @@
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
           if (mode === '--explain') outputName = isMarkdown(name) ? 'explanation.md' : 'explanation.txt';
           if (writesMarkdownProof()) outputName = mode === '--proof' ? 'proof.md' : 'check.md';
-          if (markdown && (report.exitCode === 0 || output.getValue())) outputView.load(true);
+          // A page that signs or presents facts writes a JSON document.
+          if (markdown && output.getValue().startsWith('{')) {
+            outputName = 'output.json';
+            output.setValue(output.getValue(), jsonTokens);
+          } else if (markdown && (report.exitCode === 0 || output.getValue())) outputView.load(true);
           messages.textContent = report.stderr;
           messages.hidden = !report.stderr;
           // Red is for a run that failed; a finished one can still warn, or print its statistics.
@@ -1008,9 +1066,13 @@
           // An error in the program names its line: mark it in the input.
           const failedLine = report.stderr.replace(`eyemind: ${name}: `, 'eyemind: ').match(/^eyemind: line (\d+):/m);
           const jsonError = report.stderr.match(/the JSON is malformed:[^\n]*? (?:at position (\d+)|line (\d+) column \d+)/);
+          // JSON that the input does not hold is in the first file that is malformed.
+          const inFile = jsonError && !malformedJson(source) ? (source.companions ?? []).findIndex(malformedJson) : -1;
+          const jsonText = inFile < 0 ? source.text : source.companions[inFile].text;
           const line = failedLine?.[1] ?? jsonError?.[2] ??
-            (jsonError?.[1] === undefined ? null : source.text.slice(0, Number(jsonError[1])).split('\n').length);
-          if (line && report.exitCode !== 0) {
+            (jsonError?.[1] === undefined ? null : jsonText.slice(0, Number(jsonError[1])).split('\n').length);
+          if (line && report.exitCode !== 0 && inFile >= 0) markCompanion(inFile, Number(line));
+          else if (line && report.exitCode !== 0) {
             inputView.revealSource();
             input.markLine(Number(line));
           }

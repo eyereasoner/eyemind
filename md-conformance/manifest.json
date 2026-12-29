@@ -23,5 +23,10 @@
     "file": "06-expectations.js",
     "spec": "MD-SPEC.6",
     "topic": "Expectations"
+  },
+  {
+    "file": "08-private-facts.js",
+    "spec": "MD-SPEC.8",
+    "topic": "Private facts"
   }
 ]

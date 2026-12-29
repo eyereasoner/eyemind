@@ -74,7 +74,7 @@ export const tests = {
 
   'the Logic Markdown suite covers each behavioral section with .md programs'() {
     const cases = loadMdCases();
-    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 6).map((id) => `MD-SPEC.${id}`).sort());
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 8).filter((id) => id !== '7').map((id) => `MD-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.md')), item.name);
   },
 

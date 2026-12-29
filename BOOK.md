@@ -997,6 +997,9 @@ makes one request. Ana and the issuer also each have a key pair, made with
    current list.
 
 Try the [eligibility example](https://eyereasoner.github.io/eyemind/examples/deck/private-eligibility).
+The issuer, the holder and the verifier can also each write a [Logic Markdown](#7-logic-markdown-a-page-that-answers) page, with a section
+`## Credential`, `## Presentation` or `## Verification`. The [tutorial](https://eyereasoner.github.io/eyemind/TUTORIAL#13-prove-it-and-keep-it-secret)
+proves that way that somebody is old enough for a chainsaw, without giving the year of birth.
 
 ```sh
 eyemind examples/private-eligibility.jsonld examples/data/private-eligibility.json
@@ -2088,6 +2091,12 @@ comes before that day. Comparing a date with a number, or ordering text,
 stops the run, because no answer would look like a real no. A code such as
 `"0475"` needs quotes to keep its zero.
 
+Dates count days. `?days = ?today - ?from` gives the days between two dates,
+and `?due = ?from + 14` the day two weeks later, across months and leap years.
+Weeks are seven days, but a month has no fixed length, so there is no way to add
+one. The checker repeats the count, with the same calendar rules that
+Logical English uses.
+
 A rule can calculate. The condition `?total = ?coach + ?ticket * ?children`
 gives `?total` a value from the numbers before it. In
 [Which school trip can we afford?](https://eyereasoner.github.io/eyemind/examples/deck/school-trip-md)
@@ -2243,7 +2252,11 @@ the input opens as a page. Choose **Edit source** to change a count, then
 **Preview** to read the revised page. Answers, explanations, proofs and check
 reports open as pages too, and **View source** shows the Markdown behind them.
 The preview treats HTML as text. Documents over 200,000 characters open in
-source view so you can choose when to render them.
+source view so you can choose when to render them. Data files that come with the page
+are listed below it, where **Edit** opens each one.
+
+A page can also sign facts, or prove something about signed facts without showing them, as
+[Proofs that keep secrets](#37-proofs-that-keep-secrets) describes.
 
 The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC)
 defines the exact headings, values, blank nodes, calculations, existential rules, alternatives, recursion and negation.

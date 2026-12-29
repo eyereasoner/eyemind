@@ -5,7 +5,8 @@
 // runs, as in <!-- run gloves.md kinds.ttl --skos -->. The link opens the
 // playground with those files, that mode and those profiles. For a forged
 // proof, <!-- run borrow.md --check-proof forged.md Noor=Sam --> changes the
-// real proof of the page.
+// real proof of the page. A file that a run writes is made for later ones by
+// <!-- made birth.json by birth.md -->.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -34,13 +35,15 @@ export function runFiles(args, files) {
 // playground state its link should hold, that link, and the answer printed below it.
 export function tutorialRuns(text) {
   const files = new Map(), runs = [];
-  const parts = /<!-- (?:file (\S+)|run ([^\n]+)|(answer)) -->\n\n(?:```\w+\n([^]*?)^```$|\[▶ [^\]]+\]\(([^)\s]+)\))?/gm;
-  for (const { 1: name, 2: command, 3: answer, 4: block, 5: link } of text.matchAll(parts)) {
+  const parts = /<!-- (?:file (\S+)|run ([^\n]+)|(answer)|made (\S+) by ([^\n]+)) -->\n\n(?:```\w+\n([^]*?)^```$|\[▶ [^\]]+\]\(([^)\s]+)\))?/gm;
+  for (const { 1: name, 2: command, 3: answer, 4: made, 5: maker, 6: block, 7: link } of text.matchAll(parts)) {
     if (name) files.set(name, block);
+    else if (made) files.set(made, runFiles(maker.split(' '), files).stdout);
     else if (answer) runs.at(-1).answer = block;
     else {
       const words = command.split(' ').filter((word) => !word.includes('=')), forged = command.split(' ').find((word) => word.includes('='));
-      const names = words.filter((word) => files.has(word)), options = words.filter((word) => word.startsWith('--'));
+      const checked = words[words.indexOf('--check-proof') + 1], saved = words.includes('--check-proof') && files.has(checked) ? checked : null;
+      const names = words.filter((word) => files.has(word) && word !== saved), options = words.filter((word) => word.startsWith('--'));
       const mode = options.find((option) => !PROFILES.includes(option.slice(2))) ?? '';
       const used = new Map(names.map((file) => [file, files.get(file)])), args = [...options];
       const state = { v: 1, source: { name: names[0], text: files.get(names[0]) }, mode };
@@ -52,6 +55,10 @@ export function tutorialRuns(text) {
         used.set(file, proof);
         state.proof = { name: file, text: proof };
         args.push(file);
+      } else if (saved) {
+        used.set(saved, files.get(saved));
+        state.proof = { name: saved, text: files.get(saved) };
+        args.push(saved);
       }
       if (['--proof', '--prove-and-check', '--check-proof'].includes(mode)) args.push('--to', 'md');
       runs.push({ command, args: [...args, ...names], files: used, state, link });

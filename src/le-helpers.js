@@ -1,5 +1,6 @@
 // The helper relations of Logical English as LS text: aggregates, division,
 // lists, dates, abduction and graphs. le.js states those a document uses.
+import { calendarRules } from './calendar.js';
 
 // The helper relations of aggregates, divisions, lists and dates. Their names
 // contain ':', which no template name can, so they never meet a user's relation.
@@ -57,21 +58,10 @@ implied_by(struct('le:member', X, [_, ...T]), struct('le:member', X, T))`,
 implied_by(struct('le:graph_contains', G, S, P, O), [is_nonvar(G), struct('le:payload_triple', G, X, P, Y), struct('le:graph_value', X, S), struct('le:graph_value', Y, O)])
 implied_by(struct('le:graph_value', T, V), struct('le:graph_literal', T, V))
 implied_by(struct('le:graph_value', T, T), not(struct('le:graph_literal', T, _)))`,
-  // Days since 1970-01-01 in the proleptic Gregorian calendar, and back.
   'le:days_after': `implied_by(struct('le:days_after', A, N, B), [is_nonvar(B), is_nonvar(N), struct('le:day_number', B, K), is(J, add(K, N)), struct('le:date_of', J, A)])
 implied_by(struct('le:days_after', A, N, B), [is_nonvar(A), is_nonvar(B), is_var(N), struct('le:day_number', A, J), struct('le:day_number', B, K), is(N, sub(J, K))])
 implied_by(struct('le:days_after', A, N, B), [is_nonvar(A), is_nonvar(N), is_var(B), struct('le:day_number', A, J), is(K, sub(J, N)), struct('le:date_of', K, B)])
-implied_by(struct('le:day_number', date(Y, M, D), N), [
-  is(Y1, sub(Y, floordiv(sub(14, M), 12))), is(Era, floordiv(Y1, 400)), is(Yoe, sub(Y1, mul(Era, 400))),
-  is(Doy, add(sub(floordiv(add(mul(153, mod(add(M, 9), 12)), 2), 5), 1), D)),
-  is(Doe, add(sub(add(mul(Yoe, 365), floordiv(Yoe, 4)), floordiv(Yoe, 100)), Doy)),
-  is(N, sub(add(mul(Era, 146097), Doe), 719468))])
-implied_by(struct('le:date_of', N, date(Y, M, D)), [
-  is(Z, add(N, 719468)), is(Era, floordiv(Z, 146097)), is(Doe, sub(Z, mul(Era, 146097))),
-  is(Yoe, floordiv(sub(add(sub(Doe, floordiv(Doe, 1460)), floordiv(Doe, 36524)), floordiv(Doe, 146096)), 365)),
-  is(Doy, sub(Doe, sub(add(mul(365, Yoe), floordiv(Yoe, 4)), floordiv(Yoe, 100)))),
-  is(Mp, floordiv(add(mul(5, Doy), 2), 153)), is(D, add(sub(Doy, floordiv(add(mul(153, Mp), 2), 5)), 1)),
-  is(M, sub(add(Mp, 3), mul(12, floordiv(Mp, 10)))), is(Y, add(add(Yoe, mul(Era, 400)), floordiv(sub(14, M), 12)))])`,
+${calendarRules('le', 'date(Y, M, D)')}`,
 };
 // The helpers each helper calls.
 export const NEEDS = { 'le:average': ['le:sum', 'le:count', 'le:divide'], 'le:graph_contains': ['le:member'] };

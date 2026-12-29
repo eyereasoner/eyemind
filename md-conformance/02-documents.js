@@ -388,3 +388,105 @@ conformance("MD: emphasis, rulers and separate paragraphs are prose", [
     "- r(2)",
   ]),
 ])
+
+conformance("MD: a denial under Questions is a misplaced rule", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "- broke(Noor)",
+    "## Questions",
+    "- broke(?who)",
+    "### never broke(Sam)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a rule head under Expectations is misplaced", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "- a(1)",
+    "## Questions",
+    "- a(?x)",
+    "## Expectations",
+    "- [x] a(1)",
+    "### b(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: alternatives under Facts are a misplaced rule", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "- a(1)",
+    "### broke(Noor) or broke(Sam)",
+    "## Questions",
+    "- a(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a comparison of an unknown amount under Facts is a misplaced rule", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "- a(1)",
+    "### price(switch) <= 12",
+    "## Questions",
+    "- a(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a rule head at level four", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "- a(1)",
+    "## Rules",
+    "### b(?x)",
+    "- a(?x)",
+    "#### never b(2)",
+    "## Questions",
+    "- b(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: headings of copied answers and other titles stay prose", [
+  spec("MD-SPEC.2"),
+  args("p.md"),
+  file("p.md", [
+    "## Facts",
+    "### a(?x)",
+    "- a(1)",
+    "### Loans (2027)",
+    "## Questions",
+    "### What we ask",
+    "- a(?x)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### a(?x)",
+    "",
+    "- a(1)",
+  ]),
+])

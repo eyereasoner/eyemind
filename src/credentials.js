@@ -507,11 +507,14 @@ function verifyPresentation(request, trust, lists, at, document) {
     lines.push('% LS presentation: checked.', `% conclusion: ${text(conclusion)}`, `% resting on: ${resting.join(', ')}`,
       ...(credentials.length ? [`% signed by the holder of: ${holderKey}`, `% valid at: ${at}`, `% revocation: ${evidence.join(', ')}`] : []), '% a verifier learns:',
       ...learned.map((line) => `%   ${line}`));
-    return { valid: true, lines };
+    const names = new Map(), claims = views.map((view, i) => [shown(view, names), issuers[i]]);
+    return { valid: true, lines, learned: { conclusion, claims, comparisons: needs.map((need) => comparisonText(need, names)), holderKey, at,
+      revocation: [...new Set(issuers)].map((issuer) => [issuer, revoked.has(issuer)]) } };
   } catch (error) {
     // A message may quote the presentation, which must not add lines to the report.
-    if (!(error instanceof EyemindError)) return { valid: false, lines: ['% LS presentation: not checked: malformed evidence'] };
-    return { valid: false, lines: [`% LS presentation: not checked: ${error.message.replace(/^.*?LS credential: /, '').replace(/[\p{Cc}\u2028\u2029]/gu, ' ')}`] };
+    if (!(error instanceof EyemindError)) return { valid: false, reason: 'malformed evidence', lines: ['% LS presentation: not checked: malformed evidence'] };
+    const reason = error.message.replace(/^.*?LS credential: /, '').replace(/[\p{Cc}\u2028\u2029]/gu, ' ');
+    return { valid: false, reason, lines: [`% LS presentation: not checked: ${reason}`] };
   }
 }
 
@@ -637,8 +640,8 @@ export function credentialRequest(program, config, inputs = [], file = '<program
     },
     verify(document) {
       check(kind === 'Verify', '--check-proof requires Verify');
-      const { valid, lines } = verifyPresentation(request, trust, typed('RevocationList'), at ?? clock(), document);
-      return { valid, text: lines.join('\n') + '\n' };
+      const { lines, ...result } = verifyPresentation(request, trust, typed('RevocationList'), at ?? clock(), document);
+      return { ...result, text: lines.join('\n') + '\n' };
     },
   };
 }

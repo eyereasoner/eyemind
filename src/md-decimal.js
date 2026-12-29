@@ -2,6 +2,7 @@
 // decimal is decimal(Coefficient, Scale) with the shortest scale, and an
 // integral one is its integer, so equal exact numbers are one term. The rules
 // are ordinary Logic Script on SRL's arithmetic, so proofs check their work.
+import { calendarRules } from './calendar.js';
 import { decimalTerm, decimalText } from './le-decimal.js';
 import { libraryText } from './srl-functions.js';
 import { Struct, Var, listFromItems } from './terms.js';
@@ -59,6 +60,9 @@ export function readDate(text) {
 
 export const dateText = ({ args }) => args.map((part, i) => String(part).padStart(i ? 2 : 4, '0')).join('-');
 
+// Whether a value or calculation mentions a date.
+export const hasDate = (term) => isDate(term) || (term instanceof Struct && term.args.some(hasDate));
+
 // Whether a number or calculation can involve anything but exact integers.
 // Native LS arithmetic does the rest with much shorter proofs.
 export function needsDecimals(term, calculated = true) {
@@ -90,10 +94,29 @@ export function markNative(term) {
   return new Struct(term.name, term.args.map(markNative));
 }
 
+// Adding and subtracting days, for pages that can meet a date.
+const dateRules = String.raw`
+// A date is only the first or last part of a sum or difference of days.
+implied_by(struct('md:apply', Op, [struct('$date', Y, M, D), B], V), struct('md:dated', Op, struct('$date', Y, M, D), B, V))
+implied_by(struct('md:apply', Op, [A, struct('$date', Y, M, D)], V), [struct('md:number', A), struct('md:dated', Op, A, struct('$date', Y, M, D), V)])
+implied_by(struct('md:apply', Op, [struct('$date', _, _, _)], _), raise_error('arithmetic: a date takes only + or - a whole number of days, or - another date'))
+implied_by(struct('md:dated', 'sub', struct('$date', Y, M, D), struct('$date', Z, N, E), V), [struct('md:day_number', struct('$date', Y, M, D), A), struct('md:day_number', struct('$date', Z, N, E), B), is(V, sub(A, B))])
+implied_by(struct('md:dated', 'sub', struct('$date', Y, M, D), N, V), [is_int(N), struct('md:day_number', struct('$date', Y, M, D), A), is(B, sub(A, N)), struct('md:day_of', B, V)])
+implied_by(struct('md:dated', 'add', struct('$date', Y, M, D), N, V), [is_int(N), struct('md:day_number', struct('$date', Y, M, D), A), is(B, add(A, N)), struct('md:day_of', B, V)])
+implied_by(struct('md:dated', 'add', N, struct('$date', Y, M, D), V), [is_int(N), struct('md:day_number', struct('$date', Y, M, D), A), is(B, add(A, N)), struct('md:day_of', B, V)])
+implied_by(struct('md:dated', Op, A, B, _), [not(struct('md:day_step', Op, A, B)), raise_error('arithmetic: a date takes only + or - a whole number of days, or - another date')])
+fact(struct('md:day_step', 'sub', struct('$date', _, _, _), struct('$date', _, _, _)))
+implied_by(struct('md:day_step', 'sub', struct('$date', _, _, _), N), is_int(N))
+implied_by(struct('md:day_step', 'add', struct('$date', _, _, _), N), is_int(N))
+implied_by(struct('md:day_step', 'add', N, struct('$date', _, _, _)), is_int(N))
+implied_by(struct('md:day_of', N, V), [struct('md:date_of', N, V), arg(1, V, Y), once(or(and(ge(Y, 1), le(Y, 9999)), raise_error('arithmetic: a date has a year from 0001 to 9999')))])
+${calendarRules('md', "struct('$date', Y, M, D)")}
+`.trim();
+
 // Each calculation stands alone in once. LS sets a goal with an unbound
 // variable aside when it raises an error, and a later goal could then fail
 // first and hide it.
-export function mdDecimalRules() {
+export function mdDecimalRules(dates = true) {
   // Conditions written in place, since every call of a helper is a step of a
   // proof: the value of a part, a number as coefficient and scale, and two
   // numbers A and B as the coefficients X and Y of one scale U.
@@ -159,6 +182,6 @@ fact(struct('md:accepts', 'lt', '<'), struct('md:accepts', 'le', '<'), struct('m
 fact(struct('md:accepts', 'gt', '>'), struct('md:accepts', 'ge', '>'), struct('md:accepts', 'ge', '='))
 `.trim();
   // Relations of a page are named $md:NAME, so these names cannot meet them.
-  return (libraryText(new Set(['srl_decimal'])) + '\n' + arithmetic).split('\n').map((line) =>
+  return (libraryText(new Set(['srl_decimal'])) + '\n' + arithmetic + (dates ? '\n' + dateRules : '')).split('\n').map((line) =>
     line.startsWith('//') ? line : line.replace(/\b(srl_\w+)\(/g, "struct('md:$1', ")).join('\n');
 }

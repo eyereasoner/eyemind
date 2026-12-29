@@ -23,8 +23,10 @@ export const tests = {
     assert.ok(runs.length > 15);
     for (const { command, args, files, answer } of runs) {
       const { code, stdout, stderr } = runFiles(args, files);
-      assert.ok((stdout + stderr).includes(answer), `${command}:\n${stdout}${stderr}`);
-      assert.equal(code, { 'expect.md': 1, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
+      // Of the compiled program and of the long presentation the text quotes a part, and says so.
+      if (args.includes('--program') || command === 'rule.md noor.md birth.json') assert.ok(stdout.includes(answer), `${command}:\n${stdout}${stderr}`);
+      else assert.equal((stdout + stderr).trimEnd(), answer.trimEnd(), command);
+      assert.equal(code, { 'expect.md': 1, 'timetable.md': 1, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
     }
   },
 
@@ -40,13 +42,18 @@ export const tests = {
     assert.deepEqual(answers(tried('expect.md', ['- covers(?course', '- followed(?person, ?course)\n- covers(?course'])), ['- mayBorrow(Noor, chainsaw)']);
     assert.deepEqual(answers(tried('shelf.md', ['- onLoan(drill, Sam)\n', ''])), ['- onTheShelf(chainsaw)', '- onTheShelf(drill)']);
     assert.match(tried('costs.md', ['* ?perDay', '* ?perDay * 0.9']), /22\.5\)\n.*0\.27\)/);
+    assert.match(tried('costs.md', ['* ?perDay', '* ?perDay * 0.9'], ['2027-03-20', '2027-03-21']), /33\.75\)\n.*0\.36\)[^]*overdue\(Noor, chainsaw\)/);
     assert.ok(answers(tried('courses.md', ['\n## Rules', '- needs(safety evening, chainsaw course)\n\n## Rules'], ['- before(?first, chainsaw course)', '- before(?course, ?course)']))
       .includes('- before(chainsaw course, chainsaw course)'));
+    assert.deepEqual(answers(tried('timetable.md', ['- needs(safety evening, chainsaw course)\n', ''])), []);
     assert.equal(answers(tried('lockers.md', ['### locker(?person, ?tool,', '### locker(?person,'], ['- locker(?person, ?tool,', '- locker(?person,'],
       ['\n## Rules', '- booked(Noor, drill)\n\n## Rules'])).length, 2);
-    assert.match(tried('broken.md', ['### pays', '### never broke(Sam)\n\n### pays']), /- certain broke\(Noor\)/);
+    assert.match(tried('broken.md', ['\n## Questions', '\n### never broke(Sam)\n\n## Questions']), /- certain broke\(Noor\)/);
     assert.match(tried('broken.md', ['(Sam, garden', '(Sam, paint'], ['- open broke(Noor)', '- open pays(garden group)']), /certain pays\(\?group\)\n\nNo answers[^]*- open pays\(garden group\)/);
     assert.match(tried('names.md', [/\[type\]: .*\n/.exec(text)[0], '']), /give \[type\] an address/);
+    assert.deepEqual(answers(tried('fetch.md', ['- shelf(?tool, ?place) is [shelf]\n', ''], ['- shelf(?tool', '- [shelf](?tool'])), ['- fetch(Noor, [saw 7], B2)', '- fetch(Noor, [saw 9], C1)']);
+    assert.deepEqual(answers(tried('light.md', ['5.5', '7'])), ['- light([saw 7])', '- light(<https://example.org/tools#saw9>)']);
+    assert.match(tried('jobs.md', ['\n## Rules', '- needsWork(sharp, cleaning)\n\n## Rules']), /# Message 1\n[^#]*## Answers\n\n### [^\n]+\n\n- job\(<[^>]+saw7>, cleaning, Noor\)/);
     const gloves = runs.find(({ command }) => command.startsWith('gloves.md'));
     assert.match(runFiles(gloves.args.filter((arg) => arg !== '--skos'), gloves.files).stdout, /No answers/);
     assert.match(runFiles(['--unused', 'borrow.md'], runs[0].files).stdout, /member', 'Sam'/);

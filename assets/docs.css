@@ -104,6 +104,13 @@ a {
   font: inherit;
   font-weight: normal;
 }
+/* The folded answers of the tutorial stand apart from what follows. */
+.documentation article details {
+  margin: 0 0 28px;
+}
+.documentation article details[open] summary {
+  margin-bottom: 8px;
+}
 .documentation article :where(p, ul, ol, pre, table, blockquote, .highlighter-rouge) {
   margin: 0 0 16px;
 }

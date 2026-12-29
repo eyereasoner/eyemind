@@ -88,6 +88,7 @@ instead.
   - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL contradiction rules that halt on `'false'`, compiled to standalone LS.
   - `le.js`: Logical English (`.le`) compiled to LS: it reads the declarations of a document, its
     clauses in turn, and states them with the helper relations of `le-helpers.js`.
+    `calendar.js` has the rules that count days, for Logical English and Logic Markdown.
     `le-words.js` has the tokens and templates, `le-documents.js` splits a document into sections
     and sentences, `le-compiler.js` turns sentences into goals, and `le-data.js` RDF data into facts.
     `le-passes.js` (recursion, flip queries, source-scoped proofs, levels of negation) and
@@ -109,6 +110,7 @@ instead.
     which renders the playground's Markdown inputs and answers.
     `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message;
     with RDF profiles, rules read their working graph and reports instead, and state RDF values as `rdfValue` does.
+    `md-credentials.js` lets a page sign, present or check private facts with `## Credential`, `## Presentation` and `## Verification` (MD-SPEC Section 8), as the LS statements of `credentials.js`.
     `data-integrity.js` checks the `eddsa-rdfc-2022` signatures of messages for a page that names `verifiedKey` (MD-SPEC Section 3.4),
     with keys from inputs that are no message, and refuses every proof that says something it does not check.
     `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
@@ -339,7 +341,7 @@ instead.
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
 - `TUTORIAL.md`: *From data to proof*, a tutorial around Logic Markdown with one story, a tool library. It holds its
-  pages, data and answers as code blocks; `tools/tutorial.js` writes the playground link of each page, so run it after changing one.
+  pages, data and answers as code blocks; `tools/tutorial.js` writes the playground link of each page, so run it after changing one; `made` comments run a page whose output a later one reads, such as a credential.
   `test/tutorial.test.js` runs every page, compares its answer and reads its link. Each chapter has a question, a page, its answer,
   something to try, a short history with checked sources and a deck to read next. A change that makes it wrong updates it.
 - `PAPER.md`: a white paper on eyemind, mostly prose,

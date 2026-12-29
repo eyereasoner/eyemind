@@ -7,6 +7,7 @@ import { G, H, ORDER, commit, decodePoint, generateKey, isPublicKey, MAX_INTEGER
 import { loadText, credentialRequest } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { canonicalJson } from '../src/jsonld.js';
+import { runFiles, tutorialRuns } from '../tools/tutorial.js';
 
 const rules = loadText(`
 implied_by(eligible(P), [income_below(P, 35000), resident(P, 'belgium')])
@@ -33,7 +34,50 @@ const verifier = (nonce = 'test-nonce', predicates, more = {}, lists = []) => cr
 const resigned = ({ signature, ...rest }, secret = ana.secret) => ({ ...rest, signature: sign(secret, canonicalJson(rest)) });
 const check = (presentation, v = verifier()) => v.verify(JSON.stringify(presentation));
 
+// The pages of the tutorial about Noor, by name, with what they write.
+const noor = () => {
+  const runs = tutorialRuns(readFileSync(new URL('../TUTORIAL.md', import.meta.url), 'utf8'));
+  return new Map(runs.filter(({ args }) => /^(?:birth|rule)\.md$/.test(args.find((arg) => !arg.startsWith('-') && arg !== 'md' && arg !== 'proof.json'))).flatMap(({ files }) => [...files]));
+};
+
 export const tests = {
+  'Logic Markdown pages write the documents of the same LS programs, byte for byte'() {
+    const files = noor(), statement = (node) => JSON.stringify({ '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program', statements: node });
+    const item = (page, name) => new RegExp(`^- ${name}: (.*)$`, 'm').exec(files.get(page))[1], v = (name) => ({ '@id': 'var:' + name });
+    files.set('birth.jsonld', statement([{ '@type': 'Fact', then: { call: 'born', args: ['Noor', 2001] } },
+      { '@type': 'Issue', issuer: 'town-hall', holderKey: item('birth.md', 'holder key'), validFrom: item('birth.md', 'valid from'), validUntil: item('birth.md', 'valid until'), seed: item('birth.md', 'seed') }]));
+    const rule = { '@type': 'BackwardRule', and: [{ call: 'born', args: [v('P'), v('Y')] }, { call: 'gt', args: [{ call: 'sub', args: [2027, v('Y')] }, 18] }], then: { call: 'mayBorrow', args: [v('P'), 'chainsaw'] } };
+    const and = [{ call: 'mayBorrow', args: ['Noor', 'chainsaw'] }], common = { and, audience: 'tool library', nonce: item('noor.md', 'nonce'), at: item('noor.md', 'at') };
+    files.set('noor.jsonld', statement([rule, { '@type': 'Present', ...common, neverReveal: ['born'], seed: item('noor.md', 'seed') }]));
+    assert.equal(runFiles(['birth.jsonld'], files).stdout, runFiles(['birth.md'], files).stdout);
+    const presentation = runFiles(['rule.md', 'noor.md', 'birth.json'], files).stdout;
+    assert.equal(runFiles(['noor.jsonld', 'birth.json'], files).stdout, presentation);
+    assert.doesNotMatch(presentation, /2001/);
+    // Either language checks what the other wrote, with the same report.
+    const [issuer, key, relation] = item('shed.md', 'trust').split(', ');
+    files.set('shed.jsonld', statement([rule, { '@type': 'Verify', ...common, trust: [{ issuer, key, predicates: [relation] }] }]));
+    assert.equal(runFiles(['--check-proof', 'proof.json', 'shed.jsonld'], files).stdout, runFiles(['--check-proof', 'proof.json', 'rule.md', 'shed.md'], files).stdout);
+  },
+
+  'a page refuses a forged, reused or revoked presentation'() {
+    const files = noor(), proof = files.get('proof.json'), shed = files.get('shed.md');
+    const verdict = (changes = {}) => runFiles(['--check-proof', 'proof.json', '--to', 'md', 'rule.md', 'shed.md', ...Object.keys(changes).filter((name) => name === 'revoked.json')], new Map([...files, ...Object.entries(changes)]));
+    assert.match(verdict().stdout, /The presentation is \*\*checked\*\*/);
+    const refused = (changes, reason) => {
+      const { code, stdout } = verdict(changes);
+      assert.equal(code, 2);
+      assert.match(stdout, /The presentation is \*\*not valid\*\*/);
+      assert.match(stdout, reason);
+    };
+    refused({ 'proof.json': proof.replaceAll('Noor', 'Sam'), 'rule.md': files.get('rule.md').replace('Noor', 'Sam') }, /signature|signed/);
+    refused({ 'shed.md': shed.replace(/nonce: .*/, 'nonce: another') }, /answers the nonce/);
+    refused({ 'shed.md': shed.replace(/at: .*/, 'at: 2029-01-01T00:00:00Z') }, /not valid at/);
+    refused({ 'shed.md': shed + '- revocation list: town-hall\n' }, /a current revocation list of town-hall is needed/);
+    const revoke = (credentials) => credentialRequest(loadText(''), { '@type': 'Revoke', issuer: 'town-hall', seed: 'town hall demo seed', validFrom: '2027-01-01T00:00:00Z', validUntil: '2027-12-31T23:59:59Z', credentials }).output();
+    refused({ 'shed.md': shed + '- revocation list: town-hall\n', 'revoked.json': revoke([JSON.parse(files.get('birth.json')).id]) }, /revoked the credential/);
+    assert.match(verdict({ 'shed.md': shed + '- revocation list: town-hall\n', 'revoked.json': revoke([]) }).stdout, /The revocation list of town-hall does not have its credential/);
+  },
+
   'LS uses the prime-order subgroup of edwards25519, signs and commits'() {
     // The base point encodes as Ed25519's, y = 4/5 with even x.
     assert.equal(G().encode(), '5866666666666666666666666666666666666666666666666666666666666666');

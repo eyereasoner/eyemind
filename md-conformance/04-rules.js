@@ -1584,25 +1584,157 @@ conformance("MD: a date and a number have no order", [
   stdout([]),
 ])
 
-conformance("MD: dates have no arithmetic", [
+conformance("MD: a date minus a date is a number of days", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(a, 2027-03-20, 2027-03-18)",
+    "- n(b, 2024-03-01, 2024-02-28)",
+    "- n(c, 1900-03-01, 1900-02-28)",
+    "- n(d, 2026-12-31, 2027-01-01)",
+    "## Rules",
+    "### r(?k, ?n)",
+    "- n(?k, ?x, ?y)",
+    "- ?n = ?x - ?y",
+    "## Questions",
+    "- r(?k, ?n)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?k, ?n)",
+    "",
+    "- r(a, 2)",
+    "- r(b, 2)",
+    "- r(c, 1)",
+    "- r(d, -1)",
+  ]),
+])
+
+conformance("MD: a date plus or minus days is a date", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2024-02-28, 1)",
+    "- n(2026-12-31, 1)",
+    "- n(2027-03-01, 365)",
+    "## Rules",
+    "### r(?x, ?y, ?z)",
+    "- n(?x, ?n)",
+    "- ?y = ?x + ?n",
+    "- ?z = ?x - ?n",
+    "## Questions",
+    "- r(?x, ?y, ?z)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?x, ?y, ?z)",
+    "",
+    "- r(2024-02-28, 2024-02-29, 2024-02-27)",
+    "- r(2026-12-31, 2027-01-01, 2026-12-30)",
+    "- r(2027-03-01, 2028-02-29, 2026-03-01)",
+  ]),
+])
+
+conformance("MD: days can come before the date in a sum", [
   spec("MD-SPEC.4"),
   args("p0.md"),
   file("p0.md", [
     "## Facts",
     "- n(2026-12-24)",
     "## Rules",
-    "### r(?x)",
+    "### r(?y)",
     "- n(?x)",
-    "- ?y = ?x + 1",
+    "- ?y = 7 + ?x",
     "## Questions",
-    "- r(?x)",
+    "- r(?y)",
   ]),
-  exit(1),
-  stderr("nonempty"),
-  stdout([]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?y)",
+    "",
+    "- r(2026-12-31)",
+  ]),
 ])
 
-conformance("MD: a written date has no arithmetic", [
+conformance("MD: a calculated date is compared with a date", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(a, 2027-03-18)",
+    "- n(b, 2027-03-17)",
+    "## Rules",
+    "### r(?k)",
+    "- n(?k, ?x)",
+    "- ?x + 2 < 2027-03-20",
+    "## Questions",
+    "- r(?k)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?k)",
+    "",
+    "- r(b)",
+  ]),
+])
+
+conformance("MD: a written date takes part in a calculation", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?n)",
+    "- n(?x)",
+    "- ?n = 2027-01-01 - ?x",
+    "## Questions",
+    "- r(?n)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?n)",
+    "",
+    "- r(8)",
+  ]),
+])
+
+conformance("MD: a number of days takes part in further arithmetic", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2027-03-20, 2027-03-17, 0.10)",
+    "## Rules",
+    "### r(?t)",
+    "- n(?x, ?y, ?p)",
+    "- ?t = (?x - ?y) * ?p",
+    "## Questions",
+    "- r(?t)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### r(?t)",
+    "",
+    "- r(0.3)",
+  ]),
+])
+
+conformance("MD: a calculated number and a date have no equality", [
   spec("MD-SPEC.4"),
   args("p0.md"),
   file("p0.md", [
@@ -1614,6 +1746,168 @@ conformance("MD: a written date has no arithmetic", [
     "- ?x + 1 = 2026-12-24",
     "## Questions",
     "- r(?x)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: two dates have no sum", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x + ?x",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a number minus a date has no value", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = 5 - ?x",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a date takes no part of a day", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x + 0.5",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a date takes no float", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x + 1e0",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a date has no product", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x * 2",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a calculated date has no product", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = (?x + 1) * 2",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a function takes no date", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = abs(?x)",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a date after the year 9999 is an error", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x + 3000000",
+    "## Questions",
+    "- r(?y)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a date before the year 1 is an error", [
+  spec("MD-SPEC.4"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- n(2026-12-24)",
+    "## Rules",
+    "### r(?y)",
+    "- n(?x)",
+    "- ?y = ?x - 3000000",
+    "## Questions",
+    "- r(?y)",
   ]),
   exit(1),
   stderr("nonempty"),
