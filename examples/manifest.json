@@ -1885,6 +1885,18 @@
     "description": "A page answers each badge request of a Jelly stream under its own heading, with the department requirements as background"
   },
   {
+    "name": "quoted-badges-md",
+    "files": ["quoted-badges-md.md", "data/quoted-badges-md.ttl", "data/quoted-badges-md.trig"],
+    "owl2rl": true,
+    "description": "A page quotes badge requests instead of believing them, so a message that equates two departments opens no door"
+  },
+  {
+    "name": "signed-badges-md",
+    "files": ["signed-badges-md.md", "data/signed-badges-md.ttl", "data/signed-badges-md.trig"],
+    "owl2rl": true,
+    "description": "Signed messages count only when their signer may make that kind of statement, so HR cannot equate finance with HR"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a passenger table and check who qualifies for a discount"

@@ -1,0 +1,17 @@
+# What the owner of the doors knows without any message: what the departments
+# require, and who holds which key. The keys are for this demonstration only.
+
+@prefix ex: <https://example.org/badges#> .
+@prefix sec: <https://w3id.org/security#> .
+
+ex:hr ex:requiredClearance 2 .
+ex:finance ex:requiredClearance 3 .
+
+ex:hrKey sec:controller ex:hrOffice ;
+    sec:publicKeyMultibase "z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9"^^sec:multibase .
+ex:readerKey sec:controller ex:readers ;
+    sec:publicKeyMultibase "z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH"^^sec:multibase .
+ex:securityKey sec:controller ex:security ;
+    sec:publicKeyMultibase "z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz"^^sec:multibase .
+ex:malloryKey sec:controller ex:mallory ;
+    sec:publicKeyMultibase "z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm"^^sec:multibase .

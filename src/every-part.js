@@ -1,5 +1,6 @@
 // Every optional part, for programs that read any input without waiting.
 import * as credentials from './credentials.js';
+import * as dataIntegrity from './data-integrity.js';
 import * as dl from './dl.js';
 import * as md from './md.js';
 import * as mdProofs from './md-proofs.js';
@@ -17,4 +18,4 @@ import * as srl from './srl.js';
 import * as srlConstruct from './srl-construct.js';
 import { optional } from './optional.js';
 
-Object.assign(optional, { credentials, dl, md, mdProofs, le, leAnswers, leExplain, leModel, odrl, owl2rl, pl, rdfLogic, sparql, sparqlUpdate, srl, srlConstruct });
+Object.assign(optional, { credentials, dataIntegrity, dl, md, mdProofs, le, leAnswers, leExplain, leModel, odrl, owl2rl, pl, rdfLogic, sparql, sparqlUpdate, srl, srlConstruct });

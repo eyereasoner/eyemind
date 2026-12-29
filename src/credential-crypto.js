@@ -171,7 +171,8 @@ export function decodeScalar(hex) {
 
 // ------------------------------------------------------------ Signatures
 
-// Ed25519 as RFC 8032 defines it, over text, with keys and signatures as hex.
+// Ed25519 as RFC 8032 defines it, over text or bytes, with keys and signatures as hex.
+const bytesToSign = (message) => (message instanceof Uint8Array ? message : utf8(message));
 const HEX = /^[0-9a-f]*$/;
 const isHex = (text, length) => typeof text === 'string' && text.length === 2 * length && HEX.test(text);
 const bytesOf = (hex) => Uint8Array.from({ length: hex.length / 2 }, (_, i) => parseInt(hex.slice(2 * i, 2 * i + 2), 16));
@@ -213,7 +214,7 @@ export function generateKey(secret = randomHex(32)) {
 }
 
 export function sign(secret, message) {
-  const { scalar, prefix } = expand(secret), text = utf8(message), publicKey = G().multiply(scalar).encode();
+  const { scalar, prefix } = expand(secret), text = bytesToSign(message), publicKey = G().multiply(scalar).encode();
   const r = mod(littleEndian(sha512Of(prefix, text)), ORDER), R = G().multiply(r).encode();
   const k = mod(littleEndian(sha512Of(bytesOf(R), bytesOf(publicKey), text)), ORDER);
   return R + littleEndianHex(mod(r + k * scalar, ORDER));
@@ -224,7 +225,7 @@ export function verify(publicKey, message, signature) {
     if (!isHex(signature, 64)) return false;
     const A = decodeKey(publicKey), encoded = signature.slice(0, 64), R = decodePoint(encoded), s = littleEndian(signature.slice(64));
     if (s >= ORDER) return false;
-    const k = mod(littleEndian(sha512Of(bytesOf(encoded), bytesOf(publicKey), utf8(message))), ORDER);
+    const k = mod(littleEndian(sha512Of(bytesOf(encoded), bytesOf(publicKey), bytesToSign(message))), ORDER);
     return G().multiply(s).equals(R.add(A.multiply(k)));
   } catch {
     return false;

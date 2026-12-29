@@ -98,6 +98,12 @@ Bob's clearance of 2 is below the 3 that finance requires. Alice is let in by
 the first message. In the third, Dave's 2 meets what HR requires and Erin's 1
 does not meet finance's.
 
+This page believes everything a message says. Each message and the background are one graph here, so a message that
+adds `ex:finance ex:requiredClearance 1` opens the finance door for anybody with clearance 1. With `--owl2rl`, one that
+adds `ex:finance owl:sameAs ex:hr` does the same for anybody with the clearance of HR. Read messages this way only when you
+trust everybody who can send one. Otherwise [quote them](https://eyereasoner.github.io/eyemind/examples/deck/quoted-badges-md), and
+[check who signed them](https://eyereasoner.github.io/eyemind/examples/deck/signed-badges-md).
+
 "Not granted" is decided within one message and its background, which are
 complete when the message is. A clearance reported in an earlier message
 does not count for a later one.

@@ -298,7 +298,8 @@ something exists without knowing what it is. A page can also name the
 properties and classes of published RDF data, and reason over those facts
 beside its own tables, for a whole graph or for each message of a stream.
 With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and
-reports too.
+reports too. It can quote messages instead of believing them, and say which
+signer may state what.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),

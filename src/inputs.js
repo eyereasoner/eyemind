@@ -44,7 +44,7 @@ import { CREDENTIAL_STATEMENTS, compileJsonLdRules, graphTermWriter, programJson
 import { RDF_PROFILES, RESULT_FORMATS, optional } from './optional.js';
 import { libraryText } from './srl-functions.js';
 import { write } from './writer.js';
-import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
+import { MESSAGE_NS, VERIFIED_KEY, isRdfMessageLog, messagePayload, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', 'dl', 'md', ...RESULT_FORMATS];
@@ -264,17 +264,32 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       throw new EyemindError('a Logic Markdown run takes .md files, and RDF data for the relations under ## Data, without other input formats, --shacl-in or --shacl-out');
     }
     if (goals.length) throw new EyemindError('Logic Markdown uses ## Questions and ## Expectations, which --goal would replace');
-    const data = inputs.flatMap(([text, name], k) => {
-      if (kinds[k] !== 'rdf') return [];
-      const { quads, messages: log } = dataset(text, name, k);
-      return [{ name, quads, log: log !== undefined && !messageInputs?.has(name) }];
-    });
     const pages = inputs.filter((_, k) => kinds[k] === 'md');
+    const read = inputs.flatMap(([text, name], k) => (kinds[k] === 'rdf' ? [{ name, k, ...dataset(text, name, k) }] : []));
+    // A page that names the message vocabulary reads what a message says as
+    // quoted statements, also when messages are streamed one at a time.
+    const selected = read.some(({ messages: log }) => log) ? optional.md.selectedIris(pages) : new Set();
+    const quotes = [...selected].some((iri) => iri.startsWith(MESSAGE_NS));
+    const data = read.map(({ name, k, quads, messages: log }) => (messageInputs?.has(name) && quotes
+      ? { name, quads: replayMessages(log, { scope: scopeOf(inputs, name, k), dataset: true }).quads, log: true }
+      : { name, quads, log: log !== undefined && !messageInputs?.has(name) }));
+    // Its signatures are checked when it asks for them, with the keys of the
+    // inputs that are no message.
+    if (selected.has(VERIFIED_KEY)) {
+      const { trustedKeys, verifiedMethods } = optional.dataIntegrity;
+      const keys = trustedKeys(read.flatMap(({ quads, messages: log }) => (log ? [] : quads)));
+      for (const { name, k, messages: log = [] } of read) {
+        const verified = log.flatMap((message) => verifiedMethods(message.quads, keys, (reason) =>
+          io?.stderr?.(`eyemind: warning: ${name}: message ${message.index}: ${reason}\n`))
+          .map((method) => [messagePayload(scopeOf(inputs, name, k), message.index), new Struct('iri', [VERIFIED_KEY]), method, DEFAULT_GRAPH]));
+        if (verified.length) data.push({ name: `a verified signature in ${name.replace(/^.*[\\/]/, '')}`, quads: verified });
+      }
+    }
     if (!odrl && !profiles.length) return optional.md.compileMd(pages, data);
     // The page reads the working graph of the profiles and their reports.
     const names = [...(odrl ? ['--odrl'] : []), ...profiles.map((p) => '--' + p)].join(' ');
     if (!data.length) throw new EyemindError(`${names} reasons over RDF data; give an RDF input beside the Logic Markdown page`);
-    if (odrl && data.some(({ log }) => log)) throw new EyemindError('--odrl reads an RDF Message Log one message at a time, with --stream-messages');
+    if (odrl && data.some(({ log }) => log)) throw new EyemindError('--odrl reads an RDF Message Log one message at a time, with --stream-messages, as statements and not as quoted ones');
     const graph = { quads: data.flatMap(({ quads }) => quads), prefixes: {} }, source = data.map(({ name }) => name).join(', ');
     if (odrl) optional.odrl.checkOdrlInput(graph.quads);
     warnOwl(graph.quads);

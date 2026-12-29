@@ -13,6 +13,7 @@ const PARTS = {
   leModel: () => import('./le-model.js'),
   odrl: () => import('./odrl.js'),
   owl2rl: () => import('./owl2rl.js'),
+  dataIntegrity: () => import('./data-integrity.js'),
   dl: () => import('./dl.js'),
   md: () => import('./md.js'),
   mdProofs: () => import('./md-proofs.js'),
@@ -30,7 +31,7 @@ const NEEDS = {
   jsonld: ['credentials'],
   le: ['le', 'leAnswers', 'leModel'],
   dl: ['dl'],
-  md: ['md'],
+  md: ['md', 'dataIntegrity'],
   pl: ['pl'],
   srl: ['srl'],
 };

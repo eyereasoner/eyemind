@@ -1,0 +1,17 @@
+# Three requests to enter finance, which requires clearance 3. The second also
+# equates finance with HR, and the third also lowers what finance requires.
+
+VERSION "1.2-messages"
+PREFIX ex: <https://example.org/badges#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+ex:request1 ex:requester ex:dave ; ex:department ex:finance .
+ex:dave ex:clearance 3 .
+MESSAGE
+ex:request2 ex:requester ex:mallory ; ex:department ex:finance .
+ex:mallory ex:clearance 2 .
+ex:finance owl:sameAs ex:hr .
+MESSAGE
+ex:request3 ex:requester ex:mallory ; ex:department ex:finance .
+ex:mallory ex:clearance 2 .
+ex:finance ex:requiredClearance 1 .

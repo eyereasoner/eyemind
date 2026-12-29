@@ -109,6 +109,8 @@ instead.
     which renders the playground's Markdown inputs and answers.
     `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message;
     with RDF profiles, rules read their working graph and reports instead, and state RDF values as `rdfValue` does.
+    `data-integrity.js` checks the `eddsa-rdfc-2022` signatures of messages for a page that names `verifiedKey` (MD-SPEC Section 3.4),
+    with keys from inputs that are no message, and refuses every proof that says something it does not check.
     `md-decimal.js` has its exact decimals and floats, as LS rules whose work proofs check.
   - `dl.js`: typed Datalog from `DL-SPEC.md`, with positive recursion,
     stratified negation and sorted answer facts. `statement.js` writes
@@ -316,6 +318,7 @@ instead.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `release-time.js` compares its total time with the latest releases, for `release`.
+  `signed-badges.js` writes the signed messages of the example `signed-badges-md` with demonstration keys.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
   `sync.js`, run with `npm run sync`, stages and refreshes all fourteen upstream
   test caches and records their revisions, and regenerates

@@ -591,13 +591,21 @@ function amountNames(inputs) {
   return names;
 }
 
+function readPages(inputs) {
+  const data = { amounts: amountNames(inputs), relations: [], tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
+  for (const [text, file] of inputs) read(text, file, data);
+  return data;
+}
+
+// The properties and classes that pages name under ## Data.
+export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(({ iri }) => iri));
+
 // The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
 // whose triples are facts of the relations under ## Data. With RDF profiles,
 // logic { program, text, triples, switches } is their compiled program, and
 // the page reads the triples it concludes.
 export function compileMd(inputs, rdf = [], logic = null) {
-  const data = { amounts: amountNames(inputs), relations: [], tables: [], facts: [], rules: [], questions: [], checks: [], labels: new Map(), files: 0 };
-  for (const [text, file] of inputs) read(text, file, data);
+  const data = readPages(inputs);
   const { relations, tables, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
   const published = logic ? [] : dataFacts(rdf, relations);

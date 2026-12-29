@@ -1,0 +1,123 @@
+// Signed RDF Messages (MD-SPEC Section 3.4), with the test vector of the W3C
+// Recommendation, https://www.w3.org/TR/vc-di-eddsa/ (Appendix B.1).
+import { readFileSync } from 'node:fs';
+import { checkProof, run } from '../src/index.js';
+import { generateKey } from '../src/credential-crypto.js';
+import { encodeKey, fromMultibase, signStatements, toMultibase, trustedKeys, verifiedMethods } from '../src/data-integrity.js';
+import { loadInputs } from '../src/formats.js';
+import { parseRdf } from '../src/rdf.js';
+import { Struct } from '../src/terms.js';
+import { assert, cli } from './helpers.js';
+
+const example = (name) => readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
+const LOG = example('data/signed-badges-md.trig'), KEYS = example('data/signed-badges-md.ttl');
+const PREFIXES = LOG.split('\n').filter((line) => line.startsWith('PREFIX')).join('\n') + '\n';
+const HR = LOG.slice(LOG.indexOf('# HR states two'), LOG.indexOf('MESSAGE\n'));
+
+// The keys a message verifies with, and why its other proofs do not count.
+function verified(text, keys = KEYS) {
+  const reasons = [];
+  const methods = verifiedMethods(parseRdf(PREFIXES + text, { format: 'trig', scope: 'message' }).quads, trustedKeys(parseRdf(keys, { format: 'turtle' }).quads), (reason) => reasons.push(reason));
+  return { count: methods.length, reasons: reasons.join('; ') };
+}
+
+export const tests = {
+  'a Data Integrity proof has the key and the signature of the W3C test vector'() {
+    const publicKey = 'z6MkrJVnaZkeFzdQyMZu1cgjg7k1pZZ6pvBQ7XJPt4swbTQ2', method = `did:key:${publicKey}#${publicKey}`;
+    const secret = fromMultibase('z3u2en7t5LR2WtQH5PfFqMqwVHBeXouLzo6haApm8XHqvjxq', 34).slice(4);
+    assert.equal(encodeKey(generateKey(secret).public), publicKey);
+    const id = '<urn:uuid:58172aac-d8ba-11ed-83dd-0b3aef56cc33>', cred = 'https://www.w3.org/2018/credentials#';
+    const text = `<did:example:abcdefgh> <https://www.w3.org/ns/credentials/examples#alumniOf> "The School of Examples" .
+${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/examples#AlumniCredential> ;
+  <https://schema.org/description> "A minimum viable example of an Alumni Credential." ; <https://schema.org/name> "Alumni Credential" ;
+  <${cred}credentialSubject> <did:example:abcdefgh> ; <${cred}issuer> <https://vc.example/issuers/5678> ;
+  <${cred}validFrom> "2023-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .`;
+    const { quads } = parseRdf(text, { format: 'trig' }), node = new Struct('bnode', ['proof', 'p']);
+    const { value } = signStatements(quads, { secret, method, created: '2023-02-24T23:36:38Z', node });
+    assert.equal(value, 'z2YwC8z3ap7yx1nZYCg4L3j3ApHsF8kgPdSb5xoS1VR7vPG3F561B52hYnQF9iseabecm3ijx4K1FBTQsCZahKZme');
+  },
+
+  'multibase text has one form for each value and length'() {
+    for (const hex of ['00', '0001', 'ff', '000000ff', 'ed01' + '00'.repeat(32)]) assert.equal(fromMultibase(toMultibase(hex), hex.length / 2), hex);
+    for (const text of ['', 'z', 'm12', 'z0', 'z11111', 'z1zz']) assert.equal(fromMultibase(text, 2), null, text);
+  },
+
+  'a signature covers every statement of a message, and its proof says nothing that is not checked'() {
+    assert.deepEqual(verified(HR), { count: 1, reasons: '' });
+    assert.equal(verified(HR.replaceAll('_:proof', '_:other')).count, 1);
+    const changes = {
+      'another level': [HR.replace('clearance 2', 'clearance 3'), /does not fit/],
+      'a statement more': [`${HR}ex:bob ex:clearance 3 .`, /does not fit/],
+      'a statement less': [HR.replace('ex:mallory ex:clearance 2 .', ''), /does not fit/],
+      'a named graph more': [`${HR}ex:g { ex:bob ex:clearance 3 }`, /does not fit/],
+      'another link': [`${HR}ex:x sec:proof ex:y .`, /does not fit/],
+      'a second link to the proof': [`${HR}ex:x sec:proof _:proof .`, /^$/],
+      'another subject in the proof': [HR.replace('_:proof {', '_:proof { ex:bob ex:clearance 3 .'), /^$/],
+      'a statement about the proof': [HR.replace('[] a sec', '[] ex:clearance 3 ; a sec'), /clearance is not supported/],
+      'another time': [HR.replace('T09:00', 'T10:00'), /does not fit/],
+      'an expiration': [HR.replace('[] a sec', '[] sec:expiration "2099-01-01T00:00:00Z"^^xsd:dateTime ; a sec'), /expiration is not supported/],
+      'a challenge': [HR.replace('[] a sec', '[] sec:challenge "1" ; a sec'), /challenge is not supported/],
+      'another purpose': [HR.replace('assertionMethod', 'authentication'), /not a complete/],
+      'another cryptosuite': [HR.replace('eddsa-rdfc-2022', 'eddsa-jcs-2022'), /not a complete/],
+      'two values': [HR.replace('sec:proofValue ', 'sec:proofValue "z1", '), /not a complete/],
+      'the key of another party': [HR.replace('ex:hrKey', 'ex:malloryKey'), /does not fit/],
+      'an unknown key': [HR.replace('ex:hrKey', 'ex:nobody'), /no usable key/],
+      'no signed statement': [HR.replace(/ex:(?:alice|mallory) ex:clearance \d \./g, ''), /signs no statement/],
+    };
+    for (const [name, [text, reason]] of Object.entries(changes)) {
+      assert.notEqual(text, HR, name);
+      const { count, reasons } = verified(text);
+      assert.equal(count, 0, name);
+      assert.match(reasons, reason, name);
+    }
+    // A proof somebody adds does not count, and takes nothing from the first.
+    const added = `${HR}_:message sec:proof _:q . _:q { [] a sec:DataIntegrityProof ; ex:clearance 3 }`;
+    assert.equal(verified(added).count, 1);
+  },
+
+  'a revoked or expiring key and a key of another kind verify nothing'() {
+    const prefix = '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n';
+    for (const [property, value] of [['revoked', '2026-01-01'], ['expires', '2099-01-01']]) {
+      assert.equal(verified(HR, `${prefix}${KEYS}ex:hrKey sec:${property} "${value}T00:00:00Z"^^xsd:dateTime .`).count, 0, property);
+    }
+    assert.equal(verified(HR, KEYS.replaceAll('"z6Mk', '"z6Mj')).count, 0);
+  },
+
+  'a message with owl:sameAs, a forged clearance or a changed signature opens no door, with OWL 2 RL or without'() {
+    const name = 'signed-badges-md', files = [`examples/${name}.md`, `examples/data/${name}.ttl`, `examples/data/${name}.trig`];
+    const plain = cli(files);
+    assert.equal(plain.code, 0);
+    assert.equal(plain.stdout, cli(['--owl2rl', ...files]).stdout);
+    assert.match(plain.stderr, /message 5: the signature with https:\/\/example\.org\/badges#hrKey does not fit the statements/);
+    assert.match(cli(['--explain', ...files]).stdout, /signed\(<urn:[^>]*message1\/payload>, .*is given in a verified signature in signed-badges-md\.trig/);
+    // With the right to say it, HR's sameAs opens the door, so the page is what stops it.
+    const page = example(`${name}.md`).replace(/## Expectations[^]*/, '');
+    const load = (text, log = LOG) => loadInputs([[text, 'page.md'], [KEYS, 'keys.ttl'], [log, 'log.trig']]);
+    const granted = (loaded) => run(loaded.program).answers.filter((answer) => /answer:0'.*mallory/.test(answer));
+    assert.equal(granted(load(page)).length, 0);
+    const lenient = page.replace('[security office](https://example.org/badges#security) ', '[HR office](https://example.org/badges#hrOffice) ');
+    assert.notEqual(lenient, page);
+    assert.equal(granted(load(lenient)).length, 1);
+    // A proof is about these signatures.
+    const { program } = load(page), { proof } = run(program, { proof: true });
+    assert.ok(checkProof(program, proof).valid);
+    assert.ok(!checkProof(load(page, LOG.replace('ex:alice ex:clearance 3', 'ex:alice ex:clearance 4')).program, proof).valid);
+  },
+
+  'the door example of the stream believes a message, and its quoted version does not'() {
+    const prefixes = 'VERSION "1.2-messages"\nPREFIX ex: <https://example.org/badges#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\n';
+    const request = 'ex:r ex:requester ex:mallory ; ex:department ex:finance . ex:mallory ex:clearance 2 .';
+    const background = example('data/badge-requests-md.ttl');
+    const opens = (page, message, options) => run(loadInputs([[page, 'page.md'], [background, 'b.ttl'], [message, 'm.trig']], null, options).program)
+      .answers.some((term) => /answer:0'.*mallory/.test(term));
+    // One message of a stream is asserted, and a log is quoted.
+    const answer = (page, attack, options) => opens(page, `${prefixes.replace(/.*\n/, '')}${request} ${attack}`, options);
+    const quoted = (attack, options) => opens(example('quoted-badges-md.md').replace(/## Expectations[^]*/, ''), `${prefixes}${request} ${attack}`, options);
+    const page = example('badge-requests-md.md'), sameAs = 'ex:finance owl:sameAs ex:hr .', lower = 'ex:finance ex:requiredClearance 1 .';
+    assert.equal(answer(page, '', { owl2rl: true }), false);
+    assert.equal(answer(page, sameAs, {}), false);
+    assert.equal(answer(page, sameAs, { owl2rl: true }), true);
+    assert.equal(answer(page, lower, {}), true);
+    for (const attack of [sameAs, lower, `ex:policy { ${lower} ${sameAs} }`]) assert.equal(quoted(attack, { owl2rl: true }), false, attack);
+  },
+};

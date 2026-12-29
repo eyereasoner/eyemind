@@ -10,6 +10,8 @@ import { write } from './writer.js';
 import { YamlDocumentSplitter, yamlLdJson } from './yaml.js';
 
 export const MESSAGE_NS = 'https://eyereasoner.github.io/eyemind/vocab/message#';
+// What a checked signature adds to a payload: the key it verifies with.
+export const VERIFIED_KEY = `${MESSAGE_NS}verifiedKey`;
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const RDF_FIRST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#first']);
 const RDF_REST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#rest']);
@@ -354,6 +356,9 @@ export function isRdfMessageLog(text) {
   return reader.isLog;
 }
 
+const logRoot = (scope) => `urn:eyemind:message-log:${encodeURIComponent(scope)}`;
+export const messagePayload = (scope, index) => new Struct('iri', [`${logRoot(scope)}#message${index}/payload`]);
+
 // Materialize the application's replay vocabulary, in one default graph: the
 // envelopes, and each payload the triple terms of its triples, which RDF 1.2
 // describes without asserting. A named graph of a message is a node of its
@@ -361,7 +366,7 @@ export function isRdfMessageLog(text) {
 // Nothing nests, so every rule language reads the same replay: N3 as triples,
 // the others as quads of the default graph.
 export function replayMessages(messages, { scope = 'messages', dataset = false } = {}) {
-  const root = `urn:eyemind:message-log:${encodeURIComponent(scope)}`;
+  const root = logRoot(scope);
   const stream = iri(`${root}#stream`);
   const envelopes = messages.map((m) => iri(`${root}#message${m.index}`));
   const triples = [triple(stream, RDF_TYPE, iri(`${MESSAGE_NS}RDFMessageStream`)),

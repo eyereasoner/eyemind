@@ -1,0 +1,100 @@
+# Messages about clearances, requests and departments, most of them signed with
+# the W3C cryptosuite eddsa-rdfc-2022. Written by tools/signed-badges.js.
+
+VERSION "1.2-messages"
+PREFIX ex: <https://example.org/badges#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sec: <https://w3id.org/security#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# HR states two clearances.
+ex:alice ex:clearance 3 .
+ex:mallory ex:clearance 2 .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:00:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp"^^sec:multibase .
+}
+MESSAGE
+# A badge reader reports three requests to enter finance.
+ex:request1 ex:requester ex:alice ; ex:department ex:finance .
+ex:request2 ex:requester ex:mallory ; ex:department ex:finance .
+ex:request3 ex:requester ex:bob ; ex:department ex:finance .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:01:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:readerKey ;
+    sec:proofValue "z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ"^^sec:multibase .
+}
+MESSAGE
+# HR signs that finance is the same as HR, which is not for HR to say.
+ex:finance owl:sameAs ex:hr .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:02:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN"^^sec:multibase .
+}
+MESSAGE
+# Mallory signs a better clearance, with a key that is known to be Mallory's.
+ex:mallory ex:clearance 3 .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:03:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:malloryKey ;
+    sec:proofValue "z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr"^^sec:multibase .
+}
+MESSAGE
+# HR signed clearance 1 for Bob, and somebody made it a 3.
+ex:bob ex:clearance 3 .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:04:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt"^^sec:multibase .
+}
+MESSAGE
+# Nobody signed this one.
+ex:finance ex:requiredClearance 1 .
+MESSAGE
+# The security office may equate departments: payroll follows finance.
+ex:payroll owl:sameAs ex:finance .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:06:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:securityKey ;
+    sec:proofValue "zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR"^^sec:multibase .
+}
+MESSAGE
+# Two requests to enter payroll.
+ex:request4 ex:requester ex:alice ; ex:department ex:payroll .
+ex:request5 ex:requester ex:mallory ; ex:department ex:payroll .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:07:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:readerKey ;
+    sec:proofValue "z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA"^^sec:multibase .
+}

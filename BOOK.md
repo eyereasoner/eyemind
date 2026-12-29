@@ -2153,6 +2153,20 @@ more place, which holds the message, so that the sensor of one message is never 
 another. [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-md)
 works that way. [Chapter 13](#13-messages-that-keep-coming) explains the two readings of a log.
 
+Who sends those messages? A page that answers a stream believes them, and that is a risk. Suppose
+one says that finance is the same department as HR. With OWL reasoning on, everybody whom HR admits can walk into finance.
+[Whatever a message says](https://eyereasoner.github.io/eyemind/examples/deck/quoted-badges-md)
+closes that door. Its page gives a place for the message to the facts it accepts from outside, and takes
+the policy only from its own data. What a message says is then a quotation, like a remark in the
+minutes of a meeting. The reasoner knows it was said and does not act on it.
+
+[Who may say so](https://eyereasoner.github.io/eyemind/examples/deck/signed-badges-md)
+goes one step further. The messages are signed, and an ordinary table on the page says
+which party may state what. HR may state clearances. Only the security office may
+declare two departments the same. eyemind checks the signatures before it reasons, and the page
+decides what each of them is worth. The signatures follow a W3C standard, but
+eyemind's own cryptography is unaudited, and a signed message can be sent twice.
+
 Published data often promises more than it says. A thesaurus that puts whales under biology,
 and biology under science, never states that whales belong to science. Add a profile of
 [Chapter 12](#12-vocabularies-that-promise-more), and the page reads what follows as well:

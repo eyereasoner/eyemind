@@ -24,6 +24,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
   - [3.1 RDF data](#31-rdf-data)
   - [3.2 RDF Messages](#32-rdf-messages)
   - [3.3 RDF profiles](#33-rdf-profiles)
+  - [3.4 Signed messages](#34-signed-messages)
 - [4. Rules](#4-rules)
   - [4.1 Alternatives and cases](#41-alternatives-and-cases)
   - [4.2 Unknown amounts](#42-unknown-amounts)
@@ -225,6 +226,9 @@ An [RDF Message Log](https://w3c-cg.github.io/rsp/spec/messages) is read in one 
 
 A processor that **streams** the log runs the program once per message, in order. The facts of a run are
 those of the program, of the triples in that message and of the other RDF inputs. Nothing is kept from one message for the next.
+The triples of the message are asserted, so the message can state whatever the program reads. A program that names a
+property of the message vocabulary below reads each streamed message as a replayed log of that one message instead. Its `offset` keeps the
+number of the message in the stream.
 The answer to message N starts with the line `# Message N` and an empty line, and an empty line
 separates two answers. Every expectation is tested in every run.
 
@@ -271,6 +275,45 @@ names the profiles it applies. eyemind has these:
   replayed log they see the envelopes, and not the triples that a payload describes.
 
 A proof covers the program, the data and the rules of the profiles together. It must be checked with the same profiles.
+
+### 3.4 Signed messages
+
+An item for the property `verifiedKey` of the message vocabulary asks the processor to check the signatures of
+messages. Its facts are the payload of a message and the key of each signature on it that is valid.
+
+```markdown
+- signed(?payload, ?key) is [verified key](https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey)
+- holder(?key, ?party) is [controller](https://w3id.org/security#controller)
+```
+
+A signature is a [Data Integrity](https://www.w3.org/TR/vc-data-integrity/) proof of the cryptosuite
+[`eddsa-rdfc-2022`](https://www.w3.org/TR/vc-di-eddsa/). In a message it is a named graph:
+
+```turtle
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:00:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod <https://example.org/badges#hrKey> ;
+    sec:proofValue "z…"^^sec:multibase .
+}
+```
+
+- A graph is a proof when exactly one triple of the default graph links to it with `sec:proof`, all its triples have one subject,
+  and that subject is a `sec:DataIntegrityProof`.
+- The proof signs all other triples of the message, those of its named graphs included. Only proofs and the links to them are
+  left out, so a message can carry several signatures.
+- A proof has the properties shown, each once. `dct:created` may be missing, and is signed but not judged. A proof with any
+  other property, such as `sec:expiration` or `sec:challenge`, is not valid, because the processor would not check what it asks.
+- The key is the `sec:publicKeyMultibase` of the verification method in an RDF input that is not a message log. A key
+  in a message is never used, and neither is one with `sec:revoked` or `sec:expires`.
+
+A message without a valid signature has no fact for `verifiedKey`, and the processor says on standard
+error why it does not accept a proof. What a signer may state is for the rules of the program to say. A signature shows who made a
+message. It does not show that the message is true, or that it was not sent before. A proof of the program is
+checked with the messages and keys, whose signatures are verified again.
 
 ## 4. Rules
 

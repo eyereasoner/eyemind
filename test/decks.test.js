@@ -584,7 +584,8 @@ for (const entry of MANIFEST) {
           // An explanation keeps the saved output's headings and answers, each
           // answer followed by what it rests on.
           assert.equal(result.code, 0, result.stderr);
-          assert.equal(result.stderr, '');
+          // A warning is one the deck shows.
+          for (const line of result.stderr.split('\n').filter(Boolean)) assert.ok(deck(name).split('\n').includes(line), line);
           const lines = new Set(result.stdout.split('\n'));
           if (artifactPath('output', entry).endsWith('.jsonld')) {
             // Logic Script explains each answer term under a line of its own.

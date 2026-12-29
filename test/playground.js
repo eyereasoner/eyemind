@@ -715,6 +715,14 @@ export const tests = [
     }
   }],
 
+  ['a Logic Markdown page checks signed messages in the browser', async (page, base) => {
+    const p = driver(page), entry = manifest.find((example) => example.name === 'signed-badges-md');
+    await p.open(`${base}#example=signed-badges-md`, 1280, false);
+    await p.run();
+    assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+    assert.match(await p.messages(), /message 5: the signature with .*hrKey does not fit the statements/);
+  }],
+
   ['Logic Script examples run with their referenced documents', async (page, base) => {
     const p = driver(page);
     for (const name of ['audited-grants', 'delfour']) {
