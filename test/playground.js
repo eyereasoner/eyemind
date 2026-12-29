@@ -293,7 +293,7 @@ export const tests = [
     await p.open(`${base}#example=socrates`);
     assert.equal(await page.evaluate('document.title'), 'The eyemind playground');
     assert.equal(await page.evaluate("document.querySelector('h1').textContent"), 'The eyemind playground');
-    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /Logic Script \(LS\) as JSON-LD/);
+    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /^Write facts, rules and questions .* Logic Markdown page/);
     assert.equal(await page.evaluate("document.querySelector('a[href=\"https://github.com/eyereasoner/eyemind\"]').textContent"), 'Repository ↗');
     assert.equal(await page.evaluate("document.getElementById('version').textContent"), expected);
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'socrates');
@@ -319,7 +319,7 @@ export const tests = [
     assert.deepEqual(formats.slice(0, 2), ['', 'Logic Script']);
     assert.equal(formats[2][0], 'Compiled to Logic Script');
     assert.ok(['Prolog', 'Notation3', 'Logical English', 'RDF'].every((label) => formats[2][1].includes(label)));
-    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /a language that compiles to it:.*Prolog/);
+    assert.match(await page.evaluate("document.querySelector('header p + p').textContent"), /^The other languages here are Logic Script.*Prolog.*Notation3/);
     assert.ok(groups['Logic Script'].includes('train-network'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
