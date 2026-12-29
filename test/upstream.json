@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "00b54c085de8091f72f0fd07309af9f04fafebb9",
+    "revision": "a301ea2b65d17a66708c06125126e2b1f2b1babd",
     "cases": 1163
   },
   "rdf": {
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "8a7e86787404d662dc887b022beac6cfb7c37812",
+    "revision": "7de088234ef9896c7a223170653c376e770e9e3f",
     "path": "examples/moreExamples",
     "cases": 87
   },
@@ -167,9 +167,9 @@
   },
   "srltests": {
     "source": "https://codeberg.org/phochste/srltests",
-    "revision": "f6f2f9e571f498eae7731fade8a6f8d19e0a524d",
+    "revision": "e6c0c03cb74d7f17cd6c1ad8759d53c9e11112ba",
     "path": "tests",
-    "cases": 74
+    "cases": 110
   },
   "cdts": {
     "source": "https://github.com/awslabs/SPARQL-CDTs",
