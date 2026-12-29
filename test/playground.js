@@ -16,6 +16,7 @@ import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
 import { jsonProgram } from './helpers.js';
+import { tutorialRuns } from '../tools/tutorial.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const socrates = readFileSync(new URL('../examples/output/socrates.jsonld', import.meta.url), 'utf8');
@@ -585,6 +586,19 @@ export const tests = [
       ['parent 1', 'parent 2', 'invoice 1', 'invoice 2', 'meeting 1', 'meeting 1']);
   }],
 
+  ['every link of the tutorial opens its page, ready to run', async (page, base) => {
+    const p = driver(page), runs = tutorialRuns(readFileSync(new URL('../TUTORIAL.md', import.meta.url), 'utf8')).filter(({ link }) => link);
+    for (const [i, { command, link, answer, files, state }] of runs.entries()) {
+      await p.open(base + link.slice(link.indexOf('#')), i % 2 ? 390 : 1280, i % 2 === 1);
+      assert.equal(await page.evaluate("document.getElementById('input').value"), files.get(state.source.name), command);
+      assert.ok(await page.evaluate("document.querySelector('#input-preview h2').offsetWidth > 0"), command);
+      await p.run();
+      const shown = await p.output() + await page.evaluate("document.getElementById('messages').textContent");
+      assert.ok(shown.includes(answer), `${command}: ${shown}`);
+      assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), command);
+    }
+  }],
+
   ['Logic Markdown shows the discount table and explains a checked answer', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=discount-md`);
@@ -598,6 +612,7 @@ export const tests = [
     await p.run();
     assert.match(await p.output(), /The proof is \*\*checked\*\*/);
     assert.ok(await page.evaluate("[...document.querySelectorAll('#output-preview li')].some((item) => item.textContent.startsWith('Every step was repeated'))"));
+    assert.equal(await page.evaluate("document.querySelector('#output-preview strong').textContent"), 'checked');
   }],
 
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
@@ -1387,7 +1402,7 @@ query(or(q(X), r(X)))`));
   ['the navigation opens conformance and a sample from each suite passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Paper', 'Repository ↗'];
+    const labels = ['Playground', 'Tutorial', 'Examples', 'Specification', 'Conformance', 'Book', 'Paper', 'Repository ↗'];
     const topLabels = "[...document.querySelectorAll('nav > a, nav > details > summary')].map(item => item.textContent)";
     assert.deepEqual(await page.evaluate(topLabels), labels);
 

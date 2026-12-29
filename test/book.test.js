@@ -55,9 +55,9 @@ export const tests = {
     for (const path of pages) assert.doesNotMatch(read(path), /(?:eyemind|\.\.)\/guides\//, `${path} links the guides`);
   },
 
-  'the book and the paper open with a title box like the specifications, at the package version'() {
+  'the book, the tutorial and the paper open with a title box like the specifications, at the package version'() {
     const { version } = JSON.parse(read('package.json'));
-    for (const [text, title] of [[book(), /^Title: {6}The Art of eyemind\b/m], [read('PAPER.md'), /^Title: {6}Answers That Can Be Checked\b/m]]) {
+    for (const [text, title] of [[book(), /^Title: {6}The Art of eyemind\b/m], [read('TUTORIAL.md'), /^Title: {6}From Data to Proof\b/m], [read('PAPER.md'), /^Title: {6}Answers That Can Be Checked\b/m]]) {
       const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(text)?.[1] ?? '';
       assert.match(box, title);
       assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));
@@ -118,17 +118,17 @@ export const tests = {
     }
   },
 
-  'every link of the book to the site, an example or itself resolves'() {
+  'every link of the book and the tutorial to the site, an example or itself resolves'() {
     const examples = new Set(JSON.parse(read('examples/manifest.json')).map(({ name }) => name));
     // A link shown as code is an example of a link.
-    const text = book().replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]+`/g, '');
-    for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+    const links = ['BOOK.md', 'TUTORIAL.md'].flatMap((path) => [...read(path).replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]+`/g, '').matchAll(/\]\(([^)\s]+)\)/g)].map(([, target]) => [path, target]));
+    for (const [path, target] of links) {
       if (target.endsWith('.svg')) continue;
-      const where = `BOOK.md: ${target}`;
+      const where = `${path}: ${target}`;
       let file, fragment;
       if (target.startsWith(SITE)) {
-        const [path, hash = ''] = target.slice(SITE.length).split('#');
-        const page = path.split('?')[0];
+        const [place, hash = ''] = target.slice(SITE.length).split('#');
+        const page = place.split('?')[0];
         if (page === 'playground/' && hash.startsWith('example=')) {
           assert.ok(examples.has(hash.slice('example='.length)), `${where}: no such example`);
           continue;
@@ -137,7 +137,7 @@ export const tests = {
       } else if (target.startsWith('https://github.com/eyereasoner/eyemind/blob/main/')) {
         [file, fragment] = target.slice('https://github.com/eyereasoner/eyemind/blob/main/'.length).split('#');
       } else if (target.startsWith('#')) {
-        [file, fragment] = ['BOOK.md', target.slice(1)];
+        [file, fragment] = [path, target.slice(1)];
       } else {
         assert.match(target, /^https:\/\//, `${where}: link examples, decks and documents through ${SITE}`);
         continue;
@@ -149,7 +149,7 @@ export const tests = {
   },
 
   'links to the book from other documents name its headings'() {
-    const documents = ['README.md', 'PAPER.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'DL-SPEC.md', 'MD-SPEC.md', 'N3-SPEC.md', 'dl-conformance/README.md', 'md-conformance/README.md', 'n3-conformance/README.md', 'ls-conformance/README.md',
+    const documents = ['README.md', 'TUTORIAL.md', 'PAPER.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'DL-SPEC.md', 'MD-SPEC.md', 'N3-SPEC.md', 'dl-conformance/README.md', 'md-conformance/README.md', 'n3-conformance/README.md', 'ls-conformance/README.md',
       ...readdirSync(join(ROOT, 'examples', 'deck')).map((name) => `examples/deck/${name}`)];
     const headings = anchors('BOOK.md');
     for (const path of documents) {

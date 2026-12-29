@@ -16,6 +16,7 @@
     <header class="masthead">
       <nav class="site-nav" aria-label="Project">
         <a href="{{ '/playground/' | relative_url }}">Playground</a>
+        <a href="{{ '/TUTORIAL' | relative_url }}"{% if page.path == 'TUTORIAL.md' %} aria-current="page"{% endif %}>Tutorial</a>
         <a href="{{ '/examples/' | relative_url }}"{% if page.path == 'examples/README.md' %} aria-current="page"{% endif %}>Examples</a>
         <details class="nav-menu"><summary>Specification</summary><div>
           <a href="{{ '/LS-SPEC' | relative_url }}"{% if page.path == 'LS-SPEC.md' %} aria-current="page"{% endif %}>Logic Script</a>

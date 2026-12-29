@@ -39,12 +39,13 @@ function literal(node, text) {
 // In answers every punctuation mark of the data is escaped, so an unescaped
 // link or emphasis is one that writeMd wrote.
 function answer(node, text) {
-  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\(((?:https?:\/\/|urn:|[^\s()#]*#)[^\s()]+)\)|<((?:https?:\/\/|urn:)[^\s<>]+)>|\*((?:[^\\*]|\\.)+)\*/g;
+  const spans = /\\([\\|`*_[\]<>!&~])|\[((?:[^\\[\]]|\\.)+)\]\(((?:https?:\/\/|urn:|[^\s()#]*#)[^\s()]+)\)|<((?:https?:\/\/|urn:)[^\s<>]+)>|\*\*([^*]+)\*\*|\*((?:[^\\*]|\\.)+)\*/g;
   let index = 0;
   for (const match of text.matchAll(spans)) {
     node.append(text.slice(index, match.index));
-    const [full, mark, label, href, bare, unnamed] = match;
+    const [full, mark, label, href, bare, verdict, unnamed] = match;
     if (mark) node.append(mark);
+    else if (verdict) element(node, 'strong', verdict);
     else if (unnamed) element(node, 'em', unnamed.replace(/\\(.)/g, '$1'));
     else anchor(node, bare ?? label.replace(/\\(.)/g, '$1'), bare ?? href);
     index = match.index + full.length;

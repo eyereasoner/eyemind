@@ -188,7 +188,7 @@ instead.
   in a module worker, with no build step.
   `playground/conformance.html` and `ls-conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
-  renders the Markdown documents with one masthead (Playground,
+  renders the Markdown documents with one masthead (Playground, Tutorial,
   Examples, Specification, Conformance, Book, Paper, Repository; the logo links home), the same nav the playground shows.
   Specification and Conformance are menus for the language references and suites,
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
@@ -338,6 +338,10 @@ instead.
   the rest of the guidance lives in `BOOK.md`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
+- `TUTORIAL.md`: *From data to proof*, a tutorial around Logic Markdown with one story, a tool library. It holds its
+  pages, data and answers as code blocks; `tools/tutorial.js` writes the playground link of each page, so run it after changing one.
+  `test/tutorial.test.js` runs every page, compares its answer and reads its link. Each chapter has a question, a page, its answer,
+  something to try, a short history with checked sources and a deck to read next. A change that makes it wrong updates it.
 - `PAPER.md`: a white paper on eyemind, mostly prose,
   with a title box like the book's. A release updates it as it does the book: `tools/version.js`
   syncs its version, and a change that makes its text wrong updates the text with it.
@@ -571,7 +575,7 @@ release. The script rejects empty and version-only messages before doing work.
 The script requires a clean working tree, switches to `main`, pulls with
 `--ff-only`, runs `npm test` under a memory cap, checks its time with
 `tools/release-time.js`, bumps the version with
-`npm version`, writes it into `src/version.js`, the specifications, the book and the paper with
+`npm version`, writes it into `src/version.js`, the specifications, the tutorial, the book and the paper with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and

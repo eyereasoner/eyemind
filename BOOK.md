@@ -1936,6 +1936,9 @@ commercial databases such as IBM's DB2.
 
 <p aria-hidden="true"><em>Quill holds a page with two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</em></p>
 
+To learn by doing, start with the tutorial
+[From data to proof](https://eyereasoner.github.io/eyemind/TUTORIAL), whose pages open in the playground.
+
 A transport company gives passengers under 18 a discount. Somebody in the
 office writes that down on a page: where to find the online bookings, the
 passengers who paid at the desk, the rule, and a short list of cases to test. In Logic

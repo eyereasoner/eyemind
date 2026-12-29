@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" aria-labelledby="title description">
+  <title id="title">From data to proof</title>
+  <desc id="description">Data and rules meet on a page. eyemind answers the page and writes a proof. A separate checker compares the proof with the page and reports checked.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#396574" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="328" rx="22" fill="#faf8f2" stroke="#ded9cd"/>
+  <g stroke="#396574" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M165 74h37"/>
+    <path d="M358 74h37"/>
+    <path d="M465 112v104"/>
+    <path d="M395 256h-37"/>
+    <path d="M280 112v104"/>
+    <path d="M202 256h-37"/>
+  </g>
+  <g stroke-width="1.4">
+    <g fill="#fffdf8" stroke="#b6ae9c">
+      <rect x="25" y="36" width="140" height="76" rx="10"/>
+      <rect x="395" y="36" width="140" height="76" rx="10"/>
+      <rect x="395" y="218" width="140" height="76" rx="10"/>
+    </g>
+    <rect x="204" y="36" width="154" height="76" rx="10" fill="#dbeae7" stroke="#749d94"/>
+    <rect x="204" y="218" width="154" height="76" rx="10" fill="#fae8c9" stroke="#b48449"/>
+    <rect x="25" y="218" width="140" height="76" rx="10" fill="#dff3e4" stroke="#4f9a68"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#183238">
+    <g font-size="18" font-weight="650">
+      <text x="95" y="69">Data</text>
+      <text x="281" y="69">Page</text>
+      <text x="465" y="69">Answer</text>
+      <text x="465" y="251">Proof</text>
+      <text x="281" y="251">Checker</text>
+      <text x="95" y="251">✓ checked</text>
+    </g>
+    <g font-size="14">
+      <text x="95" y="92">chapters 8 to 11</text>
+      <text x="281" y="92">chapters 1 to 7</text>
+      <text x="465" y="92">in lists</text>
+      <text x="465" y="274">chapters 12, 13</text>
+      <text x="281" y="274">compares the two</text>
+      <text x="95" y="274">or not valid</text>
+    </g>
+  </g>
+</svg>

@@ -32,6 +32,7 @@ Look for `verdict('checked')` at the end of the report.
 
 | I want to… | Start here |
 | --- | --- |
+| Learn by doing | [From data to proof](https://eyereasoner.github.io/eyemind/TUTORIAL), a tutorial with pages to run in the playground |
 | Read a short introduction | [Answers that can be checked](https://eyereasoner.github.io/eyemind/PAPER), a white paper |
 | Learn how rules work | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
 | Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#15-command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#16-javascript-library) |
@@ -54,9 +55,10 @@ read it from standard input or build a program with the JavaScript library.
 | Notation3 | [Notation3 specification](https://eyereasoner.github.io/eyemind/N3-SPEC) | [Notation3 suite](https://eyereasoner.github.io/eyemind/playground/conformance?suite=n3) |
 
 Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
-A `.md` document states facts in tables and rules in lists. Its checkboxes
+A `.md` document states facts and rules in lists. Its checkboxes
 test who qualifies. The playground renders the input and answers, with
-**Edit source** and **View source** to see the Markdown. See the [walkthrough](https://eyereasoner.github.io/eyemind/BOOK#7-logic-markdown-a-page-that-answers).
+**Edit source** and **View source** to see the Markdown. The [tutorial](https://eyereasoner.github.io/eyemind/TUTORIAL) goes from a first page
+to data, vocabularies and proofs.
 
 Try [reachable stops in Datalog](https://eyereasoner.github.io/eyemind/playground/#example=routes-dl).
 A `.dl` program declares typed tables and uses `.output` to select the
