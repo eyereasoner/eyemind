@@ -362,7 +362,7 @@ instead.
   Checker and Quill; use the SVG title as alt text and as a visible caption
   below the image. When a change makes the book wrong, update it with the
   change. Its title box, like those of the specifications, gives the title,
-  the version `tools/version.js` syncs and the author. `test/book.test.js`
+  the version and release date `tools/version.js` syncs and the author. `test/book.test.js`
   checks that it names every statement, input extension, output format,
   profile and package entry point, that the public descriptions agree, and
   the box, cartoons, captions, chapter endings, contents and every link to

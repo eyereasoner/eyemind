@@ -62,7 +62,8 @@ export const tests = {
       assert.match(box, title);
       assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));
       assert.match(box, /^Author: {5}Jos De Roo /m);
-      assert.equal(box.split('\n')[2], /^Author: .+$/m.exec(read('LS-SPEC.md'))[0], 'the author line of the specifications');
+      assert.match(box, /^Date: {7}\d{4}-\d{2}-\d{2}$/m);
+      assert.deepEqual(box.split('\n').slice(2, 4), /^Date: .+\nAuthor: .+$/m.exec(read('LS-SPEC.md'))[0].split('\n'), 'the date and author lines of the specifications');
     }
   },
 

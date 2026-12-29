@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Write the version of package.json everywhere else it appears: the
-// library's VERSION and the version the specifications, the tutorial, the book and the paper describe.
+// library's VERSION, and the version and its date in the title boxes of the
+// specifications, the tutorial, the book and the paper.
 //
 //     node tools/version.js            sync from package.json
 //     node tools/version.js --check    exit 1 when a file disagrees
@@ -10,17 +11,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const now = new Date();
+const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
 const PLACES = [
   ['src/version.js', /export const VERSION = '[^']*';/g, `export const VERSION = '${version}';`],
-  ['LS-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['LE-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['PL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['DL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['MD-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['N3-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
-  ['BOOK.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
-  ['TUTORIAL.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
-  ['PAPER.md', /^Version: {4}eyemind \d+\.\d+\.\d+$/gm, `Version:    eyemind ${version}`],
+  // A box that gets a new version gets the day of that release with it.
+  ...['LS', 'LE', 'PL', 'DL', 'MD', 'N3'].map((name) => name + '-SPEC.md').concat('BOOK.md', 'TUTORIAL.md', 'PAPER.md')
+    .map((file) => [file, /^Version: {4}eyemind (\d+\.\d+\.\d+)\nDate: {7}\d{4}-\d{2}-\d{2}$/gm,
+      (box, old) => old === version ? box : `Version:    eyemind ${version}\nDate:       ${today}`]),
 ];
 
 const stale = [];
