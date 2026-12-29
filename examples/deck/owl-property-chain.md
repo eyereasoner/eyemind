@@ -1,4 +1,4 @@
-# OWL Property Chain
+# OWL property chain
 
 *A relationship defined as a chain of others, and the links that follow from it.*
 

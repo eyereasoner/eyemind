@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Logical English (LE) specification
 
 ```text
-Title:      Logical English Input for Logic Script
+Title:      Logical English input for Logic Script
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
@@ -28,16 +28,16 @@ provides executable tests for a selection of those requirements.
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 · [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
 
-## Table of Contents
+## Table of contents
 
-- [1. Scope and Conventions](#1-scope-and-conventions)
+- [1. Scope and conventions](#1-scope-and-conventions)
   - [1.1 Scope](#11-scope)
   - [1.2 Requirements and notation](#12-requirements-and-notation)
   - [1.3 Terminology](#13-terminology)
 - [2. Documents](#2-documents)
 - [3. Templates](#3-templates)
 - [4. Sentences](#4-sentences)
-- [5. Facts and Rules](#5-facts-and-rules)
+- [5. Facts and rules](#5-facts-and-rules)
   - [5.1 Lists of values](#51-lists-of-values)
   - [5.2 Conditions of a section](#52-conditions-of-a-section)
   - [5.3 Write-backs](#53-write-backs)
@@ -46,16 +46,16 @@ provides executable tests for a selection of those requirements.
 - [7. Negation](#7-negation)
   - [7.1 Reasoning by cases (extension)](#71-reasoning-by-cases-extension)
 - [8. Embedded Prolog](#8-embedded-prolog)
-- [9. Arithmetic, Comparisons and Built-in Templates](#9-arithmetic-comparisons-and-built-in-templates)
-- [10. Scenarios, Queries and Expected Answers](#10-scenarios-queries-and-expected-answers)
+- [9. Arithmetic, comparisons and built-in templates](#9-arithmetic-comparisons-and-built-in-templates)
+- [10. Scenarios, queries and expected answers](#10-scenarios-queries-and-expected-answers)
 - [11. Abduction](#11-abduction)
-- [12. Flip Queries](#12-flip-queries)
-- [13. RDF Data](#13-rdf-data)
+- [12. Flip queries](#12-flip-queries)
+- [13. RDF data](#13-rdf-data)
   - [13.1 Quoted graphs](#131-quoted-graphs)
 - [14. Compilation to LS](#14-compilation-to-ls)
 - [15. Output](#15-output)
 - [16. Explanations](#16-explanations)
-- [17. Not Supported](#17-not-supported)
+- [17. Not supported](#17-not-supported)
 - [18. Languages](#18-languages)
   - [18.1 Sections and sentences](#181-sections-and-sentences)
   - [18.2 Rules and conditions](#182-rules-and-conditions)
@@ -86,7 +86,7 @@ provides executable tests for a selection of those requirements.
 
 ---
 
-## 1. Scope and Conventions
+## 1. Scope and conventions
 
 ### 1.1 Scope
 
@@ -389,7 +389,7 @@ sentence.
 In a `that` place, a sentence is a term: its template's relation with its
 arguments, as data.
 
-## 5. Facts and Rules
+## 5. Facts and rules
 
 A knowledge base or scenario contains facts and rules. A rule has the
 form `conclusion if conditions.` The conclusion matches either a declared
@@ -831,7 +831,7 @@ Prolog resources.
 | `le_source_element(L, D, G)` | the label of a rule with a numbered body, and each designator `D` of its conditions |
 | `le_source_section(S, L)` | the section of a labelled rule: `main`, `annexes`, or the name of `section NAME is:` |
 
-## 9. Arithmetic, Comparisons and Built-in Templates
+## 9. Arithmetic, comparisons and built-in templates
 
 A comparison joins two sides with `=`, `==`, `!=`, `\=`, `\==`, `<`, `>`,
 `<=`, `=<` or `>=`. A side is a term ([Section 4](#4-sentences)), or a formula
@@ -892,7 +892,7 @@ to even by default, as in Logic Script.
 | `appending *a* then *b* gives *c*` | `c` is `a` followed by `b` |
 | `*a* has *b* as head before *c*` | `unify(a, [b, ...c])` |
 
-## 10. Scenarios, Queries and Expected Answers
+## 10. Scenarios, queries and expected answers
 
 A query consists of one sentence. Interpret its conditions as rule
 conditions. Both `which person` and `a person` introduce a variable.
@@ -976,7 +976,7 @@ answer. Facts that alone break a constraint leave the scenario without
 answers. Constraints compile to `NAME:w` relations, in which an assumable
 sentence holds when proved or assumed, and `'le:violation'`.
 
-## 12. Flip Queries
+## 12. Flip queries
 
 A **flip query** asks for all sets of changes of minimum cardinality that
 make a goal hold without assumptions. Its syntax is
@@ -1002,7 +1002,7 @@ Write a result as `add: S and remove: T` or `no change is needed`.
 The form `NAME expects changes [["add: S"], ...]` specifies the
 expected sets.
 
-## 13. RDF Data
+## 13. RDF data
 
 **Extension.** In addition to `.le` files, eyemind accepts RDF input in
 Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD or Jelly. This
@@ -1233,7 +1233,7 @@ with the values of that solution:
 The explanation mode rejects a run that uses abduction or contains a flip
 query; the answer and proof modes still apply.
 
-## 17. Not Supported
+## 17. Not supported
 
 **Rejected constructs.** The processor rejects the following forms.
 
@@ -1839,7 +1839,7 @@ Logic Script (LS).
 
 Deze bijlage beschrijft de Nederlandse schrijfwijzen. Bij verschillen
 gelden de normatieve Engelstalige bepalingen. Het boek
-[The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK#4-logical-english)
+[The art of eyemind](https://eyereasoner.github.io/eyemind/BOOK#4-logical-english)
 werkt een Nederlands voorbeeld uit over mobiliteitsdossiers.
 
 ### A.1 Een eerste document

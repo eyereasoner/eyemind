@@ -1,4 +1,4 @@
-# Flat Map
+# Flat map
 
 *Gather every matching value from a list of things, and be honest about what "every" means.*
 

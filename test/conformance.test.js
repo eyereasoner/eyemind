@@ -22,7 +22,7 @@ const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
   const section = before ? text.split(`\n## ${before}\n`)[0] : text;
   return new Set([...section.matchAll(/^#{2,3} (.+)$/gm)]
-    .filter(([, title]) => title !== 'Table of Contents')
+    .filter(([, title]) => title !== 'Table of contents')
     .map((match) => match[1].toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-')));
 };
 // The numbers of the sections and subsections from..to of a specification.

@@ -1,4 +1,4 @@
-# Variable Predicates
+# Variable predicates
 
 *One rule that renames many fields at once, driven by a small mapping table.*
 

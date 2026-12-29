@@ -1,4 +1,4 @@
-// LS-SPEC 23. JSON-LD Proofs and Check Reports. A proof as a JSON-LD proof document, reading it back, and check reports.
+// LS-SPEC 23. JSON-LD proofs and check reports. A proof as a JSON-LD proof document, reading it back, and check reports.
 
 conformance("JSON-LD: a proof is written as a JSON-LD proof document, a statement for each LS statement", [
   spec("LS-SPEC.23.1"),

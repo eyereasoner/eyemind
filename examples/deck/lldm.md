@@ -1,4 +1,4 @@
-# Leg Length Discrepancy
+# Leg length discrepancy
 
 *From four dots on an X-ray to an alarm, with the reason it fired, and every calculation rechecked.*
 

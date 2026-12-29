@@ -1,4 +1,4 @@
-# Interval Relations
+# Interval relations
 
 *Thirteen ways two time slots can relate, worked out for a whole schedule.*
 

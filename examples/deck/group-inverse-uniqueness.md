@@ -1,4 +1,4 @@
-# Group Inverse Uniqueness
+# Group inverse uniqueness
 
 *A first theorem of algebra, proved from the axioms and checked step by step.*
 

@@ -1,4 +1,4 @@
-# Deep Taxonomy 1000
+# Deep taxonomy 1000
 
 *A thousand-step chain of reasoning, every step written down and checked.*
 

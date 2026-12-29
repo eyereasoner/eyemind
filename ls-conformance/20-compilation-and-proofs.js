@@ -1,4 +1,4 @@
-// LS-SPEC 20. Loading Logic Script Files. Compilation: the order of goals and of rule documents.
+// LS-SPEC 20. Loading Logic Script files. Compilation: the order of goals and of rule documents.
 
 conformance("JSON-LD: a collection follows the order of the statement list", [
   spec("LS-SPEC.20"),

@@ -1,4 +1,4 @@
-// LS-SPEC 9. Document Syntax and Canonical Text. Accepted document syntax, canonical text and variable scope in output, and documents that must never execute.
+// LS-SPEC 9. Document syntax and canonical text. Accepted document syntax, canonical text and variable scope in output, and documents that must never execute.
 
 // The chapter as a whole.
 conformance('canonical text reads back as the same term', [

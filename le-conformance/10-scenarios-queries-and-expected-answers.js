@@ -1,4 +1,4 @@
-// LE-SPEC 10. Scenarios, Queries and Expected Answers. Scenarios, queries and expected answers.
+// LE-SPEC 10. Scenarios, queries and expected answers. Scenarios, queries and expected answers.
 
 conformance("LE: knowledge-base facts are shared and scenario rules stay local", [
   spec("LE-SPEC.10, LE-SPEC.14"),

@@ -1,4 +1,4 @@
-// LS-SPEC 17. JSON-LD Patterns. Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms.
+// LS-SPEC 17. JSON-LD patterns. Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms.
 
 // 17.1 Graph patterns.
 conformance("JSON-LD: @reverse matches a triple from its object", [

@@ -1,4 +1,4 @@
-// LS-SPEC 8. Evaluation and Conclusions. Goal search, forward evaluation and witnesses, resource bounds, external goals, contradictions, reported conclusions and proof generation.
+// LS-SPEC 8. Evaluation and conclusions. Goal search, forward evaluation and witnesses, resource bounds, external goals, contradictions, reported conclusions and proof generation.
 
 // 8.1 Goal search.
 conformance('derived facts are tried before program clauses', [

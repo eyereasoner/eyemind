@@ -1,4 +1,4 @@
-// LS-SPEC 10. Proof Documents. Proof document structure, steps and certificates.
+// LS-SPEC 10. Proof documents. Proof document structure, steps and certificates.
 
 // 10.1 Structure.
 conformance('fact and rule steps, with bindings in the clause\'s variable order', [

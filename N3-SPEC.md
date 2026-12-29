@@ -26,7 +26,7 @@ provides executable examples of its requirements.
 · [Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics)
 · [Notation3 Builtin Functions](https://w3c-cg.github.io/N3/spec/builtins)
 
-## Table of Contents
+## Table of contents
 
 - [1. Scope](#1-scope)
 - [2. Documents](#2-documents)

@@ -1,4 +1,4 @@
-// LS-SPEC 22. JSON-LD Conclusions. Conclusions: set semantics and what a run reports.
+// LS-SPEC 22. JSON-LD conclusions. Conclusions: set semantics and what a run reports.
 
 conformance("JSON-LD: a fact derived twice is one conclusion", [
   spec("LS-SPEC.22"),

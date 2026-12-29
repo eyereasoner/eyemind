@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Prolog specification
 
 ```text
-Title:      Prolog Input with Set Semantics
+Title:      Prolog input with set semantics
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
@@ -27,9 +27,9 @@ provides executable tests for a selection of those requirements.
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
 
-## Table of Contents
+## Table of contents
 
-- [1. Scope and Conventions](#1-scope-and-conventions)
+- [1. Scope and conventions](#1-scope-and-conventions)
   - [1.1 Scope](#11-scope)
   - [1.2 Requirements and notation](#12-requirements-and-notation)
   - [1.3 Terminology](#13-terminology)
@@ -39,11 +39,11 @@ provides executable tests for a selection of those requirements.
   - [3.2 Names, variables and quotes](#32-names-variables-and-quotes)
   - [3.3 Operators](#33-operators)
 - [4. Terms](#4-terms)
-- [5. Clauses and Goals](#5-clauses-and-goals)
+- [5. Clauses and goals](#5-clauses-and-goals)
   - [5.1 Binding modes](#51-binding-modes)
   - [5.2 Evaluation](#52-evaluation)
   - [5.3 Grammar rules](#53-grammar-rules)
-- [6. Built-in Predicates](#6-built-in-predicates)
+- [6. Built-in predicates](#6-built-in-predicates)
   - [6.1 Library predicates](#61-library-predicates)
 - [7. Arithmetic](#7-arithmetic)
 - [8. Negation](#8-negation)
@@ -53,14 +53,14 @@ provides executable tests for a selection of those requirements.
 - [11. Requests](#11-requests)
   - [11.1 Output](#111-output)
 - [12. Compilation to LS](#12-compilation-to-ls)
-- [13. Not Supported](#13-not-supported)
+- [13. Not supported](#13-not-supported)
 - [14. Conformance](#14-conformance)
 - [15. Security](#15-security)
 - [Appendix A. Example](#appendix-a-example)
 
 ---
 
-## 1. Scope and Conventions
+## 1. Scope and conventions
 
 ### 1.1 Scope
 
@@ -303,7 +303,7 @@ A predicate name, or the name of a compound, MUST NOT begin with `$`; such
 names are reserved for the compiled program
 ([Section 12](#12-compilation-to-ls)).
 
-## 5. Clauses and Goals
+## 5. Clauses and goals
 
 **Head.** A head is an atom or a compound. It MUST NOT be a variable, a
 number or a built-in predicate. The names `aggregate_all`, `fresh`, `why`
@@ -434,7 +434,7 @@ name --> [prolog].
 ?- phrase(greeting, [hello, prolog]).
 ```
 
-## 6. Built-in Predicates
+## 6. Built-in predicates
 
 | Predicate | Meaning |
 | --- | --- |
@@ -871,7 +871,7 @@ check against it, as for every input compiled to LS; eyemind's `--proof`,
 establishes the answers under the compiled rules; whether those rules mean
 what the Prolog text says depends on the compiler and its tests.
 
-## 13. Not Supported
+## 13. Not supported
 
 **Rejected syntax.** The reader reports an error for cut, if-then-else,
 operator declarations, directives other than `table`, variables in goal

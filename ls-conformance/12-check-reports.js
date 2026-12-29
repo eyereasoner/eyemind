@@ -1,4 +1,4 @@
-// LS-SPEC 12. Check Reports. Check reports, in JSON too, and the exit codes of checks.
+// LS-SPEC 12. Check reports. Check reports, in JSON too, and the exit codes of checks.
 
 conformance('a check report is written as JSON with --json', [
   spec('LS-SPEC.12, README.json-check-reports'),

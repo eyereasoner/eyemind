@@ -1,7 +1,7 @@
-# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> The Art of eyemind
+# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> The art of eyemind
 
 ```text
-Title:      The Art of eyemind: Rules, Answers and Proofs Anyone Can Check
+Title:      The art of eyemind: rules, answers and proofs anyone can check
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)

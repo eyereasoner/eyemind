@@ -1,4 +1,4 @@
-// LS-SPEC 1. Scope and Conventions. Terminology: canonical identity, which distinguishes signed zero.
+// LS-SPEC 1. Scope and conventions. Terminology: canonical identity, which distinguishes signed zero.
 
 conformance('canonical identity distinguishes signed zero inside terms', [
   spec('LS-SPEC.1.3, LS-SPEC.4.3, LS-SPEC.9.2'),

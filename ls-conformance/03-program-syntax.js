@@ -1,4 +1,4 @@
-// LS-SPEC 3. Program Syntax. Statements, and clause constraints and numbering.
+// LS-SPEC 3. Program syntax. Statements, and clause constraints and numbering.
 
 // 3.4 Statements.
 

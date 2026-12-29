@@ -1,4 +1,4 @@
-# Polynomial Roots
+# Polynomial roots
 
 *Solving equations up to x⁴ with formulas from the 1500s and 1700s.*
 

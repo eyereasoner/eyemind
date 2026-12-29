@@ -1,4 +1,4 @@
-# Bayes Diagnosis
+# Bayes diagnosis
 
 *A printer shows two symptoms. Which fault is most likely, and by how much?*
 

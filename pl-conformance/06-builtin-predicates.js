@@ -1,4 +1,4 @@
-// PL-SPEC 6. Built-in Predicates. Built-in and library predicates.
+// PL-SPEC 6. Built-in predicates. Built-in and library predicates.
 
 // The chapter as a whole.
 conformance("PL ISO: ISO 8.4 overlap: ASCII atom ordering only, not general term ordering", [

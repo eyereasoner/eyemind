@@ -1,4 +1,4 @@
-// LS-SPEC 6. Rule Structure. Dependencies and stratification, inline rule templates, source rule inspection, chain stratification, and alternatives and cases.
+// LS-SPEC 6. Rule structure. Dependencies and stratification, inline rule templates, source rule inspection, chain stratification, and alternatives and cases.
 
 // 6.1 Dependencies and stratification.
 conformance('negation and collection wait for an enabled template to finish', [

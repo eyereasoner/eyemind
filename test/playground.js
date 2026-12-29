@@ -213,7 +213,7 @@ export const tests = [
       await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<!doctype html>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="${new URL('../assets/docs.css', base)}">
-        <main class="documentation"><header class="masthead">The Art of eyemind</header>
+        <main class="documentation"><header class="masthead">The art of eyemind</header>
           <article class="book">
           <h2>Command line</h2>
           <p>Run a Logic Script program.</p>
@@ -291,8 +291,8 @@ export const tests = [
   ['the catalog loads and socrates runs, answers a goal and checks its proof', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    assert.equal(await page.evaluate('document.title'), 'The eyemind Playground');
-    assert.equal(await page.evaluate("document.querySelector('h1').textContent"), 'The eyemind Playground');
+    assert.equal(await page.evaluate('document.title'), 'The eyemind playground');
+    assert.equal(await page.evaluate("document.querySelector('h1').textContent"), 'The eyemind playground');
     assert.match(await page.evaluate("document.querySelector('header p').textContent"), /Logic Script \(LS\) as JSON-LD/);
     assert.equal(await page.evaluate("document.querySelector('a[href=\"https://github.com/eyereasoner/eyemind\"]').textContent"), 'Repository ↗');
     assert.equal(await page.evaluate("document.getElementById('version').textContent"), expected);

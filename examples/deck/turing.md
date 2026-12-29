@@ -1,4 +1,4 @@
-# A Turing Machine
+# A Turing machine
 
 *The simplest model of a computer, adding one to a binary number, step by step.*
 

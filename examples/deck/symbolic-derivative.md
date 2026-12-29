@@ -1,4 +1,4 @@
-# Symbolic Derivative
+# Symbolic derivative
 
 *Calculus rules applied to formulas, not numbers, with every rule shown.*
 

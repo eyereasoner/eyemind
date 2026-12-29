@@ -1,4 +1,4 @@
-// LE-SPEC 17. Not Supported. Input that is not supported, and its errors.
+// LE-SPEC 17. Not supported. Input that is not supported, and its errors.
 
 conformance("LE: reject dynamic sections", [
   spec("LE-SPEC.17"),

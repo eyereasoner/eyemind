@@ -1,4 +1,4 @@
-// LE-SPEC 5. Facts and Rules. Facts and rules, conditions, collections and lists.
+// LE-SPEC 5. Facts and rules. Facts and rules, conditions, collections and lists.
 
 conformance("LE: a variable in a fact holds for every value", [
   spec("LE-SPEC.5"),

@@ -1,4 +1,4 @@
-// PL-SPEC 5. Clauses and Goals. Clauses and goals, binding modes, evaluation and grammar rules.
+// PL-SPEC 5. Clauses and goals. Clauses and goals, binding modes, evaluation and grammar rules.
 
 // The chapter as a whole.
 conformance("PL ISO: ISO 7.8: true, conjunction, and ground negation of single goals", [

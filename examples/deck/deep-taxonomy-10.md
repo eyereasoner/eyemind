@@ -1,4 +1,4 @@
-# Deep Taxonomy (10 levels)
+# Deep taxonomy (10 levels)
 
 *Ten levels down a family tree of categories, ignoring every dead end on the way.*
 

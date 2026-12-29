@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> From data to proof
 
 ```text
-Title:      From Data to Proof: A Tutorial in Logic Markdown
+Title:      From data to proof: a tutorial in Logic Markdown
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
@@ -1468,7 +1468,7 @@ This tutorial has shown you the ideas. Here is where each of them goes further.
 | I want to… | Read |
 | --- | --- |
 | Know exactly what a page means | [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC) |
-| Read the whole story, with cartoons | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) |
+| Read the whole story, with cartoons | [The art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) |
 | Give somebody an introduction in prose | [Answers that can be checked](https://eyereasoner.github.io/eyemind/PAPER) |
 | Look up an option | [Command line](https://eyereasoner.github.io/eyemind/BOOK#15-command-line) |
 | Find out why an answer is missing, or what must change to get it | [Questions and explanations](https://eyereasoner.github.io/eyemind/BOOK#153-questions-and-explanations), for Logic Script programs |

@@ -57,7 +57,7 @@ export const tests = {
 
   'the book, the tutorial and the paper open with a title box like the specifications, at the package version'() {
     const { version } = JSON.parse(read('package.json'));
-    for (const [text, title] of [[book(), /^Title: {6}The Art of eyemind\b/m], [read('TUTORIAL.md'), /^Title: {6}From Data to Proof\b/m], [read('PAPER.md'), /^Title: {6}Answers That Can Be Checked\b/m]]) {
+    for (const [text, title] of [[book(), /^Title: {6}The art of eyemind\b/m], [read('TUTORIAL.md'), /^Title: {6}From data to proof\b/m], [read('PAPER.md'), /^Title: {6}Answers that can be checked\b/m]]) {
       const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(text)?.[1] ?? '';
       assert.match(box, title);
       assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));

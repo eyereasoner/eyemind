@@ -1,4 +1,4 @@
-// LE-SPEC 12. Flip Queries. Flip queries and changes.
+// LE-SPEC 12. Flip queries. Flip queries and changes.
 
 conformance("LE: flip queries report a minimal addition and no change in another scenario", [
   spec("LE-SPEC.12"),

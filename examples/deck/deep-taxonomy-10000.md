@@ -1,4 +1,4 @@
-# Deep Taxonomy 10000
+# Deep taxonomy 10000
 
 *Ten thousand steps of reasoning, every one written down and checked.*
 

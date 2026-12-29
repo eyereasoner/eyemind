@@ -1,4 +1,4 @@
-// LS-SPEC 18. Evaluating the Loaded Program. Rules and queries, controls and primitives, and every RDF function.
+// LS-SPEC 18. Evaluating the loaded program. Rules and queries, controls and primitives, and every RDF function.
 
 // 18.1 Rules and queries.
 conformance("JSON-LD: a BackwardRule answers calls, tabled over a cycle", [

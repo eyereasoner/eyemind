@@ -1,4 +1,4 @@
-# Type Inference
+# Type inference
 
 *Working out the type of each small program, from the types of its parts.*
 

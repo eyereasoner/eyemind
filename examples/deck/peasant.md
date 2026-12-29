@@ -1,4 +1,4 @@
-# Peasant Arithmetic
+# Peasant arithmetic
 
 *Multiplying huge numbers with nothing but halving, doubling and adding — the way ancient scribes did.*
 

@@ -1,4 +1,4 @@
-// LS-SPEC 16. Logic Script Files. Rule documents, the published context, programs, statements and their fields.
+// LS-SPEC 16. Logic Script files. Rule documents, the published context, programs, statements and their fields.
 
 // The chapter as a whole.
 conformance("JSON-LD: a document @base resolves relative IRIs in patterns", [

@@ -347,7 +347,7 @@ instead.
 - `PAPER.md`: a white paper on eyemind, mostly prose,
   with a title box like the book's. A release updates it as it does the book: `tools/version.js`
   syncs its version, and a change that makes its text wrong updates the text with it.
-- `BOOK.md`: *The Art of eyemind*, an illustrated book
+- `BOOK.md`: *The art of eyemind*, an illustrated book
   and the stake in the ground for what eyemind does now: every capability
   has its place in it. It opens with its contents, which list every part, chapter and
   section; sections are numbered `### 3.2` within their chapter, and a new or moved one renumbers
@@ -441,6 +441,8 @@ very large proofs; redirect them to a file and inspect focused parts.
   Dutch deck has `## De vraag`, `## Historische achtergrond`,
   `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
   `## Wat het bewijs vaststelt` and `## Probeer het`.
+- Titles and headings use sentence case in every document, deck and page: only the first word, names
+  and abbreviations have a capital, as in `Proof checking` and `Logic Script files`. The title box repeats the title that way.
 - Give each cartoon a visible caption directly below the image in the
   book's or deck's language. When it repeats the alt text, mark the caption
   with `aria-hidden="true"` so screen readers read it once.

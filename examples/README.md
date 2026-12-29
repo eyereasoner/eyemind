@@ -94,16 +94,16 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Chain-stratified examiners](https://eyereasoner.github.io/eyemind/examples/deck/chain-stratification) (Logic Script) — Rules L1-L7 with three contradictions make Tim, not Ann, the examiner, though the rules have no strata
 - [Classifying animals](https://eyereasoner.github.io/eyemind/examples/deck/animals-pl) (Prolog) — Two cats are inferred to be animals, and a call with no supporting fact fails, with a count and negation as failure
 - [Counting a course's examiners](https://eyereasoner.github.io/eyemind/examples/deck/examiners-pl) (Prolog) — Negation finds a course's one examiner and a count confirms it, with a fresh examiner introduced only when no known one satisfies the rule
-- [Deep Taxonomy (10 levels)](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10) (Logic Script) — A ten-level subclass chain with branches that lead nowhere
+- [Deep taxonomy (10 levels)](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10) (Logic Script) — A ten-level subclass chain with branches that lead nowhere
 - [Deep taxonomy (100 levels)](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-100) (Logic Script) — The same taxonomy benchmark at a hundred levels
-- [Deep Taxonomy 1000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-1000) (Logic Script) — The same taxonomy benchmark at a thousand levels
-- [Deep Taxonomy 10000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10000) (Logic Script) — The same taxonomy benchmark at ten thousand levels
-- [Deep Taxonomy 100000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-100000) (Logic Script) — The same taxonomy benchmark at a hundred thousand levels
+- [Deep taxonomy 1000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-1000) (Logic Script) — The same taxonomy benchmark at a thousand levels
+- [Deep taxonomy 10000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10000) (Logic Script) — The same taxonomy benchmark at ten thousand levels
+- [Deep taxonomy 100000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-100000) (Logic Script) — The same taxonomy benchmark at a hundred thousand levels
 - [Derived backward rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-backward-rule) (Logic Script) — A captured inverse pair enables a reusable backward rule
 - [Diamond property under reflexive closure](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le) (Logical English) — Three finite relations check one-step joins before and after reflexive closure
 - [Existential rules](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules) (Logic Script) — Blank nodes in heads give each person a parent, each customer one invoice and colleagues one shared meeting
 - [Explicit variables and Skolem mothers](https://eyereasoner.github.io/eyemind/examples/deck/explicit-existential-rule-n3) (Notation3) — Explicit @forAll variables and a computed Skolem mother IRI for each human
-- [Flat Map](https://eyereasoner.github.io/eyemind/examples/deck/flat-map) (Logic Script) — Predicate-based mapping with multiple or missing values
+- [Flat map](https://eyereasoner.github.io/eyemind/examples/deck/flat-map) (Logic Script) — Predicate-based mapping with multiple or missing values
 - [Friends](https://eyereasoner.github.io/eyemind/examples/deck/friends-pl) (Prolog) — Milo is a friend because he likes Luna, a cat, and the relation is not mutual
 - [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) (Notation3) — Quoted formulas as opaque graph terms: unquoting, identity up to renaming, and universals inside quotes
 - [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms) (Logic Script) — Graph terms quoted and unquoted: what Bob says holds, Lois Lane's knowledge stays about Superman, and renaming a graph term's own blank nodes keeps it the same
@@ -114,7 +114,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Modal logic in a Kripke model](https://eyereasoner.github.io/eyemind/examples/deck/modal-logic-kripke-pl) (Prolog) — Box and diamond formulas are evaluated over a four-world Kripke model by folding the values at the accessible worlds
 - [Museum routes](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-en-le) (Logical English) — Nested route alternatives in rule conclusions guarantee that a day-pass holder can reach the exhibit when every branch ends at an open door
 - [Negation and collection](https://eyereasoner.github.io/eyemind/examples/deck/graphs) (Logic Script) — A negation over a graph pattern allows only the unblocked child, and a collection lists Alice's children
-- [Paraconsistent Animals](https://eyereasoner.github.io/eyemind/examples/deck/paraconsistent-animals) (Logic Script) — Local summaries of conflicting observations
+- [Paraconsistent animals](https://eyereasoner.github.io/eyemind/examples/deck/paraconsistent-animals) (Logic Script) — Local summaries of conflicting observations
 - [Paths on two-way roads](https://eyereasoner.github.io/eyemind/examples/deck/two-way-paths-n3) (Notation3) — With log:table, a rule for paths that first asks for paths still ends on roads that go both ways
 - [Players who need no rest](https://eyereasoner.github.io/eyemind/examples/deck/negation-pl) (Prolog) — Negation as failure selects the players with no recorded need for rest, decided after the rule it negates whatever the order in the file
 - [Quantifier scopes](https://eyereasoner.github.io/eyemind/examples/deck/quantifier-scopes-n3) (Notation3) — An @forSome of the document reaches into quoted formulas, and an inner declaration shadows it
@@ -140,7 +140,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Two rules, two fresh witnesses](https://eyereasoner.github.io/eyemind/examples/deck/cat-koko-srl) (SPARQL RL) — Separate head blank nodes create distinct witnesses that pass an identity filter
 - [Unification](https://eyereasoner.github.io/eyemind/examples/deck/unification) (Logic Script) — Open lists and repeated-variable constraints
 - [Universal instances](https://eyereasoner.github.io/eyemind/examples/deck/universal-instances-n3) (Notation3) — @forAll statements hold of every individual, and @forSome inside them gives each its own witness
-- [Variable Predicates](https://eyereasoner.github.io/eyemind/examples/deck/variable-predicates) (Logic Script) — Relations selected and renamed through data bindings
+- [Variable predicates](https://eyereasoner.github.io/eyemind/examples/deck/variable-predicates) (Logic Script) — Relations selected and renamed through data bindings
 
 ## Operations and decisions
 
@@ -219,7 +219,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le) (Logisch Nederlands) — Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt
 - [Package holiday terms with ODRL and SHACL](https://eyereasoner.github.io/eyemind/examples/deck/package-holiday-odrl) (RDF) — A tour operator's ODRL cancellation terms as a snapshot, with SHACL checking the state of the world it reads
 - [Permissions](https://eyereasoner.github.io/eyemind/examples/deck/permissions) (Logic Script) — Role permissions with exclusions
-- [Policy Risk](https://eyereasoner.github.io/eyemind/examples/deck/policy-risk) (Logic Script) — Ranked findings with explanations and suggested mitigations
+- [Policy risk](https://eyereasoner.github.io/eyemind/examples/deck/policy-risk) (Logic Script) — Ranked findings with explanations and suggested mitigations
 - [Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le) (Logisch Nederlands) — Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent
 - [Renting without showing a payslip](https://eyereasoner.github.io/eyemind/examples/deck/private-rent) (Logic Script) — A tenant proves that a flat is affordable from a hidden wage and hidden repayments, with single-use credentials
 - [Research access with ODRL, OWL 2 RL and SKOS](https://eyereasoner.github.io/eyemind/examples/deck/research-access-odrl) (RDF) — OWL 2 RL derives consent status and SKOS maps local purposes to DPV before an ODRL snapshot decides three research requests
@@ -252,7 +252,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [GPS: goal-driven routes](https://eyereasoner.github.io/eyemind/examples/deck/gps) (Logic Script) — Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits
 - [Hamiltonian paths in a small graph](https://eyereasoner.github.io/eyemind/examples/deck/hamiltonian-path-pl) (Prolog) — A finite rule, a tabled list helper and aggregate_all count the 120 directed Hamiltonian paths of a six-vertex graph
 - [Job shop scheduling](https://eyereasoner.github.io/eyemind/examples/deck/job-shop-scheduling-pl) (Prolog) — Three jobs on a mill and a lathe have a minimum makespan of 9, reached by 11 of their 35 feasible schedules with start times up to 6
-- [Knapsack Optimization](https://eyereasoner.github.io/eyemind/examples/deck/knapsack-optimization) (Logic Script) — The 0/1 knapsack problem: the most valuable pack within a weight limit
+- [Knapsack optimization](https://eyereasoner.github.io/eyemind/examples/deck/knapsack-optimization) (Logic Script) — The 0/1 knapsack problem: the most valuable pack within a weight limit
 - [Path discovery](https://eyereasoner.github.io/eyemind/examples/deck/path-discovery) (Logic Script) — Full airport network with configurable endpoints and maximum stopovers
 - [Planning a drone corridor route](https://eyereasoner.github.io/eyemind/examples/deck/drone-corridor-planner-pl) (Prolog) — Tabled recursion over battery and permit states lists the 17 drone routes from Gent to Oostende, within seven actions, that meet a belief and cost threshold
 - [Reachability](https://eyereasoner.github.io/eyemind/examples/deck/reachability) (Logic Script) — Finite closure in a graph containing a cycle
@@ -277,7 +277,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 
 - [A greatest common divisor with coefficients](https://eyereasoner.github.io/eyemind/examples/deck/gcd-bezout-identity) (Logic Script) — Exact extended Euclidean certificates for positive, negative and zero inputs
 - [A polygon's area by the shoelace formula](https://eyereasoner.github.io/eyemind/examples/deck/shoelace-polygon-area-pl) (Prolog) — The shoelace formula, with tabled recursion over a list of points, gives a six-sided polygon's oriented area of 7.5
-- [A Turing Machine](https://eyereasoner.github.io/eyemind/examples/deck/turing) (Logic Script) — A Turing machine interpreter running a binary incrementer
+- [A Turing machine](https://eyereasoner.github.io/eyemind/examples/deck/turing) (Logic Script) — A Turing machine interpreter running a binary incrementer
 - [Ackermann](https://eyereasoner.github.io/eyemind/examples/deck/ackermann) (Logic Script) — The Ackermann function through the hyperoperation sequence, exactly
 - [An ambiguous field note](https://eyereasoner.github.io/eyemind/examples/deck/attachment-grammar-pl) (Prolog) — A grammar assigns two trees to one sentence and shows who might have the binoculars
 - [An expression grammar](https://eyereasoner.github.io/eyemind/examples/deck/expression-grammar-pl) (Prolog) — Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library
@@ -294,7 +294,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Euler's totient and its sum](https://eyereasoner.github.io/eyemind/examples/deck/totient-summatory-pl) (Prolog) — Euler's totient by Euclid's algorithm and a count, and the sum of the totients through 30, 278, with exact integers
 - [Eulerian circuits in named graphs](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit) (Logic Script) — Rules confined to each named graph test Euler's degree and connectivity criterion on three networks, matching the Logical English verdicts
 - [Exact decimals and doubles](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals) (Logic Script) — Typed decimals add exactly, JSON numbers add as doubles, and integer ratios divide to decimals
-- [Expression Evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
+- [Expression evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
 - [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-pl) (Prolog) — A tabled Prolog predicate answers each Fibonacci call once and confirms Cassini's identity at 300
 - [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-n3) (Notation3) — Fibonacci numbers up to the 283rd, exact, with one rule step per number
 - [Finding a counterexample to associativity](https://eyereasoner.github.io/eyemind/examples/deck/associativity-pl) (Prolog) — Compare two complete operation tables and return the triples on which regrouping changes the result
@@ -303,11 +303,11 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Folding constants in a sensor formula](https://eyereasoner.github.io/eyemind/examples/deck/constant-folding-pl) (Prolog) — Fold the constant parts of an arithmetic tree and check its value before and after the rewrite
 - [Goldbach](https://eyereasoner.github.io/eyemind/examples/deck/goldbach) (Logic Script) — Goldbach splits of every power of two up to 2^25
 - [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le) (Logical English) — A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals
-- [Group Inverse Uniqueness](https://eyereasoner.github.io/eyemind/examples/deck/group-inverse-uniqueness) (Logic Script) — Uniqueness of group inverses derived from the associativity, identity and inverse laws
+- [Group inverse uniqueness](https://eyereasoner.github.io/eyemind/examples/deck/group-inverse-uniqueness) (Logic Script) — Uniqueness of group inverses derived from the associativity, identity and inverse laws
 - [Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le) (Logical English) — Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly
 - [Integer and float arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/arithmetic-pl) (Prolog) — Exact integers and floats side by side give integer divisions, roundings, bit operations, extrema of a large integer and a float, and a trigonometric round trip
 - [Integer partitions](https://eyereasoner.github.io/eyemind/examples/deck/integer-partitions-pl) (Prolog) — A tabled recurrence on the largest part counts partitions exactly, p(12) = 77 and p(15) = 176, and an aggregate sums p(1) to p(8)
-- [Interval Relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
+- [Interval relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
 - [Kaprekar's 6174](https://eyereasoner.github.io/eyemind/examples/deck/kaprekar) (Logic Script) — Every four-digit Kaprekar routine reaches 6174 within seven steps
 - [Lagrange's theorem and the cosets of S3](https://eyereasoner.github.io/eyemind/examples/deck/lagrange-cosets-pl) (Prolog) — The three left cosets of a two-element subgroup of S3 confirm Lagrange's identity 6 = 2 × 3 with counts and show the subgroup is not normal
 - [Lists](https://eyereasoner.github.io/eyemind/examples/deck/lists) (Logic Script) — Concatenation, mapping and summation
@@ -319,10 +319,10 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Padovan numbers and the plastic constant](https://eyereasoner.github.io/eyemind/examples/deck/padovan-pl) (Prolog) — A tabled accumulator computes Padovan numbers exactly up to the 35-digit P(283), and their ratios approach the plastic constant
 - [Parsing a tiny command language](https://eyereasoner.github.io/eyemind/examples/deck/grammar-pl) (Prolog) — List patterns that consume one word each parse open and close commands, return the words left over and reject incomplete commands
 - [Peano](https://eyereasoner.github.io/eyemind/examples/deck/peano) (Logic Script) — Symbolic arithmetic, relational addition and a chained derivation
-- [Peasant Arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/peasant) (Logic Script) — Peasant multiplication and exponentiation by halving and doubling
+- [Peasant arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/peasant) (Logic Script) — Peasant multiplication and exponentiation by halving and doubling
 - [Pell solutions beyond machine-sized integers](https://eyereasoner.github.io/eyemind/examples/deck/pell-equation) (Logic Script) — Exact Pell solutions through step 50, checked against the defining equation
 - [Points-to analysis](https://eyereasoner.github.io/eyemind/examples/deck/pointer-analysis-pl) (Prolog) — Inclusion rules run to a fixpoint find which objects each pointer may reach through copies, a store and a load
-- [Polynomial Roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial) (Logic Script) — Complex roots of polynomials up to degree 4 by Cardan and Lagrange
+- [Polynomial roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial) (Logic Script) — Complex roots of polynomials up to degree 4 by Cardan and Lagrange
 - [Powers of complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-n3) (Notation3) — Powers, an arcsine and an arccosine of complex numbers through their polar form
 - [Quadratic formula](https://eyereasoner.github.io/eyemind/examples/deck/quadratic-formula-pl) (Prolog) — The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back into its equation
 - [Reachable numbers in Logical English, with tabling](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le) (Logical English) — A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered
@@ -330,13 +330,13 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Squares](https://eyereasoner.github.io/eyemind/examples/deck/squares) (Logic Script) — A forward rule computes exact squares of three supplied integers
 - [Statistics summary](https://eyereasoner.github.io/eyemind/examples/deck/statistics-summary-pl) (Prolog) — Tabled folds over a list of eight observations give their count, mean, population variance and standard deviation
 - [Stirling and Bell numbers](https://eyereasoner.github.io/eyemind/examples/deck/stirling-bell-numbers-pl) (Prolog) — Tabled recurrences with exact integers give Stirling numbers by inclusion-exclusion and Bell numbers by the binomial recurrence
-- [Symbolic Derivative](https://eyereasoner.github.io/eyemind/examples/deck/symbolic-derivative) (Logic Script) — Symbolic differentiation of structured formulas by the sum, product, quotient, power and chain rules
+- [Symbolic derivative](https://eyereasoner.github.io/eyemind/examples/deck/symbolic-derivative) (Logic Script) — Symbolic differentiation of structured formulas by the sum, product, quotient, power and chain rules
 - [Tabled Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci) (Logic Script) — A tabled logical relation answers RDF questions for F(10), F(100) and F(300) exactly and checks Cassini's identity
 - [Text processing](https://eyereasoner.github.io/eyemind/examples/deck/text-processing-pl) (Prolog) — Code lists build the name sensor_0042, read 42 and a 21-digit number exactly, and count an emoji as one code point
 - [The law of cosines](https://eyereasoner.github.io/eyemind/examples/deck/law-of-cosines-pl) (Prolog) — The law of cosines gives the third side of six triangles from two sides and the included angle, with floats, cos and sqrt
 - [The sieve of Eratosthenes](https://eyereasoner.github.io/eyemind/examples/deck/sieve) (Logic Script) — Backward rules over logical lists, written as list nodes with a tail, sift the 25 primes up to 100 as sieve does
 - [The zeta function](https://eyereasoner.github.io/eyemind/examples/deck/zeta) (Logic Script) — Exact Bernoulli numbers give zeta at the negative and even integers, and Borwein's series over complex terms finds zeros on Riemann's critical line
-- [Type Inference](https://eyereasoner.github.io/eyemind/examples/deck/type-inference) (Logic Script) — Typing rules for a small expression language, run as a checker
+- [Type inference](https://eyereasoner.github.io/eyemind/examples/deck/type-inference) (Logic Script) — Typing rules for a small expression language, run as a checker
 - [Vector similarity](https://eyereasoner.github.io/eyemind/examples/deck/vector-similarity-pl) (Prolog) — The dot product, lengths and cosine similarity of two vectors, computed with tabled list folds
 - [Which number squares to minus one?](https://eyereasoner.github.io/eyemind/examples/deck/complex-md) (Logic Markdown) — Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine
 - [Zeros on the critical line](https://eyereasoner.github.io/eyemind/examples/deck/zeta-zeros) (Logic Script) — Exact interval arithmetic proves sign changes of Hardy's Z, so the first three zeros of zeta lie on Riemann's critical line
@@ -394,7 +394,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Messages keep their boundaries](https://eyereasoner.github.io/eyemind/examples/deck/message-boundaries-n3) (Notation3) — Ordered RDF Messages preserve an empty heartbeat and distinguish reused blank-node labels
 - [Ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le) (Logical English) — Class and property declarations in RDF generate structured competency questions and expected answer shapes
 - [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl) (Logic Script) — Named OWL 2 RL rules infer grandparents through a property chain and report a sameAs conflict
-- [OWL Property Chain](https://eyereasoner.github.io/eyemind/examples/deck/owl-property-chain) (Logic Script) — A property chain declared as data, followed by one general rule
+- [OWL property chain](https://eyereasoner.github.io/eyemind/examples/deck/owl-property-chain) (Logic Script) — A property chain declared as data, followed by one general rule
 - [Preparing a public library catalog](https://eyereasoner.github.io/eyemind/examples/deck/public-catalog-rq) (SPARQL) — CONSTRUCT publishes public library records as RDF and includes online copies where available
 - [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths) (Logic Script) — A nested node without @id and @reverse express SPARQL's sequence and inverse property paths
 - [RDF-shaped triples](https://eyereasoner.github.io/eyemind/examples/deck/rdf-pl) (Prolog) — Socrates is of type Mortal by a subclass rule over RDF-shaped triples with full IRIs
@@ -425,19 +425,19 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) (Notation3) — Independent sensor messages raise an alert only for the observation above the temperature threshold
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-rq) (SPARQL) — CONSTRUCT with triple-term patterns reads each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-srl) (SPARQL RL) — Standard triple-term patterns read each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
-- [Bayes Diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
+- [Bayes diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
 - [Beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le) (Logical English) — Four illustrative beams compare bending stresses with a limit using exact cross-multiplication
 - [Beam deflection](https://eyereasoner.github.io/eyemind/examples/deck/beam-deflection-pl) (Prolog) — A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic
 - [Buck converter design](https://eyereasoner.github.io/eyemind/examples/deck/buck-converter-design-pl) (Prolog) — Duty cycle, current ripple and voltage ripple of an ideal buck converter computed with floats and checked against design limits
 - [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL) — ASK checks whether an accepted review names a recorded temperature using an RDF triple term
 - [Competitive enzyme inhibition](https://eyereasoner.github.io/eyemind/examples/deck/competitive-enzyme-kinetics-pl) (Prolog) — Michaelis-Menten rates with and without a competitive inhibitor show a significant decrease of 3/7, with float arithmetic
 - [Composed QUDT units](https://eyereasoner.github.io/eyemind/examples/deck/composed-units-qudt) (RDF) — QUDT composes units from factor units, prefixes and prefixed names, normalizes any dimension to SI and reports a currency
-- [Control System](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators
+- [Control system](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators
 - [Correcting a published reading](https://eyereasoner.github.io/eyemind/examples/deck/correct-reading-ru) (SPARQL Update) — A station correction replaces a temperature in the current graph and records the previous reading in a history graph
 - [Dairy energy balance](https://eyereasoner.github.io/eyemind/examples/deck/dairy-energy-balance-pl) (Prolog) — Chained float rules compare four cows' feed energy with their needs and classify each balance as negative, near or positive
 - [Evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le) (Logical English) — Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude
 - [Heat loss through a wall](https://eyereasoner.github.io/eyemind/examples/deck/heat-loss-pl) (Prolog) — A wall's thermal resistance and its 1200 W conductive heat loss, above a 1000 W limit, with float arithmetic
-- [Leg Length Discrepancy](https://eyereasoner.github.io/eyemind/examples/deck/lldm) (Logic Script) — Leg length discrepancy measured from radiograph landmarks, with an alarm and its reason
+- [Leg length discrepancy](https://eyereasoner.github.io/eyemind/examples/deck/lldm) (Logic Script) — Leg length discrepancy measured from radiograph landmarks, with an alarm and its reason
 - [Local units with QUDT](https://eyereasoner.github.io/eyemind/examples/deck/local-units-qudt) (RDF) — Units added in the input: a local alias of a QUDT unit by owl:sameAs and a Réaumur scale QUDT lacks
 - [Molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le) (Logical English) — Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds
 - [Normalize, then validate](https://eyereasoner.github.io/eyemind/examples/deck/measurement-shacl) (RDF) — QUDT converts speed readings before SHACL checks a sequence path against a numeric limit
@@ -449,7 +449,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Shapes plan the rules for sensor messages](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) (RDF) — SHACL input and output shapes let streamed sensor messages run rules specialized before the first message and yield only the SOSA triples asked for
 - [Stikstofdioxide per uur](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le) (Logisch Nederlands) — Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten
 - [Stopping distances and available gaps](https://eyereasoner.github.io/eyemind/examples/deck/braking-distance-pl) (Prolog) — Reaction plus braking distance compared with the available gap in four road scenarios, with float arithmetic
-- [Superdense Coding](https://eyereasoner.github.io/eyemind/examples/deck/superdense-coding) (Logic Script) — Superdense coding in discrete quantum theory, with interference as odd path counts
+- [Superdense coding](https://eyereasoner.github.io/eyemind/examples/deck/superdense-coding) (Logic Script) — Superdense coding in discrete quantum theory, with interference as odd path counts
 - [Teleportation](https://eyereasoner.github.io/eyemind/examples/deck/teleportation) (Logic Script) — Quantum teleportation in discrete quantum theory, checked for every state and outcome
 - [Two mornings in the garden](https://eyereasoner.github.io/eyemind/examples/deck/bird-count-md) (Logic Markdown) — Compare bird counts by species and garden across two days
 - [Weather readings in and out of Jelly](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt) (RDF) — Weather readings streamed as Jelly are normalized to SI units and placed in a SKOS hierarchy by rules that SHACL shapes specialize, and written back as Jelly

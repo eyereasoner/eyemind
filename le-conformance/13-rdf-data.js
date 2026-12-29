@@ -1,4 +1,4 @@
-// LE-SPEC 13. RDF Data. RDF data, RDF Messages, named graphs and quoted graphs.
+// LE-SPEC 13. RDF data. RDF data, RDF Messages, named graphs and quoted graphs.
 
 // The chapter as a whole.
 conformance("LE: RDF triples of a bound property state sentences of its template", [

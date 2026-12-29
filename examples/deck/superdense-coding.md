@@ -1,4 +1,4 @@
-# Superdense Coding
+# Superdense coding
 
 *Two bits through one qubit — a quantum protocol, reasoned out by counting paths.*
 

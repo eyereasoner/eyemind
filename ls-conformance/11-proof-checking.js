@@ -1,4 +1,4 @@
-// LS-SPEC 11. Proof Checking. What a checked proof establishes, original questions, answering calls, replaying derived facts, deciding the claims and nothing unused.
+// LS-SPEC 11. Proof checking. What a checked proof establishes, original questions, answering calls, replaying derived facts, deciding the claims and nothing unused.
 
 // The chapter as a whole.
 conformance('a generated proof checks and its report lists the checked answers', [

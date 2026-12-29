@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Logic Script (LS) specification
 
 ```text
-Title:      The Logic Script (LS) Language and Proof Format
+Title:      The Logic Script (LS) language and proof format
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
@@ -29,9 +29,9 @@ provides executable tests for a selection of those requirements.
 · [Datalog](https://eyereasoner.github.io/eyemind/DL-SPEC)
 · [Notation3](https://eyereasoner.github.io/eyemind/N3-SPEC)
 
-## Table of Contents
+## Table of contents
 
-- [1. Scope and Conventions](#1-scope-and-conventions)
+- [1. Scope and conventions](#1-scope-and-conventions)
   - [1.1 Scope](#11-scope)
   - [1.2 Requirements and notation](#12-requirements-and-notation)
   - [1.3 Terminology](#13-terminology)
@@ -40,13 +40,13 @@ provides executable tests for a selection of those requirements.
   - [2.2 Lists](#22-lists)
   - [2.3 Identity and unification](#23-identity-and-unification)
   - [2.4 Standard order](#24-standard-order)
-- [3. Program Syntax](#3-program-syntax)
+- [3. Program syntax](#3-program-syntax)
   - [3.1 Scripts](#31-scripts)
   - [3.2 Names](#32-names)
   - [3.3 Term construction](#33-term-construction)
   - [3.4 Statements](#34-statements)
   - [3.5 Clause constraints and numbering](#35-clause-constraints-and-numbering)
-- [4. Goals and Primitives](#4-goals-and-primitives)
+- [4. Goals and primitives](#4-goals-and-primitives)
   - [4.1 Goal syntax](#41-goal-syntax)
   - [4.2 Controls](#42-controls)
   - [4.3 Primitives](#43-primitives)
@@ -55,7 +55,7 @@ provides executable tests for a selection of those requirements.
   - [5.2 Functions and arities](#52-functions-and-arities)
   - [5.3 Numeric results](#53-numeric-results)
   - [5.4 Arithmetic errors and limits](#54-arithmetic-errors-and-limits)
-- [6. Rule Structure](#6-rule-structure)
+- [6. Rule structure](#6-rule-structure)
   - [6.1 Dependencies and stratification](#61-dependencies-and-stratification)
   - [6.2 Inline rule templates](#62-inline-rule-templates)
   - [6.3 Source rule inspection](#63-source-rule-inspection)
@@ -68,7 +68,7 @@ provides executable tests for a selection of those requirements.
   - [7.4 Negation and collection](#74-negation-and-collection)
   - [7.5 Sets and operational behavior](#75-sets-and-operational-behavior)
   - [7.6 Termination and proof claims](#76-termination-and-proof-claims)
-- [8. Evaluation and Conclusions](#8-evaluation-and-conclusions)
+- [8. Evaluation and conclusions](#8-evaluation-and-conclusions)
   - [8.1 Goal search](#81-goal-search)
   - [8.2 Forward evaluation and witnesses](#82-forward-evaluation-and-witnesses)
   - [8.3 Resource bounds](#83-resource-bounds)
@@ -76,41 +76,41 @@ provides executable tests for a selection of those requirements.
   - [8.5 Contradictions](#85-contradictions)
   - [8.6 Reported conclusions](#86-reported-conclusions)
   - [8.7 Proof generation](#87-proof-generation)
-- [9. Document Syntax and Canonical Text](#9-document-syntax-and-canonical-text)
+- [9. Document syntax and canonical text](#9-document-syntax-and-canonical-text)
   - [9.1 Accepted document syntax](#91-accepted-document-syntax)
   - [9.2 Canonical atoms, numbers, variables and lists](#92-canonical-atoms-numbers-variables-and-lists)
   - [9.3 Canonical compounds](#93-canonical-compounds)
   - [9.4 Variable scope in output](#94-variable-scope-in-output)
-- [10. Proof Documents](#10-proof-documents)
+- [10. Proof documents](#10-proof-documents)
   - [10.1 Structure](#101-structure)
   - [10.2 Steps](#102-steps)
   - [10.3 Certificate](#103-certificate)
-- [11. Proof Checking](#11-proof-checking)
+- [11. Proof checking](#11-proof-checking)
   - [11.1 What a checked proof establishes](#111-what-a-checked-proof-establishes)
   - [11.2 Original questions](#112-original-questions)
   - [11.3 Answering calls](#113-answering-calls)
   - [11.4 Replaying derived facts](#114-replaying-derived-facts)
   - [11.5 Deciding the claims](#115-deciding-the-claims)
   - [11.6 Nothing unused](#116-nothing-unused)
-- [12. Check Reports](#12-check-reports)
+- [12. Check reports](#12-check-reports)
 - [13. Conformance](#13-conformance)
 - [14. Security](#14-security)
-- [15. JSON-LD Notation](#15-json-ld-notation)
-- [16. Logic Script Files](#16-logic-script-files)
+- [15. JSON-LD notation](#15-json-ld-notation)
+- [16. Logic Script files](#16-logic-script-files)
   - [16.1 The context](#161-the-context)
   - [16.2 Programs and statements](#162-programs-and-statements)
-- [17. JSON-LD Patterns](#17-json-ld-patterns)
+- [17. JSON-LD patterns](#17-json-ld-patterns)
   - [17.1 Graph patterns](#171-graph-patterns)
   - [17.2 Variables and blank nodes](#172-variables-and-blank-nodes)
   - [17.3 Named graphs](#173-named-graphs)
   - [17.4 Goals](#174-goals)
   - [17.5 Logical terms](#175-logical-terms)
   - [17.6 Graph terms](#176-graph-terms)
-- [18. Evaluating the Loaded Program](#18-evaluating-the-loaded-program)
+- [18. Evaluating the loaded program](#18-evaluating-the-loaded-program)
   - [18.1 Rules and queries](#181-rules-and-queries)
   - [18.2 Controls and primitives](#182-controls-and-primitives)
   - [18.3 RDF functions](#183-rdf-functions)
-- [19. Meaning of the Loaded Program](#19-meaning-of-the-loaded-program)
+- [19. Meaning of the loaded program](#19-meaning-of-the-loaded-program)
   - [19.1 Documents and their datasets](#191-documents-and-their-datasets)
   - [19.2 Terms and interpretations](#192-terms-and-interpretations)
   - [19.3 Solutions](#193-solutions)
@@ -118,10 +118,10 @@ provides executable tests for a selection of those requirements.
   - [19.5 Models](#195-models)
   - [19.6 Answers and conclusions](#196-answers-and-conclusions)
   - [19.7 Relation to other languages](#197-relation-to-other-languages)
-- [20. Loading Logic Script Files](#20-loading-logic-script-files)
+- [20. Loading Logic Script files](#20-loading-logic-script-files)
 - [21. Export to JSON-LD](#21-export-to-json-ld)
-- [22. JSON-LD Conclusions](#22-json-ld-conclusions)
-- [23. JSON-LD Proofs and Check Reports](#23-json-ld-proofs-and-check-reports)
+- [22. JSON-LD conclusions](#22-json-ld-conclusions)
+- [23. JSON-LD proofs and check reports](#23-json-ld-proofs-and-check-reports)
   - [23.1 Proof documents](#231-proof-documents)
   - [23.2 Reading a proof](#232-reading-a-proof)
   - [23.3 Check reports](#233-check-reports)
@@ -137,15 +137,15 @@ provides executable tests for a selection of those requirements.
   - [24.9 Revocation](#249-revocation)
   - [24.10 Threat model](#2410-threat-model)
   - [24.11 Single-use credentials](#2411-single-use-credentials)
-- [Appendix A. Document Grammar](#appendix-a-document-grammar)
+- [Appendix A. Document grammar](#appendix-a-document-grammar)
 - [Appendix B. Example](#appendix-b-example)
-- [Appendix C. JSON-LD Examples](#appendix-c-json-ld-examples)
-- [Appendix D. Design Notes on JSON-LD](#appendix-d-design-notes-on-json-ld)
-- [Appendix E. JSON-LD Glossary](#appendix-e-json-ld-glossary)
+- [Appendix C. JSON-LD examples](#appendix-c-json-ld-examples)
+- [Appendix D. Design notes on JSON-LD](#appendix-d-design-notes-on-json-ld)
+- [Appendix E. JSON-LD glossary](#appendix-e-json-ld-glossary)
 
 ---
 
-## 1. Scope and Conventions
+## 1. Scope and conventions
 
 ### 1.1 Scope
 
@@ -388,7 +388,7 @@ Sorted collections keep the search order of ties
 ([Section 4.2](#42-controls)); tabled calls break ties by canonical text
 ([Section 8.1](#81-goal-search)).
 
-## 3. Program Syntax
+## 3. Program syntax
 
 Sections [3.1](#31-scripts)–[3.3](#33-term-construction) define the
 JavaScript notation, which is optional for implementations
@@ -589,7 +589,7 @@ backward templates with several heads are expanded as
 inspection forms are permitted only where [Section 6](#6-rule-structure)
 specifies.
 
-## 4. Goals and Primitives
+## 4. Goals and primitives
 
 ### 4.1 Goal syntax
 
@@ -895,7 +895,7 @@ An implementation MAY bound the resources arithmetic uses; the bounds are
 implementation-defined. Exceeding one MUST report resource exhaustion
 instead of an incorrect or partial value.
 
-## 6. Rule Structure
+## 6. Rule structure
 
 ### 6.1 Dependencies and stratification
 
@@ -1471,7 +1471,7 @@ completing the closure ([Section 8.5](#85-contradictions)).
 [Section 11.1](#111-what-a-checked-proof-establishes) defines what a checked
 proof guarantees.
 
-## 8. Evaluation and Conclusions
+## 8. Evaluation and conclusions
 
 ### 8.1 Goal search
 
@@ -1765,7 +1765,7 @@ run without conclusions has a proof without claims, whose certificate
 establishes that no answers are required
 ([Section 11.5](#115-deciding-the-claims)).
 
-## 9. Document Syntax and Canonical Text
+## 9. Document syntax and canonical text
 
 **Readers** MUST parse documents using the syntax below and MUST NOT
 execute any expression. [Appendix A](#appendix-a-document-grammar)
@@ -1894,7 +1894,7 @@ proof's names ([Section 12](#12-check-reports)). The call tables of a proof
 (`called/2`, [Section 10.3](#103-certificate)) name their variables in a
 scope of their own, keeping anonymous variables distinct from named ones.
 
-## 10. Proof Documents
+## 10. Proof documents
 
 ### 10.1 Structure
 
@@ -1992,7 +1992,7 @@ anonymous parameter may be:
 called(p(A), [p(_1)])
 ```
 
-## 11. Proof Checking
+## 11. Proof checking
 
 **Inputs.** The checker receives the source program, the proof document
 and any external goals the proof answers. The program determines the
@@ -2399,7 +2399,7 @@ or listing that fails the corresponding usage test invalidates the proof.
 | Call table | A search, expansion, closure check, replay or order recomputation consults the table. |
 | Listing | A search, expansion, closure check, replay or order recomputation consults the listing. |
 
-## 12. Check Reports
+## 12. Check reports
 
 A check report is a [data document](#91-accepted-document-syntax).
 Serialize the following records in order.
@@ -2511,7 +2511,7 @@ it separately.
 **Proof scope.** A successful check establishes only the guarantees in
 [Section 11.1](#111-what-a-checked-proof-establishes).
 
-## 15. JSON-LD Notation
+## 15. JSON-LD notation
 
 A processor determines the role of a JSON-LD input from its RDF dataset.
 
@@ -2530,7 +2530,7 @@ file is reported before any result is returned.
 
 <a id="16-json-ld-program-documents"></a>
 
-## 16. Logic Script Files
+## 16. Logic Script files
 
 A Logic Script file supplies an ordered list of statements. A run
 combines one or more files into one program. Additional RDF inputs
@@ -2671,7 +2671,7 @@ Requirements only check membership: they neither retrieve documents nor
 change their order. Mutual requirements are allowed. All documents share
 the same relations and working dataset.
 
-## 17. JSON-LD Patterns
+## 17. JSON-LD patterns
 
 A pattern looks like the data it matches, with variables where any value
 may stand.
@@ -3049,7 +3049,7 @@ a `ls:quote` triple, not a graph term.
 
 <a id="18-evaluation-of-json-ld-programs"></a>
 
-## 18. Evaluating the Loaded Program
+## 18. Evaluating the loaded program
 
 ### 18.1 Rules and queries
 
@@ -3135,7 +3135,7 @@ distinct terms.
 
 <a id="19-semantics-of-json-ld-programs"></a>
 
-## 19. Meaning of the Loaded Program
+## 19. Meaning of the loaded program
 
 **Denotation.** A JSON-LD document determines an RDF dataset. That
 dataset determines a sequence of statements. Interpret the statements
@@ -3514,7 +3514,7 @@ and both rank negation after what it depends on.
 
 <a id="20-compilation-of-json-ld-programs"></a>
 
-## 20. Loading Logic Script Files
+## 20. Loading Logic Script files
 
 The processor constructs one program for both evaluation and proof
 checking. Proofs identify its clauses by number and refer to their
@@ -3656,7 +3656,7 @@ user-defined relation named like an RDF function
 ([Section 18.3](#183-rdf-functions)), say `rdf_add/3`, or a compiled query
 of logical results, `ls_result/1`.
 
-## 22. JSON-LD Conclusions
+## 22. JSON-LD conclusions
 
 [Section 8.6](#86-reported-conclusions) defines the ordered term
 document. A Logic Script file can also produce JSON-LD or another RDF
@@ -3681,7 +3681,7 @@ example to triple terms in JSON-LD. The
 [command-line reference](https://eyereasoner.github.io/eyemind/BOOK#15-command-line)
 describes output selection and how to include the input facts.
 
-## 23. JSON-LD Proofs and Check Reports
+## 23. JSON-LD proofs and check reports
 
 The JSON-LD representation preserves every statement of a
 [proof document](#10-proof-documents) in its original order.
@@ -4370,7 +4370,7 @@ together. Revoking a batch puts its identifiers on a list at the same
 time, which tells verifiers that saw them that they may belong together. The
 values a holder reveals, its network address, and the time of its requests can also give it away.
 
-## Appendix A. Document Grammar
+## Appendix A. Document grammar
 
 This grammar defines document expressions. Quoted strings are literal
 tokens; `|` separates alternatives, `[ ... ]` marks an optional part,
@@ -4460,7 +4460,7 @@ type('socrates', 'human')
 verdict('checked')
 ```
 
-## Appendix C. JSON-LD Examples
+## Appendix C. JSON-LD examples
 
 The Socrates rule joins a person's `@type` with an `rdfs:subClassOf` link,
 and derives that Socrates is mortal:
@@ -4526,7 +4526,7 @@ of them compare directly with the examples they port:
 | [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
 | [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
 
-## Appendix D. Design Notes on JSON-LD
+## Appendix D. Design notes on JSON-LD
 
 This appendix is informative.
 
@@ -4571,7 +4571,7 @@ graph cannot write ([Section 21](#21-export-to-json-ld)).
 extension `.jsonld`; a node of type `Program` makes a document a program,
 which any JSON-LD processor can still expand.
 
-## Appendix E. JSON-LD Glossary
+## Appendix E. JSON-LD glossary
 
 This appendix is informative.
 

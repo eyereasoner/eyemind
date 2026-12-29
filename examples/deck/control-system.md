@@ -1,4 +1,4 @@
-# Control System
+# Control system
 
 *Two machine settings computed from sensor readings, with every sum shown.*
 

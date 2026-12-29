@@ -1,4 +1,4 @@
-// LE-SPEC 9. Arithmetic, Comparisons and Built-in Templates. Arithmetic, comparisons, built-in templates, functions and the calendar.
+// LE-SPEC 9. Arithmetic, comparisons and built-in templates. Arithmetic, comparisons, built-in templates, functions and the calendar.
 
 conformance("LE: a formula waits for a later condition to bind its terms", [
   spec("LE-SPEC.9"),

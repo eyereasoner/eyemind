@@ -298,8 +298,8 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   'each specification lists its headings in order and has valid internal links'() {
     for (const path of specifications) {
       const spec = document(path).replace(/^```[^\n]*\n[\s\S]*?^```$/gm, '');
-      const headings = [...spec.matchAll(/^(#{2,6}) (.+)$/gm)].filter(([, , title]) => title !== 'Table of Contents');
-      const contents = spec.split('## Table of Contents\n')[1].split(/\n---\n/)[0];
+      const headings = [...spec.matchAll(/^(#{2,6}) (.+)$/gm)].filter(([, , title]) => title !== 'Table of contents');
+      const contents = spec.split('## Table of contents\n')[1].split(/\n---\n/)[0];
       const listed = [...contents.matchAll(/^( *)- \[(.+)\]\(#([^)]+)\)$/gm)];
       assert.deepEqual(
         listed.map(([, indent, title, anchor]) => [indent.length / 2 + 2, title, anchor]),

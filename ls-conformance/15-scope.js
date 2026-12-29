@@ -1,4 +1,4 @@
-// LS-SPEC 15. JSON-LD Notation. Scope: any document that expands to the same dataset describes the same program.
+// LS-SPEC 15. JSON-LD notation. Scope: any document that expands to the same dataset describes the same program.
 
 conformance("JSON-LD: an expanded document without a context describes the same program", [
   spec("LS-SPEC.15"),

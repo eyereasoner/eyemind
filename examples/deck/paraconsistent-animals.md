@@ -1,4 +1,4 @@
-# Paraconsistent Animals
+# Paraconsistent animals
 
 *When the facts disagree, say so, instead of pretending they don't.*
 

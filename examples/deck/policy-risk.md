@@ -1,4 +1,4 @@
-# Policy Risk
+# Policy risk
 
 *Reviewing a contract's clauses: what is risky, how risky, and what to fix.*
 

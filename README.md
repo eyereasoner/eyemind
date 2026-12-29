@@ -34,7 +34,7 @@ Look for `verdict('checked')` at the end of the report.
 | --- | --- |
 | Learn by doing | [From data to proof](https://eyereasoner.github.io/eyemind/TUTORIAL), a tutorial with pages to run in the playground |
 | Read a short introduction | [Answers that can be checked](https://eyereasoner.github.io/eyemind/PAPER), a white paper |
-| Learn how rules work | [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
+| Learn how rules work | [The art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) · [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) |
 | Run a program | [Playground](https://eyereasoner.github.io/eyemind/playground/) · [Command line](https://eyereasoner.github.io/eyemind/BOOK#15-command-line) · [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#16-javascript-library) |
 | Understand an answer | [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check) · [Trace a missing answer with `--why-not`](https://eyereasoner.github.io/eyemind/BOOK#153-questions-and-explanations) · [What must change?](https://eyereasoner.github.io/eyemind/BOOK#what-must-change) |
 | Work with RDF | [Data with names](https://eyereasoner.github.io/eyemind/BOOK#10-data-with-names) · [RDF formats](https://eyereasoner.github.io/eyemind/BOOK#18-rdf-formats) · [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#12-vocabularies-that-promise-more) |

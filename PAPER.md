@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Answers that can be checked
 
 ```text
-Title:      Answers That Can Be Checked: A White Paper on eyemind
+Title:      Answers that can be checked: a white paper on eyemind
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)

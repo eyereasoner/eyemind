@@ -1,4 +1,4 @@
-# Expression Evaluation
+# Expression evaluation
 
 *Working out (2 × 3) + (10 − 4), and showing every intermediate result.*
 

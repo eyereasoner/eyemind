@@ -1,4 +1,4 @@
-// PL-SPEC 13. Not Supported. Input that is not supported, and its errors.
+// PL-SPEC 13. Not supported. Input that is not supported, and its errors.
 
 conformance("PL rejects: cut", [
   spec("PL-SPEC.13"),

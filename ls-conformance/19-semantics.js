@@ -1,4 +1,4 @@
-// LS-SPEC 19. Meaning of the Loaded Program. Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers.
+// LS-SPEC 19. Meaning of the loaded program. Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers.
 
 // 19.1 Documents and their datasets.
 conformance("JSON-LD: expanded and compact files describe the same program", [

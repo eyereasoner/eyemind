@@ -1,4 +1,4 @@
-# Knapsack Optimization
+# Knapsack optimization
 
 *Packing for an expedition: the most value that fits in 15, and how sure we are.*
 

@@ -17,7 +17,7 @@ needs no quotes, and a link names a thing on the web, an RDF property or a blank
 Rules can calculate, existential rules can say that something exists, and a heading with `or` keeps several possibilities open. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance/).
 
-## Table of Contents
+## Table of contents
 
 - [1. Scope](#1-scope)
 - [2. Documents](#2-documents)

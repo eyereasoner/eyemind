@@ -1,7 +1,7 @@
 # <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> Datalog specification
 
 ```text
-Title:      Typed Datalog with Stratified Negation
+Title:      Typed Datalog with stratified negation
 Version:    eyemind 1.4.2
 Date:       2026-12-29
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
@@ -24,7 +24,7 @@ provides executable examples of its requirements.
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
 
-## Table of Contents
+## Table of contents
 
 - [1. Scope](#1-scope)
 - [2. Documents](#2-documents)

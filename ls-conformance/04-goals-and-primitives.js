@@ -1,4 +1,4 @@
-// LS-SPEC 4. Goals and Primitives. Goal syntax, every control and every primitive, with their binding requirements and errors.
+// LS-SPEC 4. Goals and primitives. Goal syntax, every control and every primitive, with their binding requirements and errors.
 
 // 4.1 Goal syntax.
 conformance('an external goal rejects []', [
