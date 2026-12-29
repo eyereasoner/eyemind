@@ -86,6 +86,7 @@ export function driver(page) {
       const layer = document.querySelector('.input-card .highlight');
       return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
     })()`),
+    messagesColor: () => evaluate("getComputedStyle(document.getElementById('messages')).color"),
     messages: () => evaluate("document.getElementById('messages').textContent"),
     // Prove the program, then enter the proof as the one to check.
     async enterProof(pattern = /^step\(/m) {
@@ -721,6 +722,17 @@ export const tests = [
     await p.run();
     assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
     assert.match(await p.messages(), /message 5: not counted as signed with .*hrKey, because the signature does not fit its statements/);
+    // A warning is amber, statistics are gray, and a run that failed is red.
+    assert.equal(await p.messagesColor(), 'rgb(146, 64, 14)');
+    await p.open(`${base}#example=discount-md`, 390, true);
+    await page.evaluate("document.getElementById('stats').click()");
+    await p.run();
+    assert.match(await p.messages(), /^\{/);
+    assert.equal(await p.messagesColor(), 'rgb(55, 65, 81)');
+    await p.type('input', '## Questions\n\n- nobody(?x');
+    await p.run();
+    assert.match(await p.status(), /^Failed/);
+    assert.equal(await p.messagesColor(), 'rgb(153, 27, 27)');
   }],
 
   ['Logic Script examples run with their referenced documents', async (page, base) => {

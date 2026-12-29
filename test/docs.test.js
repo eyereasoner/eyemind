@@ -458,6 +458,13 @@ query shipping is:
     let message;
     assert.throws(() => run(older.program), (error) => { message = error.message; return true; });
     assert.ok(chapter.includes(`eyemind: ${message}\n`), message);
+    // The online bookings add Carol, and the page uses all five sections.
+    const [, bookings] = chapter.match(/^```turtle\n([\s\S]*?)^```$/m);
+    const answers = (inputs) => run(loadInputs(inputs).program).answers.join('\n');
+    assert.doesNotMatch(answers([[fare, 'fare.md']]), /carol|Bob/);
+    assert.match(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /Alice[^]*#carol/);
+    assert.doesNotMatch(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /dave|Bob/);
+    assert.deepEqual(fare.match(/^## .*/gm), ['## Data', '## Facts', '## Rules', '## Questions', '## Expectations']);
   },
 
   'the contents link to the topics and every example has its deck and input language'() {

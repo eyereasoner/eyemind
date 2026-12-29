@@ -1937,11 +1937,15 @@ commercial databases such as IBM's DB2.
 <p aria-hidden="true"><em>Quill holds a page with a table of two passengers, a discount rule and a checklist with Alice ticked and Bob left blank, and says: I only wrote a page. Mind says: and I can run it.</em></p>
 
 A transport company gives passengers under 18 a discount. Somebody in the
-office writes that down on a page: a table of passengers, the rule, and a
-short list of cases to test. In Logic Markdown that page *is* the program.
-Save it as `fare.md`.
+office writes that down on a page: where to find the online bookings, a table of
+passengers who paid at the desk, the rule, and a short list of cases to test. In Logic
+Markdown that page *is* the program. Save it as `fare.md`.
 
 ```markdown
+## Data
+
+- passenger(?person, ?age) is [age](https://example.org/travel#age)
+
 ## Facts
 
 ### passenger
@@ -1976,6 +1980,31 @@ and the second tests the age. Another heading with the same words gives a
 second way to qualify. A name with spaces, such as `Blue tit`, needs no
 quotes.
 
+The online bookings are RDF data in a file of their own, `bookings.ttl`:
+
+```turtle
+@prefix : <https://example.org/travel#> .
+
+:carol :age 12 .
+:dave :age 35 .
+```
+
+Run `eyemind fare.md bookings.ttl`, and Carol gets the discount too. The line under
+`## Data` turns every `:age` in the file into one more row of `passenger`, so the
+rule needs no change. Carol appears as a web address, because that is the name the
+bookings use.
+
+These five sections are all there is. Only `## Questions` is required, and each of them can do more
+than this page shows:
+
+| Section | On this page | Also possible |
+| --- | --- | --- |
+| `## Data` | a property of RDF data | classes, messages, signatures and RDF profiles ([7.6](#76-published-facts-and-messages)) |
+| `## Facts` | a table with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links and local names ([7.4](#74-names-on-this-page-and-on-others)) |
+| `## Rules` | a conclusion with two conditions | `not`, calculations ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
+| `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
+| `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
+
 All other text on the page is for readers. You can explain the policy
 between the tables and the lists, quote the law it comes from, or put an
 example that should stay inert in a fenced code block.
@@ -1997,7 +2026,7 @@ to 18, and the discount is gone. The run stops and names the box that no
 longer holds:
 
 ```text
-eyemind: fare.md: line 23: Logic Markdown: unmet expectation [x] discount(Alice)
+eyemind: fare.md: line 27: Logic Markdown: unmet expectation [x] discount(Alice)
 ```
 
 A box can catch an error in the policy without adding a single passenger to
@@ -2030,7 +2059,7 @@ Each step in it looks like the rule it uses, with the values filled in:
 ```markdown
 ### discount(Alice)
 
-Clause 3, line 12:
+Clause 3, line 16:
 
 | ?person | ?age |
 | --- | --- |
@@ -2122,8 +2151,8 @@ case together. [Section 9.1](#91-either-way) shows how.
 
 ### 7.6 Published facts and messages
 
-Not every fact has to be typed into a table. A library may already publish
-its loans as RDF, and then the page only has to say what to call them:
+The bookings at the start of this chapter came from an RDF file. A library may
+publish its loans in the same way, and the page then only has to say what to call them:
 
 ```markdown
 ## Data

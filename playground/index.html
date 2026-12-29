@@ -125,6 +125,8 @@
       .t-brace { color: var(--accent); }
       .t-punct { color: var(--muted); }
       .messages { flex: 1 1 100%; min-width: 0; margin: 0; max-height: min(10rem, 25vh); padding: 0.75rem; border-radius: 0.5rem; background: #fef2f2; color: #991b1b; font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; }
+      .messages.notice { background: #f3f4f6; color: #374151; }
+      .messages.warning { background: #fffbeb; color: #92400e; }
       .run-toolbar { grid-area: actions; align-self: stretch; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; align-content: start; flex-wrap: wrap; gap: 0.6rem 1.25rem; box-shadow: 0 3px 8px #1118270a; }
       .run-toolbar .status { flex: 1 1 12rem; min-width: 0; margin: 0; overflow-wrap: anywhere; }
       .run-toolbar #share-status { flex-basis: 100%; }
@@ -999,6 +1001,9 @@
           if (markdown && (report.exitCode === 0 || output.getValue())) outputView.load(true);
           messages.textContent = report.stderr;
           messages.hidden = !report.stderr;
+          // Red is for a run that failed; a finished one can still warn, or print its statistics.
+          messages.classList.toggle('warning', report.exitCode === 0 && /^eyemind: warning: /m.test(report.stderr));
+          messages.classList.toggle('notice', report.exitCode === 0 && !/^eyemind: warning: /m.test(report.stderr));
           // An error in the program names its line: mark it in the input.
           const failedLine = report.stderr.replace(`eyemind: ${name}: `, 'eyemind: ').match(/^eyemind: line (\d+):/m);
           const jsonError = report.stderr.match(/the JSON is malformed:[^\n]*? (?:at position (\d+)|line (\d+) column \d+)/);
