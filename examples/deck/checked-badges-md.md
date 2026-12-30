@@ -34,7 +34,9 @@ ex:alice ex:clearance 3 .
 _:message dpv:hasPurpose dpv:EnforceAccessControl .
 ```
 
-**What eyemind finds out** is not in any message. Before the reasoning it checks each message, and states what it found in four words:
+**What eyemind finds out** is not in any message. The signature in a message is only data, and proves nothing by being there. Before the
+reasoning, eyemind computes whether it fits, with a key from the page's own data. The outcome is an ordinary statement again, which the rules
+can use. It is stated in four words:
 
 - `verifiedKey`: the signature is valid for this key.
 - `failedKey`: there is a key to check the signature with, and the signature does not fit.
@@ -43,6 +45,9 @@ _:message dpv:hasPurpose dpv:EnforceAccessControl .
 
 These four words belong to eyemind's own message vocabulary. They are not a standard. The signatures themselves follow one, the W3C
 Recommendation [Data Integrity EdDSA Cryptosuites](https://www.w3.org/TR/vc-di-eddsa/).
+
+Only what eyemind finds out itself needs such a protected word. Everything else, such as a purpose, uses an ordinary vocabulary, and the
+page looks at who signed it. A new kind of check needs no new protected word either, when the party that does it signs a message with the result.
 
 A message may use the same words. Head office does so in message 3, to report about message 2:
 
@@ -291,6 +296,16 @@ is valid. The branch takes the word of head office for that.
 The page trusts its own data, such as the list of keys and who may check. eyemind refuses such data when they state
 one of the four things themselves. It does not look at dates, so an old message can be sent again. A digest hides nothing: somebody who guesses
 a short message can compare its digest. The cryptography of eyemind is unaudited, and the keys here are made from public texts.
+
+## When the messages are gone
+
+A signature covers a message as a whole. Once the statements of many messages are merged in a quad store, nobody can tell
+which of them were signed together, and the signature can no longer be checked. There are two ways out:
+
+- Keep the messages apart, each with its own statements and proofs. The signature can then be checked again at any time, because it does not depend on
+  the order of the statements or the names of blank nodes. It does depend on how values are written: a store that turns `03` into `3` breaks it.
+- Check each message on arrival, and sign what was found, as head office does here. From then on everybody
+  trusts the store, and no longer the signature of the sender.
 
 ## Try it
 

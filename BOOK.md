@@ -2269,6 +2269,10 @@ A visitor can draw one on a letter, but the page sees at once that it is part of
 with the right to check may still send a signed report, "I checked the letter with this
 digest". The digest is a fingerprint of the message, so the report cannot be used for another one.
 
+A signature belongs to a whole message, like the one under a letter. Cut the letter into sentences and
+mix them with others in a quad store, and nobody can check it any more. So keep the messages, or let
+the store check each of them on arrival and sign what it found.
+
 The signatures follow a W3C standard, but
 eyemind's own cryptography is unaudited, and a signed message can be sent twice.
 

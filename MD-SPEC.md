@@ -386,7 +386,8 @@ Anybody can add a signature that does not fit to a message. So `failedKey` tells
 count, and is no reason to refuse a message that has one.
 
 The processor says on standard error why it does not accept a proof, unless an item reads that outcome. A proof that is no
-complete proof of this kind gives no fact. What a signer may state is for the rules of the program to say. A signature shows who made a
+complete proof of this kind gives no fact. What a signer may state is for the rules of the program to say. A signature can only
+be checked with the complete message, and not with triples taken from it or merged with others. It shows who made a
 message. It does not show that the message is true, or that it was not sent before. A proof of the program is
 checked with the messages and keys, whose signatures and digests are computed again.
 
