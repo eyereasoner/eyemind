@@ -33,6 +33,11 @@
 - [x] stay(2025, 165)
 - [x] stay(2026, 178)
 
+### firstSeenBy(?year, ?observer)
+
+- [x] firstSeenBy(2025, Bo)
+- [x] firstSeenBy(2026, Ada)
+
 ## Steps
 
 ### question 1(2025, 2025-04-09)
@@ -55,7 +60,7 @@ Clause 7, line 22:
 
 ### 2025-04-09 = min(\[2025-04-09, 2025-04-14, 2025-09-21\])
 
-Clause 222:
+Clause 226:
 
 `A` = 2025-04-09, `As` = \[2025-04-14, 2025-09-21\], `V` = 2025-04-09
 
@@ -81,7 +86,7 @@ Clause 7, line 22:
 
 ### 2026-04-03 = min(\[2026-04-03, 2026-04-11, 2026-09-28\])
 
-Clause 222:
+Clause 226:
 
 `A` = 2026-04-03, `As` = \[2026-04-11, 2026-09-28\], `V` = 2026-04-03
 
@@ -143,7 +148,7 @@ Clause 9, line 34:
 
 ### 2025-09-21 = max(\[2025-04-09, 2025-04-14, 2025-09-21\])
 
-Clause 223:
+Clause 227:
 
 `A` = 2025-04-09, `As` = \[2025-04-14, 2025-09-21\], `V` = 2025-09-21
 
@@ -171,7 +176,7 @@ Clause 9, line 34:
 
 ### 2026-09-28 = max(\[2026-04-03, 2026-04-11, 2026-09-28\])
 
-Clause 223:
+Clause 227:
 
 `A` = 2026-04-03, `As` = \[2026-04-11, 2026-09-28\], `V` = 2026-09-28
 
@@ -277,39 +282,81 @@ Clause 20, line 56:
 - ?last must be a number or a date
 - 2026-04-03 + 178 = 2026-09-28
 
+### check 3 holds(2025, Bo)
+
+Clause 24, line 64:
+
+?year = 2025, ?observer = Bo, ?date = ?E, `List0` = \[2025-04-09\], ?own = 2025-04-09, ?date_1 = ?F, ?anybody = ?G, `List1` = \[2025-04-09, 2025-04-14, 2025-09-21\], `Total1` = 2025-04-09
+
+- firstSeenBy(2025, Bo)
+- every ?E for seen(Bo, 2025, ?E), ?date must be a number or a date: \[2025-04-09\]
+- 2025-04-09 = min(\[2025-04-09\])
+- every ?F for seen(?G, 2025, ?F), ?date must be a number or a date: \[2025-04-09, 2025-04-14, 2025-09-21\]
+- 2025-04-09 = min(\[2025-04-09, 2025-04-14, 2025-09-21\])
+- 2025-04-09 = 2025-04-09
+
+### 2025-04-09 = min(\[2025-04-09\])
+
+Clause 226:
+
+`A` = 2025-04-09, `As` = "\[\]", `V` = 2025-04-09
+
+- md:furthest(min, "\[\]", 2025-04-09, 2025-04-09)
+
+### check 3 holds(2026, Ada)
+
+Clause 24, line 64:
+
+?year = 2026, ?observer = Ada, ?date = ?E, `List0` = \[2026-04-03\], ?own = 2026-04-03, ?date_1 = ?F, ?anybody = ?G, `List1` = \[2026-04-03, 2026-04-11, 2026-09-28\], `Total1` = 2026-04-03
+
+- firstSeenBy(2026, Ada)
+- every ?E for seen(Ada, 2026, ?E), ?date must be a number or a date: \[2026-04-03\]
+- 2026-04-03 = min(\[2026-04-03\])
+- every ?F for seen(?G, 2026, ?F), ?date must be a number or a date: \[2026-04-03, 2026-04-11, 2026-09-28\]
+- 2026-04-03 = min(\[2026-04-03, 2026-04-11, 2026-09-28\])
+- 2026-04-03 = 2026-04-03
+
+### 2026-04-03 = min(\[2026-04-03\])
+
+Clause 226:
+
+`A` = 2026-04-03, `As` = "\[\]", `V` = 2026-04-03
+
+- md:furthest(min, "\[\]", 2026-04-03, 2026-04-03)
+
 ## Derived facts
 
-### question 1(?E, ?F)
+### question 1(?H, ?I)
 
 - question 1(2025, 2025-04-09)
 - question 1(2026, 2026-04-03)
 
-### arrival(?E, ?F)
+### arrival(?H, ?I)
 
 - arrival(2025, 2025-04-09)
 - arrival(2026, 2026-04-03)
 
-### question 2(?E, ?F)
+### question 2(?H, ?I)
 
 - question 2(2025, Bo)
 - question 2(2026, Ada)
 
-### firstSeenBy(?E, ?F)
+### firstSeenBy(?H, ?I)
 
 - firstSeenBy(2025, Bo)
 - firstSeenBy(2026, Ada)
 
-### question 3(?E, ?F)
+### question 3(?H, ?I)
 
 - question 3(2025, 165)
 - question 3(2026, 178)
 
-### stay(?E, ?F)
+### stay(?H, ?I)
 
 - stay(2025, 165)
 - stay(2026, 178)
 
-### check 1 holds(?E, ?F, ?G)
+### check 1 holds(?H, ?I, ?J)
 
 - check 1 holds(Ada, 2025, 2025-04-14)
 - check 1 holds(Bo, 2025, 2025-04-09)
@@ -318,16 +365,25 @@ Clause 20, line 56:
 - check 1 holds(Bo, 2026, 2026-04-11)
 - check 1 holds(Cleo, 2026, 2026-09-28)
 
-### check 1 fails(?E, ?F, ?G)
+### check 1 fails(?H, ?I, ?J)
 
 No answers.
 
-### check 2 holds(?E, ?F)
+### check 2 holds(?H, ?I)
 
 - check 2 holds(2025, 165)
 - check 2 holds(2026, 178)
 
-### check 2 fails(?E, ?F)
+### check 2 fails(?H, ?I)
+
+No answers.
+
+### check 3 holds(?H, ?I)
+
+- check 3 holds(2025, Bo)
+- check 3 holds(2026, Ada)
+
+### check 3 fails(?H, ?I)
 
 No answers.
 
@@ -910,6 +966,39 @@ No answers.
 Yes.
 
 ### check 2 holds(2026, 178)
+
+Yes.
+
+### check 3 holds(?K4, ?L4)
+
+- check 3 holds(2025, Bo)
+- check 3 holds(2026, Ada)
+
+### md:min(\[2025-04-09\], ?M4)
+
+- md:min(\[2025-04-09\], 2025-04-09)
+
+### md:compare(eq, 2025-04-09, 2025-04-09)
+
+Yes.
+
+### md:min(\[2026-04-03\], ?M4)
+
+- md:min(\[2026-04-03\], 2026-04-03)
+
+### md:compare(eq, 2026-04-03, 2026-04-03)
+
+Yes.
+
+### check 3 fails(?N4, ?O4)
+
+No answers.
+
+### check 3 holds(2025, Bo)
+
+Yes.
+
+### check 3 holds(2026, Ada)
 
 Yes.
 

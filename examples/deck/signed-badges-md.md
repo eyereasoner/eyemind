@@ -162,11 +162,13 @@ Nobody may state a required clearance in a message.
 
 ## Checks
 
-Go straight to the signature. Whoever gets in has a clearance in a message with
-a valid signature of the HR office.
+Go straight to the signature. Whoever gets in asked for it, and has a clearance in a
+message with a valid signature of the HR office.
 
 ### granted(?person, ?department)
 
+- requester(?request, ?person, ?asked)
+- department(?request, ?department, ?asked)
 - clearance(?person, ?level, ?message)
 - signed(?message, ?key)
 - holder(?key, [HR office])
@@ -176,6 +178,32 @@ No accepted message says what a department requires.
 ### accepted(?message, ?statement)
 
 - 0 = count(claimedMinimum(?department, ?level, ?message))
+
+Every request is granted or refused, and every statement is accepted or ignored.
+
+### requester(?request, ?person, ?message)
+
+- department(?request, ?department, ?message)
+- 1 = count(granted(?person, ?department)) + count(refused(?person, ?department))
+
+### says(?message, ?statement)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- 1 = count(accepted(?message, ?statement)) + count(ignored(?number, ?statement))
+
+### claimedMinimum(?department, ?level, ?message)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- ignored(?number, [required clearance])
+
+The HR office gave whoever is refused less than the highest clearance that a
+department requires, or nothing.
+
+### refused(?person, ?department)
+
+- sum(?level for clearance(?person, ?level, ?message), signed(?message, ?key), holder(?key, [HR office])) < max(?minimum for requires(?any, ?minimum))
 
 ## Expectations
 
@@ -227,8 +255,12 @@ No accepted message says what a department requires.
 The page also has checks, which look at the results in a second way:
 
 ```text
-- [x] granted(?person, ?department): holds for 2 answers, shares only clearance, signed and holder
+- [x] granted(?person, ?department): holds for 2 answers, shares only requester, department, clearance, signed and holder
 - [x] accepted(?message, ?statement): holds for 6 answers, shares only claimedMinimum
+- [x] requester(?request, ?person, ?message): holds for 5 answers, shares only requester
+- [x] says(?message, ?statement): holds for 10 answers, shares the rules of says
+- [x] claimedMinimum(?department, ?level, ?message): holds for 1 answer, shares only claimedMinimum
+- [x] refused(?person, ?department): holds for 3 answers, shares only clearance, signed, holder and requires
 ```
 
 Four messages are ignored, each for its own reason. HR signed message 3, but may not

@@ -17,6 +17,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 ## Check results
 
 - [x] take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool): holds for 1 answer, shares the rules of inTime
+- [x] train(?train, ?arrived, ?atStop): holds for 3 answers, shares only train
 
 ## What was checked
 

@@ -2103,6 +2103,31 @@ of demand` would mean that a mistake in that rule can fool both. eyemind cannot
 see whether you had the same wrong idea twice, and a wrong fact stays wrong.
 A check about guests instead of orders finds the guest who was forgotten.
 
+How good is a check? A green result says that it found nothing, and not that it would find something.
+`eyemind --test-checks fare.md` makes one mistake at a time in the rules, such as a forgotten condition or `<=` for `<`,
+and runs the page again:
+
+```text
+The page notices 3 of 3 mistakes in its rules.
+
+## Noticed
+
+- [x] line 14: `passenger(?age, ?person)` instead of `passenger(?person, ?age)`: the run stops with an error
+- [x] line 15: without `?age < 18`: by the check on line 23
+- [x] line 15: `?age > 18` instead of `?age < 18`: by the check on line 23
+
+## No other answer
+
+- line 15: `?age <= 18` instead of `?age < 18`
+```
+
+A mistake under *Not noticed*, with an empty box, changes an answer while no check or expectation objects. This page has none.
+The last mistake makes no difference here, because nobody on the page is exactly 18. Add such a passenger, and the check catches it.
+
+Most checks start from an answer, so they miss an answer that has disappeared. Let another check start from a given
+fact: every passenger on a list, every product that was scanned. The [Delfour scanner](https://eyereasoner.github.io/eyemind/examples/deck/delfour-md)
+does both, and notices every mistake tried that changes its answers. [Section 15.3](#testing-the-checks) lists the mistakes.
+
 The page with the [pizzas](https://eyereasoner.github.io/eyemind/examples/deck/pizza-order-md)
 has both checks. [Complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 are checked by their lengths, and
@@ -3949,6 +3974,7 @@ error that explains how to check a proof instead.
 | `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#1513-unused-clauses) that make no difference to the conclusions. |
 | `--explain` | Use a checked proof to explain Logical English answers in the document's language, trace Logic Script answers to their source statements and premises or show the rules and facts behind Logic Markdown answers, and what fails for its questions without an answer. |
+| `--test-checks` | [Make mistakes](#testing-the-checks) in the rules of Logic Markdown inputs, and list those that no check or expectation notices. |
 | `--review-le` | [Review Logical English rules](#1510-reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
 | `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call's answers. |
 
@@ -3986,6 +4012,30 @@ For a Logic Markdown page, `--why-not` takes a question as the page would write 
 and with the names in square brackets that the page gives an address. The [answer](#72-a-proof-you-can-read) shows at most three matches for each rule
 and about twenty reasons. A rule stops at its first failing condition, so a later condition can fail as well. Conditions about unknown amounts are left
 out of the reasons, but a case shows values for the amounts. A page that signs, presents or checks private facts has no such explanation.
+
+#### Testing the checks
+
+`--test-checks` runs a Logic Markdown page again for each mistake it can make on one line under `## Rules`:
+
+- leave out a condition, or a whole rule;
+- write `<` for `<=` or the other way round, turn a comparison around, or exchange `=` and `!=`, also in a head about unknown amounts;
+- exchange `+` and `-`, `*` and `/`, `floor` and `ceiling`, or `min` and `max`;
+- let the first two variables of a relation change places.
+
+It never saves the changed page. A change that leaves no page eyemind can read, such as a variable without a value, is skipped.
+The report has up to four lists:
+
+| List | The mistake |
+| --- | --- |
+| Not noticed | changes an answer, and no check or expectation objects. The line gives the first answer that is added or lost. |
+| Noticed | makes a check fail, or else an expectation, a contradiction or an error. |
+| No other answer | leaves every answer to the questions the same on these facts. Another fact may show the difference. The case after an answer to `open` is an example, so another case is the same answer. |
+| Not finished | needs over 50 times the work of the page and over 200,000 goals, or exceeds a limit you set. |
+
+The page itself must run without a failed check. RDF inputs and profiles apply as in an ordinary run, but messages
+cannot be streamed. The exit status is 0, also when mistakes go unnoticed. The option tries only these mistakes and does not change
+facts, so a page that notices all of them can still be wrong. Time grows with the number of lines:
+most of our examples take about a second, and one with 14 mistakes about unknown colours takes 40.
 
 #### What must change?
 

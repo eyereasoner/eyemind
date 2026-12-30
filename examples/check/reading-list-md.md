@@ -16,6 +16,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 ## Check results
 
 - [x] onList(?title): holds for 2 answers, shares the rules of suitable
+- [x] report(?problem, ?book): holds for 1 answer, shares only report
 
 ## What was checked
 

@@ -58,6 +58,8 @@ Questions and explanations
       --unused            List clauses that do not affect the conclusions
       --explain           Explain answers from .le, .md or .jsonld inputs
                           using the checked proof
+      --test-checks       Make mistakes in the rules of .md inputs and
+                          list those that no check or expectation notices
       --review-le         Flag ambiguous English wording without reasoning
       --tabling           Table recursive backward calls in Logical English
 
@@ -144,6 +146,7 @@ function parseArguments(argv) {
   const edits = [];
   let unused = false;
   let explain = false;
+  let testChecks = false;
   let reviewLe = false;
   let proveAndCheck = false;
   let format = null;
@@ -174,6 +177,8 @@ function parseArguments(argv) {
       unused = true;
     } else if (arg === '--explain') {
       explain = true;
+    } else if (arg === '--test-checks') {
+      testChecks = true;
     } else if (arg === '--review-le') {
       reviewLe = true;
     } else if (arg === '--all') {
@@ -235,7 +240,7 @@ function parseArguments(argv) {
     }
   }
   return {
-    files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, reviewLe, proveAndCheck, format, all,
+    files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, testChecks, reviewLe, proveAndCheck, format, all,
     printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions, basicTransform,
   };
 }
@@ -350,7 +355,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     const {
-      files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, reviewLe, proveAndCheck, format, all,
+      files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, testChecks, reviewLe, proveAndCheck, format, all,
       printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, basicTransform,
     } = parsed;
     if (edits.length && diagnose !== '--what-must-change') {
@@ -395,6 +400,9 @@ export function main(argv, io, { load = loadInputs } = {}) {
     }
     if (explain && (proofFile !== null || options.proof || proveAndCheck || unused || goals.length || format !== null || streamMessages)) {
       throw new UsageError('--explain cannot be combined with --proof, --check-proof, --prove-and-check, --unused, --goal, --to or --stream-messages');
+    }
+    if (testChecks && (proofFile !== null || options.proof || proveAndCheck || unused || explain || reviewLe || diagnose || printProgram || goals.length || format !== null || all || streamMessages)) {
+      throw new UsageError('--test-checks runs a Logic Markdown page with mistakes in its rules and cannot be combined with another output mode or --stream-messages');
     }
     if (proofFile === '-' && (!files.length || files.includes('-'))) {
       throw new UsageError('stdin holds the proof; name the program as files');
@@ -454,9 +462,10 @@ export function main(argv, io, { load = loadInputs } = {}) {
       if (!file) throw new EyemindError(`supply <${iri}> with --load-document`);
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
-    const loaded = load(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
-      { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals, whyNot: diagnose === '--why-not' ? goals[0] : null,
-        srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? optional.srl.srlContextFromProof(document) : null });
+    const inputs = files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]);
+    const loading = { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals, whyNot: diagnose === '--why-not' ? goals[0] : null,
+        srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? optional.srl.srlContextFromProof(document) : null };
+    const loaded = load(inputs, updateIO, loading);
     if (reviewLe) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
       return 0;
@@ -473,6 +482,9 @@ export function main(argv, io, { load = loadInputs } = {}) {
         if (!(error instanceof EyemindError)) throw error;
         [document, unreadable] = ['', error.message];
       }
+    }
+    if (testChecks && (loaded.kind !== 'md' || loaded.request)) {
+      throw new UsageError('--test-checks tests the checks of Logic Markdown (.md) inputs with questions');
     }
     // An LS credential request writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
@@ -522,6 +534,13 @@ export function main(argv, io, { load = loadInputs } = {}) {
       stdout(result.stdout);
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
+    }
+    if (testChecks) {
+      const pages = [...inputs.keys()].filter((i) => inputKind(inputs[i][1]) === 'md');
+      const result = optional.mdTestChecks.testChecks(loaded, inputs, pages, (texts) => load(texts.map((text, i) => [text, inputs[i][1]]), updateIO, loading), options);
+      stdout(result.stdout);
+      if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
+      return 0;
     }
     if (unused) {
       stdout(unusedClauses(program, { goals, ...options }));

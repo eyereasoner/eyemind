@@ -64,6 +64,14 @@ A member who takes all the tools still allowed ends exactly at the limit.
 
 - limit(?limit)
 - ?more + count(loan(?member, ?tool)) = ?limit
+- ?more >= 1
+
+A member at the limit has that many tools at home.
+
+### atLimit(?member)
+
+- limit(?limit)
+- count(loan(?member, ?tool)) = ?limit
 
 The members together have all the tools that are out. A loan to somebody who is
 no member would fail here.

@@ -102,15 +102,22 @@ An unnamed thing can take part in further rules like any other.
 
 ## Checks
 
-Two people are siblings of each other. A customer has one invoice, and two
+Two people are siblings of each other, and nobody is their own sibling. Every
+person has a parent. A customer who ordered something has one invoice, and two
 people attend a meeting.
 
 ### sibling(?one, ?other)
 
 - sibling(?other, ?one)
+- 0 = count(sibling(?one, ?one))
+
+### person(?person)
+
+- hasParent(?person, ?parent)
 
 ### invoice(?customer, ?invoice)
 
+- ordered(?customer, ?product)
 - 1 = count(invoice(?customer, ?any))
 
 ### attends(?person, ?meeting)
@@ -154,6 +161,7 @@ The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] sibling(?one, ?other): holds for 2 answers, shares the rules of sibling and hasParent
+- [x] person(?person): holds for 2 answers, shares only person
 - [x] invoice(?customer, ?invoice): holds for 2 answers, shares the rules of invoice
 - [x] attends(?person, ?meeting): holds for 2 answers, shares the rules of attends and meeting
 ```

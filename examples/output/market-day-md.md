@@ -16,3 +16,4 @@
 ## Check results
 
 - [x] average(?amount): holds for 1 answer, shares only sale and price
+- [x] difference(?day, ?missing): holds for 1 answer, shares the rules of takings

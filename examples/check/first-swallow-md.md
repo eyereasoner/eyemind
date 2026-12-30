@@ -23,6 +23,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - [x] seen(?observer, ?year, ?day): holds for 6 answers, shares only seen
 - [x] stay(?year, ?days): holds for 2 answers, shares the rules of arrival
+- [x] firstSeenBy(?year, ?observer): holds for 2 answers, shares only seen
 
 ## What was checked
 

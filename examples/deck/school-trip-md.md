@@ -79,6 +79,7 @@ The coach is one price for everybody. Each child needs a ticket.
 
 Spend the money again. The coach, the tickets and what is left make up the
 budget, and a trip that is too expensive costs the budget and what is missing.
+No trip is in both lists.
 
 ### affordable(?outing, ?total, ?left)
 
@@ -91,6 +92,7 @@ budget, and a trip that is too expensive costs the budget and what is missing.
 - outing(?outing, ?coach, ?ticket)
 - group(?children, ?budget)
 - ?coach + ?ticket * ?children = ?budget + ?missing
+- 0 = count(affordable(?outing, ?total, ?left))
 
 ## Expectations
 
@@ -116,7 +118,7 @@ The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] affordable(?outing, ?total, ?left): holds for 2 answers, shares only outing and group
-- [x] tooExpensive(?outing, ?missing): holds for 1 answer, shares only outing and group
+- [x] tooExpensive(?outing, ?missing): holds for 1 answer, shares the rules of cost
 ```
 
 ## What the proof establishes

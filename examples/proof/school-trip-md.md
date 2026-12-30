@@ -128,7 +128,7 @@ Clause 7, line 39:
 
 ### check 1 holds(Science museum, 492, 8)
 
-Clause 12, line 56:
+Clause 12, line 57:
 
 ?outing = Science museum, ?total = 492, ?left = 8, ?coach = 240, ?ticket = 9, ?children = 28, ?budget = 500
 
@@ -144,7 +144,7 @@ Clause 12, line 56:
 
 ### check 1 holds(City farm, 422, 78)
 
-Clause 12, line 56:
+Clause 12, line 57:
 
 ?outing = City farm, ?total = 422, ?left = 78, ?coach = 310, ?ticket = 4, ?children = 28, ?budget = 500
 
@@ -160,9 +160,9 @@ Clause 12, line 56:
 
 ### check 2 holds(Planetarium, 72)
 
-Clause 16, line 62:
+Clause 16, line 63:
 
-?outing = Planetarium, ?missing = 72, ?coach = 180, ?ticket = 14, ?children = 28, ?budget = 500
+?outing = Planetarium, ?missing = 72, ?coach = 180, ?ticket = 14, ?children = 28, ?budget = 500, ?total = ?A, ?left = ?B, `List0` = "\[\]", `Total0` = 0
 
 - tooExpensive(Planetarium, 72)
 - outing(Planetarium, 180, 14)
@@ -173,47 +173,50 @@ Clause 16, line 62:
 - ?budget must be a number
 - ?missing must be a number
 - 180 + 14 \* 28 = 500 + 72
+- every \[?A, ?B\] for affordable(Planetarium, ?A, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
 
 ## Derived facts
 
-### question 1(?A, ?B, ?C)
+### question 1(?C, ?D, ?E)
 
 - question 1(Science museum, 492, 8)
 - question 1(City farm, 422, 78)
 
-### affordable(?A, ?B, ?C)
+### affordable(?C, ?D, ?E)
 
 - affordable(Science museum, 492, 8)
 - affordable(City farm, 422, 78)
 
-### cost(?A, ?B)
+### cost(?C, ?D)
 
 - cost(Science museum, 492)
 - cost(City farm, 422)
 - cost(Planetarium, 572)
 
-### question 2(?A, ?B)
+### question 2(?C, ?D)
 
 - question 2(Planetarium, 72)
 
-### tooExpensive(?A, ?B)
+### tooExpensive(?C, ?D)
 
 - tooExpensive(Planetarium, 72)
 
-### check 1 holds(?A, ?B, ?C)
+### check 1 holds(?C, ?D, ?E)
 
 - check 1 holds(Science museum, 492, 8)
 - check 1 holds(City farm, 422, 78)
 
-### check 1 fails(?A, ?B, ?C)
+### check 1 fails(?C, ?D, ?E)
 
 No answers.
 
-### check 2 holds(?A, ?B)
+### check 2 holds(?C, ?D)
 
 - check 2 holds(Planetarium, 72)
 
-### check 2 fails(?A, ?B)
+### check 2 fails(?C, ?D)
 
 No answers.
 
@@ -264,7 +267,15 @@ Yes.
 
 - check 2 holds(Planetarium, 72)
 
-### check 2 fails(?U, ?V)
+### affordable(Planetarium, ?U, ?V)
+
+No answers.
+
+### md:count("\[\]", ?W)
+
+- md:count("\[\]", 0)
+
+### check 2 fails(?X, ?Y)
 
 No answers.
 

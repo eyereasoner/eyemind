@@ -18,6 +18,12 @@
 
 - [x] take(1712, Express, 1734, 1735, 1750)
 
+### train(?train, ?arrived, ?atStop)
+
+- [x] train(1705, 1720, 1726)
+- [x] train(1712, 1728, 1734)
+- [x] train(1720, 1730, 1736)
+
 ## Steps
 
 ### question 1(1712, Express, 1734, 1735, 1750)
@@ -232,39 +238,84 @@ Clause 17, line 84:
 
 ### 1712 = max(\[1705, 1705, 1712\])
 
-Clause 206:
+Clause 211:
 
 `A` = 1705, `As` = \[1705, 1712\], `V` = 1712
 
 - md:furthest(max, \[1705, 1712\], 1705, 1712)
 
+### check 2 holds(1705, 1720, 1726)
+
+Clause 21, line 95:
+
+?train = 1705, ?arrived = 1720, ?atStop = 1726, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = \[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\], `Total1` = 2, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 1
+
+- train(1705, 1720, 1726)
+- every \[?F, ?G, ?H\] for bus(?F, ?G, ?H): \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\]
+- 3 = count(\[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\])
+- every \[?I, ?J, ?K, ?L\] for inTime(1705, ?I, ?J, ?K, ?L): \[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\]
+- 2 = count(\[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\])
+- every \[?M, ?N, ?O, ?P\] for whyNot(1705, ?M, ?N, ?O, ?P): \[\[Riverside, I reach school after it closes, 1803, 1800\]\]
+- 1 = count(\[\[Riverside, I reach school after it closes, 1803, 1800\]\])
+- 3 = 2 + 1
+
+### check 2 holds(1712, 1728, 1734)
+
+Clause 21, line 95:
+
+?train = 1712, ?arrived = 1728, ?atStop = 1734, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = \[\[Express, 1734, 1735, 1750\]\], `Total1` = 1, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 2
+
+- train(1712, 1728, 1734)
+- every \[?F, ?G, ?H\] for bus(?F, ?G, ?H): \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\]
+- 3 = count(\[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\])
+- every \[?I, ?J, ?K, ?L\] for inTime(1712, ?I, ?J, ?K, ?L): \[\[Express, 1734, 1735, 1750\]\]
+- 1 = count(\[\[Express, 1734, 1735, 1750\]\])
+- every \[?M, ?N, ?O, ?P\] for whyNot(1712, ?M, ?N, ?O, ?P): \[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\]
+- 2 = count(\[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\])
+- 3 = 1 + 2
+
+### check 2 holds(1720, 1730, 1736)
+
+Clause 21, line 95:
+
+?train = 1720, ?arrived = 1730, ?atStop = 1736, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = "\[\]", `Total1` = 0, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 3
+
+- train(1720, 1730, 1736)
+- every \[?F, ?G, ?H\] for bus(?F, ?G, ?H): \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\]
+- 3 = count(\[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\])
+- every \[?I, ?J, ?K, ?L\] for inTime(1720, ?I, ?J, ?K, ?L): \[\]
+- 0 = count(\[\])
+- every \[?M, ?N, ?O, ?P\] for whyNot(1720, ?M, ?N, ?O, ?P): \[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\]
+- 3 = count(\[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\])
+- 3 = 0 + 3
+
 ## Derived facts
 
-### question 1(?F, ?G, ?H, ?I, ?J)
+### question 1(?Q, ?R, ?S, ?T, ?U)
 
 - question 1(1712, Express, 1734, 1735, 1750)
 
-### take(?F, ?G, ?H, ?I, ?J)
+### take(?Q, ?R, ?S, ?T, ?U)
 
 - take(1712, Express, 1734, 1735, 1750)
 
-### inTime(?F, ?G, ?H, ?I, ?J)
+### inTime(?Q, ?R, ?S, ?T, ?U)
 
 - inTime(1705, Local, 1726, 1728, 1756)
 - inTime(1705, Express, 1726, 1735, 1750)
 - inTime(1712, Express, 1734, 1735, 1750)
 
-### canLeaveLater(?F)
+### canLeaveLater(?Q)
 
 - canLeaveLater(1705)
 
-### question 2(?F, ?G, ?H, ?I)
+### question 2(?Q, ?R, ?S, ?T)
 
 - question 2(Local, I reach the stop after the bus leaves, 1736, 1728)
 - question 2(Express, I reach the stop after the bus leaves, 1736, 1735)
 - question 2(Riverside, I reach school after it closes, 1803, 1800)
 
-### whyNot(?F, ?G, ?H, ?I, ?J)
+### whyNot(?Q, ?R, ?S, ?T, ?U)
 
 - whyNot(1712, Local, I reach the stop after the bus leaves, 1734, 1728)
 - whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
@@ -273,11 +324,21 @@ Clause 206:
 - whyNot(1712, Riverside, I reach school after it closes, 1803, 1800)
 - whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
-### check 1 holds(?F, ?G, ?H, ?I, ?J)
+### check 1 holds(?Q, ?R, ?S, ?T, ?U)
 
 - check 1 holds(1712, Express, 1734, 1735, 1750)
 
-### check 1 fails(?F, ?G, ?H, ?I, ?J)
+### check 1 fails(?Q, ?R, ?S, ?T, ?U)
+
+No answers.
+
+### check 2 holds(?Q, ?R, ?S)
+
+- check 2 holds(1705, 1720, 1726)
+- check 2 holds(1712, 1728, 1734)
+- check 2 holds(1720, 1730, 1736)
+
+### check 2 fails(?Q, ?R, ?S)
 
 No answers.
 
@@ -738,6 +799,118 @@ No answers.
 No answers.
 
 ### check 1 holds(1712, Express, 1734, 1735, 1750)
+
+Yes.
+
+### check 2 holds(?F3, ?G3, ?H3)
+
+- check 2 holds(1705, 1720, 1726)
+- check 2 holds(1712, 1728, 1734)
+- check 2 holds(1720, 1730, 1736)
+
+### md:count(\[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], ?I3)
+
+- md:count(\[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], 3)
+
+### inTime(1705, ?J3, ?K3, ?L3, ?M3)
+
+- inTime(1705, Local, 1726, 1728, 1756)
+- inTime(1705, Express, 1726, 1735, 1750)
+
+### md:count(\[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\], ?N3)
+
+- md:count(\[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\], 2)
+
+### whyNot(1705, ?O3, ?P3, ?Q3, ?R3)
+
+- whyNot(1705, Riverside, I reach school after it closes, 1803, 1800)
+
+### md:count(\[\[Riverside, I reach school after it closes, 1803, 1800\]\], ?S3)
+
+- md:count(\[\[Riverside, I reach school after it closes, 1803, 1800\]\], 1)
+
+### md:is(3, md:native(`add(2, 1)`, \[2, 1\]))
+
+Yes.
+
+### md:eval(md:native(`add(2, 1)`, \[2, 1\]), 3)
+
+Yes.
+
+### md:all\_native(\[2, 1\])
+
+Yes.
+
+### md:all\_native("\[\]")
+
+Yes.
+
+### inTime(1712, ?J3, ?K3, ?L3, ?M3)
+
+- inTime(1712, Express, 1734, 1735, 1750)
+
+### md:count(\[\[Express, 1734, 1735, 1750\]\], ?N3)
+
+- md:count(\[\[Express, 1734, 1735, 1750\]\], 1)
+
+### whyNot(1712, ?O3, ?P3, ?Q3, ?R3)
+
+- whyNot(1712, Local, I reach the stop after the bus leaves, 1734, 1728)
+- whyNot(1712, Riverside, I reach school after it closes, 1803, 1800)
+
+### md:count(\[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], ?S3)
+
+- md:count(\[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], 2)
+
+### md:is(3, md:native(`add(1, 2)`, \[1, 2\]))
+
+Yes.
+
+### md:eval(md:native(`add(1, 2)`, \[1, 2\]), 3)
+
+Yes.
+
+### md:all\_native(\[1, 2\])
+
+Yes.
+
+### inTime(1720, ?J3, ?K3, ?L3, ?M3)
+
+No answers.
+
+### md:count("\[\]", ?N3)
+
+- md:count("\[\]", 0)
+
+### md:count(\[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], ?S3)
+
+- md:count(\[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], 3)
+
+### md:is(3, md:native(`add(0, 3)`, \[0, 3\]))
+
+Yes.
+
+### md:eval(md:native(`add(0, 3)`, \[0, 3\]), 3)
+
+Yes.
+
+### md:all\_native(\[0, 3\])
+
+Yes.
+
+### check 2 fails(?T3, ?U3, ?V3)
+
+No answers.
+
+### check 2 holds(1705, 1720, 1726)
+
+Yes.
+
+### check 2 holds(1712, 1728, 1734)
+
+Yes.
+
+### check 2 holds(1720, 1730, 1736)
 
 Yes.
 

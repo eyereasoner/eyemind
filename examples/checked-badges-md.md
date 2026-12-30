@@ -181,6 +181,27 @@ No message counts when it was changed after somebody signed it.
 
 - 0 = count(broken(?message, ?key))
 
+Whoever is refused asked for something, and does not get in elsewhere.
+
+### refused(?person)
+
+- requester(?request, ?person, ?message)
+- 0 = count(granted(?person))
+
+A message about a clearance is accepted for doors, or there is one reason why not.
+
+### clearance(?person, ?level, ?message)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- count(accepted(?message, [clearance])) * count(purpose(?it, [access control], ?message)) + count(unused(?number, ?reason)) = 1
+
+### unused(?number, ?reason)
+
+- number(?envelope, ?number)
+- payload(?envelope, ?message)
+- clearance(?person, ?level, ?message)
+
 ## Expectations
 
 - [x] granted([Alice])

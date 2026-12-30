@@ -94,6 +94,13 @@ everything sold, added up without looking at the days.
 
 - ?amount * count(sale(?receipt, ?day, ?product, ?pieces)) = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
 
+A difference means that the takings are not what the till says.
+
+### difference(?day, ?missing)
+
+- till(?day, ?counted)
+- 0 = count(takings(?day, ?counted))
+
 ## Expectations
 
 - [x] takings(Saturday, 19.55)
@@ -119,10 +126,11 @@ everything sold, added up without looking at the days.
 - average(9.41)
 ```
 
-The page also has a check, which looks at the result in a second way:
+The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] average(?amount): holds for 1 answer, shares only sale and price
+- [x] difference(?day, ?missing): holds for 1 answer, shares the rules of takings
 ```
 
 ## What the proof establishes

@@ -19,6 +19,14 @@
 - from(?it, ?document, "default graph", ?report)
 - on(?it, ?date, "default graph", ?report)
 
+## Checks
+
+Every message here that a report is about has an origin.
+
+### about(?it, ?digest, "default graph", ?report)
+
+- count(digest(?message, ?digest)) = count(digest(?message, ?digest), retrieved(?message, ?document, ?date))
+
 [digest]: https://eyereasoner.github.io/eyemind/vocab/message#digest
 [retrieved from]: http://purl.org/pav/retrievedFrom
 [retrieved on]: http://purl.org/pav/retrievedOn

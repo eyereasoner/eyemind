@@ -25,6 +25,9 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - [x] mayUse(?person, ?machine): holds for 2 answers, shares the rules of accepted, meantFor, signer and about
 - [x] accepted(?message, ?statement): holds for 5 answers, shares nothing
+- [x] mayNotUse(?person, ?machine): holds for 3 answers, shares the rules of mayUse, accepted, meantFor, signer and about
+- [x] trainedOn(?person, ?machine, ?message): holds for 5 answers, shares only trainedOn
+- [x] unused(?number, ?reason): holds for 3 answers, shares only number, payload and trainedOn
 
 ## What was checked
 

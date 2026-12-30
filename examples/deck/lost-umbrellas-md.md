@@ -97,6 +97,12 @@ keep it.
 
 - 0 = count(candidate(?item, ?anybody))
 
+Everything that came in is handed back, disputed or kept, and never two of these.
+
+### found(?item, ?kind, ?colour, ?place)
+
+- 1 = count(handBack(?item, ?person)) + count(disputed(?item)) + count(keep(?item))
+
 ## Expectations
 
 A name on this page is the same thing under any label.
@@ -133,6 +139,7 @@ The page also has checks, which look at the results in a second way:
 ```text
 - [x] handBack(?item, ?person): holds for 1 answer, shares the rules of candidate
 - [x] keep(?item): holds for 1 answer, shares the rules of candidate
+- [x] found(?item, ?kind, ?colour, ?place): holds for 3 answers, shares only found
 ```
 
 ## What the proof establishes

@@ -33,7 +33,7 @@ Clause 26, line 148:
 
 ### certain inspect(beetle)
 
-Clause 107:
+Clause 108:
 
 `A` = inspect(beetle), `Cs` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\]
 
@@ -43,7 +43,7 @@ Clause 107:
 
 ### cases:possible(inspect(beetle))
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = beetle
 
@@ -51,7 +51,7 @@ Clause 49, line 92:
 
 ### cases:possible(paint\_test(beetle))
 
-Clause 41, line 40:
+Clause 42, line 40:
 
 ?vehicle = beetle
 
@@ -78,7 +78,7 @@ Clause 6, line 30:
 
 ### cases:relevant(inspect(beetle), \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 91:
+Clause 92:
 
 `L` = inspect(beetle), `Cs` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `M` = never inspect(beetle), `_#0` = ?A
 
@@ -87,7 +87,7 @@ Clause 91:
 
 ### cases:gather(\[inspect(beetle)\], \[never inspect(beetle)\], \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[inspect(beetle)\], `Seen` = \[never inspect(beetle)\], `Cs` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `All` = `all(struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')))`, `C` = ?B, `_#0` = ?C, `Arity90` = ?D, `I` = ?E, `L` = ?F, `D` = ?G, `_#1` = ?H, `Arity91` = ?I, `J` = ?J, `K` = ?K, `_#2` = ?L, `Arity92` = ?M, `H` = ?N, `S` = ?O, `Cs0` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `All93` = `all([struct('$md:inspect', 'beetle'), never(struct('$md:coating_test', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `Item96` = ?P, `_#3` = ?Q, `Arity98` = ?R, `I94` = ?S, `H95` = ?T, `Before97` = ?U, `New` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:coating_test', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `_#4` = ?V, `Arity99` = ?W, `_#5` = ?X, `Arity100` = ?Y, `Next` = \[never inspect(beetle), inspect(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `M` = ?Z, `_#6` = ?A1, `Arity101` = ?B1, `_#7` = ?C1, `Arity102` = ?D1, `_#8` = ?E1, `_#9` = ?F1, `Arity104` = ?G1, `I103` = ?H1, `Item103` = ?I1, `Ms0` = \[coating\_test(beetle), paint\_test(beetle)\], `All105` = `all(struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'))`, `Item108` = ?J1, `_#10` = ?K1, `Arity110` = ?L1, `I106` = ?M1, `H107` = ?N1, `Before109` = ?O1, `Ms` = \[coating\_test(beetle), paint\_test(beetle)\]
 
@@ -106,7 +106,7 @@ Clause 92:
 
 ### cases:further(\[coating\_test(beetle), paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = coating\_test(beetle), `Ls` = \[paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `New` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `Cs` = \[\[inspect(beetle), never coating\_test(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Rest` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:coating_test', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `More` = `more([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))], [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `C` = ?P1, `_#0` = ?Q1, `Arity111` = ?R1, `I` = ?S1, `_#1` = ?T1, `Arity112` = ?U1
 
@@ -117,7 +117,7 @@ Clause 94:
 
 ### cases:gather(\[coating\_test(beetle), paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[coating\_test(beetle), paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `All` = `all(struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `C` = ?V1, `_#0` = ?W1, `Arity90` = ?X1, `I` = ?Y1, `L` = ?Z1, `D` = ?A2, `_#1` = ?B2, `Arity91` = ?C2, `J` = ?D2, `K` = ?E2, `_#2` = ?F2, `Arity92` = ?G2, `H` = ?H2, `S` = ?I2, `Cs0` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All93` = `all([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `Item96` = ?J2, `_#3` = ?K2, `Arity98` = ?L2, `I94` = ?M2, `H95` = ?N2, `Before97` = ?O2, `New` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `_#4` = ?P2, `Arity99` = ?Q2, `_#5` = ?R2, `Arity100` = ?S2, `Next` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'))`, `M` = ?T2, `_#6` = ?U2, `Arity101` = ?V2, `_#7` = ?W2, `Arity102` = ?X2, `_#8` = ?Y2, `_#9` = ?Z2, `Arity104` = ?A3, `I103` = ?B3, `Item103` = ?C3, `Ms0` = \[blue(beetle), blue(beetle), glossy(beetle), green(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never coating\_test(beetle), never paint\_test(beetle), never paint\_test(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:coating_test', 'beetle')), never(struct('$md:paint_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Item108` = ?D3, `_#10` = ?E3, `Arity110` = ?F3, `I106` = ?G3, `H107` = ?H3, `Before109` = ?I3, `Ms` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\]
 
@@ -136,7 +136,7 @@ Clause 92:
 
 ### cases:further(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle)\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = blue(beetle), `Ls` = \[glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle)\], `New` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Set` = `set([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `C` = ?J3, `_#0` = ?K3, `Arity111` = ?L3, `I` = ?M3, `_#1` = ?N3, `Arity112` = ?O3
 
@@ -147,7 +147,7 @@ Clause 94:
 
 ### cases:gather(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `All` = `all(struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'))`, `C` = ?P3, `_#0` = ?Q3, `Arity90` = ?R3, `I` = ?S3, `L` = ?T3, `D` = ?U3, `_#1` = ?V3, `Arity91` = ?W3, `J` = ?X3, `K` = ?Y3, `_#2` = ?Z3, `Arity92` = ?A4, `H` = ?B4, `S` = ?C4, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `Item96` = ?D4, `_#3` = ?E4, `Arity98` = ?F4, `I94` = ?G4, `H95` = ?H4, `Before97` = ?I4, `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `_#4` = ?J4, `Arity99` = ?K4, `_#5` = ?L4, `Arity100` = ?M4, `Next` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `M` = ?N4, `_#6` = ?O4, `Arity101` = ?P4, `_#7` = ?Q4, `Arity102` = ?R4, `_#8` = ?S4, `_#9` = ?T4, `Arity104` = ?U4, `I103` = ?V4, `Item103` = ?W4, `Ms0` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `Item108` = ?X4, `_#10` = ?Y4, `Arity110` = ?Z4, `I106` = ?A5, `H107` = ?B5, `Before109` = ?C5, `Ms` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\]
 
@@ -166,7 +166,7 @@ Clause 92:
 
 ### cases:further(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never blue(beetle), `Ls` = \[never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `More` = more, `C` = ?D5, `_#0` = ?E5, `Arity111` = ?F5, `I` = ?G5, `_#1` = ?H5, `Arity112` = ?I5
 
@@ -177,7 +177,7 @@ Clause 94:
 
 ### cases:gather(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], "\[\]")
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `C` = ?J5, `_#0` = ?K5, `Arity90` = ?L5, `I` = ?M5, `L` = ?N5, `D` = ?O5, `_#1` = ?P5, `Arity91` = ?Q5, `J` = ?R5, `K` = ?S5, `_#2` = ?T5, `Arity92` = ?U5, `H` = ?V5, `S` = ?W5, `Cs0` = "\[\]", `All93` = all, `Item96` = ?X5, `_#3` = ?Y5, `Arity98` = ?Z5, `I94` = ?A6, `H95` = ?B6, `Before97` = ?C6, `New` = "\[\]", `Set` = set, `_#4` = ?D6, `Arity99` = ?E6, `_#5` = ?F6, `Arity100` = ?G6, `Next` = \[never inspect(beetle), inspect(beetle), coating\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), metallic(beetle), pearl(beetle), never coating\_test(beetle), never paint\_test(beetle), never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never metallic(beetle), never pearl(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:coating_test', 'beetle'), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:paint_test', 'beetle')), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `M` = ?H6, `_#6` = ?I6, `Arity101` = ?J6, `_#7` = ?K6, `Arity102` = ?L6, `_#8` = ?M6, `_#9` = ?N6, `Arity104` = ?O6, `I103` = ?P6, `Item103` = ?Q6, `Ms0` = "\[\]", `All105` = all, `Item108` = ?R6, `_#10` = ?S6, `Arity110` = ?T6, `I106` = ?U6, `H107` = ?V6, `Before109` = ?W6, `Ms` = "\[\]"
 
@@ -204,7 +204,7 @@ Clause 26, line 148:
 
 ### certain inspect(van)
 
-Clause 107:
+Clause 108:
 
 `A` = inspect(van), `Cs` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\]
 
@@ -214,7 +214,7 @@ Clause 107:
 
 ### cases:possible(inspect(van))
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = van
 
@@ -222,7 +222,7 @@ Clause 49, line 92:
 
 ### cases:possible(paint\_test(van))
 
-Clause 45, line 66:
+Clause 46, line 66:
 
 ?vehicle = van
 
@@ -248,7 +248,7 @@ Clause 5, line 24:
 
 ### cases:relevant(inspect(van), \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 91:
+Clause 92:
 
 `L` = inspect(van), `Cs` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `M` = never inspect(van), `_#0` = ?X6
 
@@ -257,7 +257,7 @@ Clause 91:
 
 ### cases:gather(\[inspect(van)\], \[never inspect(van)\], \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[inspect(van)\], `Seen` = \[never inspect(van)\], `Cs` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `All` = `all(struct('$md:inspect', 'van'))`, `Old` = `old(never(struct('$md:inspect', 'van')))`, `C` = ?Y6, `_#0` = ?Z6, `Arity90` = ?A7, `I` = ?B7, `L` = ?C7, `D` = ?D7, `_#1` = ?E7, `Arity91` = ?F7, `J` = ?G7, `K` = ?H7, `_#2` = ?I7, `Arity92` = ?J7, `H` = ?K7, `S` = ?L7, `Cs0` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\]\], `All93` = `all([struct('$md:inspect', 'van'), never(struct('$md:coating_test', 'van'))], [struct('$md:inspect', 'van'), never(struct('$md:paint_test', 'van'))])`, `Item96` = ?M7, `_#3` = ?N7, `Arity98` = ?O7, `I94` = ?P7, `H95` = ?Q7, `Before97` = ?R7, `New` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\]\], `Set` = `set([struct('$md:inspect', 'van'), never(struct('$md:coating_test', 'van'))], [struct('$md:inspect', 'van'), never(struct('$md:paint_test', 'van'))])`, `_#4` = ?S7, `Arity99` = ?T7, `_#5` = ?U7, `Arity100` = ?V7, `Next` = \[never inspect(van), inspect(van)\], `Met` = `met(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'))`, `M` = ?W7, `_#6` = ?X7, `Arity101` = ?Y7, `_#7` = ?Z7, `Arity102` = ?A8, `_#8` = ?B8, `_#9` = ?C8, `Arity104` = ?D8, `I103` = ?E8, `Item103` = ?F8, `Ms0` = \[coating\_test(van), paint\_test(van)\], `All105` = `all(struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'))`, `Item108` = ?G8, `_#10` = ?H8, `Arity110` = ?I8, `I106` = ?J8, `H107` = ?K8, `Before109` = ?L8, `Ms` = \[coating\_test(van), paint\_test(van)\]
 
@@ -276,7 +276,7 @@ Clause 92:
 
 ### cases:further(\[coating\_test(van), paint\_test(van)\], \[never inspect(van), inspect(van)\], \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\]\], \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = coating\_test(van), `Ls` = \[paint\_test(van)\], `Seen` = \[never inspect(van), inspect(van)\], `New` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\]\], `Cs` = \[\[inspect(van), never coating\_test(van)\], \[inspect(van), never paint\_test(van)\], \[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Rest` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Set` = `set([struct('$md:inspect', 'van'), never(struct('$md:coating_test', 'van'))], [struct('$md:inspect', 'van'), never(struct('$md:paint_test', 'van'))])`, `More` = `more([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `C` = ?M8, `_#0` = ?N8, `Arity111` = ?O8, `I` = ?P8, `_#1` = ?Q8, `Arity112` = ?R8
 
@@ -287,7 +287,7 @@ Clause 94:
 
 ### cases:gather(\[coating\_test(van), paint\_test(van)\], \[never inspect(van), inspect(van)\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[coating\_test(van), paint\_test(van)\], `Seen` = \[never inspect(van), inspect(van)\], `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `All` = `all(struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'))`, `Old` = `old(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'))`, `C` = ?S8, `_#0` = ?T8, `Arity90` = ?U8, `I` = ?V8, `L` = ?W8, `D` = ?X8, `_#1` = ?Y8, `Arity91` = ?Z8, `J` = ?A9, `K` = ?B9, `_#2` = ?C9, `Arity92` = ?D9, `H` = ?E9, `S` = ?F9, `Cs0` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `All93` = `all([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `Item96` = ?G9, `_#3` = ?H9, `Arity98` = ?I9, `I94` = ?J9, `H95` = ?K9, `Before97` = ?L9, `New` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Set` = `set([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `_#4` = ?M9, `Arity99` = ?N9, `_#5` = ?O9, `Arity100` = ?P9, `Next` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van)\], `Met` = `met(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'), struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'))`, `M` = ?Q9, `_#6` = ?R9, `Arity101` = ?S9, `_#7` = ?T9, `Arity102` = ?U9, `_#8` = ?V9, `_#9` = ?W9, `Arity104` = ?X9, `I103` = ?Y9, `Item103` = ?Z9, `Ms0` = \[blue(van), blue(van), glossy(van), glossy(van), green(van), green(van), matte(van), matte(van), never coating\_test(van), never coating\_test(van), never paint\_test(van), never paint\_test(van)\], `All105` = `all(struct('$md:blue', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), struct('$md:matte', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:coating_test', 'van')), never(struct('$md:paint_test', 'van')), never(struct('$md:paint_test', 'van')))`, `Item108` = ?A10, `_#10` = ?B10, `Arity110` = ?C10, `I106` = ?D10, `H107` = ?E10, `Before109` = ?F10, `Ms` = \[blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\]
 
@@ -306,7 +306,7 @@ Clause 92:
 
 ### cases:further(\[blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van)\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = blue(van), `Ls` = \[glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], `Seen` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van)\], `New` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Rest` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Set` = `set([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `More` = `more([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `C` = ?G10, `_#0` = ?H10, `Arity111` = ?I10, `I` = ?J10, `_#1` = ?K10, `Arity112` = ?L10
 
@@ -317,7 +317,7 @@ Clause 94:
 
 ### cases:gather(\[blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van)\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], `Seen` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van)\], `Cs` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `All` = `all(struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:paint_test', 'van')))`, `Old` = `old(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'), struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'))`, `C` = ?M10, `_#0` = ?N10, `Arity90` = ?O10, `I` = ?P10, `L` = ?Q10, `D` = ?R10, `_#1` = ?S10, `Arity91` = ?T10, `J` = ?U10, `K` = ?V10, `_#2` = ?W10, `Arity92` = ?X10, `H` = ?Y10, `S` = ?Z10, `Cs0` = \[\[green(van), blue(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[matte(van), glossy(van)\]\], `All93` = `all([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `Item96` = ?A11, `_#3` = ?B11, `Arity98` = ?C11, `I94` = ?D11, `H95` = ?E11, `Before97` = ?F11, `New` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Set` = `set([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `_#4` = ?G11, `Arity99` = ?H11, `_#5` = ?I11, `Arity100` = ?J11, `Next` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], `Met` = `met(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'), struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:paint_test', 'van')))`, `M` = ?K11, `_#6` = ?L11, `Arity101` = ?M11, `_#7` = ?N11, `Arity102` = ?O11, `_#8` = ?P11, `_#9` = ?Q11, `Arity104` = ?R11, `I103` = ?S11, `Item103` = ?T11, `Ms0` = \[never blue(van), never glossy(van), never green(van), never matte(van)\], `All105` = `all(never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `Item108` = ?U11, `_#10` = ?V11, `Arity110` = ?W11, `I106` = ?X11, `H107` = ?Y11, `Before109` = ?Z11, `Ms` = \[never blue(van), never glossy(van), never green(van), never matte(van)\]
 
@@ -336,7 +336,7 @@ Clause 92:
 
 ### cases:further(\[never blue(van), never glossy(van), never green(van), never matte(van)\], \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never blue(van), `Ls` = \[never glossy(van), never green(van), never matte(van)\], `Seen` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], `New` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Cs` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `More` = more, `C` = ?A12, `_#0` = ?B12, `Arity111` = ?C12, `I` = ?D12, `_#1` = ?E12, `Arity112` = ?F12
 
@@ -347,7 +347,7 @@ Clause 94:
 
 ### cases:gather(\[never blue(van), never glossy(van), never green(van), never matte(van)\], \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], "\[\]")
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never blue(van), never glossy(van), never green(van), never matte(van)\], `Seen` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `Old` = `old(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'), struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:paint_test', 'van')))`, `C` = ?G12, `_#0` = ?H12, `Arity90` = ?I12, `I` = ?J12, `L` = ?K12, `D` = ?L12, `_#1` = ?M12, `Arity91` = ?N12, `J` = ?O12, `K` = ?P12, `_#2` = ?Q12, `Arity92` = ?R12, `H` = ?S12, `S` = ?T12, `Cs0` = "\[\]", `All93` = all, `Item96` = ?U12, `_#3` = ?V12, `Arity98` = ?W12, `I94` = ?X12, `H95` = ?Y12, `Before97` = ?Z12, `New` = "\[\]", `Set` = set, `_#4` = ?A13, `Arity99` = ?B13, `_#5` = ?C13, `Arity100` = ?D13, `Next` = \[never inspect(van), inspect(van), coating\_test(van), paint\_test(van), blue(van), glossy(van), green(van), matte(van), never coating\_test(van), never paint\_test(van), never blue(van), never glossy(van), never green(van), never matte(van)\], `Met` = `met(never(struct('$md:inspect', 'van')), struct('$md:inspect', 'van'), struct('$md:coating_test', 'van'), struct('$md:paint_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:paint_test', 'van')), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `M` = ?E13, `_#6` = ?F13, `Arity101` = ?G13, `_#7` = ?H13, `Arity102` = ?I13, `_#8` = ?J13, `_#9` = ?K13, `Arity104` = ?L13, `I103` = ?M13, `Item103` = ?N13, `Ms0` = "\[\]", `All105` = all, `Item108` = ?O13, `_#10` = ?P13, `Arity110` = ?Q13, `I106` = ?R13, `H107` = ?S13, `Before109` = ?T13, `Ms` = "\[\]"
 
@@ -374,7 +374,7 @@ Clause 26, line 148:
 
 ### certain inspect(truck)
 
-Clause 107:
+Clause 108:
 
 `A` = inspect(truck), `Cs` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\]
 
@@ -384,7 +384,7 @@ Clause 107:
 
 ### cases:possible(inspect(truck))
 
-Clause 51, line 102:
+Clause 52, line 102:
 
 ?vehicle = truck
 
@@ -401,7 +401,7 @@ Clause 4, line 20:
 
 ### cases:relevant(inspect(truck), \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 91:
+Clause 92:
 
 `L` = inspect(truck), `Cs` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `M` = never inspect(truck), `_#0` = ?U13
 
@@ -410,7 +410,7 @@ Clause 91:
 
 ### cases:gather(\[inspect(truck)\], \[never inspect(truck)\], \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[inspect(truck)\], `Seen` = \[never inspect(truck)\], `Cs` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `All` = `all(struct('$md:inspect', 'truck'))`, `Old` = `old(never(struct('$md:inspect', 'truck')))`, `C` = ?V13, `_#0` = ?W13, `Arity90` = ?X13, `I` = ?Y13, `L` = ?Z13, `D` = ?A14, `_#1` = ?B14, `Arity91` = ?C14, `J` = ?D14, `K` = ?E14, `_#2` = ?F14, `Arity92` = ?G14, `H` = ?H14, `S` = ?I14, `Cs0` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\]\], `All93` = `all([struct('$md:inspect', 'truck'), never(struct('$md:blue', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:shine', 'truck')), never(struct('$md:adhesion', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck'))])`, `Item96` = ?J14, `_#3` = ?K14, `Arity98` = ?L14, `I94` = ?M14, `H95` = ?N14, `Before97` = ?O14, `New` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\]\], `Set` = `set([struct('$md:inspect', 'truck'), never(struct('$md:blue', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:shine', 'truck')), never(struct('$md:adhesion', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck'))])`, `_#4` = ?P14, `Arity99` = ?Q14, `_#5` = ?R14, `Arity100` = ?S14, `Next` = \[never inspect(truck), inspect(truck)\], `Met` = `met(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'))`, `M` = ?T14, `_#6` = ?U14, `Arity101` = ?V14, `_#7` = ?W14, `Arity102` = ?X14, `_#8` = ?Y14, `_#9` = ?Z14, `Arity104` = ?A15, `I103` = ?B15, `Item103` = ?C15, `Ms0` = \[adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], `All105` = `all(struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'))`, `Item108` = ?D15, `_#10` = ?E15, `Arity110` = ?F15, `I106` = ?G15, `H107` = ?H15, `Before109` = ?I15, `Ms` = \[adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\]
 
@@ -429,7 +429,7 @@ Clause 92:
 
 ### cases:further(\[adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], \[never inspect(truck), inspect(truck)\], \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\]\], \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = adhesion(truck), `Ls` = \[blue(truck), shine(truck), texture(truck), thickness(truck)\], `Seen` = \[never inspect(truck), inspect(truck)\], `New` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\]\], `Cs` = \[\[inspect(truck), never blue(truck)\], \[inspect(truck), never shine(truck), never adhesion(truck)\], \[inspect(truck), never texture(truck), never thickness(truck)\], \[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `Rest` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `Set` = `set([struct('$md:inspect', 'truck'), never(struct('$md:blue', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:shine', 'truck')), never(struct('$md:adhesion', 'truck'))], [struct('$md:inspect', 'truck'), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck'))])`, `More` = `more([struct('$md:adhesion', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:green', 'truck'), struct('$md:blue', 'truck')], [struct('$md:shine', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:texture', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))], [struct('$md:thickness', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))], [struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))])`, `C` = ?J15, `_#0` = ?K15, `Arity111` = ?L15, `I` = ?M15, `_#1` = ?N15, `Arity112` = ?O15
 
@@ -440,7 +440,7 @@ Clause 94:
 
 ### cases:gather(\[adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], \[never inspect(truck), inspect(truck)\], \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], `Seen` = \[never inspect(truck), inspect(truck)\], `Cs` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `All` = `all(struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'))`, `Old` = `old(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'))`, `C` = ?P15, `_#0` = ?Q15, `Arity90` = ?R15, `I` = ?S15, `L` = ?T15, `D` = ?U15, `_#1` = ?V15, `Arity91` = ?W15, `J` = ?X15, `K` = ?Y15, `_#2` = ?Z15, `Arity92` = ?A16, `H` = ?B16, `S` = ?C16, `Cs0` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\]\], `All93` = `all([struct('$md:adhesion', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:green', 'truck'), struct('$md:blue', 'truck')], [struct('$md:shine', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:texture', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))], [struct('$md:thickness', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))])`, `Item96` = ?D16, `_#3` = ?E16, `Arity98` = ?F16, `I94` = ?G16, `H95` = ?H16, `Before97` = ?I16, `New` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\]\], `Set` = `set([struct('$md:adhesion', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:green', 'truck'), struct('$md:blue', 'truck')], [struct('$md:shine', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:texture', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))], [struct('$md:thickness', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))])`, `_#4` = ?J16, `Arity99` = ?K16, `_#5` = ?L16, `Arity100` = ?M16, `Next` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], `Met` = `met(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'), struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'))`, `M` = ?N16, `_#6` = ?O16, `Arity101` = ?P16, `_#7` = ?Q16, `Arity102` = ?R16, `_#8` = ?S16, `_#9` = ?T16, `Arity104` = ?U16, `I103` = ?V16, `Item103` = ?W16, `Ms0` = \[glossy(truck), glossy(truck), green(truck), green(truck), green(truck), green(truck), matte(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `All105` = `all(struct('$md:glossy', 'truck'), struct('$md:glossy', 'truck'), struct('$md:green', 'truck'), struct('$md:green', 'truck'), struct('$md:green', 'truck'), struct('$md:green', 'truck'), struct('$md:matte', 'truck'), struct('$md:matte', 'truck'), never(struct('$md:adhesion', 'truck')), never(struct('$md:blue', 'truck')), never(struct('$md:green', 'truck')), never(struct('$md:shine', 'truck')), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck')))`, `Item108` = ?X16, `_#10` = ?Y16, `Arity110` = ?Z16, `I106` = ?A17, `H107` = ?B17, `Before109` = ?C17, `Ms` = \[glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\]
 
@@ -459,7 +459,7 @@ Clause 92:
 
 ### cases:further(\[glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\]\], \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = glossy(truck), `Ls` = \[green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `Seen` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], `New` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\]\], `Cs` = \[\[adhesion(truck), never green(truck), never glossy(truck)\], \[green(truck), blue(truck)\], \[shine(truck), never green(truck), never glossy(truck)\], \[texture(truck), never green(truck), never matte(truck)\], \[thickness(truck), never green(truck), never matte(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `Rest` = \[\[matte(truck), glossy(truck), never green(truck)\]\], `Set` = `set([struct('$md:adhesion', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:green', 'truck'), struct('$md:blue', 'truck')], [struct('$md:shine', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:glossy', 'truck'))], [struct('$md:texture', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))], [struct('$md:thickness', 'truck'), never(struct('$md:green', 'truck')), never(struct('$md:matte', 'truck'))])`, `More` = `more([struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))])`, `C` = ?D17, `_#0` = ?E17, `Arity111` = ?F17, `I` = ?G17, `_#1` = ?H17, `Arity112` = ?I17
 
@@ -470,7 +470,7 @@ Clause 94:
 
 ### cases:gather(\[glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], \[\[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `Seen` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck)\], `Cs` = \[\[matte(truck), glossy(truck), never green(truck)\]\], `All` = `all(struct('$md:glossy', 'truck'), struct('$md:green', 'truck'), struct('$md:matte', 'truck'), never(struct('$md:adhesion', 'truck')), never(struct('$md:blue', 'truck')), never(struct('$md:green', 'truck')), never(struct('$md:shine', 'truck')), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck')))`, `Old` = `old(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'), struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'))`, `C` = ?J17, `_#0` = ?K17, `Arity90` = ?L17, `I` = ?M17, `L` = ?N17, `D` = ?O17, `_#1` = ?P17, `Arity91` = ?Q17, `J` = ?R17, `K` = ?S17, `_#2` = ?T17, `Arity92` = ?U17, `H` = ?V17, `S` = ?W17, `Cs0` = \[\[matte(truck), glossy(truck), never green(truck)\], \[matte(truck), glossy(truck), never green(truck)\], \[matte(truck), glossy(truck), never green(truck)\]\], `All93` = `all([struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))], [struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))], [struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))])`, `Item96` = ?X17, `_#3` = ?Y17, `Arity98` = ?Z17, `I94` = ?A18, `H95` = ?B18, `Before97` = ?C18, `New` = \[\[matte(truck), glossy(truck), never green(truck)\]\], `Set` = `set([struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))])`, `_#4` = ?D18, `Arity99` = ?E18, `_#5` = ?F18, `Arity100` = ?G18, `Next` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `Met` = `met(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'), struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'), struct('$md:glossy', 'truck'), struct('$md:green', 'truck'), struct('$md:matte', 'truck'), never(struct('$md:adhesion', 'truck')), never(struct('$md:blue', 'truck')), never(struct('$md:green', 'truck')), never(struct('$md:shine', 'truck')), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck')))`, `M` = ?H18, `_#6` = ?I18, `Arity101` = ?J18, `_#7` = ?K18, `Arity102` = ?L18, `_#8` = ?M18, `_#9` = ?N18, `Arity104` = ?O18, `I103` = ?P18, `Item103` = ?Q18, `Ms0` = \[never glossy(truck), never matte(truck)\], `All105` = `all(never(struct('$md:glossy', 'truck')), never(struct('$md:matte', 'truck')))`, `Item108` = ?R18, `_#10` = ?S18, `Arity110` = ?T18, `I106` = ?U18, `H107` = ?V18, `Before109` = ?W18, `Ms` = \[never glossy(truck), never matte(truck)\]
 
@@ -489,7 +489,7 @@ Clause 92:
 
 ### cases:further(\[never glossy(truck), never matte(truck)\], \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], \[\[matte(truck), glossy(truck), never green(truck)\]\], \[\[matte(truck), glossy(truck), never green(truck)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never glossy(truck), `Ls` = \[never matte(truck)\], `Seen` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `New` = \[\[matte(truck), glossy(truck), never green(truck)\]\], `Cs` = \[\[matte(truck), glossy(truck), never green(truck)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:matte', 'truck'), struct('$md:glossy', 'truck'), never(struct('$md:green', 'truck'))])`, `More` = more, `C` = ?X18, `_#0` = ?Y18, `Arity111` = ?Z18, `I` = ?A19, `_#1` = ?B19, `Arity112` = ?C19
 
@@ -500,7 +500,7 @@ Clause 94:
 
 ### cases:gather(\[never glossy(truck), never matte(truck)\], \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], "\[\]")
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never glossy(truck), never matte(truck)\], `Seen` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:glossy', 'truck')), never(struct('$md:matte', 'truck')))`, `Old` = `old(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'), struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'), struct('$md:glossy', 'truck'), struct('$md:green', 'truck'), struct('$md:matte', 'truck'), never(struct('$md:adhesion', 'truck')), never(struct('$md:blue', 'truck')), never(struct('$md:green', 'truck')), never(struct('$md:shine', 'truck')), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck')))`, `C` = ?D19, `_#0` = ?E19, `Arity90` = ?F19, `I` = ?G19, `L` = ?H19, `D` = ?I19, `_#1` = ?J19, `Arity91` = ?K19, `J` = ?L19, `K` = ?M19, `_#2` = ?N19, `Arity92` = ?O19, `H` = ?P19, `S` = ?Q19, `Cs0` = "\[\]", `All93` = all, `Item96` = ?R19, `_#3` = ?S19, `Arity98` = ?T19, `I94` = ?U19, `H95` = ?V19, `Before97` = ?W19, `New` = "\[\]", `Set` = set, `_#4` = ?X19, `Arity99` = ?Y19, `_#5` = ?Z19, `Arity100` = ?A20, `Next` = \[never inspect(truck), inspect(truck), adhesion(truck), blue(truck), shine(truck), texture(truck), thickness(truck), glossy(truck), green(truck), matte(truck), never adhesion(truck), never blue(truck), never green(truck), never shine(truck), never texture(truck), never thickness(truck), never glossy(truck), never matte(truck)\], `Met` = `met(never(struct('$md:inspect', 'truck')), struct('$md:inspect', 'truck'), struct('$md:adhesion', 'truck'), struct('$md:blue', 'truck'), struct('$md:shine', 'truck'), struct('$md:texture', 'truck'), struct('$md:thickness', 'truck'), struct('$md:glossy', 'truck'), struct('$md:green', 'truck'), struct('$md:matte', 'truck'), never(struct('$md:adhesion', 'truck')), never(struct('$md:blue', 'truck')), never(struct('$md:green', 'truck')), never(struct('$md:shine', 'truck')), never(struct('$md:texture', 'truck')), never(struct('$md:thickness', 'truck')), never(struct('$md:glossy', 'truck')), never(struct('$md:matte', 'truck')))`, `M` = ?B20, `_#6` = ?C20, `Arity101` = ?D20, `_#7` = ?E20, `Arity102` = ?F20, `_#8` = ?G20, `_#9` = ?H20, `Arity104` = ?I20, `I103` = ?J20, `Item103` = ?K20, `Ms0` = "\[\]", `All105` = all, `Item108` = ?L20, `_#10` = ?M20, `Arity110` = ?N20, `I106` = ?O20, `H107` = ?P20, `Before109` = ?Q20, `Ms` = "\[\]"
 
@@ -596,7 +596,7 @@ Clause 19, line 107:
 
 ### cases:possible(coating\_test(beetle))
 
-Clause 43, line 52:
+Clause 44, line 52:
 
 ?vehicle = beetle
 
@@ -606,7 +606,7 @@ Clause 43, line 52:
 
 ### cases:possible(coating\_test(van))
 
-Clause 46, line 72:
+Clause 47, line 72:
 
 ?vehicle = van
 
@@ -616,7 +616,7 @@ Clause 46, line 72:
 
 ### cases:possible(texture(truck))
 
-Clause 52, line 112:
+Clause 53, line 112:
 
 ?vehicle = truck
 
@@ -626,7 +626,7 @@ Clause 52, line 112:
 
 ### cases:possible(thickness(truck))
 
-Clause 53, line 118:
+Clause 54, line 118:
 
 ?vehicle = truck
 
@@ -636,7 +636,7 @@ Clause 53, line 118:
 
 ### cases:possible(shine(truck))
 
-Clause 55, line 129:
+Clause 56, line 129:
 
 ?vehicle = truck
 
@@ -646,7 +646,7 @@ Clause 55, line 129:
 
 ### cases:possible(adhesion(truck))
 
-Clause 56, line 135:
+Clause 57, line 135:
 
 ?vehicle = truck
 
@@ -801,7 +801,7 @@ Clause 19, line 107:
 
 ### cases:clause(paint\_test(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 41, line 40:
+Clause 42, line 40:
 
 ?vehicle = beetle
 
@@ -811,7 +811,7 @@ Clause 41, line 40:
 
 ### cases:clause(never green(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 41, line 40:
+Clause 42, line 40:
 
 ?vehicle = beetle
 
@@ -821,7 +821,7 @@ Clause 41, line 40:
 
 ### cases:clause(never matte(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 41, line 40:
+Clause 42, line 40:
 
 ?vehicle = beetle
 
@@ -831,7 +831,7 @@ Clause 41, line 40:
 
 ### cases:clause(paint\_test(beetle), \[paint\_test(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 42, line 46:
+Clause 43, line 46:
 
 ?vehicle = beetle
 
@@ -841,7 +841,7 @@ Clause 42, line 46:
 
 ### cases:clause(never green(beetle), \[paint\_test(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 42, line 46:
+Clause 43, line 46:
 
 ?vehicle = beetle
 
@@ -851,7 +851,7 @@ Clause 42, line 46:
 
 ### cases:clause(never glossy(beetle), \[paint\_test(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 42, line 46:
+Clause 43, line 46:
 
 ?vehicle = beetle
 
@@ -861,7 +861,7 @@ Clause 42, line 46:
 
 ### cases:clause(coating\_test(beetle), \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\])
 
-Clause 43, line 52:
+Clause 44, line 52:
 
 ?vehicle = beetle
 
@@ -871,7 +871,7 @@ Clause 43, line 52:
 
 ### cases:clause(never blue(beetle), \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\])
 
-Clause 43, line 52:
+Clause 44, line 52:
 
 ?vehicle = beetle
 
@@ -881,7 +881,7 @@ Clause 43, line 52:
 
 ### cases:clause(never metallic(beetle), \[coating\_test(beetle), never blue(beetle), never metallic(beetle)\])
 
-Clause 43, line 52:
+Clause 44, line 52:
 
 ?vehicle = beetle
 
@@ -891,7 +891,7 @@ Clause 43, line 52:
 
 ### cases:clause(coating\_test(beetle), \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\])
 
-Clause 44, line 58:
+Clause 45, line 58:
 
 ?vehicle = beetle
 
@@ -901,7 +901,7 @@ Clause 44, line 58:
 
 ### cases:clause(never blue(beetle), \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\])
 
-Clause 44, line 58:
+Clause 45, line 58:
 
 ?vehicle = beetle
 
@@ -911,7 +911,7 @@ Clause 44, line 58:
 
 ### cases:clause(never pearl(beetle), \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\])
 
-Clause 44, line 58:
+Clause 45, line 58:
 
 ?vehicle = beetle
 
@@ -921,7 +921,7 @@ Clause 44, line 58:
 
 ### cases:clause(paint\_test(van), \[paint\_test(van), never green(van), never matte(van)\])
 
-Clause 45, line 66:
+Clause 46, line 66:
 
 ?vehicle = van
 
@@ -931,7 +931,7 @@ Clause 45, line 66:
 
 ### cases:clause(never green(van), \[paint\_test(van), never green(van), never matte(van)\])
 
-Clause 45, line 66:
+Clause 46, line 66:
 
 ?vehicle = van
 
@@ -941,7 +941,7 @@ Clause 45, line 66:
 
 ### cases:clause(never matte(van), \[paint\_test(van), never green(van), never matte(van)\])
 
-Clause 45, line 66:
+Clause 46, line 66:
 
 ?vehicle = van
 
@@ -951,7 +951,7 @@ Clause 45, line 66:
 
 ### cases:clause(coating\_test(van), \[coating\_test(van), never green(van), never glossy(van)\])
 
-Clause 46, line 72:
+Clause 47, line 72:
 
 ?vehicle = van
 
@@ -961,7 +961,7 @@ Clause 46, line 72:
 
 ### cases:clause(never green(van), \[coating\_test(van), never green(van), never glossy(van)\])
 
-Clause 46, line 72:
+Clause 47, line 72:
 
 ?vehicle = van
 
@@ -971,7 +971,7 @@ Clause 46, line 72:
 
 ### cases:clause(never glossy(van), \[coating\_test(van), never green(van), never glossy(van)\])
 
-Clause 46, line 72:
+Clause 47, line 72:
 
 ?vehicle = van
 
@@ -981,7 +981,7 @@ Clause 46, line 72:
 
 ### cases:clause(coating\_test(van), \[coating\_test(van), never blue(van), never matte(van)\])
 
-Clause 47, line 78:
+Clause 48, line 78:
 
 ?vehicle = van
 
@@ -991,7 +991,7 @@ Clause 47, line 78:
 
 ### cases:clause(never blue(van), \[coating\_test(van), never blue(van), never matte(van)\])
 
-Clause 47, line 78:
+Clause 48, line 78:
 
 ?vehicle = van
 
@@ -1001,7 +1001,7 @@ Clause 47, line 78:
 
 ### cases:clause(never matte(van), \[coating\_test(van), never blue(van), never matte(van)\])
 
-Clause 47, line 78:
+Clause 48, line 78:
 
 ?vehicle = van
 
@@ -1011,7 +1011,7 @@ Clause 47, line 78:
 
 ### cases:clause(paint\_test(van), \[paint\_test(van), never blue(van), never glossy(van)\])
 
-Clause 48, line 84:
+Clause 49, line 84:
 
 ?vehicle = van
 
@@ -1021,7 +1021,7 @@ Clause 48, line 84:
 
 ### cases:clause(never blue(van), \[paint\_test(van), never blue(van), never glossy(van)\])
 
-Clause 48, line 84:
+Clause 49, line 84:
 
 ?vehicle = van
 
@@ -1031,7 +1031,7 @@ Clause 48, line 84:
 
 ### cases:clause(never glossy(van), \[paint\_test(van), never blue(van), never glossy(van)\])
 
-Clause 48, line 84:
+Clause 49, line 84:
 
 ?vehicle = van
 
@@ -1041,7 +1041,7 @@ Clause 48, line 84:
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never paint\_test(beetle)\])
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = beetle
 
@@ -1049,7 +1049,7 @@ Clause 49, line 92:
 
 ### cases:clause(never paint\_test(beetle), \[inspect(beetle), never paint\_test(beetle)\])
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = beetle
 
@@ -1057,7 +1057,7 @@ Clause 49, line 92:
 
 ### cases:clause(inspect(van), \[inspect(van), never paint\_test(van)\])
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = van
 
@@ -1065,7 +1065,7 @@ Clause 49, line 92:
 
 ### cases:clause(never paint\_test(van), \[inspect(van), never paint\_test(van)\])
 
-Clause 49, line 92:
+Clause 50, line 92:
 
 ?vehicle = van
 
@@ -1073,7 +1073,7 @@ Clause 49, line 92:
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never coating\_test(beetle)\])
 
-Clause 50, line 96:
+Clause 51, line 96:
 
 ?vehicle = beetle
 
@@ -1081,7 +1081,7 @@ Clause 50, line 96:
 
 ### cases:clause(never coating\_test(beetle), \[inspect(beetle), never coating\_test(beetle)\])
 
-Clause 50, line 96:
+Clause 51, line 96:
 
 ?vehicle = beetle
 
@@ -1089,7 +1089,7 @@ Clause 50, line 96:
 
 ### cases:clause(inspect(van), \[inspect(van), never coating\_test(van)\])
 
-Clause 50, line 96:
+Clause 51, line 96:
 
 ?vehicle = van
 
@@ -1097,7 +1097,7 @@ Clause 50, line 96:
 
 ### cases:clause(never coating\_test(van), \[inspect(van), never coating\_test(van)\])
 
-Clause 50, line 96:
+Clause 51, line 96:
 
 ?vehicle = van
 
@@ -1105,7 +1105,7 @@ Clause 50, line 96:
 
 ### cases:clause(inspect(truck), \[inspect(truck), never blue(truck)\])
 
-Clause 51, line 102:
+Clause 52, line 102:
 
 ?vehicle = truck
 
@@ -1114,7 +1114,7 @@ Clause 51, line 102:
 
 ### cases:clause(never blue(truck), \[inspect(truck), never blue(truck)\])
 
-Clause 51, line 102:
+Clause 52, line 102:
 
 ?vehicle = truck
 
@@ -1123,7 +1123,7 @@ Clause 51, line 102:
 
 ### cases:clause(texture(truck), \[texture(truck), never green(truck), never matte(truck)\])
 
-Clause 52, line 112:
+Clause 53, line 112:
 
 ?vehicle = truck
 
@@ -1133,7 +1133,7 @@ Clause 52, line 112:
 
 ### cases:clause(never green(truck), \[texture(truck), never green(truck), never matte(truck)\])
 
-Clause 52, line 112:
+Clause 53, line 112:
 
 ?vehicle = truck
 
@@ -1143,7 +1143,7 @@ Clause 52, line 112:
 
 ### cases:clause(never matte(truck), \[texture(truck), never green(truck), never matte(truck)\])
 
-Clause 52, line 112:
+Clause 53, line 112:
 
 ?vehicle = truck
 
@@ -1153,7 +1153,7 @@ Clause 52, line 112:
 
 ### cases:clause(thickness(truck), \[thickness(truck), never green(truck), never matte(truck)\])
 
-Clause 53, line 118:
+Clause 54, line 118:
 
 ?vehicle = truck
 
@@ -1163,7 +1163,7 @@ Clause 53, line 118:
 
 ### cases:clause(never green(truck), \[thickness(truck), never green(truck), never matte(truck)\])
 
-Clause 53, line 118:
+Clause 54, line 118:
 
 ?vehicle = truck
 
@@ -1173,7 +1173,7 @@ Clause 53, line 118:
 
 ### cases:clause(never matte(truck), \[thickness(truck), never green(truck), never matte(truck)\])
 
-Clause 53, line 118:
+Clause 54, line 118:
 
 ?vehicle = truck
 
@@ -1183,7 +1183,7 @@ Clause 53, line 118:
 
 ### cases:clause(inspect(truck), \[inspect(truck), never texture(truck), never thickness(truck)\])
 
-Clause 54, line 124:
+Clause 55, line 124:
 
 ?vehicle = truck
 
@@ -1192,7 +1192,7 @@ Clause 54, line 124:
 
 ### cases:clause(never texture(truck), \[inspect(truck), never texture(truck), never thickness(truck)\])
 
-Clause 54, line 124:
+Clause 55, line 124:
 
 ?vehicle = truck
 
@@ -1201,7 +1201,7 @@ Clause 54, line 124:
 
 ### cases:clause(never thickness(truck), \[inspect(truck), never texture(truck), never thickness(truck)\])
 
-Clause 54, line 124:
+Clause 55, line 124:
 
 ?vehicle = truck
 
@@ -1210,7 +1210,7 @@ Clause 54, line 124:
 
 ### cases:clause(shine(truck), \[shine(truck), never green(truck), never glossy(truck)\])
 
-Clause 55, line 129:
+Clause 56, line 129:
 
 ?vehicle = truck
 
@@ -1220,7 +1220,7 @@ Clause 55, line 129:
 
 ### cases:clause(never green(truck), \[shine(truck), never green(truck), never glossy(truck)\])
 
-Clause 55, line 129:
+Clause 56, line 129:
 
 ?vehicle = truck
 
@@ -1230,7 +1230,7 @@ Clause 55, line 129:
 
 ### cases:clause(never glossy(truck), \[shine(truck), never green(truck), never glossy(truck)\])
 
-Clause 55, line 129:
+Clause 56, line 129:
 
 ?vehicle = truck
 
@@ -1240,7 +1240,7 @@ Clause 55, line 129:
 
 ### cases:clause(adhesion(truck), \[adhesion(truck), never green(truck), never glossy(truck)\])
 
-Clause 56, line 135:
+Clause 57, line 135:
 
 ?vehicle = truck
 
@@ -1250,7 +1250,7 @@ Clause 56, line 135:
 
 ### cases:clause(never green(truck), \[adhesion(truck), never green(truck), never glossy(truck)\])
 
-Clause 56, line 135:
+Clause 57, line 135:
 
 ?vehicle = truck
 
@@ -1260,7 +1260,7 @@ Clause 56, line 135:
 
 ### cases:clause(never glossy(truck), \[adhesion(truck), never green(truck), never glossy(truck)\])
 
-Clause 56, line 135:
+Clause 57, line 135:
 
 ?vehicle = truck
 
@@ -1270,7 +1270,7 @@ Clause 56, line 135:
 
 ### cases:clause(inspect(truck), \[inspect(truck), never shine(truck), never adhesion(truck)\])
 
-Clause 57, line 141:
+Clause 58, line 141:
 
 ?vehicle = truck
 
@@ -1279,7 +1279,7 @@ Clause 57, line 141:
 
 ### cases:clause(never shine(truck), \[inspect(truck), never shine(truck), never adhesion(truck)\])
 
-Clause 57, line 141:
+Clause 58, line 141:
 
 ?vehicle = truck
 
@@ -1288,7 +1288,7 @@ Clause 57, line 141:
 
 ### cases:clause(never adhesion(truck), \[inspect(truck), never shine(truck), never adhesion(truck)\])
 
-Clause 57, line 141:
+Clause 58, line 141:
 
 ?vehicle = truck
 
@@ -1305,7 +1305,7 @@ Clause 28, line 149:
 
 ### open coating\_test(beetle)
 
-Clause 109:
+Clause 110:
 
 `A` = coating\_test(beetle), `Case` = \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\], `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Ls` = \[never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\]
 
@@ -1316,7 +1316,7 @@ Clause 109:
 
 ### cases:relevant(coating\_test(beetle), \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 91:
+Clause 92:
 
 `L` = coating\_test(beetle), `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `M` = never coating\_test(beetle), `_#0` = ?R20
 
@@ -1325,7 +1325,7 @@ Clause 91:
 
 ### cases:gather(\[coating\_test(beetle)\], \[never coating\_test(beetle)\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[coating\_test(beetle)\], `Seen` = \[never coating\_test(beetle)\], `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All` = `all(struct('$md:coating_test', 'beetle'))`, `Old` = `old(never(struct('$md:coating_test', 'beetle')))`, `C` = ?S20, `_#0` = ?T20, `Arity90` = ?U20, `I` = ?V20, `L` = ?W20, `D` = ?X20, `_#1` = ?Y20, `Arity91` = ?Z20, `J` = ?A21, `K` = ?B21, `_#2` = ?C21, `Arity92` = ?D21, `H` = ?E21, `S` = ?F21, `Cs0` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\]\], `All93` = `all([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))])`, `Item96` = ?G21, `_#3` = ?H21, `Arity98` = ?I21, `I94` = ?J21, `H95` = ?K21, `Before97` = ?L21, `New` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\]\], `Set` = `set([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))])`, `_#4` = ?M21, `Arity99` = ?N21, `_#5` = ?O21, `Arity100` = ?P21, `Next` = \[never coating\_test(beetle), coating\_test(beetle)\], `Met` = `met(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'))`, `M` = ?Q21, `_#6` = ?R21, `Arity101` = ?S21, `_#7` = ?T21, `Arity102` = ?U21, `_#8` = ?V21, `_#9` = ?W21, `Arity104` = ?X21, `I103` = ?Y21, `Item103` = ?Z21, `Ms0` = \[blue(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'))`, `Item108` = ?A22, `_#10` = ?B22, `Arity110` = ?C22, `I106` = ?D22, `H107` = ?E22, `Before109` = ?F22, `Ms` = \[blue(beetle), metallic(beetle), pearl(beetle)\]
 
@@ -1344,7 +1344,7 @@ Clause 92:
 
 ### cases:further(\[blue(beetle), metallic(beetle), pearl(beetle)\], \[never coating\_test(beetle), coating\_test(beetle)\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\]\], \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = blue(beetle), `Ls` = \[metallic(beetle), pearl(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle)\], `New` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\]\], `Cs` = \[\[coating\_test(beetle), never blue(beetle), never metallic(beetle)\], \[coating\_test(beetle), never blue(beetle), never pearl(beetle)\], \[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:metallic', 'beetle'))], [struct('$md:coating_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:pearl', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `C` = ?G22, `_#0` = ?H22, `Arity111` = ?I22, `I` = ?J22, `_#1` = ?K22, `Arity112` = ?L22
 
@@ -1355,7 +1355,7 @@ Clause 94:
 
 ### cases:gather(\[blue(beetle), metallic(beetle), pearl(beetle)\], \[never coating\_test(beetle), coating\_test(beetle)\], \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[blue(beetle), metallic(beetle), pearl(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All` = `all(struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'))`, `Old` = `old(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'))`, `C` = ?M22, `_#0` = ?N22, `Arity90` = ?O22, `I` = ?P22, `L` = ?Q22, `D` = ?R22, `_#1` = ?S22, `Arity91` = ?T22, `J` = ?U22, `K` = ?V22, `_#2` = ?W22, `Arity92` = ?X22, `H` = ?Y22, `S` = ?Z22, `Cs0` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `Item96` = ?A23, `_#3` = ?B23, `Arity98` = ?C23, `I94` = ?D23, `H95` = ?E23, `Before97` = ?F23, `New` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `_#4` = ?G23, `Arity99` = ?H23, `_#5` = ?I23, `Arity100` = ?J23, `Next` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], `Met` = `met(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'))`, `M` = ?K23, `_#6` = ?L23, `Arity101` = ?M23, `_#7` = ?N23, `Arity102` = ?O23, `_#8` = ?P23, `_#9` = ?Q23, `Arity104` = ?R23, `I103` = ?S23, `Item103` = ?T23, `Ms0` = \[never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `Item108` = ?U23, `_#10` = ?V23, `Arity110` = ?W23, `I106` = ?X23, `H107` = ?Y23, `Before109` = ?Z23, `Ms` = \[never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\]
 
@@ -1374,7 +1374,7 @@ Clause 92:
 
 ### cases:further(\[never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never blue(beetle), `Ls` = \[never green(beetle), never metallic(beetle), never pearl(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[metallic(beetle), pearl(beetle), never blue(beetle)\], \[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Rest` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle'))])`, `More` = `more([struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `C` = ?A24, `_#0` = ?B24, `Arity111` = ?C24, `I` = ?D24, `_#1` = ?E24, `Arity112` = ?F24
 
@@ -1385,7 +1385,7 @@ Clause 94:
 
 ### cases:gather(\[never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle)\], `Cs` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `Old` = `old(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'))`, `C` = ?G24, `_#0` = ?H24, `Arity90` = ?I24, `I` = ?J24, `L` = ?K24, `D` = ?L24, `_#1` = ?M24, `Arity91` = ?N24, `J` = ?O24, `K` = ?P24, `_#2` = ?Q24, `Arity92` = ?R24, `H` = ?S24, `S` = ?T24, `Cs0` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All93` = `all([struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `Item96` = ?U24, `_#3` = ?V24, `Arity98` = ?W24, `I94` = ?X24, `H95` = ?Y24, `Before97` = ?Z24, `New` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `_#4` = ?A25, `Arity99` = ?B25, `_#5` = ?C25, `Arity100` = ?D25, `Next` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], `Met` = `met(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `M` = ?E25, `_#6` = ?F25, `Arity101` = ?G25, `_#7` = ?H25, `Arity102` = ?I25, `_#8` = ?J25, `_#9` = ?K25, `Arity104` = ?L25, `I103` = ?M25, `Item103` = ?N25, `Ms0` = \[glossy(beetle), green(beetle), green(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle), never paint\_test(beetle)\], `All105` = `all(struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:green', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), never(struct('$md:glossy', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Item108` = ?O25, `_#10` = ?P25, `Arity110` = ?Q25, `I106` = ?R25, `H107` = ?S25, `Before109` = ?T25, `Ms` = \[glossy(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\]
 
@@ -1404,7 +1404,7 @@ Clause 92:
 
 ### cases:further(\[glossy(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\], \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = glossy(beetle), `Ls` = \[green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], `New` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Cs` = \[\[matte(beetle), glossy(beetle), never green(beetle)\], \[paint\_test(beetle), never green(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle'), never(struct('$md:green', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `More` = more, `C` = ?U25, `_#0` = ?V25, `Arity111` = ?W25, `I` = ?X25, `_#1` = ?Y25, `Arity112` = ?Z25
 
@@ -1415,7 +1415,7 @@ Clause 94:
 
 ### cases:gather(\[glossy(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\], \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], "\[\]")
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[glossy(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\], `Seen` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle)\], `Cs` = "\[\]", `All` = `all(struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), never(struct('$md:glossy', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Old` = `old(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')))`, `C` = ?A26, `_#0` = ?B26, `Arity90` = ?C26, `I` = ?D26, `L` = ?E26, `D` = ?F26, `_#1` = ?G26, `Arity91` = ?H26, `J` = ?I26, `K` = ?J26, `_#2` = ?K26, `Arity92` = ?L26, `H` = ?M26, `S` = ?N26, `Cs0` = "\[\]", `All93` = all, `Item96` = ?O26, `_#3` = ?P26, `Arity98` = ?Q26, `I94` = ?R26, `H95` = ?S26, `Before97` = ?T26, `New` = "\[\]", `Set` = set, `_#4` = ?U26, `Arity99` = ?V26, `_#5` = ?W26, `Arity100` = ?X26, `Next` = \[never coating\_test(beetle), coating\_test(beetle), blue(beetle), metallic(beetle), pearl(beetle), never blue(beetle), never green(beetle), never metallic(beetle), never pearl(beetle), glossy(beetle), green(beetle), matte(beetle), never glossy(beetle), never matte(beetle), never paint\_test(beetle)\], `Met` = `met(never(struct('$md:coating_test', 'beetle')), struct('$md:coating_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:metallic', 'beetle'), struct('$md:pearl', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:metallic', 'beetle')), never(struct('$md:pearl', 'beetle')), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), never(struct('$md:glossy', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `M` = ?Y26, `_#6` = ?Z26, `Arity101` = ?A27, `_#7` = ?B27, `Arity102` = ?C27, `_#8` = ?D27, `_#9` = ?E27, `Arity104` = ?F27, `I103` = ?G27, `Item103` = ?H27, `Ms0` = "\[\]", `All105` = all, `Item108` = ?I27, `_#10` = ?J27, `Arity110` = ?K27, `I106` = ?L27, `H107` = ?M27, `Before109` = ?N27, `Ms` = "\[\]"
 
@@ -1434,7 +1434,7 @@ Clause 92:
 
 ### cases:shown(\[never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\])
 
-Clause 111:
+Clause 112:
 
 `Ls` = \[never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Case` = \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\], `Old` = `old(never(struct('$md:coating_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `K` = ?O27, `_#0` = ?P27, `Arity136` = ?Q27, `I` = ?R27, `L` = ?S27, `M` = ?T27, `_#1` = ?U27, `C` = ?V27, `D` = ?W27, `_#2` = ?X27, `Arity137` = ?Y27, `J` = ?Z27, `_#3` = ?A28, `Arity139` = ?B28, `I138` = ?C28, `Item138` = ?D28, `_#4` = ?E28, `Arity140` = ?F28, `H` = ?G28, `N` = ?H28, `P` = ?I28, `_#5` = ?J28, `_#6` = ?K28, `Arity142` = ?L28, `I141` = ?M28, `Item141` = ?N28, `Ks0` = \[inspect(beetle)\], `All143` = `all(struct('$md:inspect', 'beetle'))`, `Item146` = ?O28, `_#7` = ?P28, `Arity148` = ?Q28, `I144` = ?R28, `H145` = ?S28, `Before147` = ?T28, `Ks` = \[inspect(beetle)\]
 
@@ -1446,7 +1446,7 @@ Clause 111:
 
 ### cases:completed(\[inspect(beetle)\], \[never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\])
 
-Clause 113:
+Clause 114:
 
 `K` = inspect(beetle), `Ks` = "\[\]", `Ls` = \[never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Case` = \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\], `New` = `struct('new', struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:coating_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `L` = ?U28, `_#0` = ?V28, `Arity150` = ?W28, `I` = ?X28, `_#1` = ?Y28, `Arity151` = ?Z28, `Ms` = \[inspect(beetle), never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\]
 
@@ -1457,7 +1457,7 @@ Clause 113:
 
 ### cases:shown(\[inspect(beetle), never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\])
 
-Clause 111:
+Clause 112:
 
 `Ls` = \[inspect(beetle), never coating\_test(beetle), never blue(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Case` = \[green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)\], `Old` = `old(struct('$md:inspect', 'beetle'), never(struct('$md:coating_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `K` = ?A29, `_#0` = ?B29, `Arity136` = ?C29, `I` = ?D29, `L` = ?E29, `M` = ?F29, `_#1` = ?G29, `C` = ?H29, `D` = ?I29, `_#2` = ?J29, `Arity137` = ?K29, `J` = ?L29, `_#3` = ?M29, `Arity139` = ?N29, `I138` = ?O29, `Item138` = ?P29, `_#4` = ?Q29, `Arity140` = ?R29, `H` = ?S29, `N` = ?T29, `P` = ?U29, `_#5` = ?V29, `_#6` = ?W29, `Arity142` = ?X29, `I141` = ?Y29, `Item141` = ?Z29, `Ks0` = "\[\]", `All143` = all, `Item146` = ?A30, `_#7` = ?B30, `Arity148` = ?C30, `I144` = ?D30, `H145` = ?E30, `Before147` = ?F30, `Ks` = "\[\]"
 
@@ -1477,7 +1477,7 @@ Clause 28, line 149:
 
 ### open coating\_test(van)
 
-Clause 109:
+Clause 110:
 
 `A` = coating\_test(van), `Case` = \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\], `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Ls` = \[never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\]
 
@@ -1488,7 +1488,7 @@ Clause 109:
 
 ### cases:relevant(coating\_test(van), \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 91:
+Clause 92:
 
 `L` = coating\_test(van), `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `M` = never coating\_test(van), `_#0` = ?G30
 
@@ -1497,7 +1497,7 @@ Clause 91:
 
 ### cases:gather(\[coating\_test(van)\], \[never coating\_test(van)\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[coating\_test(van)\], `Seen` = \[never coating\_test(van)\], `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `All` = `all(struct('$md:coating_test', 'van'))`, `Old` = `old(never(struct('$md:coating_test', 'van')))`, `C` = ?H30, `_#0` = ?I30, `Arity90` = ?J30, `I` = ?K30, `L` = ?L30, `D` = ?M30, `_#1` = ?N30, `Arity91` = ?O30, `J` = ?P30, `K` = ?Q30, `_#2` = ?R30, `Arity92` = ?S30, `H` = ?T30, `S` = ?U30, `Cs0` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\]\], `All93` = `all([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))])`, `Item96` = ?V30, `_#3` = ?W30, `Arity98` = ?X30, `I94` = ?Y30, `H95` = ?Z30, `Before97` = ?A31, `New` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\]\], `Set` = `set([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))])`, `_#4` = ?B31, `Arity99` = ?C31, `_#5` = ?D31, `Arity100` = ?E31, `Next` = \[never coating\_test(van), coating\_test(van)\], `Met` = `met(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'))`, `M` = ?F31, `_#6` = ?G31, `Arity101` = ?H31, `_#7` = ?I31, `Arity102` = ?J31, `_#8` = ?K31, `_#9` = ?L31, `Arity104` = ?M31, `I103` = ?N31, `Item103` = ?O31, `Ms0` = \[blue(van), glossy(van), green(van), matte(van)\], `All105` = `all(struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'))`, `Item108` = ?P31, `_#10` = ?Q31, `Arity110` = ?R31, `I106` = ?S31, `H107` = ?T31, `Before109` = ?U31, `Ms` = \[blue(van), glossy(van), green(van), matte(van)\]
 
@@ -1516,7 +1516,7 @@ Clause 92:
 
 ### cases:further(\[blue(van), glossy(van), green(van), matte(van)\], \[never coating\_test(van), coating\_test(van)\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\]\], \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = blue(van), `Ls` = \[glossy(van), green(van), matte(van)\], `Seen` = \[never coating\_test(van), coating\_test(van)\], `New` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\]\], `Cs` = \[\[coating\_test(van), never blue(van), never matte(van)\], \[coating\_test(van), never green(van), never glossy(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Rest` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Set` = `set([struct('$md:coating_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:coating_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:glossy', 'van'))])`, `More` = `more([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `C` = ?V31, `_#0` = ?W31, `Arity111` = ?X31, `I` = ?Y31, `_#1` = ?Z31, `Arity112` = ?A32
 
@@ -1527,7 +1527,7 @@ Clause 94:
 
 ### cases:gather(\[blue(van), glossy(van), green(van), matte(van)\], \[never coating\_test(van), coating\_test(van)\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[blue(van), glossy(van), green(van), matte(van)\], `Seen` = \[never coating\_test(van), coating\_test(van)\], `Cs` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `All` = `all(struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'))`, `Old` = `old(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'))`, `C` = ?B32, `_#0` = ?C32, `Arity90` = ?D32, `I` = ?E32, `L` = ?F32, `D` = ?G32, `_#1` = ?H32, `Arity91` = ?I32, `J` = ?J32, `K` = ?K32, `_#2` = ?L32, `Arity92` = ?M32, `H` = ?N32, `S` = ?O32, `Cs0` = \[\[green(van), blue(van)\], \[green(van), blue(van)\], \[matte(van), glossy(van)\], \[matte(van), glossy(van)\]\], `All93` = `all([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `Item96` = ?P32, `_#3` = ?Q32, `Arity98` = ?R32, `I94` = ?S32, `H95` = ?T32, `Before97` = ?U32, `New` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Set` = `set([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `_#4` = ?V32, `Arity99` = ?W32, `_#5` = ?X32, `Arity100` = ?Y32, `Next` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van)\], `Met` = `met(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'))`, `M` = ?Z32, `_#6` = ?A33, `Arity101` = ?B33, `_#7` = ?C33, `Arity102` = ?D33, `_#8` = ?E33, `_#9` = ?F33, `Arity104` = ?G33, `I103` = ?H33, `Item103` = ?I33, `Ms0` = \[never blue(van), never glossy(van), never green(van), never matte(van)\], `All105` = `all(never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `Item108` = ?J33, `_#10` = ?K33, `Arity110` = ?L33, `I106` = ?M33, `H107` = ?N33, `Before109` = ?O33, `Ms` = \[never blue(van), never glossy(van), never green(van), never matte(van)\]
 
@@ -1546,7 +1546,7 @@ Clause 92:
 
 ### cases:further(\[never blue(van), never glossy(van), never green(van), never matte(van)\], \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van)\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], \[\[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never blue(van), `Ls` = \[never glossy(van), never green(van), never matte(van)\], `Seen` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van)\], `New` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\]\], `Cs` = \[\[green(van), blue(van)\], \[matte(van), glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Rest` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Set` = `set([struct('$md:green', 'van'), struct('$md:blue', 'van')], [struct('$md:matte', 'van'), struct('$md:glossy', 'van')])`, `More` = `more([struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `C` = ?P33, `_#0` = ?Q33, `Arity111` = ?R33, `I` = ?S33, `_#1` = ?T33, `Arity112` = ?U33
 
@@ -1557,7 +1557,7 @@ Clause 94:
 
 ### cases:gather(\[never blue(van), never glossy(van), never green(van), never matte(van)\], \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van)\], \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never blue(van), never glossy(van), never green(van), never matte(van)\], `Seen` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van)\], `Cs` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `All` = `all(never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `Old` = `old(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'))`, `C` = ?V33, `_#0` = ?W33, `Arity90` = ?X33, `I` = ?Y33, `L` = ?Z33, `D` = ?A34, `_#1` = ?B34, `Arity91` = ?C34, `J` = ?D34, `K` = ?E34, `_#2` = ?F34, `Arity92` = ?G34, `H` = ?H34, `S` = ?I34, `Cs0` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `All93` = `all([struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `Item96` = ?J34, `_#3` = ?K34, `Arity98` = ?L34, `I94` = ?M34, `H95` = ?N34, `Before97` = ?O34, `New` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Set` = `set([struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `_#4` = ?P34, `Arity99` = ?Q34, `_#5` = ?R34, `Arity100` = ?S34, `Next` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van)\], `Met` = `met(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `M` = ?T34, `_#6` = ?U34, `Arity101` = ?V34, `_#7` = ?W34, `Arity102` = ?X34, `_#8` = ?Y34, `_#9` = ?Z34, `Arity104` = ?A35, `I103` = ?B35, `Item103` = ?C35, `Ms0` = \[never paint\_test(van), never paint\_test(van)\], `All105` = `all(never(struct('$md:paint_test', 'van')), never(struct('$md:paint_test', 'van')))`, `Item108` = ?D35, `_#10` = ?E35, `Arity110` = ?F35, `I106` = ?G35, `H107` = ?H35, `Before109` = ?I35, `Ms` = \[never paint\_test(van)\]
 
@@ -1576,7 +1576,7 @@ Clause 92:
 
 ### cases:further(\[never paint\_test(van)\], \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van)\], \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\])
 
-Clause 94:
+Clause 95:
 
 `L` = never paint\_test(van), `Ls` = "\[\]", `Seen` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van)\], `New` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Cs` = \[\[paint\_test(van), never blue(van), never glossy(van)\], \[paint\_test(van), never green(van), never matte(van)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:paint_test', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van'))], [struct('$md:paint_test', 'van'), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van'))])`, `More` = more, `C` = ?J35, `_#0` = ?K35, `Arity111` = ?L35, `I` = ?M35, `_#1` = ?N35, `Arity112` = ?O35
 
@@ -1587,7 +1587,7 @@ Clause 94:
 
 ### cases:gather(\[never paint\_test(van)\], \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van)\], "\[\]")
 
-Clause 92:
+Clause 93:
 
 `Ls` = \[never paint\_test(van)\], `Seen` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:paint_test', 'van')))`, `Old` = `old(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')))`, `C` = ?P35, `_#0` = ?Q35, `Arity90` = ?R35, `I` = ?S35, `L` = ?T35, `D` = ?U35, `_#1` = ?V35, `Arity91` = ?W35, `J` = ?X35, `K` = ?Y35, `_#2` = ?Z35, `Arity92` = ?A36, `H` = ?B36, `S` = ?C36, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D36, `_#3` = ?E36, `Arity98` = ?F36, `I94` = ?G36, `H95` = ?H36, `Before97` = ?I36, `New` = "\[\]", `Set` = set, `_#4` = ?J36, `Arity99` = ?K36, `_#5` = ?L36, `Arity100` = ?M36, `Next` = \[never coating\_test(van), coating\_test(van), blue(van), glossy(van), green(van), matte(van), never blue(van), never glossy(van), never green(van), never matte(van), never paint\_test(van)\], `Met` = `met(never(struct('$md:coating_test', 'van')), struct('$md:coating_test', 'van'), struct('$md:blue', 'van'), struct('$md:glossy', 'van'), struct('$md:green', 'van'), struct('$md:matte', 'van'), never(struct('$md:blue', 'van')), never(struct('$md:glossy', 'van')), never(struct('$md:green', 'van')), never(struct('$md:matte', 'van')), never(struct('$md:paint_test', 'van')))`, `M` = ?N36, `_#6` = ?O36, `Arity101` = ?P36, `_#7` = ?Q36, `Arity102` = ?R36, `_#8` = ?S36, `_#9` = ?T36, `Arity104` = ?U36, `I103` = ?V36, `Item103` = ?W36, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X36, `_#10` = ?Y36, `Arity110` = ?Z36, `I106` = ?A37, `H107` = ?B37, `Before109` = ?C37, `Ms` = "\[\]"
 
@@ -1606,7 +1606,7 @@ Clause 92:
 
 ### cases:shown(\[never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\])
 
-Clause 111:
+Clause 112:
 
 `Ls` = \[never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], `Case` = \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\], `Old` = `old(never(struct('$md:coating_test', 'van')), never(struct('$md:blue', 'van')), struct('$md:green', 'van'), never(struct('$md:glossy', 'van')), struct('$md:matte', 'van'), struct('$md:paint_test', 'van'))`, `K` = ?D37, `_#0` = ?E37, `Arity136` = ?F37, `I` = ?G37, `L` = ?H37, `M` = ?I37, `_#1` = ?J37, `C` = ?K37, `D` = ?L37, `_#2` = ?M37, `Arity137` = ?N37, `J` = ?O37, `_#3` = ?P37, `Arity139` = ?Q37, `I138` = ?R37, `Item138` = ?S37, `_#4` = ?T37, `Arity140` = ?U37, `H` = ?V37, `N` = ?W37, `P` = ?X37, `_#5` = ?Y37, `_#6` = ?Z37, `Arity142` = ?A38, `I141` = ?B38, `Item141` = ?C38, `Ks0` = \[inspect(van)\], `All143` = `all(struct('$md:inspect', 'van'))`, `Item146` = ?D38, `_#7` = ?E38, `Arity148` = ?F38, `I144` = ?G38, `H145` = ?H38, `Before147` = ?I38, `Ks` = \[inspect(van)\]
 
@@ -1618,7 +1618,7 @@ Clause 111:
 
 ### cases:completed(\[inspect(van)\], \[never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\])
 
-Clause 113:
+Clause 114:
 
 `K` = inspect(van), `Ks` = "\[\]", `Ls` = \[never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], `Case` = \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\], `New` = `struct('new', struct('$md:inspect', 'van'))`, `Old` = `old(never(struct('$md:coating_test', 'van')), never(struct('$md:blue', 'van')), struct('$md:green', 'van'), never(struct('$md:glossy', 'van')), struct('$md:matte', 'van'), struct('$md:paint_test', 'van'))`, `L` = ?J38, `_#0` = ?K38, `Arity150` = ?L38, `I` = ?M38, `_#1` = ?N38, `Arity151` = ?O38, `Ms` = \[inspect(van), never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\]
 
@@ -1629,7 +1629,7 @@ Clause 113:
 
 ### cases:shown(\[inspect(van), never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\])
 
-Clause 111:
+Clause 112:
 
 `Ls` = \[inspect(van), never coating\_test(van), never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\], `Case` = \[green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)\], `Old` = `old(struct('$md:inspect', 'van'), never(struct('$md:coating_test', 'van')), never(struct('$md:blue', 'van')), struct('$md:green', 'van'), never(struct('$md:glossy', 'van')), struct('$md:matte', 'van'), struct('$md:paint_test', 'van'))`, `K` = ?P38, `_#0` = ?Q38, `Arity136` = ?R38, `I` = ?S38, `L` = ?T38, `M` = ?U38, `_#1` = ?V38, `C` = ?W38, `D` = ?X38, `_#2` = ?Y38, `Arity137` = ?Z38, `J` = ?A39, `_#3` = ?B39, `Arity139` = ?C39, `I138` = ?D39, `Item138` = ?E39, `_#4` = ?F39, `Arity140` = ?G39, `H` = ?H39, `N` = ?I39, `P` = ?J39, `_#5` = ?K39, `_#6` = ?L39, `Arity142` = ?M39, `I141` = ?N39, `Item141` = ?O39, `Ks0` = "\[\]", `All143` = all, `Item146` = ?P39, `_#7` = ?Q39, `Arity148` = ?R39, `I144` = ?S39, `H145` = ?T39, `Before147` = ?U39, `Ks` = "\[\]"
 
@@ -4992,5 +4992,13 @@ No.
 No.
 
 ### cases:record(cases:open(\[never blue(van), green(van), never glossy(van), matte(van), paint\_test(van)\]), \[never coating\_test(van)\], none)
+
+No.
+
+### `open_case(struct('$md:coating_test', 'truck'), _455)`
+
+No answers.
+
+### cases:possible(coating\_test(truck))
 
 No.

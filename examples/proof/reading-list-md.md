@@ -18,6 +18,10 @@
 - [x] onList(Moby Whale)
 - [x] onList(Counting Stars)
 
+### report(?problem, ?book)
+
+- [x] report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+
 ## Steps
 
 ### question 1(Moby Whale)
@@ -50,7 +54,7 @@ Clause 2, line 29:
 
 ### topic(<https://example.org/books#whale>, <https://example.org/topics#whales>)
 
-Clause 250, line 18:
+Clause 254, line 18:
 
 `S` = <https://example.org/books#whale>, `O` = <https://example.org/topics#whales>, `G` = default\_graph, `V` = <https://example.org/topics#whales>
 
@@ -60,11 +64,11 @@ Clause 250, line 18:
 
 ### <https://example.org/books#whale> [subject] <https://example.org/topics#whales>
 
-Clause 266.
+Clause 270.
 
 ### under(<https://example.org/topics#whales>, [science])
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#whales>, `O` = [science], `G` = default\_graph, `V` = [science]
 
@@ -74,7 +78,7 @@ Clause 252, line 19:
 
 ### <https://example.org/topics#whales> [falls under] [science]
 
-Clause 862:
+Clause 866:
 
 `S` = <https://example.org/topics#whales>, `M` = <https://example.org/topics#biology>, `G` = default\_graph, `O` = [science]
 
@@ -83,7 +87,7 @@ Clause 862:
 
 ### <https://example.org/topics#whales> [falls under] <https://example.org/topics#biology>
 
-Clause 840:
+Clause 844:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -91,11 +95,11 @@ Clause 840:
 
 ### <https://example.org/topics#whales> <http://www.w3.org/2004/02/skos/core#broader> <https://example.org/topics#biology>
 
-Clause 259.
+Clause 263.
 
 ### <https://example.org/topics#biology> [falls under] [science]
 
-Clause 840:
+Clause 844:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph
 
@@ -103,11 +107,11 @@ Clause 840:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/2004/02/skos/core#broader> [science]
 
-Clause 258.
+Clause 262.
 
 ### title(<https://example.org/books#whale>, Moby Whale)
 
-Clause 248, line 17:
+Clause 252, line 17:
 
 `S` = <https://example.org/books#whale>, `O` = `literal('Moby Whale', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Moby Whale
 
@@ -117,7 +121,7 @@ Clause 248, line 17:
 
 ### <https://example.org/books#whale> [title] `literal('Moby Whale', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 264.
+Clause 268.
 
 ### question 1(Counting Stars)
 
@@ -149,7 +153,7 @@ Clause 2, line 29:
 
 ### topic(<https://example.org/books#stars>, <https://example.org/topics#astronomy>)
 
-Clause 250, line 18:
+Clause 254, line 18:
 
 `S` = <https://example.org/books#stars>, `O` = <https://example.org/topics#astronomy>, `G` = default\_graph, `V` = <https://example.org/topics#astronomy>
 
@@ -159,11 +163,11 @@ Clause 250, line 18:
 
 ### <https://example.org/books#stars> [subject] <https://example.org/topics#astronomy>
 
-Clause 270.
+Clause 274.
 
 ### under(<https://example.org/topics#astronomy>, [science])
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph, `V` = [science]
 
@@ -173,7 +177,7 @@ Clause 252, line 19:
 
 ### <https://example.org/topics#astronomy> [falls under] [science]
 
-Clause 840:
+Clause 844:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph
 
@@ -181,11 +185,11 @@ Clause 840:
 
 ### <https://example.org/topics#astronomy> <http://www.w3.org/2004/02/skos/core#broader> [science]
 
-Clause 260.
+Clause 264.
 
 ### title(<https://example.org/books#stars>, Counting Stars)
 
-Clause 248, line 17:
+Clause 252, line 17:
 
 `S` = <https://example.org/books#stars>, `O` = `literal('Counting Stars', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Counting Stars
 
@@ -195,7 +199,7 @@ Clause 248, line 17:
 
 ### <https://example.org/books#stars> [title] `literal('Counting Stars', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 268.
+Clause 272.
 
 ### suitable(<https://example.org/books#ice>)
 
@@ -209,7 +213,7 @@ Clause 2, line 29:
 
 ### topic(<https://example.org/books#ice>, <https://example.org/topics#glaciers>)
 
-Clause 250, line 18:
+Clause 254, line 18:
 
 `S` = <https://example.org/books#ice>, `O` = <https://example.org/topics#glaciers>, `G` = default\_graph, `V` = <https://example.org/topics#glaciers>
 
@@ -219,11 +223,11 @@ Clause 250, line 18:
 
 ### <https://example.org/books#ice> [subject] <https://example.org/topics#glaciers>
 
-Clause 273.
+Clause 277.
 
 ### under(<https://example.org/topics#glaciers>, [science])
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph, `V` = [science]
 
@@ -233,7 +237,7 @@ Clause 252, line 19:
 
 ### <https://example.org/topics#glaciers> [falls under] [science]
 
-Clause 840:
+Clause 844:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph
 
@@ -241,11 +245,11 @@ Clause 840:
 
 ### <https://example.org/topics#glaciers> <http://www.w3.org/2004/02/skos/core#broader> [science]
 
-Clause 261.
+Clause 265.
 
 ### title(<https://example.org/books#ice>, Rivers of Ice)
 
-Clause 248, line 17:
+Clause 252, line 17:
 
 `S` = <https://example.org/books#ice>, `O` = `literal('Rivers of Ice', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Rivers of Ice
 
@@ -255,11 +259,11 @@ Clause 248, line 17:
 
 ### <https://example.org/books#ice> [title] `literal('Rivers of Ice', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 272.
+Clause 276.
 
 ### title(<https://example.org/books#bread>, Bread for Beginners)
 
-Clause 248, line 17:
+Clause 252, line 17:
 
 `S` = <https://example.org/books#bread>, `O` = `literal('Bread for Beginners', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Bread for Beginners
 
@@ -269,47 +273,47 @@ Clause 248, line 17:
 
 ### <https://example.org/books#bread> [title] `literal('Bread for Beginners', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 275.
+Clause 279.
 
 ### incomplete(<https://example.org/books#ice>)
 
 Clause 3, line 35:
 
-?problem = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?book = <https://example.org/books#ice>
+?problem = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?book = <https://example.org/books#ice>
 
-- report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
-### report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+### report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
-Clause 255, line 20:
+Clause 259, line 20:
 
-`S` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `O` = <https://example.org/books#ice>, `G` = default\_graph, `V` = <https://example.org/books#ice>
+`S` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `O` = <https://example.org/books#ice>, `G` = default\_graph, `V` = <https://example.org/books#ice>
 
-- `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [focus node] <https://example.org/books#ice>
-- md:resource(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
+- `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [focus node] <https://example.org/books#ice>
+- md:resource(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
 - md:value(<https://example.org/books#ice>, <https://example.org/books#ice>)
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [focus node] <https://example.org/books#ice>
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [focus node] <https://example.org/books#ice>
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+### `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
-Clause 909:
+Clause 913:
 
-`S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`
+`S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`
 
 - `sh_violation(bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
 ### `sh_violation(bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
-Clause 1053:
+Clause 1057:
 
 `F` = <https://example.org/books#ice>, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1
 
@@ -318,7 +322,7 @@ Clause 1053:
 
 ### `sh_focus_1(iri('https://example.org/books#ice'), sh_via(0, iri('https://example.org/books#ice'), 'sh_target'))`
 
-Clause 1038:
+Clause 1042:
 
 `F` = <https://example.org/books#ice>, `X` = sh\_target, `V` = <https://example.org/books#ice>
 
@@ -327,7 +331,7 @@ Clause 1038:
 
 ### `sh_focus_0(iri('https://example.org/books#ice'), 'sh_target')`
 
-Clause 1034:
+Clause 1038:
 
 `F` = <https://example.org/books#ice>
 
@@ -335,7 +339,7 @@ Clause 1034:
 
 ### `sh_target_0(iri('https://example.org/books#ice'))`
 
-Clause 1032:
+Clause 1036:
 
 `F` = <https://example.org/books#ice>
 
@@ -343,7 +347,7 @@ Clause 1032:
 
 ### `sh_instance(iri('https://example.org/books#ice'), iri('https://example.org/books#Book'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/books#ice>, `C` = <https://example.org/books#Book>, `G` = default\_graph
 
@@ -352,11 +356,11 @@ Clause 872:
 
 ### <https://example.org/books#ice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/books#Book>
 
-Clause 271.
+Clause 275.
 
 ### `sh_issue_1(iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1')`
 
-Clause 1050:
+Clause 1054:
 
 `F` = <https://example.org/books#ice>, `V` = ?A, `Values` = "\[\]", `N` = 0
 
@@ -364,17 +368,17 @@ Clause 1050:
 - `ent_count([], 0)`
 - 0 \< 1
 
-### `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+### `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 
-Clause 903:
+Clause 907:
 
-`G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`
+`G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`
 
 - `ent_graph('default_graph')`
 
 ### `ent_graph('default_graph')`
 
-Clause 314:
+Clause 318:
 
 `S` = <https://example.org/topics#biology>, `P` = <http://www.w3.org/2004/02/skos/core#broader>, `O` = [science], `G` = default\_graph
 
@@ -382,7 +386,7 @@ Clause 314:
 
 ### topic(<https://example.org/books#bread>, <https://example.org/topics#baking>)
 
-Clause 250, line 18:
+Clause 254, line 18:
 
 `S` = <https://example.org/books#bread>, `O` = <https://example.org/topics#baking>, `G` = default\_graph, `V` = <https://example.org/topics#baking>
 
@@ -392,11 +396,11 @@ Clause 250, line 18:
 
 ### <https://example.org/books#bread> [subject] <https://example.org/topics#baking>
 
-Clause 277.
+Clause 281.
 
 ### under(<https://example.org/topics#biology>, [science])
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph, `V` = [science]
 
@@ -406,7 +410,7 @@ Clause 252, line 19:
 
 ### under(<https://example.org/topics#whales>, <https://example.org/topics#biology>)
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph, `V` = <https://example.org/topics#biology>
 
@@ -416,7 +420,7 @@ Clause 252, line 19:
 
 ### under(<https://example.org/topics#baking>, <https://example.org/topics#cooking>)
 
-Clause 252, line 19:
+Clause 256, line 19:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph, `V` = <https://example.org/topics#cooking>
 
@@ -426,7 +430,7 @@ Clause 252, line 19:
 
 ### <https://example.org/topics#baking> [falls under] <https://example.org/topics#cooking>
 
-Clause 840:
+Clause 844:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph
 
@@ -434,11 +438,11 @@ Clause 840:
 
 ### <https://example.org/topics#baking> <http://www.w3.org/2004/02/skos/core#broader> <https://example.org/topics#cooking>
 
-Clause 262.
+Clause 266.
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrower> <https://example.org/topics#biology>
 
-Clause 842:
+Clause 846:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph
 
@@ -446,7 +450,7 @@ Clause 842:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/2004/02/skos/core#narrower> <https://example.org/topics#whales>
 
-Clause 842:
+Clause 846:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -454,7 +458,7 @@ Clause 842:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrower> <https://example.org/topics#astronomy>
 
-Clause 842:
+Clause 846:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph
 
@@ -462,7 +466,7 @@ Clause 842:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrower> <https://example.org/topics#glaciers>
 
-Clause 842:
+Clause 846:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph
 
@@ -470,7 +474,7 @@ Clause 842:
 
 ### <https://example.org/topics#cooking> <http://www.w3.org/2004/02/skos/core#narrower> <https://example.org/topics#baking>
 
-Clause 842:
+Clause 846:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph
 
@@ -478,7 +482,7 @@ Clause 842:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#biology>
 
-Clause 844:
+Clause 848:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph
 
@@ -486,7 +490,7 @@ Clause 844:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#whales>
 
-Clause 844:
+Clause 848:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -494,7 +498,7 @@ Clause 844:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#astronomy>
 
-Clause 844:
+Clause 848:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph
 
@@ -502,7 +506,7 @@ Clause 844:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#glaciers>
 
-Clause 844:
+Clause 848:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph
 
@@ -510,7 +514,7 @@ Clause 844:
 
 ### <https://example.org/topics#cooking> <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#baking>
 
-Clause 844:
+Clause 848:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph
 
@@ -518,7 +522,7 @@ Clause 844:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <https://example.org/topics#whales>
 
-Clause 863:
+Clause 867:
 
 `S` = [science], `M` = <https://example.org/topics#biology>, `G` = default\_graph, `O` = <https://example.org/topics#whales>
 
@@ -527,7 +531,7 @@ Clause 863:
 
 ### <http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#Concept>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>
 
@@ -536,7 +540,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#ConceptScheme>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>
 
@@ -545,7 +549,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#Collection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#Collection>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>
 
@@ -554,7 +558,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#OrderedCollection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#OrderedCollection>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>
 
@@ -563,7 +567,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#inScheme>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -572,7 +576,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hasTopConcept>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -581,7 +585,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#topConceptOf>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -590,7 +594,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#semanticRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#semanticRelation>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -599,7 +603,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broader>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -608,7 +612,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrower>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -617,7 +621,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#related>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -626,7 +630,7 @@ Clause 865:
 
 ### [falls under] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = [falls under], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -635,7 +639,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -644,7 +648,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#member>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -653,7 +657,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#memberList> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#memberList>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -662,7 +666,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#mappingRelation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#mappingRelation>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -671,7 +675,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#closeMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -680,7 +684,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -689,7 +693,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broadMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broadMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -698,7 +702,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -707,7 +711,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#ObjectProperty>
 
@@ -716,7 +720,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#label>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#prefLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2000/01/rdf-schema#label>
 
@@ -725,7 +729,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#prefLabel>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -734,7 +738,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#prefLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
@@ -743,7 +747,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#label>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#altLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2000/01/rdf-schema#label>
 
@@ -752,7 +756,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#altLabel>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -761,7 +765,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#altLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
@@ -770,7 +774,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#label>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hiddenLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2000/01/rdf-schema#label>
 
@@ -779,7 +783,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hiddenLabel>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -788,7 +792,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hiddenLabel>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
@@ -797,7 +801,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#changeNote> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#changeNote>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -806,7 +810,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#changeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#changeNote>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -815,7 +819,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#definition>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -824,7 +828,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#definition>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -833,7 +837,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#editorialNote> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#editorialNote>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -842,7 +846,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#editorialNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#editorialNote>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -851,7 +855,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#example> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#example>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -860,7 +864,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#example> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#example>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -869,7 +873,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#historyNote> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#historyNote>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -878,7 +882,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#historyNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#historyNote>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -887,7 +891,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#note>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#scopeNote>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#note>
 
@@ -896,7 +900,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#scopeNote>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -905,7 +909,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#note>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
@@ -914,7 +918,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#notation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#notation>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#DatatypeProperty>
 
@@ -923,7 +927,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#ConceptScheme>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#inScheme>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/2004/02/skos/core#ConceptScheme>
 
@@ -932,7 +936,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2004/02/skos/core#ConceptScheme>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hasTopConcept>, `P` = <http://www.w3.org/2000/01/rdf-schema#domain>, `O` = <http://www.w3.org/2004/02/skos/core#ConceptScheme>
 
@@ -941,7 +945,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#hasTopConcept>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/2004/02/skos/core#Concept>
 
@@ -950,7 +954,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#inScheme>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#topConceptOf>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#inScheme>
 
@@ -959,7 +963,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/2004/02/skos/core#hasTopConcept>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#topConceptOf>, `P` = <http://www.w3.org/2002/07/owl#inverseOf>, `O` = <http://www.w3.org/2004/02/skos/core#hasTopConcept>
 
@@ -968,7 +972,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#semanticRelation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#semanticRelation>, `P` = <http://www.w3.org/2000/01/rdf-schema#domain>, `O` = <http://www.w3.org/2004/02/skos/core#Concept>
 
@@ -977,7 +981,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#semanticRelation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#semanticRelation>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/2004/02/skos/core#Concept>
 
@@ -986,7 +990,7 @@ Clause 865:
 
 ### [falls under] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = [falls under], `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
@@ -995,7 +999,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
@@ -1004,7 +1008,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#related>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
@@ -1013,7 +1017,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#mappingRelation> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#mappingRelation>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#semanticRelation>
 
@@ -1022,7 +1026,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [falls under]
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broader>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = [falls under]
 
@@ -1031,7 +1035,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#narrowerTransitive>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrower>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>
 
@@ -1040,7 +1044,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/2004/02/skos/core#narrower>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broader>, `P` = <http://www.w3.org/2002/07/owl#inverseOf>, `O` = <http://www.w3.org/2004/02/skos/core#narrower>
 
@@ -1049,7 +1053,7 @@ Clause 865:
 
 ### [falls under] <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/2004/02/skos/core#narrowerTransitive>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = [falls under], `P` = <http://www.w3.org/2002/07/owl#inverseOf>, `O` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>
 
@@ -1058,7 +1062,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2004/02/skos/core#Collection>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#member>, `P` = <http://www.w3.org/2000/01/rdf-schema#domain>, `O` = <http://www.w3.org/2004/02/skos/core#Collection>
 
@@ -1067,7 +1071,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#memberList> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2004/02/skos/core#OrderedCollection>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#memberList>, `P` = <http://www.w3.org/2000/01/rdf-schema#domain>, `O` = <http://www.w3.org/2004/02/skos/core#OrderedCollection>
 
@@ -1076,7 +1080,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#OrderedCollection> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Collection>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#OrderedCollection>, `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `O` = <http://www.w3.org/2004/02/skos/core#Collection>
 
@@ -1085,7 +1089,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#memberList> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#memberList>, `P` = <http://www.w3.org/2000/01/rdf-schema#range>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#List>
 
@@ -1094,7 +1098,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#memberList> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#memberList>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#FunctionalProperty>
 
@@ -1103,7 +1107,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#closeMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
@@ -1112,7 +1116,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#closeMatch>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#closeMatch>
 
@@ -1121,7 +1125,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broadMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broadMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
@@ -1130,7 +1134,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broadMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#broader>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broadMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#broader>
 
@@ -1139,7 +1143,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
@@ -1148,7 +1152,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#narrower>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#narrower>
 
@@ -1157,7 +1161,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#mappingRelation>
 
@@ -1166,7 +1170,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#related>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = <http://www.w3.org/2004/02/skos/core#related>
 
@@ -1175,7 +1179,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#broadMatch> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/2004/02/skos/core#narrowMatch>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#broadMatch>, `P` = <http://www.w3.org/2002/07/owl#inverseOf>, `O` = <http://www.w3.org/2004/02/skos/core#narrowMatch>
 
@@ -1184,7 +1188,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#related>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
@@ -1193,7 +1197,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
@@ -1202,7 +1206,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#closeMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
@@ -1211,7 +1215,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#SymmetricProperty>
 
@@ -1220,7 +1224,7 @@ Clause 865:
 
 ### [falls under] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = [falls under], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
@@ -1229,7 +1233,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#narrowerTransitive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
@@ -1238,7 +1242,7 @@ Clause 865:
 
 ### <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
-Clause 865:
+Clause 869:
 
 `G` = default\_graph, `S` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#TransitiveProperty>
 
@@ -1247,7 +1251,7 @@ Clause 865:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/2004/02/skos/core#semanticRelation> [science]
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph
 
@@ -1255,7 +1259,7 @@ Clause 836:
 
 ### <https://example.org/topics#whales> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#biology>
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -1263,7 +1267,7 @@ Clause 836:
 
 ### <https://example.org/topics#astronomy> <http://www.w3.org/2004/02/skos/core#semanticRelation> [science]
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph
 
@@ -1271,7 +1275,7 @@ Clause 836:
 
 ### <https://example.org/topics#glaciers> <http://www.w3.org/2004/02/skos/core#semanticRelation> [science]
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph
 
@@ -1279,7 +1283,7 @@ Clause 836:
 
 ### <https://example.org/topics#baking> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#cooking>
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph
 
@@ -1287,7 +1291,7 @@ Clause 836:
 
 ### <https://example.org/topics#whales> <http://www.w3.org/2004/02/skos/core#semanticRelation> [science]
 
-Clause 836:
+Clause 840:
 
 `S` = <https://example.org/topics#whales>, `O` = [science], `G` = default\_graph
 
@@ -1295,7 +1299,7 @@ Clause 836:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#biology>
 
-Clause 837:
+Clause 841:
 
 `S` = [science], `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -1303,7 +1307,7 @@ Clause 837:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#whales>
 
-Clause 837:
+Clause 841:
 
 `S` = <https://example.org/topics#biology>, `O` = <https://example.org/topics#whales>, `G` = default\_graph
 
@@ -1311,7 +1315,7 @@ Clause 837:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#astronomy>
 
-Clause 837:
+Clause 841:
 
 `S` = [science], `O` = <https://example.org/topics#astronomy>, `G` = default\_graph
 
@@ -1319,7 +1323,7 @@ Clause 837:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#glaciers>
 
-Clause 837:
+Clause 841:
 
 `S` = [science], `O` = <https://example.org/topics#glaciers>, `G` = default\_graph
 
@@ -1327,7 +1331,7 @@ Clause 837:
 
 ### <https://example.org/topics#cooking> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#baking>
 
-Clause 837:
+Clause 841:
 
 `S` = <https://example.org/topics#cooking>, `O` = <https://example.org/topics#baking>, `G` = default\_graph
 
@@ -1335,7 +1339,7 @@ Clause 837:
 
 ### [science] <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#whales>
 
-Clause 837:
+Clause 841:
 
 `S` = [science], `O` = <https://example.org/topics#whales>, `G` = default\_graph
 
@@ -1343,7 +1347,7 @@ Clause 837:
 
 ### <https://example.org/topics#biology> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#biology>, `O` = [science], `G` = default\_graph
 
@@ -1351,7 +1355,7 @@ Clause 834:
 
 ### <https://example.org/topics#whales> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#whales>, `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -1359,7 +1363,7 @@ Clause 834:
 
 ### <https://example.org/topics#astronomy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#astronomy>, `O` = [science], `G` = default\_graph
 
@@ -1367,7 +1371,7 @@ Clause 834:
 
 ### <https://example.org/topics#glaciers> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#glaciers>, `O` = [science], `G` = default\_graph
 
@@ -1375,7 +1379,7 @@ Clause 834:
 
 ### <https://example.org/topics#baking> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#baking>, `O` = <https://example.org/topics#cooking>, `G` = default\_graph
 
@@ -1383,7 +1387,7 @@ Clause 834:
 
 ### [science] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = [science], `O` = <https://example.org/topics#biology>, `G` = default\_graph
 
@@ -1391,32 +1395,32 @@ Clause 834:
 
 ### <https://example.org/topics#cooking> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept>
 
-Clause 834:
+Clause 838:
 
 `S` = <https://example.org/topics#cooking>, `O` = <https://example.org/topics#baking>, `G` = default\_graph
 
 - <https://example.org/topics#cooking> <http://www.w3.org/2004/02/skos/core#semanticRelation> <https://example.org/topics#baking>
 
-### `skolem(903, 'Report', ['default_graph'])` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport>
+### `skolem(907, 'Report', ['default_graph'])` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport>
 
-Clause 905:
+Clause 909:
 
-`Report` = `skolem(903, 'Report', ['default_graph'])`, `G` = default\_graph
+`Report` = `skolem(907, 'Report', ['default_graph'])`, `G` = default\_graph
 
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 
-### `skolem(903, 'Report', ['default_graph'])` <http://www.w3.org/ns/shacl#conforms> `literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))`
+### `skolem(907, 'Report', ['default_graph'])` <http://www.w3.org/ns/shacl#conforms> `literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean'))`
 
-Clause 907:
+Clause 911:
 
-`Report` = `skolem(903, 'Report', ['default_graph'])`, `G` = default\_graph
+`Report` = `skolem(907, 'Report', ['default_graph'])`, `G` = default\_graph
 
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_any('default_graph')`
 
 ### `sh_any('default_graph')`
 
-Clause 904:
+Clause 908:
 
 `G` = default\_graph, `_0` = `bnode('reading-list-md.ttl', 'b1')`, `_1` = <https://example.org/books#ice>, `_2` = <http://purl.org/dc/terms/creator>, `_3` = sh\_none, `_4` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `_5` = sh\_none, `I` = sh\_c\_1, `_6` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
@@ -1424,77 +1428,77 @@ Clause 904:
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 - `sh_disallowed(iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(903, 'Report', ['default_graph'])` <http://www.w3.org/ns/shacl#result> `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`
+### `skolem(907, 'Report', ['default_graph'])` <http://www.w3.org/ns/shacl#result> `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult>
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult>
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#sourceShape> `bnode('reading-list-md.ttl', 'b1')`
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#sourceShape> `bnode('reading-list-md.ttl', 'b1')`
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent>
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent>
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation>
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation>
 
-Clause 910:
+Clause 914:
 
-`Result` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(903, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
+`Result` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Report` = `skolem(907, 'Report', ['default_graph'])`, `Severity` = <http://www.w3.org/ns/shacl#Violation>
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 - `sh_constraint('sh_c_1', iri('http://www.w3.org/ns/shacl#Violation'))`
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#resultPath> <http://purl.org/dc/terms/creator>
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` <http://www.w3.org/ns/shacl#resultPath> <http://purl.org/dc/terms/creator>
 
-Clause 911:
+Clause 915:
 
-`R` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph
+`R` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 - <http://purl.org/dc/terms/creator> \!= sh\_none
 
-### `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [message] `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
+### `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [message] `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 913:
+Clause 917:
 
-`R` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Message` = `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
+`R` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `S` = `bnode('reading-list-md.ttl', 'b1')`, `F` = <https://example.org/books#ice>, `P` = <http://purl.org/dc/terms/creator>, `V` = sh\_none, `C` = <http://www.w3.org/ns/shacl#MinCountConstraintComponent>, `K` = sh\_none, `I` = sh\_c\_1, `X` = `sh_via(0, iri('https://example.org/books#ice'), 'sh_target')`, `G` = default\_graph, `Message` = `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 - `sh_constraint_message('sh_c_1', literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string')))`
 
 ### `sh_focus_0(iri('https://example.org/books#whale'), 'sh_target')`
 
-Clause 1034:
+Clause 1038:
 
 `F` = <https://example.org/books#whale>
 
@@ -1502,7 +1506,7 @@ Clause 1034:
 
 ### `sh_target_0(iri('https://example.org/books#whale'))`
 
-Clause 1032:
+Clause 1036:
 
 `F` = <https://example.org/books#whale>
 
@@ -1510,7 +1514,7 @@ Clause 1032:
 
 ### `sh_instance(iri('https://example.org/books#whale'), iri('https://example.org/books#Book'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/books#whale>, `C` = <https://example.org/books#Book>, `G` = default\_graph
 
@@ -1519,11 +1523,11 @@ Clause 872:
 
 ### <https://example.org/books#whale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/books#Book>
 
-Clause 263.
+Clause 267.
 
 ### `sh_focus_0(iri('https://example.org/books#stars'), 'sh_target')`
 
-Clause 1034:
+Clause 1038:
 
 `F` = <https://example.org/books#stars>
 
@@ -1531,7 +1535,7 @@ Clause 1034:
 
 ### `sh_target_0(iri('https://example.org/books#stars'))`
 
-Clause 1032:
+Clause 1036:
 
 `F` = <https://example.org/books#stars>
 
@@ -1539,7 +1543,7 @@ Clause 1032:
 
 ### `sh_instance(iri('https://example.org/books#stars'), iri('https://example.org/books#Book'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/books#stars>, `C` = <https://example.org/books#Book>, `G` = default\_graph
 
@@ -1548,11 +1552,11 @@ Clause 872:
 
 ### <https://example.org/books#stars> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/books#Book>
 
-Clause 267.
+Clause 271.
 
 ### `sh_focus_0(iri('https://example.org/books#bread'), 'sh_target')`
 
-Clause 1034:
+Clause 1038:
 
 `F` = <https://example.org/books#bread>
 
@@ -1560,7 +1564,7 @@ Clause 1034:
 
 ### `sh_target_0(iri('https://example.org/books#bread'))`
 
-Clause 1032:
+Clause 1036:
 
 `F` = <https://example.org/books#bread>
 
@@ -1568,7 +1572,7 @@ Clause 1032:
 
 ### `sh_instance(iri('https://example.org/books#bread'), iri('https://example.org/books#Book'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/books#bread>, `C` = <https://example.org/books#Book>, `G` = default\_graph
 
@@ -1577,11 +1581,11 @@ Clause 872:
 
 ### <https://example.org/books#bread> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/books#Book>
 
-Clause 274.
+Clause 278.
 
 ### `sh_focus_1(iri('https://example.org/books#whale'), sh_via(0, iri('https://example.org/books#whale'), 'sh_target'))`
 
-Clause 1038:
+Clause 1042:
 
 `F` = <https://example.org/books#whale>, `X` = sh\_target, `V` = <https://example.org/books#whale>
 
@@ -1590,7 +1594,7 @@ Clause 1038:
 
 ### `sh_focus_1(iri('https://example.org/books#stars'), sh_via(0, iri('https://example.org/books#stars'), 'sh_target'))`
 
-Clause 1038:
+Clause 1042:
 
 `F` = <https://example.org/books#stars>, `X` = sh\_target, `V` = <https://example.org/books#stars>
 
@@ -1599,7 +1603,7 @@ Clause 1038:
 
 ### `sh_focus_1(iri('https://example.org/books#bread'), sh_via(0, iri('https://example.org/books#bread'), 'sh_target'))`
 
-Clause 1038:
+Clause 1042:
 
 `F` = <https://example.org/books#bread>, `X` = sh\_target, `V` = <https://example.org/books#bread>
 
@@ -1608,7 +1612,7 @@ Clause 1038:
 
 ### `sh_path_0(iri('https://example.org/books#whale'), literal('A. Shore', datatype('http://www.w3.org/2001/XMLSchema#string')))`
 
-Clause 1044:
+Clause 1048:
 
 `X` = <https://example.org/books#whale>, `Y` = `literal('A. Shore', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
@@ -1617,11 +1621,11 @@ Clause 1044:
 
 ### <https://example.org/books#whale> <http://purl.org/dc/terms/creator> `literal('A. Shore', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 265.
+Clause 269.
 
 ### `sh_path_0(iri('https://example.org/books#stars'), literal('B. Night', datatype('http://www.w3.org/2001/XMLSchema#string')))`
 
-Clause 1044:
+Clause 1048:
 
 `X` = <https://example.org/books#stars>, `Y` = `literal('B. Night', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
@@ -1630,11 +1634,11 @@ Clause 1044:
 
 ### <https://example.org/books#stars> <http://purl.org/dc/terms/creator> `literal('B. Night', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 269.
+Clause 273.
 
 ### `sh_path_0(iri('https://example.org/books#bread'), literal('C. Oven', datatype('http://www.w3.org/2001/XMLSchema#string')))`
 
-Clause 1044:
+Clause 1048:
 
 `X` = <https://example.org/books#bread>, `Y` = `literal('C. Oven', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
@@ -1643,11 +1647,11 @@ Clause 1044:
 
 ### <https://example.org/books#bread> <http://purl.org/dc/terms/creator> `literal('C. Oven', datatype('http://www.w3.org/2001/XMLSchema#string'))`
 
-Clause 276.
+Clause 280.
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#Concept'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#Concept>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -1656,7 +1660,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#ConceptScheme'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#ConceptScheme>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -1665,7 +1669,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#Collection'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#Collection>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -1674,7 +1678,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#OrderedCollection'), iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#OrderedCollection>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -1683,7 +1687,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#inScheme'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#inScheme>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1692,7 +1696,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#hasTopConcept'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#hasTopConcept>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1701,7 +1705,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#topConceptOf'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#topConceptOf>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1710,7 +1714,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#semanticRelation'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#semanticRelation>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1719,7 +1723,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#broader'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#broader>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1728,7 +1732,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#narrower'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#narrower>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1737,7 +1741,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#related'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#related>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1746,7 +1750,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = [falls under], `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1755,7 +1759,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1764,7 +1768,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#member'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#member>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1773,7 +1777,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#memberList>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1782,7 +1786,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#mappingRelation'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#mappingRelation>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1791,7 +1795,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#closeMatch>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1800,7 +1804,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1809,7 +1813,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#broadMatch'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#broadMatch>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1818,7 +1822,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#narrowMatch'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#narrowMatch>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1827,7 +1831,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/2002/07/owl#ObjectProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `C` = <http://www.w3.org/2002/07/owl#ObjectProperty>, `G` = default\_graph
 
@@ -1836,7 +1840,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#prefLabel'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#prefLabel>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1845,7 +1849,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#altLabel'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#altLabel>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1854,7 +1858,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#hiddenLabel'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#hiddenLabel>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1863,7 +1867,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#changeNote'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#changeNote>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1872,7 +1876,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#definition'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#definition>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1881,7 +1885,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#editorialNote'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#editorialNote>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1890,7 +1894,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#example'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#example>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1899,7 +1903,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#historyNote'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#historyNote>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1908,7 +1912,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#scopeNote'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#scopeNote>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1917,7 +1921,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#note'), iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#note>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -1926,7 +1930,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#notation'), iri('http://www.w3.org/2002/07/owl#DatatypeProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#notation>, `C` = <http://www.w3.org/2002/07/owl#DatatypeProperty>, `G` = default\_graph
 
@@ -1935,7 +1939,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#memberList'), iri('http://www.w3.org/2002/07/owl#FunctionalProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#memberList>, `C` = <http://www.w3.org/2002/07/owl#FunctionalProperty>, `G` = default\_graph
 
@@ -1944,7 +1948,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#related'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#related>, `C` = <http://www.w3.org/2002/07/owl#SymmetricProperty>, `G` = default\_graph
 
@@ -1953,7 +1957,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#relatedMatch'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#relatedMatch>, `C` = <http://www.w3.org/2002/07/owl#SymmetricProperty>, `G` = default\_graph
 
@@ -1962,7 +1966,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#closeMatch'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#closeMatch>, `C` = <http://www.w3.org/2002/07/owl#SymmetricProperty>, `G` = default\_graph
 
@@ -1971,7 +1975,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/2002/07/owl#SymmetricProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `C` = <http://www.w3.org/2002/07/owl#SymmetricProperty>, `G` = default\_graph
 
@@ -1980,7 +1984,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#broaderTransitive'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = [falls under], `C` = <http://www.w3.org/2002/07/owl#TransitiveProperty>, `G` = default\_graph
 
@@ -1989,7 +1993,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#narrowerTransitive'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, `C` = <http://www.w3.org/2002/07/owl#TransitiveProperty>, `G` = default\_graph
 
@@ -1998,7 +2002,7 @@ Clause 872:
 
 ### `sh_instance(iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('http://www.w3.org/2002/07/owl#TransitiveProperty'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <http://www.w3.org/2004/02/skos/core#exactMatch>, `C` = <http://www.w3.org/2002/07/owl#TransitiveProperty>, `G` = default\_graph
 
@@ -2007,7 +2011,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/books#BookShape'), iri('http://www.w3.org/ns/shacl#NodeShape'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/books#BookShape>, `C` = <http://www.w3.org/ns/shacl#NodeShape>, `G` = default\_graph
 
@@ -2016,11 +2020,11 @@ Clause 872:
 
 ### <https://example.org/books#BookShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape>
 
-Clause 278.
+Clause 282.
 
 ### `sh_instance(iri('https://example.org/topics#biology'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#biology>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2029,7 +2033,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#whales'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#whales>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2038,7 +2042,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#astronomy'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#astronomy>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2047,7 +2051,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#glaciers'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#glaciers>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2056,7 +2060,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#baking'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#baking>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2065,7 +2069,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#science'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = [science], `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2074,7 +2078,7 @@ Clause 872:
 
 ### `sh_instance(iri('https://example.org/topics#cooking'), iri('http://www.w3.org/2004/02/skos/core#Concept'), 'default_graph')`
 
-Clause 872:
+Clause 876:
 
 `X` = <https://example.org/topics#cooking>, `C` = <http://www.w3.org/2004/02/skos/core#Concept>, `G` = default\_graph
 
@@ -2093,21 +2097,21 @@ Clause 8, line 55:
 
 Clause 5, line 45:
 
-?book = <https://example.org/books#ice>, ?title = Rivers of Ice, ?problem = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?reason = Name an author.
+?book = <https://example.org/books#ice>, ?title = Rivers of Ice, ?problem = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?reason = Name an author.
 
 - suitable(<https://example.org/books#ice>)
 - title(<https://example.org/books#ice>, Rivers of Ice)
-- report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
-- reason(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
 
-### reason(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
+### reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
 
-Clause 257, line 21:
+Clause 261, line 21:
 
-`S` = `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `O` = `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Name an author.
+`S` = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, `O` = `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`, `G` = default\_graph, `V` = Name an author.
 
-- `skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [message] `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
-- md:resource(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
+- `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])` [message] `literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`
+- md:resource(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
 - md:value(`literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`, Name an author.)
 
 ### check 1 holds(Moby Whale)
@@ -2131,6 +2135,17 @@ Clause 10, line 61:
 - every ?B for waiting(Counting Stars, ?B): \[\]
 - 0 = count(\[\])
 - 0 = 0
+
+### check 2 holds(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+
+Clause 14, line 67:
+
+?problem = `skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?book = <https://example.org/books#ice>, ?title = Rivers of Ice, ?reason = Name an author.
+
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- title(<https://example.org/books#ice>, Rivers of Ice)
+- reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
+- waiting(Rivers of Ice, Name an author.)
 
 ## Derived facts
 
@@ -2298,16 +2313,16 @@ Clause 10, line 61:
 
 ### `ent_report(C, D, E, F)`
 
-- `ent_report(skolem(903, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')`
-- `ent_report(skolem(903, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')`
-- `ent_report(skolem(903, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/books#ice'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), bnode('reading-list-md.ttl', 'b1'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('http://purl.org/dc/terms/creator'), 'default_graph')`
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')`
+- `ent_report(skolem(907, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')`
+- `ent_report(skolem(907, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('false', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')`
+- `ent_report(skolem(907, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#result'), skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationResult'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/books#ice'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceShape'), bnode('reading-list-md.ttl', 'b1'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#sourceConstraintComponent'), iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultSeverity'), iri('http://www.w3.org/ns/shacl#Violation'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultPath'), iri('http://purl.org/dc/terms/creator'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')`
 
 ### `ent_graph(C)`
 
@@ -2315,7 +2330,7 @@ Clause 10, line 61:
 
 ### `sh_report(C, D)`
 
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 
 ### `sh_violation(C, D, E, F, G, H, I, J, K)`
 
@@ -2323,7 +2338,7 @@ Clause 10, line 61:
 
 ### `sh_result(C, D, E, F, G, H, I, J, K, L)`
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
 ### `sh_focus_0(C, D)`
 
@@ -2409,7 +2424,7 @@ Clause 10, line 61:
 
 ### report(?C, ?D)
 
-- report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
 ### question 2(?C, ?D)
 
@@ -2421,7 +2436,7 @@ Clause 10, line 61:
 
 ### reason(?C, ?D)
 
-- reason(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
+- reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
 
 ### check 1 holds(?C)
 
@@ -2429,6 +2444,14 @@ Clause 10, line 61:
 - check 1 holds(Counting Stars)
 
 ### check 1 fails(?C)
+
+No answers.
+
+### check 2 holds(?C, ?D)
+
+- check 2 holds(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+
+### check 2 fails(?C, ?D)
 
 No answers.
 
@@ -2877,7 +2900,7 @@ No answers.
 
 ### `sh_report(B4, C4)`
 
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 
 ### `sh_any('default_graph')`
 
@@ -2889,15 +2912,15 @@ Yes.
 
 ### `sh_result(L4, M4, N4, O4, P4, Q4, R4, S4, T4, U4)`
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
 ### `sh_report(V4, 'default_graph')`
 
-- `sh_report(skolem(903, 'Report', ['default_graph']), 'default_graph')`
+- `sh_report(skolem(907, 'Report', ['default_graph']), 'default_graph')`
 
 ### `sh_result(_126, _127, _128, Z4, _130, _131, _132, _133, _134, F5)`
 
-- `sh_result(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
+- `sh_result(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph')`
 
 ### `sh_result(G5, _137, _138, _139, _140, _141, source(M5), _143, _144, P5)`
 
@@ -3428,7 +3451,7 @@ No answers.
 
 ### report(?O9, ?P9)
 
-- report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
 ### `rdf(Q9, iri('http://www.w3.org/ns/shacl#focusNode'), R9, S9)`
 
@@ -3436,9 +3459,9 @@ No answers.
 
 ### `ent_report(T9, iri('http://www.w3.org/ns/shacl#focusNode'), U9, V9)`
 
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/books#ice'), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#focusNode'), iri('https://example.org/books#ice'), 'default_graph')`
 
-### md:resource(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
+### md:resource(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`)
 
 Yes.
 
@@ -3468,11 +3491,11 @@ No answers.
 
 ### report(?C10, <https://example.org/books#ice>)
 
-- report(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+- report(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
-### reason(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?D10)
+### reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, ?D10)
 
-- reason(`skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
+- reason(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, Name an author.)
 
 ### `rdf(E10, iri('http://www.w3.org/ns/shacl#resultMessage'), F10, G10)`
 
@@ -3480,7 +3503,7 @@ No answers.
 
 ### `ent_report(H10, iri('http://www.w3.org/ns/shacl#resultMessage'), I10, J10)`
 
-- `ent_report(skolem(909, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')`
+- `ent_report(skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')`
 
 ### md:value(`literal('Name an author.', datatype('http://www.w3.org/2001/XMLSchema#string'))`, ?K10)
 
@@ -3524,6 +3547,22 @@ No answers.
 Yes.
 
 ### check 1 holds(Counting Stars)
+
+Yes.
+
+### check 2 holds(?R10, ?S10)
+
+- check 2 holds(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
+
+### waiting(Rivers of Ice, Name an author.)
+
+Yes.
+
+### check 2 fails(?T10, ?U10)
+
+No answers.
+
+### check 2 holds(`skolem(913, 'Result', [bnode('reading-list-md.ttl', 'b1'), iri('https://example.org/books#ice'), iri('http://purl.org/dc/terms/creator'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_1', sh_via(0, iri('https://example.org/books#ice'), 'sh_target'), 'default_graph'])`, <https://example.org/books#ice>)
 
 Yes.
 

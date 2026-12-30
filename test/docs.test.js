@@ -7,6 +7,7 @@ import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { parseCases } from '../ls-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
+import { runFiles } from '../tools/tutorial.js';
 import { ROOT, assert, cli, slug } from './helpers.js';
 
 const document = (path) => readFileSync(join(ROOT, path), 'utf8');
@@ -466,6 +467,10 @@ query shipping is:
     const [, own] = chapter.match(/^```text\n(- \[x\] discount\([^]*?)^```$/m), results = (page) => { const loaded = compileMd([[page, 'fare.md']]); return writeMd(run(loaded.program), loaded); };
     assert.ok(results(fare).includes(own));
     assert.match(results(fare.replace('Bob, 42', 'Bob, 18').replace('- ?age < 18', '- ?age <= 18').replace(/^## Expectations[^[]*(?:- .*\n)+/m, '')), /- \[ \] discount\(\?person\): fails for 1 of 2 answers/);
+    // The book quotes what --test-checks says of the page.
+    const [, tested] = chapter.match(/^```text\n(The page notices [^]*?)^```$/m);
+    const { stdout } = runFiles(['--test-checks', 'fare.md'], new Map([['fare.md', fare]]));
+    assert.equal(stdout, '# Test of the checks\n\n' + tested);
     // The online bookings add Carol, and the page uses all sections.
     const [, bookings] = chapter.match(/^```turtle\n([\s\S]*?)^```$/m);
     const answers = (inputs) => run(loadInputs(inputs).program).answers.join('\n');

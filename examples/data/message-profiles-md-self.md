@@ -20,6 +20,14 @@
 - from(?it, ?document, "default graph", ?message)
 - on(?it, ?date, "default graph", ?message)
 
+## Checks
+
+In an event stream, no message that speaks about itself is without origin.
+
+### stream(?stream)
+
+- count(itself(?it, "default graph", ?message)) = count(itself(?it, "default graph", ?message), retrieved(?message, ?document, ?date))
+
 [event stream]: https://w3id.org/ldes#EventStream
 [this message]: https://example.org/profile#ThisMessage
 [retrieved from]: http://purl.org/pav/retrievedFrom

@@ -225,6 +225,27 @@ No message counts when it was changed after somebody signed it.
 
 - 0 = count(broken(?message, ?key))
 
+A booking gives access or it does not.
+
+### mayNotUse(?person, ?machine)
+
+- booked(?person, ?machine, ?message)
+- 0 = count(mayUse(?person, ?machine))
+
+A message about a course counts, or there is one reason why not.
+
+### trainedOn(?person, ?machine, ?message)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- count(accepted(?message, [trained on])) * count(itself(?it, ?message), purpose(?it, [machine access], ?message)) + count(unused(?number, ?reason)) = 1
+
+### unused(?number, ?reason)
+
+- number(?envelope, ?number)
+- payload(?envelope, ?message)
+- trainedOn(?person, ?machine, ?message)
+
 ## Expectations
 
 - [x] mayUse([Alice], [laser cutter])
@@ -283,6 +304,9 @@ The page also has checks, which look at the results in a second way:
 ```text
 - [x] mayUse(?person, ?machine): holds for 2 answers, shares the rules of accepted, meantFor, signer and about
 - [x] accepted(?message, ?statement): holds for 5 answers, shares nothing
+- [x] mayNotUse(?person, ?machine): holds for 3 answers, shares the rules of mayUse, accepted, meantFor, signer and about
+- [x] trainedOn(?person, ?machine, ?message): holds for 5 answers, shares only trainedOn
+- [x] unused(?number, ?reason): holds for 3 answers, shares only number, payload and trainedOn
 ```
 
 - **Alice** has a course and a booking, from two messages that one rule combines.

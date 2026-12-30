@@ -24,8 +24,12 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 ## Check results
 
-- [x] granted(?person, ?department): holds for 2 answers, shares only clearance, signed and holder
+- [x] granted(?person, ?department): holds for 2 answers, shares only requester, department, clearance, signed and holder
 - [x] accepted(?message, ?statement): holds for 6 answers, shares only claimedMinimum
+- [x] requester(?request, ?person, ?message): holds for 5 answers, shares only requester
+- [x] says(?message, ?statement): holds for 10 answers, shares the rules of says
+- [x] claimedMinimum(?department, ?level, ?message): holds for 1 answer, shares only claimedMinimum
+- [x] refused(?person, ?department): holds for 3 answers, shares only clearance, signed, holder and requires
 
 ## What was checked
 

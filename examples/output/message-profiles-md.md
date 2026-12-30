@@ -13,3 +13,6 @@
 
 - [x] known(?name, ?document, ?date): holds for 2 answers, shares the rules of known and retrieved
 - [x] unknown(?name): holds for 1 answer, shares the rules of retrieved
+- [x] name(?person, ?name, ?graph, ?message): holds for 3 answers, shares only name
+- [x] stream(?stream): holds for 1 answer, shares only stream
+- [x] about(?it, ?digest, "default graph", ?report): holds for 1 answer, shares only about

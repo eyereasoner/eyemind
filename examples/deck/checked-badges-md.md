@@ -245,6 +245,27 @@ No message counts when it was changed after somebody signed it.
 
 - 0 = count(broken(?message, ?key))
 
+Whoever is refused asked for something, and does not get in elsewhere.
+
+### refused(?person)
+
+- requester(?request, ?person, ?message)
+- 0 = count(granted(?person))
+
+A message about a clearance is accepted for doors, or there is one reason why not.
+
+### clearance(?person, ?level, ?message)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- count(accepted(?message, [clearance])) * count(purpose(?it, [access control], ?message)) + count(unused(?number, ?reason)) = 1
+
+### unused(?number, ?reason)
+
+- number(?envelope, ?number)
+- payload(?envelope, ?message)
+- clearance(?person, ?level, ?message)
+
 ## Expectations
 
 - [x] granted([Alice])
@@ -298,6 +319,9 @@ The page also has checks, which look at the results in a second way:
 ```text
 - [x] granted(?person): holds for 2 answers, shares only clearance and purpose
 - [x] accepted(?message, ?statement): holds for 4 answers, shares nothing
+- [x] refused(?person): holds for 2 answers, shares the rules of asks, cleared, accepted, forDoors, signer and vouched
+- [x] clearance(?person, ?level, ?message): holds for 5 answers, shares only clearance
+- [x] unused(?number, ?reason): holds for 3 answers, shares only number, payload and clearance
 ```
 
 Carol gets in. The branch cannot check message 2 itself, but its digest and key are those of the

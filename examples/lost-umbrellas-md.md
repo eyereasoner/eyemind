@@ -69,6 +69,12 @@ keep it.
 
 - 0 = count(candidate(?item, ?anybody))
 
+Everything that came in is handed back, disputed or kept, and never two of these.
+
+### found(?item, ?kind, ?colour, ?place)
+
+- 1 = count(handBack(?item, ?person)) + count(disputed(?item)) + count(keep(?item))
+
 ## Expectations
 
 A name on this page is the same thing under any label.

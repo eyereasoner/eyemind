@@ -22,6 +22,10 @@
 - [x] mayBorrow(Noor, 2)
 - [x] mayBorrow(Ben, 3)
 
+### atLimit(?member)
+
+- [x] atLimit(Sam)
+
 ### toolsOut(?number)
 
 - [x] toolsOut(4)
@@ -147,6 +151,7 @@ Clause 19, line 63:
 - ?more must be a number
 - ?limit must be a number
 - 2 + 1 = 3
+- 2 \>= 1
 
 ### check 1 holds(Ben, 3)
 
@@ -161,22 +166,36 @@ Clause 19, line 63:
 - ?more must be a number
 - ?limit must be a number
 - 3 + 0 = 3
+- 3 \>= 1
 
-### check 2 holds(4)
+### check 2 holds(Sam)
 
 Clause 23, line 71:
 
-?number = 4, ?own = ?E, ?member = ?F, `List0` = \[0, 1, 3\], `Total0` = 4
+?member = Sam, ?limit = 3, ?tool = ?E, `List0` = \[drill, ladder, saw\], `Total0` = 3
+
+- atLimit(Sam)
+- limit(3)
+- every ?E for loan(Sam, ?E): \[drill, ladder, saw\]
+- 3 = count(\[drill, ladder, saw\])
+- ?limit must be a number
+- 3 = 3
+
+### check 3 holds(4)
+
+Clause 27, line 79:
+
+?number = 4, ?own = ?F, ?member = ?G, `List0` = \[0, 1, 3\], `Total0` = 4
 
 - toolsOut(4)
-- every ?E for loans(?F, ?E), ?own must be a number: \[0, 1, 3\]
+- every ?F for loans(?G, ?F), ?own must be a number: \[0, 1, 3\]
 - 4 = sum(\[0, 1, 3\])
 - ?number must be a number
 - 4 = 4
 
 ### 4 = sum(\[0, 1, 3\])
 
-Clause 205:
+Clause 209:
 
 `L` = \[0, 1, 3\], `N` = 4
 
@@ -184,52 +203,60 @@ Clause 205:
 
 ## Derived facts
 
-### question 1(?G, ?H)
+### question 1(?H, ?I)
 
 - question 1(Noor, 2)
 - question 1(Ben, 3)
 
-### mayBorrow(?G, ?H)
+### mayBorrow(?H, ?I)
 
 - mayBorrow(Noor, 2)
 - mayBorrow(Ben, 3)
 
-### loans(?G, ?H)
+### loans(?H, ?I)
 
 - loans(Sam, 3)
 - loans(Noor, 1)
 - loans(Ben, 0)
 
-### question 2(?G)
+### question 2(?H)
 
 - question 2(Sam)
 
-### atLimit(?G)
+### atLimit(?H)
 
 - atLimit(Sam)
 
-### question 3(?G)
+### question 3(?H)
 
 - question 3(4)
 
-### toolsOut(?G)
+### toolsOut(?H)
 
 - toolsOut(4)
 
-### check 1 holds(?G, ?H)
+### check 1 holds(?H, ?I)
 
 - check 1 holds(Noor, 2)
 - check 1 holds(Ben, 3)
 
-### check 1 fails(?G, ?H)
+### check 1 fails(?H, ?I)
 
 No answers.
 
-### check 2 holds(?G)
+### check 2 holds(?H)
 
-- check 2 holds(4)
+- check 2 holds(Sam)
 
-### check 2 fails(?G)
+### check 2 fails(?H)
+
+No answers.
+
+### check 3 holds(?H)
+
+- check 3 holds(4)
+
+### check 3 fails(?H)
 
 No answers.
 
@@ -400,15 +427,39 @@ Yes.
 
 - md:srl\_compare(3, 3, "=")
 
+### md:compare(ge, 2, 1)
+
+Yes.
+
+### md:order(2, 1, ?B1)
+
+- md:order(2, 1, "\>")
+
+### md:srl\_compare(2, 1, ?C1)
+
+- md:srl\_compare(2, 1, "\>")
+
 ### md:compare(eq, md:native(`add(3, 0)`, \[3, 0\]), 3)
 
 Yes.
 
-### md:eval(md:native(`add(3, 0)`, \[3, 0\]), ?B1)
+### md:eval(md:native(`add(3, 0)`, \[3, 0\]), ?D1)
 
 - md:eval(md:native(`add(3, 0)`, \[3, 0\]), 3)
 
-### check 1 fails(?C1, ?D1)
+### md:compare(ge, 3, 1)
+
+Yes.
+
+### md:order(3, 1, ?E1)
+
+- md:order(3, 1, "\>")
+
+### md:srl\_compare(3, 1, ?F1)
+
+- md:srl\_compare(3, 1, "\>")
+
+### check 1 fails(?G1, ?H1)
 
 No answers.
 
@@ -420,11 +471,27 @@ Yes.
 
 Yes.
 
-### check 2 holds(?E1)
+### check 2 holds(?I1)
 
-- check 2 holds(4)
+- check 2 holds(Sam)
 
-### md:sum(\[0, 1, 3\], ?F1)
+### md:compare(eq, 3, 3)
+
+Yes.
+
+### check 2 fails(?J1)
+
+No answers.
+
+### check 2 holds(Sam)
+
+Yes.
+
+### check 3 holds(?K1)
+
+- check 3 holds(4)
+
+### md:sum(\[0, 1, 3\], ?L1)
 
 - md:sum(\[0, 1, 3\], 4)
 
@@ -436,59 +503,59 @@ Yes.
 
 Yes.
 
-### md:order(4, 4, ?G1)
+### md:order(4, 4, ?M1)
 
 - md:order(4, 4, "=")
 
-### md:srl\_compare(4, 4, ?H1)
+### md:srl\_compare(4, 4, ?N1)
 
 - md:srl\_compare(4, 4, "=")
 
-### md:added(\[0, 1, 3\], 0, none, ?I1)
+### md:added(\[0, 1, 3\], 0, none, ?O1)
 
 - md:added(\[0, 1, 3\], 0, none, 4)
 
-### md:run(sum, \[0, 1, 3\], ?J1, ?K1)
+### md:run(sum, \[0, 1, 3\], ?P1, ?Q1)
 
 No answers.
 
-### md:exactly(0, 0, ?L1)
+### md:exactly(0, 0, ?R1)
 
 - md:exactly(0, 0, 0)
 
-### md:added(\[1, 3\], 0, none, ?M1)
+### md:added(\[1, 3\], 0, none, ?S1)
 
 - md:added(\[1, 3\], 0, none, 4)
 
-### md:run(sum, \[1, 3\], ?N1, ?O1)
+### md:run(sum, \[1, 3\], ?T1, ?U1)
 
 No answers.
 
-### md:exactly(0, 1, ?P1)
+### md:exactly(0, 1, ?V1)
 
 - md:exactly(0, 1, 1)
 
-### md:added(\[3\], 1, none, ?Q1)
+### md:added(\[3\], 1, none, ?W1)
 
 - md:added(\[3\], 1, none, 4)
 
-### md:run(sum, \[3\], ?R1, ?S1)
+### md:run(sum, \[3\], ?X1, ?Y1)
 
 No answers.
 
-### md:exactly(1, 3, ?T1)
+### md:exactly(1, 3, ?Z1)
 
 - md:exactly(1, 3, 4)
 
-### md:added("\[\]", 4, none, ?U1)
+### md:added("\[\]", 4, none, ?A2)
 
 - md:added("\[\]", 4, none, 4)
 
-### check 2 fails(?V1)
+### check 3 fails(?B2)
 
 No answers.
 
-### check 2 holds(4)
+### check 3 holds(4)
 
 Yes.
 

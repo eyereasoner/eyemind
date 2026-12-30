@@ -208,6 +208,7 @@ No vehicle of any kind is forgotten, and no colour is settled.
 - [ ] certain coating_test(beetle)
 - [ ] certain texture(truck)
 - [ ] certain coating_test(van)
+- [ ] open coating_test(truck)
 ```
 
 ## What eyemind concludes

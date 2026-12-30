@@ -20,6 +20,9 @@
 
 - [x] granted(?person): holds for 2 answers, shares only clearance and purpose
 - [x] accepted(?message, ?statement): holds for 4 answers, shares nothing
+- [x] refused(?person): holds for 2 answers, shares the rules of asks, cleared, accepted, forDoors, signer and vouched
+- [x] clearance(?person, ?level, ?message): holds for 5 answers, shares only clearance
+- [x] unused(?number, ?reason): holds for 3 answers, shares only number, payload and clearance
 
 [Alice]: https://example.org/badges#alice
 [Carol]: https://example.org/badges#carol

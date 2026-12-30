@@ -20,6 +20,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - [x] handBack(?item, ?person): holds for 1 answer, shares the rules of candidate
 - [x] keep(?item): holds for 1 answer, shares the rules of candidate
+- [x] found(?item, ?kind, ?colour, ?place): holds for 3 answers, shares only found
 
 ## What was checked
 

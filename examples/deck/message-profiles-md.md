@@ -84,6 +84,12 @@ A name of unknown origin has no document.
 
 - 0 = count(known(?name, ?document, ?date))
 
+No name in the messages is left out.
+
+### name(?person, ?name, ?graph, ?message)
+
+- 1 = count(known(?name, ?document, ?date)) + count(unknown(?name))
+
 [name]: http://xmlns.com/foaf/0.1/name
 ```
 
@@ -111,6 +117,14 @@ A profile is a page of its own that concludes `retrieved`. In the first one, a m
 - itself(?it, "default graph", ?message)
 - from(?it, ?document, "default graph", ?message)
 - on(?it, ?date, "default graph", ?message)
+
+## Checks
+
+In an event stream, no message that speaks about itself is without origin.
+
+### stream(?stream)
+
+- count(itself(?it, "default graph", ?message)) = count(itself(?it, "default graph", ?message), retrieved(?message, ?document, ?date))
 
 [event stream]: https://w3id.org/ldes#EventStream
 [this message]: https://example.org/profile#ThisMessage
@@ -150,6 +164,14 @@ recognizes nothing, so it applies whenever you give it:
 - from(?it, ?document, "default graph", ?report)
 - on(?it, ?date, "default graph", ?report)
 
+## Checks
+
+Every message here that a report is about has an origin.
+
+### about(?it, ?digest, "default graph", ?report)
+
+- count(digest(?message, ?digest)) = count(digest(?message, ?digest), retrieved(?message, ?document, ?date))
+
 [digest]: https://eyereasoner.github.io/eyemind/vocab/message#digest
 [retrieved from]: http://purl.org/pav/retrievedFrom
 [retrieved on]: http://purl.org/pav/retrievedOn
@@ -183,6 +205,9 @@ The page also has checks, which look at the results in a second way:
 ```text
 - [x] known(?name, ?document, ?date): holds for 2 answers, shares the rules of known and retrieved
 - [x] unknown(?name): holds for 1 answer, shares the rules of retrieved
+- [x] name(?person, ?name, ?graph, ?message): holds for 3 answers, shares only name
+- [x] stream(?stream): holds for 1 answer, shares only stream
+- [x] about(?it, ?digest, "default graph", ?report): holds for 1 answer, shares only about
 ```
 
 The answer depends on the profiles that you give:

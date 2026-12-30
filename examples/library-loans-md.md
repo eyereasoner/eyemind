@@ -74,6 +74,12 @@ An overdue loan is at least one day late, and nothing says that it came back.
 - ?today - ?date >= 1
 - 0 = count(returned(?loan, ?day))
 
+There are as many reminders as overdue loans.
+
+### overdue(?loan)
+
+- count(reminder(?name, ?title, ?cost)) = count(overdue(?any))
+
 Without the fee, the reminder names the price of the book.
 
 ### reminder(?name, ?title, ?cost)

@@ -157,6 +157,27 @@ No message counts when it was changed after somebody signed it.
 
 - 0 = count(broken(?message, ?key))
 
+A booking gives access or it does not.
+
+### mayNotUse(?person, ?machine)
+
+- booked(?person, ?machine, ?message)
+- 0 = count(mayUse(?person, ?machine))
+
+A message about a course counts, or there is one reason why not.
+
+### trainedOn(?person, ?machine, ?message)
+
+- payload(?envelope, ?message)
+- number(?envelope, ?number)
+- count(accepted(?message, [trained on])) * count(itself(?it, ?message), purpose(?it, [machine access], ?message)) + count(unused(?number, ?reason)) = 1
+
+### unused(?number, ?reason)
+
+- number(?envelope, ?number)
+- payload(?envelope, ?message)
+- trainedOn(?person, ?machine, ?message)
+
 ## Expectations
 
 - [x] mayUse([Alice], [laser cutter])

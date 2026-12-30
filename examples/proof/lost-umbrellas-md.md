@@ -24,6 +24,12 @@
 
 - [x] keep([scarf])
 
+### found(?item, ?kind, ?colour, ?place)
+
+- [x] found([umbrella with a wooden handle], umbrella, black, bus 5)
+- [x] found([umbrella with a torn edge], umbrella, black, library)
+- [x] found([scarf], scarf, red, library)
+
 ## Steps
 
 ### question 1([umbrella with a wooden handle], Nora)
@@ -143,56 +149,111 @@ Clause 22, line 68:
 - 0 = count(\[\])
 - 0 = 0
 
+### check 3 holds([umbrella with a wooden handle], umbrella, black, bus 5)
+
+Clause 26, line 74:
+
+?item = [umbrella with a wooden handle], ?kind = umbrella, ?colour = black, ?place = bus 5, ?person = ?C, `List0` = \[Nora\], `Total0` = 1, `List1` = "\[\]", `Total1` = 0, `List2` = "\[\]", `Total2` = 0
+
+- found([umbrella with a wooden handle], umbrella, black, bus 5)
+- every ?C for handBack([umbrella with a wooden handle], ?C): \[Nora\]
+- 1 = count(\[Nora\])
+- every "\[\]" for disputed([umbrella with a wooden handle]): \[\]
+- 0 = count(\[\])
+- every "\[\]" for keep([umbrella with a wooden handle]): \[\]
+- 0 = count(\[\])
+- 1 = 1 + 0 + 0
+
+### check 3 holds([umbrella with a torn edge], umbrella, black, library)
+
+Clause 26, line 74:
+
+?item = [umbrella with a torn edge], ?kind = umbrella, ?colour = black, ?place = library, ?person = ?C, `List0` = "\[\]", `Total0` = 0, `List1` = \["\[\]"\], `Total1` = 1, `List2` = "\[\]", `Total2` = 0
+
+- found([umbrella with a torn edge], umbrella, black, library)
+- every ?C for handBack([umbrella with a torn edge], ?C): \[\]
+- 0 = count(\[\])
+- every "\[\]" for disputed([umbrella with a torn edge]): \["\[\]"\]
+- 1 = count(\["\[\]"\])
+- every "\[\]" for keep([umbrella with a torn edge]): \[\]
+- 0 = count(\[\])
+- 1 = 0 + 1 + 0
+
+### check 3 holds([scarf], scarf, red, library)
+
+Clause 26, line 74:
+
+?item = [scarf], ?kind = scarf, ?colour = red, ?place = library, ?person = ?C, `List0` = "\[\]", `Total0` = 0, `List1` = "\[\]", `Total1` = 0, `List2` = \["\[\]"\], `Total2` = 1
+
+- found([scarf], scarf, red, library)
+- every ?C for handBack([scarf], ?C): \[\]
+- 0 = count(\[\])
+- every "\[\]" for disputed([scarf]): \[\]
+- 0 = count(\[\])
+- every "\[\]" for keep([scarf]): \["\[\]"\]
+- 1 = count(\["\[\]"\])
+- 1 = 0 + 0 + 1
+
 ## Derived facts
 
-### question 1(?C, ?D)
+### question 1(?D, ?E)
 
 - question 1([umbrella with a wooden handle], Nora)
 
-### handBack(?C, ?D)
+### handBack(?D, ?E)
 
 - handBack([umbrella with a wooden handle], Nora)
 
-### candidate(?C, ?D)
+### candidate(?D, ?E)
 
 - candidate([umbrella with a wooden handle], Nora)
 - candidate([umbrella with a torn edge], Omar)
 - candidate([umbrella with a torn edge], Lea)
 
-### disputed(?C)
+### disputed(?D)
 
 - disputed([umbrella with a torn edge])
 
-### question 2(?C)
+### question 2(?D)
 
 - question 2([umbrella with a torn edge])
 
-### question 3(?C)
+### question 3(?D)
 
 - question 3([scarf])
 
-### keep(?C)
+### keep(?D)
 
 - keep([scarf])
 
-### claimed(?C)
+### claimed(?D)
 
 - claimed([umbrella with a wooden handle])
 - claimed([umbrella with a torn edge])
 
-### check 1 holds(?C, ?D)
+### check 1 holds(?D, ?E)
 
 - check 1 holds([umbrella with a wooden handle], Nora)
 
-### check 1 fails(?C, ?D)
+### check 1 fails(?D, ?E)
 
 No answers.
 
-### check 2 holds(?C)
+### check 2 holds(?D)
 
 - check 2 holds([scarf])
 
-### check 2 fails(?C)
+### check 2 fails(?D)
+
+No answers.
+
+### check 3 holds(?D, ?E, ?F, ?G)
+
+- check 3 holds([umbrella with a wooden handle], umbrella, black, bus 5)
+- check 3 holds([umbrella with a torn edge], umbrella, black, library)
+- check 3 holds([scarf], scarf, red, library)
+
+### check 3 fails(?D, ?E, ?F, ?G)
 
 No answers.
 
@@ -290,6 +351,60 @@ No answers.
 No answers.
 
 ### check 2 holds([scarf])
+
+Yes.
+
+### check 3 holds(?U, ?V, ?W, ?X)
+
+- check 3 holds([umbrella with a wooden handle], umbrella, black, bus 5)
+- check 3 holds([umbrella with a torn edge], umbrella, black, library)
+- check 3 holds([scarf], scarf, red, library)
+
+### handBack([umbrella with a wooden handle], ?Y)
+
+- handBack([umbrella with a wooden handle], Nora)
+
+### keep([umbrella with a wooden handle])
+
+No.
+
+### handBack([umbrella with a torn edge], ?Y)
+
+No answers.
+
+### md:count(\["\[\]"\], ?Z)
+
+- md:count(\["\[\]"\], 1)
+
+### keep([umbrella with a torn edge])
+
+No.
+
+### handBack([scarf], ?Y)
+
+No answers.
+
+### disputed([scarf])
+
+No.
+
+### keep([scarf])
+
+Yes.
+
+### check 3 fails(?A1, ?B1, ?C1, ?D1)
+
+No answers.
+
+### check 3 holds([umbrella with a wooden handle], umbrella, black, bus 5)
+
+Yes.
+
+### check 3 holds([umbrella with a torn edge], umbrella, black, library)
+
+Yes.
+
+### check 3 holds([scarf], scarf, red, library)
 
 Yes.
 

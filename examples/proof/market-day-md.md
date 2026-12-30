@@ -21,6 +21,10 @@
 
 - [x] average(9.41)
 
+### difference(?day, ?missing)
+
+- [x] difference(Sunday, 0.5)
+
 ## Steps
 
 ### question 1(Saturday, 19.55)
@@ -43,7 +47,7 @@ Clause 11, line 37:
 
 ### 19.55 = sum(\[6.4, 6.4, 6.75\])
 
-Clause 202:
+Clause 206:
 
 `L` = \[6.4, 6.4, 6.75\], `N` = 19.55
 
@@ -69,7 +73,7 @@ Clause 11, line 37:
 
 ### 27.5 = sum(\[3.2, 24.3\])
 
-Clause 202:
+Clause 206:
 
 `L` = \[3.2, 24.3\], `N` = 27.5
 
@@ -118,7 +122,7 @@ Clause 13, line 49:
 
 ### 47.05 = sum(\[27.5, 19.55\])
 
-Clause 202:
+Clause 206:
 
 `L` = \[27.5, 19.55\], `N` = 47.05
 
@@ -140,11 +144,23 @@ Clause 20, line 64:
 
 ### 47.05 = sum(\[3.2, 6.4, 6.4, 24.3, 6.75\])
 
-Clause 202:
+Clause 206:
 
 `L` = \[3.2, 6.4, 6.4, 24.3, 6.75\], `N` = 47.05
 
 - md:added(\[3.2, 6.4, 6.4, 24.3, 6.75\], 0, none, 47.05)
+
+### check 2 holds(Sunday, 0.5)
+
+Clause 24, line 70:
+
+?day = Sunday, ?missing = 0.5, ?counted = 27, `List0` = "\[\]", `Total0` = 0
+
+- difference(Sunday, 0.5)
+- till(Sunday, 27)
+- every "\[\]" for takings(Sunday, 27): \[\]
+- 0 = count(\[\])
+- 0 = 0
 
 ## Derived facts
 
@@ -179,6 +195,14 @@ Clause 202:
 - check 1 holds(9.41)
 
 ### check 1 fails(?V)
+
+No answers.
+
+### check 2 holds(?V, ?W)
+
+- check 2 holds(Sunday, 0.5)
+
+### check 2 fails(?V, ?W)
 
 No answers.
 
@@ -839,6 +863,38 @@ No answers.
 No answers.
 
 ### check 1 holds(9.41)
+
+Yes.
+
+### check 2 holds(?E6, ?F6)
+
+- check 2 holds(Sunday, 0.5)
+
+### takings(Sunday, 27)
+
+No.
+
+### md:count("\[\]", ?G6)
+
+- md:count("\[\]", 0)
+
+### md:compare(eq, 0, 0)
+
+Yes.
+
+### md:order(0, 0, ?H6)
+
+- md:order(0, 0, "=")
+
+### md:srl\_compare(0, 0, ?I6)
+
+- md:srl\_compare(0, 0, "=")
+
+### check 2 fails(?J6, ?K6)
+
+No answers.
+
+### check 2 holds(Sunday, 0.5)
 
 Yes.
 

@@ -94,6 +94,14 @@ A member who takes all the tools still allowed ends exactly at the limit.
 
 - limit(?limit)
 - ?more + count(loan(?member, ?tool)) = ?limit
+- ?more >= 1
+
+A member at the limit has that many tools at home.
+
+### atLimit(?member)
+
+- limit(?limit)
+- count(loan(?member, ?tool)) = ?limit
 
 The members together have all the tools that are out. A loan to somebody who is
 no member would fail here.
@@ -131,6 +139,7 @@ The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] mayBorrow(?member, ?more): holds for 2 answers, shares only limit and loan
+- [x] atLimit(?member): holds for 1 answer, shares only limit and loan
 - [x] toolsOut(?number): holds for 1 answer, shares only loan
 ```
 

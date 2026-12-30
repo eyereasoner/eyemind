@@ -64,7 +64,7 @@ An alert belongs to the message that reports the high temperature.
 ## Checks
 
 Look in the message with that number. It reports one temperature, the one of
-the alert, so no reading comes from another message.
+the alert, so no reading comes from another message. It is above the limit.
 
 ### alert(?number, ?sensor, ?degrees)
 
@@ -72,6 +72,8 @@ the alert, so no reading comes from another message.
 - payload(?message, ?payload)
 - temperature(?reading, ?degrees, ?payload)
 - 1 = count(temperature(?any, ?value, ?payload))
+- limit(?limit)
+- ?degrees - ?limit > 0
 
 ## Expectations
 
@@ -95,7 +97,7 @@ the alert, so no reading comes from another message.
 The page also has a check, which looks at the result in a second way:
 
 ```text
-- [x] alert(?number, ?sensor, ?degrees): holds for 1 answer, shares only offset, payload and temperature
+- [x] alert(?number, ?sensor, ?degrees): holds for 1 answer, shares only offset, payload, temperature and limit
 ```
 
 The second message is above the limit of 25 degrees. The last and cooler

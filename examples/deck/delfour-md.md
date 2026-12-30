@@ -121,14 +121,23 @@ A product is beaten when something of the same kind has less sugar.
 
 ## Checks
 
-Good advice saves sugar, and nothing of that kind in the shop has less.
+Good advice is about something scanned. It saves sugar, and nothing of that kind
+in the shop has less.
 
 ### suggest(?product, ?other, ?aisle)
 
+- scanned(?product)
 - product(?product, ?kind, ?sugar, ?place)
 - product(?other, ?kind, ?less, ?aisle)
 - ?sugar - ?less > 0
 - ?less = min(?grams for product(?any, ?kind, ?grams, ?anywhere))
+
+A product with a lot of sugar has one suggestion, and any other product has none.
+
+### banner(?product, ?sugar)
+
+- high(?limit)
+- count(suggest(?product, ?other, ?aisle)) = min(1, floor(?sugar / ?limit))
 
 The rules look at what the agreement allows. Look at what it forbids.
 
@@ -136,10 +145,25 @@ The rules look at what the agreement allows. Look at what it forbids.
 
 - 0 = count(forbids(?need, ?purpose))
 
+A refusal has a reason: the agreement forbids it, or the insight is too old.
+
+### refused(?purpose)
+
+- insight(low sugar, ?shop, ?until)
+- today(?today)
+- count(forbids(low sugar, ?purpose)) + max(0, ?today - ?until) > 0
+
+Everything scanned gets a banner, unless the scanner may not help.
+
+### scanned(?product)
+
+- 1 = count(banner(?product, ?sugar)) + count(refused(shopping assistance))
+
 No help without the insight: it must be for this shop and still count today.
 
 ### banner(?product, ?sugar)
 
+- scanned(?product)
 - insight(low sugar, ?shop, ?until)
 - shop(?shop)
 - today(?today)
@@ -168,12 +192,16 @@ No help without the insight: it must be for this shop and still count today.
 - refused(marketing)
 ```
 
-The page also has checks, which look at the results in a second way:
+The page also has checks, which look at the results in a second way. Some start from an answer. Others start from
+what was scanned or refused, and notice when an answer is missing:
 
 ```text
-- [x] suggest(?product, ?other, ?aisle): holds for 1 answer, shares only product
+- [x] suggest(?product, ?other, ?aisle): holds for 1 answer, shares only scanned and product
+- [x] banner(?product, ?sugar): holds for 2 answers, shares the rules of banner and mayUse
 - [x] mayUse(?need, ?purpose): holds for 1 answer, shares nothing
-- [x] banner(?product, ?sugar): holds for 2 answers, shares only insight, shop and today
+- [x] refused(?purpose): holds for 1 answer, shares only insight and today
+- [x] scanned(?product): holds for 2 answers, shares only scanned
+- [x] banner(?product, ?sugar): holds for 2 answers, shares only scanned, insight, shop and today
 ```
 
 ## What the proof establishes
@@ -187,9 +215,10 @@ the insight as given, without a signature.
 ```sh
 node bin/eyemind.js examples/delfour-md.md
 node bin/eyemind.js --explain examples/delfour-md.md
+node bin/eyemind.js --test-checks examples/delfour-md.md
 node bin/eyemind.js --prove-and-check --to md examples/delfour-md.md
 ```
 
 Add `- allows(low sugar, marketing)` and remove the expectations. The rules now allow marketing, and a check
 objects, because the agreement still forbids it. Or change today to 2025-10-06: the insight no longer counts, and
-the scanner gives no help.
+the scanner gives no help. `--test-checks` makes mistakes in the rules. The checks notice every one it tries that changes an answer.

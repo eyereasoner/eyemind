@@ -90,6 +90,12 @@ all the journeys that work.
 - ?atSchool <= ?closing
 - ?train = max(?departure for inTime(?departure, ?anyBus, ?stop, ?leaves, ?arrives))
 
+With every train, each bus gets me there in time or has one reason why not.
+
+### train(?train, ?arrived, ?atStop)
+
+- count(bus(?bus, ?leaves, ?atSchool)) = count(inTime(?train, ?anyBus, ?stop, ?departure, ?time)) + count(whyNot(?train, ?otherBus, ?reason, ?arrival, ?deadline))
+
 ## Expectations
 
 - [x] inTime(1705, Local, 1726, 1728, 1756)

@@ -99,6 +99,65 @@ export const tests = {
     assert.match(explanation, /discount\(Carol\) follows from passenger\(Carol, 72, true\)/);
   },
 
+  'test-checks lists the mistakes in rules that no check or expectation notices'() {
+    const folder = mkdtempSync(join(tmpdir(), 'eyemind-md-'));
+    const test = (text, ...args) => {
+      writeFileSync(join(folder, 'page.md'), text);
+      const { code, stdout, stderr } = cli(['--test-checks', join(folder, 'page.md'), ...args]);
+      return { code, stderr, stdout, list: (title) => (stdout.split(`\n## ${title}\n\n`)[1] ?? '').split('\n\n')[0].trimEnd().split('\n') };
+    };
+    try {
+      const page = ['## Facts', '', '- age(Al, 9)', '- age(Bo, 40)', '- closed(Mo)', '', '## Rules', '', '### young(?p)', '', '- age(?p, ?a)', '- ?a < 18', '- not closed(?p)', '',
+        '## Questions', '', '- young(?p)', ''];
+      const checks = ['## Checks', '', '### young(?p)', '', '- age(?p, ?a)', '- 18 - ?a >= 1', ''], expected = ['## Expectations', '', '- [ ] young(Bo)', ''];
+      // Without checks nothing is noticed, except what stops the run.
+      const bare = test(page.join('\n'));
+      assert.equal(bare.code, 0, bare.stderr);
+      assert.deepEqual(bare.list('Not noticed'), ['- [ ] line 12: without `?a < 18`: adds young(Bo)', '- [ ] line 12: `?a > 18` instead of `?a < 18`: adds young(Bo) and loses young(Al)']);
+      assert.deepEqual(bare.list('Noticed'), ['- [x] line 11: `age(?a, ?p)` instead of `age(?p, ?a)`: the run stops with an error']);
+      assert.deepEqual(bare.list('No other answer'), ['- line 12: `?a <= 18` instead of `?a < 18`', '- line 13: without `not closed(?p)`']);
+      // The line numbers stay, whatever ends a line, and a check comes before an expectation.
+      const noticed = (...parts) => test([...page, ...parts].join('\r\n')).list('Noticed').filter((line) => line.includes('without'));
+      assert.deepEqual(noticed(...expected), ['- [x] line 12: without `?a < 18`: by the expectation on line 21']);
+      assert.deepEqual(noticed(...checks), ['- [x] line 12: without `?a < 18`: by the check on line 21']);
+      assert.deepEqual(noticed(...expected, ...checks), ['- [x] line 12: without `?a < 18`: by the check on line 25']);
+      // Calculations, whole rules, amounts in heads and contradictions.
+      const sums = test('## Facts\n- n(4)\n- n(5)\n## Rules\n### half(?x)\n- n(?n)\n- ?x = floor(?n / 2) + 1\n### half(?x)\n- n(?n)\n- ?x = ?n * 10\n## Questions\n- half(?x)\n');
+      for (const said of ['line 5: without the rule `half(?x)`: loses half(3)', 'line 7: `?x = ceiling(?n / 2) + 1` instead of `?x = floor(?n / 2) + 1`: adds half(4)',
+        'line 7: `?x = floor(?n * 2) + 1`', 'line 7: `?x = floor(?n / 2) - 1`', 'line 10: `?x = ?n / 10`']) assert.ok(sums.stdout.includes('- [ ] ' + said), said + sums.stdout);
+      const amounts = test('## Facts\n- part(a)\n## Rules\n### price(?p) <= 5\n- part(?p)\n### cheap(shed)\n- price(a) <= 6\n## Questions\n- certain cheap(shed)\n');
+      assert.ok(amounts.list('Not noticed').includes('- [ ] line 4: `price(?p) >= 5` instead of `price(?p) <= 5`: adds no to certain cheap(shed) and loses yes to certain cheap(shed)'), amounts.stdout);
+      const denied = test('## Facts\n- red(a)\n- red(b)\n- blue(b)\n## Rules\n### car(?x) or bike(?x)\n- red(?x)\n### never car(?x)\n- blue(?x)\n### never bike(?x)\n- red(?x)\n- not blue(?x)\n## Questions\n- certain car(?x)\n');
+      assert.ok(denied.list('Noticed').includes('- [x] line 12: without `not blue(?x)`: the facts and rules contradict each other'), denied.stdout);
+      // Text is quoted as it is, also with backticks, and a trial does not go on forever.
+      const quoted = test('## Facts\n- a("`x`", 1)\n- a(y, 1)\n## Rules\n### b(?n)\n- a("`x`", ?n)\n- a(?z, ?n)\n- ?n < 2\n## Questions\n- b(?n)\n');
+      assert.ok(quoted.stdout.includes('line 6: without ``a("`x`", ?n)``'), quoted.stdout);
+      const grows = test('## Facts\n- n(1)\n- n(2)\n- n(3)\n- n(4)\n- n(5)\n- n(6)\n- n(7)\n- n(8)\n- one(1)\n## Rules\n### t(?a, ?b, ?c, ?d)\n- one(?a)\n- one(?b)\n- n(?a)\n- n(?b)\n- n(?c)\n- n(?d)\n- ?a + ?b + ?c + ?d > 0\n## Questions\n- t(1, 1, 1, 1)\n', '--max-inferences', '900');
+      assert.ok(grows.list('Not finished').some((line) => line.startsWith('- line 13: without `one(?a)`')), grows.stdout + grows.stderr);
+      assert.match(test(page.join('\n'), '--stats').stderr, /"trials":5\}/);
+      // What it cannot test.
+      const failing = test([...page, '## Checks', '### young(?p)', '- age(?p, 1)', ''].join('\n'));
+      assert.deepEqual([failing.code, failing.stdout], [1, '']);
+      assert.match(failing.stderr, /--test-checks: a check fails already; repair the page first: .*line 20: Logic Markdown: failed check young\(\?p\)/);
+      assert.match(cli(['--test-checks', 'test/programs/socrates.jsonld']).stderr, /tests the checks of Logic Markdown/);
+      for (const option of ['--proof', '-c', '--explain', '--unused', '--program', '--all', '--stream-messages', '--review-le']) assert.match(cli(['--test-checks', option, file]).stderr, /--test-checks .*cannot be combined/, option);
+      assert.match(cli(['--test-checks', '--goal', 'a', file]).stderr, /cannot be combined/);
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
+  },
+
+  'the checks of the Logic Markdown examples notice every mistake tried that changes an answer'() {
+    for (const { name, files, ...entry } of JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'))) {
+      // These four take most of the time, for the many cases or signatures they hold.
+      if (!name.endsWith('-md') || entry.stream_messages || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md'].includes(name)) continue;
+      const profiles = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].filter((profile) => entry[profile]).map((profile) => '--' + profile);
+      const { code, stdout, stderr } = cli(['--test-checks', ...profiles, ...(files ?? [name + '.md']).map((file) => 'examples/' + file)]);
+      assert.equal(code, 0, name + stderr);
+      assert.match(stdout, /The page notices (\d+) of \1 mistakes?/, name + ': ' + stdout);
+    }
+  },
+
   'a check of a Logic Markdown page is part of its answers, its proof and its explanation'() {
     const page = readFileSync(new URL('../examples/pizza-order-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
     const right = compile(page), wrong = compile(page.replace('ceiling(', 'floor('));

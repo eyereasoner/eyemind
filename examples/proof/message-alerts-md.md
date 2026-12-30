@@ -41,15 +41,19 @@ Clause 14, line 23:
 
 Clause 17, line 41:
 
-?number = 2, ?sensor = [sensor A], ?degrees = 29, ?message = <urn:eyemind:message-log:message-alerts-md.nt#message2>, ?payload = <urn:eyemind:message-log:message-alerts-md.nt#message2/payload>, ?reading = `bnode('message-alerts-md.nt#message2', 'reading')`, ?any = ?A, ?value = ?B, `List0` = \[\[`bnode('message-alerts-md.nt#message2', 'reading')`, 29\]\], `Total0` = 1
+?number = 2, ?sensor = [sensor A], ?degrees = 29, ?message = <urn:eyemind:message-log:message-alerts-md.nt#message2>, ?payload = <urn:eyemind:message-log:message-alerts-md.nt#message2/payload>, ?reading = `bnode('message-alerts-md.nt#message2', 'reading')`, ?limit = 25, ?any = ?A, ?value = ?B, `List0` = \[\[`bnode('message-alerts-md.nt#message2', 'reading')`, 29\]\], `Total0` = 1
 
 - alert(2, [sensor A], 29)
 - offset(<urn:eyemind:message-log:message-alerts-md.nt#message2>, 2)
 - payload(<urn:eyemind:message-log:message-alerts-md.nt#message2>, <urn:eyemind:message-log:message-alerts-md.nt#message2/payload>)
 - temperature(`bnode('message-alerts-md.nt#message2', 'reading')`, 29, <urn:eyemind:message-log:message-alerts-md.nt#message2/payload>)
+- limit(25)
 - every \[?A, ?B\] for temperature(?A, ?B, <urn:eyemind:message-log:message-alerts-md.nt#message2/payload>): \[\[`bnode('message-alerts-md.nt#message2', 'reading')`, 29\]\]
 - 1 = count(\[\[`bnode('message-alerts-md.nt#message2', 'reading')`, 29\]\])
 - 1 = 1
+- ?degrees must be a number
+- ?limit must be a number
+- 29 - 25 \> 0
 
 ## Derived facts
 

@@ -50,6 +50,8 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - [x] product(?x, ?y, ?real, ?imaginary): holds for 81 answers, shares only whole
 - [x] arcsine(?x, ?real, ?imaginary): holds for 13 answers, shares the rules of distances and number
+- [x] power(?x, ?y, ?real, ?imaginary): holds for 169 answers, shares the rules of number
+- [x] arcsine(?x, ?real, ?imaginary): holds for 13 answers, shares the rules of number
 
 ## What was checked
 

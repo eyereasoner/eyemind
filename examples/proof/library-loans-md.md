@@ -16,6 +16,10 @@
 
 - [x] overdue([the first loan])
 
+### overdue(?loan)
+
+- [x] overdue([the first loan])
+
 ### reminder(?name, ?title, ?cost)
 
 - [x] reminder(Ann, Emma, 15.45)
@@ -93,9 +97,21 @@ Clause 29, line 70:
 - 0 = count(\[\])
 - 0 = 0
 
-### check 2 holds(Ann, Emma, 15.45)
+### check 2 holds([the first loan])
 
 Clause 33, line 79:
+
+?loan = [the first loan], ?name = ?B, ?title = ?C, ?cost = ?D, `List0` = \[\[Ann, Emma, 15.45\]\], `Total0` = 1, ?any = ?E, `List1` = \[[the first loan]\]
+
+- overdue([the first loan])
+- every \[?B, ?C, ?D\] for reminder(?B, ?C, ?D): \[\[Ann, Emma, 15.45\]\]
+- 1 = count(\[\[Ann, Emma, 15.45\]\])
+- every ?E for overdue(?E): \[[the first loan]\]
+- 1 = count(\[[the first loan]\])
+
+### check 3 holds(Ann, Emma, 15.45)
+
+Clause 37, line 85:
 
 ?name = Ann, ?title = Emma, ?cost = 15.45, ?book = <https://example.org/library#emma>, ?price = 12.95, ?fee = 2.5
 
@@ -110,39 +126,47 @@ Clause 33, line 79:
 
 ## Derived facts
 
-### question 1(?B)
+### question 1(?F)
 
 - question 1([the first loan])
 
-### overdue(?B)
+### overdue(?F)
 
 - overdue([the first loan])
 
-### back(?B)
+### back(?F)
 
 - back([the second loan])
 
-### question 2(?B, ?C, ?D)
+### question 2(?F, ?G, ?H)
 
 - question 2(Ann, Emma, 15.45)
 
-### reminder(?B, ?C, ?D)
+### reminder(?F, ?G, ?H)
 
 - reminder(Ann, Emma, 15.45)
 
-### check 1 holds(?B)
+### check 1 holds(?F)
 
 - check 1 holds([the first loan])
 
-### check 1 fails(?B)
+### check 1 fails(?F)
 
 No answers.
 
-### check 2 holds(?B, ?C, ?D)
+### check 2 holds(?F)
 
-- check 2 holds(Ann, Emma, 15.45)
+- check 2 holds([the first loan])
 
-### check 2 fails(?B, ?C, ?D)
+### check 2 fails(?F)
+
+No answers.
+
+### check 3 holds(?F, ?G, ?H)
+
+- check 3 holds(Ann, Emma, 15.45)
+
+### check 3 fails(?F, ?G, ?H)
 
 No answers.
 
@@ -368,9 +392,29 @@ No answers.
 
 Yes.
 
-### check 2 holds(?K1, ?L1, ?M1)
+### check 2 holds(?K1)
 
-- check 2 holds(Ann, Emma, 15.45)
+- check 2 holds([the first loan])
+
+### md:count(\[\[Ann, Emma, 15.45\]\], ?L1)
+
+- md:count(\[\[Ann, Emma, 15.45\]\], 1)
+
+### md:count(\[[the first loan]\], 1)
+
+Yes.
+
+### check 2 fails(?M1)
+
+No answers.
+
+### check 2 holds([the first loan])
+
+Yes.
+
+### check 3 holds(?N1, ?O1, ?P1)
+
+- check 3 holds(Ann, Emma, 15.45)
 
 ### md:ordered(15.45)
 
@@ -384,7 +428,7 @@ Yes.
 
 Yes.
 
-### md:eval(md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), ?N1)
+### md:eval(md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), ?Q1)
 
 - md:eval(md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), 12.95)
 
@@ -392,39 +436,39 @@ Yes.
 
 No.
 
-### md:eval(`sub(decimal(1545, 2), decimal(25, 1))`, ?O1)
+### md:eval(`sub(decimal(1545, 2), decimal(25, 1))`, ?R1)
 
 - md:eval(`sub(decimal(1545, 2), decimal(25, 1))`, 12.95)
 
-### md:eval\_args(\[15.45, 2.5\], ?P1)
+### md:eval\_args(\[15.45, 2.5\], ?S1)
 
 - md:eval\_args(\[15.45, 2.5\], \[15.45, 2.5\])
 
-### md:apply(sub, \[15.45, 2.5\], ?Q1)
+### md:apply(sub, \[15.45, 2.5\], ?T1)
 
 - md:apply(sub, \[15.45, 2.5\], 12.95)
 
-### md:calculate(sub, \[15.45, 2.5\], ?R1)
+### md:calculate(sub, \[15.45, 2.5\], ?U1)
 
 - md:calculate(sub, \[15.45, 2.5\], 12.95)
 
-### md:shortest(1295, 2, ?S1)
+### md:shortest(1295, 2, ?V1)
 
 - md:shortest(1295, 2, 12.95)
 
-### md:order(12.95, 12.95, ?T1)
+### md:order(12.95, 12.95, ?W1)
 
 - md:order(12.95, 12.95, "=")
 
-### md:srl\_compare(1295, 1295, ?U1)
+### md:srl\_compare(1295, 1295, ?X1)
 
 - md:srl\_compare(1295, 1295, "=")
 
-### check 2 fails(?V1, ?W1, ?X1)
+### check 3 fails(?Y1, ?Z1, ?A2)
 
 No answers.
 
-### check 2 holds(Ann, Emma, 15.45)
+### check 3 holds(Ann, Emma, 15.45)
 
 Yes.
 

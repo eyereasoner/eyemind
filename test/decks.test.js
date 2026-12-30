@@ -580,6 +580,10 @@ for (const entry of MANIFEST) {
           compiled.add(target);
           continue;
         }
+        if (args.includes('--test-checks')) {
+          assert.match(result.stdout, /^# Test of the checks\n\nThe page notices (\d+) of \1 mistakes/, command);
+          continue;
+        }
         if (args.includes('--explain')) {
           // An explanation keeps the saved output's headings and answers, each
           // answer followed by what it rests on.

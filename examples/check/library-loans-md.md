@@ -15,6 +15,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 ## Check results
 
 - [x] overdue(?loan): holds for 1 answer, shares only today, due and returned
+- [x] overdue(?loan): holds for 1 answer, shares the rules of overdue and back
 - [x] reminder(?name, ?title, ?cost): holds for 1 answer, shares only title, price and fee
 
 ## What was checked

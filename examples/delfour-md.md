@@ -95,14 +95,23 @@ A product is beaten when something of the same kind has less sugar.
 
 ## Checks
 
-Good advice saves sugar, and nothing of that kind in the shop has less.
+Good advice is about something scanned. It saves sugar, and nothing of that kind
+in the shop has less.
 
 ### suggest(?product, ?other, ?aisle)
 
+- scanned(?product)
 - product(?product, ?kind, ?sugar, ?place)
 - product(?other, ?kind, ?less, ?aisle)
 - ?sugar - ?less > 0
 - ?less = min(?grams for product(?any, ?kind, ?grams, ?anywhere))
+
+A product with a lot of sugar has one suggestion, and any other product has none.
+
+### banner(?product, ?sugar)
+
+- high(?limit)
+- count(suggest(?product, ?other, ?aisle)) = min(1, floor(?sugar / ?limit))
 
 The rules look at what the agreement allows. Look at what it forbids.
 
@@ -110,10 +119,25 @@ The rules look at what the agreement allows. Look at what it forbids.
 
 - 0 = count(forbids(?need, ?purpose))
 
+A refusal has a reason: the agreement forbids it, or the insight is too old.
+
+### refused(?purpose)
+
+- insight(low sugar, ?shop, ?until)
+- today(?today)
+- count(forbids(low sugar, ?purpose)) + max(0, ?today - ?until) > 0
+
+Everything scanned gets a banner, unless the scanner may not help.
+
+### scanned(?product)
+
+- 1 = count(banner(?product, ?sugar)) + count(refused(shopping assistance))
+
 No help without the insight: it must be for this shop and still count today.
 
 ### banner(?product, ?sugar)
 
+- scanned(?product)
 - insight(low sugar, ?shop, ?until)
 - shop(?shop)
 - today(?today)

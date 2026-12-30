@@ -12,4 +12,4 @@
 ## Check results
 
 - [x] affordable(?outing, ?total, ?left): holds for 2 answers, shares only outing and group
-- [x] tooExpensive(?outing, ?missing): holds for 1 answer, shares only outing and group
+- [x] tooExpensive(?outing, ?missing): holds for 1 answer, shares the rules of cost

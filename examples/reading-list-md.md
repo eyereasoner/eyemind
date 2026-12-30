@@ -62,6 +62,14 @@ A book on the list has nothing to wait for.
 
 - 0 = count(waiting(?title, ?reason))
 
+Every problem in the report is a reason to wait.
+
+### report(?problem, ?book)
+
+- title(?book, ?title)
+- reason(?problem, ?reason)
+- waiting(?title, ?reason)
+
 ## Expectations
 
 - [x] onList(Moby Whale)

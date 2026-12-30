@@ -96,6 +96,14 @@ A book on the list has nothing to wait for.
 
 - 0 = count(waiting(?title, ?reason))
 
+Every problem in the report is a reason to wait.
+
+### report(?problem, ?book)
+
+- title(?book, ?title)
+- reason(?problem, ?reason)
+- waiting(?title, ?reason)
+
 ## Expectations
 
 - [x] onList(Moby Whale)
@@ -123,10 +131,11 @@ A book on the list has nothing to wait for.
 - waiting(Rivers of Ice, Name an author.)
 ```
 
-The page also has a check, which looks at the result in a second way:
+The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] onList(?title): holds for 2 answers, shares the rules of suitable
+- [x] report(?problem, ?book): holds for 1 answer, shares only report
 ```
 
 No record mentions science. *Moby Whale* is on the list because whales fall

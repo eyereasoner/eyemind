@@ -31,6 +31,11 @@
 - [x] sibling(Dan, Fay)
 - [x] sibling(Fay, Dan)
 
+### person(?person)
+
+- [x] person(Ann)
+- [x] person(Bob)
+
 ### invoice(?customer, ?invoice)
 
 - [x] invoice(Carl, some invoice(Carl))
@@ -217,47 +222,73 @@ Clause 15, line 63:
 
 ### check 1 holds(Dan, Fay)
 
-Clause 24, line 79:
+Clause 24, line 80:
 
-?one = Dan, ?other = Fay
+?one = Dan, ?other = Fay, `List0` = "\[\]", `Total0` = 0
 
 - sibling(Dan, Fay)
 - sibling(Fay, Dan)
+- every "\[\]" for sibling(Dan, Dan): \[\]
+- 0 = count(\[\])
+- 0 = 0
 
 ### check 1 holds(Fay, Dan)
 
-Clause 24, line 79:
+Clause 24, line 80:
 
-?one = Fay, ?other = Dan
+?one = Fay, ?other = Dan, `List0` = "\[\]", `Total0` = 0
 
 - sibling(Fay, Dan)
 - sibling(Dan, Fay)
+- every "\[\]" for sibling(Fay, Fay): \[\]
+- 0 = count(\[\])
+- 0 = 0
 
-### check 2 holds(Carl, some invoice(Carl))
+### check 2 holds(Ann)
 
-Clause 28, line 83:
+Clause 28, line 85:
 
-?customer = Carl, ?invoice = some invoice(Carl), ?any = ?A, `List0` = \[some invoice(Carl)\], `Total0` = 1
+?person = Ann, ?parent = some parent(Ann)
+
+- person(Ann)
+- hasParent(Ann, some parent(Ann))
+
+### check 2 holds(Bob)
+
+Clause 28, line 85:
+
+?person = Bob, ?parent = some parent(Bob)
+
+- person(Bob)
+- hasParent(Bob, some parent(Bob))
+
+### check 3 holds(Carl, some invoice(Carl))
+
+Clause 32, line 89:
+
+?customer = Carl, ?invoice = some invoice(Carl), ?product = lamp, ?any = ?A, `List0` = \[some invoice(Carl)\], `Total0` = 1
 
 - invoice(Carl, some invoice(Carl))
+- ordered(Carl, lamp)
 - every ?A for invoice(Carl, ?A): \[some invoice(Carl)\]
 - 1 = count(\[some invoice(Carl)\])
 - 1 = 1
 
-### check 2 holds(Dora, some invoice(Dora))
+### check 3 holds(Dora, some invoice(Dora))
 
-Clause 28, line 83:
+Clause 32, line 89:
 
-?customer = Dora, ?invoice = some invoice(Dora), ?any = ?A, `List0` = \[some invoice(Dora)\], `Total0` = 1
+?customer = Dora, ?invoice = some invoice(Dora), ?product = chair, ?any = ?A, `List0` = \[some invoice(Dora)\], `Total0` = 1
 
 - invoice(Dora, some invoice(Dora))
+- ordered(Dora, chair)
 - every ?A for invoice(Dora, ?A): \[some invoice(Dora)\]
 - 1 = count(\[some invoice(Dora)\])
 - 1 = 1
 
-### check 3 holds(Ann, some meeting(Ann, Dora))
+### check 4 holds(Ann, some meeting(Ann, Dora))
 
-Clause 32, line 87:
+Clause 36, line 94:
 
 ?person = Ann, ?meeting = some meeting(Ann, Dora), ?anybody = ?B, `List0` = \[Ann, Dora\], `Total0` = 2
 
@@ -266,9 +297,9 @@ Clause 32, line 87:
 - 2 = count(\[Ann, Dora\])
 - 2 = 2
 
-### check 3 holds(Dora, some meeting(Ann, Dora))
+### check 4 holds(Dora, some meeting(Ann, Dora))
 
-Clause 32, line 87:
+Clause 36, line 94:
 
 ?person = Dora, ?meeting = some meeting(Ann, Dora), ?anybody = ?B, `List0` = \[Ann, Dora\], `Total0` = 2
 
@@ -336,21 +367,30 @@ Clause 32, line 87:
 
 No answers.
 
-### check 2 holds(?C, ?D)
+### check 2 holds(?C)
 
-- check 2 holds(Carl, some invoice(Carl))
-- check 2 holds(Dora, some invoice(Dora))
+- check 2 holds(Ann)
+- check 2 holds(Bob)
 
-### check 2 fails(?C, ?D)
+### check 2 fails(?C)
 
 No answers.
 
 ### check 3 holds(?C, ?D)
 
-- check 3 holds(Ann, some meeting(Ann, Dora))
-- check 3 holds(Dora, some meeting(Ann, Dora))
+- check 3 holds(Carl, some invoice(Carl))
+- check 3 holds(Dora, some invoice(Dora))
 
 ### check 3 fails(?C, ?D)
+
+No answers.
+
+### check 4 holds(?C, ?D)
+
+- check 4 holds(Ann, some meeting(Ann, Dora))
+- check 4 holds(Dora, some meeting(Ann, Dora))
+
+### check 4 fails(?C, ?D)
 
 No answers.
 
@@ -426,11 +466,23 @@ No answers.
 
 Yes.
 
+### sibling(Dan, Dan)
+
+No.
+
+### md:count("\[\]", ?W)
+
+- md:count("\[\]", 0)
+
 ### sibling(Dan, Fay)
 
 Yes.
 
-### check 1 fails(?W, ?X)
+### sibling(Fay, Fay)
+
+No.
+
+### check 1 fails(?X, ?Y)
 
 No answers.
 
@@ -442,62 +494,87 @@ Yes.
 
 Yes.
 
-### check 2 holds(?Y, ?Z)
+### check 2 holds(?Z)
 
-- check 2 holds(Carl, some invoice(Carl))
-- check 2 holds(Dora, some invoice(Dora))
+- check 2 holds(Ann)
+- check 2 holds(Bob)
 
-### invoice(Carl, ?A1)
+### hasParent(Ann, ?A1)
 
-- invoice(Carl, some invoice(Carl))
+- hasParent(Ann, some parent(Ann))
 
-### md:count(\[some invoice(Carl)\], ?B1)
+### hasParent(Bob, ?A1)
 
-- md:count(\[some invoice(Carl)\], 1)
+- hasParent(Bob, some parent(Bob))
 
-### invoice(Dora, ?A1)
-
-- invoice(Dora, some invoice(Dora))
-
-### md:count(\[some invoice(Dora)\], ?B1)
-
-- md:count(\[some invoice(Dora)\], 1)
-
-### check 2 fails(?C1, ?D1)
+### check 2 fails(?B1)
 
 No answers.
 
-### check 2 holds(Carl, some invoice(Carl))
+### check 2 holds(Ann)
 
 Yes.
 
-### check 2 holds(Dora, some invoice(Dora))
+### check 2 holds(Bob)
 
 Yes.
 
-### check 3 holds(?E1, ?F1)
+### check 3 holds(?C1, ?D1)
 
-- check 3 holds(Ann, some meeting(Ann, Dora))
-- check 3 holds(Dora, some meeting(Ann, Dora))
+- check 3 holds(Carl, some invoice(Carl))
+- check 3 holds(Dora, some invoice(Dora))
 
-### attends(?G1, some meeting(Ann, Dora))
+### invoice(Carl, ?E1)
+
+- invoice(Carl, some invoice(Carl))
+
+### md:count(\[some invoice(Carl)\], ?F1)
+
+- md:count(\[some invoice(Carl)\], 1)
+
+### invoice(Dora, ?E1)
+
+- invoice(Dora, some invoice(Dora))
+
+### md:count(\[some invoice(Dora)\], ?F1)
+
+- md:count(\[some invoice(Dora)\], 1)
+
+### check 3 fails(?G1, ?H1)
+
+No answers.
+
+### check 3 holds(Carl, some invoice(Carl))
+
+Yes.
+
+### check 3 holds(Dora, some invoice(Dora))
+
+Yes.
+
+### check 4 holds(?I1, ?J1)
+
+- check 4 holds(Ann, some meeting(Ann, Dora))
+- check 4 holds(Dora, some meeting(Ann, Dora))
+
+### attends(?K1, some meeting(Ann, Dora))
 
 - attends(Ann, some meeting(Ann, Dora))
 - attends(Dora, some meeting(Ann, Dora))
 
-### md:count(\[Ann, Dora\], ?H1)
+### md:count(\[Ann, Dora\], ?L1)
 
 - md:count(\[Ann, Dora\], 2)
 
-### check 3 fails(?I1, ?J1)
+### check 4 fails(?M1, ?N1)
 
 No answers.
 
-### check 3 holds(Ann, some meeting(Ann, Dora))
+### check 4 holds(Ann, some meeting(Ann, Dora))
 
 Yes.
 
-### check 3 holds(Dora, some meeting(Ann, Dora))
+### check 4 holds(Dora, some meeting(Ann, Dora))
 
 Yes.
 

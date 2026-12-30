@@ -241,7 +241,8 @@ Two trainers take eight people, so three would stand outside. The answer does fo
 
 <details><summary>Answer</summary><p>Round up: write <code>ceiling</code> instead of <code>floor</code>. Three trainers it is, and the check holds.</p></details>
 
-From here on, most pages check their own answers.
+From here on, most pages check their own answers. How good such a check is, you can ask as well: `eyemind --test-checks` makes mistakes
+in the rules of a page and lists those that nothing on the page notices.
 
 **Where it comes from.** In 2002 Ward Cunningham made Fit, in which customers wrote examples in an ordinary document and
 the cells turned green or red. Programmers still had to connect each document to their software. Here the rule and its test
@@ -1179,11 +1180,15 @@ MESSAGE
 
 ## Checks
 
-A job comes from one return.
+Whoever brought the tool back is on the job, and nothing broken is forgotten.
 
 ### job(?tool, ?work, ?person)
 
-- 1 = count(returnedBy(?tool, ?anybody))
+- returnedBy(?tool, ?person)
+
+### state(?tool, broken)
+
+- job(?tool, repair, ?person)
 
 [returned by]: https://example.org/tools#returnedBy
 [state]: https://example.org/tools#state
@@ -1193,7 +1198,7 @@ A job comes from one return.
 
 <!-- run jobs.md returns.trig --stream-messages -->
 
-[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA41TXW_TQBD8K6v1Syw5jkIfUI9CVSBFlaDQRAKkXB7O9pK48e1Zd2fSqMp_R_4gUaxi8XYfM7Mze3vP-BvFNEJnKpsSimdkpQkFPprExTrDCD09eRQYBPBReSVZ8hgs-coyZe_3o2tvTBHBdUnWGQ4hd7D8ew3JflXDnVeejshm1wKb5arWDAK4Val3rT4TZe6HsdtRYs2WOAJLpcpt2LssKvYRuI2yJXHO67CTmlcFuXYdwKNJjrV3xm5PZttiL7k7r9MedvRwuAGdg4eKnM8Nd4GGPQQBfNhQum3ANzUYUqPJwS9rNBimrl78v5Gm8BZSU7EfvWBU8T4x2T5ssGdvJWDjfenEZEJPSpcFxcauJzXNBSchyd27DcEbhORlZvOigItBbIO5qGXVDi6HZdXuUjJGmBpdKq4bjGJ5nNrWpIu9zden0f0-my_uvt6DxGn8aqzJObUmJ1Hyt_ns9u4nCLj6d8l3dZuEU7vXIE5NAIn3xliJ8AZEExYkNoMoEWLJX2aLxc2nmWTRputxF0qfU9s573PruD3mZ2LVo9a_oGXiYXWIUJusbsZ47LwlpY-J8fAHTZFjE-8DAAA). Every message gets its own answer:
+[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA41T227TQBD9ldH4pZYcR6UPqAui4pKiSlBKIlGkbB7W9mA7sWet3XXTqsq_o_WGRAkQeNvLOTNzzsw84wOK8wSt7k1OKJ6RVUsocKkzm7YFJujo0aHAKIIPyinJkkdgyPWGqXj3dHbltG4SuOrIWM0x1Bbmv74he1p4uHXK0Q453AJwOC58zCiCa5U7G-IzUWHvtVmdZUaviBMw1KnaxEefTc8uAVsp0xHXXMbbUNO-IRvOESx1tsu91ma1LzYk-1N1h3nC45YenzZgW8HXnqyrNW8Fna4hiuB9RflqAN9Xmh7IQGZ0X1YOXEXgmZCpfOVd0zy8LXWWgOICWLuq5hKCVR7xQ5tSO0ec_q8H_9ITHboUUsW_aQtdOiQfTIOAyrnOivGYHlXbNZRqU4492Ub7GiRvJ-MUfEBInhembhq4OIkdMBc-rFrD5emwan0pGRPMddsp9i1EMd_tRSjSps7U5X45vk2ms5svtyDxPH0xaslaVZKVKPluOrm--Q4CXv895Rtvk7Bq_RLE3gSQeKu1kQivQAxiQeIw6hIhlfx5Mpu9_TiRLIK6I-5MtYfU0LNjrpd7xPxErI6ofs8CEzeLTYKtLrwZo5F1hlS7U4ybn-mflS5RBAAA). Every message gets its own answer:
 
 <!-- answer -->
 
@@ -1209,6 +1214,7 @@ No answers.
 ## Check results
 
 - [ ] job(?tool, ?work, ?person): nothing to check
+- [ ] state(?tool, broken): nothing to check
 
 # Message 2
 
@@ -1221,6 +1227,7 @@ No answers.
 ## Check results
 
 - [x] job(?tool, ?work, ?person): holds for 1 answer, shares only returnedBy
+- [x] state(?tool, broken): holds for 1 answer, shares only state
 
 [drill 3]: https://example.org/tools#drill3
 
@@ -1235,6 +1242,7 @@ No answers.
 ## Check results
 
 - [x] job(?tool, ?work, ?person): holds for 1 answer, shares only returnedBy
+- [ ] state(?tool, broken): nothing to check
 
 [saw 9]: https://example.org/tools#saw9
 ```
@@ -1690,6 +1698,7 @@ npm install --global eyemind
 eyemind borrow.md                                     # the answers
 eyemind --explain borrow.md                           # and why
 eyemind --why-not "mayBorrow(Sam, saw)" borrow.md     # or why not
+eyemind --test-checks costs.md                        # mistakes that no check notices
 eyemind --unused borrow.md                            # facts that make no difference
 eyemind --proof --to md borrow.md > proof.md          # a proof to send along
 eyemind --check-proof proof.md --to md borrow.md      # what the receiver does

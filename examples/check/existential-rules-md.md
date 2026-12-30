@@ -29,6 +29,7 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 ## Check results
 
 - [x] sibling(?one, ?other): holds for 2 answers, shares the rules of sibling and hasParent
+- [x] person(?person): holds for 2 answers, shares only person
 - [x] invoice(?customer, ?invoice): holds for 2 answers, shares the rules of invoice
 - [x] attends(?person, ?meeting): holds for 2 answers, shares the rules of attends and meeting
 

@@ -152,6 +152,25 @@ The arcsine and the arccosine of a number add up to half of pi, also beyond 1.
 - abs(?real + ?otherReal - pi / 2) < 0.000000001
 - abs(?imaginary + ?otherImaginary) < 0.000000001
 
+The logarithm of the length of a power has a formula of its own, without the turn.
+
+### power(?x, ?y, ?real, ?imaginary)
+
+- number(?x, ?a, ?b)
+- number(?y, ?c, ?d)
+- ?expected = ?c * ln(?a ^ 2 + ?b ^ 2) / 2 - ?d * atan2(?b, ?a)
+- abs(ln(?real ^ 2 + ?imaginary ^ 2) / 2 - ?expected) < 0.000000001
+
+The sine of an arcsine is the number again. For the imaginary part the arcsine here
+gives the size and not the sign.
+
+### arcsine(?x, ?real, ?imaginary)
+
+- number(?x, ?a, ?b)
+- ?up = exp(?imaginary)
+- abs(sin(?real) * (?up + 1 / ?up) / 2 - ?a) < 0.000000001
+- abs(abs(cos(?real) * (?up - 1 / ?up) / 2) - abs(?b)) < 0.000000001
+
 ## Expectations
 
 - [x] squareRoot(i, minus 1)

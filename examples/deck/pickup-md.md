@@ -118,6 +118,12 @@ all the journeys that work.
 - ?atSchool <= ?closing
 - ?train = max(?departure for inTime(?departure, ?anyBus, ?stop, ?leaves, ?arrives))
 
+With every train, each bus gets me there in time or has one reason why not.
+
+### train(?train, ?arrived, ?atStop)
+
+- count(bus(?bus, ?leaves, ?atSchool)) = count(inTime(?train, ?anyBus, ?stop, ?departure, ?time)) + count(whyNot(?train, ?otherBus, ?reason, ?arrival, ?deadline))
+
 ## Expectations
 
 - [x] inTime(1705, Local, 1726, 1728, 1756)
@@ -138,10 +144,11 @@ one minute later and get to school with ten minutes to spare.
 - take(1712, Express, 1734, 1735, 1750)
 ```
 
-The page also has a check, which looks at the result in a second way:
+The page also has checks, which look at the results in a second way:
 
 ```text
 - [x] take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool): holds for 1 answer, shares the rules of inTime
+- [x] train(?train, ?arrived, ?atStop): holds for 3 answers, shares only train
 ```
 
 Why leave work eight minutes earlier? On the 17:20 train I reach the

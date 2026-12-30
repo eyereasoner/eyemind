@@ -707,6 +707,22 @@ export const tests = [
     }
   }],
 
+  ['the checks of a Logic Markdown page are tested, and the mistakes that nothing notices come first', async (page, base) => {
+    const p = driver(page);
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=loan-limit-md`, width, width === 390);
+      await p.select('mode', '--test-checks');
+      await p.run();
+      assert.match(await p.output(), /The page notices (\d+) of \1 mistakes in its rules\.\n\n## Noticed\n/);
+      const source = readFileSync(new URL('../examples/loan-limit-md.md', import.meta.url), 'utf8');
+      await p.type('input', source.replace(/^## Checks[^]*(?=^## Expectations)/m, ''));
+      await p.run();
+      assert.match(await p.output(), /^# Test of the checks\n\nThe page notices \d+ of \d+ mistakes in its rules\.\n\n## Not noticed\n\n- \[ \] line \d+: /);
+      assert.ok(await page.evaluate("document.querySelectorAll('#output-preview .task').length > 3"));
+      assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --test-checks examples\/loan-limit-md\.md$/);
+    }
+  }],
+
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-dl', 'routes-dl', 'restock-dl']) {

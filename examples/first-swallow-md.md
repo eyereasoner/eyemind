@@ -59,6 +59,13 @@ Count the days of the stay from the arrival, and somebody saw a swallow then.
 - seen(?observer, ?year, ?last)
 - ?first + ?days = ?last
 
+The first date of the first observer is the first date of all.
+
+### firstSeenBy(?year, ?observer)
+
+- ?own = min(?date for seen(?observer, ?year, ?date))
+- ?own = min(?date for seen(?anybody, ?year, ?date))
+
 ## Expectations
 
 - [x] arrival(2025, 2025-04-09)

@@ -55,4 +55,10 @@ A name of unknown origin has no document.
 
 - 0 = count(known(?name, ?document, ?date))
 
+No name in the messages is left out.
+
+### name(?person, ?name, ?graph, ?message)
+
+- 1 = count(known(?name, ?document, ?date)) + count(unknown(?name))
+
 [name]: http://xmlns.com/foaf/0.1/name

@@ -321,7 +321,7 @@ function closing(text, start) {
 }
 
 // The first comparison operator outside values and parentheses, if any.
-function comparisonIn(text) {
+export function comparisonIn(text) {
   let depth = 0;
   for (const match of text.matchAll(new RegExp(VALUES + '|([()])|(!=|<=|>=|=|<|>)', 'g'))) {
     if (match[1]) depth += match[1] === '(' ? 1 : -1;
@@ -1110,9 +1110,10 @@ export function checkResults(claims, { compiled: { checks } }) {
   return results;
 }
 
-// One line for each check that fails, with its place in the page.
-export const failedChecks = (claims, loaded) => checkResults(claims, loaded).filter(({ fails }) => fails.length)
-  .map(({ check: { at, text } }) => at.file + ': line ' + at.line + ': Logic Markdown: failed check ' + text);
+// Each check that fails, with its place in the page and one line about it.
+export const failedLines = (claims, loaded) => checkResults(claims, loaded).filter(({ fails }) => fails.length)
+  .map(({ check: { at, text } }) => ({ at, message: at.file + ': line ' + at.line + ': Logic Markdown: failed check ' + text }));
+export const failedChecks = (claims, loaded) => failedLines(claims, loaded).map(({ message }) => message);
 
 // A question with the values of an answer in place of its variables.
 function answered({ shown, pattern }, answer) {

@@ -65,6 +65,13 @@ everything sold, added up without looking at the days.
 
 - ?amount * count(sale(?receipt, ?day, ?product, ?pieces)) = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
 
+A difference means that the takings are not what the till says.
+
+### difference(?day, ?missing)
+
+- till(?day, ?counted)
+- 0 = count(takings(?day, ?counted))
+
 ## Expectations
 
 - [x] takings(Saturday, 19.55)
