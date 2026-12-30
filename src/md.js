@@ -2,7 +2,7 @@
 // A rule's variables are local, and all its values come from positive atoms.
 import { SUM_RULES, isSum } from './amounts.js';
 import { caseStatements, connectedStatements } from './cases.js';
-import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
+import { dataFacts, dataRules, messageFacts, rdfValue, readsMessages, valueRules } from './md-data.js';
 import { compareNumeric, dateText, hasDate, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { RELATION, VALUES, fields, linkParts, markdownLines, references, shortLinks, withLinks } from './md-lines.js';
 import { reasonsAgainst } from './md-why-not.js';
@@ -100,7 +100,7 @@ function atom(text, at, variables, labels) {
   const link = linkParts(match[1]), args = split(match[2], ',', at).map((value) => term(value, at, variables, labels));
   if (!link) return { name: match[1], at, args };
   if (link.href.startsWith('#')) fail(at, 'a relation is a name, or the address of an RDF property');
-  if (args.length !== 2 && args.length !== 3) fail(at, 'a property such as ' + match[1] + ' has a subject and a value, and can have a third place for their graph or message');
+  if (args.length < 2 || args.length > 4) fail(at, 'a property such as ' + match[1] + ' has a subject and a value, and can have a third place for their graph or message, or two for both');
   term(match[1], at, null, labels);
   return { name: link.href, at, args };
 }
@@ -548,10 +548,10 @@ function selection(text, at, labels) {
   const [, about, isClass, link] = new RegExp('^(.*\\))\\s+is(\\s+an?)?\\s+(' + VALUES + ')$').exec(text) ?? [];
   const parts = link && linkParts(link);
   if (!parts || parts.href.startsWith('#')) fail(at, 'expected a relation and a property, as in age(?person, ?years) is [age](https://example.org/age), or a class after is a');
-  const variables = new Map(), { name, args } = atom(about, at, variables, labels), least = isClass ? 1 : 2;
+  const variables = new Map(), { name, args } = atom(about, at, variables, labels), least = isClass ? 1 : 2, most = least + 2;
   if (variables.size !== args.length) fail(at, 'the places of ' + name + ' are different variables');
-  if (args.length !== least && args.length !== least + 1) {
-    fail(at, isClass ? 'the instances of a class need one place, and a second for their graph or message' : 'a property needs a place for its subject and one for its value, and a third for their graph or message');
+  if (args.length < least || args.length > most) {
+    fail(at, isClass ? 'the instances of a class need one place, and a second for their graph or message, or two for both' : 'a property needs a place for its subject and one for its value, and a third for their graph or message, or two for both');
   }
   term(link, at, null, labels);
   return { name, at, args, isClass: isClass !== undefined, iri: parts.href };
@@ -709,7 +709,7 @@ function amountNames(inputs) {
   return names;
 }
 
-// With and without a place for the graph, a property is two relations.
+// With another number of places, a property is another relation.
 const relationKey = ({ name, args }) => (isProperty(name) ? name + ' ' + args.length : name);
 
 export function readPages(inputs) {
@@ -727,6 +727,9 @@ export function readPages(inputs) {
 
 // The properties and classes that pages read from RDF data.
 export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(({ iri }) => iri));
+
+// Whether pages have a relation with a place for the graph and one for the message.
+export const hasMessagePlaces = (inputs) => readPages(inputs).relations.some(readsMessages);
 
 // Whether pages may have a section that signs, presents or checks facts.
 export const hasRole = (inputs) => inputs.some(([text]) => new RegExp('^\\s*##\\s+(?:' + ROLES.join('|') + ')\\b', 'm').test(text));
@@ -883,7 +886,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
   if (amounts) stateHelpers('Logic Markdown unknown amounts', SUM_RULES);
   if (logic) {
     const { facts, rules } = valueRules(rdf);
-    for (const fact of facts) emit('fact', fact, [], null, null);
+    for (const fact of [...facts, ...messageFacts(rdf, relations)]) emit('fact', fact, [], null, null);
     stateHelpers('Values of RDF terms', rules);
     for (const { head, body, at } of dataRules(rdf, relations, logic.triples)) {
       emit('forward', head, body, at.line, at.file);

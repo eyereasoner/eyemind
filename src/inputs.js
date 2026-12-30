@@ -297,9 +297,10 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const pages = inputs.filter((_, k) => kinds[k] === 'md');
     const read = inputs.flatMap(([text, name], k) => (kinds[k] === 'rdf' ? [{ name, k, ...dataset(text, name, k) }] : []));
     // A page that names the message vocabulary reads what a message says as
-    // quoted statements, also when messages are streamed one at a time.
-    const selected = read.some(({ messages: log }) => log) ? optional.md.selectedIris(pages) : new Set();
-    const quotes = [...selected].some((iri) => iri.startsWith(MESSAGE_NS));
+    // quoted statements, also when messages are streamed one at a time. So does
+    // one with a relation that has a place for the message.
+    const logs = read.some(({ messages: log }) => log), selected = logs ? optional.md.selectedIris(pages) : new Set();
+    const quotes = [...selected].some((iri) => iri.startsWith(MESSAGE_NS)) || (logs && optional.md.hasMessagePlaces(pages));
     if (quotes && messageInputs) replay();
     const data = read.map(({ name, k, quads, messages: log }) => (messageInputs?.has(name) && quotes
       ? { name, quads: replayMessages(log, { scope: scopeOf(inputs, name, k), dataset: true }).quads, log: true }

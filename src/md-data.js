@@ -34,12 +34,37 @@ export function rdfValue(term) {
   return lexical.normalize();
 }
 
-const placed = (relation) => relation.args.length === (relation.isClass ? 2 : 3);
+// The places of a relation after those for the value: none, one for where a
+// triple stands, or two for the graph and the message.
+const places = (relation) => relation.args.length - (relation.isClass ? 1 : 2);
+export const readsMessages = (relation) => places(relation) === 2;
+
+// What stands for the default graph of a message in the place of its graph.
+// It is a text, so no message can give a named graph this name.
+const DEFAULT_PLACE = 'default graph';
+
+// The graph and the message of each node that describes triples in a replayed
+// log, by the node as text: the payload itself, or a named graph of it.
+function describedGraphs(inputs) {
+  const names = new Map(), found = new Map();
+  const about = (local) => inputs.flatMap(({ quads }) => quads).filter(([, p]) => isIri(p) && p.args[0] === `${MESSAGE_NS}${local}`);
+  for (const [node, , name] of about('graphName')) names.set(write(node), name);
+  for (const [, , payload] of about('payload')) found.set(write(payload), { node: payload, graph: DEFAULT_PLACE, message: payload });
+  for (const [payload, , node] of about('namedGraph')) {
+    if (found.has(write(payload)) && names.has(write(node))) found.set(write(node), { node, graph: names.get(write(node)), message: payload });
+  }
+  return found;
+}
+
+// The same as facts, for the rules that read the working graph of profiles.
+export const messageFacts = (inputs, relations) => (relations.some(readsMessages)
+  ? [...describedGraphs(inputs).values()].map(({ node, graph, message }) => new Struct('md:message', [node, graph, message])) : []);
 
 // The facts { name, args, file } that data inputs { name, quads, log } state
 // through the relations under ## Data, each { name, iri, isClass, args }. A
 // last place more than the value needs says where a triple stands: its named
-// graph, or in a replayed RDF Message Log the payload that describes it.
+// graph, or in a replayed RDF Message Log the payload that describes it. Two
+// more places hold the graph and the message of a triple in such a log.
 export function dataFacts(inputs, relations) {
   checkData(inputs, relations);
   const properties = new Map(), classes = new Map();
@@ -47,7 +72,7 @@ export function dataFacts(inputs, relations) {
     const index = relation.isClass ? classes : properties;
     index.set(relation.iri, [...index.get(relation.iri) ?? [], relation]);
   }
-  const facts = new Map();
+  const facts = new Map(), described = relations.some(readsMessages) ? describedGraphs(inputs) : new Map();
   // Only a relation with a place for the message reads a payload, so the
   // triples of two messages are never taken for those of one.
   const state = (s, p, o, place, file, inPayload) => {
@@ -55,8 +80,9 @@ export function dataFacts(inputs, relations) {
     const found = (properties.get(p.args[0]) ?? []).map((relation) => [relation, [s, o]]);
     if (p.args[0] === `${RDF}type` && isIri(o)) found.push(...(classes.get(o.args[0]) ?? []).map((relation) => [relation, [s]]));
     for (const [relation, values] of found) {
-      if (placed(relation) ? place === DEFAULT_GRAPH : inPayload) continue;
-      const args = [...values, ...(placed(relation) ? [place] : [])].map(rdfValue);
+      const count = places(relation), message = count === 2 && inPayload ? described.get(write(place)) : null;
+      if (count === 2 ? !message : count === 1 ? place === DEFAULT_GRAPH : inPayload) continue;
+      const args = [...values, ...(message ? [message.graph, message.message] : count ? [place] : [])].map(rdfValue);
       const key = write(new Struct(relation.name, args));
       if (!facts.has(key)) facts.set(key, { name: relation.name, args, file });
     }
@@ -76,7 +102,7 @@ function checkData(inputs, relations) {
   const [first] = inputs;
   if (first && !relations.length) throw new EyemindError(`${first.name}: Logic Markdown reads RDF data through a relation named by its property, such as [age](https://example.org/age)(?person, ?years), or an item under ## Data such as - age(?person, ?years) is [age](https://example.org/age)`);
   const log = inputs.find((input) => input.log);
-  if (log && !relations.some((relation) => placed(relation) || relation.iri.startsWith(MESSAGE_NS))) {
+  if (log && !relations.some((relation) => places(relation) || relation.iri.startsWith(MESSAGE_NS))) {
     throw new EyemindError(`${log.name}: no relation can read this replayed RDF Message Log; give one a last place for the message, as in age(?person, ?years, ?message), or read each message on its own with --stream-messages`);
   }
 }
@@ -91,20 +117,25 @@ export function dataRules(inputs, relations, triples) {
   checkData(inputs, relations);
   const rules = [];
   for (const relation of relations) {
-    const { name, iri, isClass, at } = relation, hasPlace = placed(relation);
-    const [s, o, value, graph, payload] = ['S', 'O', 'V', 'G', 'M'].map(v);
+    const { name, iri, isClass, at } = relation, count = places(relation), hasPlace = count === 1;
+    const [s, o, value, graph, payload, node] = ['S', 'O', 'V', 'G', 'M', 'N'].map(v);
     const [predicate, object] = isClass ? [`${RDF}type`, st('iri', iri)] : [iri, o];
     const values = isClass ? [] : [st('md:value', o, value)], shown = isClass ? [s] : [s, value];
     const state = (args, body) => rules.push({ head: st('$md:' + name, ...args), body, at });
     for (const { name, arity } of triples) {
       if (arity === 4) {
         const triple = (...terms) => st(name, ...terms);
+        if (count === 2) {
+          const inner = st('triple', s, st('iri', predicate), object), where = v('W');
+          if (name === 'rdf') state([...shown, graph, payload], [triple(node, st('iri', `${MESSAGE_NS}triple`), inner, where), st('md:message', node, graph, payload), ...values]);
+          continue;
+        }
         // OWL can conclude about a literal, which no table column of subjects holds.
         state(hasPlace ? [...shown, graph] : shown, [triple(s, st('iri', predicate), object, graph), st('md:resource', s), ...(hasPlace ? [isPlaced(graph)] : []), ...values]);
         if (hasPlace && name === 'rdf') {
           state([...shown, payload], [triple(payload, st('iri', `${MESSAGE_NS}triple`), st('triple', s, st('iri', predicate), object), graph), ...values]);
         }
-      } else if (!hasPlace) state(shown, [st(name, s, st('iri', predicate), object), st('md:resource', s), ...values]);
+      } else if (!count) state(shown, [st(name, s, st('iri', predicate), object), st('md:resource', s), ...values]);
     }
   }
   return rules;

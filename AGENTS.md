@@ -109,7 +109,7 @@ instead.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
     `md-lines.js` reads lines, quoted fields, links and their references for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
-    `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message;
+    `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message, or two for both;
     with RDF profiles, rules read their working graph and reports instead, and state RDF values as `rdfValue` does.
     `md-credentials.js` lets a page sign, present or check private facts with `## Credential`, `## Presentation` and `## Verification` (MD-SPEC Section 8), as the LS statements of `credentials.js`.
     `data-integrity.js` checks the `eddsa-rdfc-2022` signatures of messages for a page that names `verifiedKey`, `failedKey` or `unknownKey`, and computes their `digest` (MD-SPEC Section 3.4),

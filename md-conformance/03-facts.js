@@ -1344,7 +1344,7 @@ conformance("MD: the places of a data item are variables", [
   stdout([]),
 ])
 
-conformance("MD: a property has two or three places", [
+conformance("MD: a property has at least two places", [
   spec("MD-SPEC.3.1"),
   args("p.md"),
   file("p.md", [
@@ -1360,12 +1360,28 @@ conformance("MD: a property has two or three places", [
   stdout([]),
 ])
 
-conformance("MD: a class has one or two places", [
+conformance("MD: a property has at most four places", [
   spec("MD-SPEC.3.1"),
   args("p.md"),
   file("p.md", [
     "## Data",
-    "- age(?a, ?b, ?c) is a <https://example.org/Age>",
+    "- age(?a, ?b, ?c, ?d, ?e) is <https://example.org/age>",
+    "## Facts",
+    "- ok(1)",
+    "## Questions",
+    "- ok(?a)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a class has at most three places", [
+  spec("MD-SPEC.3.1"),
+  args("p.md"),
+  file("p.md", [
+    "## Data",
+    "- age(?a, ?b, ?c, ?d) is a <https://example.org/Age>",
     "## Facts",
     "- ok(1)",
     "## Questions",
@@ -1560,6 +1576,152 @@ conformance("MD: a named graph of a replayed message has a node of its own", [
     "### where(?room, ?name)",
     "",
     "- where(<https://example.org/hall>, <https://example.org/g>)",
+  ]),
+])
+
+conformance("MD: two last places hold the graph and the message of a triple", [
+  spec("MD-SPEC.3.2"),
+  args("p.md log.trig"),
+  file("p.md", [
+    "## Data",
+    "- at(?r, ?room, ?g, ?m) is <https://example.org/at>",
+    "## Questions",
+    "- at(?r, ?room, ?g, ?m)",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/>",
+    "ex:r1 ex:at ex:hall .",
+    "ex:g { ex:r2 ex:at ex:attic }",
+    "MESSAGE",
+    "ex:g { ex:r3 ex:at ex:cellar }",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### at(?r, ?room, ?g, ?m)",
+    "",
+    "- at(<https://example.org/r1>, <https://example.org/hall>, default graph, <urn:eyemind:message-log:log.trig#message1/payload>)",
+    "- at(<https://example.org/r2>, <https://example.org/attic>, <https://example.org/g>, <urn:eyemind:message-log:log.trig#message1/payload>)",
+    "- at(<https://example.org/r3>, <https://example.org/cellar>, <https://example.org/g>, <urn:eyemind:message-log:log.trig#message2/payload>)",
+  ]),
+])
+
+conformance("MD: a property that names a relation has two last places without an item", [
+  spec("MD-SPEC.3.2"),
+  args("p.md log.trig"),
+  file("p.md", [
+    "## Questions",
+    "- <https://example.org/at>(?r, ?room, ?g, ?m)",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/>",
+    "ex:g { ex:r1 ex:at ex:hall }",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### <https://example.org/at>(?r, ?room, ?g, ?m)",
+    "",
+    "- <https://example.org/at>(<https://example.org/r1>, <https://example.org/hall>, <https://example.org/g>, <urn:eyemind:message-log:log.trig#message1/payload>)",
+  ]),
+])
+
+conformance("MD: a class has two last places as well, and one message joins its graphs", [
+  spec("MD-SPEC.3.2"),
+  args("p.md log.trig"),
+  file("p.md", [
+    "## Data",
+    "- at(?r, ?room, ?g, ?m) is <https://example.org/at>",
+    "- checked(?x, ?g, ?m) is a <https://example.org/Checked>",
+    "## Rules",
+    "### good(?room)",
+    "- at(?r, ?room, ?g, ?m)",
+    "- checked(?x, \"default graph\", ?m)",
+    "## Questions",
+    "- good(?room)",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/>",
+    "ex:g { ex:r1 ex:at ex:hall } [] a ex:Checked .",
+    "MESSAGE",
+    "ex:g { ex:r2 ex:at ex:attic . [] a ex:Checked }",
+    "MESSAGE",
+    "ex:g { ex:r3 ex:at ex:cellar }",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### good(?room)",
+    "",
+    "- good(<https://example.org/hall>)",
+  ]),
+])
+
+conformance("MD: data that are no message give no facts to two last places", [
+  spec("MD-SPEC.3.2"),
+  args("p.md d.trig"),
+  file("p.md", [
+    "## Data",
+    "- at(?r, ?room, ?g, ?m) is <https://example.org/at>",
+    "## Questions",
+    "- at(?r, ?room, ?g, ?m)",
+  ]),
+  file("d.trig", [
+    "PREFIX ex: <https://example.org/>",
+    "ex:r1 ex:at ex:hall .",
+    "ex:g { ex:r2 ex:at ex:attic }",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### at(?r, ?room, ?g, ?m)",
+    "",
+    "No answers.",
+  ]),
+])
+
+conformance("MD: a streamed message is quoted for two last places", [
+  spec("MD-SPEC.3.2"),
+  args("--stream-messages p.md log.trig"),
+  file("p.md", [
+    "## Data",
+    "- at(?r, ?room, ?g, ?m) is <https://example.org/at>",
+    "## Questions",
+    "- at(?r, ?room, ?g, ?m)",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/>",
+    "ex:r1 ex:at ex:hall .",
+    "ex:g { ex:r2 ex:at ex:attic }",
+    "MESSAGE",
+    "ex:g { ex:r3 ex:at ex:cellar }",
+  ]),
+  stderr("empty"),
+  stdout([
+    "# Message 1",
+    "",
+    "## Answers",
+    "",
+    "### at(?r, ?room, ?g, ?m)",
+    "",
+    "- at(<https://example.org/r1>, <https://example.org/hall>, default graph, <urn:eyemind:message-log:log.trig#message1/payload>)",
+    "- at(<https://example.org/r2>, <https://example.org/attic>, <https://example.org/g>, <urn:eyemind:message-log:log.trig#message1/payload>)",
+    "",
+    "# Message 2",
+    "",
+    "## Answers",
+    "",
+    "### at(?r, ?room, ?g, ?m)",
+    "",
+    "- at(<https://example.org/r3>, <https://example.org/cellar>, <https://example.org/g>, <urn:eyemind:message-log:log.trig#message2/payload>)",
   ]),
 ])
 

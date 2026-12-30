@@ -216,9 +216,9 @@ every other value, although RDF leaves open that two blank nodes denote one reso
 A relation is named by a word, or by the IRI of an RDF property. In the second case it is written as a link, a reference or an address in angle brackets, directly before the
 parentheses.
 
-- Such an atom has two places, the subject and the value of the property. It can have a third for the graph or message, as in Section 3.1. Reject any other
+- Such an atom has two places, the subject and the value of the property. It can have a third for the graph or message, or two more for both, as in Section 3.1. Reject any other
   number, and a local link as a relation. The members of a class are written with the property `rdf:type`, as in `[type](?x, [Human])`.
-- The IRI names the same relation in every file. With two and with three places it is two relations, and neither says anything about the other.
+- The IRI names the same relation in every file. With another number of places it is another relation, and they say nothing about each other.
 - The triples of the RDF inputs with this property are facts of the relation, as if Section 3.1 had an item for it. No item is needed. Such a
   relation is known even when neither the page nor the RDF inputs have a fact of it.
 - An item under `## Data` names a relation of its own. A fact or rule of the page for `age` adds nothing to the property that the item selects.
@@ -245,6 +245,8 @@ Each bullet under `## Data` selects triples of the RDF inputs as facts of a rela
 | `name(?s, ?o, ?g) is LINK` | The same for named graphs only, with the name of the graph. |
 | `name(?s) is a LINK` | The subject of each `rdf:type` triple whose object is the IRI, in every graph. `is an` means the same. |
 | `name(?s, ?g) is a LINK` | The same for named graphs only, with the name of the graph. |
+| `name(?s, ?o, ?g, ?m) is LINK` | The triples of messages only, with their graph and message ([Section 3.2](#32-rdf-messages)). |
+| `name(?s, ?g, ?m) is a LINK` | The same for the instances of a class. |
 
 `LINK` is a link, a reference or an address with an IRI. The places are different variables, whose
 names only inform the reader. Several items may name one relation, and one IRI may occur in several items. Such a
@@ -278,7 +280,7 @@ An [RDF Message Log](https://w3c-cg.github.io/rsp/spec/messages) is read in one 
 A processor that **streams** the log runs the program once per message, in order. The facts of a run are
 those of the program, of the triples in that message and of the other RDF inputs. Nothing is kept from one message for the next.
 The triples of the message are asserted, so the message can state whatever the program reads. A program that names a
-property of the message vocabulary below reads each streamed message as a replayed log of that one message instead. Its `offset` keeps the
+property of the message vocabulary below, or has an item with a place `?m`, reads each streamed message as a replayed log of that one message instead. Its `offset` keeps the
 number of the message in the stream.
 The answer to message N starts with the line `# Message N` and an empty line, and an empty line
 separates two answers. Every expectation is tested in every run.
@@ -286,13 +288,19 @@ separates two answers. Every expectation is tested in every run.
 Otherwise the log is **replayed** as one graph in the vocabulary
 `https://eyereasoner.github.io/eyemind/vocab/message#`. An envelope for each message has its number as
 `offset` and its content as `payload`, and the envelopes are linked in order by `nextEnvelope`.
-The payload describes the triples of its message and does not assert them. So only an item whose last place is `?g`
-in Section 3.1 selects a triple of a message, and that place holds the payload.
-A named graph of a message has a node of its own in that place, which `namedGraph` links from the payload and
-`graphName` links to its name.
+The payload describes the triples of its message and does not assert them. So only an item with a last place `?g` or `?m`
+in Section 3.1 selects a triple of a message.
+
+With both places, `?m` holds the payload, whichever graph of the message the triple is in. `?g` holds the name of the graph as the message
+gives it, or the string `default graph`. No graph has a string as its name, so a message cannot imitate that. A triple in two graphs of a message
+gives two facts. Triples that are not in a replayed message give none.
+
+With `?g` alone, that place holds the payload for a triple in the default graph of its message. A named graph
+has a node of its own there, which `namedGraph` links from the payload and `graphName` links to its name. A page about
+messages with named graphs is therefore simpler with both places.
 
 ```markdown
-- temperature(?reading, ?degrees, ?payload) is [temperature](https://example.org/alerts#temperature)
+- temperature(?reading, ?degrees, ?graph, ?payload) is [temperature](https://example.org/alerts#temperature)
 - payload(?message, ?payload) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
 ```
 
@@ -302,7 +310,7 @@ an error when a log is replayed, as it could otherwise add triples to a message.
 always. What names a message outside the run is its digest ([Section 3.4](#34-checked-messages)).
 
 A blank node label names a different node in every message. A replayed log is an error when no item has a place for the graph
-and none names a property of the message vocabulary, because the program could not read it.
+or message and none names a property of the message vocabulary, because the program could not read it.
 
 ### 3.3 RDF profiles
 
