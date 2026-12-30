@@ -241,6 +241,8 @@ Two trainers take eight people, so three would stand outside. The answer does fo
 
 <details><summary>Answer</summary><p>Round up: write <code>ceiling</code> instead of <code>floor</code>. Three trainers it is, and the check holds.</p></details>
 
+From here on, most pages check their own answers.
+
 **Where it comes from.** In 2002 Ward Cunningham made Fit, in which customers wrote examples in an ordinary document and
 the cells turned green or red. Programmers still had to connect each document to their software. Here the rule and its test
 are on one page.
@@ -280,11 +282,19 @@ Nobody keeps a list of tools that are *not* on loan. We conclude it from the lis
 ## Questions
 
 - onTheShelf(?tool)
+
+## Checks
+
+Every tool is in one place: on the shelf or with somebody.
+
+### tool(?tool)
+
+- 1 = count(onTheShelf(?tool)) + count(onLoan(?tool, ?person))
 ```
 
 <!-- run shelf.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA2VQuw6DMAz8FctZQEordc3C1omlpSNLRFyBFOyKhLYS4t8roPS5-U73sD3gFc1OY5C-qwjNgGxbQoOhJn_etg41RrpHNKgU7G0VQ8klbyCK-KSqbcPB3tIX47rG-zf01jnqZiyci-VFoKGw7Se76DTkxDadCpSCY-8pLLMCTxyTbMpMl_6ncaY0ZBfqgnC6yoVPNRXTCV-meaeV2ABL_A1WCg49hdgIh7XoLwpHja246U04PgDR79EiQgEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA21RwU7DMAz9Fcu5NKKbtGsltAOC0y4wjr2ExCgVqT0l6cY07d9RUzoY7Ga_PL_3Yp9wj82qxiRDtITNCdn0hA0mT-F92TusMdNnxgaVgidjc2q55QVkkVBZbzpO5qAviItdCD9tMM5RLL3wRgxPhBq2pv-NTrwaNsRGjwZKwcsQKE21gkCcq_WoqSf_78EC1bDeUUzCeqYLv3rajl-4GiqZZmABLPmvsFLwPFDKnXCajW5IKQUPnuxH4TzuKR6LNnQJOgZhgl0wlhoQhuwJyjZBIhy67CFJT2_ijss57lWu0XQF92Bl4Fz9s9dwd3m6tQLdMp5r7MWNZ8TzF0B5nnbiAQAA)
 
 <!-- answer -->
 
@@ -294,6 +304,10 @@ Nobody keeps a list of tools that are *not* on loan. We conclude it from the lis
 ### onTheShelf(?tool)
 
 - onTheShelf(chainsaw)
+
+## Check results
+
+- [x] tool(?tool): holds for 3 answers, shares only tool
 ```
 
 The rule for `lent` is there to leave out *who* has the tool: `?person` appears in its condition and not in its heading. A condition
@@ -350,11 +364,21 @@ A loan has the day it began. Two days later the tool is due.
 
 - costs(?person, ?tool, ?total)
 - overdue(?person, ?tool)
+
+## Checks
+
+Whoever is overdue has had the tool for at least three days.
+
+### overdue(?person, ?tool)
+
+- loan(?person, ?tool, ?from)
+- today(?today)
+- ?today - ?from >= 3
 ```
 
 <!-- run costs.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52STWvDMAyG_4pQLunmhCRjdISNMBg7DvZx7MWNtSXgWMV22pXS_z7iJLRsjMFOAr2v5EeSD7jFMhfouLc1YXlAIzvCEmt23qWdQoGePj2WGEXwKGvvVmZlEvCs5D4usmKZZFdJkS2GpGZp4idmK6BuZGuc3AmYPfnNyfMqOwHKtlqf6cugb2xbU3wqz4v0OjtTpqoszYfsykQRvPSaAtZ96A6NdOAbAiX30HpY04c0KbzteMg40NKTDQbPrKF1oHpKx14RhMHjakPWsRFQDZ4QvNSLcfYwwg_Hu-VucVpNFcIZ-OzbkH2YhCrw3MHohWRsEpTw3iAFy8VcNlPylqzq6RvFP_mCBJdQwO2EMi32uSfnWzbTzf9YTfI7FR4FdqyGj4XHLzmaG550AgAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA7VTTUvDQBD9K8PmkmoSkhSpBGsQxaPgB3jJZc1OTXCzU3Y3raX0v0s2CakKCoKngXlvZt-8x-7ZhmVJwAy1ukSW7ZniDbKMlWSsiRrBAmbx3bKMeR7c8tKaQhUqBEuC7_w0ThdhPA_TeNY1JXHl3xHpAMqK18rwbQAjJzmfOI-8CUDoWsojfOHwta5L9KfxJI3O4iNkmIqjpOsWyvPgoZXoZF257VBxA7ZCEHwHtYUXfOUqgqctdR0DklvUjmCJJNQGRItRv8sDd7ifr1EbUgHkHccVy-Wsv92d8I2x0tTMJmtyV46Ej7w16psByJ2eJfRcCPslDnHvdZCjnIxjo0raoBYtflHxR30OglNI4WKQMhh736KxNakh81-sCX9S5XlwXWH55lY9V4Qb1J31w4jLrOJiimVFGrgFidxYsJVGl6eJ_seBTwHA5RLmhWKHgDUkut_ADh8Hf8GQKQMAAA)
 
 <!-- answer -->
 
@@ -369,6 +393,10 @@ A loan has the day it began. Two days later the tool is due.
 ### overdue(?person, ?tool)
 
 - overdue(Sam, drill)
+
+## Check results
+
+- [x] overdue(?person, ?tool): holds for 1 answer, shares only loan and today
 ```
 
 Three times ten cents is thirty cents. That sounds obvious, but many programs answer 0.30000000000000004, because
@@ -423,11 +451,20 @@ chain be? A rule does not need to know. It can use its own conclusion.
 ## Questions
 
 - before(?first, chainsaw course)
+
+## Checks
+
+Some course asks for the first one, and the last one asks for something.
+
+### before(?first, ?course)
+
+- needs(?next, ?first)
+- needs(?course, ?something)
 ```
 
 <!-- run courses.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52QvQ7CMAyEX8VyllYKSKxdurHD3CU0LkRqHRQnLaji3RGUPxWxsFn2d2f7RuyxWGkUn0JNWIzIpiMssPYpCMmys6gx0iligUrB2tRRKq54AUxkJasPxrGYASaBhqMfKED0vn208jf8NdMgpqF4BuqJHe8_2IFa63j_G6xYKdimlmSqFeyo8YGysnFBoobytf_tWj7tJij_S9o5a9vpr7nuNbpft0kk0Xl-JDaDZ9HlFeNFY-ftLX-8XAEr70FXmwEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51SPW-DMBD9K6djCZIbqSsLQ6XubVcWFx9gBe4inwmpovz3qkAgIurQbtb7st-TL3jC7NmgSh9KwuyCbDvCDEvpg5LuO4cGI50jZpgk8GrLqAUX_ARM5HRXNtaz2gEmg4GjDBQgirQzlK7iB86A2oriF9CJ2HN9px2odZ7r34UFJwm89y3pdE7gkyoJtMsrHzQayJf719T8FjeJ0n9ZO-9cO_Xa-hZqfN1bTxq98LzYRryZ7mZ6aag8jI4P6WgmwepBoZIAsSEYA0CYDFh2I9TaCVmFKh3FxnO9_0tJpnO8W-ex_BKbFoxXg524n_-C12_K9NOYSwIAAA)
 
 <!-- answer -->
 
@@ -438,6 +475,10 @@ chain be? A rule does not need to know. It can use its own conclusion.
 
 - before(power tool course, chainsaw course)
 - before(safety evening, chainsaw course)
+
+## Check results
+
+- [x] before(?first, ?course): holds for 4 answers, shares only needs
 ```
 
 Two headings with the same words are two ways to reach one conclusion. The first starts the chain. The second makes it one link longer.
@@ -525,11 +566,19 @@ Every booking gets a locker. We do not know which one yet, only that there is on
 ## Questions
 
 - locker(?person, ?tool, ?locker)
+
+## Checks
+
+Nobody has to share a locker.
+
+### locker(?person, ?tool, ?locker)
+
+- 1 = count(locker(?anybody, ?any, ?locker))
 ```
 
 <!-- run lockers.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA4WPMQvCMBCF_8pxWVqIgmuWbo6CunaJyYHFJCe5VIXS_y61Fezkdrx77757Az7Q7DQK99kRmgGTjYQGA7sbZdlGjxoLvQoaVAr21hVpU5s2cGG-ka8OzFmDu9ouiX3WP5uzjRp87kKop4RScOoDyTwrmAlVc6csnDQ0hTloaGa9XkHWpg9EONLXvJw_9iSl47Q8-BeAo8bIfqqL4xvLJ6xnCgEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA5WQQWvDMAyF_4qQLwl4hV4DI4fCjoVu11xUW5AQ2yqWs62U_veRJmXrbb0J6b33PXTBT2y2FlWm7BibCyaKjA0GcSNn3USPFgt_F2zQGHgjV7RLXXqBo8jIvtqLZAuupyEpfdV_Lh8ULfg8hFDPDmPgfQqsy2xgIVTtibNKstAWkWChXfb1A-RRdIOoRL6L1_jDxFoGSWvBfwCMgV3Pbrw59nIUf4aeFIqA9pQZaE3ZPNV6C6_gZEqlusspnedwC_P0K6-7hFeLUfz8c7z-AAPqwqOPAQAA)
 
 <!-- answer -->
 
@@ -540,6 +589,10 @@ Every booking gets a locker. We do not know which one yet, only that there is on
 
 - locker(Noor, chainsaw, *locker 1*)
 - locker(Sam, drill, *locker 2*)
+
+## Check results
+
+- [x] locker(?person, ?tool, ?locker): holds for 2 answers, shares the rules of locker
 ```
 
 The names in italics are made up for this answer. They stand for lockers that we know nothing else about.
@@ -547,7 +600,7 @@ Which locker it is depends on the other values in the conclusion, here the perso
 
 **Try it.** Give each person one locker, however many tools they book.
 
-<details><summary>Answer</summary><p>Make the heading <code>### locker(?person, ?locker)</code>, change the question in the same way, and book a second tool for Noor. The tool is no longer in the conclusion, so both bookings lead to one locker.</p></details>
+<details><summary>Answer</summary><p>Make the heading <code>### locker(?person, ?locker)</code>, change the question and the check in the same way, and book a second tool for Noor. The tool is no longer in the conclusion, so both bookings lead to one locker.</p></details>
 
 **Where it comes from.** The Norwegian logician Thoralf Skolem replaced "there is something" by a name built from the things it depends on. eyemind
 does the same behind the italics.
@@ -583,11 +636,19 @@ It was fine on Friday. Noor had it on Saturday and Sam on Sunday, and on Monday 
 - certain pays(?group)
 - certain broke(?person)
 - open broke(Noor)
+
+## Checks
+
+Both people who had the drill are in the group that pays.
+
+### certain pays(?group)
+
+- 2 = count(group(?person, ?group))
 ```
 
 <!-- run broken.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA2WQMQvCMBCF_0q4LC1EwbVLN0dBu2aJ7VGK5i4kqSil_11sI612u3vv8b3jBnhAcVAQuPc1QjEAGYtQwNXzDWlvG1AQ8RmhACnF0dQxaNK0E63n3mUnZq9Ea3yDNEv5YlbGbjxNUopLf8cwz1JMTRMoF-zTWhmbfwPOvEJWLoBdypQOfWBaFSZFifKn7txjiB1TurxGH01Hf9xF39LZIa3v1ASjAsvN51MwvgGCl0WERQEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA22RTWvDMAyG_4qQLwm4he0YGIENehxsvebiJaIOjSXjj31Q-t9H3ZR0a2_2K_E8EjrgJzYPGqPk0BM2B2TjCBv8CLInXrsBNSb6TtigUrAxfYodd7yCXZDsq1eRoGFnwkB8juqluDXuptaxUvCeJ4rnt4JiKqAaJMzfrXH1pcGbn1i1C2A197SeQhS-Es6JhvaP7i1TTKPwPHlPIZmR_3GX_JYunvh6zpn7YqnfF-izJAuexE8EX1bAmgGSJRjCOE1gAsHIJSg2SNakol9fdrw_08n9CE_QS-ZU3d-x7hiPGp0Mp7Ph8RejwSi10gEAAA)
 
 <!-- answer -->
 
@@ -605,6 +666,10 @@ No answers.
 ### open broke(Noor)
 
 - open broke(Noor): broke(Sam), pays(garden group), never broke(Noor)
+
+## Check results
+
+- [x] certain pays(?group): holds for 1 answer, shares only group
 ```
 
 A heading without conditions simply states something. This one says that Noor broke the drill, or Sam did, or perhaps both.
@@ -643,11 +708,19 @@ An amount can be unknown too. The repair needs a switch and a battery. Neither c
 ## Questions
 
 - certain enough(jar)
+
+## Checks
+
+Pay the highest price for every part, and it is still enough.
+
+### certain enough(jar)
+
+- 12 * count(part(?part)) <= 30
 ```
 
 <!-- run repair.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA3WQzQrCMBCEXyVsLi1WafUWrN6867mXmC4asUlJtv5Q-u4SG0VBbzvLt8PM9nABUWTgbecUgujByAZBgMNWajdrasiA8EYggHO2kYp8ZSozZa10lPirJnVM33ovidDd04BwznbdGf04c9Y6rTBZBy5lq5LlHz7j9ie5LFkx_4uisd3hmJykSyPzvI252CTqV67gtshjum2HnrQ1sZBCR1Kbb0sYMmhsHT4CwwMU_qi4LQEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA3WRwU7DMAyGX8VyLi100zpuFYMDEmfgvEtIzRJok8pxB9W0d0dts2lC7BZHn39_lg-4x6osMIaeDWF1QK9bwgqZOu142dZYoNCPYIVKwbM2Erd-6xfQaZYsfjsxNj_X71qEeMhHRCl46xuK81tBx85Q9jhyOTxsYHWRM__-S95voFxfRcmHfmezT815Yqbe5AW3qT55jWl3q2T32lMUF3xayBCLdv5vpFLwZMl8TdSLHkAsgXU7S1HmdPgIDLQnHibDArSvwQm4CFFc06TE5cn5yqAFlGu4ARN6L9nFqmdpPBbYhnq8Dh5_ARFPHkS5AQAA)
 
 <!-- answer -->
 
@@ -657,6 +730,10 @@ An amount can be unknown too. The repair needs a switch and a battery. Neither c
 ### certain enough(jar)
 
 Yes.
+
+## Check results
+
+- [x] certain enough(jar): holds for 1 answer, shares only part
 ```
 
 Nobody has looked up a price, and the answer is certain all the same.
@@ -701,6 +778,14 @@ at the end of the page.
 
 - mayBorrow([Noor], ?tool)
 
+## Checks
+
+Every tool can be borrowed by somebody.
+
+### [type](?tool, ?kind)
+
+- mayBorrow(?person, ?tool)
+
 [Noor]: https://example.org/people/noor
 [chainsaw course]: https://example.org/tools#ChainsawCourse
 [chainsaw]: https://example.org/tools#Chainsaw
@@ -712,7 +797,7 @@ at the end of the page.
 
 <!-- run names.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SwWrDMBBEf0XIFwfsqEkPIboEGuix0F4tH4StNKb2rtHKUULIvxdbDk6bEnqS2HmzGgad-YHLRcIJO1sYLs8cdGO4HA6aNyVPuDNHxyWPIvaqC0cKFKQs22FdozdlHmdviDZPWFbsdQWkPSuws2Ty2QAWeDCW8vhOvnGMqDu1Jo-znln9lhVEEfvoakPhHrFGn17QWvTxpjWWEBK2cYj17C7hpIenfwYbhwnbfFVQ3iYZ1k3zIcJ7Z8hVCGMPU4hrDVOGMJFs71xLUghz1E1bmznaT9EabGsjANEquKvmb0-_mKLtyG4H9Mb8L5eCsd5HMGm_UjAV-Ii9Qn2QUOgjOiAKQsGBlEJ47-f-eeAW6_VaPC3FcpnacpfSCZw-pkBR71DALwlvsOy_KL98A-VZ40S-AgAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42TPW-DMBCG_4plL0QC3KRDFZZIjdqxUrsCgwOXJgrcIdvEQVH-e8VHRNq0qJOR73nN4zv5zI88mvvcUK0z4NGZoyqBR91iwjLnPrdwsjziQrBXlVmTYIIBi7dUFOQgT734jUinPouzndqjUY5lVGsD6awDMzqCNql3V75JDKhtKki9uGWefpYTFIJ91AWY_luwUjXPpDU5b1WBNoQ-W1miYnZnONb7X38XGzZ9tjrsMb816Y4b9zuF9xqM3RMOfRglrm0YHYRg6x1khw59OYJuWFtjmUK2AbbpcpCzTcMMlbChvAmvl_vLIJi-di8RsZ21lYmkhJMqqwJC0p-yAqoKkEikE7ybxu-Z9mAj1gO77tCb8L9SCQ4TnYKNck8JjjObYq9QK9LPcIrukQT7jvZkJKVzLnSPHTdfLpfyYSEXi0Dn28A0aNUpQCPaRIL84vOS8vZV8MsXpDGU1jEDAAA)
 
 <!-- answer -->
 
@@ -723,8 +808,13 @@ at the end of the page.
 
 - mayBorrow([Noor], [saw 7])
 
+## Check results
+
+- [x] [type](?tool, ?kind): holds for 1 answer, shares only [type]
+
 [Noor]: https://example.org/people/noor
 [saw 7]: https://example.org/tools#saw7
+[type]: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
 ```
 
 The address is the name, and the word in brackets is only how we show it. If another page writes `[N. Peeters]` with the same address, the
@@ -787,6 +877,14 @@ A section `## Data` says which of those facts the page wants, and what to call t
 
 - fetch(?person, ?tool, ?place)
 
+## Checks
+
+No chainsaw in the data is left out.
+
+### chainsaw(?tool)
+
+- fetch(?person, ?tool, ?place)
+
 [chainsaw]: https://example.org/tools#Chainsaw
 [shelf]: https://example.org/tools#shelf
 [saw 7]: https://example.org/tools#saw7
@@ -795,7 +893,7 @@ A section `## Data` says which of those facts the page wants, and what to call t
 
 <!-- run fetch.md stock.ttl -->
 
-[▶ Run this page with its data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA4WS0WvCMBDG_5Xj-qKQVdwGYjbmNmWPg-3V-hDS61qWJiVJV0H830faqnOivh253333fUc2-IN8zNCZ2kpCvkEtSkKOGXmZx2WKDD2tPXKMIlgILxKd6BuQuSi0E81g5o1RQygcCFjuXlcBcTmprOszmFVKSGq5ZdtYBZ0ogjchves0M6OUaSgdvBtj2X4FSFNbR8N-4LNW5Lo6gtblYFaRdUYzOF72T3VPnQqf5Dnnv_fwUZPzhdE749dcHA7DIfe-cnw0orUoK0WxsV-jMOCieQ8luj_RJbglAikamFwmRTPpwek1cJpoZChNWQkd8iFf7n-E80Z-x96rw5d4rixlxRo4PJ6XfYI43IAHHyCA72LCA_A2BST4eptgwAI0PQfNxz2U2kKpu4AtQvWXebnvGNyutgxLkwbnuP0FkN1-d-cCAAA)
+[▶ Run this page with its data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SXU_CMBSG_8rJ6Q0kcwQ1IVQjKsRLEr1lXDTdmVvo2mXtHAnhv5vuA1QCeNe0T9_znNPu8Av5OEBrqlIS8h1qkRNyTMjJNMxjDNDR1iFHxmAhnIh0pG9ApiLTVtSDmTNGDSGzIGDV7649YlNSSXsewKxQQlLDrZqDtc9hDN6EdLbNTIxSpqZ4sDSmDA4lQJqqtDTsLnxUimy7ZtBYDmYFldboAH4X-5N6oE6DT_o55985vFdkXWZ0L37NgjGYpyQ3Db80R4NMg0sJYuGEH42ixIGpXNj3d6L1r3LHd-CQOldYPhrRVuSFotCUnyN_wbJ5B0W6e5FLcEN4UtQwuUyKetKB02vgNNIYoDR5IbQfJ_LV4QNaZ-QmdE4df-BzUVKSbYHD4_nYJ2imx70HCOB9m_AAvOkCIny9jdBjHpqeg-bjDorLTKk7jy386ifzct8yuF_vA8xN7M1x_w372XJWVgMAAA)
 
 <!-- answer -->
 
@@ -806,6 +904,10 @@ A section `## Data` says which of those facts the page wants, and what to call t
 
 - fetch(Noor, [saw 7], B2)
 - fetch(Noor, [saw 9], C1)
+
+## Check results
+
+- [x] chainsaw(?tool): holds for 2 answers, shares only chainsaw
 
 [saw 7]: https://example.org/tools#saw7
 [saw 9]: https://example.org/tools#saw9
@@ -831,7 +933,7 @@ Another shed may publish the same facts as JSON-LD. The page does not change by 
 
 <!-- run fetch.md stock.jsonld -->
 
-[▶ Run it with the JSON-LD data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SW2-CMBSA_0pzeNGk07gtMfZFN80el2yvlIeuVGErPYQWcSH896WA7kLUvcE53_nOJa1hD2xGwWJZSAWsBiMyBQy2yslkksVAwamDAwZBQDbCCW64uSEyEamxohotHaIek9QSQcJjNPKITZTednlKlrkWUrVc2CYi7wkC8iSks51zi1pjpeLRM2JBTy2IxLKwatwXvJZa2e47IO2Uo2WuCouGkt_N_lhP1FA82Ofc_P0ML6WyLkVzHPzaFN-HYSRxLrdsOlUHkeVaTbDYTX2BDdY9xE1_oktwS3hSVGR-mRTVvAcX18AFN0BBYpYL4_cDFp5ehHUoPybvFo3-8SpqbgjhsJJofIQDIzWH1R6lePM_HM435EB96Zuw6grKoaF9o10h8sTjoQ-Qtlsad_Xdrp3Vfea99XTXNtEdrk083h69Q83i_5r17IwmLlKt7waijQ8PLA_3HBovibhpuIEmaihkGPvTQ_MFqek5NqgDAAA)
+[▶ Run it with the JSON-LD data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SQU_jMBCF_8pocimStxXLSqi5FCjiiLR7rXsYnCkJOJ4odiioyn9fOUkLu1FbbsnMN-89j73DN0wvFXppasOY7tBRyZjihoPJp2WGCgO_B0wxSeCeAmmn3Q8wORXO03ayCCL2AgoPBKt9dR0Rn7Pd9H0Fi8qS4Y5bdY111EkSeCATfK-5EWtly9nkUaRWBwsw0tSeL4aBP41l338n0KWcLCquvTgF_5r9p3qgxsKj8xzLP2T43bAPhbh98HMpkgSWOZvXjn-UzwSFg5AzZBQorsbyJoA0Ybo_3yjWt-w-7yGFPITKp7MZv1NZWZ5K_TyLAz5ZDpB2w42cgjsikrSF69Mkba8HcH4OnGuHCo2UFbm4TkxXhwfog5jX6YsXZ788wp12ABpvjLhY0ZjCTuPNmxh6ij8ajxtqVHH0iTyfQTW2ajB6rqnKI76KBejciqyf78_aq4aPalA97LVr9IvrGnc_97pjmfn3ZZaXR2SyurD2aiR0H8sjldtfGtsostau1Q7bdauwlCyuHtu_2U__JhcEAAA)
 
 <!-- answer -->
 
@@ -842,6 +944,10 @@ Another shed may publish the same facts as JSON-LD. The page does not change by 
 
 - fetch(Noor, [saw 7], B2)
 - fetch(Noor, [saw 9], C1)
+
+## Check results
+
+- [x] chainsaw(?tool): holds for 2 answers, shares only chainsaw
 
 [saw 7]: https://example.org/tools#saw7
 [saw 9]: https://example.org/tools#saw9
@@ -898,15 +1004,25 @@ A catalogue files chainsaws under saws, and saws under sharp tools. It leaves th
 
 - wearGloves(?tool)
 
+## Checks
+
+The catalogue files the kind of such a tool under something wider.
+
+### wearGloves(?tool)
+
+- kind(?tool, ?kind)
+- [broader](?kind, ?wider)
+
 [kind]: https://example.org/tools#kind
 [broader transitive]: http://www.w3.org/2004/02/skos/core#broaderTransitive
+[broader]: http://www.w3.org/2004/02/skos/core#broader
 [sharp tool]: https://example.org/tools#sharpTool
 [saw 7]: https://example.org/tools#saw7
 ```
 
 <!-- run gloves.md kinds.ttl --skos -->
 
-[▶ Run this page with SKOS](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA4VRwW7CMAz9Fcu9gNQ1DCYhRdPYYdLOm7jRHrI2g4g0qZKUICH-fXJbYNKA3ez4vef34gPukD-m6G3rSon8gEbUEjmutd1Jn9UVphjkPiDHJIE3EURucvMAW2Wq0SJYq1NYUDMG5WFFVUHz1lTSjbpJCouoKul6xJezopIOghPGq6B2siDFJIHPVkvf1wlEKdx756HfMr619s-yld8I1wBhivEg_dFKH5Q1vle5Kt5757AJofGcMbkXdaNlZt2aEcgnBMjNtQQ9izMWY8zirONMJ5MnNpkyv7WeldbJZCAuz7zc_DZ7b3UHW1qriSIizO-jRZznBlMsbd0IQ8GRr863pRw-C0FfbvvaOPmt9sDh-bbsC2S5OSEp1oD-L3fHyw0vN0IZct9xT9_I6SXLDb8yOaUeBCgXcLIPFzGiVk5pPTuNuo7e8VgcU6xtRakxRVJHHlwrjz82j7Su-QIAAA)
+[▶ Run this page with SKOS](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51S32vbMBD-V47TSwOenbaDghjLYIU-d-Qt9oNmX2IRWTKSHAdK_vdxctyMNe3Y3iTd9-O-073gAeVthsENviaUL2hVRyhxZ9yBQt41mGGkY0SJQsCjiqq0pf0Ee22bm1V0zmSw4ssCdIANnyquD7Yhf5MqGaxG3ZCfED-9Uw15iF7ZoKM-UMWKQsCPwVCYzgJGUv4p9TC5LN6zfWO2Ca3yPTCmWpylnwcKUTsbJpWr4kLA95bqfcKsW4JaRWXcbiDYakMBYkvJH9wWwlC3oJLJ5A7BdRRbbXeQwub_FWSeTvXH5JgzzVZCG2MfZFHQUXW9odz5XcE6QTCgtNcmPLFkUYzjmI_3iXO3XH4ulndF2LtQ1M6TOBPXr7yL2L8plPb3T_io5QRbO2eYokZ4-BitxofSYoa163pl-UNRbl53lvOHPEZz2dlvvaetPoKEL-_LfoW8tDOSw5zRf0ubeKWVdau05e4Tdx6_5Je8tPJKZU59FuBcINNuXcSY2nhtzP1cSjd-x1N1yrBzDafGDFkdZfQDnX4BjF9vj9EDAAA)
 
 <!-- answer -->
 
@@ -916,6 +1032,10 @@ A catalogue files chainsaws under saws, and saws under sharp tools. It leaves th
 ### wearGloves(?tool)
 
 - wearGloves([saw 7])
+
+## Check results
+
+- [x] wearGloves(?tool): holds for 1 answer, shares only kind
 
 [saw 7]: https://example.org/tools#saw7
 ```
@@ -952,14 +1072,25 @@ One supplier weighs in pounds and another in kilograms. With `--qudt` every weig
 
 - light(?tool)
 
+## Checks
+
+The rule compares kilograms, so the weight must be in kilograms.
+
+### light(?tool)
+
+- [quantity](?tool, ?weight)
+- [unit](?weight, [kilogram])
+
 [quantity]: https://eyereasoner.github.io/eyemind/qudt#normalizedQuantity
 [value]: http://qudt.org/schema/qudt/numericValue
+[unit]: http://qudt.org/schema/qudt/unit
+[kilogram]: http://qudt.org/vocab/unit/KiloGM
 [saw 7]: https://example.org/tools#saw7
 ```
 
 <!-- run light.md weights.ttl --qudt -->
 
-[▶ Run this page with QUDT](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA3WQ3W7CMAyFX8Vyb0DqWqGNoUVo7BXYxW4amELrQUR-SpNQGOLdp7RsIKTdJceffexzwj2yUYrOhqYkZCc0QhMyVHK98ZmuMEVPB48MkwTegyLHDTdJkkBHDGbeWjWM2gMUuyCMl_646OUUZi1FathV90IFWgwuWgqzrVTWdbX-CVMYZ-N-PswDOS-tcf3se7erF4ON97VjeU5Hakg4a6jJ1tJvwiqTNqpamirfhconxjZaKPlN1fzSz81lsX4Oyzsws806d-WGtOj-uQmaGll-RJSbwokWJrfWB6FrRV1b3NElTrQTbjDF0upamHgJsuIv3z4El3mvrhG_1Q19yQMwmP4_-BUybn7JsvI3cPsoq44sK593HDcsLgKs9wOOoxEUavUp9guOy2Xs18K5yEby5YZ8zp5gu76n8Lw4p6htFa_AFGM6yHwT6PwDXB5Uak0CAAA)
+[▶ Run this page with QUDT](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52STW8TMRCG_8po9tJKi1cRlKpWRZA4cEAcihCX9RY5u8OuFX-k_khSqvx3ZG9KoiI4cLNnnvf1fPgJt8gXNQaXfE_In9BKQ8hRq3GKzAxYY6R9RI5VBV-SpiCssFVVQSEultE5fZljr6B9SNJGFR-7OVzDckeZuizZrdSJuotjrIblWmkXSm4-wi1csavZH-4ShaicDbP3y9eqCj5M1K9L-utE4JMm6J3ZSE8Bst_opQk1BAdxIphfBZNChBWBsieG_XdLyap41lH7bNkV-UnMYYpxE3jT0CN5ksFZ8mxUcUorplyOGmWH5iENsbLOG6nVTxrujnphj8ObfXhTQOb82IR-IiPLvbHJkFf9t4wKOxf3b0VGhD2V_Se9db1cFa75pLT7-FnYNsgdXJ_3tJdmo6nweUihCnJ3LSzWWBZi8xqRt78_1zyvwGLUp__1fuPph9oDh9u_G78DJuwz2Q_xDN69VkMh-yE2hROW50KAH3cvcLGAVq--y20n8P4-640MIbOZvDkj37I3sB5fUnjoDjUaN-QusMY8JuTRJzr8Aieset1KAwAA)
 
 <!-- answer -->
 
@@ -970,10 +1101,16 @@ One supplier weighs in pounds and another in kilograms. With `--qudt` every weig
 
 - light([saw 7])
 
+## Check results
+
+- [x] light(?tool): holds for 1 answer, shares only [quantity]
+
 [saw 7]: https://example.org/tools#saw7
+[quantity]: https://eyereasoner.github.io/eyemind/qudt#normalizedQuantity
 ```
 
 This page reads the data directly, without `## Data`. `[quantity]` leads from a tool to its converted weight, and `[value]` from that weight to the number of kilograms.
+The check looks at the unit, because a number without its unit can mislead.
 
 **Try it.** Somebody strong comes in. Let everything under 7 kilograms count as light.
 
@@ -1040,6 +1177,14 @@ MESSAGE
 
 - job(?tool, ?work, ?person)
 
+## Checks
+
+A job comes from one return.
+
+### job(?tool, ?work, ?person)
+
+- 1 = count(returnedBy(?tool, ?anybody))
+
 [returned by]: https://example.org/tools#returnedBy
 [state]: https://example.org/tools#state
 [drill 3]: https://example.org/tools#drill3
@@ -1048,7 +1193,7 @@ MESSAGE
 
 <!-- run jobs.md returns.trig --stream-messages -->
 
-[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA31SXWvbQBD8K8vqJQZZJs1DyaU0pNQpgTZtbWgLPj-crcVRLO2J21OdEPzfy-kUG4tGb_cxM7szzAv-RXWeotjGrQnVC7KpCBU-2pVkVY4penryqDBJ4LPxRrPmMTjyjWPKPz2fXXtryxSua3JieQSFwOL1G1bPywAXbzwdkO0tAtvjMmgmCdyatZeoz0S5_LZue7ZydkucgqPaFG7U-ywb9inIg3E1ccGbUSc1a0qSeE7g0a4Os3fWbY_LxmH_2-50Tnzs6KPhALoNfjYkvrDcGRre4SQwBQ_e16ImE3oyVV1SZt1mEriSHMdq7sIbgrcIzYvcFWUJF4PYFnMRZM0OLodlze5SM6a4tlVtOLhEtThUJy4pmXfF5tifX9PZ_O77PWg8z96NKxIxGxKNmn_Mprd3f0DBh7dHfgwxKTG796COIYDGe2udRrgC1ZoFjW0bNEKm-dt0Pr_5MtWsorsed26qU2osW58b7PaYX4lNjxqqGJm4X-5TrGwewhiPxTsy1cEx7v8BV7Xta3QDAAA). Every message gets its own answer:
+[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA41TXW_TQBD8K6v1Syw5jkIfUI9CVSBFlaDQRAKkXB7O9pK48e1Zd2fSqMp_R_4gUaxi8XYfM7Mze3vP-BvFNEJnKpsSimdkpQkFPprExTrDCD09eRQYBPBReSVZ8hgs-coyZe_3o2tvTBHBdUnWGQ4hd7D8ew3JflXDnVeejshm1wKb5arWDAK4Val3rT4TZe6HsdtRYs2WOAJLpcpt2LssKvYRuI2yJXHO67CTmlcFuXYdwKNJjrV3xm5PZttiL7k7r9MedvRwuAGdg4eKnM8Nd4GGPQQBfNhQum3ANzUYUqPJwS9rNBimrl78v5Gm8BZSU7EfvWBU8T4x2T5ssGdvJWDjfenEZEJPSpcFxcauJzXNBSchyd27DcEbhORlZvOigItBbIO5qGXVDi6HZdXuUjJGmBpdKq4bjGJ5nNrWpIu9zden0f0-my_uvt6DxGn8aqzJObUmJ1Hyt_ns9u4nCLj6d8l3dZuEU7vXIE5NAIn3xliJ8AZEExYkNoMoEWLJX2aLxc2nmWTRputxF0qfU9s573PruD3mZ2LVo9a_oGXiYXWIUJusbsZ47LwlpY-J8fAHTZFjE-8DAAA). Every message gets its own answer:
 
 <!-- answer -->
 
@@ -1061,6 +1206,10 @@ MESSAGE
 
 No answers.
 
+## Check results
+
+- [ ] job(?tool, ?work, ?person): nothing to check
+
 # Message 2
 
 ## Answers
@@ -1068,6 +1217,10 @@ No answers.
 ### job(?tool, ?work, ?person)
 
 - job([drill 3], repair, Sam)
+
+## Check results
+
+- [x] job(?tool, ?work, ?person): holds for 1 answer, shares only returnedBy
 
 [drill 3]: https://example.org/tools#drill3
 
@@ -1078,6 +1231,10 @@ No answers.
 ### job(?tool, ?work, ?person)
 
 - job([saw 9], sharpening, Lena)
+
+## Check results
+
+- [x] job(?tool, ?work, ?person): holds for 1 answer, shares only returnedBy
 
 [saw 9]: https://example.org/tools#saw9
 ```

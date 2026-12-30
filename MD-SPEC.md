@@ -11,7 +11,7 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 
 Logic Markdown gives a small set of Markdown constructs a precise reading
 as Logic Script (LS). A list supplies facts, RDF data can supply more, another list supplies the conditions
-of a rule and a task list tests the results. The rest of the document can
+of a rule and a task list tests the results. Checks look at every answer in a second way that can disagree with the rules. The rest of the document can
 explain the policy. What the reader sees is what the program says. Text
 needs no quotes, and a link names a thing on the web, an RDF property or a blank node of its page.
 Rules can calculate, existential rules can say that something exists, and a heading with `or` keeps several possibilities open. See the [example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)

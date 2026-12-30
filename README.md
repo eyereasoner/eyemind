@@ -56,7 +56,7 @@ read it from standard input or build a program with the JavaScript library.
 
 Try [a travel discount in Logic Markdown](https://eyereasoner.github.io/eyemind/playground/#example=discount-md).
 A `.md` document states facts and rules in lists. Its checkboxes
-test who qualifies. The playground renders the input and answers, with
+test who qualifies, and its checks look at every answer in a second way. The playground renders the input and answers, with
 **Edit source** and **View source** to see the Markdown. The [tutorial](https://eyereasoner.github.io/eyemind/TUTORIAL) goes from a first page
 to data, vocabularies and proofs.
 

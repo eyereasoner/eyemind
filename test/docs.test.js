@@ -462,16 +462,20 @@ query shipping is:
     const pizza = document('examples/pizza-order-md.md'), [, result] = chapter.match(/^```text\n(- \[x\] order\([^]*?)^```$/m);
     assert.ok(checks.trim().split('\n').every((line) => pizza.includes(line + '\n')));
     assert.ok(document('examples/output/pizza-order-md.md').includes(result));
-    // The online bookings add Carol, and the page uses all sections but ## Checks.
+    // The page's own check holds as quoted, and fails when the rule lets 18 pass.
+    const [, own] = chapter.match(/^```text\n(- \[x\] discount\([^]*?)^```$/m), results = (page) => { const loaded = compileMd([[page, 'fare.md']]); return writeMd(run(loaded.program), loaded); };
+    assert.ok(results(fare).includes(own));
+    assert.match(results(fare.replace('Bob, 42', 'Bob, 18').replace('- ?age < 18', '- ?age <= 18').replace(/^## Expectations[^[]*(?:- .*\n)+/m, '')), /- \[ \] discount\(\?person\): fails for 1 of 2 answers/);
+    // The online bookings add Carol, and the page uses all sections.
     const [, bookings] = chapter.match(/^```turtle\n([\s\S]*?)^```$/m);
     const answers = (inputs) => run(loadInputs(inputs).program).answers.join('\n');
     assert.doesNotMatch(answers([[fare, 'fare.md']]), /carol|Bob/);
     assert.match(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /Alice[^]*#carol/);
     const [, carol] = chapter.match(/^```text\n(\[Carol\]: [^]*?)^```$/m), named = [[fare + carol, 'fare.md'], [bookings, 'bookings.ttl']];
     const inputs = loadInputs(named);
-    assert.match(writeMd(run(inputs.program), inputs), /- discount\(\[Carol\]\)\n\n\[Carol\]: https:\/\/example\.org\/travel#carol\n$/);
+    assert.match(writeMd(run(inputs.program), inputs), /- discount\(\[Carol\]\)\n\n## Check results\n\n- \[x\] [^\n]+ holds for 2 answers[^\n]+\n\n\[Carol\]: https:\/\/example\.org\/travel#carol\n$/);
     assert.doesNotMatch(answers([[fare, 'fare.md'], [bookings, 'bookings.ttl']]), /dave|Bob/);
-    assert.deepEqual(fare.match(/^## .*/gm), ['## Data', '## Facts', '## Rules', '## Questions', '## Expectations']);
+    assert.deepEqual(fare.match(/^## .*/gm), ['## Data', '## Facts', '## Rules', '## Questions', '## Checks', '## Expectations']);
   },
 
   'the contents link to the topics and every example has its deck and input language'() {

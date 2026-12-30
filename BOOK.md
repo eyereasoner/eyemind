@@ -1945,7 +1945,7 @@ To learn by doing, start with the tutorial
 
 A transport company gives passengers under 18 a discount. Somebody in the
 office writes that down on a page: where to find the online bookings, the
-passengers who paid at the desk, the rule, and a short list of cases to test. In Logic
+passengers who paid at the desk, the rule, a second look at its answers, and a short list of cases to test. In Logic
 Markdown that page *is* the program. Save it as `fare.md`.
 
 ```markdown
@@ -1969,6 +1969,14 @@ Markdown that page *is* the program. Save it as `fare.md`.
 
 - discount(?person)
 
+## Checks
+
+### discount(?person)
+
+- passenger(?person, ?age)
+- ?wait = 18 - ?age
+- ?wait >= 1
+
 ## Expectations
 
 - [x] discount(Alice)
@@ -1984,6 +1992,15 @@ conditions. The first bullet takes both variables from a passenger,
 and the second tests the age. Another heading with the same words gives a
 second way to qualify. A name with spaces, such as `Blue tit`, needs no
 quotes.
+
+The page also checks its own answers. Whoever gets the discount must wait at least
+one more year to turn 18. The result stands below the answer:
+
+```text
+- [x] discount(?person): holds for 1 answer, shares only passenger
+```
+
+If somebody writes `<=` in the rule, a passenger of 18 gets the discount and the check fails.
 
 The online bookings are RDF data in a file of their own, `bookings.ttl`:
 
@@ -2013,7 +2030,7 @@ than this page shows:
 | `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
 | `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
-| `## Checks` | nothing | a second way to look at every answer ([7.1](#71-boxes-that-test-the-policy)) |
+| `## Checks` | the years until 18 | counting, comparing with other answers, and seeing what both ways share ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
 
 All other text on the page is for readers. You can explain the policy
@@ -2037,7 +2054,7 @@ to 18, and the discount is gone. The run stops and names the box that no
 longer holds:
 
 ```text
-eyemind: fare.md: line 23: Logic Markdown: unmet expectation [x] discount(Alice)
+eyemind: fare.md: line 31: Logic Markdown: unmet expectation [x] discount(Alice)
 ```
 
 A box can catch an error in the policy without adding a single passenger to
@@ -2052,9 +2069,10 @@ The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discou
 adds a second age band and a ticket check.
 
 A box needs an answer that you know in advance. Often you do not know it, and
-you can still tell whether it makes sense. If you order pizza for a party, you
+you can still tell whether it makes sense. The check on the fare page does that
+for every passenger, also for those of tomorrow. Another example: if you order pizza for a party, you
 do not recalculate the order. You ask whether everybody has enough, and
-whether one pizza less would do. `## Checks` holds such questions:
+whether one pizza less would do. `## Checks` holds the first question like this:
 
 ```markdown
 ## Checks
@@ -2371,7 +2389,7 @@ The [Logic Markdown specification](https://eyereasoner.github.io/eyemind/MD-SPEC
 defines the exact headings, values, blank nodes, calculations, existential rules, alternatives, recursion and negation.
 Give this mode `.md` files and RDF data, with any of the RDF profiles, such as `--owl2rl`.
 Use the Questions section to ask a different question. The command rejects
-`--goal` here because it would bypass the expectations.
+`--goal` here because it would bypass the expectations and checks.
 
 ### 7.8 Historical background
 
@@ -2625,13 +2643,22 @@ In [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-m
 
 - certain beautiful(?car)
 - open green(?car)
+
+## Checks
+
+### car(?car)
+
+- certain beautiful(?car)
+- not certain green(?car)
+- not certain blue(?car)
 ```
 
 A heading with `or` says that at least one of several things holds. Both may.
 The question `certain` asks what holds whichever way the choice turns out, and
 the Beetle is certainly beautiful. The question `open` asks for the opposite,
 a case in which something does not hold. Its answer describes a beautiful blue
-car that is not green. Something that is certainly false is open too, since
+car that is not green. The check says that every car is beautiful while neither
+colour is certain, so the answer needs both cases. Something that is certainly false is open too, since
 every case leaves it out. Remove one of the two rules about beauty, and beauty
 is open as well.
 

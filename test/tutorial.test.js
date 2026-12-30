@@ -37,7 +37,7 @@ export const tests = {
   },
 
   'the exercises come out as the tutorial says'() {
-    const answers = (output) => output.split('\n').filter((line) => line.startsWith('- '));
+    const answers = (output) => output.split('\n').filter((line) => /^- (?!\[[ x]\] )/.test(line)); // no check results
     assert.equal(answers(tried('borrow.md', ['\n## Rules', '- followed(Sam, chainsaw course)\n\n## Rules'])).length, 4);
     assert.deepEqual(answers(tried('expect.md', ['- covers(?course', '- followed(?person, ?course)\n- covers(?course'])), ['- mayBorrow(Noor, chainsaw)']);
     assert.match(tried('trainers.md', ['floor(', 'ceiling(']), /- trainers\(chainsaw course, 3\)[^]*- \[x\] .*: holds for 1 answer, shares only comes and perTrainer\n$/);
@@ -48,6 +48,7 @@ export const tests = {
       .includes('- before(chainsaw course, chainsaw course)'));
     assert.deepEqual(answers(tried('timetable.md', ['- needs(safety evening, chainsaw course)\n', ''])), []);
     assert.equal(answers(tried('lockers.md', ['### locker(?person, ?tool,', '### locker(?person,'], ['- locker(?person, ?tool,', '- locker(?person,'],
+      ['## Checks\n\nNobody has to share a locker.\n\n### locker(?person, ?tool,', '## Checks\n\nNobody has to share a locker.\n\n### locker(?person,'], ['locker(?anybody, ?any,', 'locker(?anybody,'],
       ['\n## Rules', '- booked(Noor, drill)\n\n## Rules'])).length, 2);
     assert.match(tried('broken.md', ['\n## Questions', '\n### never broke(Sam)\n\n## Questions']), /- certain broke\(Noor\)/);
     assert.match(tried('broken.md', ['(Sam, garden', '(Sam, paint'], ['- open broke(Noor)', '- open pays(garden group)']), /certain pays\(\?group\)\n\nNo answers[^]*- open pays\(garden group\)/);
