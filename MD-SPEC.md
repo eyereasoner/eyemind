@@ -309,9 +309,9 @@ and say nothing about what else they could mean. An RDF input that is not a mess
 an error when a log is replayed, as it could otherwise add triples to a message. A message may use one, and is quoted as
 always. What names a message outside the run is its digest ([Section 3.4](#34-checked-messages)).
 
-A message stream profile says how the messages of a stream are read for some use. The RDF Messages draft does not say how a stream
-names its profiles, so a processor does not look for them. A profile can be a page of its own, whose rules conclude a relation
-that other pages use. Those who run the program choose the profiles by the pages they give.
+A message stream profile says how the messages of a stream are read for some use. It can also say how a stream shows that it follows the
+profile, for example by a type. A profile can be a page of its own, whose rules conclude a relation that other pages use, and one of their conditions can
+recognize the stream. A processor does not look for profiles itself. Those who run the program give the pages that may apply.
 
 A blank node label names a different node in every message. A replayed log is an error when no item has a place for the graph
 or message and none names a property of the message vocabulary, because the program could not read it.

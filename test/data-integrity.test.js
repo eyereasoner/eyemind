@@ -162,14 +162,17 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
 
   'message profiles are pages of their own, and each reads what it knows'() {
     const page = example('message-profiles-md.md'), log = example('data/message-profiles-md.trig');
-    const answers = (names, messages = log) => {
-      const files = { 'p.md': page, ...Object.fromEntries(names.map((name) => [`${name}.md`, example(`data/message-profiles-md-${name}.md`)])), 'log.trig': messages };
+    const announced = example('data/message-profiles-md.ttl');
+    const answers = (names, messages = log, stream = announced) => {
+      const files = { 'p.md': page, ...Object.fromEntries(names.map((name) => [`${name}.md`, example(`data/message-profiles-md-${name}.md`)])), 'stream.ttl': stream, 'log.trig': messages };
       const [code, output, error] = executeMemory({ files, args: Object.keys(files).join(' ') });
       return code === 0 ? [...output.matchAll(/^- (known|unknown)\((\w+)/gm)].map(([, kind, name]) => `${kind} ${name}`).join(', ') : error;
     };
     assert.equal(answers(['self', 'digest']), 'known Alice, known Bob, unknown Carol');
     assert.equal(answers(['self']), 'known Alice, unknown Bob, unknown Carol');
     assert.equal(answers(['digest']), 'known Bob, unknown Alice, unknown Carol');
+    // A profile can recognize the stream that it is for, by its type.
+    assert.equal(answers(['self', 'digest'], log, announced.replace('ldes:EventStream', 'ex:Other')), 'known Bob, unknown Alice, unknown Carol');
     assert.match(answers([]), /unknown relation retrieved/);
     assert.equal(answers(['self', 'digest'], log.replace('"Bob"', '"Rob"')), 'known Alice, unknown Carol, unknown Rob');
   },

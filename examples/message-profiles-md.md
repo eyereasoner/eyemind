@@ -4,7 +4,8 @@
      With both profiles it concludes where Alice and Bob come from, and that
      nothing is known about the origin of Carol.
      It shows message profiles as pages of their own: give one, the other or
-     both, and this page stays the same. -->
+     both, and this page stays the same. One of them recognizes the stream that
+     it is for, and you choose the other. -->
 
 # Where a name comes from
 

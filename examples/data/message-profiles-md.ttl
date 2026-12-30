@@ -1,0 +1,7 @@
+# What the address book knows about the stream beside its messages: it is an
+# event stream, which the profile of messages about themselves looks for.
+
+PREFIX ex: <https://example.org/profile#>
+PREFIX ldes: <https://w3id.org/ldes#>
+
+ex:names a ldes:EventStream .

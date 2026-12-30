@@ -2,7 +2,7 @@
 
 *One page asks where a name comes from, and two message profiles, each a page of its own, say how a message tells it.*
 
-[message-profiles-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/message-profiles-md.md) · [data/message-profiles-md-self.md](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md-self.md) · [data/message-profiles-md-digest.md](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md-digest.md) · [data/message-profiles-md.trig](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md.trig) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-profiles-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-profiles-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-profiles-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=message-profiles-md)
+[message-profiles-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/message-profiles-md.md) · [data/message-profiles-md-self.md](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md-self.md) · [data/message-profiles-md-digest.md](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md-digest.md) · [data/message-profiles-md.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md.ttl) · [data/message-profiles-md.trig](https://github.com/eyereasoner/eyemind/blob/main/examples/data/message-profiles-md.trig) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/message-profiles-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/message-profiles-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/message-profiles-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=message-profiles-md)
 
 ## The question
 
@@ -33,7 +33,8 @@ The page takes the names from the messages, and leaves their origin to a relatio
      With both profiles it concludes where Alice and Bob come from, and that
      nothing is known about the origin of Carol.
      It shows message profiles as pages of their own: give one, the other or
-     both, and this page stays the same. -->
+     both, and this page stays the same. One of them recognizes the stream that
+     it is for, and you choose the other. -->
 
 # Where a name comes from
 
@@ -76,12 +77,14 @@ A profile is a page of its own that concludes `retrieved`. In the first one, a m
 
 ```markdown
 <!-- A message profile: a message says itself where it comes from, with a node of
-     one fixed class in its default graph. -->
+     one fixed class in its default graph. The profile applies when the data
+     announce an event stream, by its type. -->
 
 # Profile: a message about itself
 
 ## Data
 
+- stream(?stream) is a [event stream]
 - itself(?it, ?graph, ?message) is a [this message]
 - from(?it, ?document, ?graph, ?message) is [retrieved from]
 - on(?it, ?date, ?graph, ?message) is [retrieved on]
@@ -90,16 +93,26 @@ A profile is a page of its own that concludes `retrieved`. In the first one, a m
 
 ### retrieved(?message, ?document, ?date)
 
+- stream(?stream)
 - itself(?it, "default graph", ?message)
 - from(?it, ?document, "default graph", ?message)
 - on(?it, ?date, "default graph", ?message)
 
+[event stream]: https://w3id.org/ldes#EventStream
 [this message]: https://example.org/profile#ThisMessage
 [retrieved from]: http://purl.org/pav/retrievedFrom
 [retrieved on]: http://purl.org/pav/retrievedOn
 ```
 
-In the second one, another message speaks about it. The digest says which message is meant:
+The condition `stream(?stream)` recognizes the stream that this profile is for. The data beside the messages announce it by its type, as
+[Linked Data Event Streams](https://semiceu.github.io/LinkedDataEventStreams/) does:
+
+```turtle
+ex:names a ldes:EventStream .
+```
+
+In the second one, another message speaks about it. The digest says which message is meant. This profile
+recognizes nothing, so it applies whenever you give it:
 
 ```markdown
 <!-- A message profile: another message says where a message comes from, and
@@ -158,6 +171,7 @@ The answer depends on the profiles that you give:
 | both | Alice and Bob | Carol |
 | only a message about itself | Alice | Bob and Carol |
 | only a message about another one | Bob | Alice and Carol |
+| both, without the announced stream | Bob | Alice and Carol |
 
 Without any profile, eyemind says that it does not know the relation `retrieved`, and gives no answer.
 
@@ -169,16 +183,17 @@ what the messages say, and that these profiles give none for Carol.
 It does not establish that the origins are true. No message is signed here, so anybody could have written them.
 [What a message says about itself](https://eyereasoner.github.io/eyemind/examples/deck/packages-md) adds signatures.
 
-RDF Messages does not say yet how a stream names its profiles, so eyemind does not look for that. You choose the profiles by the
-pages that you give, and they count for all messages. The class `ex:ThisMessage` is a word of this example, not a standard.
+How a stream shows that it follows a profile belongs to the profile, and is optional. Here it counts for all messages that are read
+together, so the page cannot tell two streams in one run apart. The example only borrows the type of an event stream, and reads nothing else of
+Linked Data Event Streams. The class `ex:ThisMessage` is a word of this example, not a standard.
 
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.trig
-node bin/eyemind.js --explain examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.trig
-node bin/eyemind.js --check-proof examples/proof/message-profiles-md.md --to md examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.trig
+node bin/eyemind.js examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.ttl examples/data/message-profiles-md.trig
+node bin/eyemind.js --explain examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.ttl examples/data/message-profiles-md.trig
+node bin/eyemind.js --check-proof examples/proof/message-profiles-md.md --to md examples/message-profiles-md.md examples/data/message-profiles-md-self.md examples/data/message-profiles-md-digest.md examples/data/message-profiles-md.ttl examples/data/message-profiles-md.trig
 ```
 
-Leave out one of the two profiles, and compare the answers with the table. Then change `"Bob"` in the messages. The digest no longer
+Leave out one of the two profiles, or the file with the stream, and compare the answers with the table. Then change `"Bob"` in the messages. The digest no longer
 fits, and the origin of that name becomes unknown.

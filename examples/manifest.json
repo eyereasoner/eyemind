@@ -1925,7 +1925,7 @@
   },
   {
     "name": "message-profiles-md",
-    "files": ["message-profiles-md.md", "data/message-profiles-md-self.md", "data/message-profiles-md-digest.md", "data/message-profiles-md.trig"],
+    "files": ["message-profiles-md.md", "data/message-profiles-md-self.md", "data/message-profiles-md-digest.md", "data/message-profiles-md.ttl", "data/message-profiles-md.trig"],
     "description": "One page asks where a name comes from, and two message profiles, each a page of its own, say how a message tells it"
   },
   {

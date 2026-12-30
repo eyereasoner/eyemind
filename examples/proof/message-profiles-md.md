@@ -15,7 +15,7 @@
 
 ### question 1(Alice, <https://alice.example/profile>, 2026-12-30)
 
-Clause 19, line 40 of file 1:
+Clause 20, line 41 of file 1:
 
 ?name = Alice, ?document = <https://alice.example/profile>, ?date = 2026-12-30
 
@@ -23,7 +23,7 @@ Clause 19, line 40 of file 1:
 
 ### known(Alice, <https://alice.example/profile>, 2026-12-30)
 
-Clause 14, line 24 of file 1:
+Clause 15, line 25 of file 1:
 
 ?person = <https://alice.example/profile#me>, ?name = Alice, ?graph = <https://alice.example/profile#me>, ?message = <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, ?document = <https://alice.example/profile>, ?date = 2026-12-30
 
@@ -32,17 +32,18 @@ Clause 14, line 24 of file 1:
 
 ### retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, <https://alice.example/profile>, 2026-12-30)
 
-Clause 17, line 14 of file 2:
+Clause 18, line 16 of file 2:
 
-?it = `bnode('message-profiles-md.trig#message1', 'message')`, ?message = <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, ?document = <https://alice.example/profile>, ?date = 2026-12-30
+?stream = <https://example.org/profile#names>, ?it = `bnode('message-profiles-md.trig#message1', 'message')`, ?message = <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, ?document = <https://alice.example/profile>, ?date = 2026-12-30
 
+- stream(<https://example.org/profile#names>)
 - itself(`bnode('message-profiles-md.trig#message1', 'message')`, default graph, <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>)
 - from(`bnode('message-profiles-md.trig#message1', 'message')`, <https://alice.example/profile>, default graph, <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>)
 - on(`bnode('message-profiles-md.trig#message1', 'message')`, 2026-12-30, default graph, <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>)
 
 ### question 1(Bob, <https://bob.example/>, 2026-12-29)
 
-Clause 19, line 40 of file 1:
+Clause 20, line 41 of file 1:
 
 ?name = Bob, ?document = <https://bob.example/>, ?date = 2026-12-29
 
@@ -50,7 +51,7 @@ Clause 19, line 40 of file 1:
 
 ### known(Bob, <https://bob.example/>, 2026-12-29)
 
-Clause 14, line 24 of file 1:
+Clause 15, line 25 of file 1:
 
 ?person = <https://bob.example/#me>, ?name = Bob, ?graph = default graph, ?message = <urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, ?document = <https://bob.example/>, ?date = 2026-12-29
 
@@ -59,7 +60,7 @@ Clause 14, line 24 of file 1:
 
 ### retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, <https://bob.example/>, 2026-12-29)
 
-Clause 18, line 15 of file 3:
+Clause 19, line 15 of file 3:
 
 ?message = <urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, ?digest = 1383446f0034ad197ba0dd39428200b8b7fe6119f2da3e58d04e4b68fa0f3abf, ?it = `bnode('message-profiles-md.trig#message3', 'other')`, ?report = <urn:eyemind:message-log:message-profiles-md.trig#message3/payload>, ?document = <https://bob.example/>, ?date = 2026-12-29
 
@@ -70,7 +71,7 @@ Clause 18, line 15 of file 3:
 
 ### question 2(Carol)
 
-Clause 21, line 41 of file 1:
+Clause 22, line 42 of file 1:
 
 ?name = Carol
 
@@ -78,7 +79,7 @@ Clause 21, line 41 of file 1:
 
 ### unknown(Carol)
 
-Clause 16, line 33 of file 1:
+Clause 17, line 34 of file 1:
 
 ?person = <https://carol.example/#me>, ?name = Carol, ?graph = default graph, ?message = <urn:eyemind:message-log:message-profiles-md.trig#message4/payload>
 
@@ -87,7 +88,7 @@ Clause 16, line 33 of file 1:
 
 ### traced(<urn:eyemind:message-log:message-profiles-md.trig#message1/payload>)
 
-Clause 15, line 29 of file 1:
+Clause 16, line 30 of file 1:
 
 ?message = <urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, ?document = <https://alice.example/profile>, ?date = 2026-12-30
 
@@ -95,7 +96,7 @@ Clause 15, line 29 of file 1:
 
 ### traced(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>)
 
-Clause 15, line 29 of file 1:
+Clause 16, line 30 of file 1:
 
 ?message = <urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, ?document = <https://bob.example/>, ?date = 2026-12-29
 
