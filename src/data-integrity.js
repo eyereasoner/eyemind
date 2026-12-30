@@ -4,7 +4,7 @@
 // and a proof that says anything this module does not check is no proof.
 import { sign, verify } from './credential-crypto.js';
 import { DIGESTS, utf8 } from './digest.js';
-import { CHECKS } from './messages.js';
+import { CHECKS, findIri } from './messages.js';
 import { DEFAULT_GRAPH } from './rdf.js';
 import { canonicalize } from './rdfc.js';
 import { RDF, XSD } from './namespaces.js';
@@ -154,16 +154,9 @@ export function checkedKeys(quads, keys, refused = () => {}) {
 // may not name them; a message that does is quoted like any other.
 export function checkMessages(inputs, selected, payloadOf, warn) {
   const reserved = new Set(Object.values(CHECKS)), background = inputs.filter(({ messages }) => !messages);
-  const named = (terms) => {
-    for (const term of terms) {
-      const found = !(term instanceof Struct) ? null : isIri(term) ? reserved.has(term.args[0]) && term.args[0] : named(term.args);
-      if (found) return found;
-    }
-    return null;
-  };
   for (const { name, quads } of background) {
-    const found = named(quads.flat());
-    if (found) throw new EyemindError(`${name}: only eyemind states ${found}, after checking a message; put what somebody else says about a message in a message of its own`);
+    const found = findIri(quads.flat(), (value) => reserved.has(value));
+    if (found !== null) throw new EyemindError(`${name}: only eyemind states ${found}, after checking a message; put what somebody else says about a message in a message of its own`);
   }
   const keys = trustedKeys(background.flatMap(({ quads }) => quads));
   return inputs.flatMap((input) => {

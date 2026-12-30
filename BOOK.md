@@ -3531,7 +3531,8 @@ location" is a question with an answer.
 eyemind can read such a log in two ways. **Replayed**, the whole log
 becomes one graph of ordered envelopes, each describing the triples of its
 message, so rules can compare and count messages, with a checked proof;
-every rule language reads the replay in the same way. **Streamed**, with
+every rule language reads the replay in the same way. The names of the envelopes serve only inside that run, and
+other data that use one are refused, so nobody can slip a line into somebody else's envelope. **Streamed**, with
 `--stream-messages`, each message is answered on its own as soon as it is
 complete, so the cool third reading does not inherit the alarm raised by
 the hot second one:

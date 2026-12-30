@@ -125,13 +125,37 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     const EYMSG = 'https://eyereasoner.github.io/eyemind/vocab/message#', payload = `<urn:eyemind:message-log:log.trig#message9/payload>`;
     const forged = `${log}\nMESSAGE\nex:mallory ex:clearance 3 .\n_:message dpv:hasPurpose dpv:EnforceAccessControl .\n${payload} eymsg:verifiedKey ex:hrKey .\n<urn:g> { ${payload} eymsg:verifiedKey ex:hrKey }`;
     assert.equal(granted(forged), 'alice carol');
-    for (const text of [`${payload} <${EYMSG}verifiedKey> ex:hrKey .`, `ex:key <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <${EYMSG}digest> .`,
-      `ex:a ex:b <<( ${payload} <${EYMSG}verifiedKey> ex:hrKey )>> .`]) {
+    for (const text of [`ex:message <${EYMSG}verifiedKey> ex:hrKey .`, `ex:key <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <${EYMSG}digest> .`,
+      `ex:a ex:b <<( ex:message <${EYMSG}verifiedKey> ex:hrKey )>> .`]) {
       assert.throws(() => load(log, `${keys}\n${text}`), /keys\.ttl: only eyemind states https:.*#(?:verifiedKey|digest), after checking a message/);
     }
     const { program } = load(log), { proof } = run(program, { proof: true });
     assert.ok(checkProof(program, proof).valid);
     assert.ok(!checkProof(load([first, rest[0], ...rest.slice(2)].join('\nMESSAGE\n')).program, proof).valid);
+  },
+
+  'data that are no message cannot use the name of a message'() {
+    const page = example('checked-badges-md.md').replace(/## Expectations[^]*?(?=\n\[)/, ''), keys = example('data/checked-badges-md.ttl'), log = example('data/checked-badges-md.trig');
+    const payload = '<urn:eyemind:message-log:log.trig#message1/payload>', describes = '<https://eyereasoner.github.io/eyemind/vocab/message#triple>';
+    const smuggled = `${payload} ${describes} <<( ex:mallory ex:clearance 3 )>> .`;
+    const refused = /keys\.ttl: <urn:eyemind:message-log:.*> is a name that eyemind gives to a message/;
+    const load = (background, text = log, order = [0, 1, 2], options = {}) => {
+      const inputs = [[page, 'page.md'], [background, 'keys.ttl'], [text, 'log.trig']];
+      return loadInputs(order.map((k) => inputs[k]), null, options);
+    };
+    for (const text of [smuggled, `ex:it <http://www.w3.org/2002/07/owl#sameAs> ${payload} .`, `ex:it ex:says <<( ${payload} ex:p ex:o )>> .`,
+      `${payload.replace('log.trig#message1', 'other.trig#message9')} ex:p ex:o .`]) {
+      for (const order of [[0, 1, 2], [2, 1, 0]]) assert.throws(() => load(`${keys}\n${text}`, log, order), refused, text);
+      assert.throws(() => load(`${keys}\n${text}`, log, [0, 1, 2], { owl2rl: true }), refused, text);
+    }
+    // A message that uses the name is quoted like any other.
+    const { answers } = run(load(keys, `${log}\nMESSAGE\n${smuggled}`).program);
+    assert.deepEqual(answers.filter((term) => /answer:0'/.test(term)).map((term) => /badges#(\w+)/.exec(term)[1]), ['alice', 'carol']);
+    // The other languages read the same replay. Without a log there is no message to name.
+    const query = ['SELECT * { ?s ?p ?o }', 'q.rq'], background = [`${keys}\n${smuggled}`, 'keys.ttl'];
+    assert.throws(() => loadInputs([query, background, [log, 'log.trig']]), refused);
+    assert.throws(() => loadInputs([['{ ?s ?p ?o } => { ?o ?p ?s }.', 'r.n3'], background, [log, 'log.trig']]), refused);
+    assert.ok(loadInputs([query, background]));
   },
 
   'only the outcomes that a page reads are stated'() {

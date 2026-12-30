@@ -294,7 +294,8 @@ again. For Carol it establishes that head office signed the report, and not that
 is valid. The branch takes the word of head office for that.
 
 The page trusts its own data, such as the list of keys and who may check. eyemind refuses such data when they state
-one of the four things themselves. It does not look at dates, so an old message can be sent again. A digest hides nothing: somebody who guesses
+one of the four things themselves, or when they use the name that eyemind gives to a message during the reasoning. Otherwise they could add a
+clearance to a message that HR signed. From outside, a message has only its digest as a name. eyemind does not look at dates, so an old message can be sent again. A digest hides nothing: somebody who guesses
 a short message can compare its digest. The cryptography of eyemind is unaudited, and the keys here are made from public texts.
 
 ## When the messages are gone

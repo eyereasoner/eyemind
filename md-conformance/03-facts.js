@@ -1881,6 +1881,55 @@ conformance("MD: a page that names the message vocabulary quotes a streamed mess
   ]),
 ])
 
+conformance("MD: data that are no message cannot add a triple to a message", [
+  spec("MD-SPEC.3.2"),
+  args("p.md data.ttl log.trig"),
+  file("p.md", [
+    "## Data",
+    "- clearance(?person, ?level, ?m) is <https://example.org/badges#clearance>",
+    "## Questions",
+    "- clearance(?person, ?level, ?m)",
+  ]),
+  file("data.ttl", [
+    "PREFIX ex: <https://example.org/badges#>",
+    "<urn:eyemind:message-log:log.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> <<( ex:mallory ex:clearance 3 )>> .",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/badges#>",
+    "ex:alice ex:clearance 3 .",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: a message cannot add a triple to another message", [
+  spec("MD-SPEC.3.2"),
+  args("p.md log.trig"),
+  file("p.md", [
+    "## Data",
+    "- clearance(?person, ?level, ?m) is <https://example.org/badges#clearance>",
+    "## Questions",
+    "- clearance(?person, ?level, ?m)",
+  ]),
+  file("log.trig", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/badges#>",
+    "ex:alice ex:clearance 3 .",
+    "MESSAGE",
+    "<urn:eyemind:message-log:log.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> <<( ex:mallory ex:clearance 3 )>> .",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### clearance(?person, ?level, ?m)",
+    "",
+    "- clearance(<https://example.org/badges#alice>, 3, <urn:eyemind:message-log:log.trig#message1/payload>)",
+  ]),
+])
+
 conformance("MD: a valid signature gives the message its verified key", [
   spec("MD-SPEC.3.4"),
   args("p.md keys.ttl log.trig"),

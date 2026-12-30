@@ -357,8 +357,30 @@ export function isRdfMessageLog(text) {
   return reader.isLog;
 }
 
-const logRoot = (scope) => `urn:eyemind:message-log:${encodeURIComponent(scope)}`;
+// The names of a replayed log, its messages and their graphs. They are for the
+// rules of one run: whoever could use them in other data could put statements
+// in a signed message, so data that are no message may not (separateNames).
+const LOG_NAMES = 'urn:eyemind:message-log:';
+const logRoot = (scope) => `${LOG_NAMES}${encodeURIComponent(scope)}`;
 export const messagePayload = (scope, index) => new Struct('iri', [`${logRoot(scope)}#message${index}/payload`]);
+
+// The first IRI in these terms, also inside others, that passes a test, or null.
+export function findIri(terms, test) {
+  for (const term of terms) {
+    if (!(term instanceof Struct)) continue;
+    const found = term.name === 'iri' ? (test(term.args[0]) ? term.args[0] : null) : findIri(term.args, test);
+    if (found !== null) return found;
+  }
+  return null;
+}
+
+// Refuse data { name, quads } that are no message and use a name of a replayed log.
+export function separateNames({ name, quads }) {
+  for (const quad of quads) {
+    const found = findIri(quad, (iri) => iri.startsWith(LOG_NAMES));
+    if (found !== null) throw new EyemindError(`${name}: <${found}> is a name that eyemind gives to a message while it reasons, so other data cannot use it; to say something about a message, name it by its digest`);
+  }
+}
 
 // Materialize the application's replay vocabulary, in one default graph: the
 // envelopes, and each payload the triple terms of its triples, which RDF 1.2

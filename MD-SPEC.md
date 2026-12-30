@@ -296,6 +296,11 @@ A named graph of a message has a node of its own in that place, which `namedGrap
 - payload(?message, ?payload) is [payload](https://eyereasoner.github.io/eyemind/vocab/message#payload)
 ```
 
+The addresses of the envelopes, payloads and graphs of messages start with `urn:eyemind:message-log:`. They are names for one run,
+and say nothing about what else they could mean. An RDF input that is not a message log and has such an address in any place is
+an error when a log is replayed, as it could otherwise add triples to a message. A message may use one, and is quoted as
+always. What names a message outside the run is its digest ([Section 3.4](#34-checked-messages)).
+
 A blank node label names a different node in every message. A replayed log is an error when no item has a place for the graph
 and none names a property of the message vocabulary, because the program could not read it.
 

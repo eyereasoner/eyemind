@@ -44,7 +44,7 @@ import { CREDENTIAL_STATEMENTS, compileJsonLdRules, graphTermWriter, programJson
 import { RDF_PROFILES, RESULT_FORMATS, optional } from './optional.js';
 import { libraryText } from './srl-functions.js';
 import { write } from './writer.js';
-import { CHECKS, MESSAGE_NS, isRdfMessageLog, messagePayload, parseRdfMessages, replayMessages } from './messages.js';
+import { CHECKS, MESSAGE_NS, isRdfMessageLog, messagePayload, parseRdfMessages, replayMessages, separateNames } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', 'dl', 'md', ...RESULT_FORMATS];
@@ -224,12 +224,29 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   }
   const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
   if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
-  const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ?? (cborData.has(k) ? parseRdf(cborData.get(k), {
-    format: 'json-ld', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
-  }) :
-    (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
-      format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
-    }));
+  // The data beside a replayed log keep away from its names, in any order.
+  let replayed = false;
+  const beside = [], keepApart = (data) => {
+    if (replayed) separateNames(data);
+    else beside.push(data);
+  };
+  const replay = () => {
+    replayed = true;
+    beside.splice(0).forEach(separateNames);
+  };
+  const rdf = (text, name, k, preserveNamedGraphs = false) => {
+    if (messageInputs?.has(name)) return messageInputs.get(name);
+    const parsed = cborData.has(k) ? parseRdf(cborData.get(k), {
+      format: 'json-ld', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
+    }) :
+      (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
+        format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument, preserveNamedGraphs,
+      });
+    // Only a replayed log has triples.
+    if (parsed.triples) replay();
+    else keepApart({ name, quads: parsed.quads });
+    return parsed;
+  };
   // An RDF input as a dataset: a streamed message is its own quads, and a
   // whole RDF Message Log replays in the default graph, as its envelopes and
   // the triple terms of each payload, in every rule language; Notation3
@@ -248,7 +265,9 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     inputs.forEach(([text, name], k) => {
       if (notation3Data && kinds[k] === 'n3') {
         const triples = readN3Data(text, { base: baseOf(name) ?? '', source: name, scope: scopeOf(inputs, name, k) });
-        for (const [s, p, o] of triples) quads.push([s, p, o, DEFAULT_GRAPH]);
+        const given = triples.map(([s, p, o]) => [s, p, o, DEFAULT_GRAPH]);
+        keepApart({ name, quads: given });
+        for (const quad of given) quads.push(quad);
         return;
       }
       if (kinds[k] !== 'rdf') return;
@@ -281,6 +300,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     // quoted statements, also when messages are streamed one at a time.
     const selected = read.some(({ messages: log }) => log) ? optional.md.selectedIris(pages) : new Set();
     const quotes = [...selected].some((iri) => iri.startsWith(MESSAGE_NS));
+    if (quotes && messageInputs) replay();
     const data = read.map(({ name, k, quads, messages: log }) => (messageInputs?.has(name) && quotes
       ? { name, quads: replayMessages(log, { scope: scopeOf(inputs, name, k), dataset: true }).quads, log: true }
       : { name, quads, log: log !== undefined && !messageInputs?.has(name) }));
