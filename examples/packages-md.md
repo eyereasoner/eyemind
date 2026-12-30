@@ -1,43 +1,43 @@
-<!-- An open workshop gets signed packages of statements as RDF Messages. The
-     page keeps each package apart, and still reasons over all of them
-     together. No rule names a package: a variable stands for it, a package
+<!-- An open workshop gets signed RDF Messages from several parties. The
+     page keeps each message apart, and still reasons over all of them
+     together. No rule names a message: a variable stands for it, a message
      speaks about itself with one fixed class, and others refer to it by its
      content.
      It concludes that Alice and Carol may use the laser cutter. Bob, Dave and
-     Erin may not, and the page says why their packages do not count.
-     It shows a purpose that belongs to its own package, a check that somebody
-     else signs, and a package that vouches for itself without effect. -->
+     Erin may not, and the page says why their messages do not count.
+     It shows a purpose that belongs to its own message, a check that somebody
+     else signs, and a message that vouches for itself without effect. -->
 
-# What a package says about itself
+# What a message says about itself
 
 Somebody may use a machine after a course on it and with a booking for it. The
-course and the booking come in different packages. A package about a course
+course and the booking come in different messages. A message about a course
 counts when a party with that right signed it, and when it says that it is meant
 for access to machines.
 
 ## Data
 
-What the packages say. The last place holds the package.
+What the messages say. The last place holds the message.
 
-- trainedOn(?person, ?machine, ?package) is [trained on]
-- booked(?person, ?machine, ?package) is [booked]
-- purpose(?it, ?purpose, ?package) is [purpose]
+- trainedOn(?person, ?machine, ?message) is [trained on]
+- booked(?person, ?machine, ?message) is [booked]
+- purpose(?it, ?purpose, ?message) is [purpose]
 
-The one fixed word with which a package speaks about itself.
+The one fixed word with which a message speaks about itself.
 
-- itself(?it, ?package) is a [this package]
+- itself(?it, ?message) is a [this message]
 
-What eyemind has found out about the packages. Without a last place for the
-package, no package can state it.
+What eyemind has found out about the messages. Without a last place for the
+message, no message can state it.
 
-- payload(?envelope, ?package) is [payload]
+- payload(?envelope, ?message) is [payload]
 - number(?envelope, ?number) is [number]
-- signed(?package, ?key) is [verified key]
-- broken(?package, ?key) is [failed key]
-- unchecked(?package, ?key) is [unknown key]
-- digest(?package, ?digest) is [digest]
+- signed(?message, ?key) is [verified key]
+- broken(?message, ?key) is [failed key]
+- unchecked(?message, ?key) is [unknown key]
+- digest(?message, ?digest) is [digest]
 
-What a package claims that somebody has found out.
+What a message claims that somebody has found out.
 
 - reportedDigest(?it, ?digest, ?report) is [digest]
 - reportedKey(?it, ?key, ?report) is [verified key]
@@ -56,44 +56,44 @@ What the workshop knows itself.
 
 ## Rules
 
-A report is about the package with the digest it gives, or about itself.
+A report is about the message with the digest it gives, or about itself.
 
-### about(?report, ?it, ?package)
+### about(?report, ?it, ?message)
 
 - reportedDigest(?it, ?digest, ?report)
-- digest(?package, ?digest)
+- digest(?message, ?digest)
 
 ### about(?report, ?it, ?report)
 
 - itself(?it, ?report)
 
-A party signed a package when eyemind verified the signature, or when a report
+A party signed a message when eyemind verified the signature, or when a report
 says so that a party with the right to check has signed. That second rule uses its own
-result. For a package that reports about itself, this is a circle.
+result. For a message that reports about itself, this is a circle.
 
-### signer(?package, ?party)
+### signer(?message, ?party)
 
-- signed(?package, ?key)
+- signed(?message, ?key)
 - holder(?key, ?party)
 
-### signer(?package, ?party)
+### signer(?message, ?party)
 
-- unchecked(?package, ?key)
+- unchecked(?message, ?key)
 - holder(?key, ?party)
-- about(?report, ?it, ?package)
+- about(?report, ?it, ?message)
 - reportedKey(?it, ?key, ?report)
 - signer(?report, ?checker)
 - mayCheck(?checker)
 
-### accepted(?package, ?statement)
+### accepted(?message, ?statement)
 
-- signer(?package, ?party)
+- signer(?message, ?party)
 - mayState(?party, ?statement)
 
-### meantFor(?package, ?purpose)
+### meantFor(?message, ?purpose)
 
-- itself(?it, ?package)
-- purpose(?it, ?purpose, ?package)
+- itself(?it, ?message)
+- purpose(?it, ?purpose, ?message)
 
 ### mayUse(?person, ?machine)
 
@@ -109,31 +109,31 @@ result. For a package that reports about itself, this is a circle.
 - accepted(?booking, [booked])
 - not mayUse(?person, ?machine)
 
-Why a package about a course does not count.
+Why a message about a course does not count.
 
-### course(?package, ?number)
+### course(?message, ?number)
 
-- trainedOn(?person, ?machine, ?package)
-- payload(?envelope, ?package)
+- trainedOn(?person, ?machine, ?message)
+- payload(?envelope, ?message)
 - number(?envelope, ?number)
 
 ### unused(?number, "changed after it was signed")
 
-- course(?package, ?number)
-- broken(?package, ?key)
-- not accepted(?package, [trained on])
+- course(?message, ?number)
+- broken(?message, ?key)
+- not accepted(?message, [trained on])
 
 ### unused(?number, "signed with a key that nobody else has checked")
 
-- course(?package, ?number)
-- unchecked(?package, ?key)
-- not accepted(?package, [trained on])
+- course(?message, ?number)
+- unchecked(?message, ?key)
+- not accepted(?message, [trained on])
 
 ### unused(?number, "not meant for access to machines")
 
-- course(?package, ?number)
-- accepted(?package, [trained on])
-- not meantFor(?package, [machine access])
+- course(?message, ?number)
+- accepted(?message, [trained on])
+- not meantFor(?message, [machine access])
 
 ## Questions
 
@@ -152,7 +152,7 @@ Why a package about a course does not count.
 [trained on]: https://example.org/workshop#trainedOn
 [booked]: https://example.org/workshop#booked
 [purpose]: https://example.org/workshop#purpose
-[this package]: https://example.org/workshop#ThisPackage
+[this message]: https://example.org/workshop#ThisMessage
 [machine access]: https://example.org/workshop#machineAccess
 [payload]: https://eyereasoner.github.io/eyemind/vocab/message#payload
 [number]: https://eyereasoner.github.io/eyemind/vocab/message#offset

@@ -45,7 +45,7 @@ Clause 69, line 98:
 
 Clause 67, line 88:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message7/payload>, ?party = [desk], ?statement = [booked]
+?message = <urn:eyemind:message-log:packages-md.trig#message7/payload>, ?party = [desk], ?statement = [booked]
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [desk])
 - mayState([desk], [booked])
@@ -54,7 +54,7 @@ Clause 67, line 88:
 
 Clause 65, line 74:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message7/payload>, ?key = <https://example.org/workshop#deskKey>, ?party = [desk]
+?message = <urn:eyemind:message-log:packages-md.trig#message7/payload>, ?key = <https://example.org/workshop#deskKey>, ?party = [desk]
 
 - signed(<urn:eyemind:message-log:packages-md.trig#message7/payload>, <https://example.org/workshop#deskKey>)
 - holder(<https://example.org/workshop#deskKey>, [desk])
@@ -63,7 +63,7 @@ Clause 65, line 74:
 
 Clause 67, line 88:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?party = [training office], ?statement = [trained on]
+?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?party = [training office], ?statement = [trained on]
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [training office])
 - mayState([training office], [trained on])
@@ -72,7 +72,7 @@ Clause 67, line 88:
 
 Clause 65, line 74:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?key = <https://example.org/workshop#trainingKey>, ?party = [training office]
+?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?key = <https://example.org/workshop#trainingKey>, ?party = [training office]
 
 - signed(<urn:eyemind:message-log:packages-md.trig#message1/payload>, <https://example.org/workshop#trainingKey>)
 - holder(<https://example.org/workshop#trainingKey>, [training office])
@@ -81,7 +81,7 @@ Clause 65, line 74:
 
 Clause 68, line 93:
 
-?it = `bnode('packages-md.trig#message1', 'message')`, ?package = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?purpose = [machine access]
+?it = `bnode('packages-md.trig#message1', 'message')`, ?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?purpose = [machine access]
 
 - itself(`bnode('packages-md.trig#message1', 'message')`, <urn:eyemind:message-log:packages-md.trig#message1/payload>)
 - purpose(`bnode('packages-md.trig#message1', 'message')`, [machine access], <urn:eyemind:message-log:packages-md.trig#message1/payload>)
@@ -110,7 +110,7 @@ Clause 69, line 98:
 
 Clause 67, line 88:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?party = [partner school], ?statement = [trained on]
+?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?party = [partner school], ?statement = [trained on]
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [partner school])
 - mayState([partner school], [trained on])
@@ -119,7 +119,7 @@ Clause 67, line 88:
 
 Clause 66, line 79:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?key = <https://example.org/workshop#schoolKey>, ?party = [partner school], ?report = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?it = `bnode('packages-md.trig#message3', 'checked')`, ?checker = [manager]
+?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?key = <https://example.org/workshop#schoolKey>, ?party = [partner school], ?report = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?it = `bnode('packages-md.trig#message3', 'checked')`, ?checker = [manager]
 
 - unchecked(<urn:eyemind:message-log:packages-md.trig#message2/payload>, <https://example.org/workshop#schoolKey>)
 - holder(<https://example.org/workshop#schoolKey>, [partner school])
@@ -132,16 +132,16 @@ Clause 66, line 79:
 
 Clause 63, line 61:
 
-?it = `bnode('packages-md.trig#message3', 'checked')`, ?digest = 5d329c1670940b76f73d6fd7a6493eb9f80e3228be43536c4a93cf13a0257833, ?report = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?package = <urn:eyemind:message-log:packages-md.trig#message2/payload>
+?it = `bnode('packages-md.trig#message3', 'checked')`, ?digest = 2b6a5ac0642b03c815fe1f086f734d820a83b44d3ccedec095a0360e65e8a04e, ?report = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>
 
-- reportedDigest(`bnode('packages-md.trig#message3', 'checked')`, 5d329c1670940b76f73d6fd7a6493eb9f80e3228be43536c4a93cf13a0257833, <urn:eyemind:message-log:packages-md.trig#message3/payload>)
-- digest(<urn:eyemind:message-log:packages-md.trig#message2/payload>, 5d329c1670940b76f73d6fd7a6493eb9f80e3228be43536c4a93cf13a0257833)
+- reportedDigest(`bnode('packages-md.trig#message3', 'checked')`, 2b6a5ac0642b03c815fe1f086f734d820a83b44d3ccedec095a0360e65e8a04e, <urn:eyemind:message-log:packages-md.trig#message3/payload>)
+- digest(<urn:eyemind:message-log:packages-md.trig#message2/payload>, 2b6a5ac0642b03c815fe1f086f734d820a83b44d3ccedec095a0360e65e8a04e)
 
 ### signer(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [manager])
 
 Clause 65, line 74:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?key = <https://example.org/workshop#managerKey>, ?party = [manager]
+?message = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?key = <https://example.org/workshop#managerKey>, ?party = [manager]
 
 - signed(<urn:eyemind:message-log:packages-md.trig#message3/payload>, <https://example.org/workshop#managerKey>)
 - holder(<https://example.org/workshop#managerKey>, [manager])
@@ -150,7 +150,7 @@ Clause 65, line 74:
 
 Clause 68, line 93:
 
-?it = `bnode('packages-md.trig#message2', 'message')`, ?package = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?purpose = [machine access]
+?it = `bnode('packages-md.trig#message2', 'message')`, ?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?purpose = [machine access]
 
 - itself(`bnode('packages-md.trig#message2', 'message')`, <urn:eyemind:message-log:packages-md.trig#message2/payload>)
 - purpose(`bnode('packages-md.trig#message2', 'message')`, [machine access], <urn:eyemind:message-log:packages-md.trig#message2/payload>)
@@ -159,7 +159,7 @@ Clause 68, line 93:
 
 Clause 67, line 88:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?party = [manager], ?statement = [trained on]
+?message = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?party = [manager], ?statement = [trained on]
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [manager])
 - mayState([manager], [trained on])
@@ -168,7 +168,7 @@ Clause 67, line 88:
 
 Clause 67, line 88:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?party = [training office], ?statement = [trained on]
+?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?party = [training office], ?statement = [trained on]
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [training office])
 - mayState([training office], [trained on])
@@ -177,7 +177,7 @@ Clause 67, line 88:
 
 Clause 65, line 74:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?key = <https://example.org/workshop#trainingKey>, ?party = [training office]
+?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?key = <https://example.org/workshop#trainingKey>, ?party = [training office]
 
 - signed(<urn:eyemind:message-log:packages-md.trig#message4/payload>, <https://example.org/workshop#trainingKey>)
 - holder(<https://example.org/workshop#trainingKey>, [training office])
@@ -186,7 +186,7 @@ Clause 65, line 74:
 
 Clause 68, line 93:
 
-?it = `bnode('packages-md.trig#message4', 'message')`, ?package = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?purpose = <https://example.org/workshop#statistics>
+?it = `bnode('packages-md.trig#message4', 'message')`, ?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?purpose = <https://example.org/workshop#statistics>
 
 - itself(`bnode('packages-md.trig#message4', 'message')`, <urn:eyemind:message-log:packages-md.trig#message4/payload>)
 - purpose(`bnode('packages-md.trig#message4', 'message')`, <https://example.org/workshop#statistics>, <urn:eyemind:message-log:packages-md.trig#message4/payload>)
@@ -195,7 +195,7 @@ Clause 68, line 93:
 
 Clause 68, line 93:
 
-?it = `bnode('packages-md.trig#message5', 'message')`, ?package = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?purpose = [machine access]
+?it = `bnode('packages-md.trig#message5', 'message')`, ?message = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?purpose = [machine access]
 
 - itself(`bnode('packages-md.trig#message5', 'message')`, <urn:eyemind:message-log:packages-md.trig#message5/payload>)
 - purpose(`bnode('packages-md.trig#message5', 'message')`, [machine access], <urn:eyemind:message-log:packages-md.trig#message5/payload>)
@@ -204,7 +204,7 @@ Clause 68, line 93:
 
 Clause 68, line 93:
 
-?it = `bnode('packages-md.trig#message6', 'message')`, ?package = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?purpose = [machine access]
+?it = `bnode('packages-md.trig#message6', 'message')`, ?message = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?purpose = [machine access]
 
 - itself(`bnode('packages-md.trig#message6', 'message')`, <urn:eyemind:message-log:packages-md.trig#message6/payload>)
 - purpose(`bnode('packages-md.trig#message6', 'message')`, [machine access], <urn:eyemind:message-log:packages-md.trig#message6/payload>)
@@ -315,7 +315,7 @@ Clause 79, line 142:
 
 Clause 72, line 120:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?number = 5, ?key = <https://example.org/workshop#trainingKey>
+?message = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?number = 5, ?key = <https://example.org/workshop#trainingKey>
 
 - course(<urn:eyemind:message-log:packages-md.trig#message5/payload>, 5)
 - broken(<urn:eyemind:message-log:packages-md.trig#message5/payload>, <https://example.org/workshop#trainingKey>)
@@ -325,7 +325,7 @@ Clause 72, line 120:
 
 Clause 71, line 114:
 
-?person = [Dave], ?machine = [laser cutter], ?package = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message5>, ?number = 5
+?person = [Dave], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message5/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message5>, ?number = 5
 
 - trainedOn([Dave], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message5/payload>)
 - payload(<urn:eyemind:message-log:packages-md.trig#message5>, <urn:eyemind:message-log:packages-md.trig#message5/payload>)
@@ -343,7 +343,7 @@ Clause 79, line 142:
 
 Clause 73, line 126:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?number = 6, ?key = <https://example.org/workshop#oldManagerKey>
+?message = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?number = 6, ?key = <https://example.org/workshop#oldManagerKey>
 
 - course(<urn:eyemind:message-log:packages-md.trig#message6/payload>, 6)
 - unchecked(<urn:eyemind:message-log:packages-md.trig#message6/payload>, <https://example.org/workshop#oldManagerKey>)
@@ -353,7 +353,7 @@ Clause 73, line 126:
 
 Clause 71, line 114:
 
-?person = [Erin], ?machine = [laser cutter], ?package = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message6>, ?number = 6
+?person = [Erin], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message6/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message6>, ?number = 6
 
 - trainedOn([Erin], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message6/payload>)
 - payload(<urn:eyemind:message-log:packages-md.trig#message6>, <urn:eyemind:message-log:packages-md.trig#message6/payload>)
@@ -371,7 +371,7 @@ Clause 79, line 142:
 
 Clause 74, line 132:
 
-?package = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?number = 4
+?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?number = 4
 
 - course(<urn:eyemind:message-log:packages-md.trig#message4/payload>, 4)
 - accepted(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
@@ -381,7 +381,7 @@ Clause 74, line 132:
 
 Clause 71, line 114:
 
-?person = [Bob], ?machine = [laser cutter], ?package = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message4>, ?number = 4
+?person = [Bob], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message4>, ?number = 4
 
 - trainedOn([Bob], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message4/payload>)
 - payload(<urn:eyemind:message-log:packages-md.trig#message4>, <urn:eyemind:message-log:packages-md.trig#message4/payload>)
@@ -391,7 +391,7 @@ Clause 71, line 114:
 
 Clause 71, line 114:
 
-?person = [Alice], ?machine = [laser cutter], ?package = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message1>, ?number = 1
+?person = [Alice], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message1>, ?number = 1
 
 - trainedOn([Alice], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message1/payload>)
 - payload(<urn:eyemind:message-log:packages-md.trig#message1>, <urn:eyemind:message-log:packages-md.trig#message1/payload>)
@@ -401,7 +401,7 @@ Clause 71, line 114:
 
 Clause 71, line 114:
 
-?person = [Carol], ?machine = [laser cutter], ?package = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message2>, ?number = 2
+?person = [Carol], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?envelope = <urn:eyemind:message-log:packages-md.trig#message2>, ?number = 2
 
 - trainedOn([Carol], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message2/payload>)
 - payload(<urn:eyemind:message-log:packages-md.trig#message2>, <urn:eyemind:message-log:packages-md.trig#message2/payload>)

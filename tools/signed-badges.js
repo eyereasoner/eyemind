@@ -110,27 +110,27 @@ ex:partnerKey sec:controller ex:partnerFirm .
 
 const WORKSHOP = 'https://example.org/workshop#';
 const EYMSG = MORE.split('\n')[1];
-const forAccess = '_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .';
+const forAccess = '_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .';
 const course = `ex:carol ex:trainedOn ex:laserCutter .\n${forAccess}`;
-const PACKAGES = [
-  ['The training office states that Alice took the course, and what this package is for.', 'trainingKey', `ex:alice ex:trainedOn ex:laserCutter .\n${forAccess}`],
+const WORKSHOP_MESSAGES = [
+  ['The training office states that Alice took the course, and what this message is for.', 'trainingKey', `ex:alice ex:trainedOn ex:laserCutter .\n${forAccess}`],
   ['A partner school states the same about Carol. The workshop has no key for it.', 'schoolKey', course],
-  ['The manager has checked the package with this content, and says with which key.', 'managerKey', `_:checked eymsg:digest "${messageDigest(parsed(course, WORKSHOP))}" ;\n  eymsg:verifiedKey ex:schoolKey .`],
-  ['Bob took the course, but this package is for statistics. Only the poster is about access.', 'trainingKey', 'ex:bob ex:trainedOn ex:laserCutter .\nex:poster ex:purpose ex:machineAccess .\n_:message a ex:ThisPackage ; ex:purpose ex:statistics .'],
+  ['The manager has checked the message with this content, and says with which key.', 'managerKey', `_:checked eymsg:digest "${messageDigest(parsed(course, WORKSHOP))}" ;\n  eymsg:verifiedKey ex:schoolKey .`],
+  ['Bob took the course, but this message is for statistics. Only the poster is about access.', 'trainingKey', 'ex:bob ex:trainedOn ex:laserCutter .\nex:poster ex:purpose ex:machineAccess .\n_:message a ex:ThisMessage ; ex:purpose ex:statistics .'],
   ['Dave took the course on the sewing machine, and somebody changed that.', 'trainingKey', `ex:dave ex:trainedOn ex:sewingMachine .\n${forAccess}`, `ex:dave ex:trainedOn ex:laserCutter .\n${forAccess}`],
-  ['This package names an old key of the manager, and says about itself that it was checked with that key.', 'oldManagerKey', `ex:erin ex:trainedOn ex:laserCutter .\n${forAccess}\n_:message eymsg:verifiedKey ex:oldManagerKey .`],
+  ['This message names an old key of the manager, and says about itself that it was checked with that key.', 'oldManagerKey', `ex:erin ex:trainedOn ex:laserCutter .\n${forAccess}\n_:message eymsg:verifiedKey ex:oldManagerKey .`],
   ['The booking desk states who booked the laser cutter.', 'deskKey', ['alice', 'bob', 'carol', 'dave', 'erin'].map((name) => `ex:${name} ex:booked ex:laserCutter .`).join('\n')],
 ];
-file('packages-md.trig', `# Packages for an open workshop, signed with the W3C cryptosuite
+file('packages-md.trig', `# Messages for an open workshop, signed with the W3C cryptosuite
 # eddsa-rdfc-2022. Written by tools/signed-badges.js.
 
 VERSION "1.2-messages"
 ${prefixesOf(WORKSHOP)}
 ${EYMSG}
 
-${signed(PACKAGES, WORKSHOP)}
+${signed(WORKSHOP_MESSAGES, WORKSHOP)}
 `);
-file('packages-md.ttl', `# What the workshop knows without any package: who holds which key. It has no
+file('packages-md.ttl', `# What the workshop knows without any message: who holds which key. It has no
 # key of the partner school, and it threw away an old key of the manager. The
 # keys are for this demonstration only.
 

@@ -159,7 +159,7 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     assert.ok(loadInputs([query, background]));
   },
 
-  'a package that vouches for itself gains nothing, and its purpose is its own'() {
+  'a message that vouches for itself gains nothing, and its purpose is its own'() {
     const page = example('packages-md.md').replace(/## Expectations[^]*?(?=\n\[)/, ''), keys = example('data/packages-md.ttl'), log = example('data/packages-md.trig');
     const load = (given = page, background = keys, text = log) => loadInputs([[given, 'page.md'], [background, 'keys.ttl'], [text, 'log.trig']]);
     const allowed = (...inputs) => run(load(...inputs).program).answers.filter((term) => /answer:0'/.test(term))
@@ -169,13 +169,47 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     const seed = DIGESTS.get('sha256')(utf8('eyemind demonstration key oldManagerKey'));
     const known = `${keys}\nex:oldManagerKey sec:publicKeyMultibase "${encodeKey(generateKey(seed).public)}"^^sec:multibase .`;
     assert.equal(allowed(page, known), 'alice carol erin');
-    // Only the fixed class stops Bob: without it any purpose in the package counts.
-    const loose = page.replace('- itself(?it, ?package)\n- purpose(', '- purpose(');
+    // Only the fixed class stops Bob: without it any purpose in the message counts.
+    const loose = page.replace('- itself(?it, ?message)\n- purpose(', '- purpose(');
     assert.notEqual(loose, page);
     assert.equal(allowed(loose), 'alice bob carol');
     const { program } = load(), { proof } = run(program, { proof: true });
     assert.ok(checkProof(program, proof).valid);
     assert.ok(!checkProof(load(page, known).program, proof).valid);
+  },
+
+  'a signature covers the named graphs of a message, and a page with a place for the graph can use them'() {
+    const seed = DIGESTS.get('sha256')(utf8('eyemind demonstration key hrKey')), method = 'https://example.org/badges#hrKey';
+    const text = 'ex:register { ex:carol ex:clearance 3 } _:it a ex:ThisMessage ; ex:purpose ex:doors .';
+    const { options, value } = signStatements(parseRdf(PREFIXES + text, { format: 'trig', scope: 'message' }).quads,
+      { secret: seed, method, created: '2026-12-30T09:00:00Z', node: new Struct('bnode', ['proof', 'p']) });
+    assert.equal(options.length, 5);
+    const proof = HR.slice(HR.indexOf('_:message sec:proof')).replace(/created "[^"]*"/, 'created "2026-12-30T09:00:00Z"').replace(/proofValue "[^"]*"/, `proofValue "${value}"`);
+    const page = `## Data
+- clearance(?person, ?level, ?graph, ?message) is <https://example.org/badges#clearance>
+- itself(?it, ?graph, ?message) is a <https://example.org/badges#ThisMessage>
+- purpose(?it, ?purpose, ?graph, ?message) is <https://example.org/badges#purpose>
+- signed(?message, ?key) is <https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey>
+## Rules
+### granted(?person, ?graph)
+- clearance(?person, ?level, ?graph, ?message)
+- signed(?message, ?key)
+- itself(?it, "default graph", ?message)
+- purpose(?it, <https://example.org/badges#doors>, "default graph", ?message)
+## Questions
+- granted(?person, ?graph)
+`;
+    const load = (message, options = {}) => loadInputs([[page, 'page.md'], [KEYS, 'keys.ttl'], [`VERSION "1.2-messages"\n${PREFIXES}${message}\n${proof}`, 'log.trig']], null, options).program;
+    const answers = (...given) => run(load(...given)).answers.map((term) => [...term.matchAll(/badges#(\w+)/g)].map(([, name]) => name).join(' in '));
+    for (const profile of [{}, { owl2rl: true }]) {
+      assert.deepEqual(answers(text, profile), ['carol in register']);
+      // Another level, or the same triple in another graph, is not what was signed.
+      assert.deepEqual(answers(text.replace('clearance 3', 'clearance 4'), profile), []);
+      assert.deepEqual(answers(text.replace('ex:register', 'ex:rumours'), profile), []);
+      const program = load(text, profile), { proof: found } = run(program, { proof: true });
+      assert.ok(checkProof(program, found).valid);
+      assert.ok(!checkProof(load(text.replace('ex:register', 'ex:rumours'), profile), found).valid);
+    }
   },
 
   'only the outcomes that a page reads are stated'() {

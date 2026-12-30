@@ -2248,6 +2248,11 @@ more place, which holds the message, so that the sensor of one message is never 
 another. [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-md)
 works that way. [Chapter 13](#13-messages-that-keep-coming) explains the two readings of a log.
 
+A message can hold named graphs too, like a letter with enclosures. A relation with two more places,
+`temperature(?reading, ?degrees, ?graph, ?message)`, says in which enclosure a statement stood, and
+in which letter. For what stands in the letter itself, the place of the graph says `default graph`. The message is the same
+for all of them, so a signature on the letter counts for the enclosures as well.
+
 Who sends those messages? A page that answers a stream believes them, and that is a risk. Suppose
 one says that finance is the same department as HR. With OWL reasoning on, everybody whom HR admits can walk into finance.
 [Whatever a message says](https://eyereasoner.github.io/eyemind/examples/deck/quoted-badges-md)
@@ -2269,9 +2274,9 @@ A visitor can draw one on a letter, but the page sees at once that it is part of
 with the right to check may still send a signed report, "I checked the letter with this
 digest". The digest is a fingerprint of the message, so the report cannot be used for another one.
 
-[What a package says about itself](https://eyereasoner.github.io/eyemind/examples/deck/packages-md)
-puts all of this together without giving any package a name. A package speaks about itself with one fixed class, as a letter says
-"this letter". One of them says "this package was checked", signed with a key that only its own word supports. That is
+[What a message says about itself](https://eyereasoner.github.io/eyemind/examples/deck/packages-md)
+puts all of this together without giving any message a name. A message speaks about itself with one fixed class, as a letter says
+"this letter". One of them says "this message was checked", signed with a key that only its own word supports. That is
 a circle. eyemind needs a first reason to start from, finds none, and stops.
 
 A signature belongs to a whole message, like the one under a letter. Cut the letter into sentences and

@@ -1926,7 +1926,7 @@
   {
     "name": "packages-md",
     "files": ["packages-md.md", "data/packages-md.ttl", "data/packages-md.trig"],
-    "description": "Signed packages stay apart and are reasoned over together; each speaks about itself with one fixed class, and one that vouches for itself gains nothing"
+    "description": "Signed messages stay apart and are reasoned over together; each speaks about itself with one fixed class, and one that vouches for itself gains nothing"
   },
   {
     "name": "discount-md",

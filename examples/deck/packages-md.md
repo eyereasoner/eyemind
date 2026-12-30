@@ -1,15 +1,15 @@
-# What a package says about itself
+# What a message says about itself
 
-*Signed packages stay apart and are reasoned over together; each speaks about itself with one fixed class, and one that vouches for itself gains nothing.*
+*Signed messages stay apart and are reasoned over together; each speaks about itself with one fixed class, and one that vouches for itself gains nothing.*
 
 [packages-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/packages-md.md) · [data/packages-md.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/packages-md.ttl) · [data/packages-md.trig](https://github.com/eyereasoner/eyemind/blob/main/examples/data/packages-md.trig) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/packages-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/packages-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/packages-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=packages-md)
 
 ## The question
 
 An open workshop lets somebody use the laser cutter after a course and with a booking. Who took
-the course comes in signed packages from different parties, and the bookings come in another one.
-How do you keep these packages apart, reason over them together, and say things about a package without giving it a
-name that others can misuse? And what happens when a package says that it is fine itself?
+the course comes in signed messages from different parties, and the bookings come in another one.
+How do you keep these messages apart, reason over them together, and say things about a message without giving it a
+name that others can misuse? And what happens when a message says that it is fine itself?
 
 ## Historical background
 
@@ -20,92 +20,92 @@ decides it either: it rests only on itself. In 1975 Saul Kripke published
 sentences that do not speak about truth. A sentence that gets a value this way is called
 [grounded](https://plato.stanford.edu/entries/liar-paradox/). The truth-teller never is.
 
-A package that says "this package was checked" is such a sentence. Rules that build up their conclusions in stages treat it the same way.
+A message that says "this message was checked" is such a sentence. Rules that build up their conclusions in stages treat it the same way.
 
 ## What we tell eyemind
 
-There are four ways to refer to a package, and none of them is a name:
+There are four ways to refer to a message, and none of them is a name:
 
 | From where | How |
 | --- | --- |
-| In a rule | A variable, `?package`. Used twice, it is the same package. |
-| In the package itself | A blank node of the class `ex:ThisPackage`. |
-| In another package | The digest of its content. |
-| From the background data | Not at all. eyemind refuses data that use its internal name for a package. |
+| In a rule | A variable, `?message`. Used twice, it is the same message. |
+| In the message itself | A blank node of the class `ex:ThisMessage`. |
+| In another message | The digest of its content. |
+| From the background data | Not at all. eyemind refuses data that use its internal name for a message. |
 
-A package carries its statements, its purpose and its signature together:
+A message carries its statements, its purpose and its signature together:
 
 ```turtle
 ex:alice ex:trainedOn ex:laserCutter .
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message sec:proof _:proof .
 ```
 
-The class is a word of this example, not a standard. It makes a difference in Bob's package, where a poster is about access and the package is not:
+The class is a word of this example, not a standard. It makes a difference in Bob's message, where a poster is about access and the message is not:
 
 ```turtle
 ex:poster ex:purpose ex:machineAccess .
-_:message a ex:ThisPackage ; ex:purpose ex:statistics .
+_:message a ex:ThisMessage ; ex:purpose ex:statistics .
 ```
 
-The manager checked Carol's package, for which the workshop has no key, and reports about it by its content:
+The manager checked Carol's message, for which the workshop has no key, and reports about it by its content:
 
 ```turtle
-_:checked eymsg:digest "5d329c1670940b76f73d6fd7a6493eb9f80e3228be43536c4a93cf13a0257833" ;
+_:checked eymsg:digest "2b6a5ac0642b03c815fe1f086f734d820a83b44d3ccedec095a0360e65e8a04e" ;
   eymsg:verifiedKey ex:schoolKey .
 ```
 
-Erin's package names an old key of the manager that the workshop threw away, and says about itself that it was checked with that key:
+Erin's message names an old key of the manager that the workshop threw away, and says about itself that it was checked with that key:
 
 ```turtle
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message eymsg:verifiedKey ex:oldManagerKey .
 ```
 
-The page even lets a package report about itself. So the manager signed Erin's package if there is a report signed by the manager, and that
-report is Erin's package.
+The page even lets a message report about itself. So the manager signed Erin's message if there is a report signed by the manager, and that
+report is Erin's message.
 
 ```markdown
-<!-- An open workshop gets signed packages of statements as RDF Messages. The
-     page keeps each package apart, and still reasons over all of them
-     together. No rule names a package: a variable stands for it, a package
+<!-- An open workshop gets signed RDF Messages from several parties. The
+     page keeps each message apart, and still reasons over all of them
+     together. No rule names a message: a variable stands for it, a message
      speaks about itself with one fixed class, and others refer to it by its
      content.
      It concludes that Alice and Carol may use the laser cutter. Bob, Dave and
-     Erin may not, and the page says why their packages do not count.
-     It shows a purpose that belongs to its own package, a check that somebody
-     else signs, and a package that vouches for itself without effect. -->
+     Erin may not, and the page says why their messages do not count.
+     It shows a purpose that belongs to its own message, a check that somebody
+     else signs, and a message that vouches for itself without effect. -->
 
-# What a package says about itself
+# What a message says about itself
 
 Somebody may use a machine after a course on it and with a booking for it. The
-course and the booking come in different packages. A package about a course
+course and the booking come in different messages. A message about a course
 counts when a party with that right signed it, and when it says that it is meant
 for access to machines.
 
 ## Data
 
-What the packages say. The last place holds the package.
+What the messages say. The last place holds the message.
 
-- trainedOn(?person, ?machine, ?package) is [trained on]
-- booked(?person, ?machine, ?package) is [booked]
-- purpose(?it, ?purpose, ?package) is [purpose]
+- trainedOn(?person, ?machine, ?message) is [trained on]
+- booked(?person, ?machine, ?message) is [booked]
+- purpose(?it, ?purpose, ?message) is [purpose]
 
-The one fixed word with which a package speaks about itself.
+The one fixed word with which a message speaks about itself.
 
-- itself(?it, ?package) is a [this package]
+- itself(?it, ?message) is a [this message]
 
-What eyemind has found out about the packages. Without a last place for the
-package, no package can state it.
+What eyemind has found out about the messages. Without a last place for the
+message, no message can state it.
 
-- payload(?envelope, ?package) is [payload]
+- payload(?envelope, ?message) is [payload]
 - number(?envelope, ?number) is [number]
-- signed(?package, ?key) is [verified key]
-- broken(?package, ?key) is [failed key]
-- unchecked(?package, ?key) is [unknown key]
-- digest(?package, ?digest) is [digest]
+- signed(?message, ?key) is [verified key]
+- broken(?message, ?key) is [failed key]
+- unchecked(?message, ?key) is [unknown key]
+- digest(?message, ?digest) is [digest]
 
-What a package claims that somebody has found out.
+What a message claims that somebody has found out.
 
 - reportedDigest(?it, ?digest, ?report) is [digest]
 - reportedKey(?it, ?key, ?report) is [verified key]
@@ -124,44 +124,44 @@ What the workshop knows itself.
 
 ## Rules
 
-A report is about the package with the digest it gives, or about itself.
+A report is about the message with the digest it gives, or about itself.
 
-### about(?report, ?it, ?package)
+### about(?report, ?it, ?message)
 
 - reportedDigest(?it, ?digest, ?report)
-- digest(?package, ?digest)
+- digest(?message, ?digest)
 
 ### about(?report, ?it, ?report)
 
 - itself(?it, ?report)
 
-A party signed a package when eyemind verified the signature, or when a report
+A party signed a message when eyemind verified the signature, or when a report
 says so that a party with the right to check has signed. That second rule uses its own
-result. For a package that reports about itself, this is a circle.
+result. For a message that reports about itself, this is a circle.
 
-### signer(?package, ?party)
+### signer(?message, ?party)
 
-- signed(?package, ?key)
+- signed(?message, ?key)
 - holder(?key, ?party)
 
-### signer(?package, ?party)
+### signer(?message, ?party)
 
-- unchecked(?package, ?key)
+- unchecked(?message, ?key)
 - holder(?key, ?party)
-- about(?report, ?it, ?package)
+- about(?report, ?it, ?message)
 - reportedKey(?it, ?key, ?report)
 - signer(?report, ?checker)
 - mayCheck(?checker)
 
-### accepted(?package, ?statement)
+### accepted(?message, ?statement)
 
-- signer(?package, ?party)
+- signer(?message, ?party)
 - mayState(?party, ?statement)
 
-### meantFor(?package, ?purpose)
+### meantFor(?message, ?purpose)
 
-- itself(?it, ?package)
-- purpose(?it, ?purpose, ?package)
+- itself(?it, ?message)
+- purpose(?it, ?purpose, ?message)
 
 ### mayUse(?person, ?machine)
 
@@ -177,31 +177,31 @@ result. For a package that reports about itself, this is a circle.
 - accepted(?booking, [booked])
 - not mayUse(?person, ?machine)
 
-Why a package about a course does not count.
+Why a message about a course does not count.
 
-### course(?package, ?number)
+### course(?message, ?number)
 
-- trainedOn(?person, ?machine, ?package)
-- payload(?envelope, ?package)
+- trainedOn(?person, ?machine, ?message)
+- payload(?envelope, ?message)
 - number(?envelope, ?number)
 
 ### unused(?number, "changed after it was signed")
 
-- course(?package, ?number)
-- broken(?package, ?key)
-- not accepted(?package, [trained on])
+- course(?message, ?number)
+- broken(?message, ?key)
+- not accepted(?message, [trained on])
 
 ### unused(?number, "signed with a key that nobody else has checked")
 
-- course(?package, ?number)
-- unchecked(?package, ?key)
-- not accepted(?package, [trained on])
+- course(?message, ?number)
+- unchecked(?message, ?key)
+- not accepted(?message, [trained on])
 
 ### unused(?number, "not meant for access to machines")
 
-- course(?package, ?number)
-- accepted(?package, [trained on])
-- not meantFor(?package, [machine access])
+- course(?message, ?number)
+- accepted(?message, [trained on])
+- not meantFor(?message, [machine access])
 
 ## Questions
 
@@ -220,7 +220,7 @@ Why a package about a course does not count.
 [trained on]: https://example.org/workshop#trainedOn
 [booked]: https://example.org/workshop#booked
 [purpose]: https://example.org/workshop#purpose
-[this package]: https://example.org/workshop#ThisPackage
+[this message]: https://example.org/workshop#ThisMessage
 [machine access]: https://example.org/workshop#machineAccess
 [payload]: https://eyereasoner.github.io/eyemind/vocab/message#payload
 [number]: https://eyereasoner.github.io/eyemind/vocab/message#offset
@@ -262,25 +262,25 @@ Why a package about a course does not count.
 - unused(6, signed with a key that nobody else has checked)
 ```
 
-- **Alice** has a course and a booking, from two packages that one rule combines.
-- **Carol** has them too, and a third package vouches for the course.
-- **Bob** took the course, but the package is for statistics.
-- **Dave** took another course, and somebody changed the package after it was signed.
-- **Erin** has only a circle. eyemind looks for a first reason to believe the package, finds none, and stops.
+- **Alice** has a course and a booking, from two messages that one rule combines.
+- **Carol** has them too, and a third message vouches for the course.
+- **Bob** took the course, but the message is for statistics.
+- **Dave** took another course, and somebody changed the message after it was signed.
+- **Erin** has only a circle. eyemind looks for a first reason to believe the message, finds none, and stops.
 
 Such a circle needs no special protection. A rule that uses its own result only adds what follows from facts already
 found, and there are finitely many of those here. Logic Markdown refuses a circle that could go on for ever, because it calculates new
-values, and one through `not`. A package cannot make a circle with digests either: it would have to contain its own digest.
+values, and one through `not`. A message cannot make a circle with digests either: it would have to contain its own digest.
 
 ## What the proof establishes
 
-The proof is **checked** against the page, the data and the packages, all of them at once. The check computes the signatures and digests
-again. It establishes that Alice and Carol may use the machine for the reasons above, and that nothing in the packages
+The proof is **checked** against the page, the data and the messages, all of them at once. The check computes the signatures and digests
+again. It establishes that Alice and Carol may use the machine for the reasons above, and that nothing in the messages
 gives Erin that right.
 
-The page trusts its own data and the word of the manager. It does not look at dates, so an old package can be sent
-again. Three limits concern the names: a rule could still write the internal name of a package, `--explain` and the proof show it, and a digest
-only finds a package whose content is complete. The cryptography of eyemind is unaudited, and the keys here are made from public texts.
+The page trusts its own data and the word of the manager. It does not look at dates, so an old message can be sent
+again. Three limits concern the names: a rule could still write the internal name of a message, `--explain` and the proof show it, and a digest
+only finds a message whose content is complete. The cryptography of eyemind is unaudited, and the keys here are made from public texts.
 
 ## Try it
 
@@ -291,4 +291,4 @@ node bin/eyemind.js --check-proof examples/proof/packages-md.md --to md examples
 ```
 
 Replace `mayCheck([manager])` by `mayCheck([training office])`. The expectation that Carol may use the laser cutter then fails, because
-the report of the manager no longer counts. `tools/signed-badges.js` writes the signed packages, so you can change what they say.
+the report of the manager no longer counts. `tools/signed-badges.js` writes the signed messages, so you can change what they say.

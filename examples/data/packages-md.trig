@@ -1,4 +1,4 @@
-# Packages for an open workshop, signed with the W3C cryptosuite
+# Messages for an open workshop, signed with the W3C cryptosuite
 # eddsa-rdfc-2022. Written by tools/signed-badges.js.
 
 VERSION "1.2-messages"
@@ -9,9 +9,9 @@ PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>
 
-# The training office states that Alice took the course, and what this package is for.
+# The training office states that Alice took the course, and what this message is for.
 ex:alice ex:trainedOn ex:laserCutter .
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message sec:proof _:proof .
 _:proof {
   [] a sec:DataIntegrityProof ;
@@ -19,12 +19,12 @@ _:proof {
     dct:created "2026-12-29T09:00:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:trainingKey ;
-    sec:proofValue "z3JK7zRgCbrrzXZeUJBa7R8FxBaHLkiYLtVUhBnpCuKgvmzpfp49nfxVT4WwezHuiXGXMxMCzCJtqqo6Mg4Bcmucw"^^sec:multibase .
+    sec:proofValue "z2gzQWKRG15r7yhqAbk51rGMs2xQzW7eDvjYUZVomZZrBbPBcyakTN18PUVojurQ9ZG35m569SC9Wb9eZsESUp5jA"^^sec:multibase .
 }
 MESSAGE
 # A partner school states the same about Carol. The workshop has no key for it.
 ex:carol ex:trainedOn ex:laserCutter .
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message sec:proof _:proof .
 _:proof {
   [] a sec:DataIntegrityProof ;
@@ -32,11 +32,11 @@ _:proof {
     dct:created "2026-12-29T09:01:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:schoolKey ;
-    sec:proofValue "z5wixGRYf5UTmH5B59CpQgAQYJ8nBTqVd7LhnPT8CA6KrkxXXCUnwmG6qHCaj7yJAFBVJq3ubr1KXEirtqsWeLNYe"^^sec:multibase .
+    sec:proofValue "z4w3Kek2sN6J3iWpXT9NfRS5Tum5usJbgMBhNopJpgqvtaYytr2emDFNzdqquXRtN8NvTx5dx2qQAPL6rcV39YEEb"^^sec:multibase .
 }
 MESSAGE
-# The manager has checked the package with this content, and says with which key.
-_:checked eymsg:digest "5d329c1670940b76f73d6fd7a6493eb9f80e3228be43536c4a93cf13a0257833" ;
+# The manager has checked the message with this content, and says with which key.
+_:checked eymsg:digest "2b6a5ac0642b03c815fe1f086f734d820a83b44d3ccedec095a0360e65e8a04e" ;
   eymsg:verifiedKey ex:schoolKey .
 _:message sec:proof _:proof .
 _:proof {
@@ -45,13 +45,13 @@ _:proof {
     dct:created "2026-12-29T09:02:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:managerKey ;
-    sec:proofValue "z3RFG7Ryfo25eZXRvuzNAFJiiPgC645wKgQXTyqishopJ23Ei4b6RDAioqLze41kfxCa4oWVnLLKJJP9rdC2X1ZnF"^^sec:multibase .
+    sec:proofValue "z5wxPhvtN5JiuuzRs5n2zBAKQ3WWzs5qGgnLAzMchVZuwJSAKAxVk4udYg11yTQJsgFNyAW5fPZwrn8V8ysmh9DGk"^^sec:multibase .
 }
 MESSAGE
-# Bob took the course, but this package is for statistics. Only the poster is about access.
+# Bob took the course, but this message is for statistics. Only the poster is about access.
 ex:bob ex:trainedOn ex:laserCutter .
 ex:poster ex:purpose ex:machineAccess .
-_:message a ex:ThisPackage ; ex:purpose ex:statistics .
+_:message a ex:ThisMessage ; ex:purpose ex:statistics .
 _:message sec:proof _:proof .
 _:proof {
   [] a sec:DataIntegrityProof ;
@@ -59,12 +59,12 @@ _:proof {
     dct:created "2026-12-29T09:03:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:trainingKey ;
-    sec:proofValue "z5QSuFUBzLRtq9QvRapJUSzN3zJXibBjWFW3YHQedTBgr64uXxat9XjMEkeyjpeDgXwpGsChRp6TaLHmzot2iBAB1"^^sec:multibase .
+    sec:proofValue "z3XodRXcb6SkWZ3hmwDd9woEKZeDrszSfoQ47pKNEtvvxZXzaNkCfDx2KwEPSeaEbWDEqL7LY5w2dNkbuW7W88Grh"^^sec:multibase .
 }
 MESSAGE
 # Dave took the course on the sewing machine, and somebody changed that.
 ex:dave ex:trainedOn ex:laserCutter .
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message sec:proof _:proof .
 _:proof {
   [] a sec:DataIntegrityProof ;
@@ -72,12 +72,12 @@ _:proof {
     dct:created "2026-12-29T09:04:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:trainingKey ;
-    sec:proofValue "z4DMFGgevpzw2AFjBt1x92qB3DNUUU9mQeEcfxUjXJiaxcpYgQCuqfQurJLt1hCcHmSpcedU4vZ1M1NvZ74kuBPRD"^^sec:multibase .
+    sec:proofValue "zoVDXwwyTPG6LGE4ZfjtptkJW7pW8bGtz355Bbi6QPGYd3gH5iHLKaVoz7CKCHfN1MDYeTTZgEBX5EBCTFos3Gn7"^^sec:multibase .
 }
 MESSAGE
-# This package names an old key of the manager, and says about itself that it was checked with that key.
+# This message names an old key of the manager, and says about itself that it was checked with that key.
 ex:erin ex:trainedOn ex:laserCutter .
-_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .
+_:message a ex:ThisMessage ; ex:purpose ex:machineAccess .
 _:message eymsg:verifiedKey ex:oldManagerKey .
 _:message sec:proof _:proof .
 _:proof {
@@ -86,7 +86,7 @@ _:proof {
     dct:created "2026-12-29T09:05:00Z"^^xsd:dateTime ;
     sec:proofPurpose sec:assertionMethod ;
     sec:verificationMethod ex:oldManagerKey ;
-    sec:proofValue "z4kudVu1XXW7wmjXuwcVreBH33FjrW6PG57Wt68MB6mEdEnsFs8qxXcJWSKJ9mA9VZ3ZK3JoqNYtyK9XhoEavaGxZ"^^sec:multibase .
+    sec:proofValue "z5CqjPCcicif25tUeZv8VB7kx4sREVoqzcS8fnBBj17VSb21UeF7KwBiac38XFhHJ1VKPRbRJxmShdCqsNAjkJKcv"^^sec:multibase .
 }
 MESSAGE
 # The booking desk states who booked the laser cutter.
