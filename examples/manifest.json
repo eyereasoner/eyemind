@@ -1859,6 +1859,11 @@
     "description": "Counting loans says how many more tools each member may borrow, also for a member without any"
   },
   {
+    "name": "delfour-md",
+    "files": ["delfour-md.md"],
+    "description": "A supermarket scanner helps with low sugar without learning why, and checks look at its advice and at the permitted use in a second way"
+  },
+  {
     "name": "pizza-order-md",
     "files": ["pizza-order-md.md"],
     "description": "Five guests order whole pizzas, and checks go back to the guests to see that the order is enough and not too much"
