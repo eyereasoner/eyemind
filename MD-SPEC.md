@@ -25,7 +25,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
   - [3.1 RDF data](#31-rdf-data)
   - [3.2 RDF Messages](#32-rdf-messages)
   - [3.3 RDF profiles](#33-rdf-profiles)
-  - [3.4 Signed messages](#34-signed-messages)
+  - [3.4 Checked messages](#34-checked-messages)
 - [4. Rules](#4-rules)
   - [4.1 Alternatives and cases](#41-alternatives-and-cases)
   - [4.2 Unknown amounts](#42-unknown-amounts)
@@ -327,10 +327,17 @@ names the profiles it applies. eyemind has these:
 
 A proof covers the program, the data and the rules of the profiles together. It must be checked with the same profiles.
 
-### 3.4 Signed messages
+### 3.4 Checked messages
 
-An item for the property `verifiedKey` of the message vocabulary asks the processor to check the signatures of
-messages. Its facts are the payload of a message and the key of each signature on it that is valid.
+Four properties of the message vocabulary ask the processor to check messages. It states them about the payload of
+a message when the program has an item for them:
+
+| Property | Value |
+| --- | --- |
+| `verifiedKey` | The key of each signature on the message that is valid |
+| `failedKey` | The key of each signature that does not fit, although a usable key is given |
+| `unknownKey` | The key that a signature names, when no usable key is given for it |
+| `digest` | The digest of the message, as text |
 
 ```markdown
 - signed(?payload, ?key) is [verified key](https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey)
@@ -361,10 +368,27 @@ _:proof {
 - The key is the `sec:publicKeyMultibase` of the verification method in an RDF input that is not a message log. A key
   in a message is never used, and neither is one with `sec:revoked` or `sec:expires`.
 
-A message without a valid signature has no fact for `verifiedKey`, and the processor says on standard
-error why it does not accept a proof. What a signer may state is for the rules of the program to say. A signature shows who made a
+The digest is the SHA-256 hash, in lowercase hexadecimal, of the canonical N-Quads that
+[RDFC-1.0](https://www.w3.org/TR/rdf-canon/) gives for the triples that a proof on the message signs. Another signature therefore does not
+change it. A message with no such triples has no digest.
+
+Only the processor states these four properties. An RDF input that is not a message log and has one of their addresses in any place is
+an error when the program has an item for one of them. A message may use them, and says then what its sender has
+found out about some message. As with any property of a message, only a relation with a last place for the message reads
+that:
+
+```markdown
+- digest(?message, ?digest) is [digest](https://eyereasoner.github.io/eyemind/vocab/message#digest)
+- reportedDigest(?checked, ?digest, ?report) is [digest](https://eyereasoner.github.io/eyemind/vocab/message#digest)
+```
+
+Anybody can add a signature that does not fit to a message. So `failedKey` tells why a message without a valid signature does not
+count, and is no reason to refuse a message that has one.
+
+The processor says on standard error why it does not accept a proof, unless an item reads that outcome. A proof that is no
+complete proof of this kind gives no fact. What a signer may state is for the rules of the program to say. A signature shows who made a
 message. It does not show that the message is true, or that it was not sent before. A proof of the program is
-checked with the messages and keys, whose signatures are verified again.
+checked with the messages and keys, whose signatures and digests are computed again.
 
 ## 4. Rules
 

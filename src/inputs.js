@@ -44,7 +44,7 @@ import { CREDENTIAL_STATEMENTS, compileJsonLdRules, graphTermWriter, programJson
 import { RDF_PROFILES, RESULT_FORMATS, optional } from './optional.js';
 import { libraryText } from './srl-functions.js';
 import { write } from './writer.js';
-import { MESSAGE_NS, VERIFIED_KEY, isRdfMessageLog, messagePayload, parseRdfMessages, replayMessages } from './messages.js';
+import { CHECKS, MESSAGE_NS, isRdfMessageLog, messagePayload, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'yaml-ld', 'cbor-ld', 'jelly', 'n3', 'le', 'pl', 'dl', 'md', ...RESULT_FORMATS];
@@ -284,17 +284,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const data = read.map(({ name, k, quads, messages: log }) => (messageInputs?.has(name) && quotes
       ? { name, quads: replayMessages(log, { scope: scopeOf(inputs, name, k), dataset: true }).quads, log: true }
       : { name, quads, log: log !== undefined && !messageInputs?.has(name) }));
-    // Its signatures are checked when it asks for them, with the keys of the
+    // Its messages are checked when it asks for that, with the keys of the
     // inputs that are no message.
-    if (selected.has(VERIFIED_KEY)) {
-      const { trustedKeys, verifiedMethods } = optional.dataIntegrity;
-      const keys = trustedKeys(read.flatMap(({ quads, messages: log }) => (log ? [] : quads)));
-      for (const { name, k, messages: log = [] } of read) {
-        const verified = log.flatMap((message) => verifiedMethods(message.quads, keys, (reason) =>
-          io?.stderr?.(`eyemind: warning: ${name}: message ${message.index}: ${reason}\n`))
-          .map((method) => [messagePayload(scopeOf(inputs, name, k), message.index), new Struct('iri', [VERIFIED_KEY]), method, DEFAULT_GRAPH]));
-        if (verified.length) data.push({ name: `a verified signature in ${name.replace(/^.*[\\/]/, '')}`, quads: verified });
-      }
+    if (Object.values(CHECKS).some((iri) => selected.has(iri))) {
+      data.push(...optional.dataIntegrity.checkMessages(read, selected, ({ name, k }, index) => messagePayload(scopeOf(inputs, name, k), index),
+        (text) => io?.stderr?.(`eyemind: warning: ${text}\n`)));
     }
     if (!odrl && !profiles.length) return optional.md.compileMd(pages, data, null, whyNot);
     // The page reads the working graph of the profiles and their reports.

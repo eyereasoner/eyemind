@@ -1,0 +1,16 @@
+# What the branch office knows without any message: who holds which key. It
+# knows the name of the partner's key, but not the key itself. The keys are for
+# this demonstration only.
+
+@prefix ex: <https://example.org/badges#> .
+@prefix sec: <https://w3id.org/security#> .
+
+ex:hrKey sec:controller ex:hrOffice ;
+    sec:publicKeyMultibase "z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9"^^sec:multibase .
+ex:headOfficeKey sec:controller ex:headOffice ;
+    sec:publicKeyMultibase "z6MkohFTvMzjZkb1qL4LN44yU9tu5wNLjVvftEVmEcRvTeaL"^^sec:multibase .
+ex:readerKey sec:controller ex:readers ;
+    sec:publicKeyMultibase "z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH"^^sec:multibase .
+ex:malloryKey sec:controller ex:mallory ;
+    sec:publicKeyMultibase "z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm"^^sec:multibase .
+ex:partnerKey sec:controller ex:partnerFirm .

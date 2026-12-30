@@ -1,13 +1,14 @@
-// Signed RDF Messages: W3C Data Integrity proofs of the cryptosuite
+// Checked RDF Messages: W3C Data Integrity proofs of the cryptosuite
 // eddsa-rdfc-2022 (https://www.w3.org/TR/vc-di-eddsa/), as MD-SPEC Section 3.4
 // uses them. A signature covers every statement of a message but its proofs,
 // and a proof that says anything this module does not check is no proof.
 import { sign, verify } from './credential-crypto.js';
 import { DIGESTS, utf8 } from './digest.js';
+import { CHECKS } from './messages.js';
 import { DEFAULT_GRAPH } from './rdf.js';
 import { canonicalize } from './rdfc.js';
 import { RDF, XSD } from './namespaces.js';
-import { Struct } from './terms.js';
+import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 
 const SEC = 'https://w3id.org/security#';
@@ -50,11 +51,21 @@ function decodeKey(text) {
 const sha256 = DIGESTS.get('sha256');
 const bytes = (hex) => Uint8Array.from(hex.match(/../g), (pair) => parseInt(pair, 16));
 
+// The SHA-256 digest of the canonical form of statements, as hex.
+const digestOf = (quads) => sha256(utf8(canonicalize(quads.map(([s, p, o, g]) => [s, p, o, g])).nquads));
+
 // What a signature signs: the hash of the proof without its value, then that
 // of the message without its proofs.
 export function signedBytes(options, document) {
-  const hash = (quads) => sha256(utf8(canonicalize(quads.map(([s, p, o, g]) => [s, p, o, g])).nquads));
-  return bytes(hash(options.map(([s, p, o]) => [s, p, o, DEFAULT_GRAPH])) + hash(document));
+  return bytes(digestOf(options.map(([s, p, o]) => [s, p, o, DEFAULT_GRAPH])) + digestOf(document));
+}
+
+// The digest that names a message in what others say about it: that of its
+// statements without its proofs, so signing it again does not change it.
+// A message without other statements has none.
+export function messageDigest(quads) {
+  const { document } = split(quads);
+  return document.length ? digestOf(document) : null;
 }
 
 // The statements a proof must make, each once, with a test of its object.
@@ -102,17 +113,24 @@ export function trustedKeys(quads) {
   return keys;
 }
 
-// The verification methods whose signature on a message verifies with a
-// trusted key; refused(reason) is told of every other proof.
-export function verifiedMethods(quads, keys, refused = () => {}) {
-  const { proofs, document } = split(quads), methods = [];
+// What the signatures of a message are worth, as [outcome, method] with the
+// names of CHECKS: verifiedKey for one that a trusted key verifies, failedKey
+// for one that does not fit, unknownKey for one without a usable key.
+// refused(reason, outcome) is told of every proof that is not verified, with
+// no outcome when it was not checked at all.
+export function checkedKeys(quads, keys, refused = () => {}) {
+  const { proofs, document } = split(quads), checks = new Map();
+  const found = (outcome, method, reason) => {
+    checks.set(outcome + write(method), [outcome, method]);
+    if (reason) refused(reason, outcome);
+  };
   for (const proof of proofs) {
     const values = new Map(proof.map(([, p, o]) => [p.args[0], o])), method = values.get(`${SEC}verificationMethod`);
     const other = proof.find(([, p]) => !TERMS.has(p.args[0]) && p.args[0] !== CREATED);
     if (other) refused(`a proof with ${other[1].args[0]} is not supported`);
     else if (values.size !== proof.length || [...TERMS].some(([name, test]) => !values.has(name) || !test(values.get(name)))) refused(`a proof is not a complete ${SUITE} assertion`);
     else if (!document.length) refused('a proof signs no statement');
-    else if (!keys.has(write(method))) refused(`no usable key is given for ${method.args[0]}`);
+    else if (!keys.has(write(method))) found('unknownKey', method, `no usable key is given for ${method.args[0]}`);
     else {
       let valid = false;
       try {
@@ -123,11 +141,54 @@ export function verifiedMethods(quads, keys, refused = () => {}) {
         refused(`the statements cannot be canonicalized: ${error.message}`);
         continue;
       }
-      if (valid) methods.push(method);
-      else refused(`not counted as signed with ${method.args[0]}, because the signature does not fit its statements`);
+      if (valid) found('verifiedKey', method);
+      else found('failedKey', method, `not counted as signed with ${method.args[0]}, because the signature does not fit its statements`);
     }
   }
-  return methods;
+  return [...checks.values()];
+}
+
+// What the checks of the messages of inputs { name, quads, messages } add to
+// them, for a page that selects these IRIs: inputs with statements about the
+// payloads. Only this function states them, so an input that is no message
+// may not name them; a message that does is quoted like any other.
+export function checkMessages(inputs, selected, payloadOf, warn) {
+  const reserved = new Set(Object.values(CHECKS)), background = inputs.filter(({ messages }) => !messages);
+  const named = (terms) => {
+    for (const term of terms) {
+      const found = !(term instanceof Struct) ? null : isIri(term) ? reserved.has(term.args[0]) && term.args[0] : named(term.args);
+      if (found) return found;
+    }
+    return null;
+  };
+  for (const { name, quads } of background) {
+    const found = named(quads.flat());
+    if (found) throw new EyemindError(`${name}: only eyemind states ${found}, after checking a message; put what somebody else says about a message in a message of its own`);
+  }
+  const keys = trustedKeys(background.flatMap(({ quads }) => quads));
+  return inputs.flatMap((input) => {
+    const { name, messages = [] } = input, file = name.replace(/^.*[\\/]/, ''), verified = [], other = [];
+    for (const message of messages) {
+      const payload = payloadOf(input, message.index), state = (to, check, value) => to.push([payload, iri(CHECKS[check]), value, DEFAULT_GRAPH]);
+      if ([CHECKS.verifiedKey, CHECKS.failedKey, CHECKS.unknownKey].some((check) => selected.has(check))) {
+        // A page that reads an outcome needs no warning of it.
+        const refused = (reason, outcome) => { if (!outcome || !selected.has(CHECKS[outcome])) warn(`${name}: message ${message.index}: ${reason}`); };
+        for (const [outcome, method] of checkedKeys(message.quads, keys, refused)) {
+          if (selected.has(CHECKS[outcome])) state(outcome === 'verifiedKey' ? verified : other, outcome, method);
+        }
+      }
+      if (selected.has(CHECKS.digest)) {
+        try {
+          const digest = messageDigest(message.quads);
+          if (digest) state(other, 'digest', new Struct('literal', [digest, new Struct('datatype', [`${XSD}string`])]));
+        } catch (error) {
+          warn(`${name}: message ${message.index}: no digest, because the statements cannot be canonicalized: ${error.message}`);
+        }
+      }
+    }
+    return [[`a verified signature in ${file}`, verified], [`the check of ${file}`, other]].filter(([, facts]) => facts.length)
+      .map(([source, facts]) => ({ name: source, quads: facts }));
+  });
 }
 
 // The options and the value of a proof of these statements, made with a

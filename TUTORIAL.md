@@ -1030,11 +1030,12 @@ of one message leaks into the next.
 
 <details><summary>Answer</summary><p>Add <code>- needsWork(sharp, cleaning)</code> to the facts. Now the first message, with the saw that Noor returned, gives a job as well.</p></details>
 
-Answers given message by message come without a proof. To get one, let the page read the whole log at once. Each message then stays apart, and the page can also be careful about whom it believes. Two decks show how, with
+Answers given message by message come without a proof. To get one, let the page read the whole log at once. Each message then stays apart, and the page can also be careful about whom it believes. Three decks show how, with
 the door of an office:
 
 - [Whatever a message says](https://eyereasoner.github.io/eyemind/examples/deck/quoted-badges-md): the page knows what a message says without taking it for true.
 - [Who may say so](https://eyereasoner.github.io/eyemind/examples/deck/signed-badges-md): messages are signed, and the page lists who may state what. The HR office may say who has clearance, and nobody else may.
+- [Who has checked it](https://eyereasoner.github.io/eyemind/examples/deck/checked-badges-md): a message says what it may be used for, and head office signs that it checked a message for which the page has no key.
 
 **Where it comes from.** Since 2013 a W3C community group has worked on streams of RDF. Its RDF Messages draft says where one message ends and the
 next begins, which sounds dull until two sensors get mixed up.

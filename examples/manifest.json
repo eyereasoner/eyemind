@@ -1919,6 +1919,11 @@
     "description": "Signed messages count only when their signer may make that kind of statement, so HR cannot equate finance with HR"
   },
   {
+    "name": "checked-badges-md",
+    "files": ["checked-badges-md.md", "data/checked-badges-md.ttl", "data/checked-badges-md.trig"],
+    "description": "A message carries its purpose and its signature, and a check that somebody else signed counts for a message whose key the page does not have"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a list of passengers and check who qualifies for a discount"

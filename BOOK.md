@@ -2259,7 +2259,17 @@ minutes of a meeting. The reasoner knows it was said and does not act on it.
 goes one step further. The messages are signed, and an ordinary list on the page says
 which party may state what. HR may state clearances. Only the security office may
 declare two departments the same. eyemind checks the signatures before it reasons, and the page
-decides what each of them is worth. The signatures follow a W3C standard, but
+decides what each of them is worth.
+
+Sometimes the page cannot check a signature itself.
+[Who has checked it](https://eyereasoner.github.io/eyemind/examples/deck/checked-badges-md)
+keeps everything known about a message in one place: who signed it, what the sender allows
+it to be used for, and what others have checked about it. What eyemind finds out itself is like a stamp behind the counter.
+A visitor can draw one on a letter, but the page sees at once that it is part of the letter. A colleague
+with the right to check may still send a signed report, "I checked the letter with this
+digest". The digest is a fingerprint of the message, so the report cannot be used for another one.
+
+The signatures follow a W3C standard, but
 eyemind's own cryptography is unaudited, and a signed message can be sent twice.
 
 Published data often promises more than it says. A thesaurus that puts whales under biology,

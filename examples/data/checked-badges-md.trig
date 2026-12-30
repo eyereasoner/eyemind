@@ -1,0 +1,109 @@
+# Messages for the door of a branch office, most of them signed with the W3C
+# cryptosuite eddsa-rdfc-2022. Written by tools/signed-badges.js.
+
+VERSION "1.2-messages"
+PREFIX ex: <https://example.org/badges#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sec: <https://w3id.org/security#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dpv: <https://w3id.org/dpv#>
+PREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>
+
+# HR states the clearance of Alice, to be used for doors.
+ex:alice ex:clearance 3 .
+_:message dpv:hasPurpose dpv:EnforceAccessControl .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:00:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z5PPLFVrNtrFg6y4aYUNqttro1w234T8b65qRB8EiVrXyhPf9oamiyYGjjkzqVV41K5M6mrej3XFiEz4hNQRTwxP8"^^sec:multibase .
+}
+MESSAGE
+# A partner firm states the clearance of Carol. The branch has no key for it.
+ex:carol ex:clearance 3 .
+_:message dpv:hasPurpose dpv:EnforceAccessControl .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:01:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:partnerKey ;
+    sec:proofValue "z4FeudB1ApYjx958t86nJrw8WU7Mh4QFqoEk5RMxHu9KRVV3Zo2PrfEVMx4yFJvmriYiEELFyQZncrmxagpLRDHrp"^^sec:multibase .
+}
+MESSAGE
+# Head office has checked the message with this digest, and says with which key.
+_:checked eymsg:digest "94676fe669bf1a50587ba4ba745b7e02212a7cf82abdfae0034e715d7b047e94" ;
+  eymsg:verifiedKey ex:partnerKey .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:02:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:headOfficeKey ;
+    sec:proofValue "z3v3KHNcbQhN8qqxR5aad8iUvsvrfcXRzdDBA4vp73uZFo7tCXFEFz3PPnNxjzr1a4BkPwFZhDYzyKENuQ5NJaH9Y"^^sec:multibase .
+}
+MESSAGE
+# HR states a clearance of Bob, for personnel matters only.
+ex:bob ex:clearance 3 .
+_:message dpv:hasPurpose dpv:HumanResourceManagement .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:03:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z4QcWKwPaGvd61jGJSEgurzpeKF2janWLrxSVW21vcVeFSNSTxDae9HXczQgWB1fwMZGkdzhCQVix3SN1JfKz9xdG"^^sec:multibase .
+}
+MESSAGE
+# HR signed clearance 1 for Mallory, and somebody made it a 3.
+ex:mallory ex:clearance 3 .
+_:message dpv:hasPurpose dpv:EnforceAccessControl .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:04:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:hrKey ;
+    sec:proofValue "z2dqDUyVNbbyPgoyuLhRmQ6RDJBkpVa8jVZEuYR9Hwh5t7dr7WnLKr65qhZ7uFd8xSmRbpRsdQBWtG5xxEsBLvr7C"^^sec:multibase .
+}
+MESSAGE
+# Mallory signs a report that the changed message is fine.
+_:checked eymsg:digest "4c5ce71045902b24d08788d811e11b61ba351737571ccd3f5da6862dafebca31" ;
+  eymsg:verifiedKey ex:hrKey .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:05:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:malloryKey ;
+    sec:proofValue "z32ytd1QxKa2bVzqzD54EPtWzjYewYqUaXzVZmoEiwmd3czNDx1MwaTufxKNPaMk5fkJUCzRQk7sBwWrG1M11WhNY"^^sec:multibase .
+}
+MESSAGE
+# This message says about itself that it was checked.
+ex:mallory ex:clearance 3 .
+_:message dpv:hasPurpose dpv:EnforceAccessControl .
+_:message eymsg:verifiedKey ex:hrKey .
+MESSAGE
+# A badge reader reports who asks to come in.
+ex:request1 ex:requester ex:alice .
+ex:request2 ex:requester ex:bob .
+ex:request3 ex:requester ex:carol .
+ex:request4 ex:requester ex:mallory .
+_:message sec:proof _:proof .
+_:proof {
+  [] a sec:DataIntegrityProof ;
+    sec:cryptosuite "eddsa-rdfc-2022"^^sec:cryptosuiteString ;
+    dct:created "2026-12-29T09:07:00Z"^^xsd:dateTime ;
+    sec:proofPurpose sec:assertionMethod ;
+    sec:verificationMethod ex:readerKey ;
+    sec:proofValue "z2rCRTgMhewK3E78wqnqQXpnjNPhUQnAmLtnNHQAdL1RsAvKHdE9JeMZ2PT6TxGh33PuUT4wwK55AM4HEfZNF7a7M"^^sec:multibase .
+}

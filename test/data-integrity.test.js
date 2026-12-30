@@ -1,12 +1,13 @@
-// Signed RDF Messages (MD-SPEC Section 3.4), with the test vector of the W3C
+// Checked RDF Messages (MD-SPEC Section 3.4), with the test vector of the W3C
 // Recommendation, https://www.w3.org/TR/vc-di-eddsa/ (Appendix B.1).
 import { readFileSync } from 'node:fs';
 import { checkProof, run } from '../src/index.js';
 import { generateKey } from '../src/credential-crypto.js';
-import { encodeKey, fromMultibase, signStatements, toMultibase, trustedKeys, verifiedMethods } from '../src/data-integrity.js';
+import { checkedKeys, encodeKey, fromMultibase, signStatements, toMultibase, trustedKeys } from '../src/data-integrity.js';
 import { loadInputs } from '../src/formats.js';
 import { parseRdf } from '../src/rdf.js';
 import { Struct } from '../src/terms.js';
+import { write } from '../src/writer.js';
 import { assert, cli } from './helpers.js';
 
 const example = (name) => readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
@@ -17,8 +18,8 @@ const HR = LOG.slice(LOG.indexOf('# HR states two'), LOG.indexOf('MESSAGE\n'));
 // The keys a message verifies with, and why its other proofs do not count.
 function verified(text, keys = KEYS) {
   const reasons = [];
-  const methods = verifiedMethods(parseRdf(PREFIXES + text, { format: 'trig', scope: 'message' }).quads, trustedKeys(parseRdf(keys, { format: 'turtle' }).quads), (reason) => reasons.push(reason));
-  return { count: methods.length, reasons: reasons.join('; ') };
+  const checks = checkedKeys(parseRdf(PREFIXES + text, { format: 'trig', scope: 'message' }).quads, trustedKeys(parseRdf(keys, { format: 'turtle' }).quads), (reason) => reasons.push(reason));
+  return { count: checks.filter(([outcome]) => outcome === 'verifiedKey').length, reasons: reasons.join('; ') };
 }
 
 export const tests = {
@@ -102,6 +103,47 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     const { program } = load(page), { proof } = run(program, { proof: true });
     assert.ok(checkProof(program, proof).valid);
     assert.ok(!checkProof(load(page, LOG.replace('ex:alice ex:clearance 3', 'ex:alice ex:clearance 4')).program, proof).valid);
+  },
+
+  'a check that somebody else signs counts, and nobody else can say that a message was checked'() {
+    const name = 'checked-badges-md', page = example(`${name}.md`).replace(/## Expectations[^]*?(?=\n\[)/, '');
+    const keys = example(`data/${name}.ttl`), log = example(`data/${name}.trig`), [first, ...rest] = log.split('\nMESSAGE\n');
+    const load = (text, background = keys, given = page) => loadInputs([[given, 'page.md'], [background, 'keys.ttl'], [text, 'log.trig']]);
+    const granted = (...inputs) => run(load(...inputs).program).answers.filter((term) => /answer:0'/.test(term))
+      .map((term) => /badges#(\w+)/.exec(term)[1]).join(' ');
+    assert.equal(granted(log), 'alice carol');
+    // Carol depends on the report, on whose it is, and on every word it is about.
+    assert.equal(granted([first, rest[0], ...rest.slice(2)].join('\nMESSAGE\n')), 'alice');
+    assert.equal(granted(log.replace('ex:carol ex:clearance 3', 'ex:carol ex:clearance 4')), 'alice');
+    assert.equal(granted(log, keys, page.replace('mayCheck([head office])', 'mayCheck([HR office])')), 'alice');
+    assert.equal(granted(log, keys.replace(/ex:headOfficeKey[^.]*\./, '')), 'alice');
+    // A purpose is signed like the rest: removing or changing it opens nothing.
+    assert.equal(granted(log.replace('dpv:HumanResourceManagement', 'dpv:EnforceAccessControl')), 'alice carol');
+    // Even a party that may check cannot make up for a signature that does not fit.
+    assert.equal(granted(log, keys, page.replace('mayCheck([head office])', 'mayCheck([head office])\n- mayCheck([Mallory])')), 'alice carol');
+    // A message can use the words, and data that is no message cannot.
+    const EYMSG = 'https://eyereasoner.github.io/eyemind/vocab/message#', payload = `<urn:eyemind:message-log:log.trig#message9/payload>`;
+    const forged = `${log}\nMESSAGE\nex:mallory ex:clearance 3 .\n_:message dpv:hasPurpose dpv:EnforceAccessControl .\n${payload} eymsg:verifiedKey ex:hrKey .\n<urn:g> { ${payload} eymsg:verifiedKey ex:hrKey }`;
+    assert.equal(granted(forged), 'alice carol');
+    for (const text of [`${payload} <${EYMSG}verifiedKey> ex:hrKey .`, `ex:key <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <${EYMSG}digest> .`,
+      `ex:a ex:b <<( ${payload} <${EYMSG}verifiedKey> ex:hrKey )>> .`]) {
+      assert.throws(() => load(log, `${keys}\n${text}`), /keys\.ttl: only eyemind states https:.*#(?:verifiedKey|digest), after checking a message/);
+    }
+    const { program } = load(log), { proof } = run(program, { proof: true });
+    assert.ok(checkProof(program, proof).valid);
+    assert.ok(!checkProof(load([first, rest[0], ...rest.slice(2)].join('\nMESSAGE\n')).program, proof).valid);
+  },
+
+  'only the outcomes that a page reads are stated'() {
+    const { program } = loadInputs([[example('signed-badges-md.md'), 'page.md'], [KEYS, 'keys.ttl'], [LOG, 'log.trig']], null, { owl2rl: true });
+    const text = program.clauses.map((clause) => write(clause.head)).join('\n');
+    assert.match(text, /#verifiedKey/);
+    assert.doesNotMatch(text, /#(?:failedKey|unknownKey|digest)/);
+  },
+
+  'a page that reads an outcome gets no warning of it'() {
+    const files = ['checked-badges-md.md', 'data/checked-badges-md.ttl', 'data/checked-badges-md.trig'].map((name) => `examples/${name}`);
+    assert.equal(cli(files).stderr, '');
   },
 
   'the door example of the stream believes a message, and its quoted version does not'() {

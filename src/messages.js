@@ -10,8 +10,9 @@ import { write } from './writer.js';
 import { YamlDocumentSplitter, yamlLdJson } from './yaml.js';
 
 export const MESSAGE_NS = 'https://eyereasoner.github.io/eyemind/vocab/message#';
-// What a checked signature adds to a payload: the key it verifies with.
-export const VERIFIED_KEY = `${MESSAGE_NS}verifiedKey`;
+// What the check of a message adds to its payload: the key of each signature,
+// by outcome, and the digest of what they sign. No data input may state these.
+export const CHECKS = Object.fromEntries(['verifiedKey', 'failedKey', 'unknownKey', 'digest'].map((name) => [name, `${MESSAGE_NS}${name}`]));
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const RDF_FIRST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#first']);
 const RDF_REST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#rest']);
