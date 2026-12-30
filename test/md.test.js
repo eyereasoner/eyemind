@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fullLinks } from '../src/md-lines.js';
-import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, write, writeMd } from '../src/index.js';
+import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, whyNotMd, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { hasRole } from '../src/md.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
@@ -409,6 +409,44 @@ export const tests = {
       assert.match(result.stdout, /contradict each other/);
       assert.match(cli(['--explain', '--owl2rl', page, data]).stdout, /--owl2rl finds a contradiction in .*disjointWith/);
       assert.equal(cli([page, data]).code, 0);
+    } finally {
+      rmSync(directory, { recursive: true });
+    }
+  },
+
+  'why not names the first condition that fails in each rule, and the facts that come closest'() {
+    const page = '## Facts\n- person(Bob)\n- person(Eve)\n- age(Bob, 40)\n- age(Eve, 12)\n- suspended(Eve)\n- fine(Eve, 2)\n- fine(Eve, 3)\n- student(Carol)\n' +
+      '## Rules\n### discount(?p)\n- person(?p)\n- age(?p, ?years)\n- ?years < 18\n- not blocked(?p)\n### blocked(?p)\n- suspended(?p)\n' +
+      '### owes(?p, ?sum)\n- person(?p)\n- ?sum = sum(?f for fine(?p, ?f))\n### boss(?p, ?b)\n- person(?p)\n- some ?b\n### either(?p) or other(?p)\n- student(?p)\n' +
+      '### loop(?p)\n- loop(?p)\n### listed(?p)\n- person(?p)\n- student(?p)\n## Questions\n- discount(?p)\n- owes(Bob, ?sum)\n';
+    const why = (goal) => whyNotMd(compileMd([[page, 'p.md']], [], null, goal)).stdout;
+    for (const [goal, ...reasons] of [
+      ['discount(Bob)', 'person(Bob) and age(Bob, 40) hold, but 40 \\< 18 does not.'],
+      ['discount(Eve)', '12 \\< 18 hold, but the rule asks for not blocked(Eve), and blocked(Eve) holds.', '- blocked(Eve) follows from suspended(Eve) (p.md, line 16).'],
+      ['owes(Eve, 6)', 'person(Eve) holds, but sum(?f for fine(Eve, ?f)) is 5 and not 6.'],
+      ['boss(Bob, Eve)', 'person(Bob) holds, but the rule concludes it about a new thing without a name.'],
+      ['listed(Bob)', 'person(Bob) holds, but student(Bob) does not.', '- No fact matches student(Bob). The only fact is student(Carol).'],
+      ['certain either(Carol)', '- certain either(Carol) fails, because either(Carol) does not hold in the case other(Carol), never either(Carol).'],
+      ['certain either(Bob)', 'because no case has either(Bob)', 'line 24): student(Bob) does not hold.'],
+      ['loop(Bob)', 'loop(Bob) does not hold.'],
+      ['owes(Eve, ?sum)', 'It holds: owes(Eve, 5).'],
+    ]) for (const reason of reasons) assert.ok(why(goal).includes(reason), goal + '\n' + why(goal));
+    assert.throws(() => why('nobody(Bob)'), /^EyemindError: --why-not: unknown relation nobody$/);
+    assert.throws(() => why('either(Bob)'), /--why-not: a case decides either, so ask certain/);
+    const loaded = compile(page), explained = explainMd(loaded, run(loaded.program, { proof: true }).proof);
+    assert.match(explained, /## Evidence[^]*owes\(Bob, 0\) follows[^]*## Why not[^]*discount\(Eve\) does not follow/);
+    assert.doesNotMatch(explained.split('## Why not')[1], /owes/);
+  },
+
+  'a goal for why not uses the names of its page'() {
+    const page = '## Facts\n- knows([Ada], [Bo])\n## Questions\n- knows(?x, ?y)\n\n[Ada]: https://e.org/ada\n[Bo]: https://e.org/bo\n';
+    const directory = mkdtempSync(join(tmpdir(), 'eyemind-md-'));
+    try {
+      const file = join(directory, 'p.md');
+      writeFileSync(file, page);
+      assert.match(cli(['--why-not', 'knows([Bo], [Ada])', file]).stdout, /No fact matches knows\(\[Bo\], \[Ada\]\)\. The only fact is knows\(\[Ada\], \[Bo\]\)/);
+      assert.match(cli(['--why-not', 'knows([Bob], ?x)', file]).stderr, /--why-not: give \[Bob\] an address/);
+      assert.match(cli(['--goal', 'knows(?x, ?y)', file]).stderr, /--goal would replace/);
     } finally {
       rmSync(directory, { recursive: true });
     }

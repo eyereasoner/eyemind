@@ -455,7 +455,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
     const loaded = load(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
-      { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals,
+      { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals, whyNot: diagnose === '--why-not' ? goals[0] : null,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? optional.srl.srlContextFromProof(document) : null });
     if (reviewLe) {
       for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
@@ -518,7 +518,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (diagnose) {
       const result = diagnose === '--what-must-change'
         ? whatMustChange(program, goals[0], options, edits)
-        : whyNot(program, goals[0], options);
+        : loaded.kind === 'md' ? optional.md.whyNotMd(loaded, options) : whyNot(program, goals[0], options);
       stdout(result.stdout);
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
@@ -532,7 +532,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
       const describe = loaded.kind === 'ls-jsonld' ? explainLsJson : loaded.kind === 'md' ? optional.md.explainMd : optional.leExplain.explainLe;
-      stdout(describe(loaded, result.proof));
+      stdout(describe(loaded, result.proof, options));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
     }

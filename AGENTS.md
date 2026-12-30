@@ -105,6 +105,7 @@ instead.
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
   - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
+    `md-why-not.js` explains questions and goals without an answer by the first condition that fails in each rule, for `--explain` and `--why-not`.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
     `md-lines.js` reads lines, quoted fields, links and their references for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.

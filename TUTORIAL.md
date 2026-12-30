@@ -1072,6 +1072,22 @@ Go back to the page of chapter 1. This time, ask why.
 - covers(chainsaw course, hedge trimmer) is a given fact.
 ```
 
+Sam asks for the chainsaw and gets nothing. A "no" deserves a reason too. Name what you expected, written as on the page:
+
+```sh
+eyemind --why-not "mayBorrow(Sam, chainsaw)" borrow.md
+```
+
+```markdown
+## Why not mayBorrow(Sam, chainsaw)
+
+- mayBorrow(Sam, chainsaw) does not follow from the rule (borrow.md, line 15): member(Sam) holds, but followed(Sam, ?course) does not.
+- No fact matches followed(Sam, ?course). The only fact is followed(Noor, chainsaw course).
+```
+
+Now Sam knows what to do. In the playground, put `- mayBorrow(Sam, chainsaw)` under `## Questions` and ask for an explanation:
+it gives the reason for every question without an answer.
+
 An explanation is for a reader. A proof is for somebody who does not trust you. It holds every step, and each step looks like the rule it uses, with the blanks filled in.
 
 <!-- run borrow.md --proof -->
@@ -1456,6 +1472,7 @@ npm install --global eyemind
 
 eyemind borrow.md                                     # the answers
 eyemind --explain borrow.md                           # and why
+eyemind --why-not "mayBorrow(Sam, saw)" borrow.md     # or why not
 eyemind --unused borrow.md                            # facts that make no difference
 eyemind --proof --to md borrow.md > proof.md          # a proof to send along
 eyemind --check-proof proof.md --to md borrow.md      # what the receiver does

@@ -18,7 +18,7 @@ export { RdfMessageReader, parseRdfMessages, writeRdfMessages } from './messages
 export { credentialRequest } from './credentials.js';
 export { compileLe } from './le.js';
 export { writeLe } from './le-answers.js';
-export { compileMd, writeMd, explainMd } from './md.js';
+export { compileMd, writeMd, explainMd, whyNotMd } from './md.js';
 export { mdToProof, proofToMd } from './md-proofs.js';
 export { compileDl, writeDl } from './dl.js';
 export { compilePl, writePl } from './pl.js';

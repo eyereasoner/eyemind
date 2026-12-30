@@ -550,7 +550,8 @@ that a conclusion follows. Reasoners have the opposite profile: they follow
 rules exactly, but somebody has to supply the rules. The two can be combined.
 A model proposes facts and rules drawn from a document. People review them.
 eyemind derives the answers, and the checker verifies the proof. The model,
-or eyemind itself, then explains the checked result in plain words.
+or eyemind itself, then explains the checked result in plain words, and for
+a missing answer it names the condition that failed.
 Researchers have argued for joining learning and reasoning in this spirit
 under the name *neurosymbolic AI* [15].
 

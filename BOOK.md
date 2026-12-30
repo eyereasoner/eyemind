@@ -2085,6 +2085,26 @@ Markdown as well. A proof with alternatives or unknown amounts also shows
 the bookkeeping of the cases, which is much longer and harder to follow. For
 those, `--explain` gives the short version.
 
+A missing answer can be explained too. Bob gets no discount, and wants to know why:
+
+```sh
+eyemind --why-not "discount(Bob)" examples/discount-md.md
+```
+
+```markdown
+## Why not discount(Bob)
+
+- discount(Bob) does not follow from the rule (examples/discount-md.md, line 19): passenger(Bob, 42, true) holds, but 42 \< 18 does not.
+- discount(Bob) does not follow from the rule (examples/discount-md.md, line 24): passenger(Bob, 42, true) holds, but 42 \>= 65 does not.
+```
+
+Bob is too old for one rule and too young for the other. eyemind tries every rule
+that could give the answer and names the first condition that fails, after those
+that hold. When that condition has rules of its own, it explains them in the same way. When a fact is missing,
+it shows the facts that come closest, so a spelling mistake is easy to see. For a
+`certain` answer it describes a case in which the statement does not hold.
+`--explain` adds the same reasons for each question of the page that has no answer.
+
 ### 7.3 Dates and sums
 
 A value such as `2026-12-24` is a date, and `?due < 2026-12-24` finds what
@@ -3826,12 +3846,12 @@ error that explains how to check a proof instead.
 | Option | Meaning |
 | --- | --- |
 | `--goal GOAL` | Ask a backward question after forward reasoning. Repeat for more questions. An array of goals means a conjunction. |
-| `--why-not GOAL` | Show where a goal fails or give its first answer. |
+| `--why-not GOAL` | Show where a goal fails or give its first answer. For Logic Markdown the goal is written as a question of the page, and [the reasons](#72-a-proof-you-can-read) name its rules. |
 | `--what-must-change GOAL` | Find [the fewest fact changes](#what-must-change) that give an answer among the candidates tried. |
 | `--add-fact FACT` | Allow a ground fact to be added for this question. |
 | `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#1513-unused-clauses) that make no difference to the conclusions. |
-| `--explain` | Use a checked proof to explain Logical English answers in the document's language, trace Logic Script answers to their source statements and premises or show the rules and facts behind Logic Markdown answers. |
+| `--explain` | Use a checked proof to explain Logical English answers in the document's language, trace Logic Script answers to their source statements and premises or show the rules and facts behind Logic Markdown answers, and what fails for its questions without an answer. |
 | `--review-le` | [Review Logical English rules](#1510-reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
 | `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call's answers. |
 
@@ -3864,6 +3884,11 @@ Tables and collections appear as single calls. For a missing match, up to
 three ordinary forward rules with matching heads show body patterns to
 investigate. The command never runs those rules backward. This diagnostic
 is separate from proof checking. A reasoning limit still raises an error.
+
+For a Logic Markdown page, `--why-not` takes a question as the page would write it, also with `certain` or `open`,
+and with the names in square brackets that the page gives an address. The [answer](#72-a-proof-you-can-read) shows at most three matches for each rule
+and about twenty reasons. A rule stops at its first failing condition, so a later condition can fail as well. Conditions about unknown amounts are left
+out of the reasons, but a case shows values for the amounts. A page that signs, presents or checks private facts has no such explanation.
 
 #### What must change?
 
@@ -4236,7 +4261,7 @@ document to the matching writer.
 
 For Logical English, `explainLe(loaded, proof)` checks the proof and
 explains the answers in the document's language. For Logic Markdown,
-`explainMd(loaded, proof)` returns Markdown with the answers and their evidence.
+`explainMd(loaded, proof)` returns Markdown with the answers and their evidence, and the reasons for questions without an answer. For a page compiled with a goal, as in `compileMd(inputs, [], null, 'discount(Bob)')`, `whyNotMd(loaded).stdout` returns the reasons why that goal does not hold.
 Its optional `data` lists RDF inputs as `{ name, quads }`, with quads as `parseRdf` returns them.
 `loadInputs` reads the files of a page and its data in one call.
 

@@ -184,7 +184,7 @@ export function loadMessageReasoner(inputs, io = null, options = {}) {
   return loadInputs(inputs, io, { ...options, messages: true });
 }
 
-function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, reviewLe = false, goals = [] }) {
+function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, reviewLe = false, goals = [], whyNot = null }) {
   const oldDutchInput = inputs.find(([, name]) => /\.ln$/i.test(name));
   if (oldDutchInput) {
     throw new EyemindError(`${oldDutchInput[1]}: rename the file to .le and start it with "de doeltaal is: prolog."`);
@@ -274,7 +274,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.some((kind) => kind !== 'md' && kind !== 'rdf') || shaclIn || shaclOut) {
       throw new EyemindError('a Logic Markdown run takes .md files, and RDF data for the relations under ## Data, without other input formats, --shacl-in or --shacl-out');
     }
-    if (goals.length) throw new EyemindError('Logic Markdown uses ## Questions and ## Expectations, which --goal would replace');
+    if (goals.length && whyNot === null) throw new EyemindError('Logic Markdown uses ## Questions and ## Expectations, which --goal would replace');
     const pages = inputs.filter((_, k) => kinds[k] === 'md');
     const read = inputs.flatMap(([text, name], k) => (kinds[k] === 'rdf' ? [{ name, k, ...dataset(text, name, k) }] : []));
     // A page that names the message vocabulary reads what a message says as
@@ -296,7 +296,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
         if (verified.length) data.push({ name: `a verified signature in ${name.replace(/^.*[\\/]/, '')}`, quads: verified });
       }
     }
-    if (!odrl && !profiles.length) return optional.md.compileMd(pages, data);
+    if (!odrl && !profiles.length) return optional.md.compileMd(pages, data, null, whyNot);
     // The page reads the working graph of the profiles and their reports.
     const names = [...(odrl ? ['--odrl'] : []), ...profiles.map((p) => '--' + p)].join(' ');
     if (!data.length) throw new EyemindError(`${names} reasons over RDF data; give an RDF input beside the Logic Markdown page`);
@@ -308,7 +308,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       : optional.odrl.compileOdrl(graph, { source });
     const triples = profiles.length ? [{ name: 'rdf', arity: 4 }, { name: 'ent_report', arity: 4 }] : [{ name: 'odrl_input', arity: 3 }];
     if (odrl) triples.push({ name: 'rdf', arity: 3 });
-    return optional.md.compileMd(pages, data, { program: logic.program, text: logic.text, triples, switches: names });
+    return optional.md.compileMd(pages, data, { program: logic.program, text: logic.text, triples, switches: names }, whyNot);
   }
   if (kinds.includes('dl')) {
     if (kinds.some((kind) => kind !== 'dl') || odrl || profiles.length || messages || shaclIn || shaclOut) {

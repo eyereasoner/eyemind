@@ -54,6 +54,9 @@ export const tests = {
     assert.deepEqual(answers(tried('fetch.md', ['- shelf(?tool, ?place) is [shelf]\n', ''], ['- shelf(?tool', '- [shelf](?tool'])), ['- fetch(Noor, [saw 7], B2)', '- fetch(Noor, [saw 9], C1)']);
     assert.deepEqual(answers(tried('light.md', ['5.5', '7'])), ['- light([saw 7])', '- light(<https://example.org/tools#saw9>)']);
     assert.match(tried('jobs.md', ['\n## Rules', '- needsWork(sharp, cleaning)\n\n## Rules']), /# Message 1\n[^#]*## Answers\n\n### [^\n]+\n\n- job\(<[^>]+saw7>, cleaning, Noor\)/);
+    const [, goal] = /eyemind --why-not "([^"]+)" borrow\.md\n```/.exec(text), printed = /^## Why not [^`]*/m.exec(text)[0];
+    assert.equal(runFiles(['--why-not', goal, 'borrow.md'], runs[0].files).stdout.trimEnd(), printed.trimEnd());
+    assert.ok(runFiles(['--explain', 'borrow.md'], new Map([['borrow.md', runs[0].files.get('borrow.md') + '- ' + goal + '\n']])).stdout.includes('## Why not\n\n' + printed.split('\n').slice(2).join('\n').trimEnd()));
     const gloves = runs.find(({ command }) => command.startsWith('gloves.md'));
     assert.match(runFiles(gloves.args.filter((arg) => arg !== '--skos'), gloves.files).stdout, /No answers/);
     assert.match(runFiles(['--unused', 'borrow.md'], runs[0].files).stdout, /member', 'Sam'/);

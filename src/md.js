@@ -5,6 +5,8 @@ import { caseStatements, connectedStatements } from './cases.js';
 import { dataFacts, dataRules, rdfValue, valueRules } from './md-data.js';
 import { compareNumeric, dateText, hasDate, isDate, isDecimal, isNegative, isNumber, markNative, mdDecimalRules, needsDecimals, numberText, readDate, readNumber } from './md-decimal.js';
 import { RELATION, VALUES, fields, linkParts, markdownLines, references, shortLinks, withLinks } from './md-lines.js';
+import { reasonsAgainst } from './md-why-not.js';
+export { whyNotMd } from './md-why-not.js';
 import { TOTALS, conjuncts, factsOf, isCollection, partsBetween, relabeled, replaced, totalGoals, totalOf, totalRules, totalTables } from './md-totals.js';
 import { Program } from './program.js';
 import { checkProof, readProof } from './proof.js';
@@ -25,7 +27,7 @@ const functions = new Map([...['abs', 'sqrt', 'exp', 'sin', 'cos', 'tan', 'asin'
   .map((name) => [name, [name, 1]]), ['ceiling', ['ceil', 1]], ['ln', ['log', 1]],
 ...['log', 'atan2', 'min', 'max'].map((name) => [name, [name, 2]])]);
 const symbols = new Map([...comparisons, ...numeric, ...arithmetic].map(([symbol, predicate]) => [predicate, symbol]));
-const fail = ({ file, line }, message) => { throw new EyemindError(`${file}: line ${line}: Logic Markdown: ${message}`); };
+const fail = ({ file, line }, message) => { throw new EyemindError(line === null ? `${file}: ${message}` : `${file}: line ${line}: Logic Markdown: ${message}`); };
 const call = (name, ...args) => new Struct(name, args);
 
 function split(text, separator, at) {
@@ -729,12 +731,38 @@ export const selectedIris = (inputs) => new Set(readPages(inputs).relations.map(
 // Whether pages may have a section that signs, presents or checks facts.
 export const hasRole = (inputs) => inputs.some(([text]) => new RegExp('^\\s*##\\s+(?:' + ROLES.join('|') + ')\\b', 'm').test(text));
 
+// The pages with one goal as their only question. It is read in the page that
+// gives its labels their addresses.
+function askedOf(inputs, ask) {
+  const goal = ask.trim(), refused = (message) => { throw new EyemindError('--why-not: ' + message); };
+  if (!goal || /[\r\n]/.test(goal)) refused('give one goal, such as discount(Bob)');
+  const page = Math.max(0, inputs.findIndex(([text]) => {
+    let known = true;
+    withLinks(goal, references(text), () => { known = false; });
+    return known;
+  }));
+  readPages(inputs);
+  const [text, file] = inputs[page], start = text.replace(/\r\n?/g, '\n') + '\n\n## Questions\n\n', line = start.split('\n').length;
+  try {
+    const data = readPages(inputs.with(page, [start + '- ' + goal + '\n', file]));
+    data.questions = data.questions.filter(({ goal: { at } }) => at.line === line && at.number === BigInt(page + 1));
+    data.checks = [];
+    // An error about the goal has no line of the page.
+    for (const { goal } of data.questions) goal.at = { file: '--why-not', line: null, number: goal.at.number };
+    return data;
+  } catch (error) {
+    if (!(error instanceof EyemindError)) throw error;
+    return refused(error.message.replace(/^.*?: line \d+: Logic Markdown: /, ''));
+  }
+}
+
 // The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
 // whose triples are facts of the relations under ## Data. With RDF profiles,
 // logic { program, text, triples, switches } is their compiled program, and
 // the page reads the triples it concludes.
-export function compileMd(inputs, rdf = [], logic = null) {
-  const data = readPages(inputs);
+// ask is a goal that replaces the questions, for --why-not.
+export function compileMd(inputs, rdf = [], logic = null, ask = null) {
+  const data = ask === null ? readPages(inputs) : askedOf(inputs, ask);
   const { relations, facts, rules, questions, checks } = data;
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
   const published = logic ? [] : dataFacts(rdf, relations);
@@ -838,7 +866,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
     emit('forward', answer, [pattern], goal.at.line, goal.at.file);
     named(variables);
     emit('query', answer, [], null, null);
-    outputs.set(key, { text, shown, pattern });
+    outputs.set(key, { text, shown, pattern, names: new Map([...variables].map(([label, variable]) => [variable.name, label.slice(1)])) });
   }
   // A satisfied check has no solutions. A mismatch raises an error during
   // evaluation of the original questions, including in the proof checker.
@@ -875,7 +903,7 @@ export function compileMd(inputs, rdf = [], logic = null) {
     const { file, line } = program.sources[id - 1];
     return file + ': line ' + line + ': Logic Markdown: ' + message;
   };
-  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, open, selected: new Set(relations.map(({ name }) => name)), labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
@@ -905,7 +933,7 @@ export const linked = (href, label) => /^(?!https?:\/\/|urn:|[^:]*#)/.test(href)
 
 // How one document shows its values. A thing introduced by some has no name,
 // so it is numbered in order of appearance, in emphasis that no value can have.
-function presenter({ compiled: { labels, witnesses, files } }) {
+export function presenter({ compiled: { labels, witnesses, files } }) {
   const shared = new Map(), numbers = new Map(), counts = new Map();
   for (const key of labels.keys()) {
     const thing = readTerm(key);
@@ -995,7 +1023,7 @@ export function instance(value, values) {
 }
 
 // The literals of an open case, the denials last.
-function inCase(literals, show) {
+export function inCase(literals, show) {
   const denied = (goal) => goal.name === 'never';
   return properListItems(literals).sort((left, right) => denied(left) - denied(right)).map((goal) => describe(goal, show)).join(', ');
 }
@@ -1092,7 +1120,7 @@ export function describe(goal, show, other = (goal) => escape(write(goal))) {
 
 // A total in a step as its rule writes it, with the values of the other
 // variables, and the facts that it is about.
-function describeTotal(total, show) {
+export function describeTotal(total, show) {
   const { name, item, atoms, body, result } = total, last = body.at(-1);
   const calculated = item instanceof Var && last.name === 'once' && ['is', 'md:is'].includes(last.args[0].name) && last.args[0].args[0].name === item.name;
   const value = name === 'count' ? '' : describe(calculated ? last.args[0].args[1] : item, show) + ' for ';
@@ -1100,13 +1128,15 @@ function describeTotal(total, show) {
 }
 
 // Follow only the steps reachable from answers. A shared premise needs
-// just one explanation, even when many paths reach it.
-export function explainMd(loaded, document) {
+// just one explanation, even when many paths reach it. A question without an
+// answer gets the conditions that fail, which the check found complete.
+export function explainMd(loaded, document, options = {}) {
   const report = checkProof(loaded.program, document);
   if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
   const { claims, certificate, stepOf, goals } = readProof(document);
   const { program } = loaded, show = presenter(loaded);
-  const lines = [answers(report, loaded, show).trimEnd(), '', '## Evidence', ''];
+  const lines = [answers(report, loaded, show).trimEnd()];
+  if (claims.length) lines.push('', '## Evidence', '');
   const pending = claims.includes('false') ? [] : claims.flatMap((claim) => stepOf(claim).uses);
   const { published, items, switches } = loaded.compiled;
   const shown = new Set();
@@ -1170,6 +1200,8 @@ export function explainMd(loaded, document) {
       for (const premise of uses) if (premise.name.startsWith('$md:') || isTriple(premise) || ['never', 'certain'].includes(premise.name)) pending.push(premise);
     }
   }
-  if (!claims.length) lines.push('No question has a matching fact.');
+  const answered = new Set(claims.map((claim) => claim.name ?? claim));
+  const unanswered = claims.includes('false') ? [] : [...loaded.compiled.outputs].filter(([key]) => !answered.has(key)).map(([, output]) => output);
+  if (unanswered.length) lines.push('', '## Why not', '', ...reasonsAgainst(loaded, unanswered, options, show));
   return shortLinks(lines.join('\n') + '\n', loaded.compiled.labels);
 }
