@@ -1,6 +1,7 @@
 // Checked RDF Messages (MD-SPEC Section 3.4), with the test vector of the W3C
 // Recommendation, https://www.w3.org/TR/vc-di-eddsa/ (Appendix B.1).
 import { readFileSync } from 'node:fs';
+import { executeMemory } from '../ls-conformance/memory.js';
 import { checkProof, run } from '../src/index.js';
 import { generateKey } from '../src/credential-crypto.js';
 import { checkedKeys, encodeKey, fromMultibase, signStatements, toMultibase, trustedKeys } from '../src/data-integrity.js';
@@ -157,6 +158,20 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     assert.throws(() => loadInputs([query, background, [log, 'log.trig']]), refused);
     assert.throws(() => loadInputs([['{ ?s ?p ?o } => { ?o ?p ?s }.', 'r.n3'], background, [log, 'log.trig']]), refused);
     assert.ok(loadInputs([query, background]));
+  },
+
+  'message profiles are pages of their own, and each reads what it knows'() {
+    const page = example('message-profiles-md.md'), log = example('data/message-profiles-md.trig');
+    const answers = (names, messages = log) => {
+      const files = { 'p.md': page, ...Object.fromEntries(names.map((name) => [`${name}.md`, example(`data/message-profiles-md-${name}.md`)])), 'log.trig': messages };
+      const [code, output, error] = executeMemory({ files, args: Object.keys(files).join(' ') });
+      return code === 0 ? [...output.matchAll(/^- (known|unknown)\((\w+)/gm)].map(([, kind, name]) => `${kind} ${name}`).join(', ') : error;
+    };
+    assert.equal(answers(['self', 'digest']), 'known Alice, known Bob, unknown Carol');
+    assert.equal(answers(['self']), 'known Alice, unknown Bob, unknown Carol');
+    assert.equal(answers(['digest']), 'known Bob, unknown Alice, unknown Carol');
+    assert.match(answers([]), /unknown relation retrieved/);
+    assert.equal(answers(['self', 'digest'], log.replace('"Bob"', '"Rob"')), 'known Alice, unknown Carol, unknown Rob');
   },
 
   'a message that vouches for itself gains nothing, and its purpose is its own'() {

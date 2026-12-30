@@ -2279,6 +2279,11 @@ puts all of this together without giving any message a name. A message speaks ab
 "this letter". One of them says "this message was checked", signed with a key that only its own word supports. That is
 a circle. eyemind needs a first reason to start from, finds none, and stops.
 
+How a message says such things is an agreement between those who send and those who read. RDF Messages calls it
+a profile. In [Where a name comes from](https://eyereasoner.github.io/eyemind/examples/deck/message-profiles-md)
+each profile is a page of its own, like a reading guide beside the letters. The page with the question stays the same,
+whichever guides you put next to it.
+
 A signature belongs to a whole message, like the one under a letter. Cut the letter into sentences and
 mix them with others in a quad store, and nobody can check it any more. So keep the messages, or let
 the store check each of them on arrival and sign what it found.

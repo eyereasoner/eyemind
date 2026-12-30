@@ -1,0 +1,34 @@
+# Names found on the web, one message for each document, and one message about
+# another. The digest is that of the second message.
+
+VERSION "1.2-messages"
+PREFIX ex: <https://example.org/profile#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX pav: <http://purl.org/pav/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>
+
+# Alice: the message says itself where it comes from.
+<https://alice.example/profile#me> {
+  <https://alice.example/profile#me> foaf:name "Alice" .
+}
+_:message a ex:ThisMessage ;
+  pav:retrievedFrom <https://alice.example/profile> ;
+  pav:retrievedOn "2026-12-30"^^xsd:date .
+
+MESSAGE
+
+# Bob: the document as it was found.
+<https://bob.example/#me> foaf:name "Bob" .
+
+MESSAGE
+
+# Where the message about Bob comes from.
+_:other eymsg:digest "1383446f0034ad197ba0dd39428200b8b7fe6119f2da3e58d04e4b68fa0f3abf" ;
+  pav:retrievedFrom <https://bob.example/> ;
+  pav:retrievedOn "2026-12-29"^^xsd:date .
+
+MESSAGE
+
+# Carol: nobody says where this comes from.
+<https://carol.example/#me> foaf:name "Carol" .

@@ -225,7 +225,7 @@ instead.
   The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
-  Logic Markdown uses `name-md.md` for programs, answers, proofs and checks, and `data/name-md.ttl` for RDF data.
+  Logic Markdown uses `name-md.md` for programs, answers, proofs and checks, and `data/name-md.ttl` for RDF data. Pages that go with a page, such as message profiles, are `data/name-md-role.md`.
   Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it

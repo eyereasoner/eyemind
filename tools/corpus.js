@@ -34,7 +34,9 @@ export function readManifest() {
       const expected = `${stem}${extname(file)}`;
       // Selective disclosure takes a document from each party: NAME-ROLE.json.
       const role = entry.output === 'json' && basename(file).startsWith(`${stem}-`) && /^data\/[a-z-]+\.json$/.test(file);
-      if (basename(file) !== expected && !role && !(entry.stream_messages && shapeOption(entry, file))) {
+      // Logic Markdown pages that go with a page, such as message profiles: NAME-ROLE.md.
+      const page = source?.endsWith('.md') && basename(file).startsWith(`${stem}-`) && /^data\/[a-z-]+\.md$/.test(file);
+      if (basename(file) !== expected && !role && !page && !(entry.stream_messages && shapeOption(entry, file))) {
         throw new Error(`example ${entry.name}: ${file} must be named ${expected}`);
       }
     }
