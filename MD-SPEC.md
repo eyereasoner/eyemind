@@ -2,7 +2,7 @@
 
 ```text
 Title:      Logic Markdown
-Version:    eyemind 1.4.16
+Version:    eyemind 1.5.0
 Date:       2026-12-31
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
