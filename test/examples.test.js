@@ -138,7 +138,8 @@ for (const entry of MANIFEST) {
   tests[`${source} output: ${entry.description}`] = () => checkOutput(entry);
   tests[`${source} proof`] = () => checkProofOf(entry);
   tests[`${source} check`] = () => checkCheck(entry);
-  const format = outputExtension(entry);
+  // A page that contradicts itself has no answers, so another page serves for those.
+  const format = outputExtension(entry) + (proofFormat(entry) === 'md' && entry.halt_code ? ' halted' : '');
   if (checkedFormats.has(format)) continue;
   checkedFormats.add(format);
   tests[`examples/check/${basename(artifactPath('check', entry))} checked answers agree with the proof and conclusions`] = () => {
@@ -146,7 +147,8 @@ for (const entry of MANIFEST) {
       .filter((term) => !['step', 'derived', 'called'].includes(term.name));
     const output = read(artifactPath('output', entry));
     if (proofFormat(entry) === 'md') {
-      assert.equal(outputText(loadExampleInputs(entry), { answers: claims.map((term) => write(term)) }), output);
+      const loaded = loadExampleInputs(entry), { halt } = checkProof(loaded.program, savedProof(entry));
+      assert.equal(outputText(loaded, { answers: claims.map((term) => write(term)), halt }), output);
       // The report has the addresses of the links at its own end.
       const report = read(artifactPath('check', entry)), addresses = output.match(/\n(?:\[.*\]: \S+\n)+$/)?.[0] ?? '';
       assert.ok(report.includes(`\n\n${output.slice(0, output.length - addresses.length)}\n`) && report.endsWith(addresses));
