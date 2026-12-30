@@ -11,7 +11,7 @@
 The [zeta function example](https://eyereasoner.github.io/eyemind/examples/deck/zeta)
 finds |ζ(½ + it)| below 10⁻¹² at the first three nontrivial zeros. That is
 strong evidence, but not a proof: a float says "about zero", and the floats
-come from the host's math library. Can a program prove that a zero lies
+are rounded. Can a program prove that a zero lies
 exactly on Riemann's critical line Re(s) = ½?
 
 ---
@@ -152,7 +152,7 @@ for reading; the signs are decided on the exact integers.
 
 The saved proof is **checked** against the program, and every step in it is
 exact integer arithmetic, so it checks the same on every implementation: no
-host math library is involved. It establishes that ζ has a zero with real
+float is involved. It establishes that ζ has a zero with real
 part exactly ½ in each of the three intervals, given the classical results
 the program applies: that Z is real and continuous, the Euler–Maclaurin and
 Stirling remainder bounds, and the series for π, ln, cos and sin.

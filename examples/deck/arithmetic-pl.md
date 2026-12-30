@@ -77,9 +77,9 @@ struct('$pl:answer', 5, [6])
 
 The saved proof is **checked**: each answer replays the firing of its rule
 from the input facts, recomputing the arithmetic, and each goal check is
-answered from the same facts. The float results of `tan` and `atan` come
-from the host's math library and may differ in the last place on another
-implementation.
+answered from the same facts. eyemind computes
+`tan` and `atan` itself, so the proof checks on every computer. Another
+implementation may differ in the last place.
 
 ## Try it
 

@@ -153,10 +153,10 @@ digit.
 
 The saved proof is **checked** against the program. It establishes the
 exact values from the integer arithmetic, and that the float computations
-give values below the tolerance at the three points. The floats come from
-the host's `exp`, `log`, `cos` and `sin`, which may differ in the last place
-on another implementation, so the numerical results are checked for this
-host.
+give values below the tolerance at the three points. eyemind computes
+`exp`, `log`, `cos` and `sin` itself, so the proof checks on every computer.
+Another implementation may differ in the last place, and the proof may then
+not check there.
 
 None of this proves the Riemann hypothesis. Three zeros on the critical
 line, found to within 10⁻¹², are evidence at three points; the

@@ -57,9 +57,9 @@ struct('$pl:answer', 1, ['earth_mars', 5.593588, 258.865827])
 ## What the proof establishes
 
 The saved proof is **checked**: the answer replays the firing of each rule,
-recomputing the floats from the transfer's facts. The square roots come from
-the host's math library, so another implementation may differ in the last
-place.
+recomputing the floats from the transfer's facts. eyemind computes the
+power itself, and square roots are the same on every computer, so the proof
+checks on any of them.
 
 ## Try it
 

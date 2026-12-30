@@ -61,9 +61,9 @@ struct('$pl:answer', 2, [5.0])
 
 The saved proof is **checked**: each side rests on its `given` fact and the
 arithmetic of `side/3`, which the checker evaluates again, and the count of
-six on the complete listing of `identity_holds/1`. A result of `cos` from
-the host's math library may differ in the last place on another
-implementation, and a proof resting on it may then not check there.
+six on the complete listing of `identity_holds/1`. eyemind computes
+`cos` itself, so the proof checks on every computer. Another implementation
+may differ in the last place, and the proof may then not check there.
 
 ## Try it
 

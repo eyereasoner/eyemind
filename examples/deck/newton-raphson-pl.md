@@ -61,9 +61,9 @@ struct('$pl:answer', 1, [1.4142135623731])
 
 The saved proof is **checked**: each step replays its firing from the trial
 value before it, so the check follows the iteration to the value that passed
-the stopping test. The results of `log`, `sin` and `cos` come from the
-host's math library and may differ in the last place on another
-implementation.
+the stopping test. eyemind computes `log`, `sin` and `cos` itself, so
+the proof checks on every computer. Another implementation may differ in the
+last place.
 
 ## Try it
 

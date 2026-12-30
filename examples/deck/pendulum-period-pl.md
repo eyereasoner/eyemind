@@ -57,8 +57,8 @@ struct('$pl:answer', 1, ['pendulum1', 2.0])
 ## What the proof establishes
 
 The saved proof is **checked**: the period replays its arithmetic from the
-experiment facts. The square root comes from the host's `pow`, which may differ
-in the last place on another implementation.
+experiment facts. eyemind computes the square root with its own `pow`, so the proof
+checks on every computer. Another implementation may differ in the last place.
 
 ## Try it
 

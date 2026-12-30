@@ -59,8 +59,9 @@ struct('$pl:answer', 4, [0.3654869423239036])
 ## What the proof establishes
 
 The saved proof is **checked**: each fold replays its firing one coordinate at
-a time, from the demanded calls. The lengths come from the host's `pow`, which
-may differ in the last place on another implementation.
+a time, from the demanded calls. eyemind computes the lengths with its own
+`pow`, so the proof checks on every computer. Another implementation may differ
+in the last place.
 
 ## Try it
 

@@ -66,7 +66,7 @@ instead.
     worker runs it too. `optional.js` loads the parts that only some inputs
     or options need: `bin/eyemind.js` asks for those of its arguments, while
     `cli.js` and `formats.js` load every part (`every-part.js`), for hosts
-    that call them as functions. `node.js`: Node's file access for it. `index.js`:
+    that call them as functions. `changes.js`: the smallest changes of facts that give an answer, for `--what-must-change`. `node.js`: Node's file access for it. `index.js`:
     library API. `version.js`: the version, synced from `package.json`.
     `namespaces.js`: the namespace IRIs (RDF, RDFS, XSD, OWL, SHACL, SKOS)
     the modules share.
