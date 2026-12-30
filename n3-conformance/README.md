@@ -20,7 +20,7 @@ node n3-conformance/run.js --command "eyemind"
 | --- | --- | ---: | --- |
 | [02-documents.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/02-documents.js) | N3-SPEC.2 | 3 | Documents |
 | [03-syntax.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/03-syntax.js) | N3-SPEC.3 | 14 | Syntax |
-| [04-formulas.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/04-formulas.js) | N3-SPEC.4 | 4 | Formulas |
+| [04-formulas.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/04-formulas.js) | N3-SPEC.4 | 6 | Formulas |
 | [05-rules.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/05-rules.js) | N3-SPEC.5 | 11 | Rules |
 | [06-scopes.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/06-scopes.js) | N3-SPEC.6 | 5 | Scopes and negation |
 | [07-built-ins.js](https://github.com/eyereasoner/eyemind/blob/main/n3-conformance/07-built-ins.js) | N3-SPEC.7 | 9 | Built-ins |

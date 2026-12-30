@@ -158,7 +158,7 @@ instead.
     `html.js` reads the JSON-LD
     and YAML-LD script elements of an HTML page (`.html`) as JSON-LD 1.1 embeds them.
     `n3.js`, `n3-parser.js`, `n3-builtins.js`,
-    `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program, as `N3-SPEC.md` describes.
+    `n3-writer.js`, `n3-documents.js`, `n3-formulas.js` (one term for equal formulas): Notation3 compiled to a program, as `N3-SPEC.md` describes.
     The W3C Notation 3 Community Group's documents decide what is correct; its Section 10 lists each difference.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,
     envelope replay, and writing message logs;

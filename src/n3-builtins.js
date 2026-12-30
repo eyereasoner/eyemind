@@ -203,10 +203,14 @@ implied_by(n3_length([_, ...T], N), [n3_length(T, M), is(N, add(M, 1))])`,
 // n3_formulas(A, B, F): F is yes when A and B are both formulas, else no; call
 // it with F unbound, as a bound F would let the second branch answer for it.
 // n3_same_formula(A, B): each triple of either is a triple of the other,
-// variables and blank nodes matched by unification.
+// variables and blank nodes matched by unification. Two formulas without
+// unbound variables are also the same when only their blank nodes have other
+// names, which their canonical forms do not show.
 implied_by(n3_formulas(A, B, F), once(or(and(is_nonvar(A), is_nonvar(B), unify(A, graph(_)), unify(B, graph(_)), unify(F, 'yes')), unify(F, 'no'))))
 implied_by(n3_triple_set(graph(Ts), S), n3_sort(Ts, S))
-implied_by(n3_same_formula(graph(As), graph(Bs)), [n3_all_members(As, Bs), n3_all_members(Bs, As)])`,
+implied_by(n3_same_formula(A, B), [once(or(and(is_ground(A), is_ground(B), unify(K, 'ground')), unify(K, 'open'))), n3_same_formula_(K, A, B)])
+implied_by(n3_same_formula_('open', graph(As), graph(Bs)), [n3_all_members(As, Bs), n3_all_members(Bs, As)])
+implied_by(n3_same_formula_('ground', A, B), once(or([n3_same_formula_('open', A, B)], [rdf_canonical_graph(A, C), rdf_canonical_graph(B, C)])))`,
   },
   n3_conclusion_result: {
     needs: ['n3_sort', 'n3_formulas'],

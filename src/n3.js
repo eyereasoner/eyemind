@@ -34,6 +34,7 @@ import { write } from './writer.js';
 import { N3SyntaxError, parseN3, typedLiteral, LOG, NIL, RDF, XSD } from './n3-parser.js';
 import { triplesFromEyemind, triplesFromTerms, termToEyemind, tripleToEyemind, writeN3 } from './n3-writer.js';
 import { documentIris, readDocuments } from './n3-documents.js';
+import { graphScopes, sameFormulas } from './n3-formulas.js';
 
 const MATH = 'http://www.w3.org/2000/10/swap/math#';
 const STRING = 'http://www.w3.org/2000/10/swap/string#';
@@ -67,6 +68,10 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   // list out as triples, so only its built-ins read lists that way.
   const views = ['first', 'rest'].some((name) => mentions(doc.triples, `${RDF}${name}`));
   const { triples, term: witnessed } = withWitnesses(doc.triples);
+  // Formulas that are the same are written the same, as the first of them.
+  const stated = new Context(false), first = sameFormulas((t) => stated.term(t));
+  const interned = (x) => ({ ...x, s: first(x.s), o: first(x.o) });
+  const concluded = (t) => (t.t === 'graph' ? { ...t, triples: t.triples.map((x) => (x.p.t === 'iri' && (RULE_IRIS.has(x.p.v) || CASES.has(x.p.v)) ? x : interned(x))) } : t);
   // The backward rules of a predicate that log:table names conclude a tabled
   // relation, so that such a rule can call itself first and still end.
   const backwardHeads = doc.triples.filter((x) => x.p.t === 'iri' && x.p.v === `${LOG}impliedBy` && isFormulaLike(x.s) && isFormulaLike(x.o)).flatMap((x) => triplesOf(x.s));
@@ -82,19 +87,19 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
     // a rule predicate or a variable predicate can find.
     if (rulesAsTriples && RULE_PREDICATES.has(p) && isFormulaLike(triple.s) && isFormulaLike(triple.o)) facts.push(`fact(${new Context(false).rdf(triple)})`);
     if (p === `${LOG}implies` && isFormulaLike(triple.s) && (isFormulaLike(triple.o) || triple.o.t === 'var')) {
-      rules.push(compileRule(triple.s, triple.o, 'forward', needed, views, values, witnessed));
+      rules.push(compileRule(triple.s, concluded(triple.o), 'forward', needed, views, values, witnessed));
     } else if (p === `${LOG}impliedBy` && isFormulaLike(triple.s) && isFormulaLike(triple.o)) {
       rules.push(compileRule(triple.o, triple.s, 'backward', needed, views, values, witnessed, tabled));
     } else if (p === `${LOG}query` && isFormulaLike(triple.s) && isFormulaLike(triple.o)) {
       queries++;
-      rules.push(compileRule(triple.s, triple.o, 'query', needed, views, values, witnessed));
+      rules.push(compileRule(triple.s, concluded(triple.o), 'query', needed, views, values, witnessed));
     } else if (CASES.has(p)) {
       if (hasVariable(triple)) throw new N3CompileError(`${shortName(p)} is stated with a variable: conclude it in a rule, whose premise says what the variable stands for`);
       const ctx = new Context(false);
       for (const clause of clausesOf(triple)) facts.push(`fact(${alternativesText(clause, ctx)})`);
     } else {
       const ctx = new Context(false, true);
-      facts.push(`fact(${ctx.rdf(triple)})`);
+      facts.push(`fact(${ctx.rdf(interned(triple))})`);
     }
   }
   if (tabled.size) rules.push(["tabled('n3_tabled', 3)",
@@ -131,7 +136,7 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
       const own = (t) => (t.t === 'bnode' ? { ...t, scope: `${label}.${t.scope}` } : t.t === 'list' ? { ...t, items: t.items.map(own) }
         : t.t === 'graph' ? { ...t, triples: t.triples.map(ownTriple) } : t.t === 'triple' ? ownTriple(t) : t);
       const ownTriple = (x) => ({ ...x, s: own(x.s), p: own(x.p), o: own(x.o) });
-      const formula = { t: 'graph', triples: parsed.triples.map(ownTriple), scope: 0 };
+      const formula = first({ t: 'graph', triples: parsed.triples.map(ownTriple), scope: 0 });
       facts.push(`fact(n3_semantics(${subject}, ${ctx.term(formula)}))`);
       fetchedFormulas.push(formula);
     } catch (error) {
@@ -143,7 +148,8 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
   const known = new Set();
   if (usesPredicate(doc.triples, `${LOG}conclusion`)) {
     const ctx = new Context(false);
-    for (const formula of statedFormulas(doc.triples)) {
+    // The blank nodes of a named graph of RDF data, of scope 0, are the document's.
+    for (const formula of statedFormulas(doc.triples).map((t) => (t.scope === 0 ? t : first(t)))) {
       const key = ctx.term(formula);
       if (known.has(key)) continue;
       known.add(key);
@@ -172,7 +178,7 @@ function compileN3Document(doc, { source = 'input', documents = new Map(), goals
         throw error;
       }
       const ctx = new Context(false);
-      facts.push(`fact(n3_parsed(${ctx.term(literal)}, ${ctx.term({ t: 'graph', triples: parsed.triples, scope: 0 })}))`);
+      facts.push(`fact(n3_parsed(${ctx.term(literal)}, ${ctx.term(first({ t: 'graph', triples: parsed.triples, scope: 0 }))}))`);
     }
   }
   const lines = [
@@ -1062,14 +1068,6 @@ function conjunctionOperand(term, captured) {
   }
   const triple = (x, inRule) => ({ ...x, s: quote(x.s, inRule), p: quote(x.p, inRule), o: quote(x.o, inRule) });
   return quote(term);
-}
-
-// The scopes of a quoted formula and the formulas inside it.
-function graphScopes(t, out = new Set()) {
-  if (t.t === 'graph') { out.add(t.scope); t.triples.forEach((y) => [y.s, y.p, y.o].forEach((z) => graphScopes(z, out))); }
-  else if (t.t === 'list') t.items.forEach((z) => graphScopes(z, out));
-  else if (t.t === 'triple') [t.s, t.p, t.o].forEach((z) => graphScopes(z, out));
-  return out;
 }
 
 // A quoted formula's own variables, each once: { kind: 'e' or 'u', key, term }.

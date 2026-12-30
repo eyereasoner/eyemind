@@ -34,6 +34,50 @@ test('exponentiation gives the exponent in a backward rule, and awaits one that 
   assert.match(checkedReason(M + ':a :n 3. { (2 ?n) math:exponentiation 8. :a :n ?n } => { :r :is ?n }.'), /:r :is 3 \./);
 });
 
+test('formulas that differ only in the names of blank nodes and the order of triples are the same term', () => {
+  const rules = `{ :a :v ?f. :b :v ?f } => { :shared :is 1 }.
+{ :a :v ?f. :b :v ?g. ?f log:equalTo ?g } => { :equal :is 1 }.
+{ :a :v ?f. :b :v ?g. ?f log:notEqualTo ?g } => { :different :is 1 }.\n`;
+  const L = `${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n`;
+  const compare = (a, b) => [...checkedReason(`${L}:a :v ${a}.\n:b :v ${b}.\n${rules}`).matchAll(/:(shared|equal|different) :is/g)].map((m) => m[1]).join(' ');
+  for (const [a, b] of [
+    ['{ _:x :p 1 }', '{ _:y :p 1 }'],
+    ['{ :x :p 1. :y :p 2 }', '{ :y :p 2. :x :p 1 }'],
+    ['{ _:x :p _:y. _:y :p _:z. _:z :p _:x }', '{ _:u :p _:v. _:w :p _:u. _:v :p _:w }'],
+    ['{ :q :r { _:x :p 1 } }', '{ :q :r { _:y :p 1 } }'],
+    ['{ :q :r { _:x :p 1 }. :q :r { _:y :p 1 } }', '{ :q :r { _:z :p 1 } }'],
+    ['{ :q :r (1 _:x) }', '{ :q :r (1 _:y) }'],
+    ['({ _:x :p 1 })', '({ _:y :p 1 })'],
+    ['{ { ?x a :M } => { ?x a :N } }', '{ { ?y a :M } => { ?y a :N } }'],
+  ]) assert.equal(compare(a, b), 'shared equal', `${a} ${b}`);
+  for (const [a, b] of [
+    ['{ _:x :p 1 }', '{ :x :p 1 }'],
+    ['{ _:x :p _:z }', '{ _:y :p _:y }'],
+    ['{ _:x :p _:x }', '{ _:y :p _:z }'],
+    ['{ _:x :p 1. _:x :q 2 }', '{ _:y :p 1. _:z :q 2 }'],
+    ['{ _:x :p _:y. _:y :p _:x. _:z :p _:z }', '{ _:x :p _:y. _:y :p _:z. _:z :p _:x }'],
+    ['{ { ?x a :M } => { ?x a :N } }', '{ { ?x a :M } => { ?y a :N } }'],
+  ]) assert.equal(compare(a, b), 'different', `${a} ${b}`);
+  // A formula that a rule states, without and with a value of its premise.
+  assert.match(checkedReason(`${L}:c :w 1. :a :v { _:x :p 1 }. { :c :w 1 } => { :b :v { _:y :p 1 } }.\n${rules}`), /:shared :is 1/);
+  const built = checkedReason(`${L}:c :w 1. :a :v { _:x :p 1 }. { :c :w ?n } => { :b :v { _:y :p ?n } }.\n${rules}`);
+  assert.match(built, /:equal :is 1/);
+  assert.doesNotMatch(built, /:different/);
+  // A document that a rule reads.
+  assert.match(checkedReason(`${L}:a :v { _:x <http://example.org/p> 1 }. :s :t "_:k <http://example.org/p> 1 .".
+{ :a :v ?f. :s :t ?t. ?t log:parsedAsN3 ?f } => { :parsed :is 1 }.`), /:parsed :is 1/);
+});
+
+test('large formulas compare quickly, and named graphs keep the blank nodes of their document', () => {
+  const chain = (name, order) => `{ ${order.map((k) => `_:${name}${k} :next _:${name}${k + 1}`).join('. ')} }`;
+  const up = Array.from({ length: 2000 }, (_, k) => k);
+  assert.match(reason(`${P}:a :v ${chain('x', up)}.\n:b :v ${chain('y', up)}.\n{ :a :v ?f. :b :v ?f } => { :shared :is 1 }.`), /:shared :is 1/);
+  const rule = `${P}@prefix g: <https://eyereasoner.github.io/eyemind/graph#>.\n{ :g1 g:content ?f. :g2 g:content ?f } => { :shared :is 1 }.\n`;
+  const answer = (trig) => executeMemory({ files: { 'r.n3': rule, 'd.trig': `PREFIX : <http://example.org/#>\n${trig}` }, args: 'r.n3 d.trig' })[1];
+  assert.doesNotMatch(answer(':g1 { _:x :p 1 } :g2 { _:y :p 1 }'), /shared/);
+  assert.match(answer(':g1 { _:x :p 1 . :a :q 2 } :g2 { :a :q 2 . _:x :p 1 }'), /shared/);
+});
+
 // Clauses as plain data, without what terms remember of earlier searches.
 const stated = (sources) => JSON.parse(JSON.stringify(sources, (name, value) => (name === 'number' || name === 'numbering' ? undefined
   : typeof value === 'bigint' ? `${value}n` : Object.is(value, -0) ? '-0.0' : value)));

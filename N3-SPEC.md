@@ -193,6 +193,9 @@ Only the first rule applies. A blank node says that somebody is mortal, and it
 gives no value for `?y`. This follows the examples of non-entailment in the
 Notation3 Semantics.
 
+Equality holds wherever two terms meet: in a variable that a premise uses
+twice, inside a list, and in `log:equalTo` and `log:notEqualTo`.
+
 `true` and `{}` are the same as a premise or conclusion.
 
 ## 5. Rules
@@ -447,6 +450,11 @@ to 12 and 23 describe proofs and their check.
 | `log:skolem` depends on the subject and the run. | It depends on the subject only, so that a repeated run gives the same IRI. |
 | `math:sinh` has an example with a double as input and a decimal as result. | The result is a double with the same value, as the promotion rules say. |
 | N3 can be embedded in HTML with `text/n3`. | Such elements are not read. |
+
+A formula that a rule builds with a value from its premise keeps the names of
+its own blank nodes. `log:equalTo` and `log:notEqualTo` compare it up to
+renaming, except for a blank node inside a list, but a variable that a premise
+uses twice does not match it with a formula whose blank nodes have other names.
 
 The Turtle 1.2 annotation syntax `{| ... |}` and the reifier syntax `~` are not
 read. Reasoning can go on forever when rules keep making new terms. A processor
