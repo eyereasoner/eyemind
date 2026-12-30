@@ -23,29 +23,29 @@ Each thing has a kind, a colour and the place where it was found or lost.
 
 ## Rules
 
-### candidate(?item, ?person)
+### candidate(?item, ?person) if
 
 - found(?item, ?kind, ?colour, ?place)
 - lost(?person, ?kind, ?colour, ?place)
 
 Two candidates for one item means that somebody has to look closer.
 
-### disputed(?item)
+### disputed(?item) if
 
 - candidate(?item, ?one)
 - candidate(?item, ?other)
 - ?one != ?other
 
-### handBack(?item, ?person)
+### handBack(?item, ?person) if
 
 - candidate(?item, ?person)
 - not disputed(?item)
 
-### claimed(?item)
+### claimed(?item) if
 
 - candidate(?item, ?person)
 
-### keep(?item)
+### keep(?item) if
 
 - found(?item, ?kind, ?colour, ?place)
 - not claimed(?item)
@@ -61,17 +61,17 @@ Two candidates for one item means that somebody has to look closer.
 Count the people for each thing: one when we hand it back, and none when we
 keep it.
 
-### handBack(?item, ?person)
+### handBack(?item, ?person) only if
 
 - 1 = count(candidate(?item, ?anybody))
 
-### keep(?item)
+### keep(?item) only if
 
 - 0 = count(candidate(?item, ?anybody))
 
 Everything that came in is handed back, disputed or kept, and never two of these.
 
-### found(?item, ?kind, ?colour, ?place)
+### found(?item, ?kind, ?colour, ?place) only if
 
 - 1 = count(handBack(?item, ?person)) + count(disputed(?item)) + count(keep(?item))
 

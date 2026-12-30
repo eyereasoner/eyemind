@@ -46,16 +46,16 @@ A train runs from the first stop to the second.
 
 ## Rules
 
-### openLeg(?from, ?to)
+### openLeg(?from, ?to) if
 
 - train(?from, ?to)
 - not closed(?to)
 
-### reachable(?stop)
+### reachable(?stop) if
 
 - openLeg(Depot, ?stop)
 
-### reachable(?stop)
+### reachable(?stop) if
 
 - reachable(?via)
 - openLeg(?via, ?stop)
@@ -69,7 +69,7 @@ A train runs from the first stop to the second.
 
 Whatever the route, the last train goes to an open station.
 
-### reachable(?stop)
+### reachable(?stop) only if
 
 - train(?from, ?stop)
 - not closed(?stop)

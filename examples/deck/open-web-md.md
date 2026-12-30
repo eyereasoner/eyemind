@@ -65,11 +65,11 @@ The first work builds on the second.
 
 Work rests on a person's contribution directly, or through anything it builds on.
 
-### restsOn(?work, ?person)
+### restsOn(?work, ?person) if
 
 - contributed(?person, ?work, ?source)
 
-### restsOn(?work, ?person)
+### restsOn(?work, ?person) if
 
 - buildsOn(?work, ?earlier)
 - restsOn(?earlier, ?person)
@@ -83,11 +83,11 @@ Work rests on a person's contribution directly, or through anything it builds on
 Every contributor counts for the work itself, and nobody gets credit without a
 contribution.
 
-### contributed(?person, ?work, ?source)
+### contributed(?person, ?work, ?source) only if
 
 - restsOn(?work, ?person)
 
-### restsOn(?work, ?person)
+### restsOn(?work, ?person) only if
 
 - contributed(?person, ?origin, ?source)
 

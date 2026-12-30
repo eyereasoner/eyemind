@@ -13,7 +13,7 @@
 
 ## Rules
 
-### retrieved(?message, ?document, ?date)
+### retrieved(?message, ?document, ?date) if
 
 - stream(?stream)
 - itself(?it, "default graph", ?message)
@@ -24,7 +24,7 @@
 
 In an event stream, no message that speaks about itself is without origin.
 
-### stream(?stream)
+### stream(?stream) only if
 
 - count(itself(?it, "default graph", ?message)) = count(itself(?it, "default graph", ?message), retrieved(?message, ?document, ?date))
 

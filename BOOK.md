@@ -684,7 +684,8 @@ ordinary rule that derives a finding for each problem, or use
 without stopping. A contradiction is for the things after which it makes no
 sense to go on.
 [An integrity constraint](https://eyereasoner.github.io/eyemind/examples/deck/integrity) ·
-[An inconsistent door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-n3)
+[An inconsistent door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-n3), also
+[in Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/fuse-md)
 
 ### 2.3 Historical background
 
@@ -1960,7 +1961,7 @@ Markdown that page *is* the program. Save it as `fare.md`.
 
 ## Rules
 
-### discount(?person)
+### discount(?person) if
 
 - passenger(?person, ?age)
 - ?age < 18
@@ -1971,7 +1972,7 @@ Markdown that page *is* the program. Save it as `fare.md`.
 
 ## Checks
 
-### discount(?person)
+### discount(?person) only if
 
 - passenger(?person, ?age)
 - ?wait = 18 - ?age
@@ -1987,13 +1988,14 @@ Markdown that page *is* the program. Save it as `fare.md`.
 
 Run `eyemind fare.md`. The answer repeats the question with a name filled in,
 `- discount(Alice)`. A question mark introduces a variable. The
-heading of the rule is its conclusion, and the bullets below it are its
-conditions. The first bullet takes both variables from a passenger,
+heading of the rule is its conclusion, the word `if` stands before its conditions, and
+the bullets are those conditions. The first bullet takes both variables from a passenger,
 and the second tests the age. Another heading with the same words gives a
 second way to qualify. A name with spaces, such as `Blue tit`, needs no
 quotes.
 
-The page also checks its own answers. Whoever gets the discount must wait at least
+The page also checks its own answers. A heading there ends with `only if`: it concludes nothing,
+and says what must be true of every answer. Whoever gets the discount must wait at least
 one more year to turn 18. The result stands below the answer:
 
 ```text
@@ -2028,7 +2030,7 @@ than this page shows:
 | --- | --- | --- |
 | `## Data` | a property of RDF data | classes, messages, signatures and RDF profiles ([7.6](#76-published-facts-and-messages)) |
 | `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
-| `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
+| `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)), a fuse with `never if` ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
 | `## Checks` | the years until 18 | counting, comparing with other answers, and seeing what both ways share ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
@@ -2077,7 +2079,7 @@ whether one pizza less would do. `## Checks` holds the first question like this:
 ```markdown
 ## Checks
 
-### order(?kind, ?pizzas)
+### order(?kind, ?pizzas) only if
 
 - slices(?perPizza)
 - ?pizzas * ?perPizza >= sum(?slices for guest(?guest, ?slices, ?kind))
@@ -2132,6 +2134,30 @@ The page with the [pizzas](https://eyereasoner.github.io/eyemind/examples/deck/p
 has both checks. [Complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
 are checked by their lengths, and
 [five pigeons in four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md) by counting.
+
+A failed check still shows the answers. Sometimes that is too friendly. A door that is locked and open
+does not exist, and then no answer about the building deserves trust. For that a page has a fuse, like
+the `contradiction` of [section 2.2](#22-what-must-never-happen):
+
+```markdown
+### never if
+
+- state(?door, locked)
+- state(?door, open)
+```
+
+When the conditions hold together, eyemind answers no question, ends with exit status 65, and names what went wrong:
+
+```text
+The facts and rules contradict each other, so no question has an answer.
+
+The rule never if on line 28 says that this cannot be: state(front door, locked) and state(front door, open).
+```
+
+So the word after a heading tells what happens. `if` concludes, `only if` looks at an answer and
+complains, and `never if` stops everything. A fuse also looks at facts that no question asks about, as
+[the two sensors on one door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-md) show.
+Beside alternatives it does something gentler: it rules out the cases that cannot be ([9.1](#91-either-way)).
 
 ### 7.2 A proof you can read
 
@@ -2275,7 +2301,7 @@ rule says so. Its condition `some ?parent` gives each person a parent
 without saying who it is.
 
 ```markdown
-### hasParent(?child, ?parent)
+### hasParent(?child, ?parent) if
 
 - person(?child)
 - some ?parent
@@ -2289,7 +2315,7 @@ does the same for orders and meetings. A new thing cannot feed its own
 relation. If every parent were a person and every person had a parent, the
 family tree would never end.
 
-A heading can also leave a question open. `### green(?car) or blue(?car)` says that
+A heading can also leave a question open. `### green(?car) or blue(?car) if` says that
 one of the two holds, and `### never rusty(?car)` that something is false. The
 questions `certain beautiful(?car)` and `open green(?car)` then ask about every
 case together. [Section 9.1](#91-either-way) shows how.
@@ -2652,15 +2678,15 @@ In [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-m
 ```markdown
 ## Rules
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - green(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - blue(?car)
 
@@ -2671,7 +2697,7 @@ In [Logic Markdown](https://eyereasoner.github.io/eyemind/examples/deck/beetle-m
 
 ## Checks
 
-### car(?car)
+### car(?car) only if
 
 - certain beautiful(?car)
 - not certain green(?car)
@@ -2784,15 +2810,15 @@ for the two parents together. We have not seen their tax papers, but we do know 
 neither earns more than €24,000. In Logic Markdown you state just that.
 
 ```markdown
-### income(?parent) >= 0
+### income(?parent) >= 0 if
 
 - parent(?parent)
 
-### income(?parent) <= 24000
+### income(?parent) <= 24000 if
 
 - parent(?parent)
 
-### within(student)
+### within(student) if
 
 - income(Ann) + income(Bob) <= 49482.95
 ```

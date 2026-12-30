@@ -25,7 +25,7 @@ message. The fourth has no such place, so only the background can state it.
 
 ## Rules
 
-### granted(?request, ?person)
+### granted(?request, ?person) if
 
 - requester(?request, ?person, ?message)
 - department(?request, ?department, ?message)
@@ -33,7 +33,7 @@ message. The fourth has no such place, so only the background can state it.
 - requires(?department, ?minimum)
 - ?level >= ?minimum
 
-### refused(?request, ?person)
+### refused(?request, ?person) if
 
 - requester(?request, ?person, ?message)
 - not granted(?request, ?person)
@@ -48,7 +48,7 @@ message. The fourth has no such place, so only the background can state it.
 Compare the other way around. Whoever is refused has too low a clearance, and
 is not refused because something is missing from the message.
 
-### refused(?request, ?person)
+### refused(?request, ?person) only if
 
 - department(?request, ?department, ?message)
 - clearance(?person, ?level, ?message)
@@ -57,7 +57,7 @@ is not refused because something is missing from the message.
 
 A department has one requirement, whatever the messages say.
 
-### requires(?department, ?level)
+### requires(?department, ?level) only if
 
 - 1 = count(requires(?department, ?any))
 

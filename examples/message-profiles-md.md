@@ -22,16 +22,16 @@ A name, with the graph and the message that it is in.
 A profile concludes `retrieved(?message, ?document, ?date)`. This page only uses
 it, and does not know how a message says where it comes from.
 
-### known(?name, ?document, ?date)
+### known(?name, ?document, ?date) if
 
 - name(?person, ?name, ?graph, ?message)
 - retrieved(?message, ?document, ?date)
 
-### traced(?message)
+### traced(?message) if
 
 - retrieved(?message, ?document, ?date)
 
-### unknown(?name)
+### unknown(?name) if
 
 - name(?person, ?name, ?graph, ?message)
 - not traced(?message)
@@ -45,19 +45,19 @@ it, and does not know how a message says where it comes from.
 
 Two profiles may say where the same name comes from, and then they agree.
 
-### known(?name, ?document, ?date)
+### known(?name, ?document, ?date) only if
 
 - 1 = count(known(?name, ?anyDocument, ?anyDate))
 
 A name of unknown origin has no document.
 
-### unknown(?name)
+### unknown(?name) only if
 
 - 0 = count(known(?name, ?document, ?date))
 
 No name in the messages is left out.
 
-### name(?person, ?name, ?graph, ?message)
+### name(?person, ?name, ?graph, ?message) only if
 
 - 1 = count(known(?name, ?document, ?date)) + count(unknown(?name))
 

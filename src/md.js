@@ -599,11 +599,19 @@ function checkProse(text, at, section, { indented, bullet }) {
   if (bullet) fail(at, 'write a list item on one line, and leave an empty line before other text');
 }
 
+// A heading of a rule or check without its last words: if before the conditions
+// of a rule, only if before what the answers of a check must meet.
+export function headingParts(title) {
+  const [, head, word = null] = /^(.*?)(?:\s+(only\s+if|if))?$/s.exec(title);
+  return { head, word: word && word.replace(/\s+/, ' ') };
+}
+
 // A heading that reads as a rule head, where it states no rule. Answers have
 // their question as heading, so one relation above facts is no rule.
 function strayHead(title, section) {
-  const parts = alternatives(title);
-  if (section === 'Facts' && parts.length === 1 && !/^never\s/.test(title) && !comparisonIn(title)) return false;
+  const { head, word } = headingParts(title), parts = alternatives(head);
+  if (word === 'if' && head === 'never') return true;
+  if (section === 'Facts' && parts.length === 1 && !word && !/^never\s/.test(title) && !comparisonIn(title)) return false;
   return parts.every((part) => directAtom.test(part.replace(/^never\s+/, '')) || (comparisonIn(part) && /^[A-Za-z]\w*\(/.test(part)));
 }
 
@@ -617,6 +625,7 @@ function read(text, file, program) {
   const started = (at) => ({ at, heads: [], bounds: [], variables: new Map(), labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], totals: [], some: new Map(), amounts: program.amounts, unknown: [] });
   const finish = () => {
     if (rule?.text && !rule.conditions) fail(rule.at, 'a check needs a condition that its answers must meet');
+    if (rule?.leads && !rule.conditions) fail(rule.at, 'list the conditions after if as bullets, or leave out if');
     // Alternatives and denials about named things need no condition.
     if (rule && !rule.positive.length && !rule.totals.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
       fail(rule.at, 'a rule needs a positive relation');
@@ -647,8 +656,11 @@ function read(text, file, program) {
       }
       else if (heading[1] === '###' && section === 'Rules') {
         rule = started(at);
-        const { variables } = rule;
-        const parts = alternatives(whole(title, at));
+        const { variables } = rule, { head, word } = headingParts(whole(title, at));
+        if (word === 'only if') fail(at, 'a rule concludes its heading if its conditions hold, so end it with if; only if belongs under ## Checks');
+        Object.assign(rule, { leads: word === 'if', fuse: head === 'never' });
+        if (rule.fuse && !rule.leads) fail(at, 'write ### never if, with what must not happen together as bullets');
+        const parts = rule.fuse ? [] : alternatives(head);
         for (const part of parts) {
           if (!comparisonIn(part)) rule.heads.push(denial(part, at, variables, labels));
           else {
@@ -663,7 +675,9 @@ function read(text, file, program) {
         program.rules.push(rule);
       } else if (heading[1] === '###' && section === 'Checks') {
         // A check is a rule whose first condition is the relation it is about.
-        const text = whole(title, at);
+        const { head: text, word } = headingParts(whole(title, at));
+        if (word === 'if' && text === 'never') fail(at, 'write ### never if under ## Rules, not under ## Checks');
+        if (word !== 'only if') fail(at, 'a check says what must hold for its answers, so end its heading with only if, as in ### ' + text + ' only if');
         rule = Object.assign(started(at), { text });
         const goal = asked(text, at, rule.variables, labels);
         if (goal.asks === 'open') fail(at, 'a check is about a relation, or about certain with a relation');
@@ -683,6 +697,7 @@ function read(text, file, program) {
       if (section === 'Data') program.relations.push(selection(item, at, labels));
       if (section === 'Rules' || section === 'Checks') {
         if (!rule) fail(at, section === 'Rules' ? 'give the rule head in a ### heading' : 'give the relation to check in a ### heading');
+        if (section === 'Rules' && !rule.leads) fail(rule.at, 'conditions follow, so end the heading of this rule with if');
         rule.conditions++;
         condition(rule, item, at);
       } else if (section === 'Questions') {
@@ -870,6 +885,11 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     const about = [...positive, ...negative].find((goal) => goal.asks), concluded = heads.find((goal) => open.has(goal.name));
     if (about && concluded) fail(about.at, 'a condition with certain cannot lead to ' + concluded.name + ', which a case decides');
     if (about && bounds.length) fail(about.at, 'a condition with certain cannot lead to a comparison of unknown amounts, which a case decides');
+    if (rule.fuse) {
+      const decided = [...positive, ...denied].find((goal) => !goal.asks && open.has(goal.name)) ?? rule.sums[0];
+      if (about && decided) fail(about.at, 'a rule never if cannot have certain beside a condition that a case decides');
+      if (rule.some.size) fail(rule.some.values().next().value, 'a rule never if concludes nothing, so it cannot introduce a new thing');
+    }
     introduced(rule, known, concluded !== undefined || bounds.length > 0);
     if (rule.totals.length) checkCreation({ heads, positive: [], negative: [], totals: rule.totals }, rule.totals[0].at, rule.totals[0].name, rules);
     if (calculation) checkCreation(rule, calculation, 'a calculation', rules);
@@ -880,6 +900,11 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
   };
   for (const rule of rules) {
     const { at, heads, bounds, variables } = rule, { body, bounded, locals } = conditionsOf(rule);
+    if (rule.fuse) {
+      emit('contradiction', 'false', body, at.line, at.file);
+      named([...variables, ...locals]);
+      continue;
+    }
     // An equality states two comparisons, and its opposite two alternatives.
     const equality = bounds[0]?.symbol === '=';
     const literals = [...heads.map(relation), ...bounded.flat()];
@@ -1040,14 +1065,30 @@ function compareAnswers(left, right) {
   return 0;
 }
 
+// The rule never if that ended a run, or null when a profile or the lack of a
+// case did.
+export function fuseOf({ program }, { by }) {
+  const id = Number(by.args[0]), source = program.sources[(program.byId.get(id).origin || id) - 1];
+  return source?.kind === 'contradiction' && source.line ? source : null;
+}
+
+// What that rule says, with the conditions that all held.
+function fuseText(loaded, { by, uses }, show) {
+  const source = fuseOf(loaded, { by });
+  if (!source) return null;
+  const file = loaded.compiled.files.length > 1 ? ' of ' + escape(source.file.replace(/[\r\n]+/g, ' ')) : '';
+  return 'The rule never if on line ' + source.line + file + ' says that this cannot be: ' + premises(loaded, { by, uses }, show).reasons.join(' and ') + '.';
+}
+
 export function writeMd(result, loaded) {
   return shortLinks(answers(result, loaded), loaded.compiled.labels);
 }
 
 // The answers with whole links, for a document that shortens them itself.
-export function answers(result, loaded, show = presenter(loaded)) {
+export function answers(result, loaded, show = presenter(loaded), halt = result.halt) {
   if (result.answers.includes("'false'")) {
-    return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n';
+    const fuse = halt && fuseText(loaded, halt, show);
+    return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n' + (fuse ? '\n' + fuse + '\n' : '');
   }
   const rows = new Map([...loaded.compiled.outputs.keys()].map((key) => [key, []]));
   for (const text of result.answers) {
@@ -1231,6 +1272,23 @@ export function describeTotal(total, show) {
   return show(result) + ' = ' + name + '(' + value + atoms.map((atom) => describe(atom, show)).join(', ') + ')';
 }
 
+// The premises of a step as its rule states them, and the facts behind its totals.
+function premises({ program, compiled }, { by, uses }, show, known = () => new Map()) {
+  const id = Number(by.args[0]), { body, origin } = program.byId.get(id), labels = compiled.variables.get(origin || id);
+  const totals = new Map(), counted = [];
+  for (const i of uses.keys()) {
+    const total = totalOf(uses, i), written = total && totalOf(body, i);
+    if (!total) continue;
+    totals.set(uses[i], describeTotal(written ? relabeled(total, written, labels) : total, show));
+    totals.set(uses[i - 1], null);
+    counted.push(...factsOf(total.atoms, known()));
+  }
+  const left = uses.filter((term) => totals.get(term) !== null).filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
+  const reasons = left.filter((term) => !compiled.items.has(program.sources[(origin || id) - 1]) || isTriple(term))
+    .filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => totals.get(term) ?? describe(term, show));
+  return { uses: left, reasons, counted };
+}
+
 // Follow only the steps reachable from answers. A shared premise needs
 // just one explanation, even when many paths reach it. A question without an
 // answer gets the conditions that fail, which the check found complete.
@@ -1239,12 +1297,13 @@ export function explainMd(loaded, document, options = {}) {
   if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
   const { claims, certificate, stepOf, goals } = readProof(document);
   const { program } = loaded, show = presenter(loaded);
-  const lines = [answers(report, loaded, show).trimEnd()];
+  const halted = claims.includes('false') ? stepOf('false') : null;
+  const lines = [answers(report, loaded, show, halted).trimEnd()];
   const asked = claims.filter((claim) => !checkClaim(claim));
   if (asked.length) lines.push('', '## Evidence', '');
   const pending = claims.includes('false') ? [] : asked.flatMap((claim) => stepOf(claim).uses);
-  const { published, items, switches } = loaded.compiled;
-  const shown = new Set();
+  const { published, switches } = loaded.compiled;
+  const shown = new Set(), explained = ({ name }) => name?.startsWith('$md:') || ['rdf', 'ent_report', 'odrl_input', 'never', 'certain'].includes(name);
   let known = null;
   const facts = () => (known ??= Map.groupBy([...program.sources.filter(({ kind }) => kind === 'fact').map(({ head }) => head), ...goals()].filter(({ name }) => name?.startsWith('$md:')), ({ name }) => name));
   const given = (statements) => statements.map((term) => describe(term, show)).join('; ');
@@ -1258,6 +1317,9 @@ export function explainMd(loaded, document, options = {}) {
     const statements = connectedStatements(contradiction).map(plainly);
     lines.push('- No case is left, given ' + given(statements) + '.');
     pending.push(...statements);
+  } else if (halted && fuseText(loaded, halted, show)) {
+    const { uses, counted } = premises(loaded, halted, show, facts);
+    pending.push(...uses.filter(explained), ...counted);
   } else if (claims.includes('false')) {
     const triples = stepOf('false').uses.filter(isTriple);
     lines.push('- ' + switches + ' finds a contradiction' + (triples.length ? ' in ' + given(triples) : '') + '.');
@@ -1290,19 +1352,11 @@ export function explainMd(loaded, document, options = {}) {
     else {
       const id = Number(step.by.args[0]);
       const source = program.sources[(program.byId.get(id).origin || id) - 1];
-      const labels = loaded.compiled.variables.get(program.byId.get(id).origin || id), totals = new Map();
-      for (const i of step.uses.keys()) {
-        const total = totalOf(step.uses, i), written = total && totalOf(program.byId.get(id).body, i);
-        if (!total) continue;
-        totals.set(step.uses[i], describeTotal(written ? relabeled(total, written, labels) : total, show));
-        totals.set(step.uses[i - 1], null);
-        pending.push(...factsOf(total.atoms, facts()));
-      }
-      const uses = step.uses.filter((term) => totals.get(term) !== null).filter((term) => !['cases:possible', 'amounts:atom', 'true'].includes(term.name ?? term));
-      const reasons = uses.filter((term) => !items.has(source) || isTriple(term)).filter((term) => !(term.name === 'once' && term.args[0].name === 'or')).map((term) => totals.get(term) ?? describe(term, show));
+      const { uses, reasons, counted } = premises(loaded, step, show, facts);
+      pending.push(...counted);
       const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
       lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);
-      for (const premise of uses) if (premise.name.startsWith('$md:') || isTriple(premise) || ['never', 'certain'].includes(premise.name)) pending.push(premise);
+      pending.push(...uses.filter(explained));
     }
   }
   const answered = new Set(claims.map((claim) => claim.name ?? claim));

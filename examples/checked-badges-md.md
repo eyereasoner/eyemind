@@ -54,18 +54,18 @@ What the branch office knows itself.
 A party signed a message when eyemind verified the signature, or when a party
 that may check messages signed a report that it did.
 
-### signer(?message, ?party)
+### signer(?message, ?party) if
 
 - signed(?message, ?key)
 - holder(?key, ?party)
 
-### signer(?message, ?party)
+### signer(?message, ?party) if
 
 - unchecked(?message, ?key)
 - vouched(?message, ?key, ?checker)
 - holder(?key, ?party)
 
-### vouched(?message, ?key, ?checker)
+### vouched(?message, ?key, ?checker) if
 
 - digest(?message, ?digest)
 - reportedDigest(?checked, ?digest, ?report)
@@ -74,87 +74,87 @@ that may check messages signed a report that it did.
 - holder(?own, ?checker)
 - mayCheck(?checker)
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) if
 
 - signer(?message, ?party)
 - mayState(?party, ?statement)
 
-### cleared(?person)
+### cleared(?person) if
 
 - clearance(?person, ?level, ?message)
 - ?level >= 3
 - accepted(?message, [clearance])
 - forDoors(?message)
 
-### forDoors(?message)
+### forDoors(?message) if
 
 - purpose(?it, [access control], ?message)
 
-### asks(?person)
+### asks(?person) if
 
 - requester(?request, ?person, ?message)
 - accepted(?message, [requester])
 
-### granted(?person)
+### granted(?person) if
 
 - asks(?person)
 - cleared(?person)
 
-### refused(?person)
+### refused(?person) if
 
 - asks(?person)
 - not cleared(?person)
 
 Why a message about a clearance does not count.
 
-### unused(?number, "changed after it was signed")
+### unused(?number, "changed after it was signed") if
 
 - about(?message, ?number)
 - broken(?message, ?key)
 - not accepted(?message, [clearance])
 
-### unused(?number, "not signed")
+### unused(?number, "not signed") if
 
 - about(?message, ?number)
 - not carriesSignature(?message)
 
-### unused(?number, "signed with a key that nobody here has checked")
+### unused(?number, "signed with a key that nobody here has checked") if
 
 - about(?message, ?number)
 - unchecked(?message, ?key)
 - not signedByParty(?message)
 
-### unused(?number, "signed by a party that may not say this")
+### unused(?number, "signed by a party that may not say this") if
 
 - about(?message, ?number)
 - signer(?message, ?party)
 - not accepted(?message, [clearance])
 
-### unused(?number, "not meant for doors")
+### unused(?number, "not meant for doors") if
 
 - about(?message, ?number)
 - accepted(?message, [clearance])
 - not forDoors(?message)
 
-### signedByParty(?message)
+### signedByParty(?message) if
 
 - signer(?message, ?party)
 
-### about(?message, ?number)
+### about(?message, ?number) if
 
 - clearance(?person, ?level, ?message)
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 
-### carriesSignature(?message)
+### carriesSignature(?message) if
 
 - signed(?message, ?key)
 
-### carriesSignature(?message)
+### carriesSignature(?message) if
 
 - broken(?message, ?key)
 
-### carriesSignature(?message)
+### carriesSignature(?message) if
 
 - unchecked(?message, ?key)
 
@@ -169,7 +169,7 @@ Why a message about a clearance does not count.
 Go straight to the messages. Whoever gets in has a clearance of 3 or more in a
 message that says it is meant for doors.
 
-### granted(?person)
+### granted(?person) only if
 
 - clearance(?person, ?level, ?message)
 - ?level >= 3
@@ -177,26 +177,26 @@ message that says it is meant for doors.
 
 No message counts when it was changed after somebody signed it.
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) only if
 
 - 0 = count(broken(?message, ?key))
 
 Whoever is refused asked for something, and does not get in elsewhere.
 
-### refused(?person)
+### refused(?person) only if
 
 - requester(?request, ?person, ?message)
 - 0 = count(granted(?person))
 
 A message about a clearance is accepted for doors, or there is one reason why not.
 
-### clearance(?person, ?level, ?message)
+### clearance(?person, ?level, ?message) only if
 
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 - count(accepted(?message, [clearance])) * count(purpose(?it, [access control], ?message)) + count(unused(?number, ?reason)) = 1
 
-### unused(?number, ?reason)
+### unused(?number, ?reason) only if
 
 - number(?envelope, ?number)
 - payload(?envelope, ?message)

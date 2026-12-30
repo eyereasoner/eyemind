@@ -20,7 +20,7 @@ An alert belongs to the message that reports the high temperature.
 
 ## Rules
 
-### alert(?number, ?sensor, ?degrees)
+### alert(?number, ?sensor, ?degrees) if
 
 - offset(?message, ?number)
 - payload(?message, ?payload)
@@ -38,7 +38,7 @@ An alert belongs to the message that reports the high temperature.
 Look in the message with that number. It reports one temperature, the one of
 the alert, so no reading comes from another message. It is above the limit.
 
-### alert(?number, ?sensor, ?degrees)
+### alert(?number, ?sensor, ?degrees) only if
 
 - offset(?message, ?number)
 - payload(?message, ?payload)

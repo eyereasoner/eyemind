@@ -449,7 +449,7 @@ query shipping is:
 
   'the Logic Markdown chapter runs its page, quotes a step of its proof and tests Alice at 18'() {
     const text = document(book), chapter = text.slice(text.search(/^## \d+\. Logic Markdown/m));
-    const [fare, checks, step] = [...chapter.matchAll(/^```markdown\n([\s\S]*?)^```$/gm)].map(([, block]) => block);
+    const [fare, checks, fuse, step] = [...chapter.matchAll(/^```markdown\n([\s\S]*?)^```$/gm)].map(([, block]) => block);
     const loaded = compileMd([[fare, 'fare.md']]);
     const proof = proofToMd(loaded, run(loaded.program, { proof: true }).proof);
     assert.ok(proof.includes(`\n${step}\n`));
@@ -463,6 +463,10 @@ query shipping is:
     const pizza = document('examples/pizza-order-md.md'), [, result] = chapter.match(/^```text\n(- \[x\] order\([^]*?)^```$/m);
     assert.ok(checks.trim().split('\n').every((line) => pizza.includes(line + '\n')));
     assert.ok(document('examples/output/pizza-order-md.md').includes(result));
+    // The fuse and what it says are those of the door example.
+    assert.ok(document('examples/fuse-md.md').includes(fuse));
+    const [, blown] = chapter.match(/^```text\n(The facts and rules contradict[^]*?)^```$/m);
+    assert.equal(document('examples/output/fuse-md.md'), '## Answers\n\n' + blown);
     // The page's own check holds as quoted, and fails when the rule lets 18 pass.
     const [, own] = chapter.match(/^```text\n(- \[x\] discount\([^]*?)^```$/m), results = (page) => { const loaded = compileMd([[page, 'fare.md']]); return writeMd(run(loaded.program), loaded); };
     assert.ok(results(fare).includes(own));

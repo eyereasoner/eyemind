@@ -200,6 +200,7 @@ function stepIdOf(steps, spellings, goal) {
   return index.get(variant(goal)) ?? stepId;
 }
 
+const stepped = (step) => (step ? { by: step.by, uses: step.uses } : null);
 const CONTRADICTION_NOTE = 'This check does not show whether the program derives a contradiction.';
 
 function check(program, claims, steps, certificate, goals, fail, spellings, name) {
@@ -231,6 +232,8 @@ function check(program, claims, steps, certificate, goals, fail, spellings, name
     // Nobody should read "checked" as "consistent" (LS-SPEC 11.1).
     ...(valid && !halted && program.forward.some((clause) => clause.heads.includes('false')) ? { note: CONTRADICTION_NOTE } : {}),
     failures: fail.items.map(([detail, term]) => (term === null ? { detail } : { detail, subject: fail.name(term) })),
+    // The firing that ended a halted run, for reports that name it.
+    halt: halted ? stepped(steps.get(stepIdOf(steps, spellings, 'false'))) : null,
     // Terms behind the records, for the term report.
     failureTerms: fail.items.map(([, term]) => term),
   };
@@ -352,6 +355,6 @@ export function verdictText(report) {
 
 // The report without its term-valued internals, ready for JSON.
 export function publicReport(report) {
-  const { failureTerms, ...rest } = report; // eslint-disable-line no-unused-vars
+  const { failureTerms, halt, ...rest } = report; // eslint-disable-line no-unused-vars
   return rest;
 }

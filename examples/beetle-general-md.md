@@ -14,29 +14,29 @@ an extra step?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
 Green reaches beauty through nice, and blue reaches it directly.
 
-### nice(?car)
+### nice(?car) if
 
 - green(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - nice(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - blue(?car)
 
-### visible(?car)
+### visible(?car) if
 
 - green(?car)
 
-### visible(?car)
+### visible(?car) if
 
 - blue(?car)
 
@@ -50,7 +50,7 @@ Green reaches beauty through nice, and blue reaches it directly.
 
 Every car has both properties, and the step in between stays open.
 
-### car(?car)
+### car(?car) only if
 
 - certain beautiful(?car)
 - certain visible(?car)

@@ -15,17 +15,17 @@ and leave the colour open?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
 Each colour is enough.
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - green(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - blue(?car)
 
@@ -38,7 +38,7 @@ Each colour is enough.
 
 Every car is beautiful, and no colour is settled. So the proof needs both cases.
 
-### car(?car)
+### car(?car) only if
 
 - certain beautiful(?car)
 - not certain green(?car)

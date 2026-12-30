@@ -682,7 +682,7 @@ export const tests = [
     await p.run();
     assert.ok(await page.evaluate("[...document.querySelectorAll('#output-preview li')].some((item) => item.textContent.includes('16 < 18'))"));
     assert.ok((await p.output()).includes('discount(Alice) follows from passenger(Alice, 16, true)'));
-    await p.type('input', '## Facts\n- a(1)\n## Rules\n### b(?x)\n- a(?x)\n- ?x > 1\n## Questions\n- b(?x)\n');
+    await p.type('input', '## Facts\n- a(1)\n## Rules\n### b(?x) if\n- a(?x)\n- ?x > 1\n## Questions\n- b(?x)\n');
     await p.run();
     assert.ok((await p.output()).includes('a(1) holds, but 1 \\> 1 does not.'));
     await p.open(`${base}#example=discount-md`);

@@ -186,7 +186,7 @@ function termText(text, where, expand) {
 // The LS in JSON-LD check report of an LS check report: its fields, and the EARL
 // outcome of the check.
 export function reportToLsJson(report, prefixes = {}) {
-  const { failureTerms, ...fields } = report; // eslint-disable-line no-unused-vars
+  const { failureTerms, halt, ...fields } = report; // eslint-disable-line no-unused-vars
   const { shorten, used } = abbreviation(prefixes);
   if (fields.answers) fields.answers = fields.answers.map(shorten);
   return { '@context': LS_JSONLD_CONTEXT_URL, '@type': 'CheckReport', ...declared(used), outcome: report.valid ? 'earl:passed' : 'earl:failed', ...fields };

@@ -5,6 +5,7 @@ import { fullLinks } from '../src/md-lines.js';
 import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, whyNotMd, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { failedChecks, hasRole } from '../src/md.js';
+import { reportToMd } from '../src/md-proofs.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
 import { mdDecimalRules } from '../src/md-decimal.js';
 import { loadCases } from '../md-conformance/run.js';
@@ -46,19 +47,19 @@ export const tests = {
   },
 
   'refusals about cases say what to write instead'() {
-    const car = '## Facts\n- car(beetle)\n## Rules\n### green(?c) or blue(?c)\n- car(?c)\n';
+    const car = '## Facts\n- car(beetle)\n## Rules\n### green(?c) or blue(?c) if\n- car(?c)\n';
     for (const [text, message] of [
-      ['### r(?c)\n- car(?c)\n- not green(?c)\n## Questions\n- r(?c)', 'a case decides green'],
+      ['### r(?c) if\n- car(?c)\n- not green(?c)\n## Questions\n- r(?c)', 'a case decides green'],
       ['## Questions\n- green(?c)', 'ask certain green(?c) or open green(?c)'],
-      ['### seen(?c)\n- green(?c)\n### seen(?c)\n- blue(?c)\n## Questions\n- seen(?c)', 'a case decides seen'],
+      ['### seen(?c) if\n- green(?c)\n### seen(?c) if\n- blue(?c)\n## Questions\n- seen(?c)', 'a case decides seen'],
       ['## Questions\n- open green(?c)\n## Expectations\n- [ ] green(beetle)', 'expect certain or open'],
-      ['### r(?c)\n- green(?c) or blue(?c)\n## Questions\n- certain r(?c)', 'or belongs in a rule head'],
+      ['### r(?c) if\n- green(?c) or blue(?c)\n## Questions\n- certain r(?c)', 'or belongs in a rule head'],
       ['## Questions\n- certain green(?c) or blue(?c)', 'or belongs in a rule head'],
       ['## Questions\n- never green(?c)', 'ask certain never green(?c)'],
-      ['### r(?c)\n- car(?c)\n- open green(?c)\n## Questions\n- r(?c)', 'open asks a question'],
-      ['### r(?c)\n- car(?c)\n- never p(?d)\n### p(?c)\n- car(?c)\n## Questions\n- certain r(?c)', '?d needs a positive body relation'],
-      ['### owner(?c, ?x) or lost(?c)\n- car(?c)\n- some ?x\n## Questions\n- certain lost(?c)', 'some cannot introduce a thing'],
-      ['### green(?c)\n- certain blue(?c)\n## Questions\n- certain green(?c)', 'cannot lead to green'],
+      ['### r(?c) if\n- car(?c)\n- open green(?c)\n## Questions\n- r(?c)', 'open asks a question'],
+      ['### r(?c) if\n- car(?c)\n- never p(?d)\n### p(?c) if\n- car(?c)\n## Questions\n- certain r(?c)', '?d needs a positive body relation'],
+      ['### owner(?c, ?x) or lost(?c) if\n- car(?c)\n- some ?x\n## Questions\n- certain lost(?c)', 'some cannot introduce a thing'],
+      ['### green(?c) if\n- certain blue(?c)\n## Questions\n- certain green(?c)', 'cannot lead to green'],
       ['### r(beetle)\n## Questions\n- r(beetle)', 'a rule needs a positive relation'],
       ['### r(beetle) or\n## Questions\n- certain r(beetle)', 'expected a relation'],
     ]) assert.throws(() => compile(car + text), (error) => error.message.includes(message), text);
@@ -107,9 +108,9 @@ export const tests = {
       return { code, stderr, stdout, list: (title) => (stdout.split(`\n## ${title}\n\n`)[1] ?? '').split('\n\n')[0].trimEnd().split('\n') };
     };
     try {
-      const page = ['## Facts', '', '- age(Al, 9)', '- age(Bo, 40)', '- closed(Mo)', '', '## Rules', '', '### young(?p)', '', '- age(?p, ?a)', '- ?a < 18', '- not closed(?p)', '',
+      const page = ['## Facts', '', '- age(Al, 9)', '- age(Bo, 40)', '- closed(Mo)', '', '## Rules', '', '### young(?p) if', '', '- age(?p, ?a)', '- ?a < 18', '- not closed(?p)', '',
         '## Questions', '', '- young(?p)', ''];
-      const checks = ['## Checks', '', '### young(?p)', '', '- age(?p, ?a)', '- 18 - ?a >= 1', ''], expected = ['## Expectations', '', '- [ ] young(Bo)', ''];
+      const checks = ['## Checks', '', '### young(?p) only if', '', '- age(?p, ?a)', '- 18 - ?a >= 1', ''], expected = ['## Expectations', '', '- [ ] young(Bo)', ''];
       // Without checks nothing is noticed, except what stops the run.
       const bare = test(page.join('\n'));
       assert.equal(bare.code, 0, bare.stderr);
@@ -122,21 +123,25 @@ export const tests = {
       assert.deepEqual(noticed(...checks), ['- [x] line 12: without `?a < 18`: by the check on line 21']);
       assert.deepEqual(noticed(...expected, ...checks), ['- [x] line 12: without `?a < 18`: by the check on line 25']);
       // Calculations, whole rules, amounts in heads and contradictions.
-      const sums = test('## Facts\n- n(4)\n- n(5)\n## Rules\n### half(?x)\n- n(?n)\n- ?x = floor(?n / 2) + 1\n### half(?x)\n- n(?n)\n- ?x = ?n * 10\n## Questions\n- half(?x)\n');
+      const sums = test('## Facts\n- n(4)\n- n(5)\n## Rules\n### half(?x) if\n- n(?n)\n- ?x = floor(?n / 2) + 1\n### half(?x) if\n- n(?n)\n- ?x = ?n * 10\n## Questions\n- half(?x)\n');
       for (const said of ['line 5: without the rule `half(?x)`: loses half(3)', 'line 7: `?x = ceiling(?n / 2) + 1` instead of `?x = floor(?n / 2) + 1`: adds half(4)',
         'line 7: `?x = floor(?n * 2) + 1`', 'line 7: `?x = floor(?n / 2) - 1`', 'line 10: `?x = ?n / 10`']) assert.ok(sums.stdout.includes('- [ ] ' + said), said + sums.stdout);
-      const amounts = test('## Facts\n- part(a)\n## Rules\n### price(?p) <= 5\n- part(?p)\n### cheap(shed)\n- price(a) <= 6\n## Questions\n- certain cheap(shed)\n');
+      const amounts = test('## Facts\n- part(a)\n## Rules\n### price(?p) <= 5 if\n- part(?p)\n### cheap(shed) if\n- price(a) <= 6\n## Questions\n- certain cheap(shed)\n');
       assert.ok(amounts.list('Not noticed').includes('- [ ] line 4: `price(?p) >= 5` instead of `price(?p) <= 5`: adds no to certain cheap(shed) and loses yes to certain cheap(shed)'), amounts.stdout);
-      const denied = test('## Facts\n- red(a)\n- red(b)\n- blue(b)\n## Rules\n### car(?x) or bike(?x)\n- red(?x)\n### never car(?x)\n- blue(?x)\n### never bike(?x)\n- red(?x)\n- not blue(?x)\n## Questions\n- certain car(?x)\n');
+      const denied = test('## Facts\n- red(a)\n- red(b)\n- blue(b)\n## Rules\n### car(?x) or bike(?x) if\n- red(?x)\n### never car(?x) if\n- blue(?x)\n### never bike(?x) if\n- red(?x)\n- not blue(?x)\n## Questions\n- certain car(?x)\n');
       assert.ok(denied.list('Noticed').includes('- [x] line 12: without `not blue(?x)`: the facts and rules contradict each other'), denied.stdout);
+      // A rule never if notices a mistake as a check does.
+      const fuse = test('## Facts\n- b(1)\n- b(2)\n- out(2)\n## Rules\n### in(?x) if\n- b(?x)\n- not out(?x)\n### never if\n- in(?x)\n- out(?x)\n## Questions\n- in(?x)\n');
+      assert.ok(fuse.list('Noticed').includes('- [x] line 8: without `not out(?x)`: by the rule never if on line 9'), fuse.stdout);
+      assert.ok(fuse.list('No other answer').includes('- line 9: without the rule `never if`'), fuse.stdout);
       // Text is quoted as it is, also with backticks, and a trial does not go on forever.
-      const quoted = test('## Facts\n- a("`x`", 1)\n- a(y, 1)\n## Rules\n### b(?n)\n- a("`x`", ?n)\n- a(?z, ?n)\n- ?n < 2\n## Questions\n- b(?n)\n');
+      const quoted = test('## Facts\n- a("`x`", 1)\n- a(y, 1)\n## Rules\n### b(?n) if\n- a("`x`", ?n)\n- a(?z, ?n)\n- ?n < 2\n## Questions\n- b(?n)\n');
       assert.ok(quoted.stdout.includes('line 6: without ``a("`x`", ?n)``'), quoted.stdout);
-      const grows = test('## Facts\n- n(1)\n- n(2)\n- n(3)\n- n(4)\n- n(5)\n- n(6)\n- n(7)\n- n(8)\n- one(1)\n## Rules\n### t(?a, ?b, ?c, ?d)\n- one(?a)\n- one(?b)\n- n(?a)\n- n(?b)\n- n(?c)\n- n(?d)\n- ?a + ?b + ?c + ?d > 0\n## Questions\n- t(1, 1, 1, 1)\n', '--max-inferences', '900');
+      const grows = test('## Facts\n- n(1)\n- n(2)\n- n(3)\n- n(4)\n- n(5)\n- n(6)\n- n(7)\n- n(8)\n- one(1)\n## Rules\n### t(?a, ?b, ?c, ?d) if\n- one(?a)\n- one(?b)\n- n(?a)\n- n(?b)\n- n(?c)\n- n(?d)\n- ?a + ?b + ?c + ?d > 0\n## Questions\n- t(1, 1, 1, 1)\n', '--max-inferences', '900');
       assert.ok(grows.list('Not finished').some((line) => line.startsWith('- line 13: without `one(?a)`')), grows.stdout + grows.stderr);
       assert.match(test(page.join('\n'), '--stats').stderr, /"trials":5\}/);
       // What it cannot test.
-      const failing = test([...page, '## Checks', '### young(?p)', '- age(?p, 1)', ''].join('\n'));
+      const failing = test([...page, '## Checks', '### young(?p) only if', '- age(?p, 1)', ''].join('\n'));
       assert.deepEqual([failing.code, failing.stdout], [1, '']);
       assert.match(failing.stderr, /--test-checks: a check fails already; repair the page first: .*line 20: Logic Markdown: failed check young\(\?p\)/);
       assert.match(cli(['--test-checks', 'test/programs/socrates.jsonld']).stderr, /tests the checks of Logic Markdown/);
@@ -150,7 +155,7 @@ export const tests = {
   'the checks of the Logic Markdown examples notice every mistake tried that changes an answer'() {
     for (const { name, files, ...entry } of JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'))) {
       // These four take most of the time, for the many cases or signatures they hold.
-      if (!name.endsWith('-md') || entry.stream_messages || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md'].includes(name)) continue;
+      if (!name.endsWith('-md') || entry.stream_messages || entry.halt_code || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md'].includes(name)) continue;
       const profiles = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].filter((profile) => entry[profile]).map((profile) => '--' + profile);
       const { code, stdout, stderr } = cli(['--test-checks', ...profiles, ...(files ?? [name + '.md']).map((file) => 'examples/' + file)]);
       assert.equal(code, 0, name + stderr);
@@ -186,7 +191,7 @@ export const tests = {
     for (const [name, from, to] of [
       ['discount', '- ?age >= 65', '- ?age >= 40'], ['loan-limit', '- loan(Noor, sander)', '- loan(Zed, sander)'],
       ['complex', '- ?real = ?a * ?c - ?b * ?d', '- ?real = ?a * ?c + ?b * ?d'], ['first-swallow', '- ?first = min(', '- ?first = max('],
-      ['pigeonhole', '- hole(west)\n', '- hole(west)\n- hole(attic)\n'], ['beetle', '### beautiful(?car)\n\n- blue(?car)\n', ''],
+      ['pigeonhole', '- hole(west)\n', '- hole(west)\n- hole(attic)\n'], ['beetle', '### beautiful(?car) if\n\n- blue(?car)\n', ''],
     ]) {
       const page = readFileSync(new URL('../examples/' + name + '-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
       assert.ok(page.includes(from), name);
@@ -195,14 +200,65 @@ export const tests = {
     }
   },
 
+  'a rule never if ends the run with its conditions, in the answers, the explanation, the proof and its check'() {
+    const page = (facts, rule = '- shut(?d)\n- state(?d, open)') => '## Facts\n- state(A, locked)\n' + facts + '## Rules\n### shut(?d) if\n- state(?d, locked)\n### never if\n' + rule + '\n## Questions\n- shut(?d)\n';
+    const loaded = compile(page('- state(A, open)\n')), said = 'The rule never if on line 7 says that this cannot be: shut(A) and state(A, open).\n';
+    const plain = run(loaded.program), { proof, haltCode, stdout } = run(loaded.program, { proof: true });
+    assert.deepEqual([haltCode, plain.haltCode], [65, 65]);
+    assert.ok(writeMd(plain, loaded).endsWith('has an answer.\n\n' + said), writeMd(plain, loaded));
+    assert.ok(explainMd(loaded, proof).endsWith(said + '\n## Evidence\n\n- shut(A) follows from state(A, locked) (fare.md, line 5).\n- state(A, open) is a given fact.\n- state(A, locked) is a given fact.\n'));
+    assert.ok(reportToMd(loaded, checkProof(loaded.program, proof)).includes(said));
+    assert.ok(checkProof(loaded.program, mdToProof(loaded, proofToMd(loaded, proof))).valid);
+    // A page that is in order cannot be said to contradict itself, nor the other way around.
+    const sound = compile(page('- state(B, open)\n'));
+    assert.equal(run(sound.program).haltCode, null);
+    assert.equal(checkProof(sound.program, proof).valid, false);
+    // A proof of a page with a fuse does not say that the page is consistent.
+    assert.match(checkProof(sound.program, run(sound.program, { proof: true }).proof).note, /does not show whether/);
+    assert.equal(checkProof(loaded.program, proof.replace("'open'", "'locked'")).valid, false);
+    assert.ok(stdout.includes("'false'"));
+    // Totals and calculations read as the page writes them.
+    const total = compile(page('- state(B, locked)\n', '- 2 <= count(state(?d, locked))'));
+    assert.match(writeMd(run(total.program), total), /cannot be: 2 = count\(state\(\?d, locked\)\) and 2 \\<= 2\.\n$/);
+    // Of several pages, the file is named. The listing states the same program.
+    const both = compileMd([[page('- state(A, open)\n'), 'one.md'], ['## Questions\n- shut(A)\n', 'two.md']]);
+    assert.match(writeMd(run(both.program), both), /never if on line 7 of one\.md says/);
+    assert.match(loaded.text, /^contradiction\(\[/m);
+  },
+
+  'a rule never if excludes the cases in which its conditions hold'() {
+    const page = (rules) => compile('## Facts\n- car(beetle)\n## Rules\n### green(?c) or blue(?c) if\n- car(?c)\n### never if\n- green(?c)\n' + rules + '## Questions\n- certain blue(?c)\n');
+    const excluded = page(''), none = page('### never if\n- blue(?c)\n');
+    assert.match(writeMd(run(excluded.program, { proof: true }), excluded), /- certain blue\(beetle\)\n$/);
+    const { proof, haltCode } = run(none.program, { proof: true });
+    assert.equal(haltCode, 65);
+    assert.ok(!explainMd(none, proof).includes('The rule never if'));
+    assert.match(explainMd(none, proof), /No case is left, given /);
+    // Amounts are excluded in the same way.
+    const amounts = compile('## Facts\n- parent(Ann)\n## Rules\n### income(?p) >= 5 if\n- parent(?p)\n### rich(?p) if\n- parent(?p)\n- income(?p) >= 20\n### never if\n- parent(?p)\n- income(?p) < 20\n## Questions\n- certain rich(?p)\n');
+    assert.match(writeMd(run(amounts.program, { proof: true }), amounts), /- certain rich\(Ann\)\n$/);
+  },
+
+  'Logic Markdown says how to end the heading of a rule, a check and a fuse'() {
+    const facts = '## Facts\n- p(A)\n', ask = '\n## Questions\n- p(?x)\n';
+    for (const [text, message] of [
+      ['## Rules\n### q(?x)\n- p(?x)', /line 4: .*conditions follow, so end the heading of this rule with if$/], ['## Rules\n### q(A) if', /line 4: .*list the conditions after if as bullets, or leave out if/],
+      ['## Rules\n### q(?x) only if\n- p(?x)', /line 4: .*only if belongs under ## Checks/], ['## Rules\n### never\n- p(?x)', /line 4: .*write ### never if/],
+      ['## Rules\n### never if\n- p(?x)\n- some ?y', /line 6: .*concludes nothing/], ['## Rules\n### q(?x) or r(?x) if\n- p(?x)\n### never if\n- q(?x)\n- certain r(?x)', /line 8: .*cannot have certain beside/],
+      ['## Checks\n### p(?x)\n- p(?x)', /line 4: .*end its heading with only if, as in ### p\(\?x\) only if/], ['## Checks\n### p(?x) if\n- p(?x)', /line 4: .*only if/],
+      ['## Checks\n### never if\n- p(?x)', /line 4: .*write ### never if under ## Rules/], ['## Expectations\n### never if', /line 4: .*write this rule under ## Rules/],
+      ['## Expectations\n### q(?x) if', /line 4: .*write this rule under ## Rules/],
+    ]) assert.throws(() => compile(facts + text + ask), message, text);
+  },
+
   'Logic Markdown says how to write a check'() {
-    const page = '## Facts\n- p(1)\n## Rules\n### a(?x) or b(?x)\n- p(?x)\n## Questions\n- p(?x)\n## Checks\n';
+    const page = '## Facts\n- p(1)\n## Rules\n### a(?x) or b(?x) if\n- p(?x)\n## Questions\n- p(?x)\n## Checks\n';
     for (const [check, message] of [
-      ['- p(1)', /give the relation to check in a ### heading/], ['### p(?x)', /line 9: .*a check needs a condition/],
-      ['### open a(?x)\n- p(?x)', /a check is about a relation, or about certain/], ['### p(?x)\n- a(?x)', /line 10: .*a case decides a, so write certain a/],
-      ['### p(?x)\n- never a(?x)', /write certain never a/], ['### p(?x)\n- not a(?x)', /write not certain a/],
-      ['### p(?x)\n- some ?y', /a check cannot introduce a new thing/], ['### p(?x)\n- p(?x)\n- ?y > 1', /\?y needs a positive body relation/],
-      ['### q(?x)\n- p(?x)', /unknown relation q/],
+      ['- p(1)', /give the relation to check in a ### heading/], ['### p(?x) only if', /line 9: .*a check needs a condition/],
+      ['### open a(?x) only if\n- p(?x)', /a check is about a relation, or about certain/], ['### p(?x) only if\n- a(?x)', /line 10: .*a case decides a, so write certain a/],
+      ['### p(?x) only if\n- never a(?x)', /write certain never a/], ['### p(?x) only if\n- not a(?x)', /write not certain a/],
+      ['### p(?x) only if\n- some ?y', /a check cannot introduce a new thing/], ['### p(?x) only if\n- p(?x)\n- ?y > 1', /\?y needs a positive body relation/],
+      ['### q(?x) only if\n- p(?x)', /unknown relation q/],
     ]) assert.throws(() => compile(page + check + '\n'), message, check);
     assert.throws(() => compile(page.replace('## Checks', '## Check')), /write the heading as ## Checks/);
   },
@@ -238,7 +294,7 @@ export const tests = {
 
   'Logic Markdown explains a comparison of dates and rejects a proof with another date'() {
     const loaded = compile(['## Facts', '- due(Water, 2026-12-01)', '- due(Gas, 2027-01-15)',
-      '## Rules', '### late(?bill)', '- due(?bill, ?day)', '- ?day < 2026-12-24', '## Questions', '- late(?bill)'].join('\n'));
+      '## Rules', '### late(?bill) if', '- due(?bill, ?day)', '- ?day < 2026-12-24', '## Questions', '- late(?bill)'].join('\n'));
     const { proof } = run(loaded.program, { proof: true });
     assert.match(explainMd(loaded, proof), /late\(Water\) follows from due\(Water, 2026-12-01\) and 2026-12-01 \\< 2026-12-24 \(fare\.md, line 5\)/);
     const forged = proof.replaceAll("struct('$date', 2026, 12, 1)", "struct('$date', 2026, 11, 1)");
@@ -255,7 +311,7 @@ export const tests = {
     };
     for (const date of ['1900-02-28', '2000-02-28', '2000-02-29', '2024-02-28', '2023-12-31', '0004-02-29']) add(number(date), 1);
     for (let i = 0; i < 60; i++) add(Math.floor(first + 5000 + (last - first - 10000) * (i * 0.6180339 % 1)), (i * 7919) % 5000 - 2500);
-    const loaded = compile(['## Facts', ...facts, '## Rules', '### r(?a, ?b, ?n)', '- d(?a, ?k)', '- ?b = ?a + ?k', '- ?n = ?a - ?b', '## Questions', '- r(?a, ?b, ?n)'].join('\n'));
+    const loaded = compile(['## Facts', ...facts, '## Rules', '### r(?a, ?b, ?n) if', '- d(?a, ?k)', '- ?b = ?a + ?k', '- ?n = ?a - ?b', '## Questions', '- r(?a, ?b, ?n)'].join('\n'));
     const result = run(loaded.program, { proof: true });
     assert.deepEqual(writeMd(result, loaded).split('\n').filter((line) => line.startsWith('- ')).sort(), expected.sort());
     assert.ok(checkProof(loaded.program, result.proof).valid);
@@ -282,7 +338,7 @@ export const tests = {
       [rule('?age + young < 18'), /arithmetic requires numbers, found young/],
       [rule('?age < ?limit'), /\?limit needs a positive body relation or an earlier calculation/],
     ]) assert.throws(() => compile(source), message);
-    const recursive = '## Facts\n- n(1)\n## Rules\n### n(?y)\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
+    const recursive = '## Facts\n- n(1)\n## Rules\n### n(?y) if\n- n(?x)\n- ?y = ?x + 1\n## Questions\n- n(?x)';
     assert.throws(() => compile(recursive), /line 6: .*cannot depend on its own result through n/);
     // A recursive rule can still compare expressions, which adds no value.
     assert.ok(run(compile(recursive.replace('?y = ?x + 1', '?x + 1 > 1').replace('n(?y)', 'n(?x)')).program));
@@ -296,7 +352,7 @@ export const tests = {
   },
 
   'a reference in brackets means the same page as its link, and a wrong one names its line'() {
-    const page = (cell, end = '') => `## Facts\n- age(${cell}, 16)\n\n## Rules\n### young(?x)\n- age(?x, ?y)\n- ?y < 18\n## Questions\n- young(${cell})\n${end}`;
+    const page = (cell, end = '') => `## Facts\n- age(${cell}, 16)\n\n## Rules\n### young(?x) if\n- age(?x, ?y)\n- ?y < 18\n## Questions\n- young(${cell})\n${end}`;
     const link = compile(page('[Ada](https://example.org/ada)')), reference = compile(page('[Ada]', '\n[ada]: https://example.org/ada\n'));
     assert.equal(reference.text, link.text);
     assert.ok(checkProof(link.program, run(reference.program, { proof: true }).proof).valid);
@@ -315,7 +371,7 @@ export const tests = {
     const inputs = [
       [page(['- likes([Ada_L](https://example.org/a_b?x=1,2), Tea)']), 'one.md'],
       [page(['- lives([Countess](https://example.org/a_b?x=1,2), "[x](https://example.org/)")']) +
-        '\n## Rules\n### both(?who, ?what, ?where)\n- likes(?who, ?what)\n- lives(?who, ?where)\n## Questions\n- both(?who, ?what, ?where)', 'two.md'],
+        '\n## Rules\n### both(?who, ?what, ?where) if\n- likes(?who, ?what)\n- lives(?who, ?where)\n## Questions\n- both(?who, ?what, ?where)', 'two.md'],
     ];
     const loaded = compileMd(inputs);
     const answer = writeMd(run(loaded.program), loaded);
@@ -323,7 +379,7 @@ export const tests = {
   },
 
   'Logic Markdown writes a calculation back with the parentheses it needs and says where one is undefined'() {
-    const page = (condition, value = 4) => ['## Facts', '- n(' + value + ')', '## Rules', '### r(?y)', '- n(?x)',
+    const page = (condition, value = 4) => ['## Facts', '- n(' + value + ')', '## Rules', '### r(?y) if', '- n(?x)',
       '- ?y = ' + condition, '## Questions', '- r(?y)'].join('\n');
     for (const [source, shown] of [
       ['(?x + 1) * 2 ^ 3 ^ 1', '40 = (4 + 1) \\* 2 ^ 3 ^ 1'],
@@ -353,8 +409,8 @@ export const tests = {
     const shortest = (text) => text.includes('.') ? text.replace(/0+$/, '').replace(/\.$/, '') : text;
     const rows = Array.from({ length: 60 }, () => [value(), value()]);
     const page = ['## Facts', ...rows.map(([a, b], k) => '- n(' + [k, spell(a), spell(b)].join(', ') + ')'),
-      '## Rules', '### r(?k, ?s, ?d, ?p, ?f)', '- n(?k, ?a, ?b)', '- ?s = ?a + ?b', '- ?d = ?a - ?b', '- ?p = ?a * ?b', '- ?f = floor(?a)',
-      '### less(?k)', '- n(?k, ?a, ?b)', '- ?a < ?b', '## Questions', '- r(?k, ?s, ?d, ?p, ?f)', '- less(?k)'].join('\n');
+      '## Rules', '### r(?k, ?s, ?d, ?p, ?f) if', '- n(?k, ?a, ?b)', '- ?s = ?a + ?b', '- ?d = ?a - ?b', '- ?p = ?a * ?b', '- ?f = floor(?a)',
+      '### less(?k) if', '- n(?k, ?a, ?b)', '- ?a < ?b', '## Questions', '- r(?k, ?s, ?d, ?p, ?f)', '- less(?k)'].join('\n');
     const loaded = compile(page), result = run(loaded.program, { proof: true }), text = writeMd(result, loaded);
     const zero = (t) => /^-?0*$/.test(t) ? '0' : t;
     const [expected, less] = [[], []];
@@ -373,7 +429,7 @@ export const tests = {
   },
 
   'Logic Markdown rejects a proof with another decimal total'() {
-    const loaded = compile(['## Facts', '- n(0.1)', '## Rules', '### r(?y)', '- n(?x)', '- ?y = ?x + 0.2', '## Questions', '- r(?y)'].join('\n'));
+    const loaded = compile(['## Facts', '- n(0.1)', '## Rules', '### r(?y) if', '- n(?x)', '- ?y = ?x + 0.2', '## Questions', '- r(?y)'].join('\n'));
     const proof = run(loaded.program, { proof: true }).proof;
     assert.equal(checkProof(loaded.program, proof).valid, true);
     assert.ok(proof.includes('decimal(3, 1)'));
@@ -393,7 +449,7 @@ export const tests = {
   },
 
   'Logic Markdown says why it refuses an introduced thing'() {
-    const rule = (...conditions) => ['## Facts', '- person(Ann)', '## Rules', '### has(?p, ?q)',
+    const rule = (...conditions) => ['## Facts', '- person(Ann)', '## Rules', '### has(?p, ?q) if',
       ...conditions.map((text) => '- ' + text), '## Questions', '- has(?p, ?q)'].join('\n');
     assert.throws(() => compile(rule('person(?p)')), /\?q needs a positive body relation, a calculation or some \?q/);
     assert.throws(() => compile(rule('person(?p)', 'some ?q', 'some ?q')), /line 7: .*already introduced by some/);
@@ -418,7 +474,7 @@ export const tests = {
   'Logic Markdown distinguishes given edges from the steps of a recursive relation'() {
     const loaded = compile([
       '## Facts', '- edge(A, B)', '- edge(B, A)',
-      '## Rules', '### edge(?a, ?c)', '- edge(?a, ?b)', '- edge(?b, ?c)',
+      '## Rules', '### edge(?a, ?c) if', '- edge(?a, ?b)', '- edge(?b, ?c)',
       '## Questions', '- edge(?x, ?y)', '- edge(A, ?p)', '## Expectations', '- [x] edge(A, A)',
     ].join('\n'));
     const result = run(loaded.program, { proof: true });
@@ -524,9 +580,9 @@ export const tests = {
 
   'why not names the first condition that fails in each rule, and the facts that come closest'() {
     const page = '## Facts\n- person(Bob)\n- person(Eve)\n- age(Bob, 40)\n- age(Eve, 12)\n- suspended(Eve)\n- fine(Eve, 2)\n- fine(Eve, 3)\n- student(Carol)\n' +
-      '## Rules\n### discount(?p)\n- person(?p)\n- age(?p, ?years)\n- ?years < 18\n- not blocked(?p)\n### blocked(?p)\n- suspended(?p)\n' +
-      '### owes(?p, ?sum)\n- person(?p)\n- ?sum = sum(?f for fine(?p, ?f))\n### boss(?p, ?b)\n- person(?p)\n- some ?b\n### either(?p) or other(?p)\n- student(?p)\n' +
-      '### loop(?p)\n- loop(?p)\n### listed(?p)\n- person(?p)\n- student(?p)\n## Questions\n- discount(?p)\n- owes(Bob, ?sum)\n';
+      '## Rules\n### discount(?p) if\n- person(?p)\n- age(?p, ?years)\n- ?years < 18\n- not blocked(?p)\n### blocked(?p) if\n- suspended(?p)\n' +
+      '### owes(?p, ?sum) if\n- person(?p)\n- ?sum = sum(?f for fine(?p, ?f))\n### boss(?p, ?b) if\n- person(?p)\n- some ?b\n### either(?p) or other(?p) if\n- student(?p)\n' +
+      '### loop(?p) if\n- loop(?p)\n### listed(?p) if\n- person(?p)\n- student(?p)\n## Questions\n- discount(?p)\n- owes(Bob, ?sum)\n';
     const why = (goal) => whyNotMd(compileMd([[page, 'p.md']], [], null, goal)).stdout;
     for (const [goal, ...reasons] of [
       ['discount(Bob)', 'person(Bob) and age(Bob, 40) hold, but 40 \\< 18 does not.'],
@@ -561,7 +617,7 @@ export const tests = {
   },
 
   'a forged count or sum does not check, and an explanation names the facts'() {
-    const page = '## Facts\n- m(Ann)\n- m(Bob)\n- loan(Ann, saw, 0.10)\n- loan(Ann, drill, 0.20)\n## Rules\n### r(?p, ?n, ?s)\n- m(?p)\n- ?n = count(loan(?p, ?t, ?c))\n- ?s = sum(?c for loan(?p, ?t, ?c))\n## Questions\n- r(?p, ?n, ?s)\n';
+    const page = '## Facts\n- m(Ann)\n- m(Bob)\n- loan(Ann, saw, 0.10)\n- loan(Ann, drill, 0.20)\n## Rules\n### r(?p, ?n, ?s) if\n- m(?p)\n- ?n = count(loan(?p, ?t, ?c))\n- ?s = sum(?c for loan(?p, ?t, ?c))\n## Questions\n- r(?p, ?n, ?s)\n';
     const loaded = compile(page), { proof } = run(loaded.program, { proof: true });
     assert.equal(checkProof(loaded.program, proof).valid, true);
     for (const [from, to] of [["'Ann', 2, decimal(3, 1)", "'Ann', 1, decimal(3, 1)"], ["'Ann', 2, decimal(3, 1)", "'Ann', 2, decimal(4, 1)"], ["'Bob', 0, 0", "'Bob', 1, 0"], ["['drill', decimal(2, 1)], ", '']]) {
@@ -575,7 +631,7 @@ export const tests = {
   },
 
   'a total asked again for every match keeps its proof small'() {
-    const page = '## Facts\n' + Array.from({ length: 120 }, (_, i) => `- pay(p${i % 3}, x${i}, ${i}.25)\n`).join('') + '## Rules\n### r(?p, ?s)\n- pay(?p, ?x, ?v)\n- ?s = sum(?w for pay(?p, ?y, ?w))\n## Questions\n- r(?p, ?s)\n';
+    const page = '## Facts\n' + Array.from({ length: 120 }, (_, i) => `- pay(p${i % 3}, x${i}, ${i}.25)\n`).join('') + '## Rules\n### r(?p, ?s) if\n- pay(?p, ?x, ?v)\n- ?s = sum(?w for pay(?p, ?y, ?w))\n## Questions\n- r(?p, ?s)\n';
     const { answers, proof } = run(compile(page).program, { proof: true });
     assert.equal(answers.length, 3);
     assert.ok(proof.length < 400_000, String(proof.length));

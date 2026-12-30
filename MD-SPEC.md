@@ -66,9 +66,9 @@ ends the preceding section. Six exact level two titles open logical sections.
 | --- | --- |
 | `## Data` | Each bullet names a relation for an RDF property or class. |
 | `## Facts` | Each bullet states one fact. |
-| `## Rules` | Each level three heading gives one rule head, or alternatives. |
+| `## Rules` | Each level three heading gives one rule head, or alternatives, with `if` before conditions. `never if` is a fuse. |
 | `## Questions` | Each bullet asks one question. |
-| `## Checks` | Each level three heading names answers, and its bullets the conditions they must meet. |
+| `## Checks` | Each level three heading names answers and ends with `only if`. Its bullets are the conditions they must meet. |
 | `## Expectations` | Each bullet tests one ground question. |
 
 Three more titles, `## Credential`, `## Presentation` and `## Verification`, make a page sign, present or
@@ -99,7 +99,7 @@ or fact changes the answers. Reject the following lines outside fences and comme
   level two inside a logical section are exempt.
 - A heading below level two in a logical section that reads as a rule head, except a level three heading under `## Rules` or `## Checks`. It does when each of its
   alternatives is a relation directly followed by its values in parentheses, with or without `never`, or a comparison that starts
-  with a name directly followed by an opening parenthesis. Under `## Facts`, a single relation without `never` is
+  with a name directly followed by an opening parenthesis. Leave out `if` or `only if` at its end first. The heading `never if` reads as a rule head too. Under `## Facts`, a single relation without `never` and `if` is
   exempt, because answers copied there have their question as heading.
 - A line of only `=` or only `-` directly after a line that resembles one of the six titles.
 
@@ -417,6 +417,17 @@ variables in parentheses. Commas inside quoted strings and links do not
 separate arguments. Whitespace around arguments is optional.
 Every relation named by a word must have a fact, a rule head or an item under `## Data`, and one consistent arity.
 
+```markdown
+### discount(?person) if
+
+- passenger(?person, ?age)
+- ?age < 18
+```
+
+A level three heading under `## Rules` is a **rule head**, and the bullets below it are its conditions. It ends with whitespace and
+the word `if` exactly when there are conditions. A heading with conditions and without `if`, one with `if` and without conditions, and one with
+`only if`, which belongs to the checks of [Section 6.1](#61-checks), are errors.
+
 Each bullet below a rule head is a positive atom, `not` followed by
 whitespace and an atom, `some` followed by whitespace and a variable, a
 comparison between two expressions, or a form of [Section 4.1](#41-alternatives-and-cases) or [4.2](#42-unknown-amounts).
@@ -544,6 +555,20 @@ the bodies of its rules, directly or through other rules. Reject a rule with an
 assignment or an existential variable when a relation in its body is or depends on the relation of its
 head. Recursion therefore introduces no new values, the chase terminates and every evaluation is finite.
 
+The heading `never if` makes a **fuse**. It says that its conditions never hold together.
+
+```markdown
+### never if
+
+- state(?door, locked)
+- state(?door, open)
+```
+
+When they do, for some values of the variables, the facts and rules contradict each other. No question has an answer, and the run ends as
+[Section 5](#5-answers) describes. A fuse concludes nothing that a rule, question or check can use, so `some` is an error in it. It
+needs a positive atom or a total, and at least one condition. The heading `never` alone is an error.
+A fuse is `contradiction` of [LS Section 8.5](https://eyereasoner.github.io/eyemind/LS-SPEC#85-contradictions).
+
 ### 4.1 Alternatives and cases
 
 A rule can say that at least one of several atoms holds without saying which,
@@ -553,7 +578,7 @@ the alternatives turn out.
 ```markdown
 ## Rules
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
@@ -597,6 +622,10 @@ A condition `certain L` counts as a positive atom. Each variable of a
 condition `never A` must occur in a positive atom. A rule without
 conditions is allowed when its head has alternatives or a denial and no variables.
 
+A fuse with a condition that a case decides does not end the run by itself. It excludes the cases in which its conditions hold, so
+`never if` with `green(?car)` and `rusty(?car)` says that no green car is rusty. The run ends when no case is left. Such a fuse must not also have a
+condition `certain L` or `not certain L`.
+
 The meaning is that of [LS Section 6.5](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases),
 with `certain L` as `certain(L)` and `open L` as `open_case(L, Case)`. An atom that no
 rule can reach is neither certain nor open. When no case is left, the facts and
@@ -609,15 +638,15 @@ A comparison can be about amounts that no fact gives. A question then asks
 what holds whatever they are.
 
 ```markdown
-### income(?parent) >= 0
+### income(?parent) >= 0 if
 
 - parent(?parent)
 
-### income(?parent) <= 24000
+### income(?parent) <= 24000 if
 
 - parent(?parent)
 
-### within(student)
+### within(student) if
 
 - income(Ann) + income(Bob) <= 49482.95
 ```
@@ -704,6 +733,14 @@ with the name of a file. With streaming, the answer to each message has its own 
 
 When no case is left, the document has the sentence `The facts and rules contradict each other,
 so no question has an answer.` on one line in place of the questions, and the exit status is 65.
+When the conditions of a fuse hold, an empty line and one more sentence follow. It names the line of the fuse, and its file when
+there are several, and gives the conditions with their values:
+
+```markdown
+The rule never if on line 28 says that this cannot be: state(front door, locked) and state(front door, open).
+```
+
+A run may name any fuse whose conditions hold, with any values for which they do.
 
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
 `'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
@@ -734,13 +771,14 @@ the answers in a second way that can disagree with the first.
 ```markdown
 ## Checks
 
-### order(?kind, ?pizzas)
+### order(?kind, ?pizzas) only if
 
 - slices(?perPizza)
 - ?pizzas * ?perPizza >= sum(?slices for guest(?guest, ?slices, ?kind))
 ```
 
-The heading is an atom, or `certain` with a literal. The bullets are conditions as in
+The heading is an atom, or `certain` with a literal, followed by whitespace and `only if`. It is an error without these last words, because
+a check does not conclude its heading: it says what must be true of every answer. The bullets are conditions as in
 [Section 4](#4-rules), at least one, that can use the variables of the heading. The
 check **holds** for an answer to the heading when some values of the other variables
 meet all conditions, and otherwise it **fails** for that answer. The heading can name any relation. One
@@ -752,7 +790,7 @@ A check concludes nothing that a rule, question or other check can use. In a che
 - a relation that a case decides needs `certain`, in the heading and in the conditions.
 
 Every check runs in every run. After the questions, the answer document has the heading `## Check results` and a
-list with one item per check, in order: a box, the text of the heading, a colon, a space and the result.
+list with one item per check, in order: a box, the text of the heading without `only if`, a colon, a space and the result.
 
 | Answers to the heading | Box | Result |
 | --- | --- | --- |
@@ -851,7 +889,7 @@ whose current list is needed.
 ```markdown
 ## Rules
 
-### mayBorrow(?person, chainsaw)
+### mayBorrow(?person, chainsaw) if
 
 - born(?person, ?year)
 - 2027 - ?year > 18

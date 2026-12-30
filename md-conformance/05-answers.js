@@ -131,7 +131,7 @@ conformance("MD: text that looks like an introduced thing stays apart", [
     "## Facts",
     "- person(\"*p 1*\")",
     "## Rules",
-    "### has(?x, ?p)",
+    "### has(?x, ?p) if",
     "- person(?x)",
     "- some ?p",
     "## Questions",

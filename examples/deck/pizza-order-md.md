@@ -56,20 +56,20 @@ Every pizza has eight slices.
 
 ## Rules
 
-### demand(?kind, ?wanted)
+### demand(?kind, ?wanted) if
 
 - guest(?somebody, ?number, ?kind)
 - ?wanted = sum(?slices for guest(?guest, ?slices, ?kind))
 
 A shop sells whole pizzas, so round up.
 
-### order(?kind, ?pizzas)
+### order(?kind, ?pizzas) if
 
 - demand(?kind, ?wanted)
 - slices(?perPizza)
 - ?pizzas = ceiling(?wanted / ?perPizza)
 
-### total(?pizzas)
+### total(?pizzas) if
 
 - ?pizzas = sum(?number for order(?kind, ?number))
 
@@ -83,7 +83,7 @@ A shop sells whole pizzas, so round up.
 Go back to the guests, without the rule for the demand. The order is enough
 for them, and one pizza less is not.
 
-### order(?kind, ?pizzas)
+### order(?kind, ?pizzas) only if
 
 - slices(?perPizza)
 - ?pizzas * ?perPizza >= sum(?slices for guest(?guest, ?slices, ?kind))
@@ -91,7 +91,7 @@ for them, and one pizza less is not.
 
 Nobody is forgotten: there is an order for what each guest eats.
 
-### guest(?guest, ?slices, ?kind)
+### guest(?guest, ?slices, ?kind) only if
 
 - order(?kind, ?pizzas)
 - ?pizzas > 0

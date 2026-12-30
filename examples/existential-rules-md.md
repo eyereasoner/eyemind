@@ -27,16 +27,16 @@ Dan and Fay are children of Eve.
 
 Every person has some parent. The parents of Ann and Bob are different things.
 
-### hasParent(?child, ?parent)
+### hasParent(?child, ?parent) if
 
 - person(?child)
 - some ?parent
 
-### hasParent(?child, ?parent)
+### hasParent(?child, ?parent) if
 
 - knownParent(?child, ?parent)
 
-### sibling(?one, ?other)
+### sibling(?one, ?other) if
 
 - hasParent(?one, ?parent)
 - hasParent(?other, ?parent)
@@ -44,23 +44,23 @@ Every person has some parent. The parents of Ann and Bob are different things.
 
 The invoice depends on the customer alone. Carl orders twice and gets one.
 
-### invoice(?customer, ?invoice)
+### invoice(?customer, ?invoice) if
 
 - ordered(?customer, ?product)
 - some ?invoice
 
 An unnamed thing can take part in further rules like any other.
 
-### meeting(?one, ?other, ?meeting)
+### meeting(?one, ?other, ?meeting) if
 
 - colleague(?one, ?other)
 - some ?meeting
 
-### attends(?person, ?meeting)
+### attends(?person, ?meeting) if
 
 - meeting(?person, ?other, ?meeting)
 
-### attends(?person, ?meeting)
+### attends(?person, ?meeting) if
 
 - meeting(?other, ?person, ?meeting)
 
@@ -77,21 +77,21 @@ Two people are siblings of each other, and nobody is their own sibling. Every
 person has a parent. A customer who ordered something has one invoice, and two
 people attend a meeting.
 
-### sibling(?one, ?other)
+### sibling(?one, ?other) only if
 
 - sibling(?other, ?one)
 - 0 = count(sibling(?one, ?one))
 
-### person(?person)
+### person(?person) only if
 
 - hasParent(?person, ?parent)
 
-### invoice(?customer, ?invoice)
+### invoice(?customer, ?invoice) only if
 
 - ordered(?customer, ?product)
 - 1 = count(invoice(?customer, ?any))
 
-### attends(?person, ?meeting)
+### attends(?person, ?meeting) only if
 
 - 2 = count(attends(?anybody, ?meeting))
 

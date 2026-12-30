@@ -29,6 +29,7 @@ export function statementText(kind, head, body, renderGoals = arrayGoals) {
   if (kind === 'fact') return `fact(${javascript(head)})`;
   if (kind === 'query') return `query(${javascript(head)})`;
   const goals = renderGoals(body);
+  if (kind === 'contradiction') return `contradiction(${goals})`;
   if (kind === 'backward') return `implied_by(${javascript(head)}, ${body.length ? goals : "'true'"})`;
   return `${kind === 'restricted' ? 'restricted' : 'implies'}(${goals}, ${javascript(head)})`;
 }

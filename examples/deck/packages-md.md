@@ -126,12 +126,12 @@ What the workshop knows itself.
 
 A report is about the message with the digest it gives, or about itself.
 
-### about(?report, ?it, ?message)
+### about(?report, ?it, ?message) if
 
 - reportedDigest(?it, ?digest, ?report)
 - digest(?message, ?digest)
 
-### about(?report, ?it, ?report)
+### about(?report, ?it, ?report) if
 
 - itself(?it, ?report)
 
@@ -139,12 +139,12 @@ A party signed a message when eyemind verified the signature, or when a report
 says so that a party with the right to check has signed. That second rule uses its own
 result. For a message that reports about itself, this is a circle.
 
-### signer(?message, ?party)
+### signer(?message, ?party) if
 
 - signed(?message, ?key)
 - holder(?key, ?party)
 
-### signer(?message, ?party)
+### signer(?message, ?party) if
 
 - unchecked(?message, ?key)
 - holder(?key, ?party)
@@ -153,17 +153,17 @@ result. For a message that reports about itself, this is a circle.
 - signer(?report, ?checker)
 - mayCheck(?checker)
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) if
 
 - signer(?message, ?party)
 - mayState(?party, ?statement)
 
-### meantFor(?message, ?purpose)
+### meantFor(?message, ?purpose) if
 
 - itself(?it, ?message)
 - purpose(?it, ?purpose, ?message)
 
-### mayUse(?person, ?machine)
+### mayUse(?person, ?machine) if
 
 - booked(?person, ?machine, ?booking)
 - accepted(?booking, [booked])
@@ -171,7 +171,7 @@ result. For a message that reports about itself, this is a circle.
 - accepted(?course, [trained on])
 - meantFor(?course, [machine access])
 
-### mayNotUse(?person, ?machine)
+### mayNotUse(?person, ?machine) if
 
 - booked(?person, ?machine, ?booking)
 - accepted(?booking, [booked])
@@ -179,25 +179,25 @@ result. For a message that reports about itself, this is a circle.
 
 Why a message about a course does not count.
 
-### course(?message, ?number)
+### course(?message, ?number) if
 
 - trainedOn(?person, ?machine, ?message)
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 
-### unused(?number, "changed after it was signed")
+### unused(?number, "changed after it was signed") if
 
 - course(?message, ?number)
 - broken(?message, ?key)
 - not accepted(?message, [trained on])
 
-### unused(?number, "signed with a key that nobody else has checked")
+### unused(?number, "signed with a key that nobody else has checked") if
 
 - course(?message, ?number)
 - unchecked(?message, ?key)
 - not accepted(?message, [trained on])
 
-### unused(?number, "not meant for access to machines")
+### unused(?number, "not meant for access to machines") if
 
 - course(?message, ?number)
 - accepted(?message, [trained on])
@@ -213,7 +213,7 @@ Why a message about a course does not count.
 
 Whoever may use a machine has a course whose message the page does not reject.
 
-### mayUse(?person, ?machine)
+### mayUse(?person, ?machine) only if
 
 - trainedOn(?person, ?machine, ?message)
 - course(?message, ?number)
@@ -221,26 +221,26 @@ Whoever may use a machine has a course whose message the page does not reject.
 
 No message counts when it was changed after somebody signed it.
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) only if
 
 - 0 = count(broken(?message, ?key))
 
 A booking gives access or it does not.
 
-### mayNotUse(?person, ?machine)
+### mayNotUse(?person, ?machine) only if
 
 - booked(?person, ?machine, ?message)
 - 0 = count(mayUse(?person, ?machine))
 
 A message about a course counts, or there is one reason why not.
 
-### trainedOn(?person, ?machine, ?message)
+### trainedOn(?person, ?machine, ?message) only if
 
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 - count(accepted(?message, [trained on])) * count(itself(?it, ?message), purpose(?it, [machine access], ?message)) + count(unused(?number, ?reason)) = 1
 
-### unused(?number, ?reason)
+### unused(?number, ?reason) only if
 
 - number(?envelope, ?number)
 - payload(?envelope, ?message)

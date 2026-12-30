@@ -768,6 +768,14 @@
     "description": "Recursive backward ancestry selected by a query"
   },
   {
+    "name": "fuse-md",
+    "files": [
+      "fuse-md.md"
+    ],
+    "description": "A sensor says that a door is locked and another that it is open, so a page answers nothing and names both readings",
+    "halt_code": 65
+  },
+  {
     "name": "fuse-n3",
     "files": [
       "fuse-n3.n3"

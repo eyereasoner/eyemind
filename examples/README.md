@@ -41,6 +41,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [A restricted route through a cycle](https://eyereasoner.github.io/eyemind/examples/deck/paths-pl) (Prolog) — A recursive rule restricted to a final link to Ada finds who reaches her in a three-person cycle, without concluding that Ada reaches herself
 - [A rule that makes a rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule) (Logic Script) — A rule whose head is an implies term switches on a rule that waits for a dog
 - [An inconsistent door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-n3) (Notation3) — A locked and open door triggers an integrity violation
+- [An inconsistent door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-md) (Logic Markdown) — A sensor says that a door is locked and another that it is open, so a page answers nothing and names both readings
 - [An integrity constraint](https://eyereasoner.github.io/eyemind/examples/deck/integrity) (Logic Script) — A contradiction over a negative JSON-LD balance halts the run with 'false'
 - [Atoms, strings and numbers](https://eyereasoner.github.io/eyemind/examples/deck/values-pl) (Prolog) — The record that holds the string "42" is selected rather than the atom or the integer, alongside every record and a label with an IRI
 - [Backward](https://eyereasoner.github.io/eyemind/examples/deck/backward) (Logic Script) — Backward definitions inside forward bodies

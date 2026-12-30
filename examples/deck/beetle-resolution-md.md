@@ -38,21 +38,21 @@ which does it establish?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### nice(?car) or pretty(?car)
+### nice(?car) or pretty(?car) if
 
 - green(?car)
 
 Two properties would make the car beautiful, and it is not.
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - blue(?car)
 
-### beautiful(?car)
+### beautiful(?car) if
 
 - pretty(?car)
 
@@ -70,7 +70,7 @@ Two properties would make the car beautiful, and it is not.
 Nothing stays open. Every car has one colour and one property, and the other
 two are ruled out.
 
-### car(?car)
+### car(?car) only if
 
 - certain green(?car)
 - certain never blue(?car)

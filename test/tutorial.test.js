@@ -26,7 +26,7 @@ export const tests = {
       // Of the compiled program and of the long presentation the text quotes a part, and says so.
       if (args.includes('--program') || command === 'rule.md noor.md birth.json') assert.ok(stdout.includes(answer), `${command}:\n${stdout}${stderr}`);
       else assert.equal((stdout + stderr).trimEnd(), answer.trimEnd(), command);
-      assert.equal(code, { 'expect.md': 1, 'trainers.md': 1, 'timetable.md': 1, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
+      assert.equal(code, { 'expect.md': 1, 'trainers.md': 1, 'timetable.md': 65, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
     }
   },
 

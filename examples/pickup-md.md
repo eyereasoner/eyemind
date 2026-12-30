@@ -36,13 +36,13 @@ The school closes at six.
 
 Compare the departure with the time I reach the stop.
 
-### whyNot(?train, ?bus, "I reach the stop after the bus leaves", ?atStop, ?leaves)
+### whyNot(?train, ?bus, "I reach the stop after the bus leaves", ?atStop, ?leaves) if
 
 - train(?train, ?arrived, ?atStop)
 - bus(?bus, ?leaves, ?atSchool)
 - ?atStop > ?leaves
 
-### whyNot(?train, ?bus, "I reach school after it closes", ?atSchool, ?closing)
+### whyNot(?train, ?bus, "I reach school after it closes", ?atSchool, ?closing) if
 
 - train(?train, ?arrived, ?atStop)
 - bus(?bus, ?leaves, ?atSchool)
@@ -50,7 +50,7 @@ Compare the departure with the time I reach the stop.
 - ?atStop <= ?leaves
 - ?atSchool > ?closing
 
-### inTime(?train, ?bus, ?atStop, ?leaves, ?atSchool)
+### inTime(?train, ?bus, ?atStop, ?leaves, ?atSchool) if
 
 - train(?train, ?arrived, ?atStop)
 - bus(?bus, ?leaves, ?atSchool)
@@ -60,13 +60,13 @@ Compare the departure with the time I reach the stop.
 
 Of the journeys that work, keep those with the latest train.
 
-### canLeaveLater(?train)
+### canLeaveLater(?train) if
 
 - inTime(?train, ?bus, ?stop, ?departure, ?time)
 - inTime(?later, ?otherBus, ?otherStop, ?otherDeparture, ?otherTime)
 - ?later > ?train
 
-### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
+### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool) if
 
 - inTime(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
 - not canLeaveLater(?train)
@@ -81,7 +81,7 @@ Of the journeys that work, keep those with the latest train.
 Follow the clock along the whole journey, and compare with the last train of
 all the journeys that work.
 
-### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
+### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool) only if
 
 - pickupBy(?closing)
 - ?train < ?atStop
@@ -92,7 +92,7 @@ all the journeys that work.
 
 With every train, each bus gets me there in time or has one reason why not.
 
-### train(?train, ?arrived, ?atStop)
+### train(?train, ?arrived, ?atStop) only if
 
 - count(bus(?bus, ?leaves, ?atSchool)) = count(inTime(?train, ?anyBus, ?stop, ?departure, ?time)) + count(whyNot(?train, ?otherBus, ?reason, ?arrival, ?deadline))
 

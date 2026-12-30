@@ -12,7 +12,7 @@
 
 ## Rules
 
-### retrieved(?message, ?document, ?date)
+### retrieved(?message, ?document, ?date) if
 
 - digest(?message, ?digest)
 - about(?it, ?digest, "default graph", ?report)
@@ -23,7 +23,7 @@
 
 Every message here that a report is about has an origin.
 
-### about(?it, ?digest, "default graph", ?report)
+### about(?it, ?digest, "default graph", ?report) only if
 
 - count(digest(?message, ?digest)) = count(digest(?message, ?digest), retrieved(?message, ?document, ?date))
 

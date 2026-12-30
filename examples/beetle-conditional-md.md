@@ -17,45 +17,45 @@ checks together. Which vehicles must we inspect?
 
 One of the two holds, and nobody says which.
 
-### green(?vehicle) or blue(?vehicle)
+### green(?vehicle) or blue(?vehicle) if
 
 - kind(?vehicle, ?kind)
 
-### matte(?vehicle) or glossy(?vehicle)
+### matte(?vehicle) or glossy(?vehicle) if
 
 - kind(?vehicle, van)
 
 The finishes of a compact car depend on its colour, and so does the test.
 
-### matte(?vehicle) or glossy(?vehicle)
+### matte(?vehicle) or glossy(?vehicle) if
 
 - kind(?vehicle, compact)
 - green(?vehicle)
 
-### metallic(?vehicle) or pearl(?vehicle)
+### metallic(?vehicle) or pearl(?vehicle) if
 
 - kind(?vehicle, compact)
 - blue(?vehicle)
 
-### paint_test(?vehicle)
+### paint_test(?vehicle) if
 
 - kind(?vehicle, compact)
 - green(?vehicle)
 - matte(?vehicle)
 
-### paint_test(?vehicle)
+### paint_test(?vehicle) if
 
 - kind(?vehicle, compact)
 - green(?vehicle)
 - glossy(?vehicle)
 
-### coating_test(?vehicle)
+### coating_test(?vehicle) if
 
 - kind(?vehicle, compact)
 - blue(?vehicle)
 - metallic(?vehicle)
 
-### coating_test(?vehicle)
+### coating_test(?vehicle) if
 
 - kind(?vehicle, compact)
 - blue(?vehicle)
@@ -63,25 +63,25 @@ The finishes of a compact car depend on its colour, and so does the test.
 
 For a van the two tests alternate.
 
-### paint_test(?vehicle)
+### paint_test(?vehicle) if
 
 - kind(?vehicle, van)
 - green(?vehicle)
 - matte(?vehicle)
 
-### coating_test(?vehicle)
+### coating_test(?vehicle) if
 
 - kind(?vehicle, van)
 - green(?vehicle)
 - glossy(?vehicle)
 
-### coating_test(?vehicle)
+### coating_test(?vehicle) if
 
 - kind(?vehicle, van)
 - blue(?vehicle)
 - matte(?vehicle)
 
-### paint_test(?vehicle)
+### paint_test(?vehicle) if
 
 - kind(?vehicle, van)
 - blue(?vehicle)
@@ -89,56 +89,56 @@ For a van the two tests alternate.
 
 Each of these tests calls for an inspection.
 
-### inspect(?vehicle)
+### inspect(?vehicle) if
 
 - paint_test(?vehicle)
 
-### inspect(?vehicle)
+### inspect(?vehicle) if
 
 - coating_test(?vehicle)
 
 A truck needs two checks at once, unless it is blue.
 
-### inspect(?vehicle)
+### inspect(?vehicle) if
 
 - kind(?vehicle, truck)
 - blue(?vehicle)
 
-### matte(?vehicle) or glossy(?vehicle)
+### matte(?vehicle) or glossy(?vehicle) if
 
 - kind(?vehicle, truck)
 - green(?vehicle)
 
-### texture(?vehicle)
-
-- kind(?vehicle, truck)
-- green(?vehicle)
-- matte(?vehicle)
-
-### thickness(?vehicle)
+### texture(?vehicle) if
 
 - kind(?vehicle, truck)
 - green(?vehicle)
 - matte(?vehicle)
 
-### inspect(?vehicle)
+### thickness(?vehicle) if
+
+- kind(?vehicle, truck)
+- green(?vehicle)
+- matte(?vehicle)
+
+### inspect(?vehicle) if
 
 - texture(?vehicle)
 - thickness(?vehicle)
 
-### shine(?vehicle)
+### shine(?vehicle) if
 
 - kind(?vehicle, truck)
 - green(?vehicle)
 - glossy(?vehicle)
 
-### adhesion(?vehicle)
+### adhesion(?vehicle) if
 
 - kind(?vehicle, truck)
 - green(?vehicle)
 - glossy(?vehicle)
 
-### inspect(?vehicle)
+### inspect(?vehicle) if
 
 - shine(?vehicle)
 - adhesion(?vehicle)
@@ -152,7 +152,7 @@ A truck needs two checks at once, unless it is blue.
 
 No vehicle of any kind is forgotten, and no colour is settled.
 
-### kind(?vehicle, ?kind)
+### kind(?vehicle, ?kind) only if
 
 - certain inspect(?vehicle)
 - not certain green(?vehicle)

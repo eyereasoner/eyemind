@@ -50,20 +50,20 @@ The group has 28 children and a budget.
 
 The coach is one price for everybody. Each child needs a ticket.
 
-### cost(?outing, ?total)
+### cost(?outing, ?total) if
 
 - outing(?outing, ?coach, ?ticket)
 - group(?children, ?budget)
 - ?total = ?coach + ?ticket * ?children
 
-### affordable(?outing, ?total, ?left)
+### affordable(?outing, ?total, ?left) if
 
 - cost(?outing, ?total)
 - group(?children, ?budget)
 - ?left = ?budget - ?total
 - ?left >= 0
 
-### tooExpensive(?outing, ?missing)
+### tooExpensive(?outing, ?missing) if
 
 - cost(?outing, ?total)
 - group(?children, ?budget)
@@ -81,13 +81,13 @@ Spend the money again. The coach, the tickets and what is left make up the
 budget, and a trip that is too expensive costs the budget and what is missing.
 No trip is in both lists.
 
-### affordable(?outing, ?total, ?left)
+### affordable(?outing, ?total, ?left) only if
 
 - outing(?outing, ?coach, ?ticket)
 - group(?children, ?budget)
 - ?coach + ?ticket * ?children + ?left = ?budget
 
-### tooExpensive(?outing, ?missing)
+### tooExpensive(?outing, ?missing) only if
 
 - outing(?outing, ?coach, ?ticket)
 - group(?children, ?budget)

@@ -86,7 +86,7 @@ function program(next) {
       return { text: `${never ? 'never ' : ''}${atom}(it)`, atom, never };
     };
     const heads = Array.from({ length: 1 + next(2) }, literal), body = Array.from({ length: next(3) }, literal);
-    rules.push(`### ${heads.map(({ text }) => text).join(' or ')}\n\n- thing(it)\n${body.map(({ text }) => `- ${text}\n`).join('')}`);
+    rules.push(`### ${heads.map(({ text }) => text).join(' or ')} if\n\n- thing(it)\n${body.map(({ text }) => `- ${text}\n`).join('')}`);
     clauses.push([...heads, ...body.map(({ atom, never, row }) => (atom ? { atom, never: !never } : { row: denial(row) }))]);
   }
   // Every atom can hold, so each question has an answer.
@@ -97,7 +97,7 @@ function program(next) {
 }
 
 const document = (rules, questions) =>
-  `## Facts\n- parent(Ann, 2)\n- parent(Bob, 0.5)\n## Rules\n### income(?p) >= 0\n- parent(?p, ?n)\n${rules}\n## Questions\n${questions}`;
+  `## Facts\n- parent(Ann, 2)\n- parent(Bob, 0.5)\n## Rules\n### income(?p) >= 0 if\n- parent(?p, ?n)\n${rules}\n## Questions\n${questions}`;
 const compiled = (text) => compileMd([[text, 'page.md']]);
 const answers = (text) => {
   const loaded = compiled(text);
@@ -145,7 +145,7 @@ export const tests = {
   },
 
   'refusals about unknown amounts say what to write instead'() {
-    const ok = (condition) => `### ok(?p)\n- parent(?p, ?n)\n- ${condition}`;
+    const ok = (condition) => `### ok(?p) if\n- parent(?p, ?n)\n- ${condition}`;
     for (const [rules, message] of [
       [ok('income(?p) * income(?p) > 1'), /multiplied only by a known number/],
       [ok('income(?p) / 2 > 1'), /multiply the other side instead/],
@@ -154,16 +154,16 @@ export const tests = {
       [ok('income(?p, 3) > 1'), /inconsistent arity for income/],
       [ok('income(?p) > 1.5e0'), /needs integers or decimals/],
       ['### never income(Ann) > 3\n' + ok('?n > 0'), /turn the comparison around/],
-      ['### income(?p) = 3 or ok(?p)\n- parent(?p, ?n)', /one rule with >= and one with <=/],
-      ['### ?n > 3\n- parent(?p, ?n)\n' + ok('?n > 0'), /is about an unknown amount/],
-      ['### parent(?p) >= 1\n- parent(?p, ?n)\n' + ok('?n > 0'), /parent is a relation/],
-      [ok('income(?p) > 1') + '\n### tax(?p) > 1\n- parent(?p, ?n)\n- certain ok(?p)', /cannot lead to a comparison of unknown amounts/],
+      ['### income(?p) = 3 or ok(?p) if\n- parent(?p, ?n)', /one rule with >= and one with <=/],
+      ['### ?n > 3 if\n- parent(?p, ?n)\n' + ok('?n > 0'), /is about an unknown amount/],
+      ['### parent(?p) >= 1 if\n- parent(?p, ?n)\n' + ok('?n > 0'), /parent is a relation/],
+      [ok('income(?p) > 1') + '\n### tax(?p) > 1 if\n- parent(?p, ?n)\n- certain ok(?p)', /cannot lead to a comparison of unknown amounts/],
     ]) assert.throws(() => answers(document(rules, '- certain ok(?p)')), message, rules);
     assert.throws(() => answers(document(ok('income(?p) > 1'), '- certain income(Ann) > 1')), /asks about a relation/);
   },
 
   'an explanation writes the comparisons as a reader would'() {
-    const loaded = compiled(document('### 2 * income(?p) <= 0.5 * ?n\n- parent(?p, ?n)\n### low(?p)\n- parent(?p, ?n)\n- income(?p) < 0.51', '- certain low(?p)'));
+    const loaded = compiled(document('### 2 * income(?p) <= 0.5 * ?n if\n- parent(?p, ?n)\n### low(?p) if\n- parent(?p, ?n)\n- income(?p) < 0.51', '- certain low(?p)'));
     const { proof } = run(loaded.program, { ...LIMITS, proof: true });
     const text = explainMd(loaded, proof).replaceAll('\\', '');
     for (const part of ['certain low(Ann) in every case', 'low(Ann) or income(Ann) >= 0.51', 'income(Ann) <= 0.5', 'income(Ann) >= 0']) assert.ok(text.includes(part), `${part}\n${text}`);
@@ -171,7 +171,7 @@ export const tests = {
   },
 
   'a proof about other amounts is rejected'() {
-    const text = (limit) => document(`### income(?p) <= ${limit}\n- parent(?p, ?n)\n### low(all)\n- income(Ann) + income(Bob) <= 100`, '- certain low(?x)');
+    const text = (limit) => document(`### income(?p) <= ${limit} if\n- parent(?p, ?n)\n### low(all) if\n- income(Ann) + income(Bob) <= 100`, '- certain low(?x)');
     const right = compiled(text(50)), wrong = compiled(text(51)), { proof } = run(right.program, { ...LIMITS, proof: true });
     assert.ok(checkProof(right.program, proof).valid);
     assert.ok(!checkProof(wrong.program, proof).valid);

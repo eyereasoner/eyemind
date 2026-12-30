@@ -379,6 +379,8 @@ export class Solver {
     this.reported = new Map();
     this.stats = { inferences: 0, rounds: 0, derived: 0 };
     this.haltCode = null;
+    // The clause and the premises, all of which hold, that ended the run.
+    this.halt = null;
     this.maxDepth = options.maxDepth || 1000000;
     // Semi-naive forward reasoning: while a rule's body is searched with a
     // window, each of its goals sees only the derived facts in its window,
@@ -1188,7 +1190,7 @@ export class Solver {
     const add = (fact) => {
       if (match(goal, fact, env) && !redundant()) {
         const conclusions = flattenConjunction(copyResolved(clause.head, env));
-        const claim = conclusions.includes('true') ? copyResolved(goal, env) : null;
+        const claim = conclusions.includes('true') || conclusions.includes('false') ? copyResolved(goal, env) : null;
         found.push([conclusions, NO_NODES, NO_NODES, claim, null]);
       }
       env.undo(0);
@@ -1504,7 +1506,7 @@ export class Solver {
         children = [...prefix, ...nodes].map((node) => resolveNode(node, answerEnv));
       }
       if (this.recording || clause.templates.length) bindings = [...names].map(([name, value]) => [name, copyResolved(value, answerEnv)]);
-      const claim = conclusions.some((item) => item === 'true') ? copyResolved(conjunction(body), answerEnv) : null;
+      const claim = conclusions.some((item) => item === 'true' || item === 'false') ? copyResolved(conjunction(body), answerEnv) : null;
       // A restricted firing keeps its guard, checked again once reasoning ends.
       const guard = clause.guard === null || !unresolved.size ? null : copyResolved(body[body.length - 1], answerEnv);
       const chosen = this.chosen !== null ? [...this.chosen] : null;
@@ -1629,6 +1631,7 @@ export class Solver {
           if (conclusion === 'false') {
             this.derived.push(new Node(conclusion, by, bindings, children, null, true));
             this.haltCode = 65;
+            this.halt = { by, uses: flattenConjunction(claim) };
             return 'halt';
           }
           const node = new Node(conclusion, by, bindings, children, null, true);
@@ -1874,6 +1877,7 @@ function reason(program, goalInputs, options) {
     proofReport: report,
     stats: solver.stats,
     haltCode: solver.haltCode,
+    halt: solver.halt,
   });
 }
 

@@ -47,19 +47,19 @@ date that anybody wrote down.
 
 ## Rules
 
-### arrival(?year, ?first)
+### arrival(?year, ?first) if
 
 - seen(?someone, ?year, ?day)
 - ?first = min(?date for seen(?observer, ?year, ?date))
 
-### firstSeenBy(?year, ?observer)
+### firstSeenBy(?year, ?observer) if
 
 - arrival(?year, ?first)
 - seen(?observer, ?year, ?first)
 
 The stay runs from the first to the last sighting.
 
-### stay(?year, ?days)
+### stay(?year, ?days) if
 
 - arrival(?year, ?first)
 - ?days = max(?date for seen(?observer, ?year, ?date)) - ?first
@@ -74,14 +74,14 @@ The stay runs from the first to the last sighting.
 
 Go through the list again. Nobody saw a swallow before the arrival.
 
-### seen(?observer, ?year, ?day)
+### seen(?observer, ?year, ?day) only if
 
 - arrival(?year, ?first)
 - ?day >= ?first
 
 Count the days of the stay from the arrival, and somebody saw a swallow then.
 
-### stay(?year, ?days)
+### stay(?year, ?days) only if
 
 - arrival(?year, ?first)
 - seen(?observer, ?year, ?last)
@@ -89,7 +89,7 @@ Count the days of the stay from the arrival, and somebody saw a swallow then.
 
 The first date of the first observer is the first date of all.
 
-### firstSeenBy(?year, ?observer)
+### firstSeenBy(?year, ?observer) only if
 
 - ?own = min(?date for seen(?observer, ?year, ?date))
 - ?own = min(?date for seen(?anybody, ?year, ?date))

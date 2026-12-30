@@ -302,12 +302,13 @@ With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and
 reports too. It can quote messages instead of believing them, and say which
 signer may state what. A proof shows that an answer follows from the rules, and a check on
 the page can show that a rule is wrong: it looks at each answer in a second way, and says
-which rules both ways share.
+which rules both ways share. The words after a heading keep them apart: a rule concludes its heading `if` its conditions
+hold, a check says that an answer is right `only if` they do, and `never if` names what cannot be, and stops the page.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),
 the facts list passengers, their ages and whether they hold a valid ticket.
-The heading `discount(?person)` appears twice. One list of conditions
+The heading `discount(?person) if` appears twice. One list of conditions
 covers passengers under 18, the other those aged 65 or over. Both lists
 require a valid ticket.
 
@@ -386,7 +387,7 @@ essential when information from many sources is combined.
 Can a mechanic sign an inspection order before she knows the colour of
 the car? A Volkswagen Beetle is green or blue. In Logic Markdown, Notation3,
 Logical English and Logic Script a rule can conclude just that. The Logic Markdown heading
-`### green(?car) or blue(?car)` says that at least one of the two holds and
+`### green(?car) or blue(?car) if` says that at least one of the two holds and
 not which. If green requires inspection and blue does too, the question `certain inspect(?car)` has the
 answer yes. We can sign the order and leave the colour blank. In Logical
 English the rule reads `a car is green or the car is blue`, and the question

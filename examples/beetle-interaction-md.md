@@ -14,28 +14,28 @@ them as an inclusive choice.
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### green(?car) or striped(?car)
+### green(?car) or striped(?car) if
 
 - car(?car)
 
 A blue car with stripes needs an inspection.
 
-### inspect(?car)
+### inspect(?car) if
 
 - blue(?car)
 - striped(?car)
 
 A green car and an inspected one are both accounted for.
 
-### accounted_for(?car)
+### accounted_for(?car) if
 
 - green(?car)
 
-### accounted_for(?car)
+### accounted_for(?car) if
 
 - inspect(?car)
 
@@ -49,7 +49,7 @@ A green car and an inspected one are both accounted for.
 
 Every car is accounted for, and neither reason is settled.
 
-### car(?car)
+### car(?car) only if
 
 - certain accounted_for(?car)
 - not certain green(?car)

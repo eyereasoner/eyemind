@@ -70,11 +70,11 @@ The fee is for ordering a copy.
 
 ## Rules
 
-### back(?loan)
+### back(?loan) if
 
 - returned(?loan, ?date)
 
-### overdue(?loan)
+### overdue(?loan) if
 
 - loan(?loan)
 - due(?loan, ?date)
@@ -82,7 +82,7 @@ The fee is for ordering a copy.
 - ?today > ?date
 - not back(?loan)
 
-### reminder(?name, ?title, ?cost)
+### reminder(?name, ?title, ?cost) if
 
 - overdue(?loan)
 - borrower(?loan, ?member)
@@ -102,7 +102,7 @@ The fee is for ordering a copy.
 
 An overdue loan is at least one day late, and nothing says that it came back.
 
-### overdue(?loan)
+### overdue(?loan) only if
 
 - today(?today)
 - due(?loan, ?date)
@@ -111,13 +111,13 @@ An overdue loan is at least one day late, and nothing says that it came back.
 
 There are as many reminders as overdue loans.
 
-### overdue(?loan)
+### overdue(?loan) only if
 
 - count(reminder(?name, ?title, ?cost)) = count(overdue(?any))
 
 Without the fee, the reminder names the price of the book.
 
-### reminder(?name, ?title, ?cost)
+### reminder(?name, ?title, ?cost) only if
 
 - title(?book, ?title)
 - price(?book, ?price)

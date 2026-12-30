@@ -90,58 +90,58 @@ Nobody may state a required clearance in a message.
 
 ## Rules
 
-### says(?message, [requester])
+### says(?message, [requester]) if
 
 - requester(?request, ?person, ?message)
 
-### says(?message, [department])
+### says(?message, [department]) if
 
 - department(?request, ?department, ?message)
 
-### says(?message, [clearance])
+### says(?message, [clearance]) if
 
 - clearance(?person, ?level, ?message)
 
-### says(?message, [same as])
+### says(?message, [same as]) if
 
 - sameAs(?department, ?other, ?message)
 
-### says(?message, [required clearance])
+### says(?message, [required clearance]) if
 
 - claimedMinimum(?department, ?level, ?message)
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) if
 
 - says(?message, ?statement)
 - signed(?message, ?key)
 - holder(?key, ?party)
 - mayState(?party, ?statement)
 
-### ignored(?number, ?statement)
+### ignored(?number, ?statement) if
 
 - says(?message, ?statement)
 - not accepted(?message, ?statement)
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 
-### minimum(?department, ?level)
+### minimum(?department, ?level) if
 
 - requires(?department, ?level)
 
-### minimum(?department, ?level)
+### minimum(?department, ?level) if
 
 - sameAs(?department, ?other, ?message)
 - accepted(?message, [same as])
 - requires(?other, ?level)
 
-### asks(?person, ?department, ?request)
+### asks(?person, ?department, ?request) if
 
 - requester(?request, ?person, ?message)
 - department(?request, ?department, ?message)
 - accepted(?message, [requester])
 - accepted(?message, [department])
 
-### granted(?person, ?department)
+### granted(?person, ?department) if
 
 - asks(?person, ?department, ?request)
 - clearance(?person, ?level, ?message)
@@ -149,7 +149,7 @@ Nobody may state a required clearance in a message.
 - minimum(?department, ?minimum)
 - ?level >= ?minimum
 
-### refused(?person, ?department)
+### refused(?person, ?department) if
 
 - asks(?person, ?department, ?request)
 - not granted(?person, ?department)
@@ -165,7 +165,7 @@ Nobody may state a required clearance in a message.
 Go straight to the signature. Whoever gets in asked for it, and has a clearance in a
 message with a valid signature of the HR office.
 
-### granted(?person, ?department)
+### granted(?person, ?department) only if
 
 - requester(?request, ?person, ?asked)
 - department(?request, ?department, ?asked)
@@ -175,24 +175,24 @@ message with a valid signature of the HR office.
 
 No accepted message says what a department requires.
 
-### accepted(?message, ?statement)
+### accepted(?message, ?statement) only if
 
 - 0 = count(claimedMinimum(?department, ?level, ?message))
 
 Every request is granted or refused, and every statement is accepted or ignored.
 
-### requester(?request, ?person, ?message)
+### requester(?request, ?person, ?message) only if
 
 - department(?request, ?department, ?message)
 - 1 = count(granted(?person, ?department)) + count(refused(?person, ?department))
 
-### says(?message, ?statement)
+### says(?message, ?statement) only if
 
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
 - 1 = count(accepted(?message, ?statement)) + count(ignored(?number, ?statement))
 
-### claimedMinimum(?department, ?level, ?message)
+### claimedMinimum(?department, ?level, ?message) only if
 
 - payload(?envelope, ?message)
 - number(?envelope, ?number)
@@ -201,7 +201,7 @@ Every request is granted or refused, and every statement is accepted or ignored.
 The HR office gave whoever is refused less than the highest clearance that a
 department requires, or nothing.
 
-### refused(?person, ?department)
+### refused(?person, ?department) only if
 
 - sum(?level for clearance(?person, ?level, ?message), signed(?message, ?key), holder(?key, [HR office])) < max(?minimum for requires(?any, ?minimum))
 

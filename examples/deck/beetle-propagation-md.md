@@ -37,27 +37,27 @@ we say about the finish?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
 Each colour comes with its own finish.
 
-### matte(?car)
+### matte(?car) if
 
 - green(?car)
 
-### glossy(?car)
+### glossy(?car) if
 
 - blue(?car)
 
 Either finish makes the car varnished.
 
-### varnished(?car)
+### varnished(?car) if
 
 - matte(?car)
 
-### varnished(?car)
+### varnished(?car) if
 
 - glossy(?car)
 
@@ -71,7 +71,7 @@ Either finish makes the car varnished.
 
 Every car is varnished, and matte can still go either way.
 
-### car(?car)
+### car(?car) only if
 
 - certain varnished(?car)
 - not certain matte(?car)

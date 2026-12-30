@@ -44,32 +44,32 @@ question without looking at the car?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### matte(?car) or glossy(?car)
+### matte(?car) or glossy(?car) if
 
 - car(?car)
 
 Every colour and every finish.
 
-### inspect(?car)
+### inspect(?car) if
 
 - green(?car)
 - matte(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - green(?car)
 - glossy(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - blue(?car)
 - matte(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - blue(?car)
 - glossy(?car)
@@ -84,7 +84,7 @@ Every colour and every finish.
 
 Every car needs an inspection, and neither choice is settled.
 
-### car(?car)
+### car(?car) only if
 
 - certain inspect(?car)
 - not certain green(?car)

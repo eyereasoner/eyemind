@@ -88,7 +88,7 @@ A member may borrow a tool after a course that covers it.
 
 ## Rules
 
-### mayBorrow(?person, ?tool)
+### mayBorrow(?person, ?tool) if
 
 - member(?person)
 - followed(?person, ?course)
@@ -101,7 +101,7 @@ A member may borrow a tool after a course that covers it.
 
 <!-- run borrow.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32RQWvDMAyF_4qQLylkhV5zCdthx0G3wy69qIk6B2Jr2ErTUfrfh52UtBvbTeI9PX-Sz3jEalNilCE0jNUZPTnGCvcSgoxr12KJyifFCg28WwFHXzCJMFrSeud3_hEcuz2HW5FARXqgg3IAgkaGEBnUkkIjRw4ROl2nYWPgmRqNqX6Yg4oXkbC66d_I5fYgfS8jt9lQQmOp85HGOT5bpvTih7R4_zVZbj8YNHTOcQLIeK9Dz3GqTVrxKW9Y1J8covgS6rTp6o5_1u6Zl4HfuPWVYAkzBrYDR-3EX4_z99t4KdFJm74OL9-L6Ij11gEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA31RsU7DQAz9FctZUumoxJolgoERqTCwZHEvDomUO6M7pwFV_Xd0l1RtQbDZes_P79lHPGB1bzDKFCxjdURPjrHCvYQg89a1aFD5U7HCAt56AUdfsIAw96R14xv_AI7dnsM1SKAiI1CnHIDAyhQig_akYOXAIcKg2zRcFPBEVmOq71ah8lkkbK76V3K57WQcZeY2EwzYngYfaV7lM2VRL39AF-6_pJ7bdwYNg3OcDGR7L9PIcamLFPExJyzrDw5RvIE6Jd3A0N1EWOFb25eZ347rs4lFb12-mzjqIP58n7_WNx5PBp206Xt4-gZ14Naq2QEAAA)
 
 <!-- answer -->
 
@@ -115,7 +115,7 @@ A member may borrow a tool after a course that covers it.
 ```
 
 A **fact** is a relation with values between parentheses. You choose the word. A **rule** has its conclusion as
-a heading and its conditions as the list below it. `?person` is a variable: a blank to be filled in, and the
+a heading, the word `if`, and its conditions as the list below it. `?person` is a variable: a blank to be filled in, and the
 same blank everywhere in the rule. The conditions `followed(?person, ?course)` and
 `covers(?course, ?tool)` share a course, and that is how Noor reaches the hedge trimmer, which nobody mentioned with Noor's name.
 
@@ -151,7 +151,7 @@ ticked box must be an answer. An empty box must not be.
 
 ## Rules
 
-### mayBorrow(?person, ?tool)
+### mayBorrow(?person, ?tool) if
 
 - member(?person)
 - covers(?course, ?tool)
@@ -168,7 +168,7 @@ ticked box must be an answer. An empty box must not be.
 
 <!-- run expect.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32QQYsCMQyF_0pILjNQBa9zGRDco6Ae1UPtZFGYNtJ2nBHxv4tVsbOHveXxvuQlueEFq5nCIJ03jNUNnbaMFfJwZhOntkGFkYeIFRLBjzYx7NzOTcCyPbAvliK-zPRG2yR_pW2l5yYBCsxRn1zQPRjpfOCEGLmwD8Uf68uWzyAiWHcth1dNYPV1Lt5LX9Rn9kGcgjqKtOVoq7eXx9Sf8V-cCFYdh3gS9znqv-lEsEhf0VnHdthnXeNjU_wWcmCj7cjHu0IrzfPjeH8AsrTxMo0BAAA) and it refuses to answer:
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA3WQQQvCMAyF_0pILxtUwesuA0GPgnpUD7WLOFgbaTs3Ef-7WCd2greE9728JHe8YjGT6Ll1mrC4o1WGsEDqL6TD1FQoMVAfsEAhYKl08Hu7txMwZI7kshWzy5N-q0xsT9w03FEVAQn6rGrrVQeaW-cpIpqv5Hz2I33Z_BUkBGzahvy7FmDUbc7OcZeVF3KerYQyMDc51KfRYoOcJpWfhLdjGL9uyYea7eeufwEDvoiPUYlj1x8S1_jeGL-DFNgqM9LxIdFw9Xo6Pp6mzOa_kAEAAA) and it refuses to answer:
 
 <!-- answer -->
 
@@ -196,7 +196,7 @@ A check asks of every answer whether it makes sense. Do the trainers have room f
 
 ## Rules
 
-### trainers(?course, ?number)
+### trainers(?course, ?number) if
 
 - comes(?course, ?people)
 - perTrainer(?group)
@@ -208,7 +208,7 @@ A check asks of every answer whether it makes sense. Do the trainers have room f
 
 ## Checks
 
-### trainers(?course, ?number)
+### trainers(?course, ?number) only if
 
 - comes(?course, ?people)
 - perTrainer(?group)
@@ -218,7 +218,7 @@ A check asks of every answer whether it makes sense. Do the trainers have room f
 
 <!-- run trainers.md -->
 
-[▶ Run this page with a check](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA7WRvarCQBCFX2WYbTaSeAlYBTWFYK_c0mZdRw1md8L-eC-I7y7RxIiFnd2w53xnzrAXPGORp-g5Ok1YXNAqQ1hgcKqy5PzY7DDFQP8BCxQClkoHv7Ebm4FmQ17qo6qsV3-gOTpPKeR50qoNud9HhpwkLSAErGNN_jEL6DfIsidLG82WXPIaP4gNcVPTe3Z5cByb-2uHwwz2NbOTHQE_8DTdW6wi-VCx7c743EMIWBxJn75fe9TVhPmsp1pZ9noGeTKYpoMHryka3rW_htcbAzh4xtEBAAA)
+[▶ Run this page with a check](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA6WRTWvCQBCG_8owe9lItAQ8BW0OBe8tHr2s61iD2Z2wH21F_O8S3RgRBKG3Yd6PeZY94g-WRY6eo9OE5RGtMoQlBqdqS85PzAZzDPQXsEQhYKF08Cu7smPQbMhLvVO19eoXNEfnKYeiyDq1Jbe8dshp1gWEgK_YkL_OAvoLsuqTlY1mTS6Dent_YdBb4rahx_rq23FsL9vUAHPYNsxOpgS8wc10AfmM5EPNNr3kOUryf-xI718hZ9sc_o8_SrjwPu9TnSx7fQxFNphmgwdPORredB-IpzPUVFUS3AEAAA)
 
 <!-- answer -->
 
@@ -271,11 +271,11 @@ Nobody keeps a list of tools that are *not* on loan. We conclude it from the lis
 
 ## Rules
 
-### lent(?tool)
+### lent(?tool) if
 
 - onLoan(?tool, ?person)
 
-### onTheShelf(?tool)
+### onTheShelf(?tool) if
 
 - tool(?tool)
 - not lent(?tool)
@@ -288,14 +288,14 @@ Nobody keeps a list of tools that are *not* on loan. We conclude it from the lis
 
 Every tool is in one place: on the shelf or with somebody.
 
-### tool(?tool)
+### tool(?tool) only if
 
 - 1 = count(onTheShelf(?tool)) + count(onLoan(?tool, ?person))
 ```
 
 <!-- run shelf.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA21RwU7DMAz9Fcu5NKKbtGsltAOC0y4wjr2ExCgVqT0l6cY07d9RUzoY7Ga_PL_3Yp9wj82qxiRDtITNCdn0hA0mT-F92TusMdNnxgaVgidjc2q55QVkkVBZbzpO5qAviItdCD9tMM5RLL3wRgxPhBq2pv-NTrwaNsRGjwZKwcsQKE21gkCcq_WoqSf_78EC1bDeUUzCeqYLv3rajl-4GiqZZmABLPmvsFLwPFDKnXCajW5IKQUPnuxH4TzuKR6LNnQJOgZhgl0wlhoQhuwJyjZBIhy67CFJT2_ijss57lWu0XQF92Bl4Fz9s9dwd3m6tQLdMp5r7MWNZ8TzF0B5nnbiAQAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA21Ry07DMBD8ldXmkohQqddIqAcEp16gHHMxzla2cHYr22mJqv47ivMgKtw849mZ8fqKZ6y2JQbpvCasrsiqJawwGHLHTdtgiZG-I1aYZfCqdAw11_wIUcTl2ijLQV2KhWm8de4XOtU05BMW3oviUVDCQbVrdtSVsCdWxRCQZfDeOQrjOQNHHPPd4FmAPY4VptnElrA7kQ_CxTwh_GHoMLzifi41G7kBssS1_ZT-1lGIVjjMWXduk-zZkP5Kmpcz-T55gw1gGYQJTk5pqkAYoiFIOwXxcLHRQJCWPqXpN3PjVS8Qdv1SeAtPoKXjmP-pUcDDcvXfNoqa8VZiK83wqXj7AS_tm53wAQAA)
 
 <!-- answer -->
 
@@ -347,7 +347,7 @@ this way of reading the name *closed-world assumption*, and in the same volume K
 
 A loan has the day it began. Two days later the tool is due.
 
-### costs(?person, ?tool, ?total)
+### costs(?person, ?tool, ?total) if
 
 - loan(?person, ?tool, ?from)
 - today(?today)
@@ -355,7 +355,7 @@ A loan has the day it began. Two days later the tool is due.
 - ?days = ?today - ?from
 - ?total = ?days * ?perDay
 
-### overdue(?person, ?tool)
+### overdue(?person, ?tool) if
 
 - loan(?person, ?tool, ?from)
 - today(?today)
@@ -370,7 +370,7 @@ A loan has the day it began. Two days later the tool is due.
 
 Whoever is overdue has had the tool for at least three days.
 
-### overdue(?person, ?tool)
+### overdue(?person, ?tool) only if
 
 - loan(?person, ?tool, ?from)
 - today(?today)
@@ -379,7 +379,7 @@ Whoever is overdue has had the tool for at least three days.
 
 <!-- run costs.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA7VTTUvDQBD9K8PmkmoSkhSpBGsQxaPgB3jJZc1OTXCzU3Y3raX0v0s2CakKCoKngXlvZt-8x-7ZhmVJwAy1ukSW7ZniDbKMlWSsiRrBAmbx3bKMeR7c8tKaQhUqBEuC7_w0ThdhPA_TeNY1JXHl3xHpAMqK18rwbQAjJzmfOI-8CUDoWsojfOHwta5L9KfxJI3O4iNkmIqjpOsWyvPgoZXoZF257VBxA7ZCEHwHtYUXfOUqgqctdR0DklvUjmCJJNQGRItRv8sDd7ifr1EbUgHkHccVy-Wsv92d8I2x0tTMJmtyV46Ej7w16psByJ2eJfRcCPslDnHvdZCjnIxjo0raoBYtflHxR30OglNI4WKQMhh736KxNakh81-sCX9S5XlwXWH55lY9V4Qb1J31w4jLrOJiimVFGrgFidxYsJVGl6eJ_seBTwHA5RLmhWKHgDUkut_ADh8Hf8GQKQMAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51TXUvDQBD8K8vlJdUkJBGpBGsQxUfBD_AlL2dua4KX23J3aS2l_11ySUhVVOjTwc7sZHaG7NiaZUnADLW6RJbtmOINsoyVZKyJGsECZvHDsox5Htzx0ppCFSoES4Jv_TRO52F8FqbxrBtK4sq_J9IBlBWvleGbAEZOcjFxnngTgNC1lAf43OErXZfoT-tJGp3HB8iwFUdJNy2U58FjK9HZunbqUHEDtkIQfAu1hVd84yqC5w11EwOSW9SOYIkk1AZEi1Gv5YE73M9XqA2pAPKO4x7L5QzqZX--u-IHaampmU3p5O458D7yVqhvByB3lhbQcyHsRRziPtlBjnIyro1GaY1atPjNxfEWHQSnkMLl4GaI96FFY2tSQ_N_BtQRfjE2qN1UWL47qZeKcI26K2BYcc1VXEzlLEkDtyCRGwu20uhaNdF_IZCS2-OT-NIFXC3grFBsH7CGRPdvsP0nN3-NxzcDAAA)
 
 <!-- answer -->
 
@@ -440,11 +440,11 @@ chain be? A rule does not need to know. It can use its own conclusion.
 
 ## Rules
 
-### before(?first, ?course)
+### before(?first, ?course) if
 
 - needs(?course, ?first)
 
-### before(?first, ?course)
+### before(?first, ?course) if
 
 - needs(?course, ?middle)
 - before(?first, ?middle)
@@ -457,7 +457,7 @@ chain be? A rule does not need to know. It can use its own conclusion.
 
 Some course asks for the first one, and the last one asks for something.
 
-### before(?first, ?course)
+### before(?first, ?course) only if
 
 - needs(?next, ?first)
 - needs(?course, ?something)
@@ -465,7 +465,7 @@ Some course asks for the first one, and the last one asks for something.
 
 <!-- run courses.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51SPW-DMBD9K6djCZIbqSsLQ6XubVcWFx9gBe4inwmpovz3qkAgIurQbtb7st-TL3jC7NmgSh9KwuyCbDvCDEvpg5LuO4cGI50jZpgk8GrLqAUX_ARM5HRXNtaz2gEmg4GjDBQgirQzlK7iB86A2oriF9CJ2HN9px2odZ7r34UFJwm89y3pdE7gkyoJtMsrHzQayJf719T8FjeJ0n9ZO-9cO_Xa-hZqfN1bTxq98LzYRryZ7mZ6aag8jI4P6WgmwepBoZIAsSEYA0CYDFh2I9TaCVmFKh3FxnO9_0tJpnO8W-ex_BKbFoxXg524n_-C12_K9NOYSwIAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51Sy2rDMBD8lWV9iUEN9OqLD4Xe2159Ua21LSLvFq0cJ4T8e6ntPHAohd7E7MxoZ9gT7rF4NqgyxJqwOCHbnrDAWoaopNveocFEh4QFZhm82jppxRU_ARM53dSd9ax2hFlg4EtGipBEwgLlN_LDzIDahtIRaE_sub3jjhSc5_Z3YsVZBu9DIJ3fGXxSI5E2ZeOjJgPl8j_45n7j8uI48_L_qnvvXJjTraXX0bTj20CavPDS24q8KvAieumo3k2KD-lpGYLVnUIjEVJHMBmAMBmw7CYo2Bm5EVV6Sp3ndvtXTuFwXIdlOqS7oh5LuNrnFePZYC_u53rw_A0zo1n5WQIAAA)
 
 <!-- answer -->
 
@@ -490,7 +490,7 @@ eyemind repeats the rules until nothing new appears, so even a chain that bites 
 <details><summary>Answer</summary><p>Add <code>- needs(safety evening, chainsaw course)</code> to the facts. The run still ends, and one of the answers says that the chainsaw course comes before itself. So nobody can ever start it.</p></details>
 
 Can the page catch that mistake? Ask `before(?course, ?course)`, and the answers are the courses that come before themselves. A question
-only reports them, though. To make the page refuse, say what makes a timetable impossible, and that you expect it not to be.
+only reports them, though. To make the page refuse, say what can never be. `### never if` is a fuse: when its conditions hold, the page answers nothing.
 
 <!-- file timetable.md -->
 
@@ -503,36 +503,36 @@ only reports them, though. To make the page refuse, say what makes a timetable i
 
 ## Rules
 
-### before(?first, ?course)
+### before(?first, ?course) if
 
 - needs(?course, ?first)
 
-### before(?first, ?course)
+### before(?first, ?course) if
 
 - needs(?course, ?middle)
 - before(?first, ?middle)
 
-### impossible(timetable)
+### never if
 
 - before(?course, ?course)
 
 ## Questions
 
 - before(?course, ?course)
-
-## Expectations
-
-- [ ] impossible(timetable)
 ```
 
 <!-- run timetable.md -->
 
-[▶ Run this impossible timetable](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52RS2vDMBCE_8qyutigFnr1xaf23l6bHmRp3Qr0MNp1HoT89xAcu05KofQmNN_M7EpH3GLzpJHzWCxhc8RkImGD4iOJ6QI9RocahfaCDSoFL8YKb9ImPUAiclzZL-MTmx3YPBYmDUPeUQHJOVyv6m_4h6aBTU9yANpS8ulzxd4KGu6K6ssQSsHbGIins4KO-lyoantfWDS0K3SObefiCar_ZY3euTAtdu9bpCnWxyEz-y5QtbzpNXR2Lqm3i72OxOJz4j_Rz_uBrJiV4R0-fmvHk8aY3eWj8XQGIADa-AQCAAA)
+[▶ Run this impossible timetable](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52RMU_DQAyF_4rlWxrpQGLNko0d5i7X3AuclPOhs5OCqv53VKUNbRmQ2Cy_z8_P8oFnbp88a5lqD24PLCGDW7aUYWE34jFH9mz4NG7ZOXoOvelWtvJAAkTd9O8hiYY99WWqCk8fZY9KVsp4bjU_8C_Nk4YB9kWYIUnerthbwdPdouYUwjl6nUboUjvaYSgVm25IVc1Td0YpDdeRu8vuhWv-O51TjONy3v3oKi3Oghl19bnAq9HtRS8T1FIR_Yvmo-dc4ulffPwGGTT6y8sBAAA)
 
 <!-- answer -->
 
 ```text
-eyemind: timetable.md: line 28: Logic Markdown: unmet expectation [ ] impossible(timetable)
+## Answers
+
+The facts and rules contradict each other, so no question has an answer.
+
+The rule never if on line 18 says that this cannot be: before(chainsaw course, chainsaw course).
 ```
 
 Remove the third fact, and the page has no more complaints: no course comes before itself.
@@ -559,7 +559,7 @@ Every booking gets a locker. We do not know which one yet, only that there is on
 
 ## Rules
 
-### locker(?person, ?tool, ?locker)
+### locker(?person, ?tool, ?locker) if
 
 - booked(?person, ?tool)
 - some ?locker
@@ -572,14 +572,14 @@ Every booking gets a locker. We do not know which one yet, only that there is on
 
 Nobody has to share a locker.
 
-### locker(?person, ?tool, ?locker)
+### locker(?person, ?tool, ?locker) only if
 
 - 1 = count(locker(?anybody, ?any, ?locker))
 ```
 
 <!-- run lockers.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA5WQQWvDMAyF_4qQLwl4hV4DI4fCjoVu11xUW5AQ2yqWs62U_veRJmXrbb0J6b33PXTBT2y2FlWm7BibCyaKjA0GcSNn3USPFgt_F2zQGHgjV7RLXXqBo8jIvtqLZAuupyEpfdV_Lh8ULfg8hFDPDmPgfQqsy2xgIVTtibNKstAWkWChXfb1A-RRdIOoRL6L1_jDxFoGSWvBfwCMgV3Pbrw59nIUf4aeFIqA9pQZaE3ZPNV6C6_gZEqlusspnedwC_P0K6-7hFeLUfz8c7z-AAPqwqOPAQAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42QwWrDMAyGX0XIlwS8Qq-BkcNgx8K2ay6urZEQWxqWsy2UvvtIk27rabsJSZ--H53wHZu9RZUpe8LmhOwSYYNR_EhZdymgxUKfBRs0Bh6dL9pxx3dwFBkpVAeRbMH3bmB1H_WvyYtLFkIeYqwXwhh4niLpWhtYDVX7RlmFLbRFJFpo134Nw-uN53bv4lFJdN3fDE8TaRmEt4x_ODbooSc_XoiDHCXM0DuFIqC9ywRuu7L7b3DhOH-n38M9eJm4VFfM8bxILCzVD1Z3jGeLScLyfjx_AfC6o6SaAQAA)
 
 <!-- answer -->
 
@@ -601,7 +601,7 @@ Which locker it is depends on the other values in the conclusion, here the perso
 
 **Try it.** Give each person one locker, however many tools they book.
 
-<details><summary>Answer</summary><p>Make the heading <code>### locker(?person, ?locker)</code>, change the question and the check in the same way, and book a second tool for Noor. The tool is no longer in the conclusion, so both bookings lead to one locker.</p></details>
+<details><summary>Answer</summary><p>Make the heading <code>### locker(?person, ?locker) if</code>, change the question and the check in the same way, and book a second tool for Noor. The tool is no longer in the conclusion, so both bookings lead to one locker.</p></details>
 
 **Where it comes from.** The Norwegian logician Thoralf Skolem replaced "there is something" by a name built from the things it depends on. eyemind
 does the same behind the italics.
@@ -627,7 +627,7 @@ It was fine on Friday. Noor had it on Saturday and Sam on Sunday, and on Monday 
 
 ### broke(Noor) or broke(Sam)
 
-### pays(?group)
+### pays(?group) if
 
 - broke(?person)
 - group(?person, ?group)
@@ -642,14 +642,14 @@ It was fine on Friday. Noor had it on Saturday and Sam on Sunday, and on Monday 
 
 Both people who had the drill are in the group that pays.
 
-### certain pays(?group)
+### certain pays(?group) only if
 
 - 2 = count(group(?person, ?group))
 ```
 
 <!-- run broken.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA22RTWvDMAyG_4qQLwm4he0YGIENehxsvebiJaIOjSXjj31Q-t9H3ZR0a2_2K_E8EjrgJzYPGqPk0BM2B2TjCBv8CLInXrsBNSb6TtigUrAxfYodd7yCXZDsq1eRoGFnwkB8juqluDXuptaxUvCeJ4rnt4JiKqAaJMzfrXH1pcGbn1i1C2A197SeQhS-Es6JhvaP7i1TTKPwPHlPIZmR_3GX_JYunvh6zpn7YqnfF-izJAuexE8EX1bAmgGSJRjCOE1gAsHIJSg2SNakol9fdrw_08n9CE_QS-ZU3d-x7hiPGp0Mp7Ph8RejwSi10gEAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA22RQWvDMAyF_4pQLglkhe4YGIENehysvebixVodakvGdraV0v8-5qRbSnuzn8T73kMn_MRmXWOUMfSEzQlZOcIG34MciFdOY42JvhM2WBSwUX2KHXf8APsgoy9fRUINexU08SRV_8OdcjezjosCtqOlOL0LyKRsVIGE-btTrroseHWMZTsZwPAx4ae11lOIwgvmrNTQXhHfRoppEJ7D9xSSGvjKeqnfuosnXkadfV8M9Yds-izJgCfxluDLCBilIRkCHQZrQQWCgbOQaZCMShm_utS8lwmE7fGv8yM8QS8jp_J-16pjPNfoRP9eEM8_Iki_0N0BAAA)
 
 <!-- answer -->
 
@@ -673,7 +673,7 @@ No answers.
 - [x] certain pays(?group): holds for 1 answer, shares only group
 ```
 
-A heading without conditions simply states something. This one says that Noor broke the drill, or Sam did, or perhaps both.
+A heading without conditions has no `if` and simply states something. This one says that Noor broke the drill, or Sam did, or perhaps both.
 
 The garden group pays, whoever it was. `certain` asks what holds in every case. `open` asks for a case in which
 something does *not* hold, and describes one after the colon. An open case is often the more useful answer, as it
@@ -694,15 +694,15 @@ An amount can be unknown too. The repair needs a switch and a battery. Neither c
 
 ## Rules
 
-### price(?part) >= 0
+### price(?part) >= 0 if
 
 - part(?part)
 
-### price(?part) <= 12
+### price(?part) <= 12 if
 
 - part(?part)
 
-### enough(jar)
+### enough(jar) if
 
 - price(switch) + price(battery) <= 30
 
@@ -714,14 +714,14 @@ An amount can be unknown too. The repair needs a switch and a battery. Neither c
 
 Pay the highest price for every part, and it is still enough.
 
-### certain enough(jar)
+### certain enough(jar) only if
 
 - 12 * count(part(?part)) <= 30
 ```
 
 <!-- run repair.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA3WRwU7DMAyGX8VyLi100zpuFYMDEmfgvEtIzRJok8pxB9W0d0dts2lC7BZHn39_lg-4x6osMIaeDWF1QK9bwgqZOu142dZYoNCPYIVKwbM2Erd-6xfQaZYsfjsxNj_X71qEeMhHRCl46xuK81tBx85Q9jhyOTxsYHWRM__-S95voFxfRcmHfmezT815Yqbe5AW3qT55jWl3q2T32lMUF3xayBCLdv5vpFLwZMl8TdSLHkAsgXU7S1HmdPgIDLQnHibDArSvwQm4CFFc06TE5cn5yqAFlGu4ARN6L9nFqmdpPBbYhnq8Dh5_ARFPHkS5AQAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32RsU7DMBBAf-V0XhIIVVO2iMKAxAzMXYxzrQ2JHdnnQlT131ESN2So2Hzy0_M7-YRHrMoCg4teEVYntLIlrNBTJ41ftTUWyPTDWKEQ8CIVh53d2TvopOcsfBtWOp_nD8lMvs8HRAh4jw2F6Syg80ZR9jRwOTxuYQ1mv1BNF1fhhy2Um_9osi4edPYpff6HjYYUCLdpvgQOzvt1ynyLFNg4mzZT5Fkau7Qm8FmT-hqpV9kDawJtDpoCT3bYOw90JN-PkQVIW4NhMAECm6ZJxtUl-8pD4GzTzzuUG7gB5aLlbLH1HI_nAltXD9-F51-VhkwpygEAAA)
 
 <!-- answer -->
 
@@ -769,7 +769,7 @@ at the end of the page.
 
 ## Rules
 
-### mayBorrow(?person, ?tool)
+### mayBorrow(?person, ?tool) if
 
 - [followed](?person, ?course)
 - [covers](?course, ?kind)
@@ -783,7 +783,7 @@ at the end of the page.
 
 Every tool can be borrowed by somebody.
 
-### [type](?tool, ?kind)
+### [type](?tool, ?kind) only if
 
 - mayBorrow(?person, ?tool)
 
@@ -798,7 +798,7 @@ Every tool can be borrowed by somebody.
 
 <!-- run names.md -->
 
-[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42TPW-DMBCG_4plL0QC3KRDFZZIjdqxUrsCgwOXJgrcIdvEQVH-e8VHRNq0qJOR73nN4zv5zI88mvvcUK0z4NGZoyqBR91iwjLnPrdwsjziQrBXlVmTYIIBi7dUFOQgT734jUinPouzndqjUY5lVGsD6awDMzqCNql3V75JDKhtKki9uGWefpYTFIJ91AWY_luwUjXPpDU5b1WBNoQ-W1miYnZnONb7X38XGzZ9tjrsMb816Y4b9zuF9xqM3RMOfRglrm0YHYRg6x1khw59OYJuWFtjmUK2AbbpcpCzTcMMlbChvAmvl_vLIJi-di8RsZ21lYmkhJMqqwJC0p-yAqoKkEikE7ybxu-Z9mAj1gO77tCb8L9SCQ4TnYKNck8JjjObYq9QK9LPcIrukQT7jvZkJKVzLnSPHTdfLpfyYSEXi0Dn28A0aNUpQCPaRIL84vOS8vZV8MsXpDGU1jEDAAA)
+[▶ Run this page](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42TTW-CQBCG_8pkuWDCR7WHRi4mNe2xSXsFDguMlQgzZHcRifG_N3xYbLWmpyU7z7s8O5M9ir0I5o7QXKsURXAUJEsUQb9or8yEIwwejAiEZcGrTI2OKCIXwg0XBTeYxXb4xqxiB8J0K3PSsoGUa6UxnvVgyntUOravyheJETVthbEddszT73JElgUfdYF6-LaglO0zK8WNvapQaSYHVoa5mEG-uZKckOHvP93GTQdWu5yyS5n-xGm_t3ivUZucaWzF5HHuxKAx0ustprsefdmjaqGrQSoJEoSkz2EGSQuaS0w4a73z_W4ZAFPRft_vzw505UEmgK0xlQ58Hw-yrAr0WH36FXJVoE_MKqKrwdzOdAdraz2y6x69CP8rFdE43Huwls1TRNPs7rFnqBMZZnmPHpCIhs4OZOD7TdN4zWPPzZfLpf-w8BcLV2UbV7dk5MElbXWJiMTJESVn3QMRpy9S1_OQPAMAAA)
 
 <!-- answer -->
 
@@ -868,7 +868,7 @@ A section `## Data` says which of those facts the page wants, and what to call t
 
 ## Rules
 
-### fetch(?person, ?tool, ?place)
+### fetch(?person, ?tool, ?place) if
 
 - followed(?person, chainsaw course)
 - chainsaw(?tool)
@@ -882,7 +882,7 @@ A section `## Data` says which of those facts the page wants, and what to call t
 
 No chainsaw in the data is left out.
 
-### chainsaw(?tool)
+### chainsaw(?tool) only if
 
 - fetch(?person, ?tool, ?place)
 
@@ -894,7 +894,7 @@ No chainsaw in the data is left out.
 
 <!-- run fetch.md stock.ttl -->
 
-[▶ Run this page with its data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SXU_CMBSG_8rJ6Q0kcwQ1IVQjKsRLEr1lXDTdmVvo2mXtHAnhv5vuA1QCeNe0T9_znNPu8Av5OEBrqlIS8h1qkRNyTMjJNMxjDNDR1iFHxmAhnIh0pG9ApiLTVtSDmTNGDSGzIGDV7649YlNSSXsewKxQQlLDrZqDtc9hDN6EdLbNTIxSpqZ4sDSmDA4lQJqqtDTsLnxUimy7ZtBYDmYFldboAH4X-5N6oE6DT_o55985vFdkXWZ0L37NgjGYpyQ3Db80R4NMg0sJYuGEH42ixIGpXNj3d6L1r3LHd-CQOldYPhrRVuSFotCUnyN_wbJ5B0W6e5FLcEN4UtQwuUyKetKB02vgNNIYoDR5IbQfJ_LV4QNaZ-QmdE4df-BzUVKSbYHD4_nYJ2imx70HCOB9m_AAvOkCIny9jdBjHpqeg-bjDorLTKk7jy386ifzct8yuF_vA8xN7M1x_w372XJWVgMAAA)
+[▶ Run this page with its data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA4WS0WvCMBDG_5Xj-qLQKW4DMRtzm7JHYXu1PoT0uhbTXGnS1SH-7yO11aGobyH53Xffd5ct_qAYhWi5KhWh2KKROaHAhJxKB3mMITraOBQYBDCXTkYmMnegUpkZK-ve1DHrPmQWJCy725VHbEo62b-HMC20VNRwy-Zh5XWCAD6kcnavmbDWXFPcWzCX4aEFKK5KS_224KvSZPfnABqXvWlBpWUTwmmz5ET4AJ5rn0W6FKG18VmRdRmbzvs1I23JLCW1bvgFHx1kBlxKEEsn_XQ0JQ64coMu4umk2ejfY7JbbY8rEZA6V1gxHNJG5oWmAZffQ19gg1kLRaZdzjW4ITwpaxhfJ2U9bsHJLXASGQxRcV5I48eKYnn4i9axWg-c08fP-FqUlGQbEPB8WfYFmikK7wMkiC4mPIFoUkCE7_cResxDk0vQbNRCcZlp_eCxuT_9Z94e9wzuVrsQc469c9z9AW23OZZhAwAA)
 
 <!-- answer -->
 
@@ -934,7 +934,7 @@ Another shed may publish the same facts as JSON-LD. The page does not change by 
 
 <!-- run fetch.md stock.jsonld -->
 
-[▶ Run it with the JSON-LD data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SQU_jMBCF_8pocimStxXLSqi5FCjiiLR7rXsYnCkJOJ4odiioyn9fOUkLu1FbbsnMN-89j73DN0wvFXppasOY7tBRyZjihoPJp2WGCgO_B0wxSeCeAmmn3Q8wORXO03ayCCL2AgoPBKt9dR0Rn7Pd9H0Fi8qS4Y5bdY111EkSeCATfK-5EWtly9nkUaRWBwsw0tSeL4aBP41l338n0KWcLCquvTgF_5r9p3qgxsKj8xzLP2T43bAPhbh98HMpkgSWOZvXjn-UzwSFg5AzZBQorsbyJoA0Ybo_3yjWt-w-7yGFPITKp7MZv1NZWZ5K_TyLAz5ZDpB2w42cgjsikrSF69Mkba8HcH4OnGuHCo2UFbm4TkxXhwfog5jX6YsXZ788wp12ABpvjLhY0ZjCTuPNmxh6ij8ajxtqVHH0iTyfQTW2ajB6rqnKI76KBejciqyf78_aq4aPalA97LVr9IvrGnc_97pjmfn3ZZaXR2SyurD2aiR0H8sjldtfGtsostau1Q7bdauwlCyuHtu_2U__JhcEAAA)
+[▶ Run it with the JSON-LD data](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42SS0_DMAyA_4rlXoYUNvGQ0HoZMMQRCa7LDiZN10IaV03KQFP_O0rbbWjVNm5t_PnzI9ngF8ZXAh3XldIYb9BSoTHGVHuVjYsEBXr97THGKIIn8iSttJegMsqto_Vo5pnNBeQOCBbb02VAXKZN2sUFzEpDSrfcog0sgyeK4JmUd50zZWN4rZPRC3MldiVAcV05fdEnvNVGu-47grbL0azUlWMr4LBYeiDegUP3YKRjI_RtvNba-ZzttvdTjfQp80yrz5Z_4X0HuQWfaUjIU9iO0akHrv14O-Lhptman_1k58rurySGzPvSxZOJ_qaiNHrM1WoSElw07yFp-8s5BbdEIGkNd6dJWt_14PQcOJUWBSouSrJhrRgvdm_ReVaf4w_H1vx5jxtpASTeK7bhRGIMG4n3X6zoPfxIPF5Qogip7-T0GVRiI_pCq4rKLOCLcABttTzp8rtZO6v_KXvrbq9toFtcG3i83nqHmun_NfOrI5qkyo25GYiewvHA8nArsQmSpbSNtNgsG4EFJ2H12PwCUSN-KSIEAAA)
 
 <!-- answer -->
 
@@ -996,7 +996,7 @@ A catalogue files chainsaws under saws, and saws under sharp tools. It leaves th
 
 ## Rules
 
-### wearGloves(?tool)
+### wearGloves(?tool) if
 
 - kind(?tool, ?kind)
 - under(?kind, [sharp tool])
@@ -1009,7 +1009,7 @@ A catalogue files chainsaws under saws, and saws under sharp tools. It leaves th
 
 The catalogue files the kind of such a tool under something wider.
 
-### wearGloves(?tool)
+### wearGloves(?tool) only if
 
 - kind(?tool, ?kind)
 - [broader](?kind, ?wider)
@@ -1023,7 +1023,7 @@ The catalogue files the kind of such a tool under something wider.
 
 <!-- run gloves.md kinds.ttl --skos -->
 
-[▶ Run this page with SKOS](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA51S32vbMBD-V47TSwOenbaDghjLYIU-d-Qt9oNmX2IRWTKSHAdK_vdxctyMNe3Y3iTd9-O-073gAeVthsENviaUL2hVRyhxZ9yBQt41mGGkY0SJQsCjiqq0pf0Ee22bm1V0zmSw4ssCdIANnyquD7Yhf5MqGaxG3ZCfED-9Uw15iF7ZoKM-UMWKQsCPwVCYzgJGUv4p9TC5LN6zfWO2Ca3yPTCmWpylnwcKUTsbJpWr4kLA95bqfcKsW4JaRWXcbiDYakMBYkvJH9wWwlC3oJLJ5A7BdRRbbXeQwub_FWSeTvXH5JgzzVZCG2MfZFHQUXW9odz5XcE6QTCgtNcmPLFkUYzjmI_3iXO3XH4ulndF2LtQ1M6TOBPXr7yL2L8plPb3T_io5QRbO2eYokZ4-BitxofSYoa163pl-UNRbl53lvOHPEZz2dlvvaetPoKEL-_LfoW8tDOSw5zRf0ubeKWVdau05e4Tdx6_5Je8tPJKZU59FuBcINNuXcSY2nhtzP1cSjd-x1N1yrBzDafGDFkdZfQDnX4BjF9vj9EDAAA)
+[▶ Run this page with SKOS](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA5VSTWvjMBD9K8P40oDXTtuFgiibhV3ouSW32AetPYlFZMlIcpyl5L8vI9vN0jYtvUma9zFvNM94QHGdore9qwjFMxrZEgrcaXsgn7U1phjoGFBgksBvGWRhCvMN9srUV6tgrU5hxZcFKA8bPpVc701N7ipWUlgNqiY3Iv44K2tyEJw0XgV1oJIVkwSeek1-PCcwkHQPsYfRZQFqe8n5jd_GN9J1wJhyMak_9uSDssaPKm_0J9ivhqp9xKwbgkoGqe2uJ9gqTR5CQ9Ef7BZ8XzUgo8noDt62FBpldhDzZpezWKP_fhJoHlT5aojMGccsoAmh8yLP6SjbTlNm3S5nHZ8woDDvDXtkiTwfhiEbbiPnZrn8ni9vcr-3Pq-so2Qirl94Z7GvKRTm_8_4qOUIW1urmSIHuPsYLYe7wmCKlW07afhjUWxe1pfz-ywEfV7fn52jrTqCgPvLsj8gK8yM5DAT-rO0kVcYUTVSGe4-cufxC37JCiPeqcypJwHOBSLu2FmMqbVTWt_OpXjjdzyVpxRbW3NqTJHVUQTX0-kfhBy_ktwDAAA)
 
 <!-- answer -->
 
@@ -1063,7 +1063,7 @@ One supplier weighs in pounds and another in kilograms. With `--qudt` every weig
 ```markdown
 ## Rules
 
-### light(?tool)
+### light(?tool) if
 
 - [quantity](?tool, ?weight)
 - [value](?weight, ?kilos)
@@ -1077,7 +1077,7 @@ One supplier weighs in pounds and another in kilograms. With `--qudt` every weig
 
 The rule compares kilograms, so the weight must be in kilograms.
 
-### light(?tool)
+### light(?tool) only if
 
 - [quantity](?tool, ?weight)
 - [unit](?weight, [kilogram])
@@ -1091,7 +1091,7 @@ The rule compares kilograms, so the weight must be in kilograms.
 
 <!-- run light.md weights.ttl --qudt -->
 
-[▶ Run this page with QUDT](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA52STW8TMRCG_8po9tJKi1cRlKpWRZA4cEAcihCX9RY5u8OuFX-k_khSqvx3ZG9KoiI4cLNnnvf1fPgJt8gXNQaXfE_In9BKQ8hRq3GKzAxYY6R9RI5VBV-SpiCssFVVQSEultE5fZljr6B9SNJGFR-7OVzDckeZuizZrdSJuotjrIblWmkXSm4-wi1csavZH-4ShaicDbP3y9eqCj5M1K9L-utE4JMm6J3ZSE8Bst_opQk1BAdxIphfBZNChBWBsieG_XdLyap41lH7bNkV-UnMYYpxE3jT0CN5ksFZ8mxUcUorplyOGmWH5iENsbLOG6nVTxrujnphj8ObfXhTQOb82IR-IiPLvbHJkFf9t4wKOxf3b0VGhD2V_Se9db1cFa75pLT7-FnYNsgdXJ_3tJdmo6nweUihCnJ3LSzWWBZi8xqRt78_1zyvwGLUp__1fuPph9oDh9u_G78DJuwz2Q_xDN69VkMh-yE2hROW50KAH3cvcLGAVq--y20n8P4-640MIbOZvDkj37I3sB5fUnjoDjUaN-QusMY8JuTRJzr8Aieset1KAwAA)
+[▶ Run this page with QUDT](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA42STW_UQAyG_4rlXFopJFpBqRhVLBIHDohDEeKSSdFs4m5GOx_b-dgPqv3vaCYpG0GLuCX249d-PX7EHbJFid5G1xGyRzRCEzJUcj2ESvdYYqBDQIZFAV-jIs8NN0VRQCYulsFadQnyPoVfQfMQhQkyHNsxU8JyTwm8zNmdUJHaiylWwnIjlfU5N37CDVxVV2MLuI3kg7TGj9rzhhPxcaBuk9PfBgIXFUFn9VY48pD01k5oX4K3EAaCsSvo6AOsCKQ5M9WzrqxRx_-1Fo0MM2fNk3SbZz0XMxhC2HpW13QkR8JbQ65ayzDEVSVtimpp-voh9qEw1mmh5E_qb6d6bqYljjqszmBl3br23UBa5P_aRE1Odt8Tys043L8rEsLNeey_6Z3txCpz9Wep7Kcv3DRe7OF67ukg9FZR5tOSfOHF_pobLDE_jEnPiaz5fWfjvnwVgjqf2oeto3t5AAY3Lwu_h4qbJ7Lrwwzev5Z9Jrs-1JnjhqVBgE03wHGxgEatfohdy_HuLtVr4X1iE_luRr6t3sBm_SeFp_ZUorZ9coElpjUhCy7S6Rd-SYlnVQMAAA)
 
 <!-- answer -->
 
@@ -1168,7 +1168,7 @@ MESSAGE
 
 ## Rules
 
-### job(?tool, ?work, ?person)
+### job(?tool, ?work, ?person) if
 
 - state(?tool, ?state)
 - needsWork(?state, ?work)
@@ -1182,11 +1182,11 @@ MESSAGE
 
 Whoever brought the tool back is on the job, and nothing broken is forgotten.
 
-### job(?tool, ?work, ?person)
+### job(?tool, ?work, ?person) only if
 
 - returnedBy(?tool, ?person)
 
-### state(?tool, broken)
+### state(?tool, broken) only if
 
 - job(?tool, repair, ?person)
 
@@ -1198,7 +1198,7 @@ Whoever brought the tool back is on the job, and nothing broken is forgotten.
 
 <!-- run jobs.md returns.trig --stream-messages -->
 
-[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA41T227TQBD9ldH4pZYcR6UPqAui4pKiSlBKIlGkbB7W9mA7sWet3XXTqsq_o_WGRAkQeNvLOTNzzsw84wOK8wSt7k1OKJ6RVUsocKkzm7YFJujo0aHAKIIPyinJkkdgyPWGqXj3dHbltG4SuOrIWM0x1Bbmv74he1p4uHXK0Q453AJwOC58zCiCa5U7G-IzUWHvtVmdZUaviBMw1KnaxEefTc8uAVsp0xHXXMbbUNO-IRvOESx1tsu91ma1LzYk-1N1h3nC45YenzZgW8HXnqyrNW8Fna4hiuB9RflqAN9Xmh7IQGZ0X1YOXEXgmZCpfOVd0zy8LXWWgOICWLuq5hKCVR7xQ5tSO0ec_q8H_9ITHboUUsW_aQtdOiQfTIOAyrnOivGYHlXbNZRqU4492Ub7GiRvJ-MUfEBInhembhq4OIkdMBc-rFrD5emwan0pGRPMddsp9i1EMd_tRSjSps7U5X45vk2ms5svtyDxPH0xaslaVZKVKPluOrm--Q4CXv895Rtvk7Bq_RLE3gSQeKu1kQivQAxiQeIw6hIhlfx5Mpu9_TiRLIK6I-5MtYfU0LNjrpd7xPxErI6ofs8CEzeLTYKtLrwZo5F1hlS7U4ybn-mflS5RBAAA). Every message gets its own answer:
+[▶ Run this page over the messages](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA41T227bMAz9FUJ-aQDHQdeHodqwYpd0KLB1WwKsA6I8yDFrO7FJQ5KbBkX-fZCVJY2xZnvT5ZxD8pB8Eg9CnsfCcmsWKOSTIF2jkGLJqU3qTMTC4aMTUkQRfNJOK1I0BIOuNYTZh83ZlWOuYrhq0FimAZQWZn--Id3MPdw67XCP7G4B2B3nXjOK4FovnA36hJjZOzars9TwCikGg40uzaD3WbXkYrCFNg1SSflgJzVpK7ThHMGS033sNZvV82TvQ7y_JXgcKjzuFAanPdgl8aNF60qmXU0vp7HDfyxwserAdwXjAxpIDbd54cAVCJ4JqV6svHFM3duS0xg0ZUDsipJyCG55xD2bnJ1DSv7DBqZqs_fiX3VFx26FkD2NZ7FC445FjgZEQuFcY-VohI-6bipM2OQjT7bRIRdFu2E5Be8QimaZKasKLk5iO8yFl9VruDwtq9eXikQsFlw3mnxLhZztVyUkaRNnyvywLz_Hk-nNt1tQ4jx5NazRWp2jVULR98n4-uYXSHj7csh33iZp9fo1yIMJoMQts1EC3oDsigUluulXAhJFX8fT6fvPY0UyVNfjTnV9TA2963N9uT3mFyTdo_rVC0yxnW9jUXPmzRgOrTOo633FYvsbq9n-nGQEAAA). Every message gets its own answer:
 
 <!-- answer -->
 
@@ -1275,7 +1275,7 @@ Go back to the page of chapter 1. This time, ask why.
 
 <!-- run borrow.md --explain -->
 
-[▶ Ask for an explanation](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32RMWvDQAyF_4rQLQ6cA1m9mHboWGg7dMmi2Ept8J3CnRwnhPz3craDk5Z2k3hP7z7pLnjEYmMxSh8qxuKCnhxjgTsJQYa1q9Gi8kmxQAOfjYCjM0wiDA1pufVb_wSO3Y7DvUigIh3QXjkAQSV9iAzakEIlRw4RWl2nYWPghSqNqc7noOxVJKzu-g9yY7uXrpOB69FgoWqo9ZGGOX60TOnZD2nx_mtquP5i0NA6xwlgxHvvO45TbdKKz-OGWXngEMVbKNOmqwf-WXtkXgZ-45Y3giXMGHjrOWor_nacv9_Gq0Undfq6POfToaPW4_UbYvBaVd8BAAA)
+[▶ Ask for an explanation](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA31RsWrDQAz9FSEvDtiBrl5MO3QstB26eFFsuT7wncKdHKeE_Hu5s0OSlnaTeE9P70knPGD1UGCQybeM1QkdWcYKd-K9zFvbYYHKR8UKM_gYBCx9wQLCPJDWjWvcI1i2O_a3IIGKjEC9sgeCViYfGHQghVYO7AMY3cbhLINnajXEulyF8hcRv7np38mmtpdxlJm7RCigHci4QPMqnyiLev4DunL_JQ3cfTKoN9ZyNJDsvU0jh6XOYsSnlDCv9-yDuALqmHQDpr-LsML3tq8zvx3XFxOL3rr8deKgRtzlPn-tbxyeC7TSxe-VJR_3IxmH528X27lW4gEAAA)
 
 <!-- answer -->
 
@@ -1317,7 +1317,7 @@ An explanation is for a reader. A proof is for somebody who does not trust you. 
 
 <!-- run borrow.md --proof -->
 
-[▶ Write the proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32RMWvDQAyF_4rQLQ7Yga5eTDt0LKQdumRRbLk2-E7hTo5bQv57ubODk5Z2k3hP7z7pznjC8iHHIKOvGcszOrKMJR7Ee5m2tsEclT8VSzTw3glY-oJZhKkjrfZu7x7Bsj2wvxUJVGQAapU9ENQy-sCgHSnUcmIfoNdtHDYGnqnWEOtiCcpeRPzmpn8jm9pWhkEmbpIhh7qj3gWalvhkmdOzH9Lq_dfUcfPBoL63liNAwnsdBw5zbeKKT2nDrDqyD-JyqOKmmzv-RbtnXgd-41ZXgjXMGNiNHLQXdz3O32_jJUcrTfy6ojh6kRYv31NeIkDdAQAA)
+[▶ Write the proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA31RsW6DUAz8FcssRIJIXVlQO3SslHbowuKAKUi858jPhFZR_r16QJSkVbvZuvP5zj7hEYuHDIOMWjMWJ_TkGAvci6pMW9dghsafhgUm8N4JOPqCBYSpIysrX_lHcOz2rLcggYkMQK2xAkEtowYG68igliNrgN62cThJ4JlqC7HOV6H0RUQ3N_0bubltZRhk4mYmZFB31PtA0yo_Uxb19Ad05f5L6rj5YDDtneNoYLb3Og4cljqJEZ_mhGl5YA3iMyhj0g307V2EFb63fZ357bi8mFj01uW7kYP14i_3-Wt95fGcoZMmfi_PDyrS4vkb5PN9jOABAAA)
 
 <!-- answer -->
 
@@ -1401,7 +1401,7 @@ Another part of eyemind, the checker, compares the proof with the page. It never
 
 <!-- run borrow.md --prove-and-check -->
 
-[▶ Prove it and check it](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA32RQU_DMAyF_4rlXDqpncS1lwoOHJGAA5ddvMQjFU08JWkLmvbfUdpO3UBws_WeXz47JxywvisxSh80Y31CT46xxr2EIOPWGSwx8WfCGhW8WQFHXzCLMFpKzc7v_D04dnsO1yJBEumADokDEGjpQ2RIlhJoGThEaNM2DysFj6RTzHW1BBVPImFz1b-Sm9qDdJ2MbCZDCdpS6yONS_xkmdOLH9Lq_ddk2bwzpNA6xxlgwnvpO45zrfKKD9OGRXPkEMWX0ORNNzf8i3bLvA78xm0uBGuYUvDcc0yt-Mtx_n4bzyU6MfnrquoYZOCKvKm0Zf2B528HPtkQ5wEAAA)
+[▶ Prove it and check it](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA31RsU7DQAz9FctZUimpxJolgoERCRhYsrgXl4vInas7JwFV_Xd0Saq2INhsvefn9-wjjljdFRhlCIaxOqInx1jhTkKQaetaLFD5U7HCDN6sgKMvWECYLGnd-Mbfg2O343ANEqhID7RXDkBgZAiRQS0pGBk5ROh0m4azDB7JaEx1uQrlTyJhc9W_kpvbvfS9TNzOhAKMpc5Hmlb5mbKo5z-gC_dfkuX2nUFD5xwnA7O9l6HnuNRZivgwJ8zrA4covoA6Jd1At7-JsMK3ti8zvx3XZxOL3rr8eeConfjzff5a33g8FeikTd8ry0OQkUvybWksmw88fQNp36Pu6gEAAA)
 
 <!-- answer -->
 
@@ -1432,7 +1432,7 @@ Now cheat. The next link opens the same page with a proof in which every `Noor` 
 
 <!-- run borrow.md --check-proof forged.md Noor=Sam -->
 
-[▶ Check a forged proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA72UTUvDQBCG_8qwuVTYCFVUCJRQK55U1B689LJNJk0wu1N3N40i_e-SdPuVptqieMom8_XMO7P5ZDMWdDkzVOgIWfDJlJDIAjYmrak8lTHjzOK7ZQHz4CUlkOIDFkYoU2HDkRqpPkiUY9SbRgGWKAeRWNQgIKJCGwSbCgsRzVAbyOxpFex5cCsia6qz7xJ1Hoj0ycb7UMj6NaE8pxLj2oFDlIpMGVG69LXLInunYVr7fuuUYjxBsDqTEiuAGu-5yNEszl7V4nXdYSecojakOIRVpydb_M62zbwO2MUNlwTrZJ4HTwUam5FairO_NptzJimuRuf7UYrRqz_VRAnjbPFcjzYhPcG4MdrHygkyBXc0ySK4F_o1plI5jr4yJeqDNViZh0I2hG_YWvUeWpyuar05CaC7k22kBrkoDMIVhzxTCGfnQfXVQUEP6ogaDXqryJ8gmz3uLXvpynYvWsu6le_BzpbtIdqz6lv1j9z0dg13VT9KyK3wVjXbxur97PRXurYB_pW4rRt7gzqbYQzJ8kfWUD3scwiv3fX4ZqP9A0bVuICbmX978QYiz_8Zf8AhvPk9PpvPvwD9hzfzywYAAA)
+[▶ Check a forged proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA72UTU_jMBCG_8rIuRTJQeoiWClSFZWiPQECethLLyaZNBaxp2s7DQj1v6MkLm3TlIJAe4qT-XrmnXFe2ZJFQ84slSZBFr0yLRSyiD2SMVSdqpRx5vDZsYgF8DcnUOIFWiNUuXDxTM_0GBSqRzTbRgGOqACROTQgIKHSWASXCwcJLdFYkO60Dg4C-CMSZ-tz6BMNbonMydb7VKjmNaOioArTxoFDkguprah8-salzT7omDa-HzrlmM4RnJFKYQ3Q4D2UBdr2HNQtXjYdDuIFGkuaQ1x3egIy22nBm3exNzH7xPEaos3ni9-XaJ0kvdbnUPmZZivOFKX19MIwyTF5CheGKGOctc_NdDMyc0w7072rnUBquKa5TOBGmKeUKu05xtpWaI7L0MWcCtXRvmPrlXzqcPFe65-XAIZ72WZ6UojSIvzmUEiN8Ossqr96KBhBE9Ggweg98hhkt8eDZS982eF5b1m_9SPYW7QDRAe2faf-F5e9X8N91b8k5E54r5p9Yw2OO_2Urn2APyVu78ZeoZFLTCFb_8s6qsdjDvGlvx4fbHT4iVF1LuB25u9evIkoiv-MP-EQX30fn61Wb43cVVbOBgAA)
 
 <!-- answer -->
 
@@ -1543,7 +1543,7 @@ The shed publishes its rule on a page of its own, and Noor uses exactly that pag
 ```markdown
 ## Rules
 
-### mayBorrow(?person, chainsaw)
+### mayBorrow(?person, chainsaw) if
 
 - born(?person, ?year)
 - 2027 - ?year > 18
@@ -1569,7 +1569,7 @@ Noor adds whom the proof is for, and what has to stay hidden. The *nonce* is a n
 
 <!-- run rule.md noor.md birth.json -->
 
-[▶ Make Noor's proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA21UTW_jNhD9KwJz8AawF-TwW4du0QK9FCjaIr10ncOQHCZqZTKQ5KRBkP--kJTY8aK6iDPv8c0Hh3xhj6wVWzbW4xCJtS-s4IFYy4ZjT58PiW3ZRP9NrGVXV82fx57GfdmXq6ur5oDPP9VhqE-fvjzQMNaybeI9dmXEp-uZs2tCHcoZ_PJMOFzPfuBgm93qaH5ohFslmz-ONE5dLeO6_Rzgt1qHC3W2ZbEeHrDMbNZ-PWVdah2-z_r3gUYqE87SqzIeU0clUttMtfZN34UBh-cZKXVx2yxR-Aiz675L1C61zNZIlNpmDtMkOtTFXiSndqlrx-UO-I2AlvOW87_3hb1uT-mFbpjuP_8z1nLO8GVfmmbPfpyeH2jP2mbPfh4oUZk67Pdsu6LdOB5pWOGpPpXdPfZn9F96XiGlOURjZMyJdDZkEYxFl6zU0WcP1hK3AoNJMXudDIC3ORmtMkfy1p7jpVWQRxFRAtcBtMgqKSsT5JQTKhFQq9OG-9qn9wTn4_oO-PU9Q1CUIgnrMFK21grhDRqQVikMMUcQMUlnrA0ak1OYg-MghecmQNZBnHQfse_SL0M9vOkuvRc7Lm6Wxi-9v-D-Vaau_0AWsJPiBmSrfav9mZy6OxqncWZ-nT2zD2yKyiCB59GqHAGsRcjoAgEJzNE6F5J2UhgPNqkUtFPkUSobcJ4QNivdvkUYu7uC03F4O-5MSkuJOjshPRgQyiptI8aYvAVJIZDiQSaLJFR0yXACl3wiRxIcR1BCo3FagY4JrE0mo0ckk0DOM6C0QSWy5zkaqTVXUYDV3NtM6C3HU-Wxx-7wsfCX9XfC1nyXa72ZD3mzbYBzcf2msDJzHf6POE7DMU6fNv3Yxno4dNOByrTZNpsY0ZH1UjgnLEolvJE6GGPnMSNHQXinbVCSvIaAHr0AGRLKkID7GDbXl_FH7Kc1PmnShDGADDkikTQ6WWlS4hGytu5iW32g0pW7j-VftGBlPdSxW94R1jZie4k9Yn-k9wHj4oP6ioe-K6krd283K6Mkm3LQjrjVLhtAroW3XDtn0MoAgSNXgMZwCVoGyTlpcFq6aIxaR2r9Xt-Xt-tisW_35XV-fW5ft-xQ0_z8sNdvg4L5x-8FAAA). It is long, and meant for a computer. It begins like this:
+[▶ Make Noor's proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA21UTW_jNhD9KwJz8AawF-TwW4du0QK9FCjaIr10ncOQHCZqZTKQ5KRBkP--kJTY8aK6iDPv8c0Hh3xhj6wVWzbW4xCJtS-s4IFYy4ZjT58PiW3ZRP9NrGVXV82fx57GfdmXq6ur5oDPP9VhqE-fvjzQMNaybeI9dmXEp-umyzNt14Q6lDP-5ZlwuJ79wME2u9XR_NAIt6o2fxxpnLpaxnX7OcZvtQ4fAuwL27JYDw9YZjZrv54SL7UO3yf--0AjlQln6VUZj6mjEqltplr7pu_CgMPzjJS6uG2WKHyE2XXfJWqXWmZrJEptM4dpEh3qYi-SU7vUteNyB_xGQMt5y_nf-8Jet6f0QjdM95__GWs5Z_iyL02zZz9Ozw-0Z22zZz8PlKhMHfZ7tl3RbhyPNKzwVJ_K7h77M_ovPa-Q0hyiMTLmRDobsgjGoktW6uizB2uJW4HBpJi9TgbA25yMVpkjeWvP8dIqyKOIKIHrAFpklZSVCXLKCZUIqNVpw33t03uC83F9B_z6niEoSpGEdRgpW2uF8AYNSKsUhpgjiJikM9YGjckpzMFxkMJzEyDrIE66j9h36ZehHt50l96LHRc3S-OX3l9w_ypT138gC9hJcQOy1b7V_kxO3R2N0zgzv86e2Qc2RWWQwPNoVY4A1iJkdIGABOZonQtJOymMB5tUCtop8iiVDThPCJuVbt8ijN1dwek4vB13JqWlRJ2dkB4MCGWVthFjTN6CpBBI8SCTRRIqumQ4gUs-kSMJjiMoodE4rUDHBNYmk9Ejkkkg5xlQ2qAS2fMcjdSaqyjAau5tJvSW46ny2GN3-Fj4y_o7YWu-y7XezIe82TbAubh-U1iZuQ7_Rxyn4RinT5t-bGM9HLrpQGXabJtNjOjIeimcExalEt5IHYyx85iRoyC80zYoSV5DQI9egAwJZUjAfQyb68v4I_bTGp80acIYQIYckUganaw0KfEIWVt3sa0-UOnK3cfyL1qwsh7q2C3vCGsbsb3EHrE_0vuAcfFBfcVD35XUlbu3m5VRkk05aEfcapcNINfCW66dM2hlgMCRK0BjuAQtg-ScNDgtXTRGrSO1fq_vy9t1sdi3-_I6vz63r1t2qGl-ftjrN97myQTyBQAA). It is long, and meant for a computer. It begins like this:
 
 <!-- answer -->
 
@@ -1600,7 +1600,7 @@ a page that says whose signature it trusts, and for what.
 
 <!-- run rule.md shed.md --check-proof proof.json -->
 
-[▶ Check Noor's proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA6W9W49lx7Em9leIPg8aAeQgIyPjxgePYQN-MWDYxrEfPDoPcckY0UN1C93UnJEF_fdB7BZJUYe9BihDDy1W1V6194pcmRHfrf7y7r-8-xa-fvfpw58-5n337V_evfc_3Hffvvv4p-_vv_9Dvfv63Q_3v_7w7tt3__RPX_2ff_r-fvrd-9-9_6d_-qev_uB__p8-fPz44V__3X_44_346cP7r7_K3_t37z_5v_52fuabr-LDx_c_f_M__Pn6x9_O1_fa8tU3n7_w1f_wFejnS371f_zpfvrhuw_vP31--c-_4H_78OHjL67-7ut3-eEPf_T389Pvvv2PP73rT7-_9Y_v-v--H7_r79Ln0p-v7H-q7-77vN9-9cOHD99_9f138dE__nm-8_7D68vS6GC550s_fPzTpx_mJ__1_Te_9--___qrQ2snM2bXpeYrvllcS5DS2rbIXQIeXNlGxXubdDGdXn5N5OvXnXm9kR--fd2NbxZ-s9c_w_52rW_X-n9-9_7dX__lr1-_-8OHmk_1zTf5-5v_-Zs_fvzwod99_e7zvz_X6vXf__7__fTh_c8f_C-_e__VV7979z_-8Oc_3t-9-_ar37373z_eT_f9D5_vw7uvP38_P7zP7__06fWl-aGfb_pv5q7_5uuvfvPjff_Nb3961cfXQni94B4KSRddihG6GkpaIos8ojrZ-1SIqxXnNrss6AvX4bOgkn665o9F-XzZXxTmxx95Vefz93-q0E8f5OOt-_6H7_z71xv7j_PVr776y-d__uFO_M8__ezfXv75J7779OlP9-OPv_9v5f7FT_zn--fP3_7_uwR--Xvr80VXQjruRbEJ-tQRrN3V5QfC6fziRb__8H39-GanUr_yzf_1x3e7z628IOp5W0QAjJ03yjke2bkhC5VFgrz0eIeujWCLYzcF_OLa_8W__67-l48f_vC3a7-WL3yz4J9fa_e1fP_Nz_9f73_47vu_ewHsbxD-eeO3ZN-S_fIF9d1_up9--Psqfv76lsrDfretlNO5t4jvdo27L3inqEaRIrBtqVNBeq45Hgm_t3737ser_cvf_bZP3_2n9_7Dnz7-bWn0PYTo1ApomzccOSTpmWWy8UbcswJL_MJJLV53a1ldvbh1-T5AzkpnU9YWKW4398u1cdbJIfYDbauTkWidhC20TPq6yfIf3-Rf559_-XFtf-_f_eELyzr_bi1_-9X6-2X1vu5__ccvfvLvf_jbg0uXrmdsjE6_F5lKkKtW7ibRX9SkP3z8W71fm_qPe8OnHz7-KX_4d7_5_tO3-eEPf_juhz_c9z-89ox0vWIIqiCOB4yRgllmOV-9AaYkcfAa7XBzg41RjlF7WcZvfvvbX70Tn364f_zCjZg96R8_bXyoP__DOvrLz__3p1v7etnPX__r13-_7F4HzSyPn1bPr7yvjx8-vG7r367--Y3-dNm__rTZzqW--zRH3K8X86eb-PlmU-xeUYwAV-p4OqcKuFhm4_ZNTBIWr1UXcE5UZOSs3IvB_osaxnefHyo6f_fF19Hx6b9zj_7hXXkqpMTOu8Jkk_YhPN69FpjcTbHubjTD0G0nIS-rLFy4ZWn9_eb3t1-w_rYBksvSfcoUQjoNEIOOWmFy8QlloUo-7m7rSkGtSKNtfOwC_tsLw98urHwYLHk3VUJsy4BzDyfA4cLbvekE3ixXuStlWwKLAFnC4X9z4f_vx3fMbNkbZZY3oS3mK218ZM49WXu1LxNWdW-IBb4wVsNxpX0F_u2Ff3zHwng1KW9TuReWUunV7Ph8lMRmKTpbhHjbJV6VxlEH507lz8v1l-v5v1PaEC5J6yrqm-mLVQGWBt_AU1bSC2Cl0gppbclFwda16d4D-8ultU7jJnYSDsErm_I46UG75tXVhMyNtJAijBdnd13eDdDZXy5t3X1K9pSKHJ1roRbvA35oR3rBloCmfSrTkLjXHBDLChnDv1zauFK5QWJ3sRrB1rlanK1FvBbQssu4kwOmErFLa7mejd50v1zaAFQPkAI2ucRHLiZZGkkDiBt7MBWDsYjZOn21gRcKKaS9sbSaBwJiOwidTsd72RojA9l8g_Uss-CCQrLUzCIlEFyFdZG-XFqcKmKfvaXDoiGyqu_lfbj5RO70qZDW9r1Oi-gWw0p2INwPpXWUlZ3ZSy97KdYqEEQLpauBQdsxDKwh7Xox5LrUB-yK1ZdLS1ArUTUzyVc6c9hdtAF7Yx65Dnt3apAFRohk0-xcjWht68ulvbUlBCVCZR3bCc7JEXcjcZHR2abZhgt2s8fe4veAx2VzxDeWtlX2Ek0CvbnsGuxWgxWwS-9OQ1hmPp9OwGQbOO1Y-2q509UvlzYb9trgWLt4kRpMJ8R5k-C0W5s31oVK67WE5mPdawfSHHx9ubTNgBUgwRIo92jp7NCHJSoKlp-7Ii6v2rA9bIXp9t5OtxsfNmTL5O0LmwnuAm9Uu8LA5OuWpLPvklDmqA0ei4xqa2x3Eqwvl9YDGGKd0j77RFvImtNBd29BI_ctLRz3ZLXf7bHL3HAZL823bshJZ035wJAhXZ3K5teDnwyj4xEYtmvbzot9FmsuPy6ZztD3y6Vl1mUBmxLFetb2xdO5XoeUb51ZjkMuiVI2S-xNC06VNTTkl0uLyxcfusi4Q1dWBec63nVUpTbTa1vAvke1Yu7llmoqyW15Hp5auiYrNdbeERZ6lM6NtZhl4yJWzd56el2bD3AsDromNwo3fbm02rcJyJrb-jrUYpg9cvshcOYU5iNZgp5Hy-6C0i0aEH6N37ohm4lm0L2MZGsfBb17e1rZxXAsAhXN3Vzplzz4tCS4-t2g8OXSqgInNKWSy_GaHcfPSgpusimBu8ledhBBIy5suLp50all58ul3atL3O2oAuWxBbVzZ6y9eKdOW5PbisH1LHWFQj2uWnJly8NTe5q8trKSWZEeUjmvp2fDBqm9bkZrds-WXEIIMzNckMJc9VBaUtwHdKlzBxmhgdnmkxwzoJ0u3W6JsaMzghnZEn2T3GJYb22jgouNpnFxIfTdVnmXBzJAkyxTvkAkx4hRUy8inMMhkCWJDxvy9JfV1zZtL6vcdckRdK35jNK2M9vRZ4cucCFBkKK9MsAezlqQBSuLRVfGwiDfRXwBM3mJhAdmy7FgTU2L1ZtJG-kMtLC_XNptarEiOc-h08frqHTsKUFOX5ltutIBfN2gjU0nj3qhhxF-ubRprXxwti9gLS9dCkRAAg1OJ-yK9K51GVd1ePkp0PKbV_itZ-0yWCW06RLpVlhIy1eGeUrI2kKDEpCTXb777HOA5LZatp6LDx3yBWlVyLW1zlZdfWO2M0hCmM7n1jEQCr2nJGvZhhNcdtYq8C-X1iNZZFushGCK2UdiBQ9I5V2qh3deBpYdeVEXC7F4Mq67_D5syKYOEFUM5-rdBLLbY9uBMy2fwi0EFqMCOFRXOudfqVkSD2ftKgtvOwWhFYDFAuCheWdIOL65jWi11ZUDgFWCNTPn2RhEbyytkPJdcHMxnL4FDZfTESXKUo0zcnPtEDhMuP1ElC7assXd86G0aoHbl0iuvcqwuCHr7KR0mt7HC8pc8S6Nu_Dslmia-Y4wvlxaIchLTcmXpNSvpm_aQFE9g6CQYzBEAt2gFWVlci42MS_rh6c2ciU5X8KK3j5zUMjhNdNIixzrkNmPtZr3skXmeDmZu4_Fw4bMZ5c4uMLJRbuzhdcBPuteW5uk96Imu1pG7SExS-oILb163lhay3VRBy28mIUVdWbgsXMRbXZop-XgxrvuElkh5e1Xi1lxlT2ctdi-1KJncnC8qxZLJx5KWHBpxdwnr3OWCNkxzYOdeGvz2vXl0rLvSI08MQ8WBIDmEbDdLAvZdPGC1xxpPKNdyeFT3dP23tAvl1b35Z08_USDSJ7pb2bEzVZzNayZuTqx9HRCxXws9gt8QH6lO_iptDVPpUMAklmwbCdmcPEajICd6EKQX8jlYeDsxal5YrfqvW8dfnKLzqG0xSBrOv9eKWJ6nRwXYRUnFty18uzsvNfiBJ0N7qe_XNold12js45dp3Uc-6Y24XIA0d5Xzc7GNdNyrduGAd07TBjiAY3yZXsh1T7q16tiRu-znEKlSK4UEuuAVBFH7-z4W4XbYWOFfLm0kHN3W0zj1UznPR3idAzu60jt23cAnTDI12S41kDmJwvgVzawn0ur1nu5dmKcmn4FmLhicc9VGm69Zth7dy0jCqRVxUQyQ9dbIYtphmMl1gLVNWBde0U1UHTg7Tp37eMhfGUX6PIre89Z0O0LH-bayxBkB1B5IcFiqHPI2c5Aeb1L81j0gprDnp0ifZ1lRdZHH-ba5cpYtdyNDpLts1YvJW05N3GLg_iZboeO7rhLqNaB6QwqJb5c2tyz41LIHKILyUiCovU2LglKj_AszFu0wM_m1VeDV8O-uh43ZKhUDZE6A03NHmmpAT4NXyy_8-D4OpqMmLvIcDk2xwV8c4csRCuGg7peTlXh93DpQgM6ZbOJpVycemQv0BLGSF5mOaPvw1N7GDe5Dxy-RIwbiitOerqKVTns3Gs5-bmBzF45xKRUyab1sCHL3UGR05cqr0w2WGfaMdnreBbogb7T25wZO9ZapEC1Np9yfzhr_VTuEFTStBUrhsu6GPvsvmy6B9ya9ejqHqaogPdkBCrFrx3iP_X05rgONnaG6HI7e_YyzmET7bQxy6K8emuxBWrM1iy17wHDt561LV5xZn7bB_PoKu17b_AeVu3EAb_syTt99R2oLpfc6_c2n_NED6zly6eQlFfMF-ZtONmCVOUsWHXnMc1W4d0xwxziWrFd89cQzJ_m2rSrhiYQtuogrr124qZgXLuopkWxIEZqAebDlwbFAyG49rAhDx9MNBfZZizZmyQa99yFRF5xqlg6ZnDLGvpyyIOSPMma-2H40YXHtO8umD5V7gyufReuO-xnEN-5TamClhdoyOkFWFtnsn1jad0HsbgHFh7hs5vmkNmnL2h0Ze7dihlnX7Y8y071pmS8fTjtYa69p-lq7UOQVisLN2_aLHmZz9WD12nAZdI8Cqit0XS0HRDkYUMeEnfz2TA3ZLso3lPgZbBl6G1cw3b4gE-tdJfc8kUzLVbGr1z4p9Lem2s2AB90d3jOVGzggONXz_C_597d9wgrUunyISh2m-zoXzvEf0KjfF-hHN5ZccnJ2f56DySCPvvPuXAuLUlcBAlyNh7CAXymr3hrh9yF15jOatdGbeNwa7JY-wzrmLDv1X3PrACOs26qHhNxFO2HDXm27DwwJ3Xvge_CZrqT1HDc0esuRsa0ZOatePfeWHsR2ChLHs7aqpP3ouZNc-tKzCinveJkzz-hfZxzbljtUx6KWutilPwaaPQzoSE6yF8U98LTvoHQijbx3Xb67OTN5v2aj9fdGZpwSVmHCHuaawuSkg8S4JpBNqqWnJbRHegMOdFHJG4fietmZep-ZdnF-1YMWa4Ln2bhGW9d2Bb35ptyLjncLjuFzu46sM6egXbu5Kts2vww_FxfssCjo44cOwOl7wbfDng9tgR73zYjYy4dnQwcscW5ZdnD8DNjtnl3kcs1dtvZgzPgWUyjqhju7foplz6md1DhUDq09dd4h58hC2no0tY5JdCPbJWGF0gRaXzuqp3Ac_TW0NqDJu8W7iiQenhqJWezWojVZ2jvTX5oae9c54Ih7YuhPXANIV7KNGXHM9Ntsr6xtDTnRh8NvKq-1u00ZKRl3cqDwmZG10AavZbuvHrMQcqurxb_cmnnZOnThdNxr4WzTo7oPjKT-ZXeJwaq6J72pryvnyCGJRjY8uXSHhQXWh23etQeNZ3lqR1x2gBvVc88mnruPK2CHKHFIZHL4AGNkt1y3HyL4CBXEEh3qZ8FSohc--RiziFS0xUwxZUv61B9_UDqHajpKkhZllJwrdYhH0cvQM1GDLa2AC46CcR9zqCulwxmm3wr88MIGQwLARmInAtl0dYOyCMd1KJg7i0e6-ztfV6cy7Uwswd6AGpDam_lLSCLxWv5kdW0iQaJZjuSm7T2dihEGQzepI_HiniCLJoXrI7h8qaX3I1b78qSmdRiedGQUut2Db1KuPrgHcgUuPKhQx7YhrbG9aUEeE3Yj6W7xE3pfcGGJGAFCO8ZUcllaIeLmx6e2kxCXrKvyBB5fDw8rHyfubvi1_rMNt2IqBJxjQ86HUQD9v3G0tbBJKSDhubmR2MPqzHYYsWNHXM6DDzTS3XbaugNds9WTLj9gEYtatx3xAThKGfldY70VEcbXl4TbR0GujBIWzmFe1wghFj0dNYuGK3YbI80KkJi5b6lccM6NPqYEd0bQbvPgF6ddYF3GRA9PLWxNGXFOjEth1chHlu7SZl7H7-Od0BrGTZVWPQ48aGVhLPBfbm0jXFslKeU2Ai5e9OQw2GtoVvP0HetXi0Ad_c5fpOhq-2qxluZn0OGvQBJqW5XqJ4abV868M6FcLVyrXtAQhIj8VjUqWQueSptgg4quc4e0dEgGLndb_XKSrq5gpBPIZFe09QoPYnVe1pGfkCjOOsMC8P7RqGvnm2TVzJL9Ig7qnzJ4PGBuSM0lBUOnFFV7qcOGWf0yEyNreesIQIVr-21krgrSeDVZfNOMD5RcHnLzjC9YA9nLY6IwbU2F9G23ZvxMpBYWJgG2o1LsIH3nibd9mloYtPkNwONrgTXN85kcNdFyK4duNhHGbR5BMkba9gfmoELUc02bpCdW_FhQ45Aq8oq3NcddGcHHWQPHMIgLAZMWFIQdOUqkx_0ZifEfBLQOMGtxjlKK8ti-9mfdUZHKVfCvb5eWo5lOZRP2Y7Lo2Ad3vIBaOyQgdGjGWvpjrae7cmPXyKLUqNgsjprtuLIoy14baYvyaezduiFW3aga0Ti7MPNnj5NsRgD1By9q6rlTq8ww2Fvz52r_c1U_DT0g8kxCa9G64R9dPDvVes1fMEMANgog-3RCCNOFYr5uRAP2ihUhEoc6Vh3op242FG0b8GImwCxaZHS0EACihcvtiNnxBMV76BNdXdYRddco0c4ZrrF-1Jg2n0dZ6O1WCdV18o8h7fbiocNmQUDPOTsWigzOJ_BUToVhrSV1DU0eXcgng0j6RS2FwuKtu2Jr02lLW3I0xoNvAI7NF1MujVjL9-C0WjirZLrrhyNN8bJC28sLQ78dbU9V4OY804TrcJ79ta1FWg1jT4iTxw6ASp7etMzPW_Xw1PrLhkOh71pNOK8cd0dg2N277MB1iHbtobgu4tAYJ2ZVPzSyae5Fs5uHHvBHvVpkWySfZD31MSHnAtXAxEdkkbOdj5D6vT4MB5UFsOT73PTzqWbAj1z9lTCvGPHjSSRphvleWv69Ebd4WiF8TDX7purN6pULhvwhM_ytenUdJjXTvodJCYNPfXokB3H9nD8aeetfO2RMZBQ8WK1e07wWXwsj4yyc59ggKNuyO7kGyJGSZIZ6DNgPgw_spUF7XriRvZcQ_EqKTnd7JGtQtu-o52_gcuGChm3QSzJux-AxlELwAjoTtLQnTkDVM4xXj4K2krw2tSrc-DY_VIBnfDw3ALwQOrxVVqKp2Ats9YqUoFkUzzXNS-ePAV9zh6hDXvOKEw8-Jo8iVWRl6Vd3Puki_ucdSJxGg11NdkIbEuAaScpmknBXkcykVDeWFqINdNOr1GJRU07uDfvcdnYwt1ZeUpjiK3tqrj34CrTOLfB4QfZW6yFKxVdCmZCSXbZwK6ejpqbDpswBzdrXrsnWBvWwjMKnYeztutwmKFEj9RiocCqYQ7L56bfZghdyGV9-ew1wyftnB4LAB9Ke2FfyXkyA-c-jDy4B6uLefsms1-VDMA2hEmyYhxOt5ubDz7wtbZnPxTYBkqilX1zWpilg9d0DJ1_VhlnDchwZ1Fd8ak1335rGwX3DESxxrbQVmd0WI2c7l4xgljm0BrVZt7qjBr0yyCZd6za56G0KQMdYlZGBr3U8S-Ko5yDzIvWjHfKaefgpi5MizzDEgU_SMzvqKKheyTRIEItsyJLYK_aDfeu46MLktyHVNnnCFBqHVV8PlDxTYLLLUfNc-GWNR-j2NlgfMH2ACJ2W6CjytHhCCEPiOyVD3wtF5akDFSmm5tFlq2SGjE9o482FeeYd8eeziRHcD_k1Ry_bz5rOQ3Iy5poD0gyEPFp4HMLLLDIx00wpHCOWj8ATwzCyvKqzwPQ6JeGPtpMbYd5PCd-POP1uFWt0QOSBB6YlshxDzwla0TzjKQPpR032XZHs2Mk98hdrJDENo24XNVx-LXJ7NsDj_agVIlww35FF_JzG7UElnWEbA0sxV1DgqHzyqs2nNQKdNsyavXpMIcrRkuweIkhvigxvwWuupQbVe8Jqz2dOw6_DGORy6Ejxm0y_qvtKRq9qbMW1ZtVFkFSAYP0nYxUJCtLhJWHhXAUmasGayu3Ubm4zIxNdYRHnf_A_CCcoj29CDhvz8ZbAAtIfBxq54DpoE-xR4NuVreuyhBenSAPZ-1N7i0HLY4vHmmOhJ2iLKS5J0dOyDGPNR6mXUKHjhQO84HnQdEIZzQgcqp5sYsfHuJl7DEWqnfgfDzUIcAAQ75vaToF3JnoD56fNTBu7Hs7zOsO6ONnQKA6xIScc9VRBXn7gTqbDXADQo4Itt-8IY_gb9cFg1A8JAObjqxottJDvsZTpgl2YN_ju1Jd-hZH9voVN8TPaBRYjLxkBmZFGskRCoHjCp-pBWrRBbTet1FnVo950Lji3l-Vb_x0cl1P2a27E0zoMJcNLeZDRjqk7pA4l1fTdTDOmYmOKtuS6_WERpWYdlguW07jehrAa9DFFoG07sE0zklvpUycTvPOwYC6zgNfW3ueE3XyXieNoXc0p8JtOnHNF8EZ49xSCB5d34F9JMct1fLWp5Z7GuFtNFqEzY14ckisrFwRcO9ga3zSRpQbY9SJAxGjQRTC87AhV8OQapa5TP0AvZBf4lsxljBhWJy0jcaZJbKbjsuryV20fsW_8felDYNqVdNjYNdiKZIwOSxVvDQNCpQM-n4pZR26xQNf15WHs3Y4EZ9qjSlmT69GqMMa1o0Sexn_5vAY5WP0EDNQazr9WwL5oLLIK0tejrhoOzla97RNMGTaGa_Tvr16tQ_6ArvOrW0ggzum1VuBRqM1ZoBRAY0oJQG3x3BjHH1n4lGBBcrHS9jGmgxlg8pgBsR64GvxjmGudFj-undEKbprVC7VmfvCEHz3Lj08GHnWtiZFN6oTTxuyrbtfO0hl-6bB6PAC7LtJ7146znjdqaMIunldIGm9ZOhVRE9tlJkE7r6LAfAMQk99yEcVPzkDsi8l-cthncf64EwzWHLknHoorWzpnnULl9yYY0_cARqP5AdiN7yozCFxuSoGYw7ZqA16Sd7K1yq3SdEdrk2VxDp7Ttgzwq7B9y-ZJKPoLN2sO97yPKM7zN3nYa7dW0GTxdzVN-myWd9kmhvvIO8DKZEFj0YW0pQg50bBKj_88NTW4RF2iiM4dFwFyaK6zD40fqWu24g00QYymkFxpYZ7RhJ3HmRvvRGlytBntNbVMhKxdYYODyB6mf8vjxxoJ1JczFhEPGKunQ_0wDDwwRedNsPoVSm3LxVjKO24dM7m6r1Mz8gsRqEnmwPJE94sMR_JyFXJIGK6M6AsG_0xQ4mPQHmOxukdlyUdo2HkC67F1SW8HugBwo0QevMerBxIfbFZo2yTG4dtFu6SrjvinDVTfN27vROnP32ALA7HZ4SjxtiZq-5ySM-4MbrAGEcO06DXL-HvkWkTgMfuy_Age1PdaHfQp6O4zrAB40UaZ6fzaPZqIHbd7BuvKMyOejV1rfD8Fer6ZzRqEw8gcs_S14MeVe1ulj6zoYPnyBBUlVKX3jjaq4aHxBZ4a2lLZt4QIw6fLVLMUj3bcvZcJ7IXURsXRoaoA6C8FKGE554d90kbNZLqQTEzwVArD1L56tSR3kubdcOqGpRwWidOHhVE3gXG8NAhLyzYbeOkHyBOLqyWudjwquixCZO1Ua6KrOpzZ8RrZCV9cg-swB4kivXmpvAXC39nxaTfwWocLyJx3Du6iVqydOmZ4zdAn4BGIMgYQSTqoPSxcfwvNTczx-2wO6KHdAkGVrxjaOe1GSux3gw05uKJWTDc6uK5QnEh8hkD5dknY3uuMXULUmPwqI_xNU0A3_00107Hao0Hl45QY0yrMGEGOkyqtNQY8-RSYU9_4ZIDDa8lQND-JFblHrGSp5rlCbZNdx2mwFi4Rr5QmlZHx8N7GQdttDV6mDj2MNdm0PjAxhA5Nkuf0IG-QvGC94ExePttCbPeMuEVElf3hh5W6MHzMyilNywaD2GOf808fNcpYzxmK1orFl466MjAM1pEJO_Bgd8qMX8J99a4_yJs1HrD761x0fTWGlsX1HhYl1XShoChzo7KZJvM8Ph01q6C8T0MGp6h401gGy8CXxtSo49x2yDyjhzFt3HcHKs8mx7O2jWenGku6-5rRyMvRepgfgN-DQ98gfWM0mfItyFIg0zJqGE_yN5yQZHumV63j37_ACUB9Q61l0k-t19euAfe0hh2dRt3qxzlB6ARlq1tQyiUQp5Nu3cx-wTotI-fCnVUfNE0UoJo1gnSoDbbcvnNaFQd9QmnQOCxGntF6rTls3CQ0JkUdFByO2Nwms8_-v_ZYmCvJxNmnuy2gS8dh_4cq3G3xYhJl8o9l1Bs_A8a1IexAkc9aSfPkzZK1rCNcXk8ittX4cZaJkHge2xbdJF6WFsqv0cvckiFM--rDxhy9HB2a2mM62QlTzaLwrD9ansc1ZVxQYDXZbIcNTip2Jrd7omvvWdMPzfsoC8d8NmOujadOzIr0rLBS0GajDXP-G4KrZxkyMi3olETJFaTS-I0JwE5teOtweTKANbcvsN9hgzwO4IkjLPqjpcV8IHUm2CV2t58IyYoRnoEmS8pJGnqyVxUh30U47xdV85hFzjCX6YHeiDPZBwdcdqzXOyMq-KucQGPBnyNntujal8fddnBiNcUzDon7oM2aoxhaEH7-PxvXj1E0JrEFeRjQ8UvTciZo8TmAG5viuxofOqQR5OTB0c6DhPi44ACiXNnnc4eVYtQHQolw7OIbBhsbDmIJW8t7ai_cUxFEAgUE_9D6Fl3yK1ROa9J7BiV6khmPZZPnoNM2FpYP2HIR3NEzFl7js8d2ePowPRTMUI6aJGUY7jvTDy5CYwjGI9I0oOAZvOEBfHgu5JrPKKhieVmx0cON479iWY6hQnq0xJMmsA0iiNpfIAsbgAL-GbuEa4cvGRDlYAdz5c2x-Cc4aZmr5v0pJIetNAGUn8obRMirMbmLZ17brE5L6wRJRmP2XUpr30DhtBgbjhwY22Dl0zsbWctFvTNGB3T8FR1cwKrxneoajtO5oW1F97imQzXnJdWOD5lgKeztpVx8khGXG9KRxypzqyRfRF6II8600mQaJoEHKyN1CDh51c0pT9nWch4p1df8lHi5PED2IzNPA7amWbF0Zwn7AbjrlWxZci0mY6eJOaSDnSO7B60e_HQAkA5jDtklSIuZZ88uUhlAptMiO47kUz3wRXPdu2iImJzwpERaA-FCk0Fzn1GMuKGwtYX_dAE1K0zsueR07_1rC3IO0LZEShuTOGJBdD9cuUt8xECueN5ETlj0B_bmkXfOrH1PrjiA0apeNXuMi80zxzR5OLdVw-dm5Og4yKxRuQ0LfKpVudVTdFPWRbDOul-HRe71tq7sksuQWSG7gqD-8paG4NtSfDWe-BsjvVED7gQjTLqUNOtKN1EZ7ldS5vUHWW6x4om3aNGLDyxWoNwGtzO86RozCDWyXejJtn62l-8LERkzBmjGTW-NKyH2B2iH27OaAKr3krqLTowGvjYWppR7Yk1BHExLwc2uut19t7QkTPaBVBmOJiZSx7aKJfuuCijS1m-oZPhMx_rkiMo8kw1cc2RUWKNFJE6rlxgggfIAknG5tdzGK3h3obplt2MUMsMN78eDBploCQKDroyfXdeSHso7Sh8xt-6iEcrHcVaPfIAXLecybGu7yN4bswsY-g6SYfIw0s8nLUbF7oLBeRmT5McVl_Lx15-qHQyjapxT9aYTCdn4TmS9pdo6Y2lvbRwYh4mBGp0G4WLrVeDxaZDVflyY9nkSpm6ytk86OxlSjR-JPWqa44WHQNkItASGCJ4ND9r4nrSSwlq5sZe4Gae0GeHHMEHY8gkK1nY9lHWr9MMnMvOpotDPzbjyBrZswYX4EAFn4MFt5jhA4aMfiVGNLTvKA2uCY2R90SCaB3sNTYmmTwUP7V0Od-rcYbkUuWHDhnkDDwpoDwZHksmXUXylRBjzWZj5D-6LYqGlJ-wsXuhQv3SW5_aaSUn5IEsiUakuen4ahdxBuf7OZssab8CNcghBz8SkTXA_HlKe5uwtJ4sIckRWk2fMBsNX1KKDOgV0P7agGY4Zzy8ChsXHOoHUo9C4KXZP6NtYby4LZc2JeLLWciogwBrDGBIq_m214vJVXuyTteOGZW2OmXny8ipPCbnQzekbQGPuQJIeqSZZ6-L8zYAxX6NKfnZOo0KHbiW2yQ4QWw1hnFtjLFY9gjwqTeWk7ZdVhUadhOEmxPfHAnWYTDS4JoCgihMd5M53orJa2yPNWTLGK1y-74bJmODxAVDHs5akB4L_xFFABmgemQsZGPLxIizVwNmEQksuuwD9JwLShs2PsVvjmViTcLGykOAu3pWjl6ylD49uoSBT-_au2mE1F6WQWH7FRT5CFmA7um_XpqiEUBOyKD4yFiPc1zaVaMhAmpJi1ZOfiFhwPQgoLEyeCloJlxT1Wuvsf2N5zQXndCajtQMrzNS8V0bOoYPk6aoN5swEdH0HqZzbTQcOemYFDrbR-hkpSGP6sKiVkwnqIaLwqUnPPXBhCk8AuydFWJnHK88d2O4mJi8lV0v3pJHz46H-BzDMwLgnYLraa5lnT4TX2668BEip4zvG4ej6jVJe8MEjzyy56H2kS4kTiw2PgX5aYxPH2Eko5vEt6mOXWPiqSfp0ET4kG6cQUrijgVNGXE0RdgPQGNr3uuziLvA_JrfCxPWMmI3TVy7C-WOBr8AtOtM5hqYqdzut_K17MPshB_pE6RCMgKhyZ2c4KRc1BYbYfKsB9YZSRCaN8-WtY0esix03F686c6ey6xn6NPKvDrSFmDYU2Sp8UudicyqjCFRMHGwtgc0KnNIHGSfYMGZQCplBthJNNgJ0wjbvoM5It4aX4fUTttowzg_0AOqY954yQxyYiruQYV6aVBkNMFdA33QMIRWAWSwzBfkPffyA_OjUiIVkzeIUGNiMBkPktxRWqKc3idnX7jglJNMeAS6O2tP9MBbTZijewA_EscmS8TTe-WKG518oGj0d04XZqw75wAzhY8Ty688Bh4Mox9lw47wxNrcl7Rx66TpTY5rpuYYLM6kRwzvx9MYj6XJPPYDPZBLERU4cizAR6wFIZXOegl8gnADq4678Ny91m7eU9bJGE7PJ39tvZAygiEUAHDpgBN6JgHu2qLEVxbSNn-pKveVVQy1p1fzh6f2Isn4rpV67_EN2l7aNoMfTmrUGFqN6jrxzH33CF2nXcgjOHqrgEbvZb3Nfk4PeWgqDkOnTIoFlew-ySRDDHfFmDDgejSNz4krHs7aEYCrHTtD2Y-h1PH6ZA1Lio23pi7ESn1RcUOVntwL7mgmpp96YH7GDgZ3ckpq0l98FxyYCejKpB-x4oEls-sYzWMQlypLJygm6mH40ZygORWlvuN4mKCWieGJ0cyY7xs4GGjM7D1CIj9j2QOtEDr4cNZORHy9ArpHBAi8ehSDvSvyiipPr8orl9ioYreb1CuC0I58ztB-Y5bFSRipHqJ20K2x301wkuj2IpFyGrXQcVnwgvcmoRFoblaLPqBR80cwltOyuo4jnMBprEf1Pen3sPlOSKnquIbVjsKyfKGE3OmhT1HXy9gO07173tdnEd30wQWJV_LS3TGwffk8HXJ8Qvi5jzvbQ9Q1MbwGp9WBk-HsE6xaky_hkQuEz1r36pARDhNa8Eo7qHFSd_NDaR2nfbDG6sT06aQYZoPZJ-I1_nUOKeav7MsCJV5HeuQ6Gm_218Y8fg3NST11UEUc-9g4QxpgRCewrURlxkbmOMjz-WoSytd9wpBp7zvpaFTH6trdwdlz4pkOkBGHKG3dwjniDuwFM0NGmsjWBzuXjQ4GpCc-2kXYxxmJIwGhPKt37MRzuJb3ND1asH1SC5qdbz-E5r7yEqaNmD-CAT29MHUKEk9-rY7jcrVe4zujbs-QPMF8AyuPNPdBQONGSdOksAjnteC9ofCkFdQ2wS4a3FTFzmwY2wSMiEdMYm_la4mP-Z4IAaDhT8n1fm48YmF7a054ruvkdV2589iKwJ2daiyPD22UK75CZpasg2ekkX7oUI6sY1gThGknjFLad61RGCy4E7_n2-7DWRtnqa694tZEBiye8Gaag318i7iGzwOHeJmDZwPdEdhLz_y5nCfm58qR1jGFsO3u8SiMHCwqTuQkQvLxa3BGAZoW7FF2ppm4LxH-k-cnYAijkrlIMfGuCXaYMN2ZSPZodlOa9mSQ2QScCSWPI3ctfetZO-6esyadYwzJe6vtXs0yNuoTwuNcT58gkTtYjrCxBqvPhjEZZw86ZGviMikzXa_Hq2ii8RiHhBNtuYHIV9c-Z02y0eH50zJ7Wp-nwAMdjnaemImTnGRPH_nhKedjOPG785cwxvLYk_lG0xH51j1N_2Z5ENBEpa_UaStGYzIxBdcFZy_GWIPCTl7cMo1YPYt_YKNQmNiL3g9t1Giud270TLFXyPSaVCGe7OB9h9c_e-fpMTWPzKKwuBrXjIPdv4wpefqDKP_wZ3WwXvP3PJmHTcdCDW5jfKJOxEUj6_cDY1GDGtXqZNRSaQ5RPHniKngmXbfkGM8LVUfL0n50BfjScdtMHuwwNSIneQyx8_d2utcLIP3r_FWtv_43zMsaJvFsAAA)
+[▶ Check Noor's proof](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA6W9W49lx7Em9leIPg8aAdQgIyPjxgePYQN-MWDYxrEfPDoPcckY0UN2C93knJEF_fdB7BZJSYe9BihDDy1W1V6194pcmRHfrf787r-8-wa-fvfpw48f87775s_v3vv399037z7--N3999_Xu6_f_XD_6w_vvnn3T__01f_543f30-_f__79P_3TP331vf_pf_rw8eOHf_13_-GP9-OnD--__ir_4N--_-T_-tuvvu35sd99FR8-vv_l-__hT9c__na-vteWr373-Qtf_Q9fgX6-6lf_x4_30w_ffnj_6fPLf_kd_9uHDx__5hf8_v27r9_lh-__6O_np9998x9_fuOf_nDrH9_4_30_ftvfps-lP1_Zf6xv7_u833z1w4cP33313bfx0T_-ab7z_sPry9LoYLnnSz98_PHTD_OT__r-d3_w7777-qtDayczZtel5iu-WVxLkNLatshdAh5c2UbFe5t0MZ1efk3k69edeb2RH7553Y3fLfzdXv8M-5u1vlnr__n9-3d_-Ze_fP3u-w81n-p3v8s_3PzPv_vjxw8f-t3X7z7_-0u5Xv_97__fTx_e__LB__z791999ft3_-MPf_rj_f27b776_bv__eP9dN__8Pk-vPv68_fzw_v87sdPry_ND_1y038zd_03X3_1m5_u-29--_OrPr7WwusF91BIuuhSjNDVUNISWeQR1cnep0JcrTi32WVBX7gOnwWV9PM1fyrK58v-XWF--pFXdT5__-cK_fxBPt6673_41r97vbH_OF_96qs_f_7nH-7E__zzz_715Z9_4ttPn368H3_6_X8t99_9xH--f_r87f-_S-Dvf299vuhKSMe9KDZBnzqCtbu6_EA4nb970R8-fFc_vdmp1K9883_96d3ucysviHreFhEAY-eNco5Hdm7IQmWRIC893qFrI9ji2E0Bf3ft_-LffVv_y8cP3__12q_lC79b8M-vtftavv_m5_-v9z98-93fvAD27xD-eeM3ZN-Q_f0L6tv_dD_98LdV_Pz1LZWH_W5bKadzbxHf7Rp3X_BOUY0iRWDbUqeC9FxzPBJ-b_3-3U9X-5e_-W2fvv1P7_2HHz_-dWn0PYTo1ApomzccOSTpmWWy8UbcswJL_MJJLV53a1ldvbh1-T5AzkpnU9YWKW4398u1cdbJIfYDbauTkWidhC20TPq6yfKf3uRf5p9_-Wltf-fffv-FZZ1_s5a_-Wr97bJ6X_e__uMXP_l3P_z1waVL1zM2Rqffi0wlyFUrd5Po39WkP3z8a71fm_pPe8OnHz7-mD_8u9989-mb_PD999_-8P19_8Nrz0jXK4agCuJ4wBgpmGWW89UbYEoSB6_RDjc32BjlGLWXZfzmt7_91Tvx6Yf7xy_ciNmT_vHTxof60z-soz__8n9_vrWvl_3y9b98_bfL7nXQzPL4efX8yvv6-OHD67b-9eqf3-jPl_3Lz5vtXOrbT3PE_Xoxf76Jn282xe4VxQhwpY6nc6qAi2U2bt_EJGHxWnUB50RFRs7KvRjsf1fD-PbzQ0Xnb774Ojo-_Xfu0T-8K0-FlNh5V5hs0j6Ex7vXApO7KdbdjWYYuu0k5GWVhQu3LK2_3fz--gvWXzdAclm6T5lCSKcBYtBRK0wuPqEsVMnH3W1dKagVabSNj13Af3th-OuFlQ-DJe-mSohtGXDu4QQ4XHi7N53Am-Uqd6VsS2ARIEs4_G8u_P_99I6ZLXujzPImtMV8pY2PzLkna6_2ZcKq7g2xwBfGajiutK_Av73wT-9YGK8m5W0q98JSKr2aHZ-PktgsRWeLEG-7xKvSOOrg3Kn8Zbn-_Xr-75Q2hEvSuor6ZvpiVYClwTfwlJX0AliptEJaW3JRsHVtuvfA_nJprdO4iZ2EQ_DKpjxOetCueXU1IXMjLaQI48XZXZd3A3T2l0tbd5-SPaUiR-daqMX7gB_akV6wJaBpn8o0JO41B8SyQsbwL5c2rlRukNhdrEawda4WZ2sRrwW07DLu5ICpROzSWq5nozfdL5c2ANUDpIBNLvGRi0mWRtIA4sYeTMVgLGK2Tl9t4IVCCmlvLK3mgYDYDkKn0_FetsbIQDbfYD3LLLigkCw1s0gJBFdhXaQvlxanithnb-mwaIis6nt5H24-kTt9KqS1fa_TIrrFsJIdCPdDaR1lZWf20steirUKBNFC6Wpg0HYMA2tIu14MuS71Abti9eXSEtRKVM1M8pXOHHYXbcDemEeuw96dGmSBESLZNDtXI1rb-nJpb20JQYlQWcd2gnNyxN1IXGR0tmm24YLd7LG3-D3gcdkc8Y2lbZW9RJNAby67BrvVYAXs0rvTEJaZz6cTMNkGTjvWvlrudPXLpc2GvTY41i5epAbTCXHeJDjt1uaNdaHSei2h-Vj32oE0B19fLm0zYAVIsATKPVo6O_RhiYqC5eeuiMurNmwPW2G6vbfT7caHDdkyefvCZoK7wBvVrjAw-bol6ey7JJQ5aoPHIqPaGtudBOvLpfUAhlintM8-0Ray5nTQ3VvQyH1LC8c9We13e-wyN1zGS_OtG3LSWVM-MGRIV6ey-fXgJ8PoeASG7dq282KfxZrLj0umM_T9cmmZdVnApkSxnrV98XSu1yHlW2eW45BLopTNEnvTglNlDQ355dLi8sWHLjLu0JVVwbmOdx1Vqc302haw71GtmHu5pZpKclueh6eWrslKjbV3hIUepXNjLWbZuIhVs7eeXtfmAxyLg67JjcJNXy6t9m0Csua2vg61GGaP3H4InDmF-UiWoOfRsrugdIsGhF_jt27IZqIZdC8j2dpHQe_enlZ2MRyLQEVzN1f6JQ8-LQmufjcofLm0qsAJTankcrxmx_GzkoKbbErgbrKXHUTQiAsbrm5edGrZ-XJp9-oSdzuqQHlsQe3cGWsv3qnT1uS2YnA9S12hUI-rllzZ8vDUniavraxkVqSHVM7r6dmwQWqvm9Ga3bMllxDCzAwXpDBXPZSWFPcBXercQUZoYLb5JMcMaKdLt1ti7OiMYEa2RN8ktxjWW9uo4GKjaVxcCH23Vd7lgQzQJMuULxDJMWLU1IsI53AIZEniw4Y8_WX1tU3byyp3XXIEXWs-o7TtzHb02aELXEgQpGivDLCHsxZkwcpi0ZWxMMh3EV_ATF4i4YHZcixYU9Ni9WbSRjoDLewvl3abWqxIznPo9PE6Kh17SpDTV2abrnQAXzdoY9PJo17oYYRfLm1aKx-c7QtYy0uXAhGQQIPTCbsivWtdxlUdXn4KtPzmFX7rWbsMVgltukS6FRbS8pVhnhKyttCgBORkl-8--xwgua2WrefiQ4d8QVoVcm2ts1VX35jtDJIQpvO5dQyEQu8pyVq24QSXnbUK_Mul9UgW2RYrIZhi9pFYwQNSeZfq4Z2XgWVHXtTFQiyejOsuvw8bsqkDRBXDuXo3gez22HbgTMuncAuBxagADtWVzvlXapbEw1m7ysLbTkFoBWCxAHho3hkSjm9uI1ptdeUAYJVgzcx5NgbRG0srpHwX3FwMp29Bw-V0RImyVOOM3Fw7BA4Tbj8RpYu2bHH3fCitWuD2JZJrrzIsbsg6OymdpvfxgjJXvEvjLjy7JZpmviOML5dWCPJSU_IlKfWr6Zs2UFTPICjkGAyRQDdoRVmZnItNzMv64amNXEnOl7Cit88cFHJ4zTTSIsc6ZPZjrea9bJE5Xk7m7mPxsCHz2SUOrnBy0e5s4XWAz7rX1ibpvajJrpZRe0jMkjpCS6-eN5bWcl3UQQsvZmFFnRl47FxEmx3aaTm48a67RFZIefvVYlZcZQ9nLbYvteiZHBzvqsXSiYcSFlxaMffJ65wlQnZM82An3tq8dn25tOw7UiNPzIMFAaB5BGw3y0I2XbzgNUcaz2hXcvhU97S9N_TLpdV9eSdPP9Egkmf6mxlxs9VcDWtmrk4sPZ1QMR-L_QIfkF_pDn4ubc1T6RCAZBYs24kZXLwGI2AnuhDkF3J5GDh7cWqe2K1671uHn9yicyhtMciazr9XipheJ8dFWMWJBXetPDs777U4QWeD--kvl3bJXdforGPXaR3HvqlNuBxAtPdVs7NxzbRc67ZhQPcOE4Z4QKN82V5ItY_69aqY0fssp1ApkiuFxDogVcTROzv-VuF22FghXy4t5NzdFtN4NdN5T4c4HYP7OlL79h1AJwzyNRmuNZD5yQL4lQ3sl9Kq9V6unRinpl8BJq5Y3HOVhluvGfbeXcuIAmlVMZHM0PVWyGKa4ViJtUB1DVjXXlENFB14u85d-3gIX9kFuvzK3nMWdPvCh7n2MgTZAVReSLAY6hxytjNQXu_SPBa9oOawZ6dIX2dZkfXRh7l2uTJWLXejg2T7rNVLSVvOTdziIH6m26GjO-4SqnVgOoNKiS-XNvfsuBQyh-hCMpKgaL2NS4LSIzwL8xYt8LN59dXg1bCvrscNGSpVQ6TOQFOzR1pqgE_DF8vvPDi-jiYj5i4yXI7NcQHf3CEL0YrhoK6XU1X4PVy60IBO2WxiKRenHtkLtIQxkpdZzuj78NQexk3uA4cvEeOG4oqTnq5iVQ4791pOfm4gs1cOMSlVsmk9bMhyd1Dk9KXKK5MN1pl2TPY6ngV6oO_0NmfGjrUWKVCtzafcH85aP5U7BJU0bcWK4bIuxj67L5vuAbdmPbq6hykq4D0ZgUrxa4f4zz29Oa6DjZ0hutzOnr2Mc9hEO23Msiiv3lpsgRqzNUvte8DwrWdti1ecmd_2wTy6SvveG7yHVTtxwC978k5ffQeqyyX3-r3N5zzRA2v58ikk5RXzhXkbTrYgVTkLVt15TLNVeHfMMIe4VmzX_DUE8-e5Nu2qoQmErTqIa6-duCkY1y6qaVEsiJFagPnwpUHxQAiuPWzIwwcTzUW2GUv2JonGPXchkVecKpaOGdyyhr4c8qAkT7Lmfhh-dOEx7bsLpk-VO4Nr34XrDvsZxHduU6qg5QUacnoB1taZbN9YWvdBLO6BhUf47KY5ZPbpCxpdmXu3YsbZly3PslO9KRlvH057mGvvabpa-xCk1crCzZs2S17mc_XgdRpwmTSPAmprNB1tBwR52JCHxN18NswN2S6K9xR4GWwZehvXsB0-4FMr3SW3fNFMi5XxKxf-ubT35poNwAfdHZ4zFRs44PjVM_zvuXf3PcKKVLp8CIrdJjv61w7xn9Eo31coh3dWXHJytr_eA4mgz_5zLpxLSxIXQYKcjYdwAJ_pK97aIXfhNaaz2rVR2zjcmizWPsM6Jux7dd8zK4DjrJuqx0QcRfthQ54tOw_MSd174Luwme4kNRx39LqLkTEtmXkr3r031l4ENsqSh7O26uS9qHnT3LoSM8pprzjZ809oH-ecG1b7lIei1roYJb8GGv1CaIgO8hfFvfC0byC0ok18t50-O3mzeb_m43V3hiZcUtYhwp7m2oKk5IMEuGaQjaolp2V0BzpDTvQRidtH4rpZmbpfWXbxvhVDluvCp1l4xlsXtsW9-aacSw63y06hs7sOrLNnoJ07-SqbNj8MP9eXLPDoqCPHzkDpu8G3A16PLcHet83ImEtHJwNHbHFuWfYw_MyYbd5d5HKN3Xb24Ax4FtOoKoZ7u37KpY_pHVQ4lA5t_TXe4RfIQhq6tHVOCfQjW6XhBVJEGp-7aifwHL01tPagybuFOwqkHp5aydmsFmL1Gdp7kx9a2jvXuWBI-2JoD1xDiJcyTdnxzHSbrG8sLc250UcDr6qvdTsNGWlZt_KgsJnRNZBGr6U7rx5zkLLrq8W_XNo5Wfp04XTca-GskyO6j8xkfqX3iYEquqe9Ke_rJ4hhCQa2fLm0B8WFVsetHrVHTWd5akecNsBb1TOPpp47T6sgR2hxSOQyeECjZLccN98iOMgVBNJd6meBEiLXPrmYc4jUdAVMceXLOlRfP5B6B2q6ClKWpRRcq3XIx9ELULMRg60tgItOAnGfM6jrJYPZJt_K_DBCBsNCQAYi50JZtLUD8kgHtSiYe4vHOnt7nxfnci3M7IEegNqQ2lt5C8hi8Vp-ZDVtokGi2Y7kJq29HQpRBoM36eOxIp4gi-YFq2O4vOkld-PWu7JkJrVYXjSk1LpdQ68Srj54BzIFrnzokAe2oa1xfSkBXhP2Y-kucVN6X7AhCVgBwntGVHIZ2uHipoenNpOQl-wrMkQeHw8PK99n7q74tT6zTTciqkRc44NOB9GAfb-xtHUwCemgobn50djDagy2WHFjx5wOA8_0Ut22GnqD3bMVE24_oFGLGvcdMUE4yll5nSM91dGGl9dEW4eBLgzSVk7hHhcIIRY9nbULRis22yONipBYuW9p3LAOjT5mRPdG0O4zoFdnXeBdBkQPT20sTVmxTkzL4VWIx9ZuUubex6_jHdBahk0VFj1OfGgl4WxwXy5tYxwb5SklNkLu3jTkcFhr6NYz9F2rVwvA3X2O32Toaruq8Vbm55BhL0BSqtsVqqdG25cOvHMhXK1c6x6QkMRIPBZ1KplLnkqboINKrrNHdDQIRm73W72ykm6uIORTSKTXNDVKT2L1npaRH9AozjrDwvC-UeirZ9vklcwSPeKOKl8yeHxg7ggNZYUDZ1SV-6lDxhk9MlNj6zlriEDFa3utJO5KEnh12bwTjE8UXN6yM0wv2MNZiyNicK3NRbRt92a8DCQWFqaBduMSbOC9p0m3fRqa2DT5zUCjK8H1jTMZ3HURsmsHLvZRBm0eQfLGGvaHZuBCVLONG2TnVnzYkCPQqrIK93UH3dlBB9kDhzAIiwETlhQEXbnK5Ae92QkxnwQ0TnCrcY7SyrLYfvZnndFRypVwr6-XlmNZDuVTtuPyKFiHt3wAGjtkYPRoxlq6o61ne_Ljl8ii1CiYrM6arTjyaAtem-lL8umsHXrhlh3oGpE4-3Czp09TLMYANUfvqmq50yvMcNjbc-dqfzMVPw39YHJMwqvROmEfHfx71XoNXzADADbKYHs0wohThWJ-LsSDNgoVoRJHOtadaCcudhTtWzDiJkBsWqQ0NJCA4sWL7cgZ8UTFO2hT3R1W0TXX6BGOmW7xvhSYdl_H2Wgt1knVtTLP4e224mFDZsEADzm7FsoMzmdwlE6FIW0ldQ1N3h2IZ8NIOoXtxYKibXvia1NpSxvytEYDr8AOTReTbs3Yy7dgNJp4q-S6K0fjjXHywhtLiwN_XW3P1SDmvNNEq_CevXVtBVpNo4_IE4dOgMqe3vRMz9v18NS6S4bDYW8ajThvXHfH4Jjd-2yAdci2rSH47iIQWGcmFb908mmuhbMbx16wR31aJJtkH-Q9NfEh58LVQESHpJGznc-QOj0-jAeVxfDk-9y0c-mmQM-cPZUw79hxI0mk6UZ53po-vVF3OFphPMy1--bqjSqVywY84bN8bTo1Hea1k34HiUlDTz06ZMexPRx_2nkrX3tkDCRUvFjtnhN8Fh_LI6Ps3CcY4Kgbsjv5hohRkmQG-gyYD8OPbGVBu564kT3XULxKSk43e2Sr0LbvaOdv4LKhQsZtEEvy7gegcdQCMAK6kzR0Z84AlXOMl4-CthK8NvXqHDh2v1RAJzw8twA8kHp8lZbiKVjLrLWKVCDZFM91zYsnT0Gfs0dow54zChMPviZPYlXkZWkX9z7p4j5nnUicRkNdTTYC2xJg2kmKZlKw15FMJJQ3lhZizbTTa1RiUdMO7s17XDa2cHdWntIYYmu7Ku49uMo0zm1w-EH2FmvhSkWXgplQkl02sKuno-amwybMwc2a1-4J1oa18IxC5-Gs7TocZijRI7VYKLBqmMPyuem3GUIXcllfPnvN8Ek7p8cCwIfSXthXcp7MwLkPIw_uwepi3r7J7FclA7ANYZKsGIfT7ebmgw98re3ZDwW2gZJoZd-cFmbp4DUdQ-efVcZZAzLcWVRXfGrNt9_aRsE9A1GssS201RkdViOnu1eMIJY5tEa1mbc6owb9MkjmHav2eShtykCHmJWRQS91_IviKOcg86I1451y2jm4qQvTIs-wRMEPEvM7qmjoHkk0iFDLrMgS2Kt2w73r-OiCJPchVfY5ApRaRxWfD1R8k-Byy1HzXLhlzccodjYYX7A9gIjdFuiocnQ4QsgDInvlA1_LhSUpA5Xp5maRZaukRkzP6KNNxTnm3bGnM8kR3A95Ncfvm89aTgPysibaA5IMRHwa-NwCCyzycRMMKZyj1g_AE4Owsrzq8wA0-qWhjzZT22Eez4kfz3g9blVr9IAkgQemJXLcA0_JGtE8I-lDacdNtt3R7BjJPXIXKySxTSMuV3Ucfm0y-_bAoz0oVSLcsF_RhfzSRi2BZR0hWwNLcdeQYOi88qoNJ7UC3baMWn06zOGK0RIsXmKIL0rMb4GrLuVG1XvCak_njsMvw1jkcuiIcZuM_2p7ikZv6qxF9WaVRZBUwCB9JyMVycoSYeVhIRxF5qrB2sptVC4uM2NTHeFR5z8wPwinaE8vAs7bs_EWwAISH4faOWA66FPs0aCb1a2rMoRXJ8jDWXuTe8tBi-OLR5ojYacoC2nuyZETcsxjjYdpl9ChI4XDfOB5UDTCGQ2InGpe7OKHh3gZe4yF6h04Hw91CDDAkO9bmk4Bdyb6g-dnDYwb-94O87oD-vgZEKgOMSHnXHVUQd5-oM5mA9yAkCOC7TdvyCP423XBIBQPycCmIyuarfSQr_GUaYId2Pf4rlSXvsWRvX7FDfELGgUWIy-ZgVmRRnKEQuC4wmdqgVp0Aa33bdSZ1WMeNK6491flGz-fXNdTduvuBBM6zGVDi_mQkQ6pOyTO5dV0HYxzZqKjyrbkej2hUSWmHZbLltO4ngbwGnSxRSCtezCNc9JbKROn07xzMKCu88DX1p7nRJ2810lj6B3NqXCbTlzzRXDGOLcUgkfXd2AfyXFLtbz1qeWeRngbjRZhcyOeHBIrK1cE3DvYGp-0EeXGGHXiQMRoEIXwPGzI1TCkmmUuUz9AL-SX-FaMJUwYFidto3Fmieym4_JqchetX_Fv_G1pw6Ba1fQY2LVYiiRMDksVL02DAiWDvl9KWYdu8cDXdeXhrB1OxKdaY4rZ06sR6rCGdaPEXsa_OTxG-Rg9xAzUmk7_lkA-qCzyypKXIy7aTo7WPW0TDJl2xuu0b69e7YO-wK5zaxvI4I5p9Vag0WiNGWBUQCNKScDtMdwYR9-ZeFRggfLxEraxJkPZoDKYAbEe-Fq8Y5grHZa_7h1Riu4alUt15r4wBN-9Sw8PRp61rUnRjerE04Zs6-7XDlLZvmkwOrwA-27Su5eOM1536iiCbl4XSFovGXoV0VMbZSaBu-9iADyD0FMf8lHFT86A7EtJ_nJY57E-ONMMlhw5px5KK1u6Z93CJTfm2BN3gMYj-YHYDS8qc0hcrorBmEM2aoNekrfytcptUnSHa1Mlsc6eE_aMsGvw_UsmySg6Szfrjrc8z-gOc_d5mGv3VtBkMXf1Tbps1jeZ5sY7yPtASmTBo5GFNCXIuVGwyg8_PLV1eISd4ggOHVdBsqgusw-NX6nrNiJNtIGMZlBcqeGekcSdB9lbb0SpMvQZrXW1jERsnaHDA4he5v_LIwfaiRQXMxYRj5hr5wM9MAx88EWnzTB6VcrtS8UYSjsunbO5ei_TMzKLUejJ5kDyhDdLzEcyclUyiJjuDCjLRn_MUOIjUJ6jcXrHZUnHaBj5gmtxdQmvB3qAcCOE3rwHKwdSX2zWKNvkxmGbhbuk6444Z80UX_du78TpTx8gi8PxGeGoMXbmqrsc0jNujC4wxpHDNOj1S_h7ZNoE4LH7MjzI3lQ32h306SiuM2zAeJHG2ek8mr0aiF03-8YrCrOjXk1dKzx_hbr-BY3axAOI3LP09aBHVbubpc9s6OA5MgRVpdSlN472quEhsQXeWtqSmTfEiMNnixSzVM-2nD3XiexF1MaFkSHqACgvRSjhuWfHfdJGjaR6UMxMMNTKg1S-OnWk99Jm3bCqBiWc1omTRwWRd4ExPHTICwt22zjpB4iTC6tlLja8KnpswmRtlKsiq_rcGfEaWUmf3AMrsAeJYr25KfzFwt9ZMel3sBrHi0gc945uopYsXXrm-A3QJ6ARCDJGEIk6KH1sHP9Lzc3McTvsjughXYKBFe8Y2nltxkqsNwONuXhiFgy3uniuUFyIfMZAefbJ2J5rTN2C1Bg86mN8TRPAdz_NtdOxWuPBpSPUGNMqTJiBDpMqLTXGPLlU2NNfuORAw2sJELQ_iVW5R6zkqWZ5gm3TXYcpMBaukS-UptXR8fBexkEbbY0eJo49zLUZND6wMUSOzdIndKCvULzgfWAM3n5bwqy3THiFxNW9oYcVevD8DErpDYvGQ5jjXzMP33XKGI_ZitaKhZcOOjLwjBYRyXtw4LdKzF_CvTXuvwgbtd7we2tcNL21xtYFNR7WZZW0IWCos6My2SYzPD6dtatgfA-DhmfoeBPYxovA14bU6GPcNoi8I0fxbRw3xyrPpoezdo0nZ5rLuvva0chLkTqY34BfwwNfYD2j9BnybQjSIFMyatgPsrdcUKR7ptfto98_QElAvUPtZZLP7ZcX7oG3NIZd3cbdKkf5AWiEZWvbEAqlkGfT7l3MPgE67eOnQh0VXzSNlCCadYI0qM22XH4zGlVHfcIpEHisxl6ROm35LBwkdCYFHZTczhic5vOP_n-2GNjryYSZJ7tt4EvHoT_HatxtMWLSpXLPJRQb_4MG9WGswFFP2snzpI2SNWxjXB6P4vZVuLGWSRD4HtsWXaQe1pbK79GLHFLhzPvqA4YcPZzdWhrjOlnJk82iMGy_2h5HdWVcEOB1mSxHDU4qtma3e-Jr7xnTzw076EsHfLajrk3njsyKtGzwUpAmY80zvptCKycZMvKtaNQEidXkkjjNSUBO7XhrMLkygDW373CfIQP8jiAJ46y642UFfCD1JliltjffiAmKkR5B5ksKSZp6MhfVYR_FOG_XlXPYBY7wl-mBHsgzGUdHnPYsFzvjqrhrXMCjAV-j5_ao2tdHXXYw4jUFs86J-6CNGmMYWtA-Pv-bVw8RtCZxBfnYUPFLE3LmKLE5gNubIjsanzrk0eTkwZGOw4T4OKBA4txZp7NH1SJUh0LJ8CwiGwYbWw5iyVtLO-pvHFMRBALFxP8QetYdcmtUzmsSO0alOpJZj-WT5yATthbWTxjy0RwRc9ae43NH9jg6MP1UjJAOWiTlGO47E09uAuMIxiOS9CCg2TxhQTz4ruQaj2hoYrnZ8ZHDjWN_oplOYYL6tASTJjCN4kgaHyCLG8ACvpl7hCsHL9lQJWDH86XNMThnuKnZ6yY9qaQHLbSB1B9K24QIq7F5S-eeW2zOC2tEScZjdl3Ka9-AITSYGw7cWNvgJRN721mLBX0zRsc0PFXdnMCq8R2q2o6TeWHthbd4JsM156UVjk8Z4OmsbWWcPJIR15vSEUeqM2tkX4QeyKPOdBIkmiYBB2sjNUj4-RVN6S9ZFjLe6dWXfJQ4efwANmMzj4N2pllxNOcJu8G4a1VsGTJtpqMnibmkA50juwftXjy0AFAO4w5ZpYhL2SdPLlKZwCYTovtOJNN9cMWzXbuoiNiccGQE2kOhQlOBc5-RjLihsPVFPzQBdeuM7Hnk9G89awvyjlB2BIobU3hiAXS_XHnLfIRA7nheRM4Y9Me2ZtG3Tmy9D674gFEqXrW7zAvNM0c0uXj31UPn5iTouEisETlNi3yq1XlVU_RTlsWwTrpfx8Wutfau7JJLEJmhu8LgvrLWxmBbErz1HjibYz3RAy5Eo4w61HQrSjfRWW7X0iZ1R5nusaJJ96gRC0-s1iCcBrfzPCkaM4h18t2oSba-9hcvCxEZc8ZoRo0vDeshdofoh5szmsCqt5J6iw6MBj62lmZUe2INQVzMy4GN7nqdvTd05Ix2AZQZDmbmkoc2yqU7LsroUpZv6GT4zMe65AiKPFNNXHNklFgjRaSOKxeY4AGyQJKx-fUcRmu4t2G6ZTcj1DLDza8Hg0YZKImCg65M350X0h5KOwqf8bcu4tFKR7FWjzwA1y1ncqzr-wieGzPLGLpO0iHy8BIPZ-3Ghe5CAbnZ0ySH1dfysZcfKp1Mo2rckzUm08lZeI6k_SVaemNpLy2cmIcJgRrdRuFi69VgselQVb7cWDa5UqaucjYPOnuZEo0fSb3qmqNFxwCZCLQEhggezc-auJ70UoKaubEXuJkn9NkhR_DBGDLJSha2fZT16zQD57Kz6eLQj804skb2rMEFOFDB52DBLWb4gCGjX4kRDe07SoNrQmPkPZEgWgd7jY1JJg_FTy1dzvdqnCG5VPmhQwY5A08KKE-Gx5JJV5F8JcRYs9kY-Y9ui6Ih5Sds7F6oUL_01qd2WskJeSBLohFpbjq-2kWcwfl-ziZL2q9ADXLIwY9EZA0wf57S3iYsrSdLSHKEVtMnzEbDl5QiA3oFtL82oBnOGQ-vwsYFh_qB1KMQeGn2z2hbGC9uy6VNifhyFjLqIMAaAxjSar7t9WJy1Z6s07VjRqWtTtn5MnIqj8n50A1pW8BjrgCSHmnm2evivA1AsV9jSn6xTqNCB67lNglOEFuNYVwbYyyWPQJ86o3lpG2XVYWG3QTh5sQ3R4J1GIw0uKaAIArT3WSOt2LyGttjDdkyRqvcvu-GydggccGQh7MWpMfCf0QRQAaoHhkL2dgyMeLs1YBZRAKLLvsAPeeC0oaNT_GbY5lYk7Cx8hDgrp6Vo5cspU-PLmHg07v2bhohtZdlUNh-BUU-Qhage_qvl6ZoBJATMig-MtbjHJd21WiIgFrSopWTX0gYMD0IaKwMXgqaCddU9dprbH_jOc1FJ7SmIzXD64xUfNeGjuHDpCnqzSZMRDS9h-lcGw1HTjomhc72ETpZacijurCoFdMJquGicOkJT30wYQqPAHtnhdgZxyvP3RguJiZvZdeLt-TRs-MhPsfwjAB4p-B6mmtZp8_El5sufITIKeP7xuGoek3S3jDBI4_seah9pAuJE4uNT0F-GuPTRxjJ6Cbxbapj15h46kk6NBE-pBtnkJK4Y0FTRhxNEfYD0Nia9_os4i4wv-b3woS1jNhNE9fuQrmjwS8A7TqTuQZmKrf7rXwt-zA74Uf6BKmQjEBocicnOCkXtcVGmDzrgXVGEoTmzbNlbaOHLAsdtxdvurPnMusZ-rQyr460BRj2FFlq_FJnIrMqY0gUTBys7QGNyhwSB9knWHAmkEqZAXYSDXbCNMK272COiLfG1yG10zbaMM4P9IDqmDdeMoOcmIp7UKFeGhQZTXDXQB80DKFVABks8wV5z738wPyolEjF5A0i1JgYTMaDJHeUliin98nZFy445SQTHoHuztoTPfBWE-boHsCPxLHJEvH0XrniRicfKBr9ndOFGevOOcBM4ePE8iuPgQfD6EfZsCM8sTb3JW3cOml6k-OaqTkGizPpEcP78TTGY2kyj_1AD-RSRAWOHAvwEWtBSKWzXgKfINzAquMuPHevtZv3lHUyhtPzyV9bL6SMYAgFAFw64ISeSYC7tijxlYW0zV-qyn1lFUPt6dX84am9SDK-a6Xee3yDtpe2zeCHkxo1hlajuk48c989QtdpF_IIjt4qoNF7WW-zn9NDHpqKw9Apk2JBJbtPMskQw10xJgy4Hk3jc-KKh7N2BOBqx85Q9mModbw-WcOSYuOtqQuxUl9U3FClJ_eCO5qJ6acemJ-xg8GdnJKa9BffBQdmAroy6UeseGDJ7DpG8xjEpcrSCYqJehh-NCdoTkWp7zgeJqhlYnhiNDPm-wYOBhoze4-QyM9Y9kArhA4-nLUTEV-vgO4RAQKvHsVg74q8osrTq_LKJTaq2O0m9YogtCOfM7TfmGVxEkaqh6gddGvsdxOcJLq9SKScRi10XBa84L1JaASam9WiD2jU_BGM5bSsruMIJ3Aa61F9T_o9bL4TUqo6rmG1o7AsXyghd3roU9T1MrbDdO-e9_VZRDd9cEHilbx0dwxsXz5PhxyfEH7u4872EHVNDK_BaXXgZDj7BKvW5Et45ALhs9a9OmSEw4QWvNIOapzU3fxQWsdpH6yxOjF9OimG2WD2iXiNf51Divkr-7JAideRHrmOxpv9tTGPX0NzUk8dVBHHPjbOkAYY0QlsK1GZsZE5DvJ8vpqE8nWfMGTa-046GtWxunZ3cPaceKYDZMQhSlu3cI64A3vBzJCRJrL1wc5lo4MB6YmPdhH2cUbiSEAoz-odO_EcruU9TY8WbJ_Ugmbn2w-hua-8hGkj5o9gQE8vTJ2CxJNfq-O4XK3X-M6o2zMkTzDfwMojzX0Q0LhR0jQpLMJ5LXhvKDxpBbVNsIsGN1WxMxvGNgEj4hGT2Fv5WuJjvidCAGj4U3K9nxuPWNjemhOe6zp5XVfuPLYicGenGsvjQxvliq-QmSXr4BlppB86lCPrGNYEYdoJo5T2XWsUBgvuxO_5tvtw1sZZqmuvuDWRAYsnvJnmYB_fIq7h88AhXubg2UB3BPbSM38u54n5uXKkdUwhbLt7PAojB4uKEzmJkHz8GpxRgKYFe5SdaSbuS4T_5PkJGMKoZC5STLxrgh0mTHcmkj2a3ZSmPRlkNgFnQsnjyF1L33rWjrvnrEnnGEPy3mq7V7OMjfqE8DjX0ydI5A6WI2ysweqzYUzG2YMO2Zq4TMpM1-vxKppoPMYh4URbbiDy1bXPWZNsdHj-tMye1ucp8ECHo50nZuIkJ9nTR354yvkYTvzu_CWMsTz2ZL7RdES-dU_Tv1keBDRR6St12orRmExMwXXB2Ysx1qCwkxe3TCNWz-If2CgUJvai90MbNZrrnRs9U-wVMr0mVYgnO3jf4fXP3nl6TM0jsygsrsY142D338eUPP1BlH_4szpYr_l7nszDpmOhBrcxPlEn4qKR9fuBsahBjWp1MmqpNIconjxxFTyTrltyjOeFqqNlaT-6AnzpuG0mD3aYGpGTPIbY-Xs73esFkP5l_qrWX_4bNkF3bPRsAAA)
 
 <!-- answer -->
 

@@ -63,19 +63,19 @@ The till was counted at closing time.
 Sales 1 and 3 are the same apart from their receipt. The receipt keeps them
 two facts, so both count.
 
-### takings(?day, ?total)
+### takings(?day, ?total) if
 
 - till(?day, ?counted)
 - ?total = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
 
-### difference(?day, ?missing)
+### difference(?day, ?missing) if
 
 - till(?day, ?counted)
 - takings(?day, ?total)
 - ?missing = ?total - ?counted
 - ?missing != 0
 
-### average(?amount)
+### average(?amount) if
 
 - ?amount = sum(?total for takings(?day, ?total)) / count(sale(?receipt, ?day, ?product, ?pieces))
 
@@ -90,13 +90,13 @@ two facts, so both count.
 Turn the average around. Times the number of sales, it must give the price of
 everything sold, added up without looking at the days.
 
-### average(?amount)
+### average(?amount) only if
 
 - ?amount * count(sale(?receipt, ?day, ?product, ?pieces)) = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
 
 A difference means that the takings are not what the till says.
 
-### difference(?day, ?missing)
+### difference(?day, ?missing) only if
 
 - till(?day, ?counted)
 - 0 = count(takings(?day, ?counted))

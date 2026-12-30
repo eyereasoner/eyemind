@@ -69,37 +69,37 @@ Which powers do we expect? A claim gives the base, the exponent and the result.
 
 ## Rules
 
-### number(?x, ?a, ?b)
+### number(?x, ?a, ?b) if
 
 - whole(?x, ?a, ?b)
 
-### number(?x, ?a, ?b)
+### number(?x, ?a, ?b) if
 
 - decimal(?x, ?a, ?b)
 
 Multiply out the brackets. The product of the imaginary parts counts as
 negative, because i times i is minus 1.
 
-### product(?x, ?y, ?real, ?imaginary)
+### product(?x, ?y, ?real, ?imaginary) if
 
 - whole(?x, ?a, ?b)
 - whole(?y, ?c, ?d)
 - ?real = ?a * ?c - ?b * ?d
 - ?imaginary = ?a * ?d + ?b * ?c
 
-### times(?x, ?y, ?result)
+### times(?x, ?y, ?result) if
 
 - product(?x, ?y, ?real, ?imaginary)
 - whole(?result, ?real, ?imaginary)
 
-### squareRoot(?root, ?of)
+### squareRoot(?root, ?of) if
 
 - times(?root, ?root, ?of)
 
 In polar form a number has a length and an angle. Zero has no angle. Roots
 and angles are floats, which are rounded and end in an exponent.
 
-### polar(?x, ?length, ?angle)
+### polar(?x, ?length, ?angle) if
 
 - number(?x, ?a, ?b)
 - ?length = sqrt(?a ^ 2 + ?b ^ 2)
@@ -109,7 +109,7 @@ and angles are floats, which are rounded and end in an exponent.
 The logarithm of a number is the logarithm of its length, plus i times its
 angle. Multiply it by the exponent c + di and take the exponential.
 
-### power(?x, ?y, ?real, ?imaginary)
+### power(?x, ?y, ?real, ?imaginary) if
 
 - polar(?x, ?length, ?angle)
 - number(?y, ?c, ?d)
@@ -122,7 +122,7 @@ Half the difference and half the sum of the distances to minus 1 and 1 give
 the arcsine and the arccosine. The first lies between -1 and 1 and the second
 is at least 1. The rule keeps rounding from crossing those limits.
 
-### distances(?x, ?e, ?f)
+### distances(?x, ?e, ?f) if
 
 - number(?x, ?a, ?b)
 - ?left = sqrt((1 + ?a) ^ 2 + ?b ^ 2)
@@ -130,13 +130,13 @@ is at least 1. The rule keeps rounding from crossing those limits.
 - ?e = max(-1, min(1, (?left - ?right) / 2))
 - ?f = max(1, (?left + ?right) / 2)
 
-### arcsine(?x, ?real, ?imaginary)
+### arcsine(?x, ?real, ?imaginary) if
 
 - distances(?x, ?e, ?f)
 - ?real = asin(?e)
 - ?imaginary = ln(?f + sqrt(?f ^ 2 - 1))
 
-### arccosine(?x, ?real, ?imaginary)
+### arccosine(?x, ?real, ?imaginary) if
 
 - distances(?x, ?e, ?f)
 - ?real = acos(?e)
@@ -144,7 +144,7 @@ is at least 1. The rule keeps rounding from crossing those limits.
 
 A rounded result confirms a claim when it differs by less than a billionth.
 
-### confirmed(?x, ?y, ?z)
+### confirmed(?x, ?y, ?z) if
 
 - claim(?x, ?y, ?z)
 - power(?x, ?y, ?real, ?imaginary)
@@ -169,7 +169,7 @@ A rounded result confirms a claim when it differs by less than a billionth.
 The length of a product is the product of the lengths. With squares of lengths
 this is exact, and a wrong sign in the rule for multiplying breaks it.
 
-### product(?x, ?y, ?real, ?imaginary)
+### product(?x, ?y, ?real, ?imaginary) only if
 
 - whole(?x, ?a, ?b)
 - whole(?y, ?c, ?d)
@@ -177,7 +177,7 @@ this is exact, and a wrong sign in the rule for multiplying breaks it.
 
 The arcsine and the arccosine of a number add up to half of pi, also beyond 1.
 
-### arcsine(?x, ?real, ?imaginary)
+### arcsine(?x, ?real, ?imaginary) only if
 
 - arccosine(?x, ?otherReal, ?otherImaginary)
 - abs(?real + ?otherReal - pi / 2) < 0.000000001
@@ -185,7 +185,7 @@ The arcsine and the arccosine of a number add up to half of pi, also beyond 1.
 
 The logarithm of the length of a power has a formula of its own, without the turn.
 
-### power(?x, ?y, ?real, ?imaginary)
+### power(?x, ?y, ?real, ?imaginary) only if
 
 - number(?x, ?a, ?b)
 - number(?y, ?c, ?d)
@@ -195,7 +195,7 @@ The logarithm of the length of a power has a formula of its own, without the tur
 The sine of an arcsine is the number again. For the imaginary part the arcsine here
 gives the size and not the sign.
 
-### arcsine(?x, ?real, ?imaginary)
+### arcsine(?x, ?real, ?imaginary) only if
 
 - number(?x, ?a, ?b)
 - ?up = exp(?imaginary)

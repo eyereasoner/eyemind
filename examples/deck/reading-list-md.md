@@ -60,23 +60,23 @@ waits until the library has repaired it.
 
 ## Rules
 
-### suitable(?book)
+### suitable(?book) if
 
 - topic(?book, ?topic)
 - under(?topic, ?theme)
 - theme(?theme)
 
-### incomplete(?book)
+### incomplete(?book) if
 
 - report(?problem, ?book)
 
-### onList(?title)
+### onList(?title) if
 
 - suitable(?book)
 - title(?book, ?title)
 - not incomplete(?book)
 
-### waiting(?title, ?reason)
+### waiting(?title, ?reason) if
 
 - suitable(?book)
 - title(?book, ?title)
@@ -92,13 +92,13 @@ waits until the library has repaired it.
 
 A book on the list has nothing to wait for.
 
-### onList(?title)
+### onList(?title) only if
 
 - 0 = count(waiting(?title, ?reason))
 
 Every problem in the report is a reason to wait.
 
-### report(?problem, ?book)
+### report(?problem, ?book) only if
 
 - title(?book, ?title)
 - reason(?problem, ?reason)

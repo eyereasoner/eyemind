@@ -14,27 +14,27 @@ Is that enough to require one now?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### matte(?car) or glossy(?car)
+### matte(?car) or glossy(?car) if
 
 - car(?car)
 
 There is no rule for a blue and glossy car.
 
-### inspect(?car)
+### inspect(?car) if
 
 - green(?car)
 - matte(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - green(?car)
 - glossy(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - blue(?car)
 - matte(?car)
@@ -48,7 +48,7 @@ There is no rule for a blue and glossy car.
 
 The inspection can go either way, so it is neither certain nor ruled out.
 
-### car(?car)
+### car(?car) only if
 
 - not certain inspect(?car)
 - not certain never inspect(?car)

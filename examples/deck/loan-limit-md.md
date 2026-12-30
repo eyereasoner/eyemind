@@ -57,26 +57,26 @@ These tools are out.
 
 Ben has no loan. The count is then 0, and the rule still applies.
 
-### loans(?member, ?number)
+### loans(?member, ?number) if
 
 - member(?member)
 - ?number = count(loan(?member, ?tool))
 
-### mayBorrow(?member, ?more)
+### mayBorrow(?member, ?more) if
 
 - loans(?member, ?number)
 - limit(?limit)
 - ?more = ?limit - ?number
 - ?more > 0
 
-### atLimit(?member)
+### atLimit(?member) if
 
 - loans(?member, ?number)
 - limit(?number)
 
 A count over all members needs no other condition.
 
-### toolsOut(?number)
+### toolsOut(?number) if
 
 - ?number = count(loan(?member, ?tool))
 
@@ -90,7 +90,7 @@ A count over all members needs no other condition.
 
 A member who takes all the tools still allowed ends exactly at the limit.
 
-### mayBorrow(?member, ?more)
+### mayBorrow(?member, ?more) only if
 
 - limit(?limit)
 - ?more + count(loan(?member, ?tool)) = ?limit
@@ -98,7 +98,7 @@ A member who takes all the tools still allowed ends exactly at the limit.
 
 A member at the limit has that many tools at home.
 
-### atLimit(?member)
+### atLimit(?member) only if
 
 - limit(?limit)
 - count(loan(?member, ?tool)) = ?limit
@@ -106,7 +106,7 @@ A member at the limit has that many tools at home.
 The members together have all the tools that are out. A loan to somebody who is
 no member would fail here.
 
-### toolsOut(?number)
+### toolsOut(?number) only if
 
 - ?number = sum(?own for loans(?member, ?own))
 

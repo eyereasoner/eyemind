@@ -48,7 +48,7 @@ From this many grams a product has a lot of sugar.
 
 The insight counts in one shop, until its last day, for what it allows.
 
-### mayUse(?need, ?purpose)
+### mayUse(?need, ?purpose) if
 
 - insight(?need, ?shop, ?until)
 - shop(?shop)
@@ -57,13 +57,13 @@ The insight counts in one shop, until its last day, for what it allows.
 - wants(?purpose)
 - allows(?need, ?purpose)
 
-### refused(?purpose)
+### refused(?purpose) if
 
 - wants(?purpose)
 - insight(?need, ?shop, ?until)
 - not mayUse(?need, ?purpose)
 
-### banner(?product, ?sugar)
+### banner(?product, ?sugar) if
 
 - mayUse(low sugar, shopping assistance)
 - scanned(?product)
@@ -71,13 +71,13 @@ The insight counts in one shop, until its last day, for what it allows.
 
 A product is beaten when something of the same kind has less sugar.
 
-### beaten(?product)
+### beaten(?product) if
 
 - product(?product, ?kind, ?sugar, ?aisle)
 - product(?other, ?kind, ?less, ?place)
 - ?less < ?sugar
 
-### suggest(?product, ?other, ?aisle)
+### suggest(?product, ?other, ?aisle) if
 
 - banner(?product, ?sugar)
 - high(?limit)
@@ -98,7 +98,7 @@ A product is beaten when something of the same kind has less sugar.
 Good advice is about something scanned. It saves sugar, and nothing of that kind
 in the shop has less.
 
-### suggest(?product, ?other, ?aisle)
+### suggest(?product, ?other, ?aisle) only if
 
 - scanned(?product)
 - product(?product, ?kind, ?sugar, ?place)
@@ -108,20 +108,20 @@ in the shop has less.
 
 A product with a lot of sugar has one suggestion, and any other product has none.
 
-### banner(?product, ?sugar)
+### banner(?product, ?sugar) only if
 
 - high(?limit)
 - count(suggest(?product, ?other, ?aisle)) = min(1, floor(?sugar / ?limit))
 
 The rules look at what the agreement allows. Look at what it forbids.
 
-### mayUse(?need, ?purpose)
+### mayUse(?need, ?purpose) only if
 
 - 0 = count(forbids(?need, ?purpose))
 
 A refusal has a reason: the agreement forbids it, or the insight is too old.
 
-### refused(?purpose)
+### refused(?purpose) only if
 
 - insight(low sugar, ?shop, ?until)
 - today(?today)
@@ -129,13 +129,13 @@ A refusal has a reason: the agreement forbids it, or the insight is too old.
 
 Everything scanned gets a banner, unless the scanner may not help.
 
-### scanned(?product)
+### scanned(?product) only if
 
 - 1 = count(banner(?product, ?sugar)) + count(refused(shopping assistance))
 
 No help without the insight: it must be for this shop and still count today.
 
-### banner(?product, ?sugar)
+### banner(?product, ?sugar) only if
 
 - scanned(?product)
 - insight(low sugar, ?shop, ?until)

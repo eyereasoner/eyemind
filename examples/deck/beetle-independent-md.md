@@ -100,15 +100,15 @@ single colour? Each number identifies one car.
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - green(?car)
 
-### inspect(?car)
+### inspect(?car) if
 
 - blue(?car)
 
@@ -120,7 +120,7 @@ One of the two holds, and nobody says which.
 
 No car is forgotten, and no colour is settled.
 
-### car(?car)
+### car(?car) only if
 
 - certain inspect(?car)
 - not certain green(?car)

@@ -16,12 +16,12 @@ Each passenger has an age, and a valid ticket or not.
 
 ## Rules
 
-### discount(?person)
+### discount(?person) if
 
 - passenger(?person, ?age, true)
 - ?age < 18
 
-### discount(?person)
+### discount(?person) if
 
 - passenger(?person, ?age, true)
 - ?age >= 65
@@ -35,7 +35,7 @@ Each passenger has an age, and a valid ticket or not.
 The rules compare with two ages. This check uses one distance instead: the ages
 without a discount, 18 to 64, lie at most 23 years from 41.
 
-### discount(?person)
+### discount(?person) only if
 
 - passenger(?person, ?age, true)
 - abs(?age - 41) > 23

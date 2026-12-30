@@ -51,16 +51,16 @@ A name, with the graph and the message that it is in.
 A profile concludes `retrieved(?message, ?document, ?date)`. This page only uses
 it, and does not know how a message says where it comes from.
 
-### known(?name, ?document, ?date)
+### known(?name, ?document, ?date) if
 
 - name(?person, ?name, ?graph, ?message)
 - retrieved(?message, ?document, ?date)
 
-### traced(?message)
+### traced(?message) if
 
 - retrieved(?message, ?document, ?date)
 
-### unknown(?name)
+### unknown(?name) if
 
 - name(?person, ?name, ?graph, ?message)
 - not traced(?message)
@@ -74,19 +74,19 @@ it, and does not know how a message says where it comes from.
 
 Two profiles may say where the same name comes from, and then they agree.
 
-### known(?name, ?document, ?date)
+### known(?name, ?document, ?date) only if
 
 - 1 = count(known(?name, ?anyDocument, ?anyDate))
 
 A name of unknown origin has no document.
 
-### unknown(?name)
+### unknown(?name) only if
 
 - 0 = count(known(?name, ?document, ?date))
 
 No name in the messages is left out.
 
-### name(?person, ?name, ?graph, ?message)
+### name(?person, ?name, ?graph, ?message) only if
 
 - 1 = count(known(?name, ?document, ?date)) + count(unknown(?name))
 
@@ -111,7 +111,7 @@ A profile is a page of its own that concludes `retrieved`. In the first one, a m
 
 ## Rules
 
-### retrieved(?message, ?document, ?date)
+### retrieved(?message, ?document, ?date) if
 
 - stream(?stream)
 - itself(?it, "default graph", ?message)
@@ -122,7 +122,7 @@ A profile is a page of its own that concludes `retrieved`. In the first one, a m
 
 In an event stream, no message that speaks about itself is without origin.
 
-### stream(?stream)
+### stream(?stream) only if
 
 - count(itself(?it, "default graph", ?message)) = count(itself(?it, "default graph", ?message), retrieved(?message, ?document, ?date))
 
@@ -157,7 +157,7 @@ recognizes nothing, so it applies whenever you give it:
 
 ## Rules
 
-### retrieved(?message, ?document, ?date)
+### retrieved(?message, ?document, ?date) if
 
 - digest(?message, ?digest)
 - about(?it, ?digest, "default graph", ?report)
@@ -168,7 +168,7 @@ recognizes nothing, so it applies whenever you give it:
 
 Every message here that a report is about has an origin.
 
-### about(?it, ?digest, "default graph", ?report)
+### about(?it, ?digest, "default graph", ?report) only if
 
 - count(digest(?message, ?digest)) = count(digest(?message, ?digest), retrieved(?message, ?document, ?date))
 

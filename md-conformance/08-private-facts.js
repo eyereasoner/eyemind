@@ -55,7 +55,7 @@ conformance("MD: a verifier learns a bound and not the number", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -537,7 +537,7 @@ conformance("MD: a presentation under another rule", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 8",
@@ -1007,7 +1007,7 @@ conformance("MD: a presentation about somebody else", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -1468,7 +1468,7 @@ conformance("MD: an issuer that is trusted for something else", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -1929,7 +1929,7 @@ conformance("MD: a misspelled relation after hide", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -1988,7 +1988,7 @@ conformance("MD: two roles in one run", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -2139,7 +2139,7 @@ conformance("MD: a presentation asks one question without variables", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",
@@ -2198,7 +2198,7 @@ conformance("MD: negation in a rule about signed facts", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- not banned(?person)",
@@ -2258,7 +2258,7 @@ conformance("MD: a JSON document beside a page without a role", [
   file("rule.md", [
     "## Rules",
     "",
-    "### mayBorrow(?person, chainsaw)",
+    "### mayBorrow(?person, chainsaw) if",
     "",
     "- born(?person, ?year)",
     "- 2027 - ?year > 18",

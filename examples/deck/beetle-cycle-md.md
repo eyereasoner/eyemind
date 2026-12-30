@@ -37,35 +37,35 @@ other. Which loop has evidence behind it?
 
 One of the two holds, and nobody says which.
 
-### green(?car) or blue(?car)
+### green(?car) or blue(?car) if
 
 - car(?car)
 
 This loop is reached from a colour.
 
-### bright(?car)
+### bright(?car) if
 
 - green(?car)
 
-### green(?car)
+### green(?car) if
 
 - bright(?car)
 
-### visible(?car)
+### visible(?car) if
 
 - bright(?car)
 
-### visible(?car)
+### visible(?car) if
 
 - blue(?car)
 
 Nothing leads into this loop.
 
-### heavy(?car)
+### heavy(?car) if
 
 - large(?car)
 
-### large(?car)
+### large(?car) if
 
 - heavy(?car)
 
@@ -79,7 +79,7 @@ Nothing leads into this loop.
 
 Every car is visible, and the loop without evidence settles nothing.
 
-### car(?car)
+### car(?car) only if
 
 - certain visible(?car)
 - not certain large(?car)

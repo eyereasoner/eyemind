@@ -2,7 +2,7 @@
 // in its rules (--test-checks): each trial changes one line of a rule, as a
 // slip of the pen would, and runs the page again.
 import { run } from './engine.js';
-import { answers, comparisonIn, failedLines } from './md.js';
+import { answers, comparisonIn, failedLines, fuseOf, headingParts } from './md.js';
 import { VALUES, markdownLines, shortLinks } from './md-lines.js';
 import { EyemindError } from './terms.js';
 
@@ -40,7 +40,7 @@ function outline(text) {
     if (marks) {
       rule = null;
       if (marks.length <= 2) section = marks === '##' ? title.replace(/\s+#+$/, '') : null;
-      else if (section === 'Rules' && marks === '###') rules.push(rule = { line, text: title.replace(/\s+#+$/, ''), conditions: [] });
+      else if (section === 'Rules' && marks === '###') rules.push(rule = { line, text: headingParts(title.replace(/\s+#+$/, '')).head, conditions: [] });
     } else if (item && rule) rule.conditions.push({ line, text: item });
     else if (item && section === 'Expectations') expectations.push(line);
   }
@@ -57,10 +57,12 @@ function edited(text, changes) {
 // Each mistake of a page as { line, said, changes }.
 function* mistakes(text) {
   for (const { line, text: head, conditions } of outline(text).rules) {
-    yield { line, said: 'without the rule ' + code(head), changes: [line, ...conditions.map((item) => item.line)].map((n) => [n, '']) };
-    if (comparisonIn(head)) for (const other of slips(head)) yield { line, said: code(other) + ' instead of ' + code(head), changes: [[line, '### ' + other]] };
+    const leads = conditions.length ? ' if' : '';
+    yield { line, said: 'without the rule ' + code(head === 'never' ? 'never if' : head), changes: [line, ...conditions.map((item) => item.line)].map((n) => [n, '']) };
+    if (comparisonIn(head)) for (const other of slips(head)) yield { line, said: code(other) + ' instead of ' + code(head), changes: [[line, '### ' + other + leads]] };
+    const rule = line;
     for (const { line, text } of conditions) {
-      yield { line, said: 'without ' + code(text), changes: [[line, '']] };
+      yield { line, said: 'without ' + code(text), changes: conditions.length > 1 ? [[line, '']] : [[line, ''], [rule, '### ' + head]] };
       for (const other of slips(text)) yield { line, said: code(other) + ' instead of ' + code(text), changes: [[line, '- ' + other]] };
     }
   }
@@ -135,7 +137,8 @@ export function testChecks(loaded, inputs, pages, load, options) {
         continue;
       }
       if (trial.result.haltCode !== null) {
-        groups.noticed.push(about + ': the facts and rules contradict each other');
+        const fuse = fuseOf(trial.program, trial.result.halt);
+        groups.noticed.push(about + (fuse ? ': by the rule never if on ' + place(fuse.file, fuse.line) : ': the facts and rules contradict each other'));
         continue;
       }
       const failed = failedLines(trial.result.answers, trial.program);

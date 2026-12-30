@@ -54,20 +54,20 @@ Nobody tells us who sleeps where. Is some hole crowded?
 
 A share says how much of a pigeon is in a hole. No fact gives it.
 
-### share(?pigeon, ?hole) >= 0
+### share(?pigeon, ?hole) >= 0 if
 
 - pigeon(?pigeon)
 - hole(?hole)
 
 All of the pigeon is somewhere.
 
-### share(?pigeon, north) + share(?pigeon, east) + share(?pigeon, south) + share(?pigeon, west) = 1
+### share(?pigeon, north) + share(?pigeon, east) + share(?pigeon, south) + share(?pigeon, west) = 1 if
 
 - pigeon(?pigeon)
 
 A hole holds one pigeon at most, or the loft is crowded.
 
-### share(Ada, ?hole) + share(Bas, ?hole) + share(Cleo, ?hole) + share(Dirk, ?hole) + share(Eva, ?hole) <= 1 or crowded(loft)
+### share(Ada, ?hole) + share(Bas, ?hole) + share(Cleo, ?hole) + share(Dirk, ?hole) + share(Eva, ?hole) <= 1 or crowded(loft) if
 
 - hole(?hole)
 
@@ -79,7 +79,7 @@ A hole holds one pigeon at most, or the loft is crowded.
 
 Count instead of adding up shares. More pigeons than holes means a crowd.
 
-### certain crowded(?place)
+### certain crowded(?place) only if
 
 - count(pigeon(?pigeon)) > count(hole(?hole))
 

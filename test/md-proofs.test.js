@@ -37,7 +37,7 @@ function roundTrip(inputs, name, options) {
 
 const discount = example('discount-md.md');
 
-const CASES = '## Rules\n\n### green(car) or blue(car)\n\n### bright(?c)\n\n- green(?c)\n\n## Questions\n\n- certain bright(car)\n- open blue(car)\n';
+const CASES = '## Rules\n\n### green(car) or blue(car)\n\n### bright(?c) if\n\n- green(?c)\n\n## Questions\n\n- certain bright(car)\n- open blue(car)\n';
 
 export const tests = {
   'the Logic Markdown proof of every conformance case holds its whole LS proof'() {
@@ -58,7 +58,7 @@ export const tests = {
   'values that look like notation read back as themselves'() {
     const strange = ['discount(Alice)', 'never p(x)', 'question 1(x)', '`x`', 'a|b', 'a, b', '?x', '[x]', '\\', '"', 'x\ny', '16', '2026-12-28', 'some x(y)', 'a = 1', '<b>', '# x', 'x \\| y', 'income(A) <= 3', 'amount:x(a)', 'cases:x(a)', '(', 'a)', '\u2028', 'é'];
     const rows = strange.map((text) => `- p(${JSON.stringify(text)})`).join('\n');
-    const document = roundTrip([[`## Facts\n\n${rows}\n\n## Rules\n\n### q(?x)\n\n- p(?x)\n\n## Questions\n\n- q(?x)\n`, 'strange.md']], 'strange');
+    const document = roundTrip([[`## Facts\n\n${rows}\n\n## Rules\n\n### q(?x) if\n\n- p(?x)\n\n## Questions\n\n- q(?x)\n`, 'strange.md']], 'strange');
     assert.equal(document.split('## Steps')[0].split('\n').filter((line) => line.startsWith('- ')).length, strange.length);
   },
 

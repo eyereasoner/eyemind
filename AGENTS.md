@@ -19,7 +19,7 @@ to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
 Logic Markdown (`.md`) compiles lists of facts, rules, questions, checks and expectations to LS,
 with links as IRIs, also as reference links whose addresses stand apart and as names of relations, `#name` links as blank nodes of one file, `some ?x` for existential
-rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions,
+rules, `or` and `never` in rule heads, `if` at the end of the heading of a rule with conditions, `only if` of a check and `never if` for a fuse, exact integers, decimals and mathematical functions,
 and facts from RDF data and RDF Messages through the properties and classes under `## Data`.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it

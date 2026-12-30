@@ -209,7 +209,7 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
 - purpose(?it, ?purpose, ?graph, ?message) is <https://example.org/badges#purpose>
 - signed(?message, ?key) is <https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey>
 ## Rules
-### granted(?person, ?graph)
+### granted(?person, ?graph) if
 - clearance(?person, ?level, ?graph, ?message)
 - signed(?message, ?key)
 - itself(?it, "default graph", ?message)

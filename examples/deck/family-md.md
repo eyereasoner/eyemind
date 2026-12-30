@@ -44,11 +44,11 @@ Alice is a parent of Ben, and so on.
 
 A parent is an ancestor. The second rule extends that relationship one generation at a time.
 
-### ancestor(?person, ?child)
+### ancestor(?person, ?child) if
 
 - parent(?person, ?child)
 
-### ancestor(?person, ?child)
+### ancestor(?person, ?child) if
 
 - ancestor(?person, ?middle)
 - parent(?middle, ?child)
@@ -63,7 +63,7 @@ A parent is an ancestor. The second rule extends that relationship one generatio
 Look from both ends. An ancestor has a child, a descendant has a parent, and
 nobody descends from a descendant.
 
-### ancestor(?person, ?descendant)
+### ancestor(?person, ?descendant) only if
 
 - parent(?person, ?child)
 - parent(?parent, ?descendant)

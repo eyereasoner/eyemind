@@ -14,7 +14,7 @@
 
 A member of a class is also a member of every class around it.
 
-### [type](?thing, ?class)
+### [type](?thing, ?class) if
 
 - [type](?thing, ?part)
 - [subclass of](?part, ?class)
@@ -27,7 +27,7 @@ A member of a class is also a member of every class around it.
 
 Read the first premise directly: every human is mortal.
 
-### [type](?human, [Human])
+### [type](?human, [Human]) only if
 
 - [type](?human, [Mortal])
 

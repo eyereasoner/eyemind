@@ -61,7 +61,7 @@ department requires. Every other request is refused.
 
 ## Rules
 
-### granted(?request, ?person)
+### granted(?request, ?person) if
 
 - requester(?request, ?person)
 - department(?request, ?department)
@@ -69,7 +69,7 @@ department requires. Every other request is refused.
 - requires(?department, ?minimum)
 - ?level >= ?minimum
 
-### refused(?request, ?person)
+### refused(?request, ?person) if
 
 - requester(?request, ?person)
 - not granted(?request, ?person)
@@ -84,7 +84,7 @@ department requires. Every other request is refused.
 Compare the other way around. Whoever is refused has too low a clearance, and
 is not refused because something is missing from the message.
 
-### refused(?request, ?person)
+### refused(?request, ?person) only if
 
 - department(?request, ?department)
 - clearance(?person, ?level)
