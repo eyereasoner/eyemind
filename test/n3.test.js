@@ -63,6 +63,18 @@ test('formulas that differ only in the names of blank nodes and the order of tri
   const built = checkedReason(`${L}:c :w 1. :a :v { _:x :p 1 }. { :c :w ?n } => { :b :v { _:y :p ?n } }.\n${rules}`);
   assert.match(built, /:equal :is 1/);
   assert.doesNotMatch(built, /:different/);
+  // The same with a blank node in a list, which has to be the same one everywhere.
+  const made = (stated, concluded) => checkedReason(`${L}:c :w 1. :a :v ${stated}. { :c :w ?n } => { :b :v ${concluded} }.\n${rules}`).match(/:(equal|different) :is/)[1];
+  assert.equal(made('{ :x :p ((_:x) _:z 1). _:z :q _:x }', '{ _:k :q _:l. :x :p ((_:l) _:k ?n) }'), 'equal');
+  assert.equal(made('{ :x :p (_:x _:x 1) }', '{ :x :p (_:y _:z ?n) }'), 'different');
+  assert.equal(made('{ :x :p (:a 1) }', '{ :x :p (_:y ?n) }'), 'different');
+  assert.equal(made('{ :x :p (1 2) }', '{ :x :p (2 ?n) }'), 'different');
+  // A formula that a built-in makes keeps its variables.
+  const joined = (stated, other) => checkedReason(`${L}:c :v ${stated}. :b :v ${other}. :d :v { :s :t 1 }.
+{ :c :v ?f. :d :v ?h. (?f ?h) log:conjunction ?g } => { :a :v ?g }.\n${rules}`).match(/:(equal|different) :is/)[1];
+  assert.equal(joined('{ { ?x a :M } => { ?x a :N } }', '{ :s :t 1. { ?y a :M } => { ?y a :N } }'), 'equal');
+  assert.equal(joined('{ { ?x a :M } => { ?x a :N } }', '{ :s :t 1. { ?y a :M } => { ?z a :N } }'), 'different');
+  assert.equal(joined('{ { ?x a :M } => { :k a :N } }', '{ :s :t 1. { _:y a :M } => { :k a :N } }'), 'different');
   // A document that a rule reads.
   assert.match(checkedReason(`${L}:a :v { _:x <http://example.org/p> 1 }. :s :t "_:k <http://example.org/p> 1 .".
 { :a :v ?f. :s :t ?t. ?t log:parsedAsN3 ?f } => { :parsed :is 1 }.`), /:parsed :is 1/);

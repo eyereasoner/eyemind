@@ -195,6 +195,7 @@ Notation3 Semantics.
 
 Equality holds wherever two terms meet: in a variable that a premise uses
 twice, inside a list, and in `log:equalTo` and `log:notEqualTo`.
+[Section 10](#10-differences-and-limits) gives the limits for formulas that a rule builds.
 
 `true` and `{}` are the same as a premise or conclusion.
 
@@ -451,10 +452,11 @@ to 12 and 23 describe proofs and their check.
 | `math:sinh` has an example with a double as input and a decimal as result. | The result is a double with the same value, as the promotion rules say. |
 | N3 can be embedded in HTML with `text/n3`. | Such elements are not read. |
 
-A formula that a rule builds with a value from its premise keeps the names of
-its own blank nodes. `log:equalTo` and `log:notEqualTo` compare it up to
-renaming, except for a blank node inside a list, but a variable that a premise
-uses twice does not match it with a formula whose blank nodes have other names.
+A formula that a rule builds with a value from its premise, or that a built-in
+makes, keeps the order of its triples and the names of its own blank nodes and
+variables. `log:equalTo` and `log:notEqualTo` compare such a formula with
+another one in any order and with other names. A variable that a premise uses
+twice, and a formula inside a list, match it only when it is written the same way.
 
 The Turtle 1.2 annotation syntax `{| ... |}` and the reifier syntax `~` are not
 read. Reasoning can go on forever when rules keep making new terms. A processor

@@ -204,13 +204,25 @@ implied_by(n3_length([_, ...T], N), [n3_length(T, M), is(N, add(M, 1))])`,
 // it with F unbound, as a bound F would let the second branch answer for it.
 // n3_same_formula(A, B): each triple of either is a triple of the other,
 // variables and blank nodes matched by unification. Two formulas without
-// unbound variables are also the same when only their blank nodes have other
-// names, which their canonical forms do not show.
+// unbound variables are also the same when only their own blank nodes and
+// variables have other names, which their canonical forms do not show.
 implied_by(n3_formulas(A, B, F), once(or(and(is_nonvar(A), is_nonvar(B), unify(A, graph(_)), unify(B, graph(_)), unify(F, 'yes')), unify(F, 'no'))))
 implied_by(n3_triple_set(graph(Ts), S), n3_sort(Ts, S))
 implied_by(n3_same_formula(A, B), [once(or(and(is_ground(A), is_ground(B), unify(K, 'ground')), unify(K, 'open'))), n3_same_formula_(K, A, B)])
 implied_by(n3_same_formula_('open', graph(As), graph(Bs)), [n3_all_members(As, Bs), n3_all_members(Bs, As)])
-implied_by(n3_same_formula_('ground', A, B), once(or([n3_same_formula_('open', A, B)], [rdf_canonical_graph(A, C), rdf_canonical_graph(B, C)])))`,
+implied_by(n3_same_formula_('ground', A, B), once(or([n3_same_formula_('open', A, B)], [n3_shape(A, X), n3_shape(B, Y), rdf_canonical_graph(X, C), rdf_canonical_graph(Y, C)])))
+// n3_shape(T, U): the ground term T with each variable and list written as a
+// graph, since a canonical form renames only the blank nodes of graphs.
+implied_by(n3_shape(T, U), [once(or(and(unify(T, qvar(_)), unify(K, 'variable')), and(unify(T, [_, ..._]), unify(K, 'list')), and(unify(T, graph(_)), unify(K, 'graph')), and(unify(T, triple(_, _, _)), unify(K, 'triple')), unify(K, 'other'))), n3_shape_(K, T, U)])
+implied_by(n3_shape_('other', T, T), 'true')
+implied_by(n3_shape_('variable', qvar(N), graph([rdf(qbnode(variable(N)), 'variable', 'variable')])), 'true')
+implied_by(n3_shape_('list', L, graph(Us)), n3_shape_items(L, 0, Us))
+implied_by(n3_shape_('graph', graph(Ts), graph(Us)), n3_shape_triples(Ts, Us))
+implied_by(n3_shape_('triple', triple(S, P, O), graph([rdf('triple', 'triple', 'triple'), ...Us])), n3_shape_triples([rdf(S, P, O)], Us))
+fact(n3_shape_items([], _, []))
+implied_by(n3_shape_items([X, ...R], I, [rdf(I, 'item', U), ...Us]), [n3_shape(X, U), is(J, add(I, 1)), n3_shape_items(R, J, Us)])
+fact(n3_shape_triples([], []))
+implied_by(n3_shape_triples([rdf(S, P, O), ...Ts], [rdf(A, B, C), ...Us]), [n3_shape(S, A), n3_shape(P, B), n3_shape(O, C), n3_shape_triples(Ts, Us)])`,
   },
   n3_conclusion_result: {
     needs: ['n3_sort', 'n3_formulas'],
