@@ -1,5 +1,5 @@
-// Write the signed messages of examples/signed-badges-md.md and
-// examples/checked-badges-md.md, and the keys that check them. The secret keys are made from public texts, so the files come
+// Write the signed messages of examples/signed-badges-md.md,
+// examples/checked-badges-md.md and examples/packages-md.md, and the keys that check them. The secret keys are made from public texts, so the files come
 // out the same each time and the keys protect nothing: use them for nothing else.
 import { writeFileSync } from 'node:fs';
 import { generateKey } from '../src/credential-crypto.js';
@@ -11,8 +11,10 @@ import { Struct } from '../src/terms.js';
 const EX = 'https://example.org/badges#';
 const PARTIES = { hrOffice: 'hrKey', readers: 'readerKey', security: 'securityKey', mallory: 'malloryKey' };
 const secretOf = (key) => DIGESTS.get('sha256')(utf8(`eyemind demonstration key ${key}`));
-const PREFIXES = ['badges# ex', 'http://www.w3.org/2002/07/owl# owl', 'https://w3id.org/security# sec', 'http://purl.org/dc/terms/ dct', 'http://www.w3.org/2001/XMLSchema# xsd']
-  .map((line) => line.replace('badges#', EX).split(' ')).map(([iri, name]) => `PREFIX ${name}: <${iri}>`).join('\n');
+const prefixesOf = (ns) => [`${ns} ex`, 'http://www.w3.org/2002/07/owl# owl', 'https://w3id.org/security# sec', 'http://purl.org/dc/terms/ dct', 'http://www.w3.org/2001/XMLSchema# xsd']
+  .map((line) => line.split(' ')).map(([iri, name]) => `PREFIX ${name}: <${iri}>`).join('\n');
+const PREFIXES = prefixesOf(EX);
+
 // The second example has two more.
 const MORE = 'PREFIX dpv: <https://w3id.org/dpv#>\nPREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>';
 
@@ -29,11 +31,11 @@ const MESSAGES = [
 ];
 
 const node = new Struct('bnode', ['proof', 'p']);
-const parsed = (text) => parseRdf(`${PREFIXES}\n${MORE}\n${text}`, { format: 'trig', scope: 'message' }).quads;
-const signed = (messages) => messages.map(([comment, key, text, changed = text], i) => {
+const parsed = (text, ns = EX) => parseRdf(`${prefixesOf(ns)}\n${MORE}\n${text}`, { format: 'trig', scope: 'message' }).quads;
+const signed = (messages, ns = EX) => messages.map(([comment, key, text, changed = text], i) => {
   if (key === null) return `# ${comment}\n${text}`;
   const created = `2026-12-29T09:0${i}:00Z`;
-  const { value } = signStatements(parsed(text), { secret: secretOf(key), method: EX + key, created, node });
+  const { value } = signStatements(parsed(text, ns), { secret: secretOf(key), method: ns + key, created, node });
   return `# ${comment}\n${changed}
 _:message sec:proof _:proof .
 _:proof {
@@ -102,4 +104,40 @@ file('checked-badges-md.ttl', `# What the branch office knows without any messag
 
 ${keysOf({ hrOffice: 'hrKey', headOffice: 'headOfficeKey', readers: 'readerKey', mallory: 'malloryKey' })}
 ex:partnerKey sec:controller ex:partnerFirm .
+`);
+
+// ------------------------------------------------------------ packages-md
+
+const WORKSHOP = 'https://example.org/workshop#';
+const EYMSG = MORE.split('\n')[1];
+const forAccess = '_:message a ex:ThisPackage ; ex:purpose ex:machineAccess .';
+const course = `ex:carol ex:trainedOn ex:laserCutter .\n${forAccess}`;
+const PACKAGES = [
+  ['The training office states that Alice took the course, and what this package is for.', 'trainingKey', `ex:alice ex:trainedOn ex:laserCutter .\n${forAccess}`],
+  ['A partner school states the same about Carol. The workshop has no key for it.', 'schoolKey', course],
+  ['The manager has checked the package with this content, and says with which key.', 'managerKey', `_:checked eymsg:digest "${messageDigest(parsed(course, WORKSHOP))}" ;\n  eymsg:verifiedKey ex:schoolKey .`],
+  ['Bob took the course, but this package is for statistics. Only the poster is about access.', 'trainingKey', 'ex:bob ex:trainedOn ex:laserCutter .\nex:poster ex:purpose ex:machineAccess .\n_:message a ex:ThisPackage ; ex:purpose ex:statistics .'],
+  ['Dave took the course on the sewing machine, and somebody changed that.', 'trainingKey', `ex:dave ex:trainedOn ex:sewingMachine .\n${forAccess}`, `ex:dave ex:trainedOn ex:laserCutter .\n${forAccess}`],
+  ['This package names an old key of the manager, and says about itself that it was checked with that key.', 'oldManagerKey', `ex:erin ex:trainedOn ex:laserCutter .\n${forAccess}\n_:message eymsg:verifiedKey ex:oldManagerKey .`],
+  ['The booking desk states who booked the laser cutter.', 'deskKey', ['alice', 'bob', 'carol', 'dave', 'erin'].map((name) => `ex:${name} ex:booked ex:laserCutter .`).join('\n')],
+];
+file('packages-md.trig', `# Packages for an open workshop, signed with the W3C cryptosuite
+# eddsa-rdfc-2022. Written by tools/signed-badges.js.
+
+VERSION "1.2-messages"
+${prefixesOf(WORKSHOP)}
+${EYMSG}
+
+${signed(PACKAGES, WORKSHOP)}
+`);
+file('packages-md.ttl', `# What the workshop knows without any package: who holds which key. It has no
+# key of the partner school, and it threw away an old key of the manager. The
+# keys are for this demonstration only.
+
+@prefix ex: <${WORKSHOP}> .
+@prefix sec: <https://w3id.org/security#> .
+
+${keysOf({ trainingOffice: 'trainingKey', manager: 'managerKey', desk: 'deskKey' })}
+ex:schoolKey sec:controller ex:partnerSchool .
+ex:oldManagerKey sec:controller ex:manager .
 `);

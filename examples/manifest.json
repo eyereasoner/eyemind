@@ -1924,6 +1924,11 @@
     "description": "A message carries its purpose and its signature, and a check that somebody else signed counts for a message whose key the page does not have"
   },
   {
+    "name": "packages-md",
+    "files": ["packages-md.md", "data/packages-md.ttl", "data/packages-md.trig"],
+    "description": "Signed packages stay apart and are reasoned over together; each speaks about itself with one fixed class, and one that vouches for itself gains nothing"
+  },
+  {
     "name": "discount-md",
     "files": ["discount-md.md"],
     "description": "Use a list of passengers and check who qualifies for a discount"

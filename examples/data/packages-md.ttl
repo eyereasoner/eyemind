@@ -1,0 +1,15 @@
+# What the workshop knows without any package: who holds which key. It has no
+# key of the partner school, and it threw away an old key of the manager. The
+# keys are for this demonstration only.
+
+@prefix ex: <https://example.org/workshop#> .
+@prefix sec: <https://w3id.org/security#> .
+
+ex:trainingKey sec:controller ex:trainingOffice ;
+    sec:publicKeyMultibase "z6MkwCsZCd4uBiE9S17agCuyhpSLGwocwuosgvcAw5tLh4Ah"^^sec:multibase .
+ex:managerKey sec:controller ex:manager ;
+    sec:publicKeyMultibase "z6MkvbpXJ8MhuM16PRJJ1c8VqW3yAzhAJTotmjcyaptqXeL5"^^sec:multibase .
+ex:deskKey sec:controller ex:desk ;
+    sec:publicKeyMultibase "z6MkuFWzp5PFLwdVWtPPNLDkn71ZaddehJtmN24wjswXRTJ5"^^sec:multibase .
+ex:schoolKey sec:controller ex:partnerSchool .
+ex:oldManagerKey sec:controller ex:manager .

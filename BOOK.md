@@ -2269,6 +2269,11 @@ A visitor can draw one on a letter, but the page sees at once that it is part of
 with the right to check may still send a signed report, "I checked the letter with this
 digest". The digest is a fingerprint of the message, so the report cannot be used for another one.
 
+[What a package says about itself](https://eyereasoner.github.io/eyemind/examples/deck/packages-md)
+puts all of this together without giving any package a name. A package speaks about itself with one fixed class, as a letter says
+"this letter". One of them says "this package was checked", signed with a key that only its own word supports. That is
+a circle. eyemind needs a first reason to start from, finds none, and stops.
+
 A signature belongs to a whole message, like the one under a letter. Cut the letter into sentences and
 mix them with others in a quad store, and nobody can check it any more. So keep the messages, or let
 the store check each of them on arrival and sign what it found.

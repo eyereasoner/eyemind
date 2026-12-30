@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { checkProof, run } from '../src/index.js';
 import { generateKey } from '../src/credential-crypto.js';
 import { checkedKeys, encodeKey, fromMultibase, signStatements, toMultibase, trustedKeys } from '../src/data-integrity.js';
+import { DIGESTS, utf8 } from '../src/digest.js';
 import { loadInputs } from '../src/formats.js';
 import { parseRdf } from '../src/rdf.js';
 import { Struct } from '../src/terms.js';
@@ -156,6 +157,25 @@ ${id} a <${cred}VerifiableCredential>, <https://www.w3.org/ns/credentials/exampl
     assert.throws(() => loadInputs([query, background, [log, 'log.trig']]), refused);
     assert.throws(() => loadInputs([['{ ?s ?p ?o } => { ?o ?p ?s }.', 'r.n3'], background, [log, 'log.trig']]), refused);
     assert.ok(loadInputs([query, background]));
+  },
+
+  'a package that vouches for itself gains nothing, and its purpose is its own'() {
+    const page = example('packages-md.md').replace(/## Expectations[^]*?(?=\n\[)/, ''), keys = example('data/packages-md.ttl'), log = example('data/packages-md.trig');
+    const load = (given = page, background = keys, text = log) => loadInputs([[given, 'page.md'], [background, 'keys.ttl'], [text, 'log.trig']]);
+    const allowed = (...inputs) => run(load(...inputs).program).answers.filter((term) => /answer:0'/.test(term))
+      .map((term) => /workshop#(\w+)/.exec(term)[1]).join(' ');
+    assert.equal(allowed(), 'alice carol');
+    // Only the circle stops Erin: with the old key the signature is verified.
+    const seed = DIGESTS.get('sha256')(utf8('eyemind demonstration key oldManagerKey'));
+    const known = `${keys}\nex:oldManagerKey sec:publicKeyMultibase "${encodeKey(generateKey(seed).public)}"^^sec:multibase .`;
+    assert.equal(allowed(page, known), 'alice carol erin');
+    // Only the fixed class stops Bob: without it any purpose in the package counts.
+    const loose = page.replace('- itself(?it, ?package)\n- purpose(', '- purpose(');
+    assert.notEqual(loose, page);
+    assert.equal(allowed(loose), 'alice bob carol');
+    const { program } = load(), { proof } = run(program, { proof: true });
+    assert.ok(checkProof(program, proof).valid);
+    assert.ok(!checkProof(load(page, known).program, proof).valid);
   },
 
   'only the outcomes that a page reads are stated'() {

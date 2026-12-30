@@ -321,7 +321,7 @@ instead.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `release-time.js` compares its total time with the latest releases, for `release`.
-  `signed-badges.js` writes the signed messages of the examples `signed-badges-md` and `checked-badges-md` with demonstration keys.
+  `signed-badges.js` writes the signed messages of the examples `signed-badges-md`, `checked-badges-md` and `packages-md` with demonstration keys.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
   `sync.js`, run with `npm run sync`, stages and refreshes all fourteen upstream
   test caches and records their revisions, and regenerates
