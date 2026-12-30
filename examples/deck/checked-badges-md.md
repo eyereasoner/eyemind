@@ -34,8 +34,15 @@ ex:alice ex:clearance 3 .
 _:message dpv:hasPurpose dpv:EnforceAccessControl .
 ```
 
-**What eyemind finds out** is not in any message. Before the reasoning it checks each message, and states four things about it: `verifiedKey`, `failedKey`, `unknownKey`
-and `digest`. A digest is a fingerprint of the statements of a message.
+**What eyemind finds out** is not in any message. Before the reasoning it checks each message, and states what it found in four words:
+
+- `verifiedKey`: the signature is valid for this key.
+- `failedKey`: there is a key to check the signature with, and the signature does not fit.
+- `unknownKey`: the signature names a key that the page does not have.
+- `digest`: a fingerprint of the statements of the message.
+
+These four words belong to eyemind's own message vocabulary. They are not a standard. The signatures themselves follow one, the W3C
+Recommendation [Data Integrity EdDSA Cryptosuites](https://www.w3.org/TR/vc-di-eddsa/).
 
 A message may use the same words. Head office does so in message 3, to report about message 2:
 
