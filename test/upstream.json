@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "d62d0d6867d048dedb4b2685832c4e51678a1b67",
+    "revision": "a301ea2b65d17a66708c06125126e2b1f2b1babd",
     "cases": 1163
   },
   "rdf": {
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "a8d8ab1d4b4f3a7b62bd6ae70cff1c146686675a",
+    "revision": "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 412
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "a8d8ab1d4b4f3a7b62bd6ae70cff1c146686675a",
+    "revision": "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "e7ad999ae2e46fb18e70b3f9813764293d90de88",
+    "revision": "7de088234ef9896c7a223170653c376e770e9e3f",
     "path": "examples/moreExamples",
     "cases": 87
   },
@@ -85,7 +85,7 @@
   },
   "jelly": {
     "source": "https://github.com/Jelly-RDF/jelly-protobuf",
-    "revision": "0572af37d1a35047189069395942a2d5c0e35e4e",
+    "revision": "43560cd3d97583ec64700814cb5a4811dcfbaf66",
     "path": "test/rdf",
     "cases": 367
   },
@@ -192,7 +192,7 @@
   },
   "yamlld": {
     "source": "https://github.com/w3c/yaml-ld",
-    "revision": "254050a6a5d3651e016277c77054758c2234abde",
+    "revision": "d6398eeb2156d657a3587adbc7b9971a0b36a9b9",
     "manifests": [
       "tests/manifest.jsonld"
     ],
