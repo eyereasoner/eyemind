@@ -41,3 +41,8 @@
 ### arccosine(2, ?real, ?imaginary)
 
 - arccosine(2, 0.0e0, -1.3169578969248166e0)
+
+## Check results
+
+- [x] product(?x, ?y, ?real, ?imaginary): holds for 81 answers, shares only whole
+- [x] arcsine(?x, ?real, ?imaginary): holds for 13 answers, shares the rules of distances and number

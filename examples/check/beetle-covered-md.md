@@ -16,6 +16,10 @@ No answers.
 
 - open green(beetle): blue(beetle), never green(beetle)
 
+## Check results
+
+- [x] car(?car): holds for 1 answer, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

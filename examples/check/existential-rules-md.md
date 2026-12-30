@@ -26,6 +26,12 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - attends(Ann, *meeting 1*)
 - attends(Dora, *meeting 1*)
 
+## Check results
+
+- [x] sibling(?one, ?other): holds for 2 answers, shares the rules of sibling and hasParent
+- [x] invoice(?customer, ?invoice): holds for 2 answers, shares the rules of invoice
+- [x] attends(?person, ?meeting): holds for 2 answers, shares the rules of attends and meeting
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

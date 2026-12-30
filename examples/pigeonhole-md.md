@@ -44,6 +44,14 @@ A hole holds one pigeon at most, or the loft is crowded.
 
 - certain crowded(?place)
 
+## Checks
+
+Count instead of adding up shares. More pigeons than holes means a crowd.
+
+### certain crowded(?place)
+
+- count(pigeon(?pigeon)) > count(hole(?hole))
+
 ## Expectations
 
 - [x] certain crowded(loft)

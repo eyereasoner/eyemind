@@ -33,6 +33,18 @@ An alert belongs to the message that reports the high temperature.
 
 - alert(?number, ?sensor, ?degrees)
 
+## Checks
+
+Look in the message with that number. It reports one temperature, the one of
+the alert, so no reading comes from another message.
+
+### alert(?number, ?sensor, ?degrees)
+
+- offset(?message, ?number)
+- payload(?message, ?payload)
+- temperature(?reading, ?degrees, ?payload)
+- 1 = count(temperature(?any, ?value, ?payload))
+
 ## Expectations
 
 - [x] alert(2, [sensor A], 29)

@@ -13,6 +13,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - waiting(Rivers of Ice, Name an author.)
 
+## Check results
+
+- [x] onList(?title): holds for 2 answers, shares the rules of suitable
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

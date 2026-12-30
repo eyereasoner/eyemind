@@ -133,6 +133,25 @@ A rounded result confirms a claim when it differs by less than a billionth.
 - arcsine(2, ?real, ?imaginary)
 - arccosine(2, ?real, ?imaginary)
 
+## Checks
+
+The length of a product is the product of the lengths. With squares of lengths
+this is exact, and a wrong sign in the rule for multiplying breaks it.
+
+### product(?x, ?y, ?real, ?imaginary)
+
+- whole(?x, ?a, ?b)
+- whole(?y, ?c, ?d)
+- (?a ^ 2 + ?b ^ 2) * (?c ^ 2 + ?d ^ 2) = ?real ^ 2 + ?imaginary ^ 2
+
+The arcsine and the arccosine of a number add up to half of pi, also beyond 1.
+
+### arcsine(?x, ?real, ?imaginary)
+
+- arccosine(?x, ?otherReal, ?otherImaginary)
+- abs(?real + ?otherReal - pi / 2) < 0.000000001
+- abs(?imaginary + ?otherImaginary) < 0.000000001
+
 ## Expectations
 
 - [x] squareRoot(i, minus 1)

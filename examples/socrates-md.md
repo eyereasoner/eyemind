@@ -23,6 +23,14 @@ A member of a class is also a member of every class around it.
 
 - [type]([Socrates], ?class)
 
+## Checks
+
+Read the first premise directly: every human is mortal.
+
+### [type](?human, [Human])
+
+- [type](?human, [Mortal])
+
 ## Expectations
 
 Socrates is mortal. The class of humans is not a mortal itself.

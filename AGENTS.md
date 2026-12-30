@@ -17,7 +17,7 @@ LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
 to LS too and writes its answers as a Prolog document.
 Datalog (`.dl`) compiles typed facts and rules to LS and writes sorted output facts.
-Logic Markdown (`.md`) compiles lists of facts, rules, questions and expectations to LS,
+Logic Markdown (`.md`) compiles lists of facts, rules, questions, checks and expectations to LS,
 with links as IRIs, also as reference links whose addresses stand apart and as names of relations, `#name` links as blank nodes of one file, `some ?x` for existential
 rules, `or` and `never` in rule heads, exact integers, decimals and mathematical functions,
 and facts from RDF data and RDF Messages through the properties and classes under `## Data`.
@@ -104,7 +104,7 @@ instead.
     checks to ordinary LE. `le-decimal.js`: LE decimals, on the coefficient
     and scale arithmetic of SRL, as LS rules whose work proofs check. `le-explain.js`: `--explain`, each LE answer
     explained in English from its checked proof.
-  - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs.
+  - `md.js`: Logic Markdown from `MD-SPEC.md`, its answers and explanations from checked proofs, and the results of `## Checks`, a second way to look at the answers (MD-SPEC Section 6.1).
     `md-why-not.js` explains questions and goals without an answer by the first condition that fails in each rule, for `--explain` and `--why-not`.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
     `md-lines.js` reads lines, quoted fields, links and their references for the compiler and `md-preview.js`,

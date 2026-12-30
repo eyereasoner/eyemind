@@ -20,5 +20,5 @@ node md-conformance/run.js --command "eyemind"
 | [03-facts.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/03-facts.js) | MD-SPEC.3 | 98 | Facts, RDF data, RDF Messages, RDF profiles and signatures |
 | [04-rules.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/04-rules.js) | MD-SPEC.4 | 148 | Rules |
 | [05-answers.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/05-answers.js) | MD-SPEC.5 | 10 | Answers |
-| [06-expectations.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/06-expectations.js) | MD-SPEC.6 | 8 | Expectations |
+| [06-expectations.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/06-expectations.js) | MD-SPEC.6 | 20 | Expectations and checks |
 | [08-private-facts.js](https://github.com/eyereasoner/eyemind/blob/main/md-conformance/08-private-facts.js) | MD-SPEC.8 | 15 | Private facts |

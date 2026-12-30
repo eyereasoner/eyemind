@@ -17,6 +17,22 @@
 - stay(2025, 165)
 - stay(2026, 178)
 
+## Check results
+
+### seen(?observer, ?year, ?day)
+
+- [x] seen(Ada, 2025, 2025-04-14)
+- [x] seen(Bo, 2025, 2025-04-09)
+- [x] seen(Cleo, 2025, 2025-09-21)
+- [x] seen(Ada, 2026, 2026-04-03)
+- [x] seen(Bo, 2026, 2026-04-11)
+- [x] seen(Cleo, 2026, 2026-09-28)
+
+### stay(?year, ?days)
+
+- [x] stay(2025, 165)
+- [x] stay(2026, 178)
+
 ## Steps
 
 ### question 1(2025, 2025-04-09)
@@ -39,7 +55,7 @@ Clause 7, line 22:
 
 ### 2025-04-09 = min(\[2025-04-09, 2025-04-14, 2025-09-21\])
 
-Clause 214:
+Clause 222:
 
 `A` = 2025-04-09, `As` = \[2025-04-14, 2025-09-21\], `V` = 2025-04-09
 
@@ -65,7 +81,7 @@ Clause 7, line 22:
 
 ### 2026-04-03 = min(\[2026-04-03, 2026-04-11, 2026-09-28\])
 
-Clause 214:
+Clause 222:
 
 `A` = 2026-04-03, `As` = \[2026-04-11, 2026-09-28\], `V` = 2026-04-03
 
@@ -127,7 +143,7 @@ Clause 9, line 34:
 
 ### 2025-09-21 = max(\[2025-04-09, 2025-04-14, 2025-09-21\])
 
-Clause 215:
+Clause 223:
 
 `A` = 2025-04-09, `As` = \[2025-04-14, 2025-09-21\], `V` = 2025-09-21
 
@@ -155,11 +171,111 @@ Clause 9, line 34:
 
 ### 2026-09-28 = max(\[2026-04-03, 2026-04-11, 2026-09-28\])
 
-Clause 215:
+Clause 223:
 
 `A` = 2026-04-03, `As` = \[2026-04-11, 2026-09-28\], `V` = 2026-09-28
 
 - md:furthest(max, \[2026-04-11, 2026-09-28\], 2026-04-03, 2026-09-28)
+
+### check 1 holds(Ada, 2025, 2025-04-14)
+
+Clause 16, line 49:
+
+?observer = Ada, ?year = 2025, ?day = 2025-04-14, ?first = 2025-04-09
+
+- seen(Ada, 2025, 2025-04-14)
+- arrival(2025, 2025-04-09)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2025-04-14 \>= 2025-04-09
+
+### check 1 holds(Bo, 2025, 2025-04-09)
+
+Clause 16, line 49:
+
+?observer = Bo, ?year = 2025, ?day = 2025-04-09, ?first = 2025-04-09
+
+- seen(Bo, 2025, 2025-04-09)
+- arrival(2025, 2025-04-09)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2025-04-09 \>= 2025-04-09
+
+### check 1 holds(Cleo, 2025, 2025-09-21)
+
+Clause 16, line 49:
+
+?observer = Cleo, ?year = 2025, ?day = 2025-09-21, ?first = 2025-04-09
+
+- seen(Cleo, 2025, 2025-09-21)
+- arrival(2025, 2025-04-09)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2025-09-21 \>= 2025-04-09
+
+### check 1 holds(Ada, 2026, 2026-04-03)
+
+Clause 16, line 49:
+
+?observer = Ada, ?year = 2026, ?day = 2026-04-03, ?first = 2026-04-03
+
+- seen(Ada, 2026, 2026-04-03)
+- arrival(2026, 2026-04-03)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2026-04-03 \>= 2026-04-03
+
+### check 1 holds(Bo, 2026, 2026-04-11)
+
+Clause 16, line 49:
+
+?observer = Bo, ?year = 2026, ?day = 2026-04-11, ?first = 2026-04-03
+
+- seen(Bo, 2026, 2026-04-11)
+- arrival(2026, 2026-04-03)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2026-04-11 \>= 2026-04-03
+
+### check 1 holds(Cleo, 2026, 2026-09-28)
+
+Clause 16, line 49:
+
+?observer = Cleo, ?year = 2026, ?day = 2026-09-28, ?first = 2026-04-03
+
+- seen(Cleo, 2026, 2026-09-28)
+- arrival(2026, 2026-04-03)
+- ?day must be a number or a date
+- ?first must be a number or a date
+- 2026-09-28 \>= 2026-04-03
+
+### check 2 holds(2025, 165)
+
+Clause 20, line 56:
+
+?year = 2025, ?days = 165, ?first = 2025-04-09, ?observer = Cleo, ?last = 2025-09-21
+
+- stay(2025, 165)
+- arrival(2025, 2025-04-09)
+- seen(Cleo, 2025, 2025-09-21)
+- ?first must be a number or a date
+- ?days must be a number or a date
+- ?last must be a number or a date
+- 2025-04-09 + 165 = 2025-09-21
+
+### check 2 holds(2026, 178)
+
+Clause 20, line 56:
+
+?year = 2026, ?days = 178, ?first = 2026-04-03, ?observer = Cleo, ?last = 2026-09-28
+
+- stay(2026, 178)
+- arrival(2026, 2026-04-03)
+- seen(Cleo, 2026, 2026-09-28)
+- ?first must be a number or a date
+- ?days must be a number or a date
+- ?last must be a number or a date
+- 2026-04-03 + 178 = 2026-09-28
 
 ## Derived facts
 
@@ -192,6 +308,28 @@ Clause 215:
 
 - stay(2025, 165)
 - stay(2026, 178)
+
+### check 1 holds(?E, ?F, ?G)
+
+- check 1 holds(Ada, 2025, 2025-04-14)
+- check 1 holds(Bo, 2025, 2025-04-09)
+- check 1 holds(Cleo, 2025, 2025-09-21)
+- check 1 holds(Ada, 2026, 2026-04-03)
+- check 1 holds(Bo, 2026, 2026-04-11)
+- check 1 holds(Cleo, 2026, 2026-09-28)
+
+### check 1 fails(?E, ?F, ?G)
+
+No answers.
+
+### check 2 holds(?E, ?F)
+
+- check 2 holds(2025, 165)
+- check 2 holds(2026, 178)
+
+### check 2 fails(?E, ?F)
+
+No answers.
 
 ## Calls
 
@@ -536,6 +674,244 @@ No answers.
 ### md:furthest(max, "\[\]", 2025-09-21, ?A3)
 
 - md:furthest(max, "\[\]", 2025-09-21, 2025-09-21)
+
+### check 1 holds(?B3, ?C3, ?D3)
+
+- check 1 holds(Ada, 2025, 2025-04-14)
+- check 1 holds(Bo, 2025, 2025-04-09)
+- check 1 holds(Cleo, 2025, 2025-09-21)
+- check 1 holds(Ada, 2026, 2026-04-03)
+- check 1 holds(Bo, 2026, 2026-04-11)
+- check 1 holds(Cleo, 2026, 2026-09-28)
+
+### arrival(2025, ?E3)
+
+- arrival(2025, 2025-04-09)
+
+### md:compare(ge, 2025-04-14, 2025-04-09)
+
+Yes.
+
+### md:compare(ge, 2025-04-09, 2025-04-09)
+
+Yes.
+
+### md:order(2025-04-09, 2025-04-09, ?F3)
+
+- md:order(2025-04-09, 2025-04-09, "=")
+
+### md:srl\_compare(20250409, 20250409, ?G3)
+
+- md:srl\_compare(20250409, 20250409, "=")
+
+### md:compare(ge, 2025-09-21, 2025-04-09)
+
+Yes.
+
+### arrival(2026, ?E3)
+
+- arrival(2026, 2026-04-03)
+
+### md:compare(ge, 2026-04-03, 2026-04-03)
+
+Yes.
+
+### md:order(2026-04-03, 2026-04-03, ?H3)
+
+- md:order(2026-04-03, 2026-04-03, "=")
+
+### md:srl\_compare(20260403, 20260403, ?I3)
+
+- md:srl\_compare(20260403, 20260403, "=")
+
+### md:compare(ge, 2026-04-11, 2026-04-03)
+
+Yes.
+
+### md:compare(ge, 2026-09-28, 2026-04-03)
+
+Yes.
+
+### check 1 fails(?J3, ?K3, ?L3)
+
+No answers.
+
+### check 1 holds(Ada, 2025, 2025-04-14)
+
+Yes.
+
+### check 1 holds(Bo, 2025, 2025-04-09)
+
+Yes.
+
+### check 1 holds(Cleo, 2025, 2025-09-21)
+
+Yes.
+
+### check 1 holds(Ada, 2026, 2026-04-03)
+
+Yes.
+
+### check 1 holds(Bo, 2026, 2026-04-11)
+
+Yes.
+
+### check 1 holds(Cleo, 2026, 2026-09-28)
+
+Yes.
+
+### check 2 holds(?M3, ?N3)
+
+- check 2 holds(2025, 165)
+- check 2 holds(2026, 178)
+
+### md:ordered(165)
+
+Yes.
+
+### md:number(165)
+
+Yes.
+
+### md:compare(eq, md:native(`add(struct('$date', 2025, 4, 9), 165)`, \[2025-04-09, 165\]), 2025-04-14)
+
+No.
+
+### md:eval(md:native(`add(struct('$date', 2025, 4, 9), 165)`, \[2025-04-09, 165\]), ?O3)
+
+- md:eval(md:native(`add(struct('$date', 2025, 4, 9), 165)`, \[2025-04-09, 165\]), 2025-09-21)
+
+### md:all\_native(\[2025-04-09, 165\])
+
+No.
+
+### md:eval(`add(struct('$date', 2025, 4, 9), 165)`, ?P3)
+
+- md:eval(`add(struct('$date', 2025, 4, 9), 165)`, 2025-09-21)
+
+### md:eval\_args(\[2025-04-09, 165\], ?Q3)
+
+- md:eval\_args(\[2025-04-09, 165\], \[2025-04-09, 165\])
+
+### md:apply(add, \[2025-04-09, 165\], ?R3)
+
+- md:apply(add, \[2025-04-09, 165\], 2025-09-21)
+
+### md:calculate(add, \[2025-04-09, 165\], ?S3)
+
+No answers.
+
+### md:dated(add, 2025-04-09, 165, ?T3)
+
+- md:dated(add, 2025-04-09, 165, 2025-09-21)
+
+### md:day\_of(20352, ?U3)
+
+- md:day\_of(20352, 2025-09-21)
+
+### md:date\_of(20352, ?V3)
+
+- md:date\_of(20352, 2025-09-21)
+
+### md:day\_step(add, 2025-04-09, 165)
+
+Yes.
+
+### md:compare(eq, md:native(`add(struct('$date', 2025, 4, 9), 165)`, \[2025-04-09, 165\]), 2025-04-09)
+
+No.
+
+### md:compare(eq, md:native(`add(struct('$date', 2025, 4, 9), 165)`, \[2025-04-09, 165\]), 2025-09-21)
+
+Yes.
+
+### md:order(2025-09-21, 2025-09-21, ?W3)
+
+- md:order(2025-09-21, 2025-09-21, "=")
+
+### md:srl\_compare(20250921, 20250921, ?X3)
+
+- md:srl\_compare(20250921, 20250921, "=")
+
+### md:ordered(178)
+
+Yes.
+
+### md:number(178)
+
+Yes.
+
+### md:compare(eq, md:native(`add(struct('$date', 2026, 4, 3), 178)`, \[2026-04-03, 178\]), 2026-04-03)
+
+No.
+
+### md:eval(md:native(`add(struct('$date', 2026, 4, 3), 178)`, \[2026-04-03, 178\]), ?Y3)
+
+- md:eval(md:native(`add(struct('$date', 2026, 4, 3), 178)`, \[2026-04-03, 178\]), 2026-09-28)
+
+### md:all\_native(\[2026-04-03, 178\])
+
+No.
+
+### md:eval(`add(struct('$date', 2026, 4, 3), 178)`, ?Z3)
+
+- md:eval(`add(struct('$date', 2026, 4, 3), 178)`, 2026-09-28)
+
+### md:eval\_args(\[2026-04-03, 178\], ?A4)
+
+- md:eval\_args(\[2026-04-03, 178\], \[2026-04-03, 178\])
+
+### md:apply(add, \[2026-04-03, 178\], ?B4)
+
+- md:apply(add, \[2026-04-03, 178\], 2026-09-28)
+
+### md:calculate(add, \[2026-04-03, 178\], ?C4)
+
+No answers.
+
+### md:dated(add, 2026-04-03, 178, ?D4)
+
+- md:dated(add, 2026-04-03, 178, 2026-09-28)
+
+### md:day\_of(20724, ?E4)
+
+- md:day\_of(20724, 2026-09-28)
+
+### md:date\_of(20724, ?F4)
+
+- md:date\_of(20724, 2026-09-28)
+
+### md:day\_step(add, 2026-04-03, 178)
+
+Yes.
+
+### md:compare(eq, md:native(`add(struct('$date', 2026, 4, 3), 178)`, \[2026-04-03, 178\]), 2026-04-11)
+
+No.
+
+### md:compare(eq, md:native(`add(struct('$date', 2026, 4, 3), 178)`, \[2026-04-03, 178\]), 2026-09-28)
+
+Yes.
+
+### md:order(2026-09-28, 2026-09-28, ?G4)
+
+- md:order(2026-09-28, 2026-09-28, "=")
+
+### md:srl\_compare(20260928, 20260928, ?H4)
+
+- md:srl\_compare(20260928, 20260928, "=")
+
+### check 2 fails(?I4, ?J4)
+
+No answers.
+
+### check 2 holds(2025, 165)
+
+Yes.
+
+### check 2 holds(2026, 178)
+
+Yes.
 
 ### arrival(2025, 2025-04-09)
 

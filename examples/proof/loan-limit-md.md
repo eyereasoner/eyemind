@@ -15,6 +15,17 @@
 
 - toolsOut(4)
 
+## Check results
+
+### mayBorrow(?member, ?more)
+
+- [x] mayBorrow(Noor, 2)
+- [x] mayBorrow(Ben, 3)
+
+### toolsOut(?number)
+
+- [x] toolsOut(4)
+
 ## Steps
 
 ### question 1(Noor, 2)
@@ -123,39 +134,104 @@ Clause 12, line 49:
 - every \[?B, ?C\] for loan(?B, ?C): \[\[Noor, sander\], \[Sam, drill\], \[Sam, ladder\], \[Sam, saw\]\]
 - 4 = count(\[\[Noor, sander\], \[Sam, drill\], \[Sam, ladder\], \[Sam, saw\]\])
 
+### check 1 holds(Noor, 2)
+
+Clause 19, line 63:
+
+?member = Noor, ?more = 2, ?limit = 3, ?tool = ?D, `List0` = \[sander\], `Total0` = 1
+
+- mayBorrow(Noor, 2)
+- limit(3)
+- every ?D for loan(Noor, ?D): \[sander\]
+- 1 = count(\[sander\])
+- ?more must be a number
+- ?limit must be a number
+- 2 + 1 = 3
+
+### check 1 holds(Ben, 3)
+
+Clause 19, line 63:
+
+?member = Ben, ?more = 3, ?limit = 3, ?tool = ?D, `List0` = "\[\]", `Total0` = 0
+
+- mayBorrow(Ben, 3)
+- limit(3)
+- every ?D for loan(Ben, ?D): \[\]
+- 0 = count(\[\])
+- ?more must be a number
+- ?limit must be a number
+- 3 + 0 = 3
+
+### check 2 holds(4)
+
+Clause 23, line 71:
+
+?number = 4, ?own = ?E, ?member = ?F, `List0` = \[0, 1, 3\], `Total0` = 4
+
+- toolsOut(4)
+- every ?E for loans(?F, ?E), ?own must be a number: \[0, 1, 3\]
+- 4 = sum(\[0, 1, 3\])
+- ?number must be a number
+- 4 = 4
+
+### 4 = sum(\[0, 1, 3\])
+
+Clause 205:
+
+`L` = \[0, 1, 3\], `N` = 4
+
+- md:added(\[0, 1, 3\], 0, none, 4)
+
 ## Derived facts
 
-### question 1(?D, ?E)
+### question 1(?G, ?H)
 
 - question 1(Noor, 2)
 - question 1(Ben, 3)
 
-### mayBorrow(?D, ?E)
+### mayBorrow(?G, ?H)
 
 - mayBorrow(Noor, 2)
 - mayBorrow(Ben, 3)
 
-### loans(?D, ?E)
+### loans(?G, ?H)
 
 - loans(Sam, 3)
 - loans(Noor, 1)
 - loans(Ben, 0)
 
-### question 2(?D)
+### question 2(?G)
 
 - question 2(Sam)
 
-### atLimit(?D)
+### atLimit(?G)
 
 - atLimit(Sam)
 
-### question 3(?D)
+### question 3(?G)
 
 - question 3(4)
 
-### toolsOut(?D)
+### toolsOut(?G)
 
 - toolsOut(4)
+
+### check 1 holds(?G, ?H)
+
+- check 1 holds(Noor, 2)
+- check 1 holds(Ben, 3)
+
+### check 1 fails(?G, ?H)
+
+No answers.
+
+### check 2 holds(?G)
+
+- check 2 holds(4)
+
+### check 2 fails(?G)
+
+No answers.
 
 ## Calls
 
@@ -175,37 +251,246 @@ Clause 12, line 49:
 - loans(Noor, 1)
 - loans(Ben, 0)
 
-### md:count(\[drill, ladder, saw\], ?G)
+### md:number(3)
+
+Yes.
+
+### md:is(?G, md:native(`sub(3, 3)`, \[3, 3\]))
+
+- md:is(0, md:native(`sub(3, 3)`, \[3, 3\]))
+
+### md:eval(md:native(`sub(3, 3)`, \[3, 3\]), ?H)
+
+- md:eval(md:native(`sub(3, 3)`, \[3, 3\]), 0)
+
+### md:all\_native(\[3, 3\])
+
+Yes.
+
+### md:all\_native("\[\]")
+
+Yes.
+
+### md:compare(gt, 0, 0)
+
+No.
+
+### md:order(0, 0, ?I)
+
+- md:order(0, 0, "=")
+
+### md:srl\_compare(0, 0, ?J)
+
+- md:srl\_compare(0, 0, "=")
+
+### md:number(1)
+
+Yes.
+
+### md:is(?G, md:native(`sub(3, 1)`, \[3, 1\]))
+
+- md:is(2, md:native(`sub(3, 1)`, \[3, 1\]))
+
+### md:eval(md:native(`sub(3, 1)`, \[3, 1\]), ?K)
+
+- md:eval(md:native(`sub(3, 1)`, \[3, 1\]), 2)
+
+### md:all\_native(\[3, 1\])
+
+Yes.
+
+### md:compare(gt, 2, 0)
+
+Yes.
+
+### md:order(2, 0, ?L)
+
+- md:order(2, 0, "\>")
+
+### md:srl\_compare(2, 0, ?M)
+
+- md:srl\_compare(2, 0, "\>")
+
+### md:number(0)
+
+Yes.
+
+### md:is(?G, md:native(`sub(3, 0)`, \[3, 0\]))
+
+- md:is(3, md:native(`sub(3, 0)`, \[3, 0\]))
+
+### md:eval(md:native(`sub(3, 0)`, \[3, 0\]), ?N)
+
+- md:eval(md:native(`sub(3, 0)`, \[3, 0\]), 3)
+
+### md:all\_native(\[3, 0\])
+
+Yes.
+
+### md:compare(gt, 3, 0)
+
+Yes.
+
+### md:order(3, 0, ?O)
+
+- md:order(3, 0, "\>")
+
+### md:srl\_compare(3, 0, ?P)
+
+- md:srl\_compare(3, 0, "\>")
+
+### md:count(\[drill, ladder, saw\], ?Q)
 
 - md:count(\[drill, ladder, saw\], 3)
 
-### md:count(\[sander\], ?G)
+### md:count(\[sander\], ?Q)
 
 - md:count(\[sander\], 1)
 
-### md:count("\[\]", ?G)
+### md:count("\[\]", ?Q)
 
 - md:count("\[\]", 0)
 
-### question 2(?H)
+### question 2(?R)
 
 - question 2(Sam)
 
-### atLimit(?I)
+### atLimit(?S)
 
 - atLimit(Sam)
 
-### question 3(?J)
+### question 3(?T)
 
 - question 3(4)
 
-### toolsOut(?K)
+### toolsOut(?U)
 
 - toolsOut(4)
 
-### md:count(\[\[Noor, sander\], \[Sam, drill\], \[Sam, ladder\], \[Sam, saw\]\], ?L)
+### md:count(\[\[Noor, sander\], \[Sam, drill\], \[Sam, ladder\], \[Sam, saw\]\], ?V)
 
 - md:count(\[\[Noor, sander\], \[Sam, drill\], \[Sam, ladder\], \[Sam, saw\]\], 4)
+
+### check 1 holds(?W, ?X)
+
+- check 1 holds(Noor, 2)
+- check 1 holds(Ben, 3)
+
+### md:number(2)
+
+Yes.
+
+### md:compare(eq, md:native(`add(2, 1)`, \[2, 1\]), 3)
+
+Yes.
+
+### md:eval(md:native(`add(2, 1)`, \[2, 1\]), ?Y)
+
+- md:eval(md:native(`add(2, 1)`, \[2, 1\]), 3)
+
+### md:all\_native(\[2, 1\])
+
+Yes.
+
+### md:order(3, 3, ?Z)
+
+- md:order(3, 3, "=")
+
+### md:srl\_compare(3, 3, ?A1)
+
+- md:srl\_compare(3, 3, "=")
+
+### md:compare(eq, md:native(`add(3, 0)`, \[3, 0\]), 3)
+
+Yes.
+
+### md:eval(md:native(`add(3, 0)`, \[3, 0\]), ?B1)
+
+- md:eval(md:native(`add(3, 0)`, \[3, 0\]), 3)
+
+### check 1 fails(?C1, ?D1)
+
+No answers.
+
+### check 1 holds(Noor, 2)
+
+Yes.
+
+### check 1 holds(Ben, 3)
+
+Yes.
+
+### check 2 holds(?E1)
+
+- check 2 holds(4)
+
+### md:sum(\[0, 1, 3\], ?F1)
+
+- md:sum(\[0, 1, 3\], 4)
+
+### md:number(4)
+
+Yes.
+
+### md:compare(eq, 4, 4)
+
+Yes.
+
+### md:order(4, 4, ?G1)
+
+- md:order(4, 4, "=")
+
+### md:srl\_compare(4, 4, ?H1)
+
+- md:srl\_compare(4, 4, "=")
+
+### md:added(\[0, 1, 3\], 0, none, ?I1)
+
+- md:added(\[0, 1, 3\], 0, none, 4)
+
+### md:run(sum, \[0, 1, 3\], ?J1, ?K1)
+
+No answers.
+
+### md:exactly(0, 0, ?L1)
+
+- md:exactly(0, 0, 0)
+
+### md:added(\[1, 3\], 0, none, ?M1)
+
+- md:added(\[1, 3\], 0, none, 4)
+
+### md:run(sum, \[1, 3\], ?N1, ?O1)
+
+No answers.
+
+### md:exactly(0, 1, ?P1)
+
+- md:exactly(0, 1, 1)
+
+### md:added(\[3\], 1, none, ?Q1)
+
+- md:added(\[3\], 1, none, 4)
+
+### md:run(sum, \[3\], ?R1, ?S1)
+
+No answers.
+
+### md:exactly(1, 3, ?T1)
+
+- md:exactly(1, 3, 4)
+
+### md:added("\[\]", 4, none, ?U1)
+
+- md:added("\[\]", 4, none, 4)
+
+### check 2 fails(?V1)
+
+No answers.
+
+### check 2 holds(4)
+
+Yes.
 
 ### mayBorrow(Ben, 3)
 
@@ -220,5 +505,21 @@ Yes.
 Yes.
 
 ### toolsOut(4)
+
+Yes.
+
+### md:added(\[0, 1, 3\], 0, none, 4)
+
+Yes.
+
+### md:added(\[1, 3\], 0, none, 4)
+
+Yes.
+
+### md:added(\[3\], 1, none, 4)
+
+Yes.
+
+### md:added("\[\]", 4, none, 4)
 
 Yes.

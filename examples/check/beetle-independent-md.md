@@ -71,6 +71,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - certain inspect(63)
 - certain inspect(64)
 
+## Check results
+
+- [x] car(?car): holds for 64 answers, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

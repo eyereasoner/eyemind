@@ -26,7 +26,7 @@ export const tests = {
       // Of the compiled program and of the long presentation the text quotes a part, and says so.
       if (args.includes('--program') || command === 'rule.md noor.md birth.json') assert.ok(stdout.includes(answer), `${command}:\n${stdout}${stderr}`);
       else assert.equal((stdout + stderr).trimEnd(), answer.trimEnd(), command);
-      assert.equal(code, { 'expect.md': 1, 'timetable.md': 1, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
+      assert.equal(code, { 'expect.md': 1, 'trainers.md': 1, 'timetable.md': 1, 'borrow.md --check-proof forged.md Noor=Sam': 2 }[command] ?? 0, command);
     }
   },
 
@@ -40,6 +40,7 @@ export const tests = {
     const answers = (output) => output.split('\n').filter((line) => line.startsWith('- '));
     assert.equal(answers(tried('borrow.md', ['\n## Rules', '- followed(Sam, chainsaw course)\n\n## Rules'])).length, 4);
     assert.deepEqual(answers(tried('expect.md', ['- covers(?course', '- followed(?person, ?course)\n- covers(?course'])), ['- mayBorrow(Noor, chainsaw)']);
+    assert.match(tried('trainers.md', ['floor(', 'ceiling(']), /- trainers\(chainsaw course, 3\)[^]*- \[x\] .*: holds for 1 answer, shares only comes and perTrainer\n$/);
     assert.deepEqual(answers(tried('shelf.md', ['- onLoan(drill, Sam)\n', ''])), ['- onTheShelf(chainsaw)', '- onTheShelf(drill)']);
     assert.match(tried('costs.md', ['* ?perDay', '* ?perDay * 0.9']), /22\.5\)\n.*0\.27\)/);
     assert.match(tried('costs.md', ['* ?perDay', '* ?perDay * 0.9'], ['2027-03-20', '2027-03-21']), /33\.75\)\n.*0\.36\)[^]*overdue\(Noor, chainsaw\)/);

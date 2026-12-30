@@ -448,7 +448,7 @@ query shipping is:
 
   'the Logic Markdown chapter runs its page, quotes a step of its proof and tests Alice at 18'() {
     const text = document(book), chapter = text.slice(text.search(/^## \d+\. Logic Markdown/m));
-    const [fare, step] = [...chapter.matchAll(/^```markdown\n([\s\S]*?)^```$/gm)].map(([, block]) => block);
+    const [fare, checks, step] = [...chapter.matchAll(/^```markdown\n([\s\S]*?)^```$/gm)].map(([, block]) => block);
     const loaded = compileMd([[fare, 'fare.md']]);
     const proof = proofToMd(loaded, run(loaded.program, { proof: true }).proof);
     assert.ok(proof.includes(`\n${step}\n`));
@@ -458,7 +458,11 @@ query shipping is:
     let message;
     assert.throws(() => run(older.program), (error) => { message = error.message; return true; });
     assert.ok(chapter.includes(`eyemind: ${message}\n`), message);
-    // The online bookings add Carol, and the page uses all five sections.
+    // The check and its result are those of the pizza example.
+    const pizza = document('examples/pizza-order-md.md'), [, result] = chapter.match(/^```text\n(- \[x\] order\([^]*?)^```$/m);
+    assert.ok(checks.trim().split('\n').every((line) => pizza.includes(line + '\n')));
+    assert.ok(document('examples/output/pizza-order-md.md').includes(result));
+    // The online bookings add Carol, and the page uses all sections but ## Checks.
     const [, bookings] = chapter.match(/^```turtle\n([\s\S]*?)^```$/m);
     const answers = (inputs) => run(loadInputs(inputs).program).answers.join('\n');
     assert.doesNotMatch(answers([[fare, 'fare.md']]), /carol|Bob/);

@@ -40,6 +40,15 @@ A train runs from the first stop to the second.
 - reachable(?stop)
 - reachable(Hill)
 
+## Checks
+
+Whatever the route, the last train goes to an open station.
+
+### reachable(?stop)
+
+- train(?from, ?stop)
+- not closed(?stop)
+
 ## Expectations
 
 - [x] reachable(East Pier)

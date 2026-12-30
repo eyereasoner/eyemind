@@ -104,6 +104,22 @@ An old car would be rusty, and this one is not.
 - certain never old(?car)
 - open paint_test(?car)
 
+## Checks
+
+Every car needs an inspection, and the paint test can go either way.
+
+### car(?car)
+
+- certain inspect(?car)
+- not certain paint_test(?car)
+- not certain never paint_test(?car)
+
+A car that is certainly new is certainly not old.
+
+### certain new(?car)
+
+- certain never old(?car)
+
 ## Expectations
 
 - [x] certain inspect(beetle)
@@ -132,6 +148,13 @@ An old car would be rusty, and this one is not.
 ### open paint\_test(?car)
 
 - open paint\_test(beetle): glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
+- [x] certain new(?car): holds for 1 answer, shares the rules of old, rusty and new
 ```
 
 ## What the proof establishes

@@ -15,6 +15,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - restsOn([RDF], [Aaron Swartz])
 - restsOn([JSON-LD], [Aaron Swartz])
 
+## Check results
+
+- [x] contributed(?person, ?work, ?source): holds for 4 answers, shares only contributed
+- [x] restsOn(?work, ?person): holds for 8 answers, shares only contributed
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

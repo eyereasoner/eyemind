@@ -7,6 +7,12 @@
 - [type]([Socrates], [Mortal])
 - [type]([Socrates], [Human])
 
+## Check results
+
+### [type](?human, [Human])
+
+- [x] [type]([Socrates], [Human])
+
 ## Steps
 
 ### question 1([Mortal])
@@ -38,6 +44,15 @@ Clause 4, line 24:
 
 - [type]([Socrates], [Human])
 
+### check 1 holds([Socrates])
+
+Clause 6, line 30:
+
+?human = [Socrates]
+
+- [type]([Socrates], [Human])
+- [type]([Socrates], [Mortal])
+
 ## Derived facts
 
 ### question 1(?A)
@@ -48,6 +63,14 @@ Clause 4, line 24:
 ### [type](?A, ?B)
 
 - [type]([Socrates], [Mortal])
+
+### check 1 holds(?A)
+
+- check 1 holds([Socrates])
+
+### check 1 fails(?A)
+
+No answers.
 
 ## Calls
 
@@ -66,7 +89,23 @@ Clause 4, line 24:
 - [type]([Socrates], [Mortal])
 - [type]([Socrates], [Human])
 
+### check 1 holds(?E)
+
+- check 1 holds([Socrates])
+
+### [type](?F, [Human])
+
+- [type]([Socrates], [Human])
+
 ### [type]([Socrates], [Mortal])
+
+Yes.
+
+### check 1 fails(?G)
+
+No answers.
+
+### check 1 holds([Socrates])
 
 Yes.
 

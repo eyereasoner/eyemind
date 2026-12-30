@@ -52,6 +52,16 @@ Nothing leads into this loop.
 - certain heavy(?car)
 - open bright(?car)
 
+## Checks
+
+Every car is visible, and the loop without evidence settles nothing.
+
+### car(?car)
+
+- certain visible(?car)
+- not certain large(?car)
+- not certain heavy(?car)
+
 ## Expectations
 
 - [x] certain visible(beetle)

@@ -49,7 +49,8 @@ export const tests = {
   },
 
   'a step reads as its rule with the values filled in'() {
-    const document = roundTrip([discount], 'discount');
+    // Its check calculates with abs, whose steps in eyemind's own rules have code.
+    const document = roundTrip([[discount[0].replace(/^## Checks\n[^]*?(?=^## )/m, ''), discount[1]]], 'discount');
     assert.ok(document.includes('### discount(Alice)\n\nClause 5, line 19:\n\n?person = Alice, ?age = 16\n\n- passenger(Alice, 16, true)\n'), document);
     assert.ok(!document.includes('`'), document);
   },

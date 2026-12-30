@@ -19,6 +19,21 @@
 - unused(6, signed with a key that nobody else has checked)
 - unused(4, not meant for access to machines)
 
+## Check results
+
+### mayUse(?person, ?machine)
+
+- [x] mayUse([Alice], [laser cutter])
+- [x] mayUse([Carol], [laser cutter])
+
+### accepted(?message, ?statement)
+
+- [x] accepted(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+- [x] accepted(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+- [x] accepted(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+- [x] accepted(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+- [x] accepted(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
 ## Steps
 
 ### question 1([Alice], [laser cutter])
@@ -407,19 +422,100 @@ Clause 71, line 114:
 - payload(<urn:eyemind:message-log:packages-md.trig#message2>, <urn:eyemind:message-log:packages-md.trig#message2/payload>)
 - number(<urn:eyemind:message-log:packages-md.trig#message2>, 2)
 
+### check 1 holds([Alice], [laser cutter])
+
+Clause 81, line 148:
+
+?person = [Alice], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?number = 1, ?reason = ?A, `List0` = "\[\]", `Total0` = 0
+
+- mayUse([Alice], [laser cutter])
+- trainedOn([Alice], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message1/payload>)
+- course(<urn:eyemind:message-log:packages-md.trig#message1/payload>, 1)
+- every ?A for unused(1, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 1 holds([Carol], [laser cutter])
+
+Clause 81, line 148:
+
+?person = [Carol], ?machine = [laser cutter], ?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?number = 2, ?reason = ?A, `List0` = "\[\]", `Total0` = 0
+
+- mayUse([Carol], [laser cutter])
+- trainedOn([Carol], [laser cutter], <urn:eyemind:message-log:packages-md.trig#message2/payload>)
+- course(<urn:eyemind:message-log:packages-md.trig#message2/payload>, 2)
+- every ?A for unused(2, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+
+Clause 85, line 156:
+
+?message = <urn:eyemind:message-log:packages-md.trig#message1/payload>, ?statement = [trained on], ?key = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+- every ?B for broken(<urn:eyemind:message-log:packages-md.trig#message1/payload>, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+
+Clause 85, line 156:
+
+?message = <urn:eyemind:message-log:packages-md.trig#message3/payload>, ?statement = [trained on], ?key = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+- every ?B for broken(<urn:eyemind:message-log:packages-md.trig#message3/payload>, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+
+Clause 85, line 156:
+
+?message = <urn:eyemind:message-log:packages-md.trig#message4/payload>, ?statement = [trained on], ?key = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+- every ?B for broken(<urn:eyemind:message-log:packages-md.trig#message4/payload>, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+
+Clause 85, line 156:
+
+?message = <urn:eyemind:message-log:packages-md.trig#message7/payload>, ?statement = [booked], ?key = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+- every ?B for broken(<urn:eyemind:message-log:packages-md.trig#message7/payload>, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
+Clause 85, line 156:
+
+?message = <urn:eyemind:message-log:packages-md.trig#message2/payload>, ?statement = [trained on], ?key = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+- every ?B for broken(<urn:eyemind:message-log:packages-md.trig#message2/payload>, ?B): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
 ## Derived facts
 
-### question 1(?A, ?B)
+### question 1(?C, ?D)
 
 - question 1([Alice], [laser cutter])
 - question 1([Carol], [laser cutter])
 
-### mayUse(?A, ?B)
+### mayUse(?C, ?D)
 
 - mayUse([Alice], [laser cutter])
 - mayUse([Carol], [laser cutter])
 
-### accepted(?A, ?B)
+### accepted(?C, ?D)
 
 - accepted(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
 - accepted(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
@@ -427,7 +523,7 @@ Clause 71, line 114:
 - accepted(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
 - accepted(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
 
-### meantFor(?A, ?B)
+### meantFor(?C, ?D)
 
 - meantFor(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [machine access])
 - meantFor(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [machine access])
@@ -435,7 +531,7 @@ Clause 71, line 114:
 - meantFor(<urn:eyemind:message-log:packages-md.trig#message5/payload>, [machine access])
 - meantFor(<urn:eyemind:message-log:packages-md.trig#message6/payload>, [machine access])
 
-### signer(?A, ?B)
+### signer(?C, ?D)
 
 - signer(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [training office])
 - signer(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [manager])
@@ -443,7 +539,7 @@ Clause 71, line 114:
 - signer(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [desk])
 - signer(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [partner school])
 
-### about(?A, ?B, ?C)
+### about(?C, ?D, ?E)
 
 - about(<urn:eyemind:message-log:packages-md.trig#message3/payload>, `bnode('packages-md.trig#message3', 'checked')`, <urn:eyemind:message-log:packages-md.trig#message2/payload>)
 - about(<urn:eyemind:message-log:packages-md.trig#message1/payload>, `bnode('packages-md.trig#message1', 'message')`, <urn:eyemind:message-log:packages-md.trig#message1/payload>)
@@ -452,37 +548,58 @@ Clause 71, line 114:
 - about(<urn:eyemind:message-log:packages-md.trig#message5/payload>, `bnode('packages-md.trig#message5', 'message')`, <urn:eyemind:message-log:packages-md.trig#message5/payload>)
 - about(<urn:eyemind:message-log:packages-md.trig#message6/payload>, `bnode('packages-md.trig#message6', 'message')`, <urn:eyemind:message-log:packages-md.trig#message6/payload>)
 
-### question 2(?A, ?B)
+### question 2(?C, ?D)
 
 - question 2([Bob], [laser cutter])
 - question 2([Dave], [laser cutter])
 - question 2([Erin], [laser cutter])
 
-### mayNotUse(?A, ?B)
+### mayNotUse(?C, ?D)
 
 - mayNotUse([Bob], [laser cutter])
 - mayNotUse([Dave], [laser cutter])
 - mayNotUse([Erin], [laser cutter])
 
-### question 3(?A, ?B)
+### question 3(?C, ?D)
 
 - question 3(5, changed after it was signed)
 - question 3(6, signed with a key that nobody else has checked)
 - question 3(4, not meant for access to machines)
 
-### unused(?A, ?B)
+### unused(?C, ?D)
 
 - unused(5, changed after it was signed)
 - unused(6, signed with a key that nobody else has checked)
 - unused(4, not meant for access to machines)
 
-### course(?A, ?B)
+### course(?C, ?D)
 
 - course(<urn:eyemind:message-log:packages-md.trig#message1/payload>, 1)
 - course(<urn:eyemind:message-log:packages-md.trig#message2/payload>, 2)
 - course(<urn:eyemind:message-log:packages-md.trig#message4/payload>, 4)
 - course(<urn:eyemind:message-log:packages-md.trig#message5/payload>, 5)
 - course(<urn:eyemind:message-log:packages-md.trig#message6/payload>, 6)
+
+### check 1 holds(?C, ?D)
+
+- check 1 holds([Alice], [laser cutter])
+- check 1 holds([Carol], [laser cutter])
+
+### check 1 fails(?C, ?D)
+
+No answers.
+
+### check 2 holds(?C, ?D)
+
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
+### check 2 fails(?C, ?D)
+
+No answers.
 
 ## Calls
 
@@ -609,14 +726,91 @@ No.
 - course(<urn:eyemind:message-log:packages-md.trig#message5/payload>, 5)
 - course(<urn:eyemind:message-log:packages-md.trig#message6/payload>, 6)
 
+### check 1 holds(?T, ?U)
+
+- check 1 holds([Alice], [laser cutter])
+- check 1 holds([Carol], [laser cutter])
+
+### course(<urn:eyemind:message-log:packages-md.trig#message1/payload>, ?V)
+
+- course(<urn:eyemind:message-log:packages-md.trig#message1/payload>, 1)
+
+### unused(1, ?W)
+
+No answers.
+
+### md:count("\[\]", ?X)
+
+- md:count("\[\]", 0)
+
+### course(<urn:eyemind:message-log:packages-md.trig#message2/payload>, ?V)
+
+- course(<urn:eyemind:message-log:packages-md.trig#message2/payload>, 2)
+
+### unused(2, ?W)
+
+No answers.
+
+### check 1 fails(?Y, ?Z)
+
+No answers.
+
+### check 1 holds([Alice], [laser cutter])
+
+Yes.
+
+### check 1 holds([Carol], [laser cutter])
+
+Yes.
+
+### check 2 holds(?A1, ?B1)
+
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+- check 2 holds(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
+### accepted(?C1, ?D1)
+
+- accepted(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+- accepted(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+- accepted(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+- accepted(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+- accepted(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
+### check 2 fails(?E1, ?F1)
+
+No answers.
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message1/payload>, [trained on])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message3/payload>, [trained on])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message4/payload>, [trained on])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message7/payload>, [booked])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:packages-md.trig#message2/payload>, [trained on])
+
+Yes.
+
 [Alice]: https://example.org/workshop#alice
 [laser cutter]: https://example.org/workshop#laserCutter
 [Carol]: https://example.org/workshop#carol
 [Bob]: https://example.org/workshop#bob
 [Dave]: https://example.org/workshop#dave
 [Erin]: https://example.org/workshop#erin
-[booked]: https://example.org/workshop#booked
 [trained on]: https://example.org/workshop#trainedOn
+[booked]: https://example.org/workshop#booked
 [machine access]: https://example.org/workshop#machineAccess
 [desk]: https://example.org/workshop#desk
 [training office]: https://example.org/workshop#trainingOffice

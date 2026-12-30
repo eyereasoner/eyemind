@@ -141,7 +141,8 @@ export const tests = {
     assert.equal(names.length, 49);
     const stated = new Map();
     for (const name of names) {
-      const { program } = loadInputs([[read(name), name]]);
+      // The checks of a page are no rules, and the other languages have none.
+      const { program } = loadInputs([[read(name).replace(/^## Checks\n[^]*?(?=^## )/m, ''), name]]);
       const n3 = name.endsWith('.n3'), le = name.endsWith('.le');
       const sources = program.sources.filter(({ head }) => !n3 || head.name !== 'result').map((source) => (n3 && source.kind !== 'backward' ?
         { ...source, head: native(source.head), body: source.body.map(native) } : le && source.head.name !== 'le:answer' ?

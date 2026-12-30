@@ -9,6 +9,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - [type]([Socrates], [Human])
 - [type]([Socrates], [Mortal])
 
+## Check results
+
+- [x] [type](?human, [Human]): holds for 1 answer, shares the rules of [type]
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

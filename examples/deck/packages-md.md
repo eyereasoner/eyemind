@@ -209,6 +209,22 @@ Why a message about a course does not count.
 - mayNotUse(?person, ?machine)
 - unused(?number, ?reason)
 
+## Checks
+
+Whoever may use a machine has a course whose message the page does not reject.
+
+### mayUse(?person, ?machine)
+
+- trainedOn(?person, ?machine, ?message)
+- course(?message, ?number)
+- 0 = count(unused(?number, ?reason))
+
+No message counts when it was changed after somebody signed it.
+
+### accepted(?message, ?statement)
+
+- 0 = count(broken(?message, ?key))
+
 ## Expectations
 
 - [x] mayUse([Alice], [laser cutter])
@@ -260,6 +276,13 @@ Why a message about a course does not count.
 - unused(4, not meant for access to machines)
 - unused(5, changed after it was signed)
 - unused(6, signed with a key that nobody else has checked)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] mayUse(?person, ?machine): holds for 2 answers, shares the rules of accepted, meantFor, signer and about
+- [x] accepted(?message, ?statement): holds for 5 answers, shares nothing
 ```
 
 - **Alice** has a course and a booking, from two messages that one rule combines.

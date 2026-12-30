@@ -16,6 +16,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - open glossy(beetle): green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle)
 
+## Check results
+
+- [x] car(?car): holds for 1 answer, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

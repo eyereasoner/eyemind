@@ -76,6 +76,20 @@ Of the journeys that work, keep those with the latest train.
 - take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
 - whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
+## Checks
+
+Follow the clock along the whole journey, and compare with the last train of
+all the journeys that work.
+
+### take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
+
+- pickupBy(?closing)
+- ?train < ?atStop
+- ?atStop <= ?busLeaves
+- ?busLeaves < ?atSchool
+- ?atSchool <= ?closing
+- ?train = max(?departure for inTime(?departure, ?anyBus, ?stop, ?leaves, ?arrives))
+
 ## Expectations
 
 - [x] inTime(1705, Local, 1726, 1728, 1756)

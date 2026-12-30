@@ -31,6 +31,17 @@ Each line gives the garden, the species, the day and how many birds were seen.
 - increase(?garden, ?bird, ?before, ?after)
 - increase(Orchard, Robin, ?before, ?after)
 
+## Checks
+
+Forget the days. The first number is the smallest count of that species in that
+garden, the second is the largest, and they differ.
+
+### increase(?garden, ?bird, ?before, ?after)
+
+- ?before = min(?count for sighting(?garden, ?bird, ?day, ?count))
+- ?after = max(?count for sighting(?garden, ?bird, ?day, ?count))
+- ?before != ?after
+
 ## Expectations
 
 - [x] increase(Orchard, Blue tit, 2, 5)

@@ -9,6 +9,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - discount(Alice)
 - discount(Carol)
 
+## Check results
+
+- [x] discount(?person): holds for 2 answers, shares only passenger
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

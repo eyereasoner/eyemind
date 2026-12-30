@@ -12,6 +12,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - open nice(beetle): beautiful(beetle), green(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle)
 
+## Check results
+
+- [x] car(?car): holds for 1 answer, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

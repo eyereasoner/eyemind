@@ -86,11 +86,11 @@ function clause({ at, heads, bounds, positive, negative, denied, tests, sums, to
 
 // The request of pages with one of the three sections, and the JSON documents beside them.
 export function credentialPages(data, documents) {
-  const { facts, rules, questions, checks, relations, roles, labels } = data;
+  const { facts, rules, questions, checks, expectations, relations, roles, labels } = data;
   const [[section, items], another] = [...roles];
   if (another) fail(another[1].at, `use one of ## Credential, ## Presentation and ## Verification in a run, not ## ${section} as well`);
   const at = items.at;
-  if (relations.some(({ name, iri }) => name !== iri) || checks.length) fail(at, `## ${section} goes with facts, rules and a question, not with ## Data or ## Expectations`);
+  if (relations.some(({ name, iri }) => name !== iri) || checks.length || expectations.length) fail(at, `## ${section} goes with facts, rules and a question, not with ## Data, ## Checks or ## Expectations`);
   const { config, lines } = settings(section, items);
   const sources = facts.map((fact) => new Source('fact', relation(fact), [], fact.at.line, fact.at.file));
   if (section === 'Credential') {

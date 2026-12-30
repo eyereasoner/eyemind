@@ -81,6 +81,24 @@ message. The fourth has no such place, so only the background can state it.
 - granted(?request, ?person)
 - refused(?request, ?person)
 
+## Checks
+
+Compare the other way around. Whoever is refused has too low a clearance, and
+is not refused because something is missing from the message.
+
+### refused(?request, ?person)
+
+- department(?request, ?department, ?message)
+- clearance(?person, ?level, ?message)
+- requires(?department, ?minimum)
+- ?level < ?minimum
+
+A department has one requirement, whatever the messages say.
+
+### requires(?department, ?level)
+
+- 1 = count(requires(?department, ?any))
+
 ## Expectations
 
 - [x] granted([request 1], [Dave])
@@ -109,6 +127,13 @@ message. The fourth has no such place, so only the background can state it.
 
 - refused([request 2], [Mallory])
 - refused([request 3], [Mallory])
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] refused(?request, ?person): holds for 2 answers, shares only department, clearance and requires
+- [x] requires(?department, ?level): holds for 2 answers, shares only requires
 ```
 
 Dave has clearance 3 and gets in. OWL 2 RL reasons over the background, and it finds

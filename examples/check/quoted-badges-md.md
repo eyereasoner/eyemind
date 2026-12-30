@@ -13,6 +13,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - refused([request 2], [Mallory])
 - refused([request 3], [Mallory])
 
+## Check results
+
+- [x] refused(?request, ?person): holds for 2 answers, shares only department, clearance and requires
+- [x] requires(?department, ?level): holds for 2 answers, shares only requires
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

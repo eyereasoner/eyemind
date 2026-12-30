@@ -189,6 +189,16 @@ A truck needs two checks at once, unless it is blue.
 - certain inspect(?vehicle)
 - open coating_test(?vehicle)
 
+## Checks
+
+No vehicle of any kind is forgotten, and no colour is settled.
+
+### kind(?vehicle, ?kind)
+
+- certain inspect(?vehicle)
+- not certain green(?vehicle)
+- not certain blue(?vehicle)
+
 ## Expectations
 
 - [x] certain inspect(beetle)
@@ -213,6 +223,12 @@ A truck needs two checks at once, unless it is blue.
 
 - open coating\_test(beetle): green(beetle), inspect(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never coating\_test(beetle)
 - open coating\_test(van): green(van), inspect(van), matte(van), paint\_test(van), never blue(van), never coating\_test(van), never glossy(van)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] kind(?vehicle, ?kind): holds for 3 answers, shares only kind
 ```
 
 ## What the proof establishes

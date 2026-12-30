@@ -12,3 +12,7 @@
 ### average(?amount)
 
 - average(9.41)
+
+## Check results
+
+- [x] average(?amount): holds for 1 answer, shares only sale and price

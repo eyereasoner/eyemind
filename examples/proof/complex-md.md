@@ -44,6 +44,108 @@
 
 - arccosine(2, 0.0e0, -1.3169578969248166e0)
 
+## Check results
+
+### product(?x, ?y, ?real, ?imaginary)
+
+- [x] product(1, 1, 1, 0)
+- [x] product(1, 2, 2, 0)
+- [x] product(1, i, 0, 1)
+- [x] product(1, minus 1, -1, 0)
+- [x] product(1, minus i, 0, -1)
+- [x] product(1, 2 + i, 2, 1)
+- [x] product(1, minus 2 - i, -2, -1)
+- [x] product(1, 3 + 4i, 3, 4)
+- [x] product(1, minus 4 + 3i, -4, 3)
+- [x] product(2, 1, 2, 0)
+- [x] product(2, 2, 4, 0)
+- [x] product(2, i, 0, 2)
+- [x] product(2, minus 1, -2, 0)
+- [x] product(2, minus i, 0, -2)
+- [x] product(2, 2 + i, 4, 2)
+- [x] product(2, minus 2 - i, -4, -2)
+- [x] product(2, 3 + 4i, 6, 8)
+- [x] product(2, minus 4 + 3i, -8, 6)
+- [x] product(i, 1, 0, 1)
+- [x] product(i, 2, 0, 2)
+- [x] product(i, i, -1, 0)
+- [x] product(i, minus 1, 0, -1)
+- [x] product(i, minus i, 1, 0)
+- [x] product(i, 2 + i, -1, 2)
+- [x] product(i, minus 2 - i, 1, -2)
+- [x] product(i, 3 + 4i, -4, 3)
+- [x] product(i, minus 4 + 3i, -3, -4)
+- [x] product(minus 1, 1, -1, 0)
+- [x] product(minus 1, 2, -2, 0)
+- [x] product(minus 1, i, 0, -1)
+- [x] product(minus 1, minus 1, 1, 0)
+- [x] product(minus 1, minus i, 0, 1)
+- [x] product(minus 1, 2 + i, -2, -1)
+- [x] product(minus 1, minus 2 - i, 2, 1)
+- [x] product(minus 1, 3 + 4i, -3, -4)
+- [x] product(minus 1, minus 4 + 3i, 4, -3)
+- [x] product(minus i, 1, 0, -1)
+- [x] product(minus i, 2, 0, -2)
+- [x] product(minus i, i, 1, 0)
+- [x] product(minus i, minus 1, 0, 1)
+- [x] product(minus i, minus i, -1, 0)
+- [x] product(minus i, 2 + i, 1, -2)
+- [x] product(minus i, minus 2 - i, -1, 2)
+- [x] product(minus i, 3 + 4i, 4, -3)
+- [x] product(minus i, minus 4 + 3i, 3, 4)
+- [x] product(2 + i, 1, 2, 1)
+- [x] product(2 + i, 2, 4, 2)
+- [x] product(2 + i, i, -1, 2)
+- [x] product(2 + i, minus 1, -2, -1)
+- [x] product(2 + i, minus i, 1, -2)
+- [x] product(2 + i, 2 + i, 3, 4)
+- [x] product(2 + i, minus 2 - i, -3, -4)
+- [x] product(2 + i, 3 + 4i, 2, 11)
+- [x] product(2 + i, minus 4 + 3i, -11, 2)
+- [x] product(minus 2 - i, 1, -2, -1)
+- [x] product(minus 2 - i, 2, -4, -2)
+- [x] product(minus 2 - i, i, 1, -2)
+- [x] product(minus 2 - i, minus 1, 2, 1)
+- [x] product(minus 2 - i, minus i, -1, 2)
+- [x] product(minus 2 - i, 2 + i, -3, -4)
+- [x] product(minus 2 - i, minus 2 - i, 3, 4)
+- [x] product(minus 2 - i, 3 + 4i, -2, -11)
+- [x] product(minus 2 - i, minus 4 + 3i, 11, -2)
+- [x] product(3 + 4i, 1, 3, 4)
+- [x] product(3 + 4i, 2, 6, 8)
+- [x] product(3 + 4i, i, -4, 3)
+- [x] product(3 + 4i, minus 1, -3, -4)
+- [x] product(3 + 4i, minus i, 4, -3)
+- [x] product(3 + 4i, 2 + i, 2, 11)
+- [x] product(3 + 4i, minus 2 - i, -2, -11)
+- [x] product(3 + 4i, 3 + 4i, -7, 24)
+- [x] product(3 + 4i, minus 4 + 3i, -24, -7)
+- [x] product(minus 4 + 3i, 1, -4, 3)
+- [x] product(minus 4 + 3i, 2, -8, 6)
+- [x] product(minus 4 + 3i, i, -3, -4)
+- [x] product(minus 4 + 3i, minus 1, 4, -3)
+- [x] product(minus 4 + 3i, minus i, 3, 4)
+- [x] product(minus 4 + 3i, 2 + i, -11, 2)
+- [x] product(minus 4 + 3i, minus 2 - i, 11, -2)
+- [x] product(minus 4 + 3i, 3 + 4i, -24, -7)
+- [x] product(minus 4 + 3i, minus 4 + 3i, 7, -24)
+
+### arcsine(?x, ?real, ?imaginary)
+
+- [x] arcsine(1, 1.5707963267948966e0, 0.0e0)
+- [x] arcsine(2, 1.5707963267948966e0, 1.3169578969248166e0)
+- [x] arcsine(i, 0.0e0, 0.8813735870195432e0)
+- [x] arcsine(minus 1, -1.5707963267948966e0, 0.0e0)
+- [x] arcsine(minus i, 0.0e0, 0.8813735870195432e0)
+- [x] arcsine(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+- [x] arcsine(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+- [x] arcsine(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+- [x] arcsine(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+- [x] arcsine(half, 0.5235987755982989e0, 0.0e0)
+- [x] arcsine(e, 1.5707963267948966e0, 1.6574544541530771e0)
+- [x] arcsine(pi times i, 0.0e0, 1.8622957433108482e0)
+- [x] arcsine(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
 ## Steps
 
 ### question 1(i)
@@ -5393,6 +5495,1578 @@ Clause 25, line 108:
 - ?f must be a number
 - -1.0232274785475506e0 = 0 - ln(1.5707963267948966e0 + sqrt(1.5707963267948966e0 ^ 2 - 1))
 
+### check 1 holds(1, 1, 1, 0)
+
+Clause 45, line 141:
+
+?x = 1, ?y = 1, ?real = 1, ?imaginary = 0, ?a = 1, ?b = 0, ?c = 1, ?d = 0
+
+- product(1, 1, 1, 0)
+- whole(1, 1, 0)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (1 ^ 2 + 0 ^ 2) = 1 ^ 2 + 0 ^ 2
+
+### check 1 holds(1, 2, 2, 0)
+
+Clause 45, line 141:
+
+?x = 1, ?y = 2, ?real = 2, ?imaginary = 0, ?a = 1, ?b = 0, ?c = 2, ?d = 0
+
+- product(1, 2, 2, 0)
+- whole(1, 1, 0)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (2 ^ 2 + 0 ^ 2) = 2 ^ 2 + 0 ^ 2
+
+### check 1 holds(1, i, 0, 1)
+
+Clause 45, line 141:
+
+?x = 1, ?y = i, ?real = 0, ?imaginary = 1, ?a = 1, ?b = 0, ?c = 0, ?d = 1
+
+- product(1, i, 0, 1)
+- whole(1, 1, 0)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (0 ^ 2 + 1 ^ 2) = 0 ^ 2 + 1 ^ 2
+
+### check 1 holds(1, minus 1, -1, 0)
+
+Clause 45, line 141:
+
+?x = 1, ?y = minus 1, ?real = -1, ?imaginary = 0, ?a = 1, ?b = 0, ?c = -1, ?d = 0
+
+- product(1, minus 1, -1, 0)
+- whole(1, 1, 0)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = (-1) ^ 2 + 0 ^ 2
+
+### check 1 holds(1, minus i, 0, -1)
+
+Clause 45, line 141:
+
+?x = 1, ?y = minus i, ?real = 0, ?imaginary = -1, ?a = 1, ?b = 0, ?c = 0, ?d = -1
+
+- product(1, minus i, 0, -1)
+- whole(1, 1, 0)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 0 ^ 2 + (-1) ^ 2
+
+### check 1 holds(1, 2 + i, 2, 1)
+
+Clause 45, line 141:
+
+?x = 1, ?y = 2 + i, ?real = 2, ?imaginary = 1, ?a = 1, ?b = 0, ?c = 2, ?d = 1
+
+- product(1, 2 + i, 2, 1)
+- whole(1, 1, 0)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (2 ^ 2 + 1 ^ 2) = 2 ^ 2 + 1 ^ 2
+
+### check 1 holds(1, minus 2 - i, -2, -1)
+
+Clause 45, line 141:
+
+?x = 1, ?y = minus 2 - i, ?real = -2, ?imaginary = -1, ?a = 1, ?b = 0, ?c = -2, ?d = -1
+
+- product(1, minus 2 - i, -2, -1)
+- whole(1, 1, 0)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = (-2) ^ 2 + (-1) ^ 2
+
+### check 1 holds(1, 3 + 4i, 3, 4)
+
+Clause 45, line 141:
+
+?x = 1, ?y = 3 + 4i, ?real = 3, ?imaginary = 4, ?a = 1, ?b = 0, ?c = 3, ?d = 4
+
+- product(1, 3 + 4i, 3, 4)
+- whole(1, 1, 0)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* (3 ^ 2 + 4 ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(1, minus 4 + 3i, -4, 3)
+
+Clause 45, line 141:
+
+?x = 1, ?y = minus 4 + 3i, ?real = -4, ?imaginary = 3, ?a = 1, ?b = 0, ?c = -4, ?d = 3
+
+- product(1, minus 4 + 3i, -4, 3)
+- whole(1, 1, 0)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (1 ^ 2 + 0 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = (-4) ^ 2 + 3 ^ 2
+
+### check 1 holds(2, 1, 2, 0)
+
+Clause 45, line 141:
+
+?x = 2, ?y = 1, ?real = 2, ?imaginary = 0, ?a = 2, ?b = 0, ?c = 1, ?d = 0
+
+- product(2, 1, 2, 0)
+- whole(2, 2, 0)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (1 ^ 2 + 0 ^ 2) = 2 ^ 2 + 0 ^ 2
+
+### check 1 holds(2, 2, 4, 0)
+
+Clause 45, line 141:
+
+?x = 2, ?y = 2, ?real = 4, ?imaginary = 0, ?a = 2, ?b = 0, ?c = 2, ?d = 0
+
+- product(2, 2, 4, 0)
+- whole(2, 2, 0)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (2 ^ 2 + 0 ^ 2) = 4 ^ 2 + 0 ^ 2
+
+### check 1 holds(2, i, 0, 2)
+
+Clause 45, line 141:
+
+?x = 2, ?y = i, ?real = 0, ?imaginary = 2, ?a = 2, ?b = 0, ?c = 0, ?d = 1
+
+- product(2, i, 0, 2)
+- whole(2, 2, 0)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (0 ^ 2 + 1 ^ 2) = 0 ^ 2 + 2 ^ 2
+
+### check 1 holds(2, minus 1, -2, 0)
+
+Clause 45, line 141:
+
+?x = 2, ?y = minus 1, ?real = -2, ?imaginary = 0, ?a = 2, ?b = 0, ?c = -1, ?d = 0
+
+- product(2, minus 1, -2, 0)
+- whole(2, 2, 0)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = (-2) ^ 2 + 0 ^ 2
+
+### check 1 holds(2, minus i, 0, -2)
+
+Clause 45, line 141:
+
+?x = 2, ?y = minus i, ?real = 0, ?imaginary = -2, ?a = 2, ?b = 0, ?c = 0, ?d = -1
+
+- product(2, minus i, 0, -2)
+- whole(2, 2, 0)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 0 ^ 2 + (-2) ^ 2
+
+### check 1 holds(2, 2 + i, 4, 2)
+
+Clause 45, line 141:
+
+?x = 2, ?y = 2 + i, ?real = 4, ?imaginary = 2, ?a = 2, ?b = 0, ?c = 2, ?d = 1
+
+- product(2, 2 + i, 4, 2)
+- whole(2, 2, 0)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (2 ^ 2 + 1 ^ 2) = 4 ^ 2 + 2 ^ 2
+
+### check 1 holds(2, minus 2 - i, -4, -2)
+
+Clause 45, line 141:
+
+?x = 2, ?y = minus 2 - i, ?real = -4, ?imaginary = -2, ?a = 2, ?b = 0, ?c = -2, ?d = -1
+
+- product(2, minus 2 - i, -4, -2)
+- whole(2, 2, 0)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = (-4) ^ 2 + (-2) ^ 2
+
+### check 1 holds(2, 3 + 4i, 6, 8)
+
+Clause 45, line 141:
+
+?x = 2, ?y = 3 + 4i, ?real = 6, ?imaginary = 8, ?a = 2, ?b = 0, ?c = 3, ?d = 4
+
+- product(2, 3 + 4i, 6, 8)
+- whole(2, 2, 0)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* (3 ^ 2 + 4 ^ 2) = 6 ^ 2 + 8 ^ 2
+
+### check 1 holds(2, minus 4 + 3i, -8, 6)
+
+Clause 45, line 141:
+
+?x = 2, ?y = minus 4 + 3i, ?real = -8, ?imaginary = 6, ?a = 2, ?b = 0, ?c = -4, ?d = 3
+
+- product(2, minus 4 + 3i, -8, 6)
+- whole(2, 2, 0)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 0 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = (-8) ^ 2 + 6 ^ 2
+
+### check 1 holds(i, 1, 0, 1)
+
+Clause 45, line 141:
+
+?x = i, ?y = 1, ?real = 0, ?imaginary = 1, ?a = 0, ?b = 1, ?c = 1, ?d = 0
+
+- product(i, 1, 0, 1)
+- whole(i, 0, 1)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (1 ^ 2 + 0 ^ 2) = 0 ^ 2 + 1 ^ 2
+
+### check 1 holds(i, 2, 0, 2)
+
+Clause 45, line 141:
+
+?x = i, ?y = 2, ?real = 0, ?imaginary = 2, ?a = 0, ?b = 1, ?c = 2, ?d = 0
+
+- product(i, 2, 0, 2)
+- whole(i, 0, 1)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (2 ^ 2 + 0 ^ 2) = 0 ^ 2 + 2 ^ 2
+
+### check 1 holds(i, i, -1, 0)
+
+Clause 45, line 141:
+
+?x = i, ?y = i, ?real = -1, ?imaginary = 0, ?a = 0, ?b = 1, ?c = 0, ?d = 1
+
+- product(i, i, -1, 0)
+- whole(i, 0, 1)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (0 ^ 2 + 1 ^ 2) = (-1) ^ 2 + 0 ^ 2
+
+### check 1 holds(i, minus 1, 0, -1)
+
+Clause 45, line 141:
+
+?x = i, ?y = minus 1, ?real = 0, ?imaginary = -1, ?a = 0, ?b = 1, ?c = -1, ?d = 0
+
+- product(i, minus 1, 0, -1)
+- whole(i, 0, 1)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = 0 ^ 2 + (-1) ^ 2
+
+### check 1 holds(i, minus i, 1, 0)
+
+Clause 45, line 141:
+
+?x = i, ?y = minus i, ?real = 1, ?imaginary = 0, ?a = 0, ?b = 1, ?c = 0, ?d = -1
+
+- product(i, minus i, 1, 0)
+- whole(i, 0, 1)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 1 ^ 2 + 0 ^ 2
+
+### check 1 holds(i, 2 + i, -1, 2)
+
+Clause 45, line 141:
+
+?x = i, ?y = 2 + i, ?real = -1, ?imaginary = 2, ?a = 0, ?b = 1, ?c = 2, ?d = 1
+
+- product(i, 2 + i, -1, 2)
+- whole(i, 0, 1)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (2 ^ 2 + 1 ^ 2) = (-1) ^ 2 + 2 ^ 2
+
+### check 1 holds(i, minus 2 - i, 1, -2)
+
+Clause 45, line 141:
+
+?x = i, ?y = minus 2 - i, ?real = 1, ?imaginary = -2, ?a = 0, ?b = 1, ?c = -2, ?d = -1
+
+- product(i, minus 2 - i, 1, -2)
+- whole(i, 0, 1)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = 1 ^ 2 + (-2) ^ 2
+
+### check 1 holds(i, 3 + 4i, -4, 3)
+
+Clause 45, line 141:
+
+?x = i, ?y = 3 + 4i, ?real = -4, ?imaginary = 3, ?a = 0, ?b = 1, ?c = 3, ?d = 4
+
+- product(i, 3 + 4i, -4, 3)
+- whole(i, 0, 1)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* (3 ^ 2 + 4 ^ 2) = (-4) ^ 2 + 3 ^ 2
+
+### check 1 holds(i, minus 4 + 3i, -3, -4)
+
+Clause 45, line 141:
+
+?x = i, ?y = minus 4 + 3i, ?real = -3, ?imaginary = -4, ?a = 0, ?b = 1, ?c = -4, ?d = 3
+
+- product(i, minus 4 + 3i, -3, -4)
+- whole(i, 0, 1)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + 1 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(minus 1, 1, -1, 0)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = 1, ?real = -1, ?imaginary = 0, ?a = -1, ?b = 0, ?c = 1, ?d = 0
+
+- product(minus 1, 1, -1, 0)
+- whole(minus 1, -1, 0)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (1 ^ 2 + 0 ^ 2) = (-1) ^ 2 + 0 ^ 2
+
+### check 1 holds(minus 1, 2, -2, 0)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = 2, ?real = -2, ?imaginary = 0, ?a = -1, ?b = 0, ?c = 2, ?d = 0
+
+- product(minus 1, 2, -2, 0)
+- whole(minus 1, -1, 0)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (2 ^ 2 + 0 ^ 2) = (-2) ^ 2 + 0 ^ 2
+
+### check 1 holds(minus 1, i, 0, -1)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = i, ?real = 0, ?imaginary = -1, ?a = -1, ?b = 0, ?c = 0, ?d = 1
+
+- product(minus 1, i, 0, -1)
+- whole(minus 1, -1, 0)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (0 ^ 2 + 1 ^ 2) = 0 ^ 2 + (-1) ^ 2
+
+### check 1 holds(minus 1, minus 1, 1, 0)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = minus 1, ?real = 1, ?imaginary = 0, ?a = -1, ?b = 0, ?c = -1, ?d = 0
+
+- product(minus 1, minus 1, 1, 0)
+- whole(minus 1, -1, 0)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = 1 ^ 2 + 0 ^ 2
+
+### check 1 holds(minus 1, minus i, 0, 1)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = minus i, ?real = 0, ?imaginary = 1, ?a = -1, ?b = 0, ?c = 0, ?d = -1
+
+- product(minus 1, minus i, 0, 1)
+- whole(minus 1, -1, 0)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 0 ^ 2 + 1 ^ 2
+
+### check 1 holds(minus 1, 2 + i, -2, -1)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = 2 + i, ?real = -2, ?imaginary = -1, ?a = -1, ?b = 0, ?c = 2, ?d = 1
+
+- product(minus 1, 2 + i, -2, -1)
+- whole(minus 1, -1, 0)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (2 ^ 2 + 1 ^ 2) = (-2) ^ 2 + (-1) ^ 2
+
+### check 1 holds(minus 1, minus 2 - i, 2, 1)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = minus 2 - i, ?real = 2, ?imaginary = 1, ?a = -1, ?b = 0, ?c = -2, ?d = -1
+
+- product(minus 1, minus 2 - i, 2, 1)
+- whole(minus 1, -1, 0)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = 2 ^ 2 + 1 ^ 2
+
+### check 1 holds(minus 1, 3 + 4i, -3, -4)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = 3 + 4i, ?real = -3, ?imaginary = -4, ?a = -1, ?b = 0, ?c = 3, ?d = 4
+
+- product(minus 1, 3 + 4i, -3, -4)
+- whole(minus 1, -1, 0)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* (3 ^ 2 + 4 ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(minus 1, minus 4 + 3i, 4, -3)
+
+Clause 45, line 141:
+
+?x = minus 1, ?y = minus 4 + 3i, ?real = 4, ?imaginary = -3, ?a = -1, ?b = 0, ?c = -4, ?d = 3
+
+- product(minus 1, minus 4 + 3i, 4, -3)
+- whole(minus 1, -1, 0)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-1) ^ 2 + 0 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = 4 ^ 2 + (-3) ^ 2
+
+### check 1 holds(minus i, 1, 0, -1)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = 1, ?real = 0, ?imaginary = -1, ?a = 0, ?b = -1, ?c = 1, ?d = 0
+
+- product(minus i, 1, 0, -1)
+- whole(minus i, 0, -1)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (1 ^ 2 + 0 ^ 2) = 0 ^ 2 + (-1) ^ 2
+
+### check 1 holds(minus i, 2, 0, -2)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = 2, ?real = 0, ?imaginary = -2, ?a = 0, ?b = -1, ?c = 2, ?d = 0
+
+- product(minus i, 2, 0, -2)
+- whole(minus i, 0, -1)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (2 ^ 2 + 0 ^ 2) = 0 ^ 2 + (-2) ^ 2
+
+### check 1 holds(minus i, i, 1, 0)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = i, ?real = 1, ?imaginary = 0, ?a = 0, ?b = -1, ?c = 0, ?d = 1
+
+- product(minus i, i, 1, 0)
+- whole(minus i, 0, -1)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (0 ^ 2 + 1 ^ 2) = 1 ^ 2 + 0 ^ 2
+
+### check 1 holds(minus i, minus 1, 0, 1)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = minus 1, ?real = 0, ?imaginary = 1, ?a = 0, ?b = -1, ?c = -1, ?d = 0
+
+- product(minus i, minus 1, 0, 1)
+- whole(minus i, 0, -1)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = 0 ^ 2 + 1 ^ 2
+
+### check 1 holds(minus i, minus i, -1, 0)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = minus i, ?real = -1, ?imaginary = 0, ?a = 0, ?b = -1, ?c = 0, ?d = -1
+
+- product(minus i, minus i, -1, 0)
+- whole(minus i, 0, -1)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (0 ^ 2 + (-1) ^ 2) = (-1) ^ 2 + 0 ^ 2
+
+### check 1 holds(minus i, 2 + i, 1, -2)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = 2 + i, ?real = 1, ?imaginary = -2, ?a = 0, ?b = -1, ?c = 2, ?d = 1
+
+- product(minus i, 2 + i, 1, -2)
+- whole(minus i, 0, -1)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (2 ^ 2 + 1 ^ 2) = 1 ^ 2 + (-2) ^ 2
+
+### check 1 holds(minus i, minus 2 - i, -1, 2)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = minus 2 - i, ?real = -1, ?imaginary = 2, ?a = 0, ?b = -1, ?c = -2, ?d = -1
+
+- product(minus i, minus 2 - i, -1, 2)
+- whole(minus i, 0, -1)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = (-1) ^ 2 + 2 ^ 2
+
+### check 1 holds(minus i, 3 + 4i, 4, -3)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = 3 + 4i, ?real = 4, ?imaginary = -3, ?a = 0, ?b = -1, ?c = 3, ?d = 4
+
+- product(minus i, 3 + 4i, 4, -3)
+- whole(minus i, 0, -1)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* (3 ^ 2 + 4 ^ 2) = 4 ^ 2 + (-3) ^ 2
+
+### check 1 holds(minus i, minus 4 + 3i, 3, 4)
+
+Clause 45, line 141:
+
+?x = minus i, ?y = minus 4 + 3i, ?real = 3, ?imaginary = 4, ?a = 0, ?b = -1, ?c = -4, ?d = 3
+
+- product(minus i, minus 4 + 3i, 3, 4)
+- whole(minus i, 0, -1)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (0 ^ 2 + (-1) ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(2 + i, 1, 2, 1)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = 1, ?real = 2, ?imaginary = 1, ?a = 2, ?b = 1, ?c = 1, ?d = 0
+
+- product(2 + i, 1, 2, 1)
+- whole(2 + i, 2, 1)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (1 ^ 2 + 0 ^ 2) = 2 ^ 2 + 1 ^ 2
+
+### check 1 holds(2 + i, 2, 4, 2)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = 2, ?real = 4, ?imaginary = 2, ?a = 2, ?b = 1, ?c = 2, ?d = 0
+
+- product(2 + i, 2, 4, 2)
+- whole(2 + i, 2, 1)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (2 ^ 2 + 0 ^ 2) = 4 ^ 2 + 2 ^ 2
+
+### check 1 holds(2 + i, i, -1, 2)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = i, ?real = -1, ?imaginary = 2, ?a = 2, ?b = 1, ?c = 0, ?d = 1
+
+- product(2 + i, i, -1, 2)
+- whole(2 + i, 2, 1)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (0 ^ 2 + 1 ^ 2) = (-1) ^ 2 + 2 ^ 2
+
+### check 1 holds(2 + i, minus 1, -2, -1)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = minus 1, ?real = -2, ?imaginary = -1, ?a = 2, ?b = 1, ?c = -1, ?d = 0
+
+- product(2 + i, minus 1, -2, -1)
+- whole(2 + i, 2, 1)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = (-2) ^ 2 + (-1) ^ 2
+
+### check 1 holds(2 + i, minus i, 1, -2)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = minus i, ?real = 1, ?imaginary = -2, ?a = 2, ?b = 1, ?c = 0, ?d = -1
+
+- product(2 + i, minus i, 1, -2)
+- whole(2 + i, 2, 1)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 1 ^ 2 + (-2) ^ 2
+
+### check 1 holds(2 + i, 2 + i, 3, 4)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = 2 + i, ?real = 3, ?imaginary = 4, ?a = 2, ?b = 1, ?c = 2, ?d = 1
+
+- product(2 + i, 2 + i, 3, 4)
+- whole(2 + i, 2, 1)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (2 ^ 2 + 1 ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(2 + i, minus 2 - i, -3, -4)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = minus 2 - i, ?real = -3, ?imaginary = -4, ?a = 2, ?b = 1, ?c = -2, ?d = -1
+
+- product(2 + i, minus 2 - i, -3, -4)
+- whole(2 + i, 2, 1)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(2 + i, 3 + 4i, 2, 11)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = 3 + 4i, ?real = 2, ?imaginary = 11, ?a = 2, ?b = 1, ?c = 3, ?d = 4
+
+- product(2 + i, 3 + 4i, 2, 11)
+- whole(2 + i, 2, 1)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* (3 ^ 2 + 4 ^ 2) = 2 ^ 2 + 11 ^ 2
+
+### check 1 holds(2 + i, minus 4 + 3i, -11, 2)
+
+Clause 45, line 141:
+
+?x = 2 + i, ?y = minus 4 + 3i, ?real = -11, ?imaginary = 2, ?a = 2, ?b = 1, ?c = -4, ?d = 3
+
+- product(2 + i, minus 4 + 3i, -11, 2)
+- whole(2 + i, 2, 1)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (2 ^ 2 + 1 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = (-11) ^ 2 + 2 ^ 2
+
+### check 1 holds(minus 2 - i, 1, -2, -1)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = 1, ?real = -2, ?imaginary = -1, ?a = -2, ?b = -1, ?c = 1, ?d = 0
+
+- product(minus 2 - i, 1, -2, -1)
+- whole(minus 2 - i, -2, -1)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (1 ^ 2 + 0 ^ 2) = (-2) ^ 2 + (-1) ^ 2
+
+### check 1 holds(minus 2 - i, 2, -4, -2)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = 2, ?real = -4, ?imaginary = -2, ?a = -2, ?b = -1, ?c = 2, ?d = 0
+
+- product(minus 2 - i, 2, -4, -2)
+- whole(minus 2 - i, -2, -1)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (2 ^ 2 + 0 ^ 2) = (-4) ^ 2 + (-2) ^ 2
+
+### check 1 holds(minus 2 - i, i, 1, -2)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = i, ?real = 1, ?imaginary = -2, ?a = -2, ?b = -1, ?c = 0, ?d = 1
+
+- product(minus 2 - i, i, 1, -2)
+- whole(minus 2 - i, -2, -1)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (0 ^ 2 + 1 ^ 2) = 1 ^ 2 + (-2) ^ 2
+
+### check 1 holds(minus 2 - i, minus 1, 2, 1)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = minus 1, ?real = 2, ?imaginary = 1, ?a = -2, ?b = -1, ?c = -1, ?d = 0
+
+- product(minus 2 - i, minus 1, 2, 1)
+- whole(minus 2 - i, -2, -1)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = 2 ^ 2 + 1 ^ 2
+
+### check 1 holds(minus 2 - i, minus i, -1, 2)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = minus i, ?real = -1, ?imaginary = 2, ?a = -2, ?b = -1, ?c = 0, ?d = -1
+
+- product(minus 2 - i, minus i, -1, 2)
+- whole(minus 2 - i, -2, -1)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (0 ^ 2 + (-1) ^ 2) = (-1) ^ 2 + 2 ^ 2
+
+### check 1 holds(minus 2 - i, 2 + i, -3, -4)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = 2 + i, ?real = -3, ?imaginary = -4, ?a = -2, ?b = -1, ?c = 2, ?d = 1
+
+- product(minus 2 - i, 2 + i, -3, -4)
+- whole(minus 2 - i, -2, -1)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (2 ^ 2 + 1 ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(minus 2 - i, minus 2 - i, 3, 4)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = minus 2 - i, ?real = 3, ?imaginary = 4, ?a = -2, ?b = -1, ?c = -2, ?d = -1
+
+- product(minus 2 - i, minus 2 - i, 3, 4)
+- whole(minus 2 - i, -2, -1)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(minus 2 - i, 3 + 4i, -2, -11)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = 3 + 4i, ?real = -2, ?imaginary = -11, ?a = -2, ?b = -1, ?c = 3, ?d = 4
+
+- product(minus 2 - i, 3 + 4i, -2, -11)
+- whole(minus 2 - i, -2, -1)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* (3 ^ 2 + 4 ^ 2) = (-2) ^ 2 + (-11) ^ 2
+
+### check 1 holds(minus 2 - i, minus 4 + 3i, 11, -2)
+
+Clause 45, line 141:
+
+?x = minus 2 - i, ?y = minus 4 + 3i, ?real = 11, ?imaginary = -2, ?a = -2, ?b = -1, ?c = -4, ?d = 3
+
+- product(minus 2 - i, minus 4 + 3i, 11, -2)
+- whole(minus 2 - i, -2, -1)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-2) ^ 2 + (-1) ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = 11 ^ 2 + (-2) ^ 2
+
+### check 1 holds(3 + 4i, 1, 3, 4)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = 1, ?real = 3, ?imaginary = 4, ?a = 3, ?b = 4, ?c = 1, ?d = 0
+
+- product(3 + 4i, 1, 3, 4)
+- whole(3 + 4i, 3, 4)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (1 ^ 2 + 0 ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(3 + 4i, 2, 6, 8)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = 2, ?real = 6, ?imaginary = 8, ?a = 3, ?b = 4, ?c = 2, ?d = 0
+
+- product(3 + 4i, 2, 6, 8)
+- whole(3 + 4i, 3, 4)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (2 ^ 2 + 0 ^ 2) = 6 ^ 2 + 8 ^ 2
+
+### check 1 holds(3 + 4i, i, -4, 3)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = i, ?real = -4, ?imaginary = 3, ?a = 3, ?b = 4, ?c = 0, ?d = 1
+
+- product(3 + 4i, i, -4, 3)
+- whole(3 + 4i, 3, 4)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (0 ^ 2 + 1 ^ 2) = (-4) ^ 2 + 3 ^ 2
+
+### check 1 holds(3 + 4i, minus 1, -3, -4)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = minus 1, ?real = -3, ?imaginary = -4, ?a = 3, ?b = 4, ?c = -1, ?d = 0
+
+- product(3 + 4i, minus 1, -3, -4)
+- whole(3 + 4i, 3, 4)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(3 + 4i, minus i, 4, -3)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = minus i, ?real = 4, ?imaginary = -3, ?a = 3, ?b = 4, ?c = 0, ?d = -1
+
+- product(3 + 4i, minus i, 4, -3)
+- whole(3 + 4i, 3, 4)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 4 ^ 2 + (-3) ^ 2
+
+### check 1 holds(3 + 4i, 2 + i, 2, 11)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = 2 + i, ?real = 2, ?imaginary = 11, ?a = 3, ?b = 4, ?c = 2, ?d = 1
+
+- product(3 + 4i, 2 + i, 2, 11)
+- whole(3 + 4i, 3, 4)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (2 ^ 2 + 1 ^ 2) = 2 ^ 2 + 11 ^ 2
+
+### check 1 holds(3 + 4i, minus 2 - i, -2, -11)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = minus 2 - i, ?real = -2, ?imaginary = -11, ?a = 3, ?b = 4, ?c = -2, ?d = -1
+
+- product(3 + 4i, minus 2 - i, -2, -11)
+- whole(3 + 4i, 3, 4)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = (-2) ^ 2 + (-11) ^ 2
+
+### check 1 holds(3 + 4i, 3 + 4i, -7, 24)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = 3 + 4i, ?real = -7, ?imaginary = 24, ?a = 3, ?b = 4, ?c = 3, ?d = 4
+
+- product(3 + 4i, 3 + 4i, -7, 24)
+- whole(3 + 4i, 3, 4)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* (3 ^ 2 + 4 ^ 2) = (-7) ^ 2 + 24 ^ 2
+
+### check 1 holds(3 + 4i, minus 4 + 3i, -24, -7)
+
+Clause 45, line 141:
+
+?x = 3 + 4i, ?y = minus 4 + 3i, ?real = -24, ?imaginary = -7, ?a = 3, ?b = 4, ?c = -4, ?d = 3
+
+- product(3 + 4i, minus 4 + 3i, -24, -7)
+- whole(3 + 4i, 3, 4)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- (3 ^ 2 + 4 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = (-24) ^ 2 + (-7) ^ 2
+
+### check 1 holds(minus 4 + 3i, 1, -4, 3)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = 1, ?real = -4, ?imaginary = 3, ?a = -4, ?b = 3, ?c = 1, ?d = 0
+
+- product(minus 4 + 3i, 1, -4, 3)
+- whole(minus 4 + 3i, -4, 3)
+- whole(1, 1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (1 ^ 2 + 0 ^ 2) = (-4) ^ 2 + 3 ^ 2
+
+### check 1 holds(minus 4 + 3i, 2, -8, 6)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = 2, ?real = -8, ?imaginary = 6, ?a = -4, ?b = 3, ?c = 2, ?d = 0
+
+- product(minus 4 + 3i, 2, -8, 6)
+- whole(minus 4 + 3i, -4, 3)
+- whole(2, 2, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (2 ^ 2 + 0 ^ 2) = (-8) ^ 2 + 6 ^ 2
+
+### check 1 holds(minus 4 + 3i, i, -3, -4)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = i, ?real = -3, ?imaginary = -4, ?a = -4, ?b = 3, ?c = 0, ?d = 1
+
+- product(minus 4 + 3i, i, -3, -4)
+- whole(minus 4 + 3i, -4, 3)
+- whole(i, 0, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (0 ^ 2 + 1 ^ 2) = (-3) ^ 2 + (-4) ^ 2
+
+### check 1 holds(minus 4 + 3i, minus 1, 4, -3)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = minus 1, ?real = 4, ?imaginary = -3, ?a = -4, ?b = 3, ?c = -1, ?d = 0
+
+- product(minus 4 + 3i, minus 1, 4, -3)
+- whole(minus 4 + 3i, -4, 3)
+- whole(minus 1, -1, 0)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* ((-1) ^ 2 + 0 ^ 2) = 4 ^ 2 + (-3) ^ 2
+
+### check 1 holds(minus 4 + 3i, minus i, 3, 4)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = minus i, ?real = 3, ?imaginary = 4, ?a = -4, ?b = 3, ?c = 0, ?d = -1
+
+- product(minus 4 + 3i, minus i, 3, 4)
+- whole(minus 4 + 3i, -4, 3)
+- whole(minus i, 0, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (0 ^ 2 + (-1) ^ 2) = 3 ^ 2 + 4 ^ 2
+
+### check 1 holds(minus 4 + 3i, 2 + i, -11, 2)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = 2 + i, ?real = -11, ?imaginary = 2, ?a = -4, ?b = 3, ?c = 2, ?d = 1
+
+- product(minus 4 + 3i, 2 + i, -11, 2)
+- whole(minus 4 + 3i, -4, 3)
+- whole(2 + i, 2, 1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (2 ^ 2 + 1 ^ 2) = (-11) ^ 2 + 2 ^ 2
+
+### check 1 holds(minus 4 + 3i, minus 2 - i, 11, -2)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = minus 2 - i, ?real = 11, ?imaginary = -2, ?a = -4, ?b = 3, ?c = -2, ?d = -1
+
+- product(minus 4 + 3i, minus 2 - i, 11, -2)
+- whole(minus 4 + 3i, -4, 3)
+- whole(minus 2 - i, -2, -1)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* ((-2) ^ 2 + (-1) ^ 2) = 11 ^ 2 + (-2) ^ 2
+
+### check 1 holds(minus 4 + 3i, 3 + 4i, -24, -7)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = 3 + 4i, ?real = -24, ?imaginary = -7, ?a = -4, ?b = 3, ?c = 3, ?d = 4
+
+- product(minus 4 + 3i, 3 + 4i, -24, -7)
+- whole(minus 4 + 3i, -4, 3)
+- whole(3 + 4i, 3, 4)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* (3 ^ 2 + 4 ^ 2) = (-24) ^ 2 + (-7) ^ 2
+
+### check 1 holds(minus 4 + 3i, minus 4 + 3i, 7, -24)
+
+Clause 45, line 141:
+
+?x = minus 4 + 3i, ?y = minus 4 + 3i, ?real = 7, ?imaginary = -24, ?a = -4, ?b = 3, ?c = -4, ?d = 3
+
+- product(minus 4 + 3i, minus 4 + 3i, 7, -24)
+- whole(minus 4 + 3i, -4, 3)
+- whole(minus 4 + 3i, -4, 3)
+- ?a must be a number
+- ?b must be a number
+- ?c must be a number
+- ?d must be a number
+- ?real must be a number
+- ?imaginary must be a number
+- ((-4) ^ 2 + 3 ^ 2) \* ((-4) ^ 2 + 3 ^ 2) = 7 ^ 2 + (-24) ^ 2
+
+### check 2 holds(1, 1.5707963267948966e0, 0.0e0)
+
+Clause 49, line 149:
+
+?x = 1, ?real = 1.5707963267948966e0, ?imaginary = 0.0e0, ?otherReal = 0.0e0, ?otherImaginary = 0.0e0
+
+- arcsine(1, 1.5707963267948966e0, 0.0e0)
+- arccosine(1, 0.0e0, 0.0e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(1.5707963267948966e0 + 0.0e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(0.0e0 + 0.0e0) \< 0.000000001
+
+### check 2 holds(2, 1.5707963267948966e0, 1.3169578969248166e0)
+
+Clause 49, line 149:
+
+?x = 2, ?real = 1.5707963267948966e0, ?imaginary = 1.3169578969248166e0, ?otherReal = 0.0e0, ?otherImaginary = -1.3169578969248166e0
+
+- arcsine(2, 1.5707963267948966e0, 1.3169578969248166e0)
+- arccosine(2, 0.0e0, -1.3169578969248166e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(1.5707963267948966e0 + 0.0e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.3169578969248166e0 + -1.3169578969248166e0) \< 0.000000001
+
+### check 2 holds(i, 0.0e0, 0.8813735870195432e0)
+
+Clause 49, line 149:
+
+?x = i, ?real = 0.0e0, ?imaginary = 0.8813735870195432e0, ?otherReal = 1.5707963267948966e0, ?otherImaginary = -0.8813735870195432e0
+
+- arcsine(i, 0.0e0, 0.8813735870195432e0)
+- arccosine(i, 1.5707963267948966e0, -0.8813735870195432e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(0.0e0 + 1.5707963267948966e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(0.8813735870195432e0 + -0.8813735870195432e0) \< 0.000000001
+
+### check 2 holds(minus 1, -1.5707963267948966e0, 0.0e0)
+
+Clause 49, line 149:
+
+?x = minus 1, ?real = -1.5707963267948966e0, ?imaginary = 0.0e0, ?otherReal = 3.141592653589793e0, ?otherImaginary = 0.0e0
+
+- arcsine(minus 1, -1.5707963267948966e0, 0.0e0)
+- arccosine(minus 1, 3.141592653589793e0, 0.0e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(-1.5707963267948966e0 + 3.141592653589793e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(0.0e0 + 0.0e0) \< 0.000000001
+
+### check 2 holds(minus i, 0.0e0, 0.8813735870195432e0)
+
+Clause 49, line 149:
+
+?x = minus i, ?real = 0.0e0, ?imaginary = 0.8813735870195432e0, ?otherReal = 1.5707963267948966e0, ?otherImaginary = -0.8813735870195432e0
+
+- arcsine(minus i, 0.0e0, 0.8813735870195432e0)
+- arccosine(minus i, 1.5707963267948966e0, -0.8813735870195432e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(0.0e0 + 1.5707963267948966e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(0.8813735870195432e0 + -0.8813735870195432e0) \< 0.000000001
+
+### check 2 holds(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+
+Clause 49, line 149:
+
+?x = 2 + i, ?real = 1.0634400235777521e0, ?imaginary = 1.4693517443681854e0, ?otherReal = 0.5073563032171444e0, ?otherImaginary = -1.4693517443681854e0
+
+- arcsine(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+- arccosine(2 + i, 0.5073563032171444e0, -1.4693517443681854e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(1.0634400235777521e0 + 0.5073563032171444e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.4693517443681854e0 + -1.4693517443681854e0) \< 0.000000001
+
+### check 2 holds(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+
+Clause 49, line 149:
+
+?x = minus 2 - i, ?real = -1.0634400235777521e0, ?imaginary = 1.4693517443681854e0, ?otherReal = 2.6342363503726487e0, ?otherImaginary = -1.4693517443681854e0
+
+- arcsine(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+- arccosine(minus 2 - i, 2.6342363503726487e0, -1.4693517443681854e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(-1.0634400235777521e0 + 2.6342363503726487e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.4693517443681854e0 + -1.4693517443681854e0) \< 0.000000001
+
+### check 2 holds(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+
+Clause 49, line 149:
+
+?x = 3 + 4i, ?real = 0.6339838656391769e0, ?imaginary = 2.305509031243477e0, ?otherReal = 0.9368124611557198e0, ?otherImaginary = -2.305509031243477e0
+
+- arcsine(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+- arccosine(3 + 4i, 0.9368124611557198e0, -2.305509031243477e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(0.6339838656391769e0 + 0.9368124611557198e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(2.305509031243477e0 + -2.305509031243477e0) \< 0.000000001
+
+### check 2 holds(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+
+Clause 49, line 149:
+
+?x = minus 4 + 3i, ?real = -0.9176168533514791e0, ?imaginary = 2.2999140408792695e0, ?otherReal = 2.488413180146376e0, ?otherImaginary = -2.2999140408792695e0
+
+- arcsine(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+- arccosine(minus 4 + 3i, 2.488413180146376e0, -2.2999140408792695e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(-0.9176168533514791e0 + 2.488413180146376e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(2.2999140408792695e0 + -2.2999140408792695e0) \< 0.000000001
+
+### check 2 holds(half, 0.5235987755982989e0, 0.0e0)
+
+Clause 49, line 149:
+
+?x = half, ?real = 0.5235987755982989e0, ?imaginary = 0.0e0, ?otherReal = 1.0471975511965979e0, ?otherImaginary = 0.0e0
+
+- arcsine(half, 0.5235987755982989e0, 0.0e0)
+- arccosine(half, 1.0471975511965979e0, 0.0e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(0.5235987755982989e0 + 1.0471975511965979e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(0.0e0 + 0.0e0) \< 0.000000001
+
+### check 2 holds(e, 1.5707963267948966e0, 1.6574544541530771e0)
+
+Clause 49, line 149:
+
+?x = e, ?real = 1.5707963267948966e0, ?imaginary = 1.6574544541530771e0, ?otherReal = 0.0e0, ?otherImaginary = -1.6574544541530771e0
+
+- arcsine(e, 1.5707963267948966e0, 1.6574544541530771e0)
+- arccosine(e, 0.0e0, -1.6574544541530771e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(1.5707963267948966e0 + 0.0e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.6574544541530771e0 + -1.6574544541530771e0) \< 0.000000001
+
+### check 2 holds(pi times i, 0.0e0, 1.8622957433108482e0)
+
+Clause 49, line 149:
+
+?x = pi times i, ?real = 0.0e0, ?imaginary = 1.8622957433108482e0, ?otherReal = 1.5707963267948966e0, ?otherImaginary = -1.8622957433108482e0
+
+- arcsine(pi times i, 0.0e0, 1.8622957433108482e0)
+- arccosine(pi times i, 1.5707963267948966e0, -1.8622957433108482e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(0.0e0 + 1.5707963267948966e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.8622957433108482e0 + -1.8622957433108482e0) \< 0.000000001
+
+### check 2 holds(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
+Clause 49, line 149:
+
+?x = minus half pi, ?real = -1.5707963267948966e0, ?imaginary = 1.0232274785475506e0, ?otherReal = 3.141592653589793e0, ?otherImaginary = -1.0232274785475506e0
+
+- arcsine(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+- arccosine(minus half pi, 3.141592653589793e0, -1.0232274785475506e0)
+- ?real must be a number
+- ?otherReal must be a number
+- abs(-1.5707963267948966e0 + 3.141592653589793e0 - pi / 2) \< 0.000000001
+- ?imaginary must be a number
+- ?otherImaginary must be a number
+- abs(1.0232274785475506e0 + -1.0232274785475506e0) \< 0.000000001
+
 ### confirmed(minus 1, half, i)
 
 Clause 26, line 116:
@@ -5852,6 +7526,114 @@ Clause 26, line 116:
 - arccosine(e, 0.0e0, -1.6574544541530771e0)
 - arccosine(pi times i, 1.5707963267948966e0, -1.8622957433108482e0)
 - arccosine(minus half pi, 3.141592653589793e0, -1.0232274785475506e0)
+
+### check 1 holds(?A, ?B, ?C, ?D)
+
+- check 1 holds(1, 1, 1, 0)
+- check 1 holds(1, 2, 2, 0)
+- check 1 holds(1, i, 0, 1)
+- check 1 holds(1, minus 1, -1, 0)
+- check 1 holds(1, minus i, 0, -1)
+- check 1 holds(1, 2 + i, 2, 1)
+- check 1 holds(1, minus 2 - i, -2, -1)
+- check 1 holds(1, 3 + 4i, 3, 4)
+- check 1 holds(1, minus 4 + 3i, -4, 3)
+- check 1 holds(2, 1, 2, 0)
+- check 1 holds(2, 2, 4, 0)
+- check 1 holds(2, i, 0, 2)
+- check 1 holds(2, minus 1, -2, 0)
+- check 1 holds(2, minus i, 0, -2)
+- check 1 holds(2, 2 + i, 4, 2)
+- check 1 holds(2, minus 2 - i, -4, -2)
+- check 1 holds(2, 3 + 4i, 6, 8)
+- check 1 holds(2, minus 4 + 3i, -8, 6)
+- check 1 holds(i, 1, 0, 1)
+- check 1 holds(i, 2, 0, 2)
+- check 1 holds(i, i, -1, 0)
+- check 1 holds(i, minus 1, 0, -1)
+- check 1 holds(i, minus i, 1, 0)
+- check 1 holds(i, 2 + i, -1, 2)
+- check 1 holds(i, minus 2 - i, 1, -2)
+- check 1 holds(i, 3 + 4i, -4, 3)
+- check 1 holds(i, minus 4 + 3i, -3, -4)
+- check 1 holds(minus 1, 1, -1, 0)
+- check 1 holds(minus 1, 2, -2, 0)
+- check 1 holds(minus 1, i, 0, -1)
+- check 1 holds(minus 1, minus 1, 1, 0)
+- check 1 holds(minus 1, minus i, 0, 1)
+- check 1 holds(minus 1, 2 + i, -2, -1)
+- check 1 holds(minus 1, minus 2 - i, 2, 1)
+- check 1 holds(minus 1, 3 + 4i, -3, -4)
+- check 1 holds(minus 1, minus 4 + 3i, 4, -3)
+- check 1 holds(minus i, 1, 0, -1)
+- check 1 holds(minus i, 2, 0, -2)
+- check 1 holds(minus i, i, 1, 0)
+- check 1 holds(minus i, minus 1, 0, 1)
+- check 1 holds(minus i, minus i, -1, 0)
+- check 1 holds(minus i, 2 + i, 1, -2)
+- check 1 holds(minus i, minus 2 - i, -1, 2)
+- check 1 holds(minus i, 3 + 4i, 4, -3)
+- check 1 holds(minus i, minus 4 + 3i, 3, 4)
+- check 1 holds(2 + i, 1, 2, 1)
+- check 1 holds(2 + i, 2, 4, 2)
+- check 1 holds(2 + i, i, -1, 2)
+- check 1 holds(2 + i, minus 1, -2, -1)
+- check 1 holds(2 + i, minus i, 1, -2)
+- check 1 holds(2 + i, 2 + i, 3, 4)
+- check 1 holds(2 + i, minus 2 - i, -3, -4)
+- check 1 holds(2 + i, 3 + 4i, 2, 11)
+- check 1 holds(2 + i, minus 4 + 3i, -11, 2)
+- check 1 holds(minus 2 - i, 1, -2, -1)
+- check 1 holds(minus 2 - i, 2, -4, -2)
+- check 1 holds(minus 2 - i, i, 1, -2)
+- check 1 holds(minus 2 - i, minus 1, 2, 1)
+- check 1 holds(minus 2 - i, minus i, -1, 2)
+- check 1 holds(minus 2 - i, 2 + i, -3, -4)
+- check 1 holds(minus 2 - i, minus 2 - i, 3, 4)
+- check 1 holds(minus 2 - i, 3 + 4i, -2, -11)
+- check 1 holds(minus 2 - i, minus 4 + 3i, 11, -2)
+- check 1 holds(3 + 4i, 1, 3, 4)
+- check 1 holds(3 + 4i, 2, 6, 8)
+- check 1 holds(3 + 4i, i, -4, 3)
+- check 1 holds(3 + 4i, minus 1, -3, -4)
+- check 1 holds(3 + 4i, minus i, 4, -3)
+- check 1 holds(3 + 4i, 2 + i, 2, 11)
+- check 1 holds(3 + 4i, minus 2 - i, -2, -11)
+- check 1 holds(3 + 4i, 3 + 4i, -7, 24)
+- check 1 holds(3 + 4i, minus 4 + 3i, -24, -7)
+- check 1 holds(minus 4 + 3i, 1, -4, 3)
+- check 1 holds(minus 4 + 3i, 2, -8, 6)
+- check 1 holds(minus 4 + 3i, i, -3, -4)
+- check 1 holds(minus 4 + 3i, minus 1, 4, -3)
+- check 1 holds(minus 4 + 3i, minus i, 3, 4)
+- check 1 holds(minus 4 + 3i, 2 + i, -11, 2)
+- check 1 holds(minus 4 + 3i, minus 2 - i, 11, -2)
+- check 1 holds(minus 4 + 3i, 3 + 4i, -24, -7)
+- check 1 holds(minus 4 + 3i, minus 4 + 3i, 7, -24)
+
+### check 1 fails(?A, ?B, ?C, ?D)
+
+No answers.
+
+### check 2 holds(?A, ?B, ?C)
+
+- check 2 holds(1, 1.5707963267948966e0, 0.0e0)
+- check 2 holds(2, 1.5707963267948966e0, 1.3169578969248166e0)
+- check 2 holds(i, 0.0e0, 0.8813735870195432e0)
+- check 2 holds(minus 1, -1.5707963267948966e0, 0.0e0)
+- check 2 holds(minus i, 0.0e0, 0.8813735870195432e0)
+- check 2 holds(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+- check 2 holds(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+- check 2 holds(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+- check 2 holds(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+- check 2 holds(half, 0.5235987755982989e0, 0.0e0)
+- check 2 holds(e, 1.5707963267948966e0, 1.6574544541530771e0)
+- check 2 holds(pi times i, 0.0e0, 1.8622957433108482e0)
+- check 2 holds(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
+### check 2 fails(?A, ?B, ?C)
+
+No answers.
 
 ### confirmed(?A, ?B, ?C)
 
@@ -24401,6 +26183,2338 @@ Yes.
 
 - md:floats(\[1.0232274785475506e0\], \[1.0232274785475506e0\])
 
+### check 1 holds(?Q141, ?R141, ?S141, ?T141)
+
+- check 1 holds(1, 1, 1, 0)
+- check 1 holds(1, 2, 2, 0)
+- check 1 holds(1, i, 0, 1)
+- check 1 holds(1, minus 1, -1, 0)
+- check 1 holds(1, minus i, 0, -1)
+- check 1 holds(1, 2 + i, 2, 1)
+- check 1 holds(1, minus 2 - i, -2, -1)
+- check 1 holds(1, 3 + 4i, 3, 4)
+- check 1 holds(1, minus 4 + 3i, -4, 3)
+- check 1 holds(2, 1, 2, 0)
+- check 1 holds(2, 2, 4, 0)
+- check 1 holds(2, i, 0, 2)
+- check 1 holds(2, minus 1, -2, 0)
+- check 1 holds(2, minus i, 0, -2)
+- check 1 holds(2, 2 + i, 4, 2)
+- check 1 holds(2, minus 2 - i, -4, -2)
+- check 1 holds(2, 3 + 4i, 6, 8)
+- check 1 holds(2, minus 4 + 3i, -8, 6)
+- check 1 holds(i, 1, 0, 1)
+- check 1 holds(i, 2, 0, 2)
+- check 1 holds(i, i, -1, 0)
+- check 1 holds(i, minus 1, 0, -1)
+- check 1 holds(i, minus i, 1, 0)
+- check 1 holds(i, 2 + i, -1, 2)
+- check 1 holds(i, minus 2 - i, 1, -2)
+- check 1 holds(i, 3 + 4i, -4, 3)
+- check 1 holds(i, minus 4 + 3i, -3, -4)
+- check 1 holds(minus 1, 1, -1, 0)
+- check 1 holds(minus 1, 2, -2, 0)
+- check 1 holds(minus 1, i, 0, -1)
+- check 1 holds(minus 1, minus 1, 1, 0)
+- check 1 holds(minus 1, minus i, 0, 1)
+- check 1 holds(minus 1, 2 + i, -2, -1)
+- check 1 holds(minus 1, minus 2 - i, 2, 1)
+- check 1 holds(minus 1, 3 + 4i, -3, -4)
+- check 1 holds(minus 1, minus 4 + 3i, 4, -3)
+- check 1 holds(minus i, 1, 0, -1)
+- check 1 holds(minus i, 2, 0, -2)
+- check 1 holds(minus i, i, 1, 0)
+- check 1 holds(minus i, minus 1, 0, 1)
+- check 1 holds(minus i, minus i, -1, 0)
+- check 1 holds(minus i, 2 + i, 1, -2)
+- check 1 holds(minus i, minus 2 - i, -1, 2)
+- check 1 holds(minus i, 3 + 4i, 4, -3)
+- check 1 holds(minus i, minus 4 + 3i, 3, 4)
+- check 1 holds(2 + i, 1, 2, 1)
+- check 1 holds(2 + i, 2, 4, 2)
+- check 1 holds(2 + i, i, -1, 2)
+- check 1 holds(2 + i, minus 1, -2, -1)
+- check 1 holds(2 + i, minus i, 1, -2)
+- check 1 holds(2 + i, 2 + i, 3, 4)
+- check 1 holds(2 + i, minus 2 - i, -3, -4)
+- check 1 holds(2 + i, 3 + 4i, 2, 11)
+- check 1 holds(2 + i, minus 4 + 3i, -11, 2)
+- check 1 holds(minus 2 - i, 1, -2, -1)
+- check 1 holds(minus 2 - i, 2, -4, -2)
+- check 1 holds(minus 2 - i, i, 1, -2)
+- check 1 holds(minus 2 - i, minus 1, 2, 1)
+- check 1 holds(minus 2 - i, minus i, -1, 2)
+- check 1 holds(minus 2 - i, 2 + i, -3, -4)
+- check 1 holds(minus 2 - i, minus 2 - i, 3, 4)
+- check 1 holds(minus 2 - i, 3 + 4i, -2, -11)
+- check 1 holds(minus 2 - i, minus 4 + 3i, 11, -2)
+- check 1 holds(3 + 4i, 1, 3, 4)
+- check 1 holds(3 + 4i, 2, 6, 8)
+- check 1 holds(3 + 4i, i, -4, 3)
+- check 1 holds(3 + 4i, minus 1, -3, -4)
+- check 1 holds(3 + 4i, minus i, 4, -3)
+- check 1 holds(3 + 4i, 2 + i, 2, 11)
+- check 1 holds(3 + 4i, minus 2 - i, -2, -11)
+- check 1 holds(3 + 4i, 3 + 4i, -7, 24)
+- check 1 holds(3 + 4i, minus 4 + 3i, -24, -7)
+- check 1 holds(minus 4 + 3i, 1, -4, 3)
+- check 1 holds(minus 4 + 3i, 2, -8, 6)
+- check 1 holds(minus 4 + 3i, i, -3, -4)
+- check 1 holds(minus 4 + 3i, minus 1, 4, -3)
+- check 1 holds(minus 4 + 3i, minus i, 3, 4)
+- check 1 holds(minus 4 + 3i, 2 + i, -11, 2)
+- check 1 holds(minus 4 + 3i, minus 2 - i, 11, -2)
+- check 1 holds(minus 4 + 3i, 3 + 4i, -24, -7)
+- check 1 holds(minus 4 + 3i, minus 4 + 3i, 7, -24)
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[1, 0, 1, 0\]), md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[1, 0, 1, 0\]), ?U141)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[1, 0, 1, 0\]), 1)
+
+### md:all\_native(\[1, 0, 1, 0\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]), ?V141)
+
+- md:eval(md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]), 1)
+
+### md:order(1, 1, ?W141)
+
+- md:order(1, 1, "=")
+
+### md:srl\_compare(1, 1, ?X141)
+
+- md:srl\_compare(1, 1, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[1, 0, 2, 0\]), md:native(`add(pow(2, 2), pow(0, 2))`, \[2, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[1, 0, 2, 0\]), ?Y141)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[1, 0, 2, 0\]), 4)
+
+### md:all\_native(\[1, 0, 2, 0\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(2, 2), pow(0, 2))`, \[2, 0\]), ?Z141)
+
+- md:eval(md:native(`add(pow(2, 2), pow(0, 2))`, \[2, 0\]), 4)
+
+### md:order(4, 4, ?A142)
+
+- md:order(4, 4, "=")
+
+### md:srl\_compare(4, 4, ?B142)
+
+- md:srl\_compare(4, 4, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[1, 0, 0, 1\]), md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[1, 0, 0, 1\]), ?C142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[1, 0, 0, 1\]), 1)
+
+### md:eval(md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]), ?D142)
+
+- md:eval(md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[1, 0, -1, 0\]), md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[1, 0, -1, 0\]), ?E142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[1, 0, -1, 0\]), 1)
+
+### md:all\_native(\[1, 0, -1, 0\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]), ?F142)
+
+- md:eval(md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[1, 0, 0, -1\]), md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[1, 0, 0, -1\]), ?G142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[1, 0, 0, -1\]), 1)
+
+### md:eval(md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]), ?H142)
+
+- md:eval(md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[1, 0, 2, 1\]), md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[1, 0, 2, 1\]), ?I142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[1, 0, 2, 1\]), 5)
+
+### md:all\_native(\[1, 0, 2, 1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]), ?J142)
+
+- md:eval(md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]), 5)
+
+### md:order(5, 5, ?K142)
+
+- md:order(5, 5, "=")
+
+### md:srl\_compare(5, 5, ?L142)
+
+- md:srl\_compare(5, 5, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[1, 0, -2, -1\]), md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[1, 0, -2, -1\]), ?M142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[1, 0, -2, -1\]), 5)
+
+### md:all\_native(\[1, 0, -2, -1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]), ?N142)
+
+- md:eval(md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]), 5)
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[1, 0, 3, 4\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[1, 0, 3, 4\]), ?O142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[1, 0, 3, 4\]), 25)
+
+### md:all\_native(\[1, 0, 3, 4\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]), ?P142)
+
+- md:eval(md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]), 25)
+
+### md:order(25, 25, ?Q142)
+
+- md:order(25, 25, "=")
+
+### md:srl\_compare(25, 25, ?R142)
+
+- md:srl\_compare(25, 25, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[1, 0, -4, 3\]), md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[1, 0, -4, 3\]), ?S142)
+
+- md:eval(md:native(`mul(add(pow(1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[1, 0, -4, 3\]), 25)
+
+### md:all\_native(\[1, 0, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]), ?T142)
+
+- md:eval(md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]), 25)
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 0, 1, 0\]), md:native(`add(pow(2, 2), pow(0, 2))`, \[2, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 0, 1, 0\]), ?U142)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 0, 1, 0\]), 4)
+
+### md:all\_native(\[2, 0, 1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 0, 2, 0\]), md:native(`add(pow(4, 2), pow(0, 2))`, \[4, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 0, 2, 0\]), ?V142)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 0, 2, 0\]), 16)
+
+### md:all\_native(\[2, 0, 2, 0\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(4, 2), pow(0, 2))`, \[4, 0\]), ?W142)
+
+- md:eval(md:native(`add(pow(4, 2), pow(0, 2))`, \[4, 0\]), 16)
+
+### md:order(16, 16, ?X142)
+
+- md:order(16, 16, "=")
+
+### md:srl\_compare(16, 16, ?Y142)
+
+- md:srl\_compare(16, 16, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 0, 0, 1\]), md:native(`add(pow(0, 2), pow(2, 2))`, \[0, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 0, 0, 1\]), ?Z142)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 0, 0, 1\]), 4)
+
+### md:eval(md:native(`add(pow(0, 2), pow(2, 2))`, \[0, 2\]), ?A143)
+
+- md:eval(md:native(`add(pow(0, 2), pow(2, 2))`, \[0, 2\]), 4)
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 0, -1, 0\]), md:native(`add(pow(-2, 2), pow(0, 2))`, \[-2, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 0, -1, 0\]), ?B143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 0, -1, 0\]), 4)
+
+### md:all\_native(\[2, 0, -1, 0\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-2, 2), pow(0, 2))`, \[-2, 0\]), ?C143)
+
+- md:eval(md:native(`add(pow(-2, 2), pow(0, 2))`, \[-2, 0\]), 4)
+
+### md:all\_native(\[-2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 0, 0, -1\]), md:native(`add(pow(0, 2), pow(-2, 2))`, \[0, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 0, 0, -1\]), ?D143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 0, 0, -1\]), 4)
+
+### md:eval(md:native(`add(pow(0, 2), pow(-2, 2))`, \[0, -2\]), ?E143)
+
+- md:eval(md:native(`add(pow(0, 2), pow(-2, 2))`, \[0, -2\]), 4)
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 0, 2, 1\]), md:native(`add(pow(4, 2), pow(2, 2))`, \[4, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 0, 2, 1\]), ?F143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 0, 2, 1\]), 20)
+
+### md:all\_native(\[2, 0, 2, 1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(4, 2), pow(2, 2))`, \[4, 2\]), ?G143)
+
+- md:eval(md:native(`add(pow(4, 2), pow(2, 2))`, \[4, 2\]), 20)
+
+### md:order(20, 20, ?H143)
+
+- md:order(20, 20, "=")
+
+### md:srl\_compare(20, 20, ?I143)
+
+- md:srl\_compare(20, 20, "=")
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 0, -2, -1\]), md:native(`add(pow(-4, 2), pow(-2, 2))`, \[-4, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 0, -2, -1\]), ?J143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 0, -2, -1\]), 20)
+
+### md:all\_native(\[2, 0, -2, -1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-4, 2), pow(-2, 2))`, \[-4, -2\]), ?K143)
+
+- md:eval(md:native(`add(pow(-4, 2), pow(-2, 2))`, \[-4, -2\]), 20)
+
+### md:all\_native(\[-4, -2\])
+
+Yes.
+
+### md:number(6)
+
+Yes.
+
+### md:number(8)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 0, 3, 4\]), md:native(`add(pow(6, 2), pow(8, 2))`, \[6, 8\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 0, 3, 4\]), ?L143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 0, 3, 4\]), 100)
+
+### md:all\_native(\[2, 0, 3, 4\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(6, 2), pow(8, 2))`, \[6, 8\]), ?M143)
+
+- md:eval(md:native(`add(pow(6, 2), pow(8, 2))`, \[6, 8\]), 100)
+
+### md:all\_native(\[6, 8\])
+
+Yes.
+
+### md:order(100, 100, ?N143)
+
+- md:order(100, 100, "=")
+
+### md:srl\_compare(100, 100, ?O143)
+
+- md:srl\_compare(100, 100, "=")
+
+### md:number(-8)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 0, -4, 3\]), md:native(`add(pow(-8, 2), pow(6, 2))`, \[-8, 6\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 0, -4, 3\]), ?P143)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 0, -4, 3\]), 100)
+
+### md:all\_native(\[2, 0, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-8, 2), pow(6, 2))`, \[-8, 6\]), ?Q143)
+
+- md:eval(md:native(`add(pow(-8, 2), pow(6, 2))`, \[-8, 6\]), 100)
+
+### md:all\_native(\[-8, 6\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, 1, 1, 0\]), md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, 1, 1, 0\]), ?R143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, 1, 1, 0\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, 1, 2, 0\]), md:native(`add(pow(0, 2), pow(2, 2))`, \[0, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, 1, 2, 0\]), ?S143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, 1, 2, 0\]), 4)
+
+### md:all\_native(\[0, 1, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, 1, 0, 1\]), md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, 1, 0, 1\]), ?T143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, 1, 0, 1\]), 1)
+
+### md:all\_native(\[0, 1, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, 1, -1, 0\]), md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, 1, -1, 0\]), ?U143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, 1, -1, 0\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, 1, 0, -1\]), md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, 1, 0, -1\]), ?V143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, 1, 0, -1\]), 1)
+
+### md:all\_native(\[0, 1, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, 1, 2, 1\]), md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, 1, 2, 1\]), ?W143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, 1, 2, 1\]), 5)
+
+### md:all\_native(\[0, 1, 2, 1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]), ?X143)
+
+- md:eval(md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]), 5)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, 1, -2, -1\]), md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, 1, -2, -1\]), ?Y143)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, 1, -2, -1\]), 5)
+
+### md:all\_native(\[0, 1, -2, -1\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]), ?Z143)
+
+- md:eval(md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]), 5)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, 1, 3, 4\]), md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, 1, 3, 4\]), ?A144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, 1, 3, 4\]), 25)
+
+### md:all\_native(\[0, 1, 3, 4\])
+
+Yes.
+
+### md:number(-3)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, 1, -4, 3\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, 1, -4, 3\]), ?B144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, 1, -4, 3\]), 25)
+
+### md:all\_native(\[0, 1, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]), ?C144)
+
+- md:eval(md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]), 25)
+
+### md:all\_native(\[-3, -4\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[-1, 0, 1, 0\]), md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[-1, 0, 1, 0\]), ?D144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(1, 2), pow(0, 2)))`, \[-1, 0, 1, 0\]), 1)
+
+### md:all\_native(\[-1, 0, 1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[-1, 0, 2, 0\]), md:native(`add(pow(-2, 2), pow(0, 2))`, \[-2, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[-1, 0, 2, 0\]), ?E144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(0, 2)))`, \[-1, 0, 2, 0\]), 4)
+
+### md:all\_native(\[-1, 0, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[-1, 0, 0, 1\]), md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[-1, 0, 0, 1\]), ?F144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(1, 2)))`, \[-1, 0, 0, 1\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-1, 0, -1, 0\]), md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-1, 0, -1, 0\]), ?G144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-1, 0, -1, 0\]), 1)
+
+### md:all\_native(\[-1, 0, -1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-1, 0, 0, -1\]), md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-1, 0, 0, -1\]), ?H144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-1, 0, 0, -1\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[-1, 0, 2, 1\]), md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[-1, 0, 2, 1\]), ?I144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(2, 2), pow(1, 2)))`, \[-1, 0, 2, 1\]), 5)
+
+### md:all\_native(\[-1, 0, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-1, 0, -2, -1\]), md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-1, 0, -2, -1\]), ?J144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-1, 0, -2, -1\]), 5)
+
+### md:all\_native(\[-1, 0, -2, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[-1, 0, 3, 4\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[-1, 0, 3, 4\]), ?K144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(3, 2), pow(4, 2)))`, \[-1, 0, 3, 4\]), 25)
+
+### md:all\_native(\[-1, 0, 3, 4\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-1, 0, -4, 3\]), md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-1, 0, -4, 3\]), ?L144)
+
+- md:eval(md:native(`mul(add(pow(-1, 2), pow(0, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-1, 0, -4, 3\]), 25)
+
+### md:all\_native(\[-1, 0, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]), ?M144)
+
+- md:eval(md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]), 25)
+
+### md:all\_native(\[4, -3\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, -1, 1, 0\]), md:native(`add(pow(0, 2), pow(-1, 2))`, \[0, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, -1, 1, 0\]), ?N144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[0, -1, 1, 0\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, -1, 2, 0\]), md:native(`add(pow(0, 2), pow(-2, 2))`, \[0, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, -1, 2, 0\]), ?O144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[0, -1, 2, 0\]), 4)
+
+### md:all\_native(\[0, -1, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, -1, 0, 1\]), md:native(`add(pow(1, 2), pow(0, 2))`, \[1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, -1, 0, 1\]), ?P144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[0, -1, 0, 1\]), 1)
+
+### md:all\_native(\[0, -1, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, -1, -1, 0\]), md:native(`add(pow(0, 2), pow(1, 2))`, \[0, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, -1, -1, 0\]), ?Q144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[0, -1, -1, 0\]), 1)
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, -1, 0, -1\]), md:native(`add(pow(-1, 2), pow(0, 2))`, \[-1, 0\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, -1, 0, -1\]), ?R144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[0, -1, 0, -1\]), 1)
+
+### md:all\_native(\[0, -1, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, -1, 2, 1\]), md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, -1, 2, 1\]), ?S144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[0, -1, 2, 1\]), 5)
+
+### md:all\_native(\[0, -1, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, -1, -2, -1\]), md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, -1, -2, -1\]), ?T144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[0, -1, -2, -1\]), 5)
+
+### md:all\_native(\[0, -1, -2, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, -1, 3, 4\]), md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, -1, 3, 4\]), ?U144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[0, -1, 3, 4\]), 25)
+
+### md:all\_native(\[0, -1, 3, 4\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, -1, -4, 3\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, -1, -4, 3\]), ?V144)
+
+- md:eval(md:native(`mul(add(pow(0, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[0, -1, -4, 3\]), 25)
+
+### md:all\_native(\[0, -1, -4, 3\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 1, 1, 0\]), md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 1, 1, 0\]), ?W144)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(1, 2), pow(0, 2)))`, \[2, 1, 1, 0\]), 5)
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 1, 2, 0\]), md:native(`add(pow(4, 2), pow(2, 2))`, \[4, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 1, 2, 0\]), ?X144)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(0, 2)))`, \[2, 1, 2, 0\]), 20)
+
+### md:all\_native(\[2, 1, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 1, 0, 1\]), md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 1, 0, 1\]), ?Y144)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(1, 2)))`, \[2, 1, 0, 1\]), 5)
+
+### md:all\_native(\[2, 1, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 1, -1, 0\]), md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 1, -1, 0\]), ?Z144)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[2, 1, -1, 0\]), 5)
+
+### md:all\_native(\[2, 1, -1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 1, 0, -1\]), md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 1, 0, -1\]), ?A145)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[2, 1, 0, -1\]), 5)
+
+### md:all\_native(\[2, 1, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 1, 2, 1\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 1, 2, 1\]), ?B145)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(2, 2), pow(1, 2)))`, \[2, 1, 2, 1\]), 25)
+
+### md:all\_native(\[2, 1, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 1, -2, -1\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 1, -2, -1\]), ?C145)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[2, 1, -2, -1\]), 25)
+
+### md:all\_native(\[2, 1, -2, -1\])
+
+Yes.
+
+### md:number(11)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 1, 3, 4\]), md:native(`add(pow(2, 2), pow(11, 2))`, \[2, 11\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 1, 3, 4\]), ?D145)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(3, 2), pow(4, 2)))`, \[2, 1, 3, 4\]), 125)
+
+### md:all\_native(\[2, 1, 3, 4\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(2, 2), pow(11, 2))`, \[2, 11\]), ?E145)
+
+- md:eval(md:native(`add(pow(2, 2), pow(11, 2))`, \[2, 11\]), 125)
+
+### md:all\_native(\[2, 11\])
+
+Yes.
+
+### md:order(125, 125, ?F145)
+
+- md:order(125, 125, "=")
+
+### md:srl\_compare(125, 125, ?G145)
+
+- md:srl\_compare(125, 125, "=")
+
+### md:number(-11)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 1, -4, 3\]), md:native(`add(pow(-11, 2), pow(2, 2))`, \[-11, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 1, -4, 3\]), ?H145)
+
+- md:eval(md:native(`mul(add(pow(2, 2), pow(1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[2, 1, -4, 3\]), 125)
+
+### md:all\_native(\[2, 1, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-11, 2), pow(2, 2))`, \[-11, 2\]), ?I145)
+
+- md:eval(md:native(`add(pow(-11, 2), pow(2, 2))`, \[-11, 2\]), 125)
+
+### md:all\_native(\[-11, 2\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[-2, -1, 1, 0\]), md:native(`add(pow(-2, 2), pow(-1, 2))`, \[-2, -1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[-2, -1, 1, 0\]), ?J145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(1, 2), pow(0, 2)))`, \[-2, -1, 1, 0\]), 5)
+
+### md:all\_native(\[-2, -1, 1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[-2, -1, 2, 0\]), md:native(`add(pow(-4, 2), pow(-2, 2))`, \[-4, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[-2, -1, 2, 0\]), ?K145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(0, 2)))`, \[-2, -1, 2, 0\]), 20)
+
+### md:all\_native(\[-2, -1, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[-2, -1, 0, 1\]), md:native(`add(pow(1, 2), pow(-2, 2))`, \[1, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[-2, -1, 0, 1\]), ?L145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(1, 2)))`, \[-2, -1, 0, 1\]), 5)
+
+### md:all\_native(\[-2, -1, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-2, -1, -1, 0\]), md:native(`add(pow(2, 2), pow(1, 2))`, \[2, 1\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-2, -1, -1, 0\]), ?M145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-2, -1, -1, 0\]), 5)
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-2, -1, 0, -1\]), md:native(`add(pow(-1, 2), pow(2, 2))`, \[-1, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-2, -1, 0, -1\]), ?N145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-2, -1, 0, -1\]), 5)
+
+### md:all\_native(\[-2, -1, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[-2, -1, 2, 1\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[-2, -1, 2, 1\]), ?O145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(2, 2), pow(1, 2)))`, \[-2, -1, 2, 1\]), 25)
+
+### md:all\_native(\[-2, -1, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-2, -1, -2, -1\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-2, -1, -2, -1\]), ?P145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-2, -1, -2, -1\]), 25)
+
+### md:all\_native(\[-2, -1, -2, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[-2, -1, 3, 4\]), md:native(`add(pow(-2, 2), pow(-11, 2))`, \[-2, -11\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[-2, -1, 3, 4\]), ?Q145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(3, 2), pow(4, 2)))`, \[-2, -1, 3, 4\]), 125)
+
+### md:all\_native(\[-2, -1, 3, 4\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-2, 2), pow(-11, 2))`, \[-2, -11\]), ?R145)
+
+- md:eval(md:native(`add(pow(-2, 2), pow(-11, 2))`, \[-2, -11\]), 125)
+
+### md:all\_native(\[-2, -11\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-2, -1, -4, 3\]), md:native(`add(pow(11, 2), pow(-2, 2))`, \[11, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-2, -1, -4, 3\]), ?S145)
+
+- md:eval(md:native(`mul(add(pow(-2, 2), pow(-1, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-2, -1, -4, 3\]), 125)
+
+### md:all\_native(\[-2, -1, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(11, 2), pow(-2, 2))`, \[11, -2\]), ?T145)
+
+- md:eval(md:native(`add(pow(11, 2), pow(-2, 2))`, \[11, -2\]), 125)
+
+### md:all\_native(\[11, -2\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(1, 2), pow(0, 2)))`, \[3, 4, 1, 0\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(1, 2), pow(0, 2)))`, \[3, 4, 1, 0\]), ?U145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(1, 2), pow(0, 2)))`, \[3, 4, 1, 0\]), 25)
+
+### md:all\_native(\[3, 4, 1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(0, 2)))`, \[3, 4, 2, 0\]), md:native(`add(pow(6, 2), pow(8, 2))`, \[6, 8\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(0, 2)))`, \[3, 4, 2, 0\]), ?V145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(0, 2)))`, \[3, 4, 2, 0\]), 100)
+
+### md:all\_native(\[3, 4, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(1, 2)))`, \[3, 4, 0, 1\]), md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(1, 2)))`, \[3, 4, 0, 1\]), ?W145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(1, 2)))`, \[3, 4, 0, 1\]), 25)
+
+### md:all\_native(\[3, 4, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-1, 2), pow(0, 2)))`, \[3, 4, -1, 0\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-1, 2), pow(0, 2)))`, \[3, 4, -1, 0\]), ?X145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-1, 2), pow(0, 2)))`, \[3, 4, -1, 0\]), 25)
+
+### md:all\_native(\[3, 4, -1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(-1, 2)))`, \[3, 4, 0, -1\]), md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(-1, 2)))`, \[3, 4, 0, -1\]), ?Y145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(0, 2), pow(-1, 2)))`, \[3, 4, 0, -1\]), 25)
+
+### md:all\_native(\[3, 4, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(1, 2)))`, \[3, 4, 2, 1\]), md:native(`add(pow(2, 2), pow(11, 2))`, \[2, 11\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(1, 2)))`, \[3, 4, 2, 1\]), ?Z145)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(2, 2), pow(1, 2)))`, \[3, 4, 2, 1\]), 125)
+
+### md:all\_native(\[3, 4, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[3, 4, -2, -1\]), md:native(`add(pow(-2, 2), pow(-11, 2))`, \[-2, -11\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[3, 4, -2, -1\]), ?A146)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[3, 4, -2, -1\]), 125)
+
+### md:all\_native(\[3, 4, -2, -1\])
+
+Yes.
+
+### md:number(-7)
+
+Yes.
+
+### md:number(24)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(3, 2), pow(4, 2)))`, \[3, 4, 3, 4\]), md:native(`add(pow(-7, 2), pow(24, 2))`, \[-7, 24\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(3, 2), pow(4, 2)))`, \[3, 4, 3, 4\]), ?B146)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(3, 2), pow(4, 2)))`, \[3, 4, 3, 4\]), 625)
+
+### md:all\_native(\[3, 4, 3, 4\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-7, 2), pow(24, 2))`, \[-7, 24\]), ?C146)
+
+- md:eval(md:native(`add(pow(-7, 2), pow(24, 2))`, \[-7, 24\]), 625)
+
+### md:all\_native(\[-7, 24\])
+
+Yes.
+
+### md:order(625, 625, ?D146)
+
+- md:order(625, 625, "=")
+
+### md:srl\_compare(625, 625, ?E146)
+
+- md:srl\_compare(625, 625, "=")
+
+### md:number(-24)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-4, 2), pow(3, 2)))`, \[3, 4, -4, 3\]), md:native(`add(pow(-24, 2), pow(-7, 2))`, \[-24, -7\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-4, 2), pow(3, 2)))`, \[3, 4, -4, 3\]), ?F146)
+
+- md:eval(md:native(`mul(add(pow(3, 2), pow(4, 2)), add(pow(-4, 2), pow(3, 2)))`, \[3, 4, -4, 3\]), 625)
+
+### md:all\_native(\[3, 4, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(-24, 2), pow(-7, 2))`, \[-24, -7\]), ?G146)
+
+- md:eval(md:native(`add(pow(-24, 2), pow(-7, 2))`, \[-24, -7\]), 625)
+
+### md:all\_native(\[-24, -7\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(1, 2), pow(0, 2)))`, \[-4, 3, 1, 0\]), md:native(`add(pow(-4, 2), pow(3, 2))`, \[-4, 3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(1, 2), pow(0, 2)))`, \[-4, 3, 1, 0\]), ?H146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(1, 2), pow(0, 2)))`, \[-4, 3, 1, 0\]), 25)
+
+### md:all\_native(\[-4, 3, 1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(0, 2)))`, \[-4, 3, 2, 0\]), md:native(`add(pow(-8, 2), pow(6, 2))`, \[-8, 6\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(0, 2)))`, \[-4, 3, 2, 0\]), ?I146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(0, 2)))`, \[-4, 3, 2, 0\]), 100)
+
+### md:all\_native(\[-4, 3, 2, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(1, 2)))`, \[-4, 3, 0, 1\]), md:native(`add(pow(-3, 2), pow(-4, 2))`, \[-3, -4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(1, 2)))`, \[-4, 3, 0, 1\]), ?J146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(1, 2)))`, \[-4, 3, 0, 1\]), 25)
+
+### md:all\_native(\[-4, 3, 0, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-4, 3, -1, 0\]), md:native(`add(pow(4, 2), pow(-3, 2))`, \[4, -3\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-4, 3, -1, 0\]), ?K146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-1, 2), pow(0, 2)))`, \[-4, 3, -1, 0\]), 25)
+
+### md:all\_native(\[-4, 3, -1, 0\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-4, 3, 0, -1\]), md:native(`add(pow(3, 2), pow(4, 2))`, \[3, 4\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-4, 3, 0, -1\]), ?L146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(0, 2), pow(-1, 2)))`, \[-4, 3, 0, -1\]), 25)
+
+### md:all\_native(\[-4, 3, 0, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(1, 2)))`, \[-4, 3, 2, 1\]), md:native(`add(pow(-11, 2), pow(2, 2))`, \[-11, 2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(1, 2)))`, \[-4, 3, 2, 1\]), ?M146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(2, 2), pow(1, 2)))`, \[-4, 3, 2, 1\]), 125)
+
+### md:all\_native(\[-4, 3, 2, 1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-4, 3, -2, -1\]), md:native(`add(pow(11, 2), pow(-2, 2))`, \[11, -2\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-4, 3, -2, -1\]), ?N146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-2, 2), pow(-1, 2)))`, \[-4, 3, -2, -1\]), 125)
+
+### md:all\_native(\[-4, 3, -2, -1\])
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(3, 2), pow(4, 2)))`, \[-4, 3, 3, 4\]), md:native(`add(pow(-24, 2), pow(-7, 2))`, \[-24, -7\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(3, 2), pow(4, 2)))`, \[-4, 3, 3, 4\]), ?O146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(3, 2), pow(4, 2)))`, \[-4, 3, 3, 4\]), 625)
+
+### md:number(7)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-4, 3, -4, 3\]), md:native(`add(pow(7, 2), pow(-24, 2))`, \[7, -24\]))
+
+Yes.
+
+### md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-4, 3, -4, 3\]), ?P146)
+
+- md:eval(md:native(`mul(add(pow(-4, 2), pow(3, 2)), add(pow(-4, 2), pow(3, 2)))`, \[-4, 3, -4, 3\]), 625)
+
+### md:all\_native(\[-4, 3, -4, 3\])
+
+Yes.
+
+### md:eval(md:native(`add(pow(7, 2), pow(-24, 2))`, \[7, -24\]), ?Q146)
+
+- md:eval(md:native(`add(pow(7, 2), pow(-24, 2))`, \[7, -24\]), 625)
+
+### md:all\_native(\[7, -24\])
+
+Yes.
+
+### check 1 fails(?R146, ?S146, ?T146, ?U146)
+
+No answers.
+
+### check 1 holds(1, 1, 1, 0)
+
+Yes.
+
+### check 1 holds(1, 2, 2, 0)
+
+Yes.
+
+### check 1 holds(1, i, 0, 1)
+
+Yes.
+
+### check 1 holds(1, minus 1, -1, 0)
+
+Yes.
+
+### check 1 holds(1, minus i, 0, -1)
+
+Yes.
+
+### check 1 holds(1, 2 + i, 2, 1)
+
+Yes.
+
+### check 1 holds(1, minus 2 - i, -2, -1)
+
+Yes.
+
+### check 1 holds(1, 3 + 4i, 3, 4)
+
+Yes.
+
+### check 1 holds(1, minus 4 + 3i, -4, 3)
+
+Yes.
+
+### check 1 holds(2, 1, 2, 0)
+
+Yes.
+
+### check 1 holds(2, 2, 4, 0)
+
+Yes.
+
+### check 1 holds(2, i, 0, 2)
+
+Yes.
+
+### check 1 holds(2, minus 1, -2, 0)
+
+Yes.
+
+### check 1 holds(2, minus i, 0, -2)
+
+Yes.
+
+### check 1 holds(2, 2 + i, 4, 2)
+
+Yes.
+
+### check 1 holds(2, minus 2 - i, -4, -2)
+
+Yes.
+
+### check 1 holds(2, 3 + 4i, 6, 8)
+
+Yes.
+
+### check 1 holds(2, minus 4 + 3i, -8, 6)
+
+Yes.
+
+### check 1 holds(i, 1, 0, 1)
+
+Yes.
+
+### check 1 holds(i, 2, 0, 2)
+
+Yes.
+
+### check 1 holds(i, i, -1, 0)
+
+Yes.
+
+### check 1 holds(i, minus 1, 0, -1)
+
+Yes.
+
+### check 1 holds(i, minus i, 1, 0)
+
+Yes.
+
+### check 1 holds(i, 2 + i, -1, 2)
+
+Yes.
+
+### check 1 holds(i, minus 2 - i, 1, -2)
+
+Yes.
+
+### check 1 holds(i, 3 + 4i, -4, 3)
+
+Yes.
+
+### check 1 holds(i, minus 4 + 3i, -3, -4)
+
+Yes.
+
+### check 1 holds(minus 1, 1, -1, 0)
+
+Yes.
+
+### check 1 holds(minus 1, 2, -2, 0)
+
+Yes.
+
+### check 1 holds(minus 1, i, 0, -1)
+
+Yes.
+
+### check 1 holds(minus 1, minus 1, 1, 0)
+
+Yes.
+
+### check 1 holds(minus 1, minus i, 0, 1)
+
+Yes.
+
+### check 1 holds(minus 1, 2 + i, -2, -1)
+
+Yes.
+
+### check 1 holds(minus 1, minus 2 - i, 2, 1)
+
+Yes.
+
+### check 1 holds(minus 1, 3 + 4i, -3, -4)
+
+Yes.
+
+### check 1 holds(minus 1, minus 4 + 3i, 4, -3)
+
+Yes.
+
+### check 1 holds(minus i, 1, 0, -1)
+
+Yes.
+
+### check 1 holds(minus i, 2, 0, -2)
+
+Yes.
+
+### check 1 holds(minus i, i, 1, 0)
+
+Yes.
+
+### check 1 holds(minus i, minus 1, 0, 1)
+
+Yes.
+
+### check 1 holds(minus i, minus i, -1, 0)
+
+Yes.
+
+### check 1 holds(minus i, 2 + i, 1, -2)
+
+Yes.
+
+### check 1 holds(minus i, minus 2 - i, -1, 2)
+
+Yes.
+
+### check 1 holds(minus i, 3 + 4i, 4, -3)
+
+Yes.
+
+### check 1 holds(minus i, minus 4 + 3i, 3, 4)
+
+Yes.
+
+### check 1 holds(2 + i, 1, 2, 1)
+
+Yes.
+
+### check 1 holds(2 + i, 2, 4, 2)
+
+Yes.
+
+### check 1 holds(2 + i, i, -1, 2)
+
+Yes.
+
+### check 1 holds(2 + i, minus 1, -2, -1)
+
+Yes.
+
+### check 1 holds(2 + i, minus i, 1, -2)
+
+Yes.
+
+### check 1 holds(2 + i, 2 + i, 3, 4)
+
+Yes.
+
+### check 1 holds(2 + i, minus 2 - i, -3, -4)
+
+Yes.
+
+### check 1 holds(2 + i, 3 + 4i, 2, 11)
+
+Yes.
+
+### check 1 holds(2 + i, minus 4 + 3i, -11, 2)
+
+Yes.
+
+### check 1 holds(minus 2 - i, 1, -2, -1)
+
+Yes.
+
+### check 1 holds(minus 2 - i, 2, -4, -2)
+
+Yes.
+
+### check 1 holds(minus 2 - i, i, 1, -2)
+
+Yes.
+
+### check 1 holds(minus 2 - i, minus 1, 2, 1)
+
+Yes.
+
+### check 1 holds(minus 2 - i, minus i, -1, 2)
+
+Yes.
+
+### check 1 holds(minus 2 - i, 2 + i, -3, -4)
+
+Yes.
+
+### check 1 holds(minus 2 - i, minus 2 - i, 3, 4)
+
+Yes.
+
+### check 1 holds(minus 2 - i, 3 + 4i, -2, -11)
+
+Yes.
+
+### check 1 holds(minus 2 - i, minus 4 + 3i, 11, -2)
+
+Yes.
+
+### check 1 holds(3 + 4i, 1, 3, 4)
+
+Yes.
+
+### check 1 holds(3 + 4i, 2, 6, 8)
+
+Yes.
+
+### check 1 holds(3 + 4i, i, -4, 3)
+
+Yes.
+
+### check 1 holds(3 + 4i, minus 1, -3, -4)
+
+Yes.
+
+### check 1 holds(3 + 4i, minus i, 4, -3)
+
+Yes.
+
+### check 1 holds(3 + 4i, 2 + i, 2, 11)
+
+Yes.
+
+### check 1 holds(3 + 4i, minus 2 - i, -2, -11)
+
+Yes.
+
+### check 1 holds(3 + 4i, 3 + 4i, -7, 24)
+
+Yes.
+
+### check 1 holds(3 + 4i, minus 4 + 3i, -24, -7)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, 1, -4, 3)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, 2, -8, 6)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, i, -3, -4)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, minus 1, 4, -3)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, minus i, 3, 4)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, 2 + i, -11, 2)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, minus 2 - i, 11, -2)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, 3 + 4i, -24, -7)
+
+Yes.
+
+### check 1 holds(minus 4 + 3i, minus 4 + 3i, 7, -24)
+
+Yes.
+
+### check 2 holds(?V146, ?W146, ?X146)
+
+- check 2 holds(1, 1.5707963267948966e0, 0.0e0)
+- check 2 holds(2, 1.5707963267948966e0, 1.3169578969248166e0)
+- check 2 holds(i, 0.0e0, 0.8813735870195432e0)
+- check 2 holds(minus 1, -1.5707963267948966e0, 0.0e0)
+- check 2 holds(minus i, 0.0e0, 0.8813735870195432e0)
+- check 2 holds(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+- check 2 holds(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+- check 2 holds(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+- check 2 holds(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+- check 2 holds(half, 0.5235987755982989e0, 0.0e0)
+- check 2 holds(e, 1.5707963267948966e0, 1.6574544541530771e0)
+- check 2 holds(pi times i, 0.0e0, 1.8622957433108482e0)
+- check 2 holds(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
+### arcsine(?Y146, ?Z146, ?A147)
+
+- arcsine(1, 1.5707963267948966e0, 0.0e0)
+- arcsine(2, 1.5707963267948966e0, 1.3169578969248166e0)
+- arcsine(i, 0.0e0, 0.8813735870195432e0)
+- arcsine(minus 1, -1.5707963267948966e0, 0.0e0)
+- arcsine(minus i, 0.0e0, 0.8813735870195432e0)
+- arcsine(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+- arcsine(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+- arcsine(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+- arcsine(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+- arcsine(half, 0.5235987755982989e0, 0.0e0)
+- arcsine(e, 1.5707963267948966e0, 1.6574544541530771e0)
+- arcsine(pi times i, 0.0e0, 1.8622957433108482e0)
+- arcsine(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
+### arccosine(1, ?B147, ?C147)
+
+- arccosine(1, 0.0e0, 0.0e0)
+
+### md:compare(lt, `abs(sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2)))`, ?D147)
+
+- md:eval(`abs(sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2))`\], ?E147)
+
+- md:eval\_args(\[`sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2))`, ?F147)
+
+- md:eval(`sub(struct('md:native', add(1.5707963267948966, 0.0), [1.5707963267948966, 0.0]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(1.5707963267948966, 0.0)`, \[1.5707963267948966e0, 0.0e0\]), `div('pi', 2)`\], ?G147)
+
+- md:eval\_args(\[md:native(`add(1.5707963267948966, 0.0)`, \[1.5707963267948966e0, 0.0e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(1.5707963267948966, 0.0)`, \[1.5707963267948966e0, 0.0e0\]), ?H147)
+
+- md:eval(md:native(`add(1.5707963267948966, 0.0)`, \[1.5707963267948966e0, 0.0e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[1.5707963267948966e0, 0.0e0\])
+
+Yes.
+
+### md:eval(`div('pi', 2)`, ?I147)
+
+- md:eval(`div('pi', 2)`, 1.5707963267948966e0)
+
+### md:eval\_args(\[pi, 2\], ?J147)
+
+- md:eval\_args(\[pi, 2\], \[3.141592653589793e0, 2\])
+
+### md:eval(pi, ?K147)
+
+- md:eval(pi, 3.141592653589793e0)
+
+### md:apply(sub, \[1.5707963267948966e0, 1.5707963267948966e0\], ?L147)
+
+- md:apply(sub, \[1.5707963267948966e0, 1.5707963267948966e0\], 0.0e0)
+
+### md:floats(\[1.5707963267948966e0, 1.5707963267948966e0\], \[?M147, ?N147\])
+
+- md:floats(\[1.5707963267948966e0, 1.5707963267948966e0\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:apply(abs, \[0.0e0\], ?O147)
+
+- md:apply(abs, \[0.0e0\], 0.0e0)
+
+### md:order(0.0e0, 0.000000001, ?P147)
+
+- md:order(0.0e0, 0.000000001, "\<")
+
+### md:floats(\[0.0e0, 0.000000001\], \[?Q147, ?R147\])
+
+- md:floats(\[0.0e0, 0.000000001\], \[0.0e0, 1e-09\])
+
+### md:floats(\[0.000000001\], \[?S147\])
+
+- md:floats(\[0.000000001\], \[1e-09\])
+
+### md:float(0.000000001, ?T147)
+
+- md:float(0.000000001, 1e-09)
+
+### md:srl\_float\_value(0.000000001, ?U147)
+
+- md:srl\_float\_value(0.000000001, 1e-09)
+
+### md:srl\_float\_operand(0.000000001)
+
+No.
+
+### md:srl\_decimal\_lexical(0.000000001, ?V147)
+
+- md:srl\_decimal\_lexical(0.000000001, "0.000000001")
+
+### md:srl\_decimal\_normal(0.000000001, `decimal(W147, X147)`)
+
+- md:srl\_decimal\_normal(0.000000001, 0.000000001)
+
+### md:srl\_decimal\_normal\_(1, 9, ?Y147, ?Z147)
+
+- md:srl\_decimal\_normal\_(1, 9, 1, 9)
+
+### md:srl\_point("1", 1, -8, ?A148)
+
+- md:srl\_point("1", 1, -8, "0.000000001")
+
+### md:srl\_zeros(8, ?B148)
+
+- md:srl\_zeros(8, "00000000")
+
+### md:srl\_zeros(7, ?C148)
+
+- md:srl\_zeros(7, "0000000")
+
+### md:srl\_zeros(6, ?D148)
+
+- md:srl\_zeros(6, "000000")
+
+### md:srl\_zeros(5, ?E148)
+
+- md:srl\_zeros(5, "00000")
+
+### md:srl\_zeros(4, ?F148)
+
+- md:srl\_zeros(4, "0000")
+
+### md:srl\_zeros(3, ?G148)
+
+- md:srl\_zeros(3, "000")
+
+### md:srl\_zeros(2, ?H148)
+
+- md:srl\_zeros(2, "00")
+
+### md:srl\_zeros(1, ?I148)
+
+- md:srl\_zeros(1, "0")
+
+### md:srl\_decimal\_prefix(1, ?J148)
+
+- md:srl\_decimal\_prefix(1, "")
+
+### md:srl\_compare(0.0e0, 1e-09, ?K148)
+
+- md:srl\_compare(0.0e0, 1e-09, "\<")
+
+### md:compare(lt, md:native(`abs(add(0.0, 0.0))`, \[0.0e0, 0.0e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(0.0, 0.0))`, \[0.0e0, 0.0e0\]), ?L148)
+
+- md:eval(md:native(`abs(add(0.0, 0.0))`, \[0.0e0, 0.0e0\]), 0.0e0)
+
+### md:all\_native(\[0.0e0, 0.0e0\])
+
+Yes.
+
+### md:number(1.3169578969248166e0)
+
+Yes.
+
+### md:number(-1.3169578969248166e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(1.3169578969248166, -1.3169578969248166))`, \[1.3169578969248166e0, -1.3169578969248166e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(1.3169578969248166, -1.3169578969248166))`, \[1.3169578969248166e0, -1.3169578969248166e0\]), ?M148)
+
+- md:eval(md:native(`abs(add(1.3169578969248166, -1.3169578969248166))`, \[1.3169578969248166e0, -1.3169578969248166e0\]), 0.0e0)
+
+### md:all\_native(\[1.3169578969248166e0, -1.3169578969248166e0\])
+
+Yes.
+
+### arccosine(i, ?B147, ?C147)
+
+- arccosine(i, 1.5707963267948966e0, -0.8813735870195432e0)
+
+### md:compare(lt, `abs(sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2)))`, ?N148)
+
+- md:eval(`abs(sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2))`\], ?O148)
+
+- md:eval\_args(\[`sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2))`, ?P148)
+
+- md:eval(`sub(struct('md:native', add(0.0, 1.5707963267948966), [0.0, 1.5707963267948966]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(0.0, 1.5707963267948966)`, \[0.0e0, 1.5707963267948966e0\]), `div('pi', 2)`\], ?Q148)
+
+- md:eval\_args(\[md:native(`add(0.0, 1.5707963267948966)`, \[0.0e0, 1.5707963267948966e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(0.0, 1.5707963267948966)`, \[0.0e0, 1.5707963267948966e0\]), ?R148)
+
+- md:eval(md:native(`add(0.0, 1.5707963267948966)`, \[0.0e0, 1.5707963267948966e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[0.0e0, 1.5707963267948966e0\])
+
+Yes.
+
+### md:number(0.8813735870195432e0)
+
+Yes.
+
+### md:number(-0.8813735870195432e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(0.8813735870195432, -0.8813735870195432))`, \[0.8813735870195432e0, -0.8813735870195432e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(0.8813735870195432, -0.8813735870195432))`, \[0.8813735870195432e0, -0.8813735870195432e0\]), ?S148)
+
+- md:eval(md:native(`abs(add(0.8813735870195432, -0.8813735870195432))`, \[0.8813735870195432e0, -0.8813735870195432e0\]), 0.0e0)
+
+### md:all\_native(\[0.8813735870195432e0, -0.8813735870195432e0\])
+
+Yes.
+
+### arccosine(minus 1, ?B147, ?C147)
+
+- arccosine(minus 1, 3.141592653589793e0, 0.0e0)
+
+### md:compare(lt, `abs(sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2)))`, ?T148)
+
+- md:eval(`abs(sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2))`\], ?U148)
+
+- md:eval\_args(\[`sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2))`, ?V148)
+
+- md:eval(`sub(struct('md:native', add(-1.5707963267948966, 3.141592653589793), [-1.5707963267948966, 3.141592653589793]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(-1.5707963267948966, 3.141592653589793)`, \[-1.5707963267948966e0, 3.141592653589793e0\]), `div('pi', 2)`\], ?W148)
+
+- md:eval\_args(\[md:native(`add(-1.5707963267948966, 3.141592653589793)`, \[-1.5707963267948966e0, 3.141592653589793e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(-1.5707963267948966, 3.141592653589793)`, \[-1.5707963267948966e0, 3.141592653589793e0\]), ?X148)
+
+- md:eval(md:native(`add(-1.5707963267948966, 3.141592653589793)`, \[-1.5707963267948966e0, 3.141592653589793e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[-1.5707963267948966e0, 3.141592653589793e0\])
+
+Yes.
+
+### arccosine(minus i, ?B147, ?C147)
+
+- arccosine(minus i, 1.5707963267948966e0, -0.8813735870195432e0)
+
+### arccosine(2 + i, ?B147, ?C147)
+
+- arccosine(2 + i, 0.5073563032171444e0, -1.4693517443681854e0)
+
+### md:number(1.0634400235777521e0)
+
+Yes.
+
+### md:number(0.5073563032171444e0)
+
+Yes.
+
+### md:compare(lt, `abs(sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2)))`, ?Y148)
+
+- md:eval(`abs(sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2))`\], ?Z148)
+
+- md:eval\_args(\[`sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2))`, ?A149)
+
+- md:eval(`sub(struct('md:native', add(1.0634400235777521, 0.5073563032171444), [1.0634400235777521, 0.5073563032171444]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(1.0634400235777521, 0.5073563032171444)`, \[1.0634400235777521e0, 0.5073563032171444e0\]), `div('pi', 2)`\], ?B149)
+
+- md:eval\_args(\[md:native(`add(1.0634400235777521, 0.5073563032171444)`, \[1.0634400235777521e0, 0.5073563032171444e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(1.0634400235777521, 0.5073563032171444)`, \[1.0634400235777521e0, 0.5073563032171444e0\]), ?C149)
+
+- md:eval(md:native(`add(1.0634400235777521, 0.5073563032171444)`, \[1.0634400235777521e0, 0.5073563032171444e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[1.0634400235777521e0, 0.5073563032171444e0\])
+
+Yes.
+
+### md:number(1.4693517443681854e0)
+
+Yes.
+
+### md:number(-1.4693517443681854e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(1.4693517443681854, -1.4693517443681854))`, \[1.4693517443681854e0, -1.4693517443681854e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(1.4693517443681854, -1.4693517443681854))`, \[1.4693517443681854e0, -1.4693517443681854e0\]), ?D149)
+
+- md:eval(md:native(`abs(add(1.4693517443681854, -1.4693517443681854))`, \[1.4693517443681854e0, -1.4693517443681854e0\]), 0.0e0)
+
+### md:all\_native(\[1.4693517443681854e0, -1.4693517443681854e0\])
+
+Yes.
+
+### arccosine(minus 2 - i, ?B147, ?C147)
+
+- arccosine(minus 2 - i, 2.6342363503726487e0, -1.4693517443681854e0)
+
+### md:number(-1.0634400235777521e0)
+
+Yes.
+
+### md:number(2.6342363503726487e0)
+
+Yes.
+
+### md:compare(lt, `abs(sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2)))`, ?E149)
+
+- md:eval(`abs(sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2))`\], ?F149)
+
+- md:eval\_args(\[`sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2))`, ?G149)
+
+- md:eval(`sub(struct('md:native', add(-1.0634400235777521, 2.6342363503726487), [-1.0634400235777521, 2.6342363503726487]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(-1.0634400235777521, 2.6342363503726487)`, \[-1.0634400235777521e0, 2.6342363503726487e0\]), `div('pi', 2)`\], ?H149)
+
+- md:eval\_args(\[md:native(`add(-1.0634400235777521, 2.6342363503726487)`, \[-1.0634400235777521e0, 2.6342363503726487e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(-1.0634400235777521, 2.6342363503726487)`, \[-1.0634400235777521e0, 2.6342363503726487e0\]), ?I149)
+
+- md:eval(md:native(`add(-1.0634400235777521, 2.6342363503726487)`, \[-1.0634400235777521e0, 2.6342363503726487e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[-1.0634400235777521e0, 2.6342363503726487e0\])
+
+Yes.
+
+### arccosine(3 + 4i, ?B147, ?C147)
+
+- arccosine(3 + 4i, 0.9368124611557198e0, -2.305509031243477e0)
+
+### md:number(0.6339838656391769e0)
+
+Yes.
+
+### md:number(0.9368124611557198e0)
+
+Yes.
+
+### md:compare(lt, `abs(sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2)))`, ?J149)
+
+- md:eval(`abs(sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2)))`, 0.0e0)
+
+### md:eval\_args(\[`sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2))`\], ?K149)
+
+- md:eval\_args(\[`sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2))`\], \[0.0e0\])
+
+### md:eval(`sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2))`, ?L149)
+
+- md:eval(`sub(struct('md:native', add(0.6339838656391769, 0.9368124611557198), [0.6339838656391769, 0.9368124611557198]), div('pi', 2))`, 0.0e0)
+
+### md:eval\_args(\[md:native(`add(0.6339838656391769, 0.9368124611557198)`, \[0.6339838656391769e0, 0.9368124611557198e0\]), `div('pi', 2)`\], ?M149)
+
+- md:eval\_args(\[md:native(`add(0.6339838656391769, 0.9368124611557198)`, \[0.6339838656391769e0, 0.9368124611557198e0\]), `div('pi', 2)`\], \[1.5707963267948966e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(0.6339838656391769, 0.9368124611557198)`, \[0.6339838656391769e0, 0.9368124611557198e0\]), ?N149)
+
+- md:eval(md:native(`add(0.6339838656391769, 0.9368124611557198)`, \[0.6339838656391769e0, 0.9368124611557198e0\]), 1.5707963267948966e0)
+
+### md:all\_native(\[0.6339838656391769e0, 0.9368124611557198e0\])
+
+Yes.
+
+### md:number(2.305509031243477e0)
+
+Yes.
+
+### md:number(-2.305509031243477e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(2.305509031243477, -2.305509031243477))`, \[2.305509031243477e0, -2.305509031243477e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(2.305509031243477, -2.305509031243477))`, \[2.305509031243477e0, -2.305509031243477e0\]), ?O149)
+
+- md:eval(md:native(`abs(add(2.305509031243477, -2.305509031243477))`, \[2.305509031243477e0, -2.305509031243477e0\]), 0.0e0)
+
+### md:all\_native(\[2.305509031243477e0, -2.305509031243477e0\])
+
+Yes.
+
+### arccosine(minus 4 + 3i, ?B147, ?C147)
+
+- arccosine(minus 4 + 3i, 2.488413180146376e0, -2.2999140408792695e0)
+
+### md:number(-0.9176168533514791e0)
+
+Yes.
+
+### md:number(2.488413180146376e0)
+
+Yes.
+
+### md:compare(lt, `abs(sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2)))`, ?P149)
+
+- md:eval(`abs(sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2)))`, 4.440892098500626e-16)
+
+### md:eval\_args(\[`sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2))`\], ?Q149)
+
+- md:eval\_args(\[`sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2))`\], \[4.440892098500626e-16\])
+
+### md:eval(`sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2))`, ?R149)
+
+- md:eval(`sub(struct('md:native', add(-0.9176168533514791, 2.488413180146376), [-0.9176168533514791, 2.488413180146376]), div('pi', 2))`, 4.440892098500626e-16)
+
+### md:eval\_args(\[md:native(`add(-0.9176168533514791, 2.488413180146376)`, \[-0.9176168533514791e0, 2.488413180146376e0\]), `div('pi', 2)`\], ?S149)
+
+- md:eval\_args(\[md:native(`add(-0.9176168533514791, 2.488413180146376)`, \[-0.9176168533514791e0, 2.488413180146376e0\]), `div('pi', 2)`\], \[1.570796326794897e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(-0.9176168533514791, 2.488413180146376)`, \[-0.9176168533514791e0, 2.488413180146376e0\]), ?T149)
+
+- md:eval(md:native(`add(-0.9176168533514791, 2.488413180146376)`, \[-0.9176168533514791e0, 2.488413180146376e0\]), 1.570796326794897e0)
+
+### md:all\_native(\[-0.9176168533514791e0, 2.488413180146376e0\])
+
+Yes.
+
+### md:apply(sub, \[1.570796326794897e0, 1.5707963267948966e0\], ?U149)
+
+- md:apply(sub, \[1.570796326794897e0, 1.5707963267948966e0\], 4.440892098500626e-16)
+
+### md:floats(\[1.570796326794897e0, 1.5707963267948966e0\], \[?V149, ?W149\])
+
+- md:floats(\[1.570796326794897e0, 1.5707963267948966e0\], \[1.570796326794897e0, 1.5707963267948966e0\])
+
+### md:apply(abs, \[4.440892098500626e-16\], ?X149)
+
+- md:apply(abs, \[4.440892098500626e-16\], 4.440892098500626e-16)
+
+### md:order(4.440892098500626e-16, 0.000000001, ?Y149)
+
+- md:order(4.440892098500626e-16, 0.000000001, "\<")
+
+### md:floats(\[4.440892098500626e-16, 0.000000001\], \[?Z149, ?A150\])
+
+- md:floats(\[4.440892098500626e-16, 0.000000001\], \[4.440892098500626e-16, 1e-09\])
+
+### md:srl\_compare(4.440892098500626e-16, 1e-09, ?B150)
+
+- md:srl\_compare(4.440892098500626e-16, 1e-09, "\<")
+
+### md:number(2.2999140408792695e0)
+
+Yes.
+
+### md:number(-2.2999140408792695e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(2.2999140408792695, -2.2999140408792695))`, \[2.2999140408792695e0, -2.2999140408792695e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(2.2999140408792695, -2.2999140408792695))`, \[2.2999140408792695e0, -2.2999140408792695e0\]), ?C150)
+
+- md:eval(md:native(`abs(add(2.2999140408792695, -2.2999140408792695))`, \[2.2999140408792695e0, -2.2999140408792695e0\]), 0.0e0)
+
+### md:all\_native(\[2.2999140408792695e0, -2.2999140408792695e0\])
+
+Yes.
+
+### arccosine(half, ?B147, ?C147)
+
+- arccosine(half, 1.0471975511965979e0, 0.0e0)
+
+### md:number(0.5235987755982989e0)
+
+Yes.
+
+### md:number(1.0471975511965979e0)
+
+Yes.
+
+### md:compare(lt, `abs(sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2)))`, 0.000000001)
+
+Yes.
+
+### md:eval(`abs(sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2)))`, ?D150)
+
+- md:eval(`abs(sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2)))`, 2.220446049250313e-16)
+
+### md:eval\_args(\[`sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2))`\], ?E150)
+
+- md:eval\_args(\[`sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2))`\], \[2.220446049250313e-16\])
+
+### md:eval(`sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2))`, ?F150)
+
+- md:eval(`sub(struct('md:native', add(0.5235987755982989, 1.0471975511965979), [0.5235987755982989, 1.0471975511965979]), div('pi', 2))`, 2.220446049250313e-16)
+
+### md:eval\_args(\[md:native(`add(0.5235987755982989, 1.0471975511965979)`, \[0.5235987755982989e0, 1.0471975511965979e0\]), `div('pi', 2)`\], ?G150)
+
+- md:eval\_args(\[md:native(`add(0.5235987755982989, 1.0471975511965979)`, \[0.5235987755982989e0, 1.0471975511965979e0\]), `div('pi', 2)`\], \[1.5707963267948968e0, 1.5707963267948966e0\])
+
+### md:eval(md:native(`add(0.5235987755982989, 1.0471975511965979)`, \[0.5235987755982989e0, 1.0471975511965979e0\]), ?H150)
+
+- md:eval(md:native(`add(0.5235987755982989, 1.0471975511965979)`, \[0.5235987755982989e0, 1.0471975511965979e0\]), 1.5707963267948968e0)
+
+### md:all\_native(\[0.5235987755982989e0, 1.0471975511965979e0\])
+
+Yes.
+
+### md:apply(sub, \[1.5707963267948968e0, 1.5707963267948966e0\], ?I150)
+
+- md:apply(sub, \[1.5707963267948968e0, 1.5707963267948966e0\], 2.220446049250313e-16)
+
+### md:floats(\[1.5707963267948968e0, 1.5707963267948966e0\], \[?J150, ?K150\])
+
+- md:floats(\[1.5707963267948968e0, 1.5707963267948966e0\], \[1.5707963267948968e0, 1.5707963267948966e0\])
+
+### md:apply(abs, \[2.220446049250313e-16\], ?L150)
+
+- md:apply(abs, \[2.220446049250313e-16\], 2.220446049250313e-16)
+
+### md:order(2.220446049250313e-16, 0.000000001, ?M150)
+
+- md:order(2.220446049250313e-16, 0.000000001, "\<")
+
+### md:floats(\[2.220446049250313e-16, 0.000000001\], \[?N150, ?O150\])
+
+- md:floats(\[2.220446049250313e-16, 0.000000001\], \[2.220446049250313e-16, 1e-09\])
+
+### md:srl\_compare(2.220446049250313e-16, 1e-09, ?P150)
+
+- md:srl\_compare(2.220446049250313e-16, 1e-09, "\<")
+
+### arccosine(e, ?B147, ?C147)
+
+- arccosine(e, 0.0e0, -1.6574544541530771e0)
+
+### md:number(1.6574544541530771e0)
+
+Yes.
+
+### md:number(-1.6574544541530771e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(1.6574544541530771, -1.6574544541530771))`, \[1.6574544541530771e0, -1.6574544541530771e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(1.6574544541530771, -1.6574544541530771))`, \[1.6574544541530771e0, -1.6574544541530771e0\]), ?Q150)
+
+- md:eval(md:native(`abs(add(1.6574544541530771, -1.6574544541530771))`, \[1.6574544541530771e0, -1.6574544541530771e0\]), 0.0e0)
+
+### md:all\_native(\[1.6574544541530771e0, -1.6574544541530771e0\])
+
+Yes.
+
+### arccosine(pi times i, ?B147, ?C147)
+
+- arccosine(pi times i, 1.5707963267948966e0, -1.8622957433108482e0)
+
+### md:number(1.8622957433108482e0)
+
+Yes.
+
+### md:number(-1.8622957433108482e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(1.8622957433108482, -1.8622957433108482))`, \[1.8622957433108482e0, -1.8622957433108482e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(1.8622957433108482, -1.8622957433108482))`, \[1.8622957433108482e0, -1.8622957433108482e0\]), ?R150)
+
+- md:eval(md:native(`abs(add(1.8622957433108482, -1.8622957433108482))`, \[1.8622957433108482e0, -1.8622957433108482e0\]), 0.0e0)
+
+### md:all\_native(\[1.8622957433108482e0, -1.8622957433108482e0\])
+
+Yes.
+
+### arccosine(minus half pi, ?B147, ?C147)
+
+- arccosine(minus half pi, 3.141592653589793e0, -1.0232274785475506e0)
+
+### md:number(1.0232274785475506e0)
+
+Yes.
+
+### md:number(-1.0232274785475506e0)
+
+Yes.
+
+### md:compare(lt, md:native(`abs(add(1.0232274785475506, -1.0232274785475506))`, \[1.0232274785475506e0, -1.0232274785475506e0\]), 0.000000001)
+
+Yes.
+
+### md:eval(md:native(`abs(add(1.0232274785475506, -1.0232274785475506))`, \[1.0232274785475506e0, -1.0232274785475506e0\]), ?S150)
+
+- md:eval(md:native(`abs(add(1.0232274785475506, -1.0232274785475506))`, \[1.0232274785475506e0, -1.0232274785475506e0\]), 0.0e0)
+
+### md:all\_native(\[1.0232274785475506e0, -1.0232274785475506e0\])
+
+Yes.
+
+### check 2 fails(?T150, ?U150, ?V150)
+
+No answers.
+
+### check 2 holds(1, 1.5707963267948966e0, 0.0e0)
+
+Yes.
+
+### check 2 holds(2, 1.5707963267948966e0, 1.3169578969248166e0)
+
+Yes.
+
+### check 2 holds(i, 0.0e0, 0.8813735870195432e0)
+
+Yes.
+
+### check 2 holds(minus 1, -1.5707963267948966e0, 0.0e0)
+
+Yes.
+
+### check 2 holds(minus i, 0.0e0, 0.8813735870195432e0)
+
+Yes.
+
+### check 2 holds(2 + i, 1.0634400235777521e0, 1.4693517443681854e0)
+
+Yes.
+
+### check 2 holds(minus 2 - i, -1.0634400235777521e0, 1.4693517443681854e0)
+
+Yes.
+
+### check 2 holds(3 + 4i, 0.6339838656391769e0, 2.305509031243477e0)
+
+Yes.
+
+### check 2 holds(minus 4 + 3i, -0.9176168533514791e0, 2.2999140408792695e0)
+
+Yes.
+
+### check 2 holds(half, 0.5235987755982989e0, 0.0e0)
+
+Yes.
+
+### check 2 holds(e, 1.5707963267948966e0, 1.6574544541530771e0)
+
+Yes.
+
+### check 2 holds(pi times i, 0.0e0, 1.8622957433108482e0)
+
+Yes.
+
+### check 2 holds(minus half pi, -1.5707963267948966e0, 1.0232274785475506e0)
+
+Yes.
+
 ### squareRoot(i, minus 1)
 
 Yes.
@@ -24421,7 +28535,7 @@ No.
 
 Yes.
 
-### number(i, ?Q141, ?R141)
+### number(i, ?W150, ?X150)
 
 - number(i, 0, 1)
 
@@ -24433,7 +28547,7 @@ Yes.
 
 Yes.
 
-### md:eval(md:native(`abs(sub(6.123233995736766e-17, 0))`, \[6.123233995736766e-17, 0\]), ?S141)
+### md:eval(md:native(`abs(sub(6.123233995736766e-17, 0))`, \[6.123233995736766e-17, 0\]), ?Y150)
 
 - md:eval(md:native(`abs(sub(6.123233995736766e-17, 0))`, \[6.123233995736766e-17, 0\]), 6.123233995736766e-17)
 
@@ -24441,83 +28555,15 @@ Yes.
 
 Yes.
 
-### md:order(6.123233995736766e-17, 0.000000001, ?T141)
+### md:order(6.123233995736766e-17, 0.000000001, ?Z150)
 
 - md:order(6.123233995736766e-17, 0.000000001, "\<")
 
-### md:floats(\[6.123233995736766e-17, 0.000000001\], \[?U141, ?V141\])
+### md:floats(\[6.123233995736766e-17, 0.000000001\], \[?A151, ?B151\])
 
 - md:floats(\[6.123233995736766e-17, 0.000000001\], \[6.123233995736766e-17, 1e-09\])
 
-### md:floats(\[0.000000001\], \[?W141\])
-
-- md:floats(\[0.000000001\], \[1e-09\])
-
-### md:float(0.000000001, ?X141)
-
-- md:float(0.000000001, 1e-09)
-
-### md:srl\_float\_value(0.000000001, ?Y141)
-
-- md:srl\_float\_value(0.000000001, 1e-09)
-
-### md:srl\_float\_operand(0.000000001)
-
-No.
-
-### md:srl\_decimal\_lexical(0.000000001, ?Z141)
-
-- md:srl\_decimal\_lexical(0.000000001, "0.000000001")
-
-### md:srl\_decimal\_normal(0.000000001, `decimal(A142, B142)`)
-
-- md:srl\_decimal\_normal(0.000000001, 0.000000001)
-
-### md:srl\_decimal\_normal\_(1, 9, ?C142, ?D142)
-
-- md:srl\_decimal\_normal\_(1, 9, 1, 9)
-
-### md:srl\_point("1", 1, -8, ?E142)
-
-- md:srl\_point("1", 1, -8, "0.000000001")
-
-### md:srl\_zeros(8, ?F142)
-
-- md:srl\_zeros(8, "00000000")
-
-### md:srl\_zeros(7, ?G142)
-
-- md:srl\_zeros(7, "0000000")
-
-### md:srl\_zeros(6, ?H142)
-
-- md:srl\_zeros(6, "000000")
-
-### md:srl\_zeros(5, ?I142)
-
-- md:srl\_zeros(5, "00000")
-
-### md:srl\_zeros(4, ?J142)
-
-- md:srl\_zeros(4, "0000")
-
-### md:srl\_zeros(3, ?K142)
-
-- md:srl\_zeros(3, "000")
-
-### md:srl\_zeros(2, ?L142)
-
-- md:srl\_zeros(2, "00")
-
-### md:srl\_zeros(1, ?M142)
-
-- md:srl\_zeros(1, "0")
-
-### md:srl\_decimal\_prefix(1, ?N142)
-
-- md:srl\_decimal\_prefix(1, "")
-
-### md:srl\_compare(6.123233995736766e-17, 1e-09, ?O142)
+### md:srl\_compare(6.123233995736766e-17, 1e-09, ?C151)
 
 - md:srl\_compare(6.123233995736766e-17, 1e-09, "\<")
 
@@ -24525,7 +28571,7 @@ No.
 
 Yes.
 
-### md:eval(md:native(`abs(sub(1.0, 1))`, \[1.0e0, 1\]), ?P142)
+### md:eval(md:native(`abs(sub(1.0, 1))`, \[1.0e0, 1\]), ?D151)
 
 - md:eval(md:native(`abs(sub(1.0, 1))`, \[1.0e0, 1\]), 0.0e0)
 
@@ -24533,19 +28579,7 @@ Yes.
 
 Yes.
 
-### md:order(0.0e0, 0.000000001, ?Q142)
-
-- md:order(0.0e0, 0.000000001, "\<")
-
-### md:floats(\[0.0e0, 0.000000001\], \[?R142, ?S142\])
-
-- md:floats(\[0.0e0, 0.000000001\], \[0.0e0, 1e-09\])
-
-### md:srl\_compare(0.0e0, 1e-09, ?T142)
-
-- md:srl\_compare(0.0e0, 1e-09, "\<")
-
-### number(minus 1, ?Q141, ?R141)
+### number(minus 1, ?W150, ?X150)
 
 - number(minus 1, -1, 0)
 
@@ -24553,7 +28587,7 @@ Yes.
 
 Yes.
 
-### md:eval(md:native(`abs(sub(-1.0, -1))`, \[-1.0e0, -1\]), ?U142)
+### md:eval(md:native(`abs(sub(-1.0, -1))`, \[-1.0e0, -1\]), ?E151)
 
 - md:eval(md:native(`abs(sub(-1.0, -1))`, \[-1.0e0, -1\]), 0.0e0)
 
@@ -24569,7 +28603,7 @@ Yes.
 
 Yes.
 
-### md:eval(md:native(`abs(sub(1.2246467991473532e-16, 0))`, \[1.2246467991473532e-16, 0\]), ?V142)
+### md:eval(md:native(`abs(sub(1.2246467991473532e-16, 0))`, \[1.2246467991473532e-16, 0\]), ?F151)
 
 - md:eval(md:native(`abs(sub(1.2246467991473532e-16, 0))`, \[1.2246467991473532e-16, 0\]), 1.2246467991473532e-16)
 
@@ -24577,15 +28611,15 @@ Yes.
 
 Yes.
 
-### md:order(1.2246467991473532e-16, 0.000000001, ?W142)
+### md:order(1.2246467991473532e-16, 0.000000001, ?G151)
 
 - md:order(1.2246467991473532e-16, 0.000000001, "\<")
 
-### md:floats(\[1.2246467991473532e-16, 0.000000001\], \[?X142, ?Y142\])
+### md:floats(\[1.2246467991473532e-16, 0.000000001\], \[?H151, ?I151\])
 
 - md:floats(\[1.2246467991473532e-16, 0.000000001\], \[1.2246467991473532e-16, 1e-09\])
 
-### md:srl\_compare(1.2246467991473532e-16, 1e-09, ?Z142)
+### md:srl\_compare(1.2246467991473532e-16, 1e-09, ?J151)
 
 - md:srl\_compare(1.2246467991473532e-16, 1e-09, "\<")
 

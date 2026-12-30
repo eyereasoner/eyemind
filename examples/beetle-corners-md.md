@@ -68,6 +68,22 @@ An old car would be rusty, and this one is not.
 - certain never old(?car)
 - open paint_test(?car)
 
+## Checks
+
+Every car needs an inspection, and the paint test can go either way.
+
+### car(?car)
+
+- certain inspect(?car)
+- not certain paint_test(?car)
+- not certain never paint_test(?car)
+
+A car that is certainly new is certainly not old.
+
+### certain new(?car)
+
+- certain never old(?car)
+
 ## Expectations
 
 - [x] certain inspect(beetle)

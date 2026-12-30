@@ -80,6 +80,16 @@ Every colour and every finish.
 - open inspect(?car)
 - open green(?car)
 
+## Checks
+
+Every car needs an inspection, and neither choice is settled.
+
+### car(?car)
+
+- certain inspect(?car)
+- not certain green(?car)
+- not certain matte(?car)
+
 ## Expectations
 
 - [x] certain inspect(beetle)
@@ -101,6 +111,12 @@ No answers.
 ### open green(?car)
 
 - open green(beetle): blue(beetle), never green(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

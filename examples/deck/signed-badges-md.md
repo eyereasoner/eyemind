@@ -160,6 +160,23 @@ Nobody may state a required clearance in a message.
 - refused(?person, ?department)
 - ignored(?number, ?statement)
 
+## Checks
+
+Go straight to the signature. Whoever gets in has a clearance in a message with
+a valid signature of the HR office.
+
+### granted(?person, ?department)
+
+- clearance(?person, ?level, ?message)
+- signed(?message, ?key)
+- holder(?key, [HR office])
+
+No accepted message says what a department requires.
+
+### accepted(?message, ?statement)
+
+- 0 = count(claimedMinimum(?department, ?level, ?message))
+
 ## Expectations
 
 - [x] granted([Alice], [payroll])
@@ -205,6 +222,13 @@ Nobody may state a required clearance in a message.
 - ignored(4, [clearance])
 - ignored(5, [clearance])
 - ignored(6, [required clearance])
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] granted(?person, ?department): holds for 2 answers, shares only clearance, signed and holder
+- [x] accepted(?message, ?statement): holds for 6 answers, shares only claimedMinimum
 ```
 
 Four messages are ignored, each for its own reason. HR signed message 3, but may not

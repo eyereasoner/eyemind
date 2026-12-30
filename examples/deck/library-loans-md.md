@@ -98,6 +98,26 @@ The fee is for ordering a copy.
 - overdue(?loan)
 - reminder(?name, ?title, ?cost)
 
+## Checks
+
+An overdue loan is at least one day late, and nothing says that it came back.
+
+### overdue(?loan)
+
+- today(?today)
+- due(?loan, ?date)
+- ?today - ?date >= 1
+- 0 = count(returned(?loan, ?day))
+
+Without the fee, the reminder names the price of the book.
+
+### reminder(?name, ?title, ?cost)
+
+- title(?book, ?title)
+- price(?book, ?price)
+- fee(?fee)
+- ?cost - ?fee = ?price
+
 ## Expectations
 
 - [x] overdue([the first loan])
@@ -123,6 +143,13 @@ The fee is for ordering a copy.
 ### reminder(?name, ?title, ?cost)
 
 - reminder(Ann, Emma, 15.45)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] overdue(?loan): holds for 1 answer, shares only today, due and returned
+- [x] reminder(?name, ?title, ?cost): holds for 1 answer, shares only title, price and fee
 ```
 
 Ann's loan was due on 20 November and is still out. The price of 12.95 comes

@@ -20,6 +20,22 @@
 - ignored(3, [same as])
 - ignored(6, [required clearance])
 
+## Check results
+
+### granted(?person, ?department)
+
+- [x] granted([Alice], [finance])
+- [x] granted([Alice], [payroll])
+
+### accepted(?message, ?statement)
+
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+- [x] accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
 ## Steps
 
 ### question 1([Alice], [finance])
@@ -57,7 +73,7 @@ Clause 14, line 96:
 
 ### requester(<https://example.org/badges#request1>, [Alice], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 334, line 22:
+Clause 343, line 22:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request1>, `O` = [Alice], `G` = default\_graph, `V` = [Alice]
 
@@ -66,11 +82,11 @@ Clause 334, line 22:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`
 
-Clause 447.
+Clause 456.
 
 ### department(<https://example.org/badges#request1>, [finance], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 337, line 23:
+Clause 346, line 23:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request1>, `O` = [finance], `G` = default\_graph, `V` = [finance]
 
@@ -79,7 +95,7 @@ Clause 337, line 23:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 448.
+Clause 457.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
 
@@ -102,7 +118,7 @@ Clause 5, line 52:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, <https://example.org/badges#readerKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `O` = <https://example.org/badges#readerKey>, `G` = default\_graph, `V` = <https://example.org/badges#readerKey>
 
@@ -112,11 +128,11 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> [verified key] <https://example.org/badges#readerKey>
 
-Clause 517.
+Clause 526.
 
 ### holder(<https://example.org/badges#readerKey>, [badge readers])
 
-Clause 354, line 38:
+Clause 363, line 38:
 
 `S` = <https://example.org/badges#readerKey>, `O` = [badge readers], `G` = default\_graph, `V` = [badge readers]
 
@@ -126,7 +142,7 @@ Clause 354, line 38:
 
 ### <https://example.org/badges#readerKey> [controller] [badge readers]
 
-Clause 362.
+Clause 371.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
 
@@ -149,7 +165,7 @@ Clause 6, line 56:
 
 ### clearance([Alice], 3, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 340, line 24:
+Clause 349, line 24:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `S` = [Alice], `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -158,7 +174,7 @@ Clause 340, line 24:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 436.
+Clause 445.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
 
@@ -181,7 +197,7 @@ Clause 7, line 60:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, <https://example.org/badges#hrKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `O` = <https://example.org/badges#hrKey>, `G` = default\_graph, `V` = <https://example.org/badges#hrKey>
 
@@ -191,11 +207,11 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> [verified key] <https://example.org/badges#hrKey>
 
-Clause 516.
+Clause 525.
 
 ### holder(<https://example.org/badges#hrKey>, [HR office])
 
-Clause 354, line 38:
+Clause 363, line 38:
 
 `S` = <https://example.org/badges#hrKey>, `O` = [HR office], `G` = default\_graph, `V` = [HR office]
 
@@ -205,7 +221,7 @@ Clause 354, line 38:
 
 ### <https://example.org/badges#hrKey> [controller] [HR office]
 
-Clause 360.
+Clause 369.
 
 ### minimum([finance], 3)
 
@@ -217,7 +233,7 @@ Clause 12, line 86:
 
 ### requires([finance], 3)
 
-Clause 356, line 39:
+Clause 365, line 39:
 
 `S` = [finance], `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -227,7 +243,7 @@ Clause 356, line 39:
 
 ### [finance] [required clearance] 3
 
-Clause 359.
+Clause 368.
 
 ### question 1([Alice], [payroll])
 
@@ -264,7 +280,7 @@ Clause 14, line 96:
 
 ### requester(<https://example.org/badges#request4>, [Alice], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 334, line 22:
+Clause 343, line 22:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `S` = <https://example.org/badges#request4>, `O` = [Alice], `G` = default\_graph, `V` = [Alice]
 
@@ -273,11 +289,11 @@ Clause 334, line 22:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`
 
-Clause 503.
+Clause 512.
 
 ### department(<https://example.org/badges#request4>, [payroll], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 337, line 23:
+Clause 346, line 23:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `S` = <https://example.org/badges#request4>, `O` = [payroll], `G` = default\_graph, `V` = [payroll]
 
@@ -286,7 +302,7 @@ Clause 337, line 23:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`
 
-Clause 504.
+Clause 513.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
 
@@ -309,7 +325,7 @@ Clause 5, line 52:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, <https://example.org/badges#readerKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `O` = <https://example.org/badges#readerKey>, `G` = default\_graph, `V` = <https://example.org/badges#readerKey>
 
@@ -319,7 +335,7 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> [verified key] <https://example.org/badges#readerKey>
 
-Clause 521.
+Clause 530.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
 
@@ -352,7 +368,7 @@ Clause 13, line 90:
 
 ### sameAs([payroll], [finance], <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 
-Clause 343, line 25:
+Clause 352, line 25:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `S` = [payroll], `O` = [finance], `G` = default\_graph, `V` = [finance]
 
@@ -361,7 +377,7 @@ Clause 343, line 25:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))`
 
-Clause 493.
+Clause 502.
 
 ### accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
 
@@ -384,7 +400,7 @@ Clause 8, line 64:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, <https://example.org/badges#securityKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `O` = <https://example.org/badges#securityKey>, `G` = default\_graph, `V` = <https://example.org/badges#securityKey>
 
@@ -394,11 +410,11 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> [verified key] <https://example.org/badges#securityKey>
 
-Clause 520.
+Clause 529.
 
 ### holder(<https://example.org/badges#securityKey>, [security office])
 
-Clause 354, line 38:
+Clause 363, line 38:
 
 `S` = <https://example.org/badges#securityKey>, `O` = [security office], `G` = default\_graph, `V` = [security office]
 
@@ -408,7 +424,7 @@ Clause 354, line 38:
 
 ### <https://example.org/badges#securityKey> [controller] [security office]
 
-Clause 364.
+Clause 373.
 
 ### asks([Mallory], [finance], <https://example.org/badges#request2>)
 
@@ -423,7 +439,7 @@ Clause 14, line 96:
 
 ### requester(<https://example.org/badges#request2>, [Mallory], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 334, line 22:
+Clause 343, line 22:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request2>, `O` = [Mallory], `G` = default\_graph, `V` = [Mallory]
 
@@ -432,11 +448,11 @@ Clause 334, line 22:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 449.
+Clause 458.
 
 ### department(<https://example.org/badges#request2>, [finance], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 337, line 23:
+Clause 346, line 23:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request2>, `O` = [finance], `G` = default\_graph, `V` = [finance]
 
@@ -445,7 +461,7 @@ Clause 337, line 23:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 450.
+Clause 459.
 
 ### asks([Bob], [finance], <https://example.org/badges#request3>)
 
@@ -460,7 +476,7 @@ Clause 14, line 96:
 
 ### requester(<https://example.org/badges#request3>, [Bob], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 334, line 22:
+Clause 343, line 22:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request3>, `O` = [Bob], `G` = default\_graph, `V` = [Bob]
 
@@ -469,11 +485,11 @@ Clause 334, line 22:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))`
 
-Clause 451.
+Clause 460.
 
 ### department(<https://example.org/badges#request3>, [finance], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 337, line 23:
+Clause 346, line 23:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `S` = <https://example.org/badges#request3>, `O` = [finance], `G` = default\_graph, `V` = [finance]
 
@@ -482,7 +498,7 @@ Clause 337, line 23:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 452.
+Clause 461.
 
 ### asks([Mallory], [payroll], <https://example.org/badges#request5>)
 
@@ -497,7 +513,7 @@ Clause 14, line 96:
 
 ### requester(<https://example.org/badges#request5>, [Mallory], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 334, line 22:
+Clause 343, line 22:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `S` = <https://example.org/badges#request5>, `O` = [Mallory], `G` = default\_graph, `V` = [Mallory]
 
@@ -506,11 +522,11 @@ Clause 334, line 22:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 505.
+Clause 514.
 
 ### department(<https://example.org/badges#request5>, [payroll], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 337, line 23:
+Clause 346, line 23:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `S` = <https://example.org/badges#request5>, `O` = [payroll], `G` = default\_graph, `V` = [payroll]
 
@@ -519,11 +535,11 @@ Clause 337, line 23:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`
 
-Clause 506.
+Clause 515.
 
 ### clearance([Mallory], 2, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 340, line 24:
+Clause 349, line 24:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `S` = [Mallory], `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -532,11 +548,11 @@ Clause 340, line 24:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`
 
-Clause 437.
+Clause 446.
 
 ### clearance([Mallory], 3, <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>)
 
-Clause 340, line 24:
+Clause 349, line 24:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `S` = [Mallory], `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -545,11 +561,11 @@ Clause 340, line 24:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 472.
+Clause 481.
 
 ### clearance([Bob], 3, <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>)
 
-Clause 340, line 24:
+Clause 349, line 24:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `S` = [Bob], `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -558,7 +574,7 @@ Clause 340, line 24:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 482.
+Clause 491.
 
 ### minimum(<https://example.org/badges#hr>, 2)
 
@@ -570,7 +586,7 @@ Clause 12, line 86:
 
 ### requires(<https://example.org/badges#hr>, 2)
 
-Clause 356, line 39:
+Clause 365, line 39:
 
 `S` = <https://example.org/badges#hr>, `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -580,11 +596,11 @@ Clause 356, line 39:
 
 ### <https://example.org/badges#hr> [required clearance] 2
 
-Clause 358.
+Clause 367.
 
 ### [required clearance] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -592,7 +608,7 @@ Clause 1125:
 
 ### [controller] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -600,7 +616,7 @@ Clause 1125:
 
 ### <https://w3id.org/security#publicKeyMultibase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <https://example.org/badges#hrKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -608,11 +624,11 @@ Clause 1125:
 
 ### <https://example.org/badges#hrKey> <https://w3id.org/security#publicKeyMultibase> `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`
 
-Clause 361.
+Clause 370.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -620,11 +636,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 368.
+Clause 377.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 8, `G` = default\_graph
 
@@ -632,11 +648,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> 8
 
-Clause 369.
+Clause 378.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('signed-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -644,11 +660,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> `bnode('signed-badges-md.trig', 'envelopes1')`
 
-Clause 370.
+Clause 379.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -656,11 +672,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message1>
 
-Clause 371.
+Clause 380.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `G` = default\_graph
 
@@ -668,11 +684,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message8>
 
-Clause 372.
+Clause 381.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -680,11 +696,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <urn:eyemind:message-log:signed-badges-md.trig#message1>
 
-Clause 373.
+Clause 382.
 
 ### [number] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [number], `O` = 1, `G` = default\_graph
 
@@ -692,11 +708,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> [number] 1
 
-Clause 375.
+Clause 384.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -704,11 +720,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>
 
-Clause 376.
+Clause 385.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `G` = default\_graph
 
@@ -716,11 +732,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message2>
 
-Clause 377.
+Clause 386.
 
 ### [payload] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -728,11 +744,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>
 
-Clause 378.
+Clause 387.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -740,11 +756,11 @@ Clause 1125:
 
 ### `bnode('signed-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <urn:eyemind:message-log:signed-badges-md.trig#message1>
 
-Clause 420.
+Clause 429.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -752,11 +768,11 @@ Clause 1125:
 
 ### `bnode('signed-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes2')`
 
-Clause 421.
+Clause 430.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -764,7 +780,7 @@ Clause 1125:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `G` = default\_graph
 
@@ -772,11 +788,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>
 
-Clause 439.
+Clause 448.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#graphName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message1', 'proof')`, `G` = default\_graph
 
@@ -784,11 +800,11 @@ Clause 1125:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message1', 'proof')`
 
-Clause 440.
+Clause 449.
 
 ### [verified key] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = [verified key], `O` = <https://example.org/badges#hrKey>, `G` = default\_graph
 
@@ -796,7 +812,7 @@ Clause 1125:
 
 ### [required clearance] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -804,7 +820,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -812,7 +828,7 @@ Clause 1126:
 
 ### [controller] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [controller], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -820,7 +836,7 @@ Clause 1126:
 
 ### <https://w3id.org/security#publicKeyMultibase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://w3id.org/security#publicKeyMultibase>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -828,7 +844,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -836,7 +852,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -844,7 +860,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -852,7 +868,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -860,7 +876,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -868,7 +884,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -876,7 +892,7 @@ Clause 1126:
 
 ### [number] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [number], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -884,7 +900,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -892,7 +908,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -900,7 +916,7 @@ Clause 1126:
 
 ### [payload] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [payload], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -908,7 +924,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -916,7 +932,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -924,7 +940,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -932,7 +948,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -940,7 +956,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#graphName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -948,7 +964,7 @@ Clause 1126:
 
 ### [verified key] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [verified key], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -956,7 +972,7 @@ Clause 1126:
 
 ### <https://example.org/badges#hr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -964,7 +980,7 @@ Clause 1126:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -972,7 +988,7 @@ Clause 1126:
 
 ### [finance] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [finance], `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -980,7 +996,7 @@ Clause 1126:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [finance], `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -988,7 +1004,7 @@ Clause 1126:
 
 ### <https://example.org/badges#hrKey> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -996,7 +1012,7 @@ Clause 1126:
 
 ### [HR office] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -1004,7 +1020,7 @@ Clause 1126:
 
 ### `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#hrKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -1012,7 +1028,7 @@ Clause 1126:
 
 ### <https://example.org/badges#readerKey> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#readerKey>, `P` = [controller], `O` = [badge readers], `G` = default\_graph
 
@@ -1020,7 +1036,7 @@ Clause 1126:
 
 ### [badge readers] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#readerKey>, `P` = [controller], `O` = [badge readers], `G` = default\_graph
 
@@ -1028,7 +1044,7 @@ Clause 1126:
 
 ### `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#readerKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -1036,11 +1052,11 @@ Clause 1126:
 
 ### <https://example.org/badges#readerKey> <https://w3id.org/security#publicKeyMultibase> `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`
 
-Clause 363.
+Clause 372.
 
 ### <https://example.org/badges#securityKey> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#securityKey>, `P` = [controller], `O` = [security office], `G` = default\_graph
 
@@ -1048,7 +1064,7 @@ Clause 1126:
 
 ### [security office] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#securityKey>, `P` = [controller], `O` = [security office], `G` = default\_graph
 
@@ -1056,7 +1072,7 @@ Clause 1126:
 
 ### `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#securityKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -1064,11 +1080,11 @@ Clause 1126:
 
 ### <https://example.org/badges#securityKey> <https://w3id.org/security#publicKeyMultibase> `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`
 
-Clause 365.
+Clause 374.
 
 ### <https://example.org/badges#malloryKey> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = [controller], `O` = [Mallory], `G` = default\_graph
 
@@ -1076,11 +1092,11 @@ Clause 1126:
 
 ### <https://example.org/badges#malloryKey> [controller] [Mallory]
 
-Clause 366.
+Clause 375.
 
 ### [Mallory] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = [controller], `O` = [Mallory], `G` = default\_graph
 
@@ -1088,7 +1104,7 @@ Clause 1126:
 
 ### `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -1096,11 +1112,11 @@ Clause 1126:
 
 ### <https://example.org/badges#malloryKey> <https://w3id.org/security#publicKeyMultibase> `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`
 
-Clause 367.
+Clause 376.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1108,7 +1124,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1116,7 +1132,7 @@ Clause 1126:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 8, `G` = default\_graph
 
@@ -1124,7 +1140,7 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('signed-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -1132,7 +1148,7 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1140,7 +1156,7 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `G` = default\_graph
 
@@ -1148,7 +1164,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -1156,11 +1172,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 374.
+Clause 383.
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [number], `O` = 1, `G` = default\_graph
 
@@ -1168,7 +1184,7 @@ Clause 1126:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -1176,7 +1192,7 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `G` = default\_graph
 
@@ -1184,7 +1200,7 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -1192,7 +1208,7 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `G` = default\_graph
 
@@ -1200,11 +1216,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message3>
 
-Clause 383.
+Clause 392.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -1212,11 +1228,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>
 
-Clause 384.
+Clause 393.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `G` = default\_graph
 
@@ -1224,11 +1240,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message4>
 
-Clause 389.
+Clause 398.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -1236,11 +1252,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>
 
-Clause 390.
+Clause 399.
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = [number], `O` = 4, `G` = default\_graph
 
@@ -1248,11 +1264,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4> [number] 4
 
-Clause 393.
+Clause 402.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `G` = default\_graph
 
@@ -1260,11 +1276,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message5>
 
-Clause 395.
+Clause 404.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `G` = default\_graph
 
@@ -1272,11 +1288,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>
 
-Clause 396.
+Clause 405.
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = [number], `O` = 5, `G` = default\_graph
 
@@ -1284,11 +1300,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5> [number] 5
 
-Clause 399.
+Clause 408.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `G` = default\_graph
 
@@ -1296,11 +1312,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message6>
 
-Clause 401.
+Clause 410.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `G` = default\_graph
 
@@ -1308,11 +1324,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>
 
-Clause 402.
+Clause 411.
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = [number], `O` = 6, `G` = default\_graph
 
@@ -1320,11 +1336,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6> [number] 6
 
-Clause 405.
+Clause 414.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `G` = default\_graph
 
@@ -1332,11 +1348,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:signed-badges-md.trig#message7>
 
-Clause 407.
+Clause 416.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `G` = default\_graph
 
@@ -1344,11 +1360,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>
 
-Clause 408.
+Clause 417.
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `P` = [number], `O` = 7, `G` = default\_graph
 
@@ -1356,11 +1372,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7> [number] 7
 
-Clause 411.
+Clause 420.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `G` = default\_graph
 
@@ -1368,11 +1384,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>
 
-Clause 414.
+Clause 423.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `G` = default\_graph
 
@@ -1380,11 +1396,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8> [payload] <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>
 
-Clause 419.
+Clause 428.
 
 ### `bnode('signed-badges-md.trig', 'envelopes2')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -1392,7 +1408,7 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes3')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes2')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -1400,11 +1416,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes2')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes3')`
 
-Clause 423.
+Clause 432.
 
 ### `bnode('signed-badges-md.trig', 'envelopes4')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes3')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes4')`, `G` = default\_graph
 
@@ -1412,11 +1428,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes3')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes4')`
 
-Clause 425.
+Clause 434.
 
 ### `bnode('signed-badges-md.trig', 'envelopes5')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes4')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes5')`, `G` = default\_graph
 
@@ -1424,11 +1440,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes4')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes5')`
 
-Clause 427.
+Clause 436.
 
 ### `bnode('signed-badges-md.trig', 'envelopes6')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes5')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes6')`, `G` = default\_graph
 
@@ -1436,11 +1452,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes5')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes6')`
 
-Clause 429.
+Clause 438.
 
 ### `bnode('signed-badges-md.trig', 'envelopes7')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes6')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes7')`, `G` = default\_graph
 
@@ -1448,11 +1464,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes6')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes7')`
 
-Clause 431.
+Clause 440.
 
 ### `bnode('signed-badges-md.trig', 'envelopes8')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes7')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes8')`, `G` = default\_graph
 
@@ -1460,11 +1476,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes7')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('signed-badges-md.trig', 'envelopes8')`
 
-Clause 433.
+Clause 442.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes8')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -1472,11 +1488,11 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig', 'envelopes8')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
 
-Clause 435.
+Clause 444.
 
 ### `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -1484,7 +1500,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -1492,7 +1508,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))`, `G` = default\_graph
 
@@ -1500,11 +1516,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))`
 
-Clause 438.
+Clause 447.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `G` = default\_graph
 
@@ -1512,7 +1528,7 @@ Clause 1126:
 
 ### `bnode('signed-badges-md.trig#message1', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message1', 'proof')`, `G` = default\_graph
 
@@ -1520,7 +1536,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -1528,11 +1544,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 441.
+Clause 450.
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -1540,11 +1556,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 442.
+Clause 451.
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -1552,11 +1568,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 443.
+Clause 452.
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -1564,11 +1580,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 444.
+Clause 453.
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -1576,11 +1592,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 445.
+Clause 454.
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -1588,11 +1604,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))`
 
-Clause 446.
+Clause 455.
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -1600,7 +1616,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1608,7 +1624,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -1616,7 +1632,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1624,7 +1640,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))`, `G` = default\_graph
 
@@ -1632,7 +1648,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1640,7 +1656,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))`, `G` = default\_graph
 
@@ -1648,11 +1664,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))`
 
-Clause 453.
+Clause 462.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `G` = default\_graph
 
@@ -1660,11 +1676,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>
 
-Clause 454.
+Clause 463.
 
 ### `bnode('signed-badges-md.trig#message2', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message2', 'proof')`, `G` = default\_graph
 
@@ -1672,11 +1688,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message2', 'proof')`
 
-Clause 455.
+Clause 464.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -1684,11 +1700,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 456.
+Clause 465.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -1696,11 +1712,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 457.
+Clause 466.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -1708,11 +1724,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 458.
+Clause 467.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -1720,11 +1736,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 459.
+Clause 468.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -1732,11 +1748,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`
 
-Clause 460.
+Clause 469.
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -1744,11 +1760,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))`
 
-Clause 461.
+Clause 470.
 
 ### `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -1756,11 +1772,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`
 
-Clause 462.
+Clause 471.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))`, `G` = default\_graph
 
@@ -1768,11 +1784,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))`
 
-Clause 463.
+Clause 472.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `G` = default\_graph
 
@@ -1780,11 +1796,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>
 
-Clause 464.
+Clause 473.
 
 ### `bnode('signed-badges-md.trig#message3', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message3', 'proof')`, `G` = default\_graph
 
@@ -1792,11 +1808,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message3', 'proof')`
 
-Clause 465.
+Clause 474.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -1804,11 +1820,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 466.
+Clause 475.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -1816,11 +1832,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 467.
+Clause 476.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -1828,11 +1844,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 468.
+Clause 477.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -1840,11 +1856,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 469.
+Clause 478.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -1852,11 +1868,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 470.
+Clause 479.
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -1864,11 +1880,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))`
 
-Clause 471.
+Clause 480.
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -1876,7 +1892,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))`, `G` = default\_graph
 
@@ -1884,11 +1900,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))`
 
-Clause 473.
+Clause 482.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `G` = default\_graph
 
@@ -1896,11 +1912,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>
 
-Clause 474.
+Clause 483.
 
 ### `bnode('signed-badges-md.trig#message4', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message4', 'proof')`, `G` = default\_graph
 
@@ -1908,11 +1924,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message4', 'proof')`
 
-Clause 475.
+Clause 484.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -1920,11 +1936,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 476.
+Clause 485.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -1932,11 +1948,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 477.
+Clause 486.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -1944,11 +1960,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 478.
+Clause 487.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -1956,11 +1972,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 479.
+Clause 488.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))`, `G` = default\_graph
 
@@ -1968,11 +1984,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))`
 
-Clause 480.
+Clause 489.
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -1980,11 +1996,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))`
 
-Clause 481.
+Clause 490.
 
 ### `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -1992,7 +2008,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))`, `G` = default\_graph
 
@@ -2000,11 +2016,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))`
 
-Clause 483.
+Clause 492.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `G` = default\_graph
 
@@ -2012,11 +2028,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>
 
-Clause 484.
+Clause 493.
 
 ### `bnode('signed-badges-md.trig#message5', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message5', 'proof')`, `G` = default\_graph
 
@@ -2024,11 +2040,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message5', 'proof')`
 
-Clause 485.
+Clause 494.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -2036,11 +2052,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 486.
+Clause 495.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -2048,11 +2064,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 487.
+Clause 496.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -2060,11 +2076,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 488.
+Clause 497.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -2072,11 +2088,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 489.
+Clause 498.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -2084,11 +2100,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 490.
+Clause 499.
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -2096,11 +2112,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))`
 
-Clause 491.
+Clause 500.
 
 ### `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -2108,11 +2124,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`
 
-Clause 492.
+Clause 501.
 
 ### `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -2120,7 +2136,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))`, `G` = default\_graph
 
@@ -2128,11 +2144,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))`
 
-Clause 494.
+Clause 503.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `G` = default\_graph
 
@@ -2140,11 +2156,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>
 
-Clause 495.
+Clause 504.
 
 ### `bnode('signed-badges-md.trig#message7', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message7', 'proof')`, `G` = default\_graph
 
@@ -2152,11 +2168,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message7', 'proof')`
 
-Clause 496.
+Clause 505.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -2164,11 +2180,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 497.
+Clause 506.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -2176,11 +2192,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 498.
+Clause 507.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -2188,11 +2204,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 499.
+Clause 508.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -2200,11 +2216,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 500.
+Clause 509.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))`, `G` = default\_graph
 
@@ -2212,11 +2228,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))`
 
-Clause 501.
+Clause 510.
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -2224,11 +2240,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))`
 
-Clause 502.
+Clause 511.
 
 ### `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -2236,7 +2252,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -2244,7 +2260,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -2252,7 +2268,7 @@ Clause 1126:
 
 ### `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -2260,7 +2276,7 @@ Clause 1126:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))`, `G` = default\_graph
 
@@ -2268,11 +2284,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))`
 
-Clause 507.
+Clause 516.
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `G` = default\_graph
 
@@ -2280,11 +2296,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>
 
-Clause 508.
+Clause 517.
 
 ### `bnode('signed-badges-md.trig#message8', 'proof')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message8', 'proof')`, `G` = default\_graph
 
@@ -2292,11 +2308,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#graphName> `bnode('signed-badges-md.trig#message8', 'proof')`
 
-Clause 509.
+Clause 518.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -2304,11 +2320,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 510.
+Clause 519.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -2316,11 +2332,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 511.
+Clause 520.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -2328,11 +2344,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 512.
+Clause 521.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -2340,11 +2356,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 513.
+Clause 522.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -2352,11 +2368,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`
 
-Clause 514.
+Clause 523.
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -2364,11 +2380,11 @@ Clause 1126:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))`
 
-Clause 515.
+Clause 524.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = [required clearance], `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -2376,7 +2392,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = [required clearance], `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -2384,7 +2400,7 @@ Clause 1127:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2392,7 +2408,7 @@ Clause 1127:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -2400,7 +2416,7 @@ Clause 1127:
 
 ### [required clearance] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [required clearance]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [required clearance], `G` = default\_graph
 
@@ -2408,7 +2424,7 @@ Clause 1135:
 
 ### [controller] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [controller]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [controller], `G` = default\_graph
 
@@ -2416,7 +2432,7 @@ Clause 1135:
 
 ### <https://w3id.org/security#publicKeyMultibase> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/security#publicKeyMultibase>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://w3id.org/security#publicKeyMultibase>, `G` = default\_graph
 
@@ -2424,7 +2440,7 @@ Clause 1135:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -2432,7 +2448,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -2440,7 +2456,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -2448,7 +2464,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -2456,7 +2472,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -2464,7 +2480,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -2472,7 +2488,7 @@ Clause 1135:
 
 ### [number] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [number]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [number], `G` = default\_graph
 
@@ -2480,7 +2496,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -2488,7 +2504,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -2496,7 +2512,7 @@ Clause 1135:
 
 ### [payload] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [payload]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [payload], `G` = default\_graph
 
@@ -2504,7 +2520,7 @@ Clause 1135:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -2512,7 +2528,7 @@ Clause 1135:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -2520,7 +2536,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -2528,7 +2544,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `G` = default\_graph
 
@@ -2536,7 +2552,7 @@ Clause 1135:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#graphName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#graphName>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `G` = default\_graph
 
@@ -2544,7 +2560,7 @@ Clause 1135:
 
 ### [verified key] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [verified key]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [verified key], `G` = default\_graph
 
@@ -2552,7 +2568,7 @@ Clause 1135:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -2560,7 +2576,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -2568,7 +2584,7 @@ Clause 1136:
 
 ### `rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')`
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -2576,7 +2592,7 @@ Clause 1136:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2584,7 +2600,7 @@ Clause 1136:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2592,7 +2608,7 @@ Clause 1136:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -2600,7 +2616,7 @@ Clause 1136:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -2608,7 +2624,7 @@ Clause 1136:
 
 ### <https://example.org/badges#hr> [same as] <https://example.org/badges#hr>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -2616,7 +2632,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#hr'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -2624,7 +2640,7 @@ Clause 691:
 
 ### [required clearance] [same as] [required clearance]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [required clearance], `G` = default\_graph
 
@@ -2632,7 +2648,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#requiredClearance'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -2640,7 +2656,7 @@ Clause 691:
 
 ### 2 [same as] 2
 
-Clause 1139:
+Clause 1148:
 
 `X` = 2, `G` = default\_graph
 
@@ -2648,7 +2664,7 @@ Clause 1139:
 
 ### `ent_node(2, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -2656,7 +2672,7 @@ Clause 691:
 
 ### [finance] [same as] [finance]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [finance], `G` = default\_graph
 
@@ -2664,7 +2680,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#finance'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [finance], `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -2672,7 +2688,7 @@ Clause 691:
 
 ### 3 [same as] 3
 
-Clause 1139:
+Clause 1148:
 
 `X` = 3, `G` = default\_graph
 
@@ -2680,7 +2696,7 @@ Clause 1139:
 
 ### `ent_node(3, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [finance], `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -2688,7 +2704,7 @@ Clause 691:
 
 ### <https://example.org/badges#hrKey> [same as] <https://example.org/badges#hrKey>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://example.org/badges#hrKey>, `G` = default\_graph
 
@@ -2696,7 +2712,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#hrKey'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -2704,7 +2720,7 @@ Clause 691:
 
 ### [controller] [same as] [controller]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [controller], `G` = default\_graph
 
@@ -2712,7 +2728,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://w3id.org/security#controller'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -2720,7 +2736,7 @@ Clause 691:
 
 ### [HR office] [same as] [HR office]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [HR office], `G` = default\_graph
 
@@ -2728,7 +2744,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#hrOffice'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hrKey>, `P` = [controller], `O` = [HR office], `G` = default\_graph
 
@@ -2736,7 +2752,7 @@ Clause 691:
 
 ### <https://w3id.org/security#publicKeyMultibase> [same as] <https://w3id.org/security#publicKeyMultibase>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://w3id.org/security#publicKeyMultibase>, `G` = default\_graph
 
@@ -2744,7 +2760,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://w3id.org/security#publicKeyMultibase'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hrKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2752,7 +2768,7 @@ Clause 691:
 
 ### `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))` [same as] `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2760,7 +2776,7 @@ Clause 1139:
 
 ### `ent_node(literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hrKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2768,7 +2784,7 @@ Clause 691:
 
 ### <https://example.org/badges#readerKey> [same as] <https://example.org/badges#readerKey>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://example.org/badges#readerKey>, `G` = default\_graph
 
@@ -2776,7 +2792,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#readerKey'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#readerKey>, `P` = [controller], `O` = [badge readers], `G` = default\_graph
 
@@ -2784,7 +2800,7 @@ Clause 691:
 
 ### [badge readers] [same as] [badge readers]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [badge readers], `G` = default\_graph
 
@@ -2792,7 +2808,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#readers'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#readerKey>, `P` = [controller], `O` = [badge readers], `G` = default\_graph
 
@@ -2800,7 +2816,7 @@ Clause 691:
 
 ### `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))` [same as] `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2808,7 +2824,7 @@ Clause 1139:
 
 ### `ent_node(literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#readerKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2816,7 +2832,7 @@ Clause 691:
 
 ### <https://example.org/badges#securityKey> [same as] <https://example.org/badges#securityKey>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://example.org/badges#securityKey>, `G` = default\_graph
 
@@ -2824,7 +2840,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#securityKey'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#securityKey>, `P` = [controller], `O` = [security office], `G` = default\_graph
 
@@ -2832,7 +2848,7 @@ Clause 691:
 
 ### [security office] [same as] [security office]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [security office], `G` = default\_graph
 
@@ -2840,7 +2856,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#security'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#securityKey>, `P` = [controller], `O` = [security office], `G` = default\_graph
 
@@ -2848,7 +2864,7 @@ Clause 691:
 
 ### `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))` [same as] `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2856,7 +2872,7 @@ Clause 1139:
 
 ### `ent_node(literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#securityKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2864,7 +2880,7 @@ Clause 691:
 
 ### <https://example.org/badges#malloryKey> [same as] <https://example.org/badges#malloryKey>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://example.org/badges#malloryKey>, `G` = default\_graph
 
@@ -2872,7 +2888,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#malloryKey'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = [controller], `O` = [Mallory], `G` = default\_graph
 
@@ -2880,7 +2896,7 @@ Clause 691:
 
 ### [Mallory] [same as] [Mallory]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [Mallory], `G` = default\_graph
 
@@ -2888,7 +2904,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://example.org/badges#mallory'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = [controller], `O` = [Mallory], `G` = default\_graph
 
@@ -2896,7 +2912,7 @@ Clause 691:
 
 ### `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))` [same as] `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2904,7 +2920,7 @@ Clause 1139:
 
 ### `ent_node(literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#malloryKey>, `P` = <https://w3id.org/security#publicKeyMultibase>, `O` = `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -2912,7 +2928,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#stream> [same as] <urn:eyemind:message-log:signed-badges-md.trig#stream>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `G` = default\_graph
 
@@ -2920,7 +2936,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#stream'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2928,7 +2944,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -2936,7 +2952,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2944,7 +2960,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2952,7 +2968,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -2960,7 +2976,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -2968,7 +2984,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#messageCount'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 8, `G` = default\_graph
 
@@ -2976,7 +2992,7 @@ Clause 691:
 
 ### 8 [same as] 8
 
-Clause 1139:
+Clause 1148:
 
 `X` = 8, `G` = default\_graph
 
@@ -2984,7 +3000,7 @@ Clause 1139:
 
 ### `ent_node(8, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 8, `G` = default\_graph
 
@@ -2992,7 +3008,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -3000,7 +3016,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('signed-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -3008,7 +3024,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes1')` [same as] `bnode('signed-badges-md.trig', 'envelopes1')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -3016,7 +3032,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('signed-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -3024,7 +3040,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -3032,7 +3048,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -3040,7 +3056,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -3048,7 +3064,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -3056,7 +3072,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -3064,7 +3080,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `G` = default\_graph
 
@@ -3072,7 +3088,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message8>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `G` = default\_graph
 
@@ -3080,7 +3096,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message8'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `G` = default\_graph
 
@@ -3088,7 +3104,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -3096,7 +3112,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#envelope'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -3104,7 +3120,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -3112,7 +3128,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -3120,7 +3136,7 @@ Clause 691:
 
 ### [number] [same as] [number]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [number], `G` = default\_graph
 
@@ -3128,7 +3144,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [number], `O` = 1, `G` = default\_graph
 
@@ -3136,7 +3152,7 @@ Clause 691:
 
 ### 1 [same as] 1
 
-Clause 1139:
+Clause 1148:
 
 `X` = 1, `G` = default\_graph
 
@@ -3144,7 +3160,7 @@ Clause 1139:
 
 ### `ent_node(1, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [number], `O` = 1, `G` = default\_graph
 
@@ -3152,7 +3168,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -3160,7 +3176,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -3168,7 +3184,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -3176,7 +3192,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -3184,7 +3200,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -3192,7 +3208,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `G` = default\_graph
 
@@ -3200,7 +3216,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message2>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `G` = default\_graph
 
@@ -3208,7 +3224,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message2'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `G` = default\_graph
 
@@ -3216,7 +3232,7 @@ Clause 691:
 
 ### [payload] [same as] [payload]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [payload], `G` = default\_graph
 
@@ -3224,7 +3240,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -3232,7 +3248,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -3240,7 +3256,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message1/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -3248,7 +3264,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message3>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `G` = default\_graph
 
@@ -3256,7 +3272,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message3'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `G` = default\_graph
 
@@ -3264,7 +3280,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -3272,7 +3288,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message2/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -3280,7 +3296,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message4>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `G` = default\_graph
 
@@ -3288,7 +3304,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message4'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `G` = default\_graph
 
@@ -3296,7 +3312,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -3304,7 +3320,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message3/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -3312,7 +3328,7 @@ Clause 691:
 
 ### 4 [same as] 4
 
-Clause 1139:
+Clause 1148:
 
 `X` = 4, `G` = default\_graph
 
@@ -3320,7 +3336,7 @@ Clause 1139:
 
 ### `ent_node(4, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = [number], `O` = 4, `G` = default\_graph
 
@@ -3328,7 +3344,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message5>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `G` = default\_graph
 
@@ -3336,7 +3352,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message5'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `G` = default\_graph
 
@@ -3344,7 +3360,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `G` = default\_graph
 
@@ -3352,7 +3368,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message4/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `G` = default\_graph
 
@@ -3360,7 +3376,7 @@ Clause 691:
 
 ### 5 [same as] 5
 
-Clause 1139:
+Clause 1148:
 
 `X` = 5, `G` = default\_graph
 
@@ -3368,7 +3384,7 @@ Clause 1139:
 
 ### `ent_node(5, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = [number], `O` = 5, `G` = default\_graph
 
@@ -3376,7 +3392,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message6>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `G` = default\_graph
 
@@ -3384,7 +3400,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message6'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `G` = default\_graph
 
@@ -3392,7 +3408,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `G` = default\_graph
 
@@ -3400,7 +3416,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message5/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `G` = default\_graph
 
@@ -3408,7 +3424,7 @@ Clause 691:
 
 ### 6 [same as] 6
 
-Clause 1139:
+Clause 1148:
 
 `X` = 6, `G` = default\_graph
 
@@ -3416,7 +3432,7 @@ Clause 1139:
 
 ### `ent_node(6, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = [number], `O` = 6, `G` = default\_graph
 
@@ -3424,7 +3440,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message7>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `G` = default\_graph
 
@@ -3432,7 +3448,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message7'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `G` = default\_graph
 
@@ -3440,7 +3456,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message6/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `G` = default\_graph
 
@@ -3448,7 +3464,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message6/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `G` = default\_graph
 
@@ -3456,7 +3472,7 @@ Clause 691:
 
 ### 7 [same as] 7
 
-Clause 1139:
+Clause 1148:
 
 `X` = 7, `G` = default\_graph
 
@@ -3464,7 +3480,7 @@ Clause 1139:
 
 ### `ent_node(7, 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `P` = [number], `O` = 7, `G` = default\_graph
 
@@ -3472,7 +3488,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `G` = default\_graph
 
@@ -3480,7 +3496,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message7/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `G` = default\_graph
 
@@ -3488,7 +3504,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/payload> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `G` = default\_graph
 
@@ -3496,7 +3512,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message8/payload'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `P` = [payload], `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `G` = default\_graph
 
@@ -3504,7 +3520,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -3512,7 +3528,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `G` = default\_graph
 
@@ -3520,7 +3536,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -3528,7 +3544,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -3536,7 +3552,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes2')` [same as] `bnode('signed-badges-md.trig', 'envelopes2')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -3544,7 +3560,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes2'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -3552,7 +3568,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes3')` [same as] `bnode('signed-badges-md.trig', 'envelopes3')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -3560,7 +3576,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes3'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes2')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -3568,7 +3584,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes4')` [same as] `bnode('signed-badges-md.trig', 'envelopes4')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes4')`, `G` = default\_graph
 
@@ -3576,7 +3592,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes4'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes3')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes4')`, `G` = default\_graph
 
@@ -3584,7 +3600,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes5')` [same as] `bnode('signed-badges-md.trig', 'envelopes5')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes5')`, `G` = default\_graph
 
@@ -3592,7 +3608,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes5'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes4')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes5')`, `G` = default\_graph
 
@@ -3600,7 +3616,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes6')` [same as] `bnode('signed-badges-md.trig', 'envelopes6')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes6')`, `G` = default\_graph
 
@@ -3608,7 +3624,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes6'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes5')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes6')`, `G` = default\_graph
 
@@ -3616,7 +3632,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes7')` [same as] `bnode('signed-badges-md.trig', 'envelopes7')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes7')`, `G` = default\_graph
 
@@ -3624,7 +3640,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes7'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes6')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes7')`, `G` = default\_graph
 
@@ -3632,7 +3648,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig', 'envelopes8')` [same as] `bnode('signed-badges-md.trig', 'envelopes8')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig', 'envelopes8')`, `G` = default\_graph
 
@@ -3640,7 +3656,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig', 'envelopes8'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes7')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('signed-badges-md.trig', 'envelopes8')`, `G` = default\_graph
 
@@ -3648,7 +3664,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -3656,7 +3672,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = `bnode('signed-badges-md.trig', 'envelopes8')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -3664,7 +3680,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -3672,7 +3688,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -3680,7 +3696,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)` [same as] `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -3688,7 +3704,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#alice'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -3696,7 +3712,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)` [same as] `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -3704,7 +3720,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -3712,7 +3728,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))`, `G` = default\_graph
 
@@ -3720,7 +3736,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message1', 'proof'))`, `G` = default\_graph
 
@@ -3728,7 +3744,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `G` = default\_graph
 
@@ -3736,7 +3752,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#namedGraph'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `G` = default\_graph
 
@@ -3744,7 +3760,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `G` = default\_graph
 
@@ -3752,7 +3768,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message1/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `G` = default\_graph
 
@@ -3760,7 +3776,7 @@ Clause 691:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#graphName> [same as] <https://eyereasoner.github.io/eyemind/vocab/message#graphName>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `G` = default\_graph
 
@@ -3768,7 +3784,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#graphName'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message1', 'proof')`, `G` = default\_graph
 
@@ -3776,7 +3792,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message1', 'proof')` [same as] `bnode('signed-badges-md.trig#message1', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message1', 'proof')`, `G` = default\_graph
 
@@ -3784,7 +3800,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message1', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message1', 'proof')`, `G` = default\_graph
 
@@ -3792,7 +3808,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -3800,7 +3816,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -3808,7 +3824,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -3816,7 +3832,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -3824,7 +3840,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -3832,7 +3848,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:00:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -3840,7 +3856,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -3848,7 +3864,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -3856,7 +3872,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -3864,7 +3880,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -3872,7 +3888,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -3880,7 +3896,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message1', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z2vbauXouWJFCpX8tTa923zr8VvcEDq22piNvuRGUa1dvwZd5bC4BCsRB5vqCEzcm6dTSL52XEqfj7ik6FtpxN6sp', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -3888,7 +3904,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))` [same as] `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -3896,7 +3912,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -3904,7 +3920,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` [same as] `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3912,7 +3928,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3920,7 +3936,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` [same as] `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -3928,7 +3944,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -3936,7 +3952,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` [same as] `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3944,7 +3960,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3952,7 +3968,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))` [same as] `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))`, `G` = default\_graph
 
@@ -3960,7 +3976,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#bob'))`, `G` = default\_graph
 
@@ -3968,7 +3984,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` [same as] `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3976,7 +3992,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -3984,7 +4000,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))`, `G` = default\_graph
 
@@ -3992,7 +4008,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message2', 'proof'))`, `G` = default\_graph
 
@@ -4000,7 +4016,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `G` = default\_graph
 
@@ -4008,7 +4024,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message2/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `G` = default\_graph
 
@@ -4016,7 +4032,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message2', 'proof')` [same as] `bnode('signed-badges-md.trig#message2', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message2', 'proof')`, `G` = default\_graph
 
@@ -4024,7 +4040,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message2', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message2', 'proof')`, `G` = default\_graph
 
@@ -4032,7 +4048,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4040,7 +4056,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4048,7 +4064,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4056,7 +4072,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4064,7 +4080,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4072,7 +4088,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:01:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4080,7 +4096,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4088,7 +4104,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4096,7 +4112,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -4104,7 +4120,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -4112,7 +4128,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4120,7 +4136,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message2', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z48p4HGUFeaGSFk2JC2vrt1hdiqQAjuSARAu82iHvNYUALyFTG4jTqHhnz8LqqYEb8bioER6X2mMCwjt35TjG1ddZ', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4128,7 +4144,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))` [same as] `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -4136,7 +4152,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -4144,7 +4160,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))`, `G` = default\_graph
 
@@ -4152,7 +4168,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message3', 'proof'))`, `G` = default\_graph
 
@@ -4160,7 +4176,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `G` = default\_graph
 
@@ -4168,7 +4184,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message3/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `G` = default\_graph
 
@@ -4176,7 +4192,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message3', 'proof')` [same as] `bnode('signed-badges-md.trig#message3', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message3', 'proof')`, `G` = default\_graph
 
@@ -4184,7 +4200,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message3', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message3', 'proof')`, `G` = default\_graph
 
@@ -4192,7 +4208,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4200,7 +4216,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4208,7 +4224,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4216,7 +4232,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4224,7 +4240,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4232,7 +4248,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:02:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4240,7 +4256,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4248,7 +4264,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4256,7 +4272,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -4264,7 +4280,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -4272,7 +4288,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4280,7 +4296,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message3', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z3R9mMSYepLuuragtJrZanYj1WoauTURe4ShNfXkki3tA46cP4upaXswttt4sSQ3zfJUjeSRfXQz6nNtJJghbuxbN', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4288,7 +4304,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)` [same as] `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -4296,7 +4312,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -4304,7 +4320,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))`, `G` = default\_graph
 
@@ -4312,7 +4328,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message4', 'proof'))`, `G` = default\_graph
 
@@ -4320,7 +4336,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `G` = default\_graph
 
@@ -4328,7 +4344,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message4/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `G` = default\_graph
 
@@ -4336,7 +4352,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message4', 'proof')` [same as] `bnode('signed-badges-md.trig#message4', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message4', 'proof')`, `G` = default\_graph
 
@@ -4344,7 +4360,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message4', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message4', 'proof')`, `G` = default\_graph
 
@@ -4352,7 +4368,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4360,7 +4376,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4368,7 +4384,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4376,7 +4392,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4384,7 +4400,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4392,7 +4408,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:03:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4400,7 +4416,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4408,7 +4424,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4416,7 +4432,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))`, `G` = default\_graph
 
@@ -4424,7 +4440,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#malloryKey'))`, `G` = default\_graph
 
@@ -4432,7 +4448,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4440,7 +4456,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message4', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z49NZtL47heueezfF4AY58oyoj6kZX65CFPaBTc12KBDyBYmxPQN1c8WzDDbbCHEvXCRByhe5XBJfoBtWgLsdNvVr', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4448,7 +4464,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)` [same as] `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -4456,7 +4472,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#bob'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -4464,7 +4480,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))`, `G` = default\_graph
 
@@ -4472,7 +4488,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message5', 'proof'))`, `G` = default\_graph
 
@@ -4480,7 +4496,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `G` = default\_graph
 
@@ -4488,7 +4504,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message5/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `G` = default\_graph
 
@@ -4496,7 +4512,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message5', 'proof')` [same as] `bnode('signed-badges-md.trig#message5', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message5', 'proof')`, `G` = default\_graph
 
@@ -4504,7 +4520,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message5', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message5', 'proof')`, `G` = default\_graph
 
@@ -4512,7 +4528,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4520,7 +4536,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4528,7 +4544,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4536,7 +4552,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4544,7 +4560,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4552,7 +4568,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:04:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4560,7 +4576,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4568,7 +4584,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4576,7 +4592,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -4584,7 +4600,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#hrKey'))`, `G` = default\_graph
 
@@ -4592,7 +4608,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4600,7 +4616,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message5', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z5oSCh3z2S4cpszSasG9xqMy2JU9pRMq9uLVtkvktaPTNymTr2MccbFXjEcVDbEC6wS5TRTqbLaEWvjmaVUdYXiFt', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4608,7 +4624,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)` [same as] `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -4616,7 +4632,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -4624,7 +4640,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))` [same as] `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -4632,7 +4648,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#payroll'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -4640,7 +4656,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))`, `G` = default\_graph
 
@@ -4648,7 +4664,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message7', 'proof'))`, `G` = default\_graph
 
@@ -4656,7 +4672,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `G` = default\_graph
 
@@ -4664,7 +4680,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message7/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `G` = default\_graph
 
@@ -4672,7 +4688,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message7', 'proof')` [same as] `bnode('signed-badges-md.trig#message7', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message7', 'proof')`, `G` = default\_graph
 
@@ -4680,7 +4696,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message7', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message7', 'proof')`, `G` = default\_graph
 
@@ -4688,7 +4704,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4696,7 +4712,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4704,7 +4720,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4712,7 +4728,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4720,7 +4736,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4728,7 +4744,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:06:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4736,7 +4752,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4744,7 +4760,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4752,7 +4768,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))`, `G` = default\_graph
 
@@ -4760,7 +4776,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#securityKey'))`, `G` = default\_graph
 
@@ -4768,7 +4784,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4776,7 +4792,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message7', 'b1'), iri('https://w3id.org/security#proofValue'), literal('zwbsgALjGwJuLqtY9jLoYCtj9wVXQFehjKsiLyMRR1azZhHvAEF1b8fLeeFyikCARufCyJvQFie33UyBYyruywnR', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4784,7 +4800,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))` [same as] `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -4792,7 +4808,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#alice'))`, `G` = default\_graph
 
@@ -4800,7 +4816,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))` [same as] `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -4808,7 +4824,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request4'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -4816,7 +4832,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` [same as] `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -4824,7 +4840,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -4832,7 +4848,7 @@ Clause 691:
 
 ### `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))` [same as] `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -4840,7 +4856,7 @@ Clause 1139:
 
 ### `ent_node(triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request5'), iri('https://example.org/badges#department'), iri('https://example.org/badges#payroll'))`, `G` = default\_graph
 
@@ -4848,7 +4864,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))`, `G` = default\_graph
 
@@ -4856,7 +4872,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'message'), iri('https://w3id.org/security#proof'), bnode('signed-badges-md.trig#message8', 'proof'))`, `G` = default\_graph
 
@@ -4864,7 +4880,7 @@ Clause 691:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1> [same as] <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `G` = default\_graph
 
@@ -4872,7 +4888,7 @@ Clause 1139:
 
 ### `ent_node(iri('urn:eyemind:message-log:signed-badges-md.trig#message8/graph1'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `G` = default\_graph
 
@@ -4880,7 +4896,7 @@ Clause 691:
 
 ### `bnode('signed-badges-md.trig#message8', 'proof')` [same as] `bnode('signed-badges-md.trig#message8', 'proof')`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `bnode('signed-badges-md.trig#message8', 'proof')`, `G` = default\_graph
 
@@ -4888,7 +4904,7 @@ Clause 1139:
 
 ### `ent_node(bnode('signed-badges-md.trig#message8', 'proof'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `O` = `bnode('signed-badges-md.trig#message8', 'proof')`, `G` = default\_graph
 
@@ -4896,7 +4912,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4904,7 +4920,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://w3id.org/security#DataIntegrityProof'))`, `G` = default\_graph
 
@@ -4912,7 +4928,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4920,7 +4936,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#cryptosuite'), literal('eddsa-rdfc-2022', datatype('https://w3id.org/security#cryptosuiteString')))`, `G` = default\_graph
 
@@ -4928,7 +4944,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4936,7 +4952,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('http://purl.org/dc/terms/created'), literal('2026-12-29T09:07:00Z', datatype('http://www.w3.org/2001/XMLSchema#dateTime')))`, `G` = default\_graph
 
@@ -4944,7 +4960,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4952,7 +4968,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofPurpose'), iri('https://w3id.org/security#assertionMethod'))`, `G` = default\_graph
 
@@ -4960,7 +4976,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -4968,7 +4984,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey')), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#verificationMethod'), iri('https://example.org/badges#readerKey'))`, `G` = default\_graph
 
@@ -4976,7 +4992,7 @@ Clause 691:
 
 ### `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))` [same as] `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))`
 
-Clause 1139:
+Clause 1148:
 
 `X` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4984,7 +5000,7 @@ Clause 1139:
 
 ### `ent_node(triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase'))), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8/graph1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(bnode('signed-badges-md.trig#message8', 'b1'), iri('https://w3id.org/security#proofValue'), literal('z4KZ8USa6Nqivi4M87CB947YwAbvyLw78gmjde2yhHrjQZnv6rynbBwr4LQt8smaJPAgRYa66FF2pjDRxu5QQ7ehA', datatype('https://w3id.org/security#multibase')))`, `G` = default\_graph
 
@@ -4992,7 +5008,7 @@ Clause 691:
 
 ### [verified key] [same as] [verified key]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [verified key], `G` = default\_graph
 
@@ -5000,7 +5016,7 @@ Clause 1139:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#verifiedKey'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `P` = [verified key], `O` = <https://example.org/badges#hrKey>, `G` = default\_graph
 
@@ -5008,7 +5024,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1154:
+Clause 1163:
 
 `G` = default\_graph
 
@@ -5016,7 +5032,7 @@ Clause 1154:
 
 ### `ent_graph('default_graph')`
 
-Clause 690:
+Clause 699:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -5024,7 +5040,7 @@ Clause 690:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1155:
+Clause 1164:
 
 `G` = default\_graph
 
@@ -5032,7 +5048,7 @@ Clause 1155:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1156:
+Clause 1165:
 
 `G` = default\_graph
 
@@ -5040,7 +5056,7 @@ Clause 1156:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1157:
+Clause 1166:
 
 `G` = default\_graph
 
@@ -5048,7 +5064,7 @@ Clause 1157:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1158:
+Clause 1167:
 
 `G` = default\_graph
 
@@ -5056,7 +5072,7 @@ Clause 1158:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1159:
+Clause 1168:
 
 `G` = default\_graph
 
@@ -5064,7 +5080,7 @@ Clause 1159:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1160:
+Clause 1169:
 
 `G` = default\_graph
 
@@ -5072,7 +5088,7 @@ Clause 1160:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1161:
+Clause 1170:
 
 `G` = default\_graph
 
@@ -5080,7 +5096,7 @@ Clause 1161:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1162:
+Clause 1171:
 
 `G` = default\_graph
 
@@ -5088,7 +5104,7 @@ Clause 1162:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 1183:
+Clause 1192:
 
 `G` = default\_graph
 
@@ -5096,7 +5112,7 @@ Clause 1183:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 1183:
+Clause 1192:
 
 `G` = default\_graph
 
@@ -5104,7 +5120,7 @@ Clause 1183:
 
 ### `rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')`
 
-Clause 1209:
+Clause 1218:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -5112,7 +5128,7 @@ Clause 1209:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 1209:
+Clause 1218:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -5120,7 +5136,7 @@ Clause 1209:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 1209:
+Clause 1218:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -5128,7 +5144,7 @@ Clause 1209:
 
 ### `rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')`
 
-Clause 1209:
+Clause 1218:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -5136,7 +5152,7 @@ Clause 1209:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Nothing>
 
-Clause 1209:
+Clause 1218:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -5144,7 +5160,7 @@ Clause 1209:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -5153,7 +5169,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `D` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -5162,7 +5178,7 @@ Clause 1211:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2002/07/owl#equivalentClass> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -5171,7 +5187,7 @@ Clause 1211:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2002/07/owl#equivalentClass> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -5180,7 +5196,7 @@ Clause 1211:
 
 ### [required clearance] <http://www.w3.org/2002/07/owl#equivalentProperty> [required clearance]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [required clearance], `D` = [required clearance], `G` = default\_graph
 
@@ -5189,7 +5205,7 @@ Clause 1213:
 
 ### [controller] <http://www.w3.org/2002/07/owl#equivalentProperty> [controller]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [controller], `D` = [controller], `G` = default\_graph
 
@@ -5198,7 +5214,7 @@ Clause 1213:
 
 ### <https://w3id.org/security#publicKeyMultibase> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://w3id.org/security#publicKeyMultibase>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://w3id.org/security#publicKeyMultibase>, `D` = <https://w3id.org/security#publicKeyMultibase>, `G` = default\_graph
 
@@ -5207,7 +5223,7 @@ Clause 1213:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -5216,7 +5232,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -5225,7 +5241,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -5234,7 +5250,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -5243,7 +5259,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -5252,7 +5268,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -5261,7 +5277,7 @@ Clause 1213:
 
 ### [number] <http://www.w3.org/2002/07/owl#equivalentProperty> [number]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [number], `D` = [number], `G` = default\_graph
 
@@ -5270,7 +5286,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -5279,7 +5295,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -5288,7 +5304,7 @@ Clause 1213:
 
 ### [payload] <http://www.w3.org/2002/07/owl#equivalentProperty> [payload]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [payload], `D` = [payload], `G` = default\_graph
 
@@ -5297,7 +5313,7 @@ Clause 1213:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -5306,7 +5322,7 @@ Clause 1213:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -5315,7 +5331,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -5324,7 +5340,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#namedGraph>, `G` = default\_graph
 
@@ -5333,7 +5349,7 @@ Clause 1213:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#graphName> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#graphName>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#graphName>, `G` = default\_graph
 
@@ -5342,7 +5358,7 @@ Clause 1213:
 
 ### [verified key] <http://www.w3.org/2002/07/owl#equivalentProperty> [verified key]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [verified key], `D` = [verified key], `G` = default\_graph
 
@@ -5351,7 +5367,7 @@ Clause 1213:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -5360,7 +5376,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -5369,7 +5385,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -5378,7 +5394,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -5387,7 +5403,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -5396,7 +5412,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -5405,7 +5421,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -5414,7 +5430,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
@@ -5423,7 +5439,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
@@ -5432,7 +5448,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -5441,7 +5457,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -5450,7 +5466,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -5459,7 +5475,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -5468,7 +5484,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -5477,7 +5493,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#float>
 
@@ -5486,7 +5502,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#double>
 
@@ -5495,7 +5511,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#boolean>
 
@@ -5504,7 +5520,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#string>
 
@@ -5513,7 +5529,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>
 
@@ -5522,7 +5538,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#token>
 
@@ -5531,7 +5547,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#language>
 
@@ -5540,7 +5556,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#Name>
 
@@ -5549,7 +5565,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#NCName>
 
@@ -5558,7 +5574,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
@@ -5567,7 +5583,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#anyURI>
 
@@ -5576,7 +5592,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#date>
 
@@ -5585,7 +5601,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#dateTime>
 
@@ -5594,7 +5610,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
@@ -5603,7 +5619,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#time>
 
@@ -5612,7 +5628,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>
 
@@ -5621,7 +5637,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>
 
@@ -5630,7 +5646,7 @@ Clause 1230:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
@@ -5639,7 +5655,7 @@ Clause 1230:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
@@ -5648,7 +5664,7 @@ Clause 1230:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
@@ -5657,7 +5673,7 @@ Clause 1230:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1230:
+Clause 1239:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
@@ -5666,7 +5682,7 @@ Clause 1230:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1231:
+Clause 1240:
 
 `G` = default\_graph
 
@@ -5674,7 +5690,7 @@ Clause 1231:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -5684,7 +5700,7 @@ Clause 1233:
 
 ### `ent_literal(2, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 2, `_1` = [same as], `T` = 2, `G` = default\_graph
 
@@ -5693,7 +5709,7 @@ Clause 1232:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -5703,7 +5719,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -5713,7 +5729,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -5723,7 +5739,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -5733,7 +5749,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -5743,7 +5759,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -5753,7 +5769,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -5763,7 +5779,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -5773,7 +5789,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -5783,7 +5799,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -5793,7 +5809,7 @@ Clause 1233:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -5803,7 +5819,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -5813,7 +5829,7 @@ Clause 1233:
 
 ### `ent_literal(3, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 3, `_1` = [same as], `T` = 3, `G` = default\_graph
 
@@ -5822,7 +5838,7 @@ Clause 1232:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -5832,7 +5848,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -5842,7 +5858,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -5852,7 +5868,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -5862,7 +5878,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -5872,7 +5888,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -5882,7 +5898,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -5892,7 +5908,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -5902,7 +5918,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -5912,7 +5928,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -5922,7 +5938,7 @@ Clause 1233:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -5932,7 +5948,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -5942,7 +5958,7 @@ Clause 1233:
 
 ### `ent_literal(8, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 8, `_1` = [same as], `T` = 8, `G` = default\_graph
 
@@ -5951,7 +5967,7 @@ Clause 1232:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -5961,7 +5977,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -5971,7 +5987,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -5981,7 +5997,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -5991,7 +6007,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6001,7 +6017,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6011,7 +6027,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6021,7 +6037,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6031,7 +6047,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6041,7 +6057,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6051,7 +6067,7 @@ Clause 1233:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 8, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6061,7 +6077,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -6071,7 +6087,7 @@ Clause 1233:
 
 ### `ent_literal(1, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 1, `_1` = [same as], `T` = 1, `G` = default\_graph
 
@@ -6080,7 +6096,7 @@ Clause 1232:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -6090,7 +6106,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -6100,7 +6116,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -6110,7 +6126,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -6120,7 +6136,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6130,7 +6146,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6140,7 +6156,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6150,7 +6166,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6160,7 +6176,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6170,7 +6186,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6180,7 +6196,7 @@ Clause 1233:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6190,7 +6206,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -6200,7 +6216,7 @@ Clause 1233:
 
 ### `ent_literal(4, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 4, `_1` = [same as], `T` = 4, `G` = default\_graph
 
@@ -6209,7 +6225,7 @@ Clause 1232:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -6219,7 +6235,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -6229,7 +6245,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -6239,7 +6255,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -6249,7 +6265,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6259,7 +6275,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6269,7 +6285,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6279,7 +6295,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6289,7 +6305,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6299,7 +6315,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6309,7 +6325,7 @@ Clause 1233:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 4, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6319,7 +6335,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -6329,7 +6345,7 @@ Clause 1233:
 
 ### `ent_literal(5, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 5, `_1` = [same as], `T` = 5, `G` = default\_graph
 
@@ -6338,7 +6354,7 @@ Clause 1232:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -6348,7 +6364,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -6358,7 +6374,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -6368,7 +6384,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -6378,7 +6394,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6388,7 +6404,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6398,7 +6414,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6408,7 +6424,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6418,7 +6434,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6428,7 +6444,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6438,7 +6454,7 @@ Clause 1233:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 5, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6448,7 +6464,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -6458,7 +6474,7 @@ Clause 1233:
 
 ### `ent_literal(6, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 6, `_1` = [same as], `T` = 6, `G` = default\_graph
 
@@ -6467,7 +6483,7 @@ Clause 1232:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -6477,7 +6493,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -6487,7 +6503,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -6497,7 +6513,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -6507,7 +6523,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6517,7 +6533,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6527,7 +6543,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6537,7 +6553,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6547,7 +6563,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6557,7 +6573,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6567,7 +6583,7 @@ Clause 1233:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 6, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6577,7 +6593,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -6587,7 +6603,7 @@ Clause 1233:
 
 ### `ent_literal(7, 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = 7, `_1` = [same as], `T` = 7, `G` = default\_graph
 
@@ -6596,7 +6612,7 @@ Clause 1232:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -6606,7 +6622,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -6616,7 +6632,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -6626,7 +6642,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -6636,7 +6652,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -6646,7 +6662,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -6656,7 +6672,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -6666,7 +6682,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -6676,7 +6692,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -6686,7 +6702,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -6696,7 +6712,7 @@ Clause 1233:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1233:
+Clause 1242:
 
 `T` = 7, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -6706,7 +6722,7 @@ Clause 1233:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1252:
+Clause 1261:
 
 `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`, `L` = `ent_number(decimal(3, 0))`
 
@@ -6715,7 +6731,7 @@ Clause 1252:
 
 ### `ent_stated(ent_number(decimal(2, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <https://example.org/badges#hr>, `_1` = [required clearance], `T` = 2, `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`
 
@@ -6724,7 +6740,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(3, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = [finance], `_1` = [required clearance], `T` = 3, `G` = default\_graph, `K` = `ent_number(decimal(3, 0))`
 
@@ -6733,7 +6749,7 @@ Clause 1251:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `D` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph, `X` = <http://www.w3.org/2002/07/owl#differentFrom>
 
@@ -6742,7 +6758,7 @@ Clause 1117:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = [required clearance], `G` = default\_graph
 
@@ -6750,7 +6766,7 @@ Clause 1125:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -6758,7 +6774,7 @@ Clause 1125:
 
 ### [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <https://example.org/badges#hr>, `P` = [same as], `O` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -6766,7 +6782,7 @@ Clause 1125:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `O` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -6774,7 +6790,7 @@ Clause 1125:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1125:
+Clause 1134:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `O` = [required clearance], `G` = default\_graph
 
@@ -6782,7 +6798,7 @@ Clause 1125:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -6790,7 +6806,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -6798,7 +6814,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6806,7 +6822,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6814,7 +6830,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#comment>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6822,7 +6838,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6830,7 +6846,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6838,7 +6854,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#deprecated>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6846,7 +6862,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#versionInfo>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6854,7 +6870,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#priorVersion>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6862,7 +6878,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6870,7 +6886,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -6878,7 +6894,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -6886,7 +6902,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -6894,7 +6910,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#Nothing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -6902,7 +6918,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6910,7 +6926,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6918,7 +6934,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#long>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6926,7 +6942,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#int>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6934,7 +6950,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#short>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6942,7 +6958,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#byte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6950,7 +6966,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6958,7 +6974,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6966,7 +6982,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6974,7 +6990,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6982,7 +6998,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6990,7 +7006,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -6998,7 +7014,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7006,7 +7022,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7014,7 +7030,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#decimal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7022,7 +7038,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#float>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7030,7 +7046,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#double>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7038,7 +7054,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#boolean>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7046,7 +7062,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#string>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7054,7 +7070,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7062,7 +7078,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#token>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7070,7 +7086,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#language>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7078,7 +7094,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#Name>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7086,7 +7102,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NCName>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7094,7 +7110,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7102,7 +7118,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#anyURI>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7110,7 +7126,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#date>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7118,7 +7134,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTime>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7126,7 +7142,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7134,7 +7150,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#time>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7142,7 +7158,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7150,7 +7166,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7158,7 +7174,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7166,7 +7182,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7174,7 +7190,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7182,7 +7198,7 @@ Clause 1126:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7190,7 +7206,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7198,7 +7214,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7206,7 +7222,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7214,7 +7230,7 @@ Clause 1126:
 
 ### [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = [same as], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7222,7 +7238,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#equivalentClass>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7230,7 +7246,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1126:
+Clause 1135:
 
 `S` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7238,7 +7254,7 @@ Clause 1126:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -7246,7 +7262,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#label>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -7254,7 +7270,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -7262,7 +7278,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = <http://www.w3.org/2001/XMLSchema#integer>, `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7270,7 +7286,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -7278,7 +7294,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -7286,7 +7302,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -7294,7 +7310,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -7302,7 +7318,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -7310,7 +7326,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -7318,7 +7334,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -7326,7 +7342,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -7334,7 +7350,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -7342,7 +7358,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -7350,7 +7366,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -7358,7 +7374,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -7366,7 +7382,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1128:
+Clause 1137:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -7374,7 +7390,7 @@ Clause 1128:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1128:
+Clause 1137:
 
 `X` = <http://www.w3.org/2002/07/owl#Nothing>, `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -7382,7 +7398,7 @@ Clause 1128:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -7390,7 +7406,7 @@ Clause 1135:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -7398,7 +7414,7 @@ Clause 1135:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -7406,7 +7422,7 @@ Clause 1135:
 
 ### [same as] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [same as]
 
-Clause 1135:
+Clause 1144:
 
 `P` = [same as], `G` = default\_graph
 
@@ -7414,7 +7430,7 @@ Clause 1135:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -7422,7 +7438,7 @@ Clause 1135:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 1135:
+Clause 1144:
 
 `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -7430,7 +7446,7 @@ Clause 1135:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -7438,7 +7454,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -7446,7 +7462,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -7454,7 +7470,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -7462,7 +7478,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -7470,7 +7486,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -7478,7 +7494,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7486,7 +7502,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -7494,7 +7510,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -7502,7 +7518,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -7510,7 +7526,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -7518,7 +7534,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -7526,7 +7542,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -7534,7 +7550,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -7542,7 +7558,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -7550,7 +7566,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -7558,7 +7574,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -7566,7 +7582,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -7574,7 +7590,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -7582,7 +7598,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -7590,7 +7606,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -7598,7 +7614,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -7606,7 +7622,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -7614,7 +7630,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -7622,7 +7638,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -7630,7 +7646,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -7638,7 +7654,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -7646,7 +7662,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -7654,7 +7670,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -7662,7 +7678,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -7670,7 +7686,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -7678,7 +7694,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -7686,7 +7702,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -7694,7 +7710,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -7702,7 +7718,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -7710,7 +7726,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -7718,7 +7734,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -7726,7 +7742,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -7734,7 +7750,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -7742,7 +7758,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -7750,7 +7766,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -7758,7 +7774,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -7766,7 +7782,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -7774,7 +7790,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -7782,7 +7798,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -7790,7 +7806,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -7798,7 +7814,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -7806,7 +7822,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -7814,7 +7830,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -7822,7 +7838,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -7830,7 +7846,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -7838,7 +7854,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -7846,7 +7862,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -7854,7 +7870,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -7862,7 +7878,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -7870,7 +7886,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -7878,7 +7894,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -7886,7 +7902,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -7894,7 +7910,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -7902,7 +7918,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -7910,7 +7926,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -7918,7 +7934,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -7926,7 +7942,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -7934,7 +7950,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -7942,7 +7958,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -7950,7 +7966,7 @@ Clause 1138:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -7958,7 +7974,7 @@ Clause 1138:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -7966,7 +7982,7 @@ Clause 1138:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -7974,7 +7990,7 @@ Clause 1138:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -7982,7 +7998,7 @@ Clause 1138:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1138:
+Clause 1147:
 
 `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -7990,7 +8006,7 @@ Clause 1138:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -7998,7 +8014,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -8006,7 +8022,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> [same as] <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -8014,7 +8030,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -8022,7 +8038,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> [same as] <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -8030,7 +8046,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -8038,7 +8054,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [same as] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -8046,7 +8062,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = [required clearance], `G` = default\_graph
 
@@ -8054,7 +8070,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> [same as] <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -8062,7 +8078,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -8070,7 +8086,7 @@ Clause 691:
 
 ### [same as] [same as] [same as]
 
-Clause 1139:
+Clause 1148:
 
 `X` = [same as], `G` = default\_graph
 
@@ -8078,7 +8094,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <https://example.org/badges#hr>, `P` = [same as], `O` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -8086,7 +8102,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> [same as] <http://www.w3.org/2000/01/rdf-schema#label>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#label>, `G` = default\_graph
 
@@ -8094,7 +8110,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8102,7 +8118,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> [same as] <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8110,7 +8126,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8118,7 +8134,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> [same as] <http://www.w3.org/2000/01/rdf-schema#comment>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#comment>, `G` = default\_graph
 
@@ -8126,7 +8142,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#comment'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#comment>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8134,7 +8150,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> [same as] <http://www.w3.org/2000/01/rdf-schema#seeAlso>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `G` = default\_graph
 
@@ -8142,7 +8158,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8150,7 +8166,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> [same as] <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `G` = default\_graph
 
@@ -8158,7 +8174,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8166,7 +8182,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> [same as] <http://www.w3.org/2002/07/owl#deprecated>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#deprecated>, `G` = default\_graph
 
@@ -8174,7 +8190,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#deprecated'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#deprecated>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8182,7 +8198,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> [same as] <http://www.w3.org/2002/07/owl#versionInfo>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#versionInfo>, `G` = default\_graph
 
@@ -8190,7 +8206,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#versionInfo'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#versionInfo>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8198,7 +8214,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> [same as] <http://www.w3.org/2002/07/owl#priorVersion>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#priorVersion>, `G` = default\_graph
 
@@ -8206,7 +8222,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#priorVersion'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#priorVersion>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8214,7 +8230,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> [same as] <http://www.w3.org/2002/07/owl#backwardCompatibleWith>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `G` = default\_graph
 
@@ -8222,7 +8238,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8230,7 +8246,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> [same as] <http://www.w3.org/2002/07/owl#incompatibleWith>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `G` = default\_graph
 
@@ -8238,7 +8254,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8246,7 +8262,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#Thing> [same as] <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -8254,7 +8270,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -8262,7 +8278,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#Class> [same as] <http://www.w3.org/2002/07/owl#Class>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -8270,7 +8286,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -8278,7 +8294,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> [same as] <http://www.w3.org/2002/07/owl#Nothing>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -8286,7 +8302,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#Nothing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -8294,7 +8310,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> [same as] <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -8302,7 +8318,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `O` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -8310,7 +8326,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> [same as] <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -8318,7 +8334,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `O` = [required clearance], `G` = default\_graph
 
@@ -8326,7 +8342,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> [same as] <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -8334,7 +8350,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8342,7 +8358,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> [same as] <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8350,7 +8366,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8358,7 +8374,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#long> [same as] <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -8366,7 +8382,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#long>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8374,7 +8390,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#int> [same as] <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -8382,7 +8398,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#int>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8390,7 +8406,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#short> [same as] <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -8398,7 +8414,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#short>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8406,7 +8422,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> [same as] <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -8414,7 +8430,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#byte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8422,7 +8438,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> [same as] <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -8430,7 +8446,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8438,7 +8454,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> [same as] <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -8446,7 +8462,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8454,7 +8470,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> [same as] <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -8462,7 +8478,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8470,7 +8486,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> [same as] <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -8478,7 +8494,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8486,7 +8502,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> [same as] <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -8494,7 +8510,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8502,7 +8518,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> [same as] <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -8510,7 +8526,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8518,7 +8534,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> [same as] <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -8526,7 +8542,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8534,7 +8550,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> [same as] <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -8542,7 +8558,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8550,7 +8566,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> [same as] <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -8558,7 +8574,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#decimal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8566,7 +8582,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#float> [same as] <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -8574,7 +8590,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#float>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8582,7 +8598,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#double> [same as] <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -8590,7 +8606,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#double>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8598,7 +8614,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> [same as] <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -8606,7 +8622,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#boolean>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8614,7 +8630,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#string> [same as] <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -8622,7 +8638,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#string>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8630,7 +8646,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> [same as] <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -8638,7 +8654,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8646,7 +8662,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#token> [same as] <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -8654,7 +8670,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#token>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8662,7 +8678,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#language> [same as] <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -8670,7 +8686,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#language>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8678,7 +8694,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> [same as] <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -8686,7 +8702,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#Name>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8694,7 +8710,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> [same as] <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -8702,7 +8718,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NCName>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8710,7 +8726,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> [same as] <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -8718,7 +8734,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8726,7 +8742,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> [same as] <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -8734,7 +8750,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#anyURI>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8742,7 +8758,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#date> [same as] <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -8750,7 +8766,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#date>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8758,7 +8774,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> [same as] <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -8766,7 +8782,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTime>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8774,7 +8790,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> [same as] <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -8782,7 +8798,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8790,7 +8806,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#time> [same as] <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -8798,7 +8814,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#time>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8806,7 +8822,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> [same as] <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -8814,7 +8830,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8822,7 +8838,7 @@ Clause 691:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> [same as] <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -8830,7 +8846,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8838,7 +8854,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -8846,7 +8862,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8854,7 +8870,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -8862,7 +8878,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8870,7 +8886,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -8878,7 +8894,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8886,7 +8902,7 @@ Clause 691:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> [same as] <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -8894,7 +8910,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8902,7 +8918,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> [same as] <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -8910,7 +8926,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8918,7 +8934,7 @@ Clause 691:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> [same as] <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 1139:
+Clause 1148:
 
 `X` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -8926,7 +8942,7 @@ Clause 1139:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#differentFrom'), 'default_graph')`
 
-Clause 691:
+Clause 700:
 
 `S` = <http://www.w3.org/2002/07/owl#differentFrom>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -8934,7 +8950,7 @@ Clause 691:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `D` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -8943,7 +8959,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `D` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -8952,7 +8968,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `D` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -8961,7 +8977,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `D` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -8970,7 +8986,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -8979,7 +8995,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `D` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -8988,7 +9004,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `D` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -8997,7 +9013,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `D` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -9006,7 +9022,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `D` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -9015,7 +9031,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -9024,7 +9040,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -9033,7 +9049,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -9042,7 +9058,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -9051,7 +9067,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -9060,7 +9076,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -9069,7 +9085,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `D` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -9078,7 +9094,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9087,7 +9103,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/2002/07/owl#differentFrom>, `D` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -9096,7 +9112,7 @@ Clause 1213:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `D` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -9105,7 +9121,7 @@ Clause 1213:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `D` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -9114,7 +9130,7 @@ Clause 1213:
 
 ### [same as] <http://www.w3.org/2002/07/owl#equivalentProperty> [same as]
 
-Clause 1213:
+Clause 1222:
 
 `C` = [same as], `D` = [same as], `G` = default\_graph
 
@@ -9123,7 +9139,7 @@ Clause 1213:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/2002/07/owl#equivalentClass>, `D` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -9132,7 +9148,7 @@ Clause 1213:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 1213:
+Clause 1222:
 
 `C` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `D` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -9141,7 +9157,7 @@ Clause 1213:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 2
 
@@ -9150,7 +9166,7 @@ Clause 1117:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 3
 
@@ -9159,7 +9175,7 @@ Clause 1117:
 
 ### 8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 8
 
@@ -9168,7 +9184,7 @@ Clause 1117:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 1
 
@@ -9177,7 +9193,7 @@ Clause 1117:
 
 ### 4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 4
 
@@ -9186,7 +9202,7 @@ Clause 1117:
 
 ### 5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 5
 
@@ -9195,7 +9211,7 @@ Clause 1117:
 
 ### 6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 6
 
@@ -9204,7 +9220,7 @@ Clause 1117:
 
 ### 7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 1117:
+Clause 1126:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 7
 
@@ -9213,7 +9229,7 @@ Clause 1117:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1127:
+Clause 1136:
 
 `X` = 2, `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9221,7 +9237,7 @@ Clause 1127:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9229,7 +9245,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9237,7 +9253,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9245,7 +9261,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9253,7 +9269,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9261,7 +9277,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9269,7 +9285,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9277,7 +9293,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9285,7 +9301,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9293,7 +9309,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9301,7 +9317,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9309,7 +9325,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9317,7 +9333,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9325,7 +9341,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9333,7 +9349,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9341,7 +9357,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9349,7 +9365,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9357,7 +9373,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9365,7 +9381,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9373,7 +9389,7 @@ Clause 1133:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9381,7 +9397,7 @@ Clause 1133:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9389,7 +9405,7 @@ Clause 1133:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9397,7 +9413,7 @@ Clause 1133:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 1133:
+Clause 1142:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9405,7 +9421,7 @@ Clause 1133:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -9413,7 +9429,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -9421,7 +9437,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -9429,7 +9445,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -9437,7 +9453,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -9445,7 +9461,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -9453,7 +9469,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -9461,7 +9477,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -9469,7 +9485,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -9477,7 +9493,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -9485,7 +9501,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -9493,7 +9509,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -9501,7 +9517,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -9509,7 +9525,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -9517,7 +9533,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -9525,7 +9541,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -9533,7 +9549,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -9541,7 +9557,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -9549,7 +9565,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -9557,7 +9573,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -9565,7 +9581,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -9573,7 +9589,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -9581,7 +9597,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -9589,7 +9605,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -9597,7 +9613,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -9605,7 +9621,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -9613,7 +9629,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -9621,7 +9637,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -9629,7 +9645,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -9637,7 +9653,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -9645,7 +9661,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -9653,7 +9669,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -9661,7 +9677,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -9669,7 +9685,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -9677,7 +9693,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -9685,7 +9701,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -9693,7 +9709,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -9701,7 +9717,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -9709,7 +9725,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -9717,7 +9733,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -9725,7 +9741,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -9733,7 +9749,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -9741,7 +9757,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -9749,7 +9765,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -9757,7 +9773,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -9765,7 +9781,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -9773,7 +9789,7 @@ Clause 1136:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 1136:
+Clause 1145:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -9781,7 +9797,7 @@ Clause 1136:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -9790,7 +9806,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -9799,7 +9815,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `D` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -9808,7 +9824,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `D` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -9817,7 +9833,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `D` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -9826,7 +9842,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `D` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -9835,7 +9851,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -9844,7 +9860,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `D` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -9853,7 +9869,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `D` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -9862,7 +9878,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `D` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -9871,7 +9887,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `D` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -9880,7 +9896,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -9889,7 +9905,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `D` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -9898,7 +9914,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `D` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -9907,7 +9923,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `D` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -9916,7 +9932,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -9925,7 +9941,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `D` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -9934,7 +9950,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -9943,7 +9959,7 @@ Clause 1211:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -9952,7 +9968,7 @@ Clause 1211:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -9961,7 +9977,7 @@ Clause 1211:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -9970,7 +9986,7 @@ Clause 1211:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -9979,7 +9995,7 @@ Clause 1211:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 1211:
+Clause 1220:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -9988,7 +10004,7 @@ Clause 1211:
 
 ### `ent_literal(literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `_1` = [same as], `T` = `literal('z6MkruN97dpmh9qD9c4fc5xEwCsCjtR79Dxt4AQ4MnGr6uH9', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -9997,7 +10013,7 @@ Clause 1232:
 
 ### `ent_literal(literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`, `_1` = [same as], `T` = `literal('z6MkijzS4hWVi4nKC6RtGyxN8mDVUG6asizJsgZjn2LYJrUH', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -10006,7 +10022,7 @@ Clause 1232:
 
 ### `ent_literal(literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`, `_1` = [same as], `T` = `literal('z6Mkv4vBNupKycMdz1vhGQqQz3emXGtaQkQzQiwZAy8akNYz', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -10015,7 +10031,7 @@ Clause 1232:
 
 ### `ent_literal(literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase')), 'default_graph')`
 
-Clause 1232:
+Clause 1241:
 
 `_0` = `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`, `_1` = [same as], `T` = `literal('z6Mkn8Q45RBXH6BaUt5WEBQ9g8K8jFanvMwTzLyvGHtY2cNm', datatype('https://w3id.org/security#multibase'))`, `G` = default\_graph
 
@@ -10024,7 +10040,7 @@ Clause 1232:
 
 ### `ent_keyed(ent_number(decimal(2, 0)), 2, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 2, `_1` = [same as], `T` = 2, `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`
 
@@ -10033,7 +10049,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(3, 0)), 3, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 3, `_1` = [same as], `T` = 3, `G` = default\_graph, `K` = `ent_number(decimal(3, 0))`
 
@@ -10042,7 +10058,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(8, 0)), 8, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 8, `_1` = [same as], `T` = 8, `G` = default\_graph, `K` = `ent_number(decimal(8, 0))`
 
@@ -10051,7 +10067,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(1, 0)), 1, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 1, `_1` = [same as], `T` = 1, `G` = default\_graph, `K` = `ent_number(decimal(1, 0))`
 
@@ -10060,7 +10076,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(4, 0)), 4, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 4, `_1` = [same as], `T` = 4, `G` = default\_graph, `K` = `ent_number(decimal(4, 0))`
 
@@ -10069,7 +10085,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(5, 0)), 5, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 5, `_1` = [same as], `T` = 5, `G` = default\_graph, `K` = `ent_number(decimal(5, 0))`
 
@@ -10078,7 +10094,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(6, 0)), 6, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 6, `_1` = [same as], `T` = 6, `G` = default\_graph, `K` = `ent_number(decimal(6, 0))`
 
@@ -10087,7 +10103,7 @@ Clause 1235:
 
 ### `ent_keyed(ent_number(decimal(7, 0)), 7, 'default_graph')`
 
-Clause 1235:
+Clause 1244:
 
 `_0` = 7, `_1` = [same as], `T` = 7, `G` = default\_graph, `K` = `ent_number(decimal(7, 0))`
 
@@ -10096,7 +10112,7 @@ Clause 1235:
 
 ### `ent_stated(ent_number(decimal(8, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#stream>, `_1` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `T` = 8, `G` = default\_graph, `K` = `ent_number(decimal(8, 0))`
 
@@ -10105,7 +10121,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(1, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `_1` = [number], `T` = 1, `G` = default\_graph, `K` = `ent_number(decimal(1, 0))`
 
@@ -10114,7 +10130,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(4, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `_1` = [number], `T` = 4, `G` = default\_graph, `K` = `ent_number(decimal(4, 0))`
 
@@ -10123,7 +10139,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(5, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `_1` = [number], `T` = 5, `G` = default\_graph, `K` = `ent_number(decimal(5, 0))`
 
@@ -10132,7 +10148,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(6, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `_1` = [number], `T` = 6, `G` = default\_graph, `K` = `ent_number(decimal(6, 0))`
 
@@ -10141,7 +10157,7 @@ Clause 1251:
 
 ### `ent_stated(ent_number(decimal(7, 0)), 'default_graph')`
 
-Clause 1251:
+Clause 1260:
 
 `_0` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `_1` = [number], `T` = 7, `G` = default\_graph, `K` = `ent_number(decimal(7, 0))`
 
@@ -10174,7 +10190,7 @@ Clause 8, line 64:
 
 ### sameAs([finance], <https://example.org/badges#hr>, <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>)
 
-Clause 343, line 25:
+Clause 352, line 25:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `S` = [finance], `O` = <https://example.org/badges#hr>, `G` = default\_graph, `V` = <https://example.org/badges#hr>
 
@@ -10191,7 +10207,7 @@ Clause 9, line 68:
 
 ### claimedMinimum([finance], 1, <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>)
 
-Clause 346, line 26:
+Clause 355, line 26:
 
 `M` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `S` = [finance], `O` = 1, `G` = default\_graph, `V` = 1
 
@@ -10200,7 +10216,7 @@ Clause 346, line 26:
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, <https://example.org/badges#hrKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `O` = <https://example.org/badges#hrKey>, `G` = default\_graph, `V` = <https://example.org/badges#hrKey>
 
@@ -10210,11 +10226,11 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3/payload> [verified key] <https://example.org/badges#hrKey>
 
-Clause 518.
+Clause 527.
 
 ### signed(<urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, <https://example.org/badges#malloryKey>)
 
-Clause 352, line 33:
+Clause 361, line 33:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `O` = <https://example.org/badges#malloryKey>, `G` = default\_graph, `V` = <https://example.org/badges#malloryKey>
 
@@ -10224,11 +10240,11 @@ Clause 352, line 33:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message4/payload> [verified key] <https://example.org/badges#malloryKey>
 
-Clause 519.
+Clause 528.
 
 ### holder(<https://example.org/badges#malloryKey>, [Mallory])
 
-Clause 354, line 38:
+Clause 363, line 38:
 
 `S` = <https://example.org/badges#malloryKey>, `O` = [Mallory], `G` = default\_graph, `V` = [Mallory]
 
@@ -10308,7 +10324,7 @@ Clause 11, line 79:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message4>, <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>
 
@@ -10318,7 +10334,7 @@ Clause 348, line 31:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message4>, 4)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message4>, `O` = 4, `G` = default\_graph, `V` = 4
 
@@ -10347,7 +10363,7 @@ Clause 11, line 79:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message5>, <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>
 
@@ -10357,7 +10373,7 @@ Clause 348, line 31:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message5>, 5)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message5>, `O` = 5, `G` = default\_graph, `V` = 5
 
@@ -10386,7 +10402,7 @@ Clause 11, line 79:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message3>, <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>
 
@@ -10396,7 +10412,7 @@ Clause 348, line 31:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message3>, 3)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message3>, `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -10406,7 +10422,7 @@ Clause 350, line 32:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message3> [number] 3
 
-Clause 387.
+Clause 396.
 
 ### question 3(6, [required clearance])
 
@@ -10429,7 +10445,7 @@ Clause 11, line 79:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message6>, <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>
 
@@ -10439,7 +10455,7 @@ Clause 348, line 31:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message6>, 6)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message6>, `O` = 6, `G` = default\_graph, `V` = 6
 
@@ -10449,7 +10465,7 @@ Clause 350, line 32:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message1>, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>
 
@@ -10459,7 +10475,7 @@ Clause 348, line 31:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message2>, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>
 
@@ -10469,7 +10485,7 @@ Clause 348, line 31:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message7>, <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>
 
@@ -10479,7 +10495,7 @@ Clause 348, line 31:
 
 ### payload(<urn:eyemind:message-log:signed-badges-md.trig#message8>, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-Clause 348, line 31:
+Clause 357, line 31:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `O` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, `G` = default\_graph, `V` = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>
 
@@ -10489,7 +10505,7 @@ Clause 348, line 31:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message1>, 1)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message1>, `O` = 1, `G` = default\_graph, `V` = 1
 
@@ -10499,7 +10515,7 @@ Clause 350, line 32:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message2>, 2)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message2>, `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -10509,11 +10525,11 @@ Clause 350, line 32:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message2> [number] 2
 
-Clause 381.
+Clause 390.
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message7>, 7)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message7>, `O` = 7, `G` = default\_graph, `V` = 7
 
@@ -10523,7 +10539,7 @@ Clause 350, line 32:
 
 ### number(<urn:eyemind:message-log:signed-badges-md.trig#message8>, 8)
 
-Clause 350, line 32:
+Clause 359, line 32:
 
 `S` = <urn:eyemind:message-log:signed-badges-md.trig#message8>, `O` = 8, `G` = default\_graph, `V` = 8
 
@@ -10533,21 +10549,109 @@ Clause 350, line 32:
 
 ### <urn:eyemind:message-log:signed-badges-md.trig#message8> [number] 8
 
-Clause 417.
+Clause 426.
+
+### check 1 holds([Alice], [finance])
+
+Clause 23, line 127:
+
+?person = [Alice], ?department = [finance], ?level = 3, ?message = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, ?key = <https://example.org/badges#hrKey>
+
+- granted([Alice], [finance])
+- clearance([Alice], 3, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
+- signed(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, <https://example.org/badges#hrKey>)
+- holder(<https://example.org/badges#hrKey>, [HR office])
+
+### check 1 holds([Alice], [payroll])
+
+Clause 23, line 127:
+
+?person = [Alice], ?department = [payroll], ?level = 3, ?message = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, ?key = <https://example.org/badges#hrKey>
+
+- granted([Alice], [payroll])
+- clearance([Alice], 3, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
+- signed(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, <https://example.org/badges#hrKey>)
+- holder(<https://example.org/badges#hrKey>, [HR office])
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, ?statement = [requester], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, ?statement = [requester], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, ?statement = [department], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, ?statement = [department], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, ?statement = [clearance], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
+Clause 27, line 135:
+
+?message = <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, ?statement = [same as], ?department = ?A, ?level = ?B, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+- every \[?A, ?B\] for claimedMinimum(?A, ?B, <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>): \[\]
+- 0 = count(\[\])
+- 0 = 0
 
 ## Derived facts
 
-### question 1(?A, ?B)
+### question 1(?C, ?D)
 
 - question 1([Alice], [finance])
 - question 1([Alice], [payroll])
 
-### granted(?A, ?B)
+### granted(?C, ?D)
 
 - granted([Alice], [finance])
 - granted([Alice], [payroll])
 
-### asks(?A, ?B, ?C)
+### asks(?C, ?D, ?E)
 
 - asks([Alice], [finance], <https://example.org/badges#request1>)
 - asks([Mallory], [finance], <https://example.org/badges#request2>)
@@ -10555,14 +10659,14 @@ Clause 417.
 - asks([Alice], [payroll], <https://example.org/badges#request4>)
 - asks([Mallory], [payroll], <https://example.org/badges#request5>)
 
-### clearance(?A, ?B, ?C)
+### clearance(?C, ?D, ?E)
 
 - clearance([Alice], 3, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 - clearance([Mallory], 2, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 - clearance([Mallory], 3, <urn:eyemind:message-log:signed-badges-md.trig#message4/payload>)
 - clearance([Bob], 3, <urn:eyemind:message-log:signed-badges-md.trig#message5/payload>)
 
-### accepted(?A, ?B)
+### accepted(?C, ?D)
 
 - accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
 - accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
@@ -10571,13 +10675,13 @@ Clause 417.
 - accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
 - accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
 
-### minimum(?A, ?B)
+### minimum(?C, ?D)
 
 - minimum(<https://example.org/badges#hr>, 2)
 - minimum([finance], 3)
 - minimum([payroll], 3)
 
-### requester(?A, ?B, ?C)
+### requester(?C, ?D, ?E)
 
 - requester(<https://example.org/badges#request1>, [Alice], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 - requester(<https://example.org/badges#request2>, [Mallory], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
@@ -10585,7 +10689,7 @@ Clause 417.
 - requester(<https://example.org/badges#request4>, [Alice], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 - requester(<https://example.org/badges#request5>, [Mallory], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-### department(?A, ?B, ?C)
+### department(?C, ?D, ?E)
 
 - department(<https://example.org/badges#request1>, [finance], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
 - department(<https://example.org/badges#request2>, [finance], <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
@@ -10593,7 +10697,7 @@ Clause 417.
 - department(<https://example.org/badges#request4>, [payroll], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 - department(<https://example.org/badges#request5>, [payroll], <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-### `rdf(A, B, C, D)`
+### `rdf(C, D, E, F)`
 
 - `rdf(iri('https://example.org/badges#requiredClearance'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
 - `rdf(iri('https://w3id.org/security#controller'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
@@ -11459,7 +11563,7 @@ Clause 417.
 - `rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')`
 - `rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')`
 
-### `ent_node(A, B)`
+### `ent_node(C, D)`
 
 - `ent_node(iri('https://example.org/badges#hr'), 'default_graph')`
 - `ent_node(iri('https://example.org/badges#requiredClearance'), 'default_graph')`
@@ -11671,15 +11775,15 @@ Clause 417.
 - `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')`
 - `ent_node(iri('http://www.w3.org/2002/07/owl#differentFrom'), 'default_graph')`
 
-### `ent_graph(A)`
+### `ent_graph(C)`
 
 - `ent_graph('default_graph')`
 
-### `ent_qualified(A, B, C, D, E, F)`
+### `ent_qualified(C, D, E, F, G, H)`
 
 No answers.
 
-### `ent_literal(A, B)`
+### `ent_literal(C, D)`
 
 - `ent_literal(2, 'default_graph')`
 - `ent_literal(3, 'default_graph')`
@@ -11694,7 +11798,7 @@ No answers.
 - `ent_literal(6, 'default_graph')`
 - `ent_literal(7, 'default_graph')`
 
-### `ent_keyed(A, B, C)`
+### `ent_keyed(C, D, E)`
 
 - `ent_keyed(ent_number(decimal(2, 0)), 2, 'default_graph')`
 - `ent_keyed(ent_number(decimal(3, 0)), 3, 'default_graph')`
@@ -11705,7 +11809,7 @@ No answers.
 - `ent_keyed(ent_number(decimal(6, 0)), 6, 'default_graph')`
 - `ent_keyed(ent_number(decimal(7, 0)), 7, 'default_graph')`
 
-### `ent_stated(A, B)`
+### `ent_stated(C, D)`
 
 - `ent_stated(ent_number(decimal(2, 0)), 'default_graph')`
 - `ent_stated(ent_number(decimal(3, 0)), 'default_graph')`
@@ -11716,7 +11820,7 @@ No answers.
 - `ent_stated(ent_number(decimal(6, 0)), 'default_graph')`
 - `ent_stated(ent_number(decimal(7, 0)), 'default_graph')`
 
-### says(?A, ?B)
+### says(?C, ?D)
 
 - says(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
 - says(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
@@ -11729,7 +11833,7 @@ No answers.
 - says(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
 - says(<urn:eyemind:message-log:signed-badges-md.trig#message6/payload>, [required clearance])
 
-### signed(?A, ?B)
+### signed(?C, ?D)
 
 - signed(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, <https://example.org/badges#hrKey>)
 - signed(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, <https://example.org/badges#readerKey>)
@@ -11738,54 +11842,54 @@ No answers.
 - signed(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, <https://example.org/badges#securityKey>)
 - signed(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, <https://example.org/badges#readerKey>)
 
-### holder(?A, ?B)
+### holder(?C, ?D)
 
 - holder(<https://example.org/badges#hrKey>, [HR office])
 - holder(<https://example.org/badges#readerKey>, [badge readers])
 - holder(<https://example.org/badges#securityKey>, [security office])
 - holder(<https://example.org/badges#malloryKey>, [Mallory])
 
-### sameAs(?A, ?B, ?C)
+### sameAs(?C, ?D, ?E)
 
 - sameAs([finance], <https://example.org/badges#hr>, <urn:eyemind:message-log:signed-badges-md.trig#message3/payload>)
 - sameAs([payroll], [finance], <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 
-### claimedMinimum(?A, ?B, ?C)
+### claimedMinimum(?C, ?D, ?E)
 
 - claimedMinimum([finance], 1, <urn:eyemind:message-log:signed-badges-md.trig#message6/payload>)
 
-### requires(?A, ?B)
+### requires(?C, ?D)
 
 - requires(<https://example.org/badges#hr>, 2)
 - requires([finance], 3)
 
-### question 2(?A, ?B)
+### question 2(?C, ?D)
 
 - question 2([Mallory], [finance])
 - question 2([Bob], [finance])
 - question 2([Mallory], [payroll])
 
-### refused(?A, ?B)
+### refused(?C, ?D)
 
 - refused([Mallory], [finance])
 - refused([Bob], [finance])
 - refused([Mallory], [payroll])
 
-### question 3(?A, ?B)
+### question 3(?C, ?D)
 
 - question 3(4, [clearance])
 - question 3(5, [clearance])
 - question 3(3, [same as])
 - question 3(6, [required clearance])
 
-### ignored(?A, ?B)
+### ignored(?C, ?D)
 
 - ignored(4, [clearance])
 - ignored(5, [clearance])
 - ignored(3, [same as])
 - ignored(6, [required clearance])
 
-### payload(?A, ?B)
+### payload(?C, ?D)
 
 - payload(<urn:eyemind:message-log:signed-badges-md.trig#message1>, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
 - payload(<urn:eyemind:message-log:signed-badges-md.trig#message2>, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
@@ -11796,7 +11900,7 @@ No answers.
 - payload(<urn:eyemind:message-log:signed-badges-md.trig#message7>, <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
 - payload(<urn:eyemind:message-log:signed-badges-md.trig#message8>, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
 
-### number(?A, ?B)
+### number(?C, ?D)
 
 - number(<urn:eyemind:message-log:signed-badges-md.trig#message1>, 1)
 - number(<urn:eyemind:message-log:signed-badges-md.trig#message2>, 2)
@@ -11806,6 +11910,28 @@ No answers.
 - number(<urn:eyemind:message-log:signed-badges-md.trig#message6>, 6)
 - number(<urn:eyemind:message-log:signed-badges-md.trig#message7>, 7)
 - number(<urn:eyemind:message-log:signed-badges-md.trig#message8>, 8)
+
+### check 1 holds(?C, ?D)
+
+- check 1 holds([Alice], [finance])
+- check 1 holds([Alice], [payroll])
+
+### check 1 fails(?C, ?D)
+
+No answers.
+
+### check 2 holds(?C, ?D)
+
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
+### check 2 fails(?C, ?D)
+
+No answers.
 
 ## Calls
 
@@ -37509,6 +37635,105 @@ No.
 ### md:made(8, ?O64)
 
 - md:made(8, 8)
+
+### check 1 holds(?P64, ?Q64)
+
+- check 1 holds([Alice], [finance])
+- check 1 holds([Alice], [payroll])
+
+### holder(<https://example.org/badges#hrKey>, [HR office])
+
+Yes.
+
+### check 1 fails(?R64, ?S64)
+
+No answers.
+
+### check 1 holds([Alice], [finance])
+
+Yes.
+
+### check 1 holds([Alice], [payroll])
+
+Yes.
+
+### check 2 holds(?T64, ?U64)
+
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
+### accepted(?V64, ?W64)
+
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+- accepted(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
+### claimedMinimum(?X64, ?Y64, <urn:eyemind:message-log:signed-badges-md.trig#message2/payload>)
+
+No answers.
+
+### md:count("\[\]", ?Z64)
+
+- md:count("\[\]", 0)
+
+### md:compare(eq, 0, 0)
+
+Yes.
+
+### md:order(0, 0, ?A65)
+
+- md:order(0, 0, "=")
+
+### md:srl\_compare(0, 0, ?B65)
+
+- md:srl\_compare(0, 0, "=")
+
+### claimedMinimum(?X64, ?Y64, <urn:eyemind:message-log:signed-badges-md.trig#message8/payload>)
+
+No answers.
+
+### claimedMinimum(?X64, ?Y64, <urn:eyemind:message-log:signed-badges-md.trig#message1/payload>)
+
+No answers.
+
+### claimedMinimum(?X64, ?Y64, <urn:eyemind:message-log:signed-badges-md.trig#message7/payload>)
+
+No answers.
+
+### check 2 fails(?C65, ?D65)
+
+No answers.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [requester])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [requester])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message2/payload>, [department])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message8/payload>, [department])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message1/payload>, [clearance])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:signed-badges-md.trig#message7/payload>, [same as])
+
+Yes.
 
 [Alice]: https://example.org/badges#alice
 [finance]: https://example.org/badges#finance

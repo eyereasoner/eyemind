@@ -88,6 +88,14 @@ waits until the library has repaired it.
 - onList(?title)
 - waiting(?title, ?reason)
 
+## Checks
+
+A book on the list has nothing to wait for.
+
+### onList(?title)
+
+- 0 = count(waiting(?title, ?reason))
+
 ## Expectations
 
 - [x] onList(Moby Whale)
@@ -113,6 +121,12 @@ waits until the library has repaired it.
 ### waiting(?title, ?reason)
 
 - waiting(Rivers of Ice, Name an author.)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] onList(?title): holds for 2 answers, shares the rules of suitable
 ```
 
 No record mentions science. *Moby Whale* is on the list because whales fall

@@ -17,6 +17,11 @@
 - unused(5, changed after it was signed)
 - unused(6, signed with a key that nobody else has checked)
 
+## Check results
+
+- [x] mayUse(?person, ?machine): holds for 2 answers, shares the rules of accepted, meantFor, signer and about
+- [x] accepted(?message, ?statement): holds for 5 answers, shares nothing
+
 [Alice]: https://example.org/workshop#alice
 [laser cutter]: https://example.org/workshop#laserCutter
 [Carol]: https://example.org/workshop#carol

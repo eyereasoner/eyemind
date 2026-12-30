@@ -14,6 +14,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 No.
 
+## Check results
+
+- [x] reachable(?stop): holds for 3 answers, shares only train and closed
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -68,6 +68,16 @@ A green car and an inspected one are both accounted for.
 - open green(?car)
 - open inspect(?car)
 
+## Checks
+
+Every car is accounted for, and neither reason is settled.
+
+### car(?car)
+
+- certain accounted_for(?car)
+- not certain green(?car)
+- not certain inspect(?car)
+
 ## Expectations
 
 - [x] certain accounted_for(beetle)
@@ -90,6 +100,12 @@ A green car and an inspected one are both accounted for.
 ### open inspect(?car)
 
 - open inspect(beetle): accounted\_for(beetle), green(beetle), never blue(beetle), never inspect(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

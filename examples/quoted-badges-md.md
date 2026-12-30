@@ -43,6 +43,24 @@ message. The fourth has no such place, so only the background can state it.
 - granted(?request, ?person)
 - refused(?request, ?person)
 
+## Checks
+
+Compare the other way around. Whoever is refused has too low a clearance, and
+is not refused because something is missing from the message.
+
+### refused(?request, ?person)
+
+- department(?request, ?department, ?message)
+- clearance(?person, ?level, ?message)
+- requires(?department, ?minimum)
+- ?level < ?minimum
+
+A department has one requirement, whatever the messages say.
+
+### requires(?department, ?level)
+
+- 1 = count(requires(?department, ?any))
+
 ## Expectations
 
 - [x] granted([request 1], [Dave])

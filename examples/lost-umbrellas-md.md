@@ -56,6 +56,19 @@ Two candidates for one item means that somebody has to look closer.
 - disputed(?item)
 - keep(?item)
 
+## Checks
+
+Count the people for each thing: one when we hand it back, and none when we
+keep it.
+
+### handBack(?item, ?person)
+
+- 1 = count(candidate(?item, ?anybody))
+
+### keep(?item)
+
+- 0 = count(candidate(?item, ?anybody))
+
 ## Expectations
 
 A name on this page is the same thing under any label.

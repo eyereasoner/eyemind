@@ -51,6 +51,14 @@ A member of a class is also a member of every class around it.
 
 - [type]([Socrates], ?class)
 
+## Checks
+
+Read the first premise directly: every human is mortal.
+
+### [type](?human, [Human])
+
+- [type](?human, [Mortal])
+
 ## Expectations
 
 Socrates is mortal. The class of humans is not a mortal itself.
@@ -77,6 +85,12 @@ Socrates is mortal. The class of humans is not a mortal itself.
 [Socrates]: http://example.org/socrates#Socrates
 [Human]: http://example.org/socrates#Human
 [Mortal]: http://example.org/socrates#Mortal
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] [type](?human, [Human]): holds for 1 answer, shares the rules of [type]
 ```
 
 The first class was given, and the second follows from the rule. The answer uses

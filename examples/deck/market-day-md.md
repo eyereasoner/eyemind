@@ -85,6 +85,15 @@ two facts, so both count.
 - difference(?day, ?missing)
 - average(?amount)
 
+## Checks
+
+Turn the average around. Times the number of sales, it must give the price of
+everything sold, added up without looking at the days.
+
+### average(?amount)
+
+- ?amount * count(sale(?receipt, ?day, ?product, ?pieces)) = sum(?pieces * ?price for sale(?receipt, ?day, ?product, ?pieces), price(?product, ?price))
+
 ## Expectations
 
 - [x] takings(Saturday, 19.55)
@@ -108,6 +117,12 @@ two facts, so both count.
 ### average(?amount)
 
 - average(9.41)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] average(?amount): holds for 1 answer, shares only sale and price
 ```
 
 ## What the proof establishes

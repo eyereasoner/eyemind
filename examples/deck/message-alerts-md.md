@@ -61,6 +61,18 @@ An alert belongs to the message that reports the high temperature.
 
 - alert(?number, ?sensor, ?degrees)
 
+## Checks
+
+Look in the message with that number. It reports one temperature, the one of
+the alert, so no reading comes from another message.
+
+### alert(?number, ?sensor, ?degrees)
+
+- offset(?message, ?number)
+- payload(?message, ?payload)
+- temperature(?reading, ?degrees, ?payload)
+- 1 = count(temperature(?any, ?value, ?payload))
+
 ## Expectations
 
 - [x] alert(2, [sensor A], 29)
@@ -78,6 +90,12 @@ An alert belongs to the message that reports the high temperature.
 ### alert(?number, ?sensor, ?degrees)
 
 - alert(2, [sensor A], 29)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] alert(?number, ?sensor, ?degrees): holds for 1 answer, shares only offset, payload and temperature
 ```
 
 The second message is above the limit of 25 degrees. The last and cooler

@@ -12,6 +12,14 @@
 
 No.
 
+## Check results
+
+### reachable(?stop)
+
+- [x] reachable(Market)
+- [x] reachable(Park)
+- [x] reachable(East Pier)
+
 ## Steps
 
 ### question 1(Market)
@@ -109,6 +117,36 @@ Clause 8, line 24:
 - train(Museum, Hill)
 - not closed(Hill)
 
+### check 1 holds(Market)
+
+Clause 15, line 47:
+
+?stop = Market, ?from = Depot
+
+- reachable(Market)
+- train(Depot, Market)
+- not closed(Market)
+
+### check 1 holds(Park)
+
+Clause 15, line 47:
+
+?stop = Park, ?from = Market
+
+- reachable(Park)
+- train(Market, Park)
+- not closed(Park)
+
+### check 1 holds(East Pier)
+
+Clause 15, line 47:
+
+?stop = East Pier, ?from = Park
+
+- reachable(East Pier)
+- train(Park, East Pier)
+- not closed(East Pier)
+
 ## Derived facts
 
 ### question 1(?A)
@@ -134,6 +172,16 @@ Clause 8, line 24:
 ### "$answer:1"
 
 No.
+
+### check 1 holds(?A)
+
+- check 1 holds(Market)
+- check 1 holds(Park)
+- check 1 holds(East Pier)
+
+### check 1 fails(?A)
+
+No answers.
 
 ## Calls
 
@@ -173,6 +221,28 @@ No.
 ### reachable(Hill)
 
 No.
+
+### check 1 holds(?E)
+
+- check 1 holds(Market)
+- check 1 holds(Park)
+- check 1 holds(East Pier)
+
+### check 1 fails(?F)
+
+No answers.
+
+### check 1 holds(Market)
+
+Yes.
+
+### check 1 holds(Park)
+
+Yes.
+
+### check 1 holds(East Pier)
+
+Yes.
 
 ### reachable(East Pier)
 

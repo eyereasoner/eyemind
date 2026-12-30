@@ -43,6 +43,18 @@ Two properties would make a car beautiful, and no car is.
 - certain green(?car)
 - certain never pretty(?car)
 
+## Checks
+
+Nothing stays open. Every car has one colour and one property, and the other
+two are ruled out.
+
+### car(?car)
+
+- certain green(?car)
+- certain never blue(?car)
+- certain nice(?car)
+- certain never pretty(?car)
+
 ## Expectations
 
 - [x] certain nice(beetle)

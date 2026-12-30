@@ -18,6 +18,11 @@
 - ignored(5, [clearance])
 - ignored(6, [required clearance])
 
+## Check results
+
+- [x] granted(?person, ?department): holds for 2 answers, shares only clearance, signed and holder
+- [x] accepted(?message, ?statement): holds for 6 answers, shares only claimedMinimum
+
 [Alice]: https://example.org/badges#alice
 [finance]: https://example.org/badges#finance
 [payroll]: https://example.org/badges#payroll

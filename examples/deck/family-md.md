@@ -58,6 +58,17 @@ A parent is an ancestor. The second rule extends that relationship one generatio
 - ancestor(Alice, ?descendant)
 - ancestor(Ben, Finn)
 
+## Checks
+
+Look from both ends. An ancestor has a child, a descendant has a parent, and
+nobody descends from a descendant.
+
+### ancestor(?person, ?descendant)
+
+- parent(?person, ?child)
+- parent(?parent, ?descendant)
+- not ancestor(?descendant, ?person)
+
 ## Expectations
 
 - [x] ancestor(Alice, Eli)
@@ -75,6 +86,12 @@ A parent is an ancestor. The second rule extends that relationship one generatio
 - ancestor(Alice, Dana)
 - ancestor(Alice, Eli)
 - ancestor(Alice, Finn)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] ancestor(?person, ?descendant): holds for 9 answers, shares the rules of ancestor
 ```
 
 ## What the proof establishes

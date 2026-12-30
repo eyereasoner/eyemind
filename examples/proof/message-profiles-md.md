@@ -11,6 +11,17 @@
 
 - unknown(Carol)
 
+## Check results
+
+### known(?name, ?document, ?date)
+
+- [x] known(Alice, <https://alice.example/profile>, 2026-12-30)
+- [x] known(Bob, <https://bob.example/>, 2026-12-29)
+
+### unknown(?name)
+
+- [x] unknown(Carol)
+
 ## Steps
 
 ### question 1(Alice, <https://alice.example/profile>, 2026-12-30)
@@ -102,35 +113,85 @@ Clause 16, line 30 of file 1:
 
 - retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, <https://bob.example/>, 2026-12-29)
 
+### check 1 holds(Alice, <https://alice.example/profile>, 2026-12-30)
+
+Clause 24, line 48 of file 1:
+
+?name = Alice, ?document = <https://alice.example/profile>, ?date = 2026-12-30, ?anyDocument = ?A, ?anyDate = ?B, `List0` = \[\[<https://alice.example/profile>, 2026-12-30\]\], `Total0` = 1
+
+- known(Alice, <https://alice.example/profile>, 2026-12-30)
+- every \[?A, ?B\] for known(Alice, ?A, ?B): \[\[<https://alice.example/profile>, 2026-12-30\]\]
+- 1 = count(\[\[<https://alice.example/profile>, 2026-12-30\]\])
+- 1 = 1
+
+### check 1 holds(Bob, <https://bob.example/>, 2026-12-29)
+
+Clause 24, line 48 of file 1:
+
+?name = Bob, ?document = <https://bob.example/>, ?date = 2026-12-29, ?anyDocument = ?A, ?anyDate = ?B, `List0` = \[\[<https://bob.example/>, 2026-12-29\]\], `Total0` = 1
+
+- known(Bob, <https://bob.example/>, 2026-12-29)
+- every \[?A, ?B\] for known(Bob, ?A, ?B): \[\[<https://bob.example/>, 2026-12-29\]\]
+- 1 = count(\[\[<https://bob.example/>, 2026-12-29\]\])
+- 1 = 1
+
+### check 2 holds(Carol)
+
+Clause 28, line 54 of file 1:
+
+?name = Carol, ?document = ?C, ?date = ?D, `List0` = "\[\]", `Total0` = 0
+
+- unknown(Carol)
+- every \[?C, ?D\] for known(Carol, ?C, ?D): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
 ## Derived facts
 
-### question 1(?A, ?B, ?C)
+### question 1(?E, ?F, ?G)
 
 - question 1(Alice, <https://alice.example/profile>, 2026-12-30)
 - question 1(Bob, <https://bob.example/>, 2026-12-29)
 
-### known(?A, ?B, ?C)
+### known(?E, ?F, ?G)
 
 - known(Alice, <https://alice.example/profile>, 2026-12-30)
 - known(Bob, <https://bob.example/>, 2026-12-29)
 
-### retrieved(?A, ?B, ?C)
+### retrieved(?E, ?F, ?G)
 
 - retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, <https://alice.example/profile>, 2026-12-30)
 - retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, <https://bob.example/>, 2026-12-29)
 
-### question 2(?A)
+### question 2(?E)
 
 - question 2(Carol)
 
-### unknown(?A)
+### unknown(?E)
 
 - unknown(Carol)
 
-### traced(?A)
+### traced(?E)
 
 - traced(<urn:eyemind:message-log:message-profiles-md.trig#message1/payload>)
 - traced(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>)
+
+### check 1 holds(?E, ?F, ?G)
+
+- check 1 holds(Alice, <https://alice.example/profile>, 2026-12-30)
+- check 1 holds(Bob, <https://bob.example/>, 2026-12-29)
+
+### check 1 fails(?E, ?F, ?G)
+
+No answers.
+
+### check 2 holds(?E)
+
+- check 2 holds(Carol)
+
+### check 2 fails(?E)
+
+No answers.
 
 ## Calls
 
@@ -180,3 +241,80 @@ No.
 
 - retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message1/payload>, <https://alice.example/profile>, 2026-12-30)
 - retrieved(<urn:eyemind:message-log:message-profiles-md.trig#message2/payload>, <https://bob.example/>, 2026-12-29)
+
+### check 1 holds(?N, ?O, ?P)
+
+- check 1 holds(Alice, <https://alice.example/profile>, 2026-12-30)
+- check 1 holds(Bob, <https://bob.example/>, 2026-12-29)
+
+### known(Alice, ?Q, ?R)
+
+- known(Alice, <https://alice.example/profile>, 2026-12-30)
+
+### md:count(\[\[<https://alice.example/profile>, 2026-12-30\]\], ?S)
+
+- md:count(\[\[<https://alice.example/profile>, 2026-12-30\]\], 1)
+
+### md:compare(eq, 1, 1)
+
+Yes.
+
+### md:order(1, 1, ?T)
+
+- md:order(1, 1, "=")
+
+### md:srl\_compare(1, 1, ?U)
+
+- md:srl\_compare(1, 1, "=")
+
+### known(Bob, ?Q, ?R)
+
+- known(Bob, <https://bob.example/>, 2026-12-29)
+
+### md:count(\[\[<https://bob.example/>, 2026-12-29\]\], ?S)
+
+- md:count(\[\[<https://bob.example/>, 2026-12-29\]\], 1)
+
+### check 1 fails(?V, ?W, ?X)
+
+No answers.
+
+### check 1 holds(Alice, <https://alice.example/profile>, 2026-12-30)
+
+Yes.
+
+### check 1 holds(Bob, <https://bob.example/>, 2026-12-29)
+
+Yes.
+
+### check 2 holds(?Y)
+
+- check 2 holds(Carol)
+
+### known(Carol, ?Z, ?A1)
+
+No answers.
+
+### md:count("\[\]", ?B1)
+
+- md:count("\[\]", 0)
+
+### md:compare(eq, 0, 0)
+
+Yes.
+
+### md:order(0, 0, ?C1)
+
+- md:order(0, 0, "=")
+
+### md:srl\_compare(0, 0, ?D1)
+
+- md:srl\_compare(0, 0, "=")
+
+### check 2 fails(?E1)
+
+No answers.
+
+### check 2 holds(Carol)
+
+Yes.

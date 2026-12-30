@@ -12,6 +12,10 @@ No answers.
 
 - open inspect(beetle): blue(beetle), glossy(beetle), never green(beetle), never inspect(beetle), never matte(beetle)
 
+## Check results
+
+- [x] car(?car): holds for 1 answer, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

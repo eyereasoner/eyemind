@@ -43,6 +43,19 @@ Work rests on a person's contribution directly, or through anything it builds on
 
 - restsOn(?work, [Aaron Swartz])
 
+## Checks
+
+Every contributor counts for the work itself, and nobody gets credit without a
+contribution.
+
+### contributed(?person, ?work, ?source)
+
+- restsOn(?work, ?person)
+
+### restsOn(?work, ?person)
+
+- contributed(?person, ?origin, ?source)
+
 ## Expectations
 
 The last box stays empty. Markdown builds on HTML, and the rule never

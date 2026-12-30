@@ -55,6 +55,16 @@ Each passenger has an age, and a valid ticket or not.
 
 - discount(?person)
 
+## Checks
+
+The rules compare with two ages. This check uses one distance instead: the ages
+without a discount, 18 to 64, lie at most 23 years from 41.
+
+### discount(?person)
+
+- passenger(?person, ?age, true)
+- abs(?age - 41) > 23
+
 ## Expectations
 
 - [x] discount(Alice)
@@ -72,11 +82,17 @@ Each passenger has an age, and a valid ticket or not.
 - discount(Carol)
 ```
 
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] discount(?person): holds for 2 answers, shares only passenger
+```
+
 ## What the proof establishes
 
 Alice qualifies at 16 and Carol at 72. Bob falls between the age bands.
 David has no valid ticket. The proof covers the complete answer and the
-four checks, including the two passengers absent from the answers.
+four expectations, including the two passengers absent from the answers.
 The verdict is **checked**.
 
 ## Try it

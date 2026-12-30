@@ -300,7 +300,9 @@ properties and classes of published RDF data, and reason over those facts
 beside its own, for a whole graph or for each message of a stream.
 With an RDF profile, such as OWL 2 RL or SHACL, it reads the entailments and
 reports too. It can quote messages instead of believing them, and say which
-signer may state what.
+signer may state what. A proof shows that an answer follows from the rules, and a check on
+the page can show that a rule is wrong: it looks at each answer in a second way, and says
+which rules both ways share.
 
 In the
 [travel discount example](https://eyereasoner.github.io/eyemind/examples/deck/discount-md),

@@ -15,6 +15,12 @@
 
 - average(9.41)
 
+## Check results
+
+### average(?amount)
+
+- [x] average(9.41)
+
 ## Steps
 
 ### question 1(Saturday, 19.55)
@@ -37,7 +43,7 @@ Clause 11, line 37:
 
 ### 19.55 = sum(\[6.4, 6.4, 6.75\])
 
-Clause 198:
+Clause 202:
 
 `L` = \[6.4, 6.4, 6.75\], `N` = 19.55
 
@@ -63,7 +69,7 @@ Clause 11, line 37:
 
 ### 27.5 = sum(\[3.2, 24.3\])
 
-Clause 198:
+Clause 202:
 
 `L` = \[3.2, 24.3\], `N` = 27.5
 
@@ -112,39 +118,69 @@ Clause 13, line 49:
 
 ### 47.05 = sum(\[27.5, 19.55\])
 
-Clause 198:
+Clause 202:
 
 `L` = \[27.5, 19.55\], `N` = 47.05
 
 - md:added(\[27.5, 19.55\], 0, none, 47.05)
 
+### check 1 holds(9.41)
+
+Clause 20, line 64:
+
+?amount = 9.41, ?receipt = ?L, ?day = ?M, ?product = ?N, ?pieces = ?O, `List0` = \[\[1, Saturday, bread, 2\], \[2, Saturday, cheese, 1\], \[3, Saturday, bread, 2\], \[4, Sunday, honey, 3\], \[5, Sunday, bread, 1\]\], `Total0` = 5, `Value1` = ?P, ?receipt_1 = ?Q, ?day_1 = ?R, ?product_1 = ?S, ?pieces_1 = ?T, ?price = ?U, `List1` = \[3.2, 6.4, 6.4, 24.3, 6.75\], `Total1` = 47.05
+
+- average(9.41)
+- every \[?L, ?M, ?N, ?O\] for sale(?L, ?M, ?N, ?O): \[\[1, Saturday, bread, 2\], \[2, Saturday, cheese, 1\], \[3, Saturday, bread, 2\], \[4, Sunday, honey, 3\], \[5, Sunday, bread, 1\]\]
+- 5 = count(\[\[1, Saturday, bread, 2\], \[2, Saturday, cheese, 1\], \[3, Saturday, bread, 2\], \[4, Sunday, honey, 3\], \[5, Sunday, bread, 1\]\])
+- every ?P for sale(?Q, ?R, ?S, ?T), price(?S, ?U), ?pieces must be a number, ?price must be a number, ?P = ?T \* ?U: \[3.2, 6.4, 6.4, 24.3, 6.75\]
+- 47.05 = sum(\[3.2, 6.4, 6.4, 24.3, 6.75\])
+- ?amount must be a number
+- 9.41 \* 5 = 47.05
+
+### 47.05 = sum(\[3.2, 6.4, 6.4, 24.3, 6.75\])
+
+Clause 202:
+
+`L` = \[3.2, 6.4, 6.4, 24.3, 6.75\], `N` = 47.05
+
+- md:added(\[3.2, 6.4, 6.4, 24.3, 6.75\], 0, none, 47.05)
+
 ## Derived facts
 
-### question 1(?L, ?M)
+### question 1(?V, ?W)
 
 - question 1(Saturday, 19.55)
 - question 1(Sunday, 27.5)
 
-### takings(?L, ?M)
+### takings(?V, ?W)
 
 - takings(Saturday, 19.55)
 - takings(Sunday, 27.5)
 
-### question 2(?L, ?M)
+### question 2(?V, ?W)
 
 - question 2(Sunday, 0.5)
 
-### difference(?L, ?M)
+### difference(?V, ?W)
 
 - difference(Sunday, 0.5)
 
-### question 3(?L)
+### question 3(?V)
 
 - question 3(9.41)
 
-### average(?L)
+### average(?V)
 
 - average(9.41)
+
+### check 1 holds(?V)
+
+- check 1 holds(9.41)
+
+### check 1 fails(?V)
+
+No answers.
 
 ## Calls
 
@@ -666,6 +702,146 @@ No answers.
 
 - md:added("\[\]", 47.05, none, 47.05)
 
+### check 1 holds(?V4)
+
+- check 1 holds(9.41)
+
+### md:sum(\[3.2, 6.4, 6.4, 24.3, 6.75\], ?W4)
+
+- md:sum(\[3.2, 6.4, 6.4, 24.3, 6.75\], 47.05)
+
+### md:number(9.41)
+
+Yes.
+
+### md:compare(eq, md:native(`mul(decimal(941, 2), 5)`, \[9.41, 5\]), 47.05)
+
+Yes.
+
+### md:eval(md:native(`mul(decimal(941, 2), 5)`, \[9.41, 5\]), ?X4)
+
+- md:eval(md:native(`mul(decimal(941, 2), 5)`, \[9.41, 5\]), 47.05)
+
+### md:all\_native(\[9.41, 5\])
+
+No.
+
+### md:eval(`mul(decimal(941, 2), 5)`, ?Y4)
+
+- md:eval(`mul(decimal(941, 2), 5)`, 47.05)
+
+### md:eval\_args(\[9.41, 5\], ?Z4)
+
+- md:eval\_args(\[9.41, 5\], \[9.41, 5\])
+
+### md:apply(mul, \[9.41, 5\], ?A5)
+
+- md:apply(mul, \[9.41, 5\], 47.05)
+
+### md:calculate(mul, \[9.41, 5\], ?B5)
+
+- md:calculate(mul, \[9.41, 5\], 47.05)
+
+### md:order(47.05, 47.05, ?C5)
+
+- md:order(47.05, 47.05, "=")
+
+### md:srl\_compare(4705, 4705, ?D5)
+
+- md:srl\_compare(4705, 4705, "=")
+
+### md:added(\[3.2, 6.4, 6.4, 24.3, 6.75\], 0, none, ?E5)
+
+- md:added(\[3.2, 6.4, 6.4, 24.3, 6.75\], 0, none, 47.05)
+
+### md:run(sum, \[3.2, 6.4, 6.4, 24.3, 6.75\], ?F5, ?G5)
+
+No answers.
+
+### md:added(\[6.4, 6.4, 24.3, 6.75\], 3.2, none, ?H5)
+
+- md:added(\[6.4, 6.4, 24.3, 6.75\], 3.2, none, 47.05)
+
+### md:run(sum, \[6.4, 6.4, 24.3, 6.75\], ?I5, ?J5)
+
+No answers.
+
+### md:exactly(3.2, 6.4, ?K5)
+
+- md:exactly(3.2, 6.4, 9.6)
+
+### md:calculate(add, \[3.2, 6.4\], ?L5)
+
+- md:calculate(add, \[3.2, 6.4\], 9.6)
+
+### md:shortest(96, 1, ?M5)
+
+- md:shortest(96, 1, 9.6)
+
+### md:added(\[6.4, 24.3, 6.75\], 9.6, none, ?N5)
+
+- md:added(\[6.4, 24.3, 6.75\], 9.6, none, 47.05)
+
+### md:run(sum, \[6.4, 24.3, 6.75\], ?O5, ?P5)
+
+No answers.
+
+### md:exactly(9.6, 6.4, ?Q5)
+
+- md:exactly(9.6, 6.4, 16)
+
+### md:calculate(add, \[9.6, 6.4\], ?R5)
+
+- md:calculate(add, \[9.6, 6.4\], 16)
+
+### md:shortest(160, 1, ?S5)
+
+- md:shortest(160, 1, 16)
+
+### md:shortest(16, 0, ?T5)
+
+- md:shortest(16, 0, 16)
+
+### md:added(\[24.3, 6.75\], 16, none, ?U5)
+
+- md:added(\[24.3, 6.75\], 16, none, 47.05)
+
+### md:run(sum, \[24.3, 6.75\], ?V5, ?W5)
+
+No answers.
+
+### md:exactly(16, 24.3, ?X5)
+
+- md:exactly(16, 24.3, 40.3)
+
+### md:calculate(add, \[16, 24.3\], ?Y5)
+
+- md:calculate(add, \[16, 24.3\], 40.3)
+
+### md:shortest(403, 1, ?Z5)
+
+- md:shortest(403, 1, 40.3)
+
+### md:added(\[6.75\], 40.3, none, ?A6)
+
+- md:added(\[6.75\], 40.3, none, 47.05)
+
+### md:exactly(40.3, 6.75, ?B6)
+
+- md:exactly(40.3, 6.75, 47.05)
+
+### md:calculate(add, \[40.3, 6.75\], ?C6)
+
+- md:calculate(add, \[40.3, 6.75\], 47.05)
+
+### check 1 fails(?D6)
+
+No answers.
+
+### check 1 holds(9.41)
+
+Yes.
+
 ### takings(Saturday, 19.55)
 
 Yes.
@@ -719,5 +895,25 @@ Yes.
 Yes.
 
 ### md:added("\[\]", 47.05, none, 47.05)
+
+Yes.
+
+### md:added(\[3.2, 6.4, 6.4, 24.3, 6.75\], 0, none, 47.05)
+
+Yes.
+
+### md:added(\[6.4, 6.4, 24.3, 6.75\], 3.2, none, 47.05)
+
+Yes.
+
+### md:added(\[6.4, 24.3, 6.75\], 9.6, none, 47.05)
+
+Yes.
+
+### md:added(\[24.3, 6.75\], 16, none, 47.05)
+
+Yes.
+
+### md:added(\[6.75\], 40.3, none, 47.05)
 
 Yes.

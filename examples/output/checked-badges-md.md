@@ -16,6 +16,11 @@
 - unused(5, changed after it was signed)
 - unused(7, not signed)
 
+## Check results
+
+- [x] granted(?person): holds for 2 answers, shares only clearance and purpose
+- [x] accepted(?message, ?statement): holds for 4 answers, shares nothing
+
 [Alice]: https://example.org/badges#alice
 [Carol]: https://example.org/badges#carol
 [Bob]: https://example.org/badges#bob

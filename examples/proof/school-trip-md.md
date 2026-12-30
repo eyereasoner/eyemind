@@ -11,6 +11,17 @@
 
 - tooExpensive(Planetarium, 72)
 
+## Check results
+
+### affordable(?outing, ?total, ?left)
+
+- [x] affordable(Science museum, 492, 8)
+- [x] affordable(City farm, 422, 78)
+
+### tooExpensive(?outing, ?missing)
+
+- [x] tooExpensive(Planetarium, 72)
+
 ## Steps
 
 ### question 1(Science museum, 492, 8)
@@ -115,6 +126,54 @@ Clause 7, line 39:
 - 72 = 572 - 500
 - 72 \> 0
 
+### check 1 holds(Science museum, 492, 8)
+
+Clause 12, line 56:
+
+?outing = Science museum, ?total = 492, ?left = 8, ?coach = 240, ?ticket = 9, ?children = 28, ?budget = 500
+
+- affordable(Science museum, 492, 8)
+- outing(Science museum, 240, 9)
+- group(28, 500)
+- ?coach must be a number
+- ?ticket must be a number
+- ?children must be a number
+- ?left must be a number
+- ?budget must be a number
+- 240 + 9 \* 28 + 8 = 500
+
+### check 1 holds(City farm, 422, 78)
+
+Clause 12, line 56:
+
+?outing = City farm, ?total = 422, ?left = 78, ?coach = 310, ?ticket = 4, ?children = 28, ?budget = 500
+
+- affordable(City farm, 422, 78)
+- outing(City farm, 310, 4)
+- group(28, 500)
+- ?coach must be a number
+- ?ticket must be a number
+- ?children must be a number
+- ?left must be a number
+- ?budget must be a number
+- 310 + 4 \* 28 + 78 = 500
+
+### check 2 holds(Planetarium, 72)
+
+Clause 16, line 62:
+
+?outing = Planetarium, ?missing = 72, ?coach = 180, ?ticket = 14, ?children = 28, ?budget = 500
+
+- tooExpensive(Planetarium, 72)
+- outing(Planetarium, 180, 14)
+- group(28, 500)
+- ?coach must be a number
+- ?ticket must be a number
+- ?children must be a number
+- ?budget must be a number
+- ?missing must be a number
+- 180 + 14 \* 28 = 500 + 72
+
 ## Derived facts
 
 ### question 1(?A, ?B, ?C)
@@ -141,6 +200,23 @@ Clause 7, line 39:
 
 - tooExpensive(Planetarium, 72)
 
+### check 1 holds(?A, ?B, ?C)
+
+- check 1 holds(Science museum, 492, 8)
+- check 1 holds(City farm, 422, 78)
+
+### check 1 fails(?A, ?B, ?C)
+
+No answers.
+
+### check 2 holds(?A, ?B)
+
+- check 2 holds(Planetarium, 72)
+
+### check 2 fails(?A, ?B)
+
+No answers.
+
 ## Calls
 
 ### question 1(?A, ?B, ?C)
@@ -166,6 +242,35 @@ Clause 7, line 39:
 ### tooExpensive(?K, ?L)
 
 - tooExpensive(Planetarium, 72)
+
+### check 1 holds(?M, ?N, ?O)
+
+- check 1 holds(Science museum, 492, 8)
+- check 1 holds(City farm, 422, 78)
+
+### check 1 fails(?P, ?Q, ?R)
+
+No answers.
+
+### check 1 holds(Science museum, 492, 8)
+
+Yes.
+
+### check 1 holds(City farm, 422, 78)
+
+Yes.
+
+### check 2 holds(?S, ?T)
+
+- check 2 holds(Planetarium, 72)
+
+### check 2 fails(?U, ?V)
+
+No answers.
+
+### check 2 holds(Planetarium, 72)
+
+Yes.
 
 ### affordable(City farm, 422, 78)
 

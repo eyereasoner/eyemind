@@ -20,6 +20,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - certain never pretty(beetle)
 
+## Check results
+
+- [x] car(?car): holds for 1 answer, shares only car
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -10,6 +10,10 @@
 
 No answers.
 
+## Check results
+
+- [ ] refused(?request, ?person): nothing to check
+
 # Message 2
 
 ## Answers
@@ -22,6 +26,10 @@ No answers.
 
 - refused(<https://example.org/badges#request2>, <https://example.org/badges#bob>)
 
+## Check results
+
+- [x] refused(?request, ?person): holds for 1 answer, shares only department, clearance and requires
+
 # Message 3
 
 ## Answers
@@ -33,3 +41,7 @@ No answers.
 ### refused(?request, ?person)
 
 - refused(<https://example.org/badges#request4>, <https://example.org/badges#erin>)
+
+## Check results
+
+- [x] refused(?request, ?person): holds for 1 answer, shares only department, clearance and requires

@@ -11,3 +11,7 @@
 ### ancestor(Ben, Finn)
 
 No.
+
+## Check results
+
+- [x] ancestor(?person, ?descendant): holds for 9 answers, shares the rules of ancestor

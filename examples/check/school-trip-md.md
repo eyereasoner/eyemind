@@ -13,6 +13,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - tooExpensive(Planetarium, 72)
 
+## Check results
+
+- [x] affordable(?outing, ?total, ?left): holds for 2 answers, shares only outing and group
+- [x] tooExpensive(?outing, ?missing): holds for 1 answer, shares only outing and group
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

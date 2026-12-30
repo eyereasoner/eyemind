@@ -21,6 +21,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - unused(5, changed after it was signed)
 - unused(6, signed with a key that nobody else has checked)
 
+## Check results
+
+- [x] mayUse(?person, ?machine): holds for 2 answers, shares the rules of accepted, meantFor, signer and about
+- [x] accepted(?message, ?statement): holds for 5 answers, shares nothing
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

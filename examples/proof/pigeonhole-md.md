@@ -6,6 +6,12 @@
 
 - certain crowded(loft)
 
+## Check results
+
+### certain crowded(?place)
+
+- [x] certain crowded(loft)
+
 ## Steps
 
 ### question 1(loft)
@@ -18,7 +24,7 @@ Clause 14, line 45:
 
 ### certain crowded(loft)
 
-Clause 205:
+Clause 210:
 
 `A` = crowded(loft), `Cs` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\]
 
@@ -37,7 +43,7 @@ Clause 13, line 39:
 
 ### cases:connected(crowded(loft), \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\])
 
-Clause 210:
+Clause 215:
 
 `A` = crowded(loft), `Cs` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\], `C` = ?A, `Cs0` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\]\], `All17` = `all([struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))])`, `Item20` = ?B, `_#0` = ?C, `Arity22` = ?D, `I18` = ?E, `H19` = ?F, `Before21` = ?G, `Start` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\]\]
 
@@ -48,7 +54,7 @@ Clause 210:
 
 ### cases:grow(\[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\]\], \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\])
 
-Clause 211:
+Clause 216:
 
 `Cs` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\]\], `Ds` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\], `All` = `all([struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))])`, `A` = ?H, `_#0` = ?I, `Arity23` = ?J, `I` = ?K, `C` = ?L, `Parts` = ?M, `_#1` = ?N, `Arity24` = ?O, `J` = ?P, `L` = ?Q, `B` = ?R, `_#2` = ?S, `T` = ?T, `_#3` = ?U, `Arity25` = ?V, `H` = ?W, `_#4` = ?X, `As0` = \[crowded(loft), crowded(loft), crowded(loft), crowded(loft), amount:share(Ada, east), amount:share(Ada, north), amount:share(Ada, south), amount:share(Ada, west), amount:share(Bas, east), amount:share(Bas, north), amount:share(Bas, south), amount:share(Bas, west), amount:share(Cleo, east), amount:share(Cleo, north), amount:share(Cleo, south), amount:share(Cleo, west), amount:share(Dirk, east), amount:share(Dirk, north), amount:share(Dirk, south), amount:share(Dirk, west), amount:share(Eva, east), amount:share(Eva, north), amount:share(Eva, south), amount:share(Eva, west), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1, share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1, share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1, share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `All26` = `all(struct('$md:crowded', 'loft'), struct('$md:crowded', 'loft'), struct('$md:crowded', 'loft'), struct('$md:crowded', 'loft'), struct('$amount:share', 'Ada', 'east'), struct('$amount:share', 'Ada', 'north'), struct('$amount:share', 'Ada', 'south'), struct('$amount:share', 'Ada', 'west'), struct('$amount:share', 'Bas', 'east'), struct('$amount:share', 'Bas', 'north'), struct('$amount:share', 'Bas', 'south'), struct('$amount:share', 'Bas', 'west'), struct('$amount:share', 'Cleo', 'east'), struct('$amount:share', 'Cleo', 'north'), struct('$amount:share', 'Cleo', 'south'), struct('$amount:share', 'Cleo', 'west'), struct('$amount:share', 'Dirk', 'east'), struct('$amount:share', 'Dirk', 'north'), struct('$amount:share', 'Dirk', 'south'), struct('$amount:share', 'Dirk', 'west'), struct('$amount:share', 'Eva', 'east'), struct('$amount:share', 'Eva', 'north'), struct('$amount:share', 'Eva', 'south'), struct('$amount:share', 'Eva', 'west'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west')))))`, `Item29` = ?Y, `_#5` = ?Z, `Arity31` = ?A1, `I27` = ?B1, `H28` = ?C1, `Before30` = ?D1, `As` = \[crowded(loft), amount:share(Ada, east), amount:share(Ada, north), amount:share(Ada, south), amount:share(Ada, west), amount:share(Bas, east), amount:share(Bas, north), amount:share(Bas, south), amount:share(Bas, west), amount:share(Cleo, east), amount:share(Cleo, north), amount:share(Cleo, south), amount:share(Cleo, west), amount:share(Dirk, east), amount:share(Dirk, north), amount:share(Dirk, south), amount:share(Dirk, west), amount:share(Eva, east), amount:share(Eva, north), amount:share(Eva, south), amount:share(Eva, west), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1, share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1, share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1, share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `Atoms` = `atoms(struct('$md:crowded', 'loft'), struct('$amount:share', 'Ada', 'east'), struct('$amount:share', 'Ada', 'north'), struct('$amount:share', 'Ada', 'south'), struct('$amount:share', 'Ada', 'west'), struct('$amount:share', 'Bas', 'east'), struct('$amount:share', 'Bas', 'north'), struct('$amount:share', 'Bas', 'south'), struct('$amount:share', 'Bas', 'west'), struct('$amount:share', 'Cleo', 'east'), struct('$amount:share', 'Cleo', 'north'), struct('$amount:share', 'Cleo', 'south'), struct('$amount:share', 'Cleo', 'west'), struct('$amount:share', 'Dirk', 'east'), struct('$amount:share', 'Dirk', 'north'), struct('$amount:share', 'Dirk', 'south'), struct('$amount:share', 'Dirk', 'west'), struct('$amount:share', 'Eva', 'east'), struct('$amount:share', 'Eva', 'north'), struct('$amount:share', 'Eva', 'south'), struct('$amount:share', 'Eva', 'west'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south')))), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west')))))`, `_#6` = ?E1, `Arity32` = ?F1, `Next0` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\], `All33` = `all([struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Eva', 'east'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Eva', 'north'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Eva', 'south'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$md:crowded', 'loft'), struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'west')), of(-1, struct('$amount:share', 'Bas', 'west')), of(-1, struct('$amount:share', 'Cleo', 'west')), of(-1, struct('$amount:share', 'Dirk', 'west')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Ada', 'east')), of(1, struct('$amount:share', 'Ada', 'north')), of(1, struct('$amount:share', 'Ada', 'south')), of(1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Ada', 'east')), of(1, struct('$amount:share', 'Ada', 'north')), of(1, struct('$amount:share', 'Ada', 'south')), of(1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Ada', 'east')), of(1, struct('$amount:share', 'Ada', 'north')), of(1, struct('$amount:share', 'Ada', 'south')), of(1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Ada', 'east')), of(1, struct('$amount:share', 'Ada', 'north')), of(1, struct('$amount:share', 'Ada', 'south')), of(1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Bas', 'east')), of(1, struct('$amount:share', 'Bas', 'north')), of(1, struct('$amount:share', 'Bas', 'south')), of(1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Bas', 'east')), of(1, struct('$amount:share', 'Bas', 'north')), of(1, struct('$amount:share', 'Bas', 'south')), of(1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Bas', 'east')), of(1, struct('$amount:share', 'Bas', 'north')), of(1, struct('$amount:share', 'Bas', 'south')), of(1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Bas', 'east')), of(1, struct('$amount:share', 'Bas', 'north')), of(1, struct('$amount:share', 'Bas', 'south')), of(1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Cleo', 'east')), of(1, struct('$amount:share', 'Cleo', 'north')), of(1, struct('$amount:share', 'Cleo', 'south')), of(1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Cleo', 'east')), of(1, struct('$amount:share', 'Cleo', 'north')), of(1, struct('$amount:share', 'Cleo', 'south')), of(1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Cleo', 'east')), of(1, struct('$amount:share', 'Cleo', 'north')), of(1, struct('$amount:share', 'Cleo', 'south')), of(1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Cleo', 'east')), of(1, struct('$amount:share', 'Cleo', 'north')), of(1, struct('$amount:share', 'Cleo', 'south')), of(1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Dirk', 'east')), of(1, struct('$amount:share', 'Dirk', 'north')), of(1, struct('$amount:share', 'Dirk', 'south')), of(1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Dirk', 'east')), of(1, struct('$amount:share', 'Dirk', 'north')), of(1, struct('$amount:share', 'Dirk', 'south')), of(1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Dirk', 'east')), of(1, struct('$amount:share', 'Dirk', 'north')), of(1, struct('$amount:share', 'Dirk', 'south')), of(1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Dirk', 'east')), of(1, struct('$amount:share', 'Dirk', 'north')), of(1, struct('$amount:share', 'Dirk', 'south')), of(1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Eva', 'east')), of(1, struct('$amount:share', 'Eva', 'north')), of(1, struct('$amount:share', 'Eva', 'south')), of(1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Eva', 'east')), of(1, struct('$amount:share', 'Eva', 'north')), of(1, struct('$amount:share', 'Eva', 'south')), of(1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Eva', 'east')), of(1, struct('$amount:share', 'Eva', 'north')), of(1, struct('$amount:share', 'Eva', 'south')), of(1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', -1, terms(of(1, struct('$amount:share', 'Eva', 'east')), of(1, struct('$amount:share', 'Eva', 'north')), of(1, struct('$amount:share', 'Eva', 'south')), of(1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Ada', 'east'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Ada', 'north'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Ada', 'south'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Bas', 'east'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Bas', 'north'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Bas', 'south'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Cleo', 'east'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Cleo', 'north'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Cleo', 'south'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Dirk', 'east'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Dirk', 'north'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Dirk', 'south'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Eva', 'east'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Eva', 'north'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Eva', 'south'))))], [struct('$sum', 0, terms(of(1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Ada', 'east')), of(-1, struct('$amount:share', 'Ada', 'north')), of(-1, struct('$amount:share', 'Ada', 'south')), of(-1, struct('$amount:share', 'Ada', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Bas', 'east')), of(-1, struct('$amount:share', 'Bas', 'north')), of(-1, struct('$amount:share', 'Bas', 'south')), of(-1, struct('$amount:share', 'Bas', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Cleo', 'east')), of(-1, struct('$amount:share', 'Cleo', 'north')), of(-1, struct('$amount:share', 'Cleo', 'south')), of(-1, struct('$amount:share', 'Cleo', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Dirk', 'east')), of(-1, struct('$amount:share', 'Dirk', 'north')), of(-1, struct('$amount:share', 'Dirk', 'south')), of(-1, struct('$amount:share', 'Dirk', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Eva', 'east')), of(-1, struct('$amount:share', 'Eva', 'north')), of(-1, struct('$amount:share', 'Eva', 'south')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Eva', 'east')), of(-1, struct('$amount:share', 'Eva', 'north')), of(-1, struct('$amount:share', 'Eva', 'south')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Eva', 'east')), of(-1, struct('$amount:share', 'Eva', 'north')), of(-1, struct('$amount:share', 'Eva', 'south')), of(-1, struct('$amount:share', 'Eva', 'west'))))], [struct('$sum', 1, terms(of(-1, struct('$amount:share', 'Eva', 'east')), of(-1, struct('$amount:share', 'Eva', 'north')), of(-1, struct('$amount:share', 'Eva', 'south')), of(-1, struct('$amount:share', 'Eva', 'west'))))])`, `Item36` = ?G1, `_#7` = ?H1, `Arity38` = ?I1, `I34` = ?J1, `H35` = ?K1, `Before37` = ?L1, `Next` = \[\[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], \[share(Ada, east) \>= 0\], \[share(Ada, north) \>= 0\], \[share(Ada, south) \>= 0\], \[share(Ada, west) \>= 0\], \[share(Bas, east) \>= 0\], \[share(Bas, north) \>= 0\], \[share(Bas, south) \>= 0\], \[share(Bas, west) \>= 0\], \[share(Cleo, east) \>= 0\], \[share(Cleo, north) \>= 0\], \[share(Cleo, south) \>= 0\], \[share(Cleo, west) \>= 0\], \[share(Dirk, east) \>= 0\], \[share(Dirk, north) \>= 0\], \[share(Dirk, south) \>= 0\], \[share(Dirk, west) \>= 0\], \[share(Eva, east) \>= 0\], \[share(Eva, north) \>= 0\], \[share(Eva, south) \>= 0\], \[share(Eva, west) \>= 0\], \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\]\]
 
@@ -100,7 +106,7 @@ Clause 13, line 39:
 
 ### cases:possible(share(Ada, north) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, north)))
 
@@ -118,7 +124,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Ada, east) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, east)))
 
@@ -136,7 +142,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Ada, south) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, south)))
 
@@ -154,7 +160,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Ada, west) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, west)))
 
@@ -172,7 +178,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Bas, north) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, north)))
 
@@ -190,7 +196,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Bas, east) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, east)))
 
@@ -208,7 +214,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Bas, south) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, south)))
 
@@ -226,7 +232,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Bas, west) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, west)))
 
@@ -244,7 +250,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Cleo, north) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, north)))
 
@@ -262,7 +268,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Cleo, east) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, east)))
 
@@ -280,7 +286,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Cleo, south) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, south)))
 
@@ -298,7 +304,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Cleo, west) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, west)))
 
@@ -316,7 +322,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Dirk, north) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, north)))
 
@@ -334,7 +340,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Dirk, east) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, east)))
 
@@ -352,7 +358,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Dirk, south) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, south)))
 
@@ -370,7 +376,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Dirk, west) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, west)))
 
@@ -388,7 +394,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Eva, north) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, north)))
 
@@ -406,7 +412,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Eva, east) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, east)))
 
@@ -424,7 +430,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Eva, south) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, south)))
 
@@ -442,7 +448,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Eva, west) \>= 0)
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, west)))
 
@@ -460,7 +466,7 @@ Clause 10, line 26:
 
 ### cases:possible(share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west)))
 
@@ -478,7 +484,7 @@ Clause 11, line 33:
 
 ### cases:possible(share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west)))
 
@@ -496,7 +502,7 @@ Clause 11, line 33:
 
 ### cases:possible(share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west)))
 
@@ -514,7 +520,7 @@ Clause 11, line 33:
 
 ### cases:possible(share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west)))
 
@@ -532,7 +538,7 @@ Clause 11, line 33:
 
 ### cases:possible(share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west)))
 
@@ -550,7 +556,7 @@ Clause 11, line 33:
 
 ### cases:possible(share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west)))
 
@@ -568,7 +574,7 @@ Clause 12, line 33:
 
 ### cases:possible(share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west)))
 
@@ -586,7 +592,7 @@ Clause 12, line 33:
 
 ### cases:possible(share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west)))
 
@@ -604,7 +610,7 @@ Clause 12, line 33:
 
 ### cases:possible(share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west)))
 
@@ -622,7 +628,7 @@ Clause 12, line 33:
 
 ### cases:possible(share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1)
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west)))
 
@@ -712,7 +718,7 @@ Clause 13, line 39:
 
 ### share(Ada, north) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, north)))
 
@@ -720,7 +726,7 @@ Clause 198:
 
 ### share(Ada, east) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, east)))
 
@@ -728,7 +734,7 @@ Clause 198:
 
 ### share(Ada, south) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, south)))
 
@@ -736,7 +742,7 @@ Clause 198:
 
 ### share(Ada, west) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Ada, west)))
 
@@ -744,7 +750,7 @@ Clause 198:
 
 ### share(Bas, north) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, north)))
 
@@ -752,7 +758,7 @@ Clause 198:
 
 ### share(Bas, east) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, east)))
 
@@ -760,7 +766,7 @@ Clause 198:
 
 ### share(Bas, south) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, south)))
 
@@ -768,7 +774,7 @@ Clause 198:
 
 ### share(Bas, west) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Bas, west)))
 
@@ -776,7 +782,7 @@ Clause 198:
 
 ### share(Cleo, north) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, north)))
 
@@ -784,7 +790,7 @@ Clause 198:
 
 ### share(Cleo, east) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, east)))
 
@@ -792,7 +798,7 @@ Clause 198:
 
 ### share(Cleo, south) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, south)))
 
@@ -800,7 +806,7 @@ Clause 198:
 
 ### share(Cleo, west) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Cleo, west)))
 
@@ -808,7 +814,7 @@ Clause 198:
 
 ### share(Dirk, north) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, north)))
 
@@ -816,7 +822,7 @@ Clause 198:
 
 ### share(Dirk, east) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, east)))
 
@@ -824,7 +830,7 @@ Clause 198:
 
 ### share(Dirk, south) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, south)))
 
@@ -832,7 +838,7 @@ Clause 198:
 
 ### share(Dirk, west) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Dirk, west)))
 
@@ -840,7 +846,7 @@ Clause 198:
 
 ### share(Eva, north) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, north)))
 
@@ -848,7 +854,7 @@ Clause 198:
 
 ### share(Eva, east) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, east)))
 
@@ -856,7 +862,7 @@ Clause 198:
 
 ### share(Eva, south) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, south)))
 
@@ -864,7 +870,7 @@ Clause 198:
 
 ### share(Eva, west) \>= 0
 
-Clause 198:
+Clause 203:
 
 `A1` = 0, `A2` = sum:terms(sum:of(1, amount:share(Eva, west)))
 
@@ -872,7 +878,7 @@ Clause 198:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west)))
 
@@ -880,7 +886,7 @@ Clause 198:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west)))
 
@@ -888,7 +894,7 @@ Clause 198:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west)))
 
@@ -896,7 +902,7 @@ Clause 198:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west)))
 
@@ -904,7 +910,7 @@ Clause 198:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = -1, `A2` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west)))
 
@@ -912,7 +918,7 @@ Clause 198:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west)))
 
@@ -920,7 +926,7 @@ Clause 198:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west)))
 
@@ -928,7 +934,7 @@ Clause 198:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west)))
 
@@ -936,7 +942,7 @@ Clause 198:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west)))
 
@@ -944,7 +950,7 @@ Clause 198:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
 
-Clause 198:
+Clause 203:
 
 `A1` = 1, `A2` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west)))
 
@@ -952,7 +958,7 @@ Clause 198:
 
 ### crowded(loft) or share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Eva, north))), `C` = \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 1, `_#1` = -1, `Q` = amount:share(Ada, north)
 
@@ -963,7 +969,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Eva, north))), `C` = \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 2, `_#1` = -1, `Q` = amount:share(Bas, north)
 
@@ -974,7 +980,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Eva, north))), `C` = \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 3, `_#1` = -1, `Q` = amount:share(Cleo, north)
 
@@ -985,7 +991,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Eva, north))), `C` = \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 4, `_#1` = -1, `Q` = amount:share(Dirk, north)
 
@@ -996,7 +1002,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Eva, north))), `C` = \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 5, `_#1` = -1, `Q` = amount:share(Eva, north)
 
@@ -1007,7 +1013,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Eva, east))), `C` = \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 1, `_#1` = -1, `Q` = amount:share(Ada, east)
 
@@ -1018,7 +1024,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Eva, east))), `C` = \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 2, `_#1` = -1, `Q` = amount:share(Bas, east)
 
@@ -1029,7 +1035,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Eva, east))), `C` = \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 3, `_#1` = -1, `Q` = amount:share(Cleo, east)
 
@@ -1040,7 +1046,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Eva, east))), `C` = \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 4, `_#1` = -1, `Q` = amount:share(Dirk, east)
 
@@ -1051,7 +1057,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Eva, east))), `C` = \[crowded(loft), share(Ada, east) + share(Bas, east) + share(Cleo, east) + share(Dirk, east) + share(Eva, east) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 5, `_#1` = -1, `Q` = amount:share(Eva, east)
 
@@ -1062,7 +1068,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Eva, south))), `C` = \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 1, `_#1` = -1, `Q` = amount:share(Ada, south)
 
@@ -1073,7 +1079,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Eva, south))), `C` = \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 2, `_#1` = -1, `Q` = amount:share(Bas, south)
 
@@ -1084,7 +1090,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Eva, south))), `C` = \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 3, `_#1` = -1, `Q` = amount:share(Cleo, south)
 
@@ -1095,7 +1101,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Eva, south))), `C` = \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 4, `_#1` = -1, `Q` = amount:share(Dirk, south)
 
@@ -1106,7 +1112,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Eva, south))), `C` = \[crowded(loft), share(Ada, south) + share(Bas, south) + share(Cleo, south) + share(Dirk, south) + share(Eva, south) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 5, `_#1` = -1, `Q` = amount:share(Eva, south)
 
@@ -1117,7 +1123,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, west)), sum:of(-1, amount:share(Bas, west)), sum:of(-1, amount:share(Cleo, west)), sum:of(-1, amount:share(Dirk, west)), sum:of(-1, amount:share(Eva, west))), `C` = \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 1, `_#1` = -1, `Q` = amount:share(Ada, west)
 
@@ -1128,7 +1134,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, west)), sum:of(-1, amount:share(Bas, west)), sum:of(-1, amount:share(Cleo, west)), sum:of(-1, amount:share(Dirk, west)), sum:of(-1, amount:share(Eva, west))), `C` = \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 2, `_#1` = -1, `Q` = amount:share(Bas, west)
 
@@ -1139,7 +1145,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, west)), sum:of(-1, amount:share(Bas, west)), sum:of(-1, amount:share(Cleo, west)), sum:of(-1, amount:share(Dirk, west)), sum:of(-1, amount:share(Eva, west))), `C` = \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 3, `_#1` = -1, `Q` = amount:share(Cleo, west)
 
@@ -1150,7 +1156,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, west)), sum:of(-1, amount:share(Bas, west)), sum:of(-1, amount:share(Cleo, west)), sum:of(-1, amount:share(Dirk, west)), sum:of(-1, amount:share(Eva, west))), `C` = \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 4, `_#1` = -1, `Q` = amount:share(Dirk, west)
 
@@ -1161,7 +1167,7 @@ Clause 201:
 
 ### crowded(loft) or share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, west)), sum:of(-1, amount:share(Bas, west)), sum:of(-1, amount:share(Cleo, west)), sum:of(-1, amount:share(Dirk, west)), sum:of(-1, amount:share(Eva, west))), `C` = \[crowded(loft), share(Ada, west) + share(Bas, west) + share(Cleo, west) + share(Dirk, west) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 5, `I` = 5, `_#1` = -1, `Q` = amount:share(Eva, west)
 
@@ -1172,7 +1178,7 @@ Clause 201:
 
 ### share(Ada, north) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Ada, north))), `C` = \[share(Ada, north) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Ada, north)
 
@@ -1183,7 +1189,7 @@ Clause 201:
 
 ### share(Ada, east) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Ada, east))), `C` = \[share(Ada, east) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Ada, east)
 
@@ -1194,7 +1200,7 @@ Clause 201:
 
 ### share(Ada, south) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Ada, south))), `C` = \[share(Ada, south) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Ada, south)
 
@@ -1205,7 +1211,7 @@ Clause 201:
 
 ### share(Ada, west) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Ada, west))), `C` = \[share(Ada, west) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Ada, west)
 
@@ -1216,7 +1222,7 @@ Clause 201:
 
 ### share(Bas, north) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Bas, north))), `C` = \[share(Bas, north) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Bas, north)
 
@@ -1227,7 +1233,7 @@ Clause 201:
 
 ### share(Bas, east) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Bas, east))), `C` = \[share(Bas, east) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Bas, east)
 
@@ -1238,7 +1244,7 @@ Clause 201:
 
 ### share(Bas, south) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Bas, south))), `C` = \[share(Bas, south) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Bas, south)
 
@@ -1249,7 +1255,7 @@ Clause 201:
 
 ### share(Bas, west) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Bas, west))), `C` = \[share(Bas, west) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Bas, west)
 
@@ -1260,7 +1266,7 @@ Clause 201:
 
 ### share(Cleo, north) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Cleo, north))), `C` = \[share(Cleo, north) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Cleo, north)
 
@@ -1271,7 +1277,7 @@ Clause 201:
 
 ### share(Cleo, east) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Cleo, east))), `C` = \[share(Cleo, east) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Cleo, east)
 
@@ -1282,7 +1288,7 @@ Clause 201:
 
 ### share(Cleo, south) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Cleo, south))), `C` = \[share(Cleo, south) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Cleo, south)
 
@@ -1293,7 +1299,7 @@ Clause 201:
 
 ### share(Cleo, west) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Cleo, west))), `C` = \[share(Cleo, west) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Cleo, west)
 
@@ -1304,7 +1310,7 @@ Clause 201:
 
 ### share(Dirk, north) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Dirk, north))), `C` = \[share(Dirk, north) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Dirk, north)
 
@@ -1315,7 +1321,7 @@ Clause 201:
 
 ### share(Dirk, east) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Dirk, east))), `C` = \[share(Dirk, east) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Dirk, east)
 
@@ -1326,7 +1332,7 @@ Clause 201:
 
 ### share(Dirk, south) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Dirk, south))), `C` = \[share(Dirk, south) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Dirk, south)
 
@@ -1337,7 +1343,7 @@ Clause 201:
 
 ### share(Dirk, west) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Dirk, west))), `C` = \[share(Dirk, west) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Dirk, west)
 
@@ -1348,7 +1354,7 @@ Clause 201:
 
 ### share(Eva, north) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Eva, north))), `C` = \[share(Eva, north) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Eva, north)
 
@@ -1359,7 +1365,7 @@ Clause 201:
 
 ### share(Eva, east) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Eva, east))), `C` = \[share(Eva, east) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Eva, east)
 
@@ -1370,7 +1376,7 @@ Clause 201:
 
 ### share(Eva, south) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Eva, south))), `C` = \[share(Eva, south) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Eva, south)
 
@@ -1381,7 +1387,7 @@ Clause 201:
 
 ### share(Eva, west) \>= 0
 
-Clause 201:
+Clause 206:
 
 `K` = 0, `T` = sum:terms(sum:of(1, amount:share(Eva, west))), `C` = \[share(Eva, west) \>= 0\], `_#0` = terms, `Arity11` = 1, `I` = 1, `_#1` = 1, `Q` = amount:share(Eva, west)
 
@@ -1392,7 +1398,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = 1, `Q` = amount:share(Ada, east)
 
@@ -1403,7 +1409,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = 1, `Q` = amount:share(Ada, north)
 
@@ -1414,7 +1420,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = 1, `Q` = amount:share(Ada, south)
 
@@ -1425,7 +1431,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Ada, east)), sum:of(1, amount:share(Ada, north)), sum:of(1, amount:share(Ada, south)), sum:of(1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = 1, `Q` = amount:share(Ada, west)
 
@@ -1436,7 +1442,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = 1, `Q` = amount:share(Bas, east)
 
@@ -1447,7 +1453,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = 1, `Q` = amount:share(Bas, north)
 
@@ -1458,7 +1464,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = 1, `Q` = amount:share(Bas, south)
 
@@ -1469,7 +1475,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Bas, east)), sum:of(1, amount:share(Bas, north)), sum:of(1, amount:share(Bas, south)), sum:of(1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = 1, `Q` = amount:share(Bas, west)
 
@@ -1480,7 +1486,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = 1, `Q` = amount:share(Cleo, east)
 
@@ -1491,7 +1497,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = 1, `Q` = amount:share(Cleo, north)
 
@@ -1502,7 +1508,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = 1, `Q` = amount:share(Cleo, south)
 
@@ -1513,7 +1519,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Cleo, east)), sum:of(1, amount:share(Cleo, north)), sum:of(1, amount:share(Cleo, south)), sum:of(1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = 1, `Q` = amount:share(Cleo, west)
 
@@ -1524,7 +1530,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = 1, `Q` = amount:share(Dirk, east)
 
@@ -1535,7 +1541,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = 1, `Q` = amount:share(Dirk, north)
 
@@ -1546,7 +1552,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = 1, `Q` = amount:share(Dirk, south)
 
@@ -1557,7 +1563,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Dirk, east)), sum:of(1, amount:share(Dirk, north)), sum:of(1, amount:share(Dirk, south)), sum:of(1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = 1, `Q` = amount:share(Dirk, west)
 
@@ -1568,7 +1574,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = 1, `Q` = amount:share(Eva, east)
 
@@ -1579,7 +1585,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = 1, `Q` = amount:share(Eva, north)
 
@@ -1590,7 +1596,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = 1, `Q` = amount:share(Eva, south)
 
@@ -1601,7 +1607,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1
 
-Clause 201:
+Clause 206:
 
 `K` = -1, `T` = sum:terms(sum:of(1, amount:share(Eva, east)), sum:of(1, amount:share(Eva, north)), sum:of(1, amount:share(Eva, south)), sum:of(1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \>= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = 1, `Q` = amount:share(Eva, west)
 
@@ -1612,7 +1618,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = -1, `Q` = amount:share(Ada, east)
 
@@ -1623,7 +1629,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = -1, `Q` = amount:share(Ada, north)
 
@@ -1634,7 +1640,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = -1, `Q` = amount:share(Ada, south)
 
@@ -1645,7 +1651,7 @@ Clause 201:
 
 ### share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Ada, east)), sum:of(-1, amount:share(Ada, north)), sum:of(-1, amount:share(Ada, south)), sum:of(-1, amount:share(Ada, west))), `C` = \[share(Ada, east) + share(Ada, north) + share(Ada, south) + share(Ada, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = -1, `Q` = amount:share(Ada, west)
 
@@ -1656,7 +1662,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = -1, `Q` = amount:share(Bas, east)
 
@@ -1667,7 +1673,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = -1, `Q` = amount:share(Bas, north)
 
@@ -1678,7 +1684,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = -1, `Q` = amount:share(Bas, south)
 
@@ -1689,7 +1695,7 @@ Clause 201:
 
 ### share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Bas, east)), sum:of(-1, amount:share(Bas, north)), sum:of(-1, amount:share(Bas, south)), sum:of(-1, amount:share(Bas, west))), `C` = \[share(Bas, east) + share(Bas, north) + share(Bas, south) + share(Bas, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = -1, `Q` = amount:share(Bas, west)
 
@@ -1700,7 +1706,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = -1, `Q` = amount:share(Cleo, east)
 
@@ -1711,7 +1717,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = -1, `Q` = amount:share(Cleo, north)
 
@@ -1722,7 +1728,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = -1, `Q` = amount:share(Cleo, south)
 
@@ -1733,7 +1739,7 @@ Clause 201:
 
 ### share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Cleo, east)), sum:of(-1, amount:share(Cleo, north)), sum:of(-1, amount:share(Cleo, south)), sum:of(-1, amount:share(Cleo, west))), `C` = \[share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = -1, `Q` = amount:share(Cleo, west)
 
@@ -1744,7 +1750,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = -1, `Q` = amount:share(Dirk, east)
 
@@ -1755,7 +1761,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = -1, `Q` = amount:share(Dirk, north)
 
@@ -1766,7 +1772,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = -1, `Q` = amount:share(Dirk, south)
 
@@ -1777,7 +1783,7 @@ Clause 201:
 
 ### share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Dirk, east)), sum:of(-1, amount:share(Dirk, north)), sum:of(-1, amount:share(Dirk, south)), sum:of(-1, amount:share(Dirk, west))), `C` = \[share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = -1, `Q` = amount:share(Dirk, west)
 
@@ -1788,7 +1794,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 1, `_#1` = -1, `Q` = amount:share(Eva, east)
 
@@ -1799,7 +1805,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 2, `_#1` = -1, `Q` = amount:share(Eva, north)
 
@@ -1810,7 +1816,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 3, `_#1` = -1, `Q` = amount:share(Eva, south)
 
@@ -1821,7 +1827,7 @@ Clause 201:
 
 ### share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
 
-Clause 201:
+Clause 206:
 
 `K` = 1, `T` = sum:terms(sum:of(-1, amount:share(Eva, east)), sum:of(-1, amount:share(Eva, north)), sum:of(-1, amount:share(Eva, south)), sum:of(-1, amount:share(Eva, west))), `C` = \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\], `_#0` = terms, `Arity11` = 4, `I` = 4, `_#1` = -1, `Q` = amount:share(Eva, west)
 
@@ -1830,13 +1836,26 @@ Clause 201:
 - amounts:upto(4, 4)
 - `arg(4, terms(of(-1, struct('$amount:share', 'Eva', 'east')), of(-1, struct('$amount:share', 'Eva', 'north')), of(-1, struct('$amount:share', 'Eva', 'south')), of(-1, struct('$amount:share', 'Eva', 'west'))), of(-1, struct('$amount:share', 'Eva', 'west')))`
 
+### check 1 holds(loft)
+
+Clause 16, line 51:
+
+?place = loft, ?pigeon = ?M1, `List0` = \[Ada, Bas, Cleo, Dirk, Eva\], `Total0` = 5, ?hole = ?N1, `List1` = \[east, north, south, west\], `Total1` = 4
+
+- certain crowded(loft)
+- every ?M1 for pigeon(?M1): \[Ada, Bas, Cleo, Dirk, Eva\]
+- 5 = count(\[Ada, Bas, Cleo, Dirk, Eva\])
+- every ?N1 for hole(?N1): \[east, north, south, west\]
+- 4 = count(\[east, north, south, west\])
+- 5 \> 4
+
 ## Derived facts
 
-### question 1(?M1)
+### question 1(?O1)
 
 - question 1(loft)
 
-### cases:possible(?M1)
+### cases:possible(?O1)
 
 - cases:possible(crowded(loft))
 - cases:possible(share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1)
@@ -1874,7 +1893,7 @@ Clause 201:
 - cases:possible(share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1)
 - cases:possible(share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1)
 
-### cases:clause(?M1, ?N1)
+### cases:clause(?O1, ?P1)
 
 - cases:clause(crowded(loft), \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\])
 - cases:clause(share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1, \[crowded(loft), share(Ada, north) + share(Bas, north) + share(Cleo, north) + share(Dirk, north) + share(Eva, north) \<= 1\])
@@ -1995,7 +2014,7 @@ Clause 201:
 - cases:clause(amount:share(Eva, south), \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\])
 - cases:clause(amount:share(Eva, west), \[share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1\])
 
-### `struct('$sum', M1, N1)`
+### `struct('$sum', O1, P1)`
 
 - share(Ada, north) \>= 0
 - share(Ada, east) \>= 0
@@ -2027,6 +2046,14 @@ Clause 201:
 - share(Cleo, east) + share(Cleo, north) + share(Cleo, south) + share(Cleo, west) \<= 1
 - share(Dirk, east) + share(Dirk, north) + share(Dirk, south) + share(Dirk, west) \<= 1
 - share(Eva, east) + share(Eva, north) + share(Eva, south) + share(Eva, west) \<= 1
+
+### check 1 holds(?O1)
+
+- check 1 holds(loft)
+
+### check 1 fails(?O1)
+
+No answers.
 
 ## Calls
 
@@ -10653,6 +10680,38 @@ No.
 ### cases:clause(`never(struct('$sum', S8, T8))`, ?U8)
 
 No answers.
+
+### check 1 holds(?V8)
+
+- check 1 holds(loft)
+
+### md:count(\[Ada, Bas, Cleo, Dirk, Eva\], ?W8)
+
+- md:count(\[Ada, Bas, Cleo, Dirk, Eva\], 5)
+
+### md:count(\[east, north, south, west\], ?X8)
+
+- md:count(\[east, north, south, west\], 4)
+
+### md:compare(gt, 5, 4)
+
+Yes.
+
+### md:order(5, 4, ?Y8)
+
+- md:order(5, 4, "\>")
+
+### md:srl\_compare(5, 4, ?Z8)
+
+- md:srl\_compare(5, 4, "\>")
+
+### check 1 fails(?A9)
+
+No answers.
+
+### check 1 holds(loft)
+
+Yes.
 
 ### certain crowded(loft)
 

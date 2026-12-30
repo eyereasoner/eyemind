@@ -67,6 +67,16 @@ Either finish makes the car varnished.
 - open matte(?car)
 - open glossy(?car)
 
+## Checks
+
+Every car is varnished, and matte can still go either way.
+
+### car(?car)
+
+- certain varnished(?car)
+- not certain matte(?car)
+- not certain never matte(?car)
+
 ## Expectations
 
 - [x] certain varnished(beetle)
@@ -90,6 +100,12 @@ Either finish makes the car varnished.
 ### open glossy(?car)
 
 - open glossy(beetle): green(beetle), matte(beetle), varnished(beetle), never blue(beetle), never glossy(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

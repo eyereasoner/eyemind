@@ -14,6 +14,20 @@
 
 No.
 
+## Check results
+
+### ancestor(?person, ?descendant)
+
+- [x] ancestor(Alice, Ben)
+- [x] ancestor(Alice, Cleo)
+- [x] ancestor(Ben, Dana)
+- [x] ancestor(Dana, Eli)
+- [x] ancestor(Cleo, Finn)
+- [x] ancestor(Alice, Dana)
+- [x] ancestor(Alice, Finn)
+- [x] ancestor(Ben, Eli)
+- [x] ancestor(Alice, Eli)
+
 ## Steps
 
 ### question 1(Ben)
@@ -132,6 +146,105 @@ Clause 7, line 26:
 - ancestor(Ben, Dana)
 - parent(Dana, Eli)
 
+### check 1 holds(Alice, Ben)
+
+Clause 12, line 41:
+
+?person = Alice, ?descendant = Ben, ?child = Ben, ?parent = Alice
+
+- ancestor(Alice, Ben)
+- parent(Alice, Ben)
+- parent(Alice, Ben)
+- not ancestor(Ben, Alice)
+
+### check 1 holds(Alice, Cleo)
+
+Clause 12, line 41:
+
+?person = Alice, ?descendant = Cleo, ?child = Ben, ?parent = Alice
+
+- ancestor(Alice, Cleo)
+- parent(Alice, Ben)
+- parent(Alice, Cleo)
+- not ancestor(Cleo, Alice)
+
+### check 1 holds(Ben, Dana)
+
+Clause 12, line 41:
+
+?person = Ben, ?descendant = Dana, ?child = Dana, ?parent = Ben
+
+- ancestor(Ben, Dana)
+- parent(Ben, Dana)
+- parent(Ben, Dana)
+- not ancestor(Dana, Ben)
+
+### check 1 holds(Dana, Eli)
+
+Clause 12, line 41:
+
+?person = Dana, ?descendant = Eli, ?child = Eli, ?parent = Dana
+
+- ancestor(Dana, Eli)
+- parent(Dana, Eli)
+- parent(Dana, Eli)
+- not ancestor(Eli, Dana)
+
+### check 1 holds(Cleo, Finn)
+
+Clause 12, line 41:
+
+?person = Cleo, ?descendant = Finn, ?child = Finn, ?parent = Cleo
+
+- ancestor(Cleo, Finn)
+- parent(Cleo, Finn)
+- parent(Cleo, Finn)
+- not ancestor(Finn, Cleo)
+
+### check 1 holds(Alice, Dana)
+
+Clause 12, line 41:
+
+?person = Alice, ?descendant = Dana, ?child = Ben, ?parent = Ben
+
+- ancestor(Alice, Dana)
+- parent(Alice, Ben)
+- parent(Ben, Dana)
+- not ancestor(Dana, Alice)
+
+### check 1 holds(Alice, Finn)
+
+Clause 12, line 41:
+
+?person = Alice, ?descendant = Finn, ?child = Ben, ?parent = Cleo
+
+- ancestor(Alice, Finn)
+- parent(Alice, Ben)
+- parent(Cleo, Finn)
+- not ancestor(Finn, Alice)
+
+### check 1 holds(Ben, Eli)
+
+Clause 12, line 41:
+
+?person = Ben, ?descendant = Eli, ?child = Dana, ?parent = Dana
+
+- ancestor(Ben, Eli)
+- parent(Ben, Dana)
+- parent(Dana, Eli)
+- not ancestor(Eli, Ben)
+
+### check 1 holds(Alice, Eli)
+
+Clause 12, line 41:
+
+?person = Alice, ?descendant = Eli, ?child = Ben, ?parent = Dana
+
+- ancestor(Alice, Eli)
+- parent(Alice, Ben)
+- parent(Dana, Eli)
+- not ancestor(Eli, Alice)
+
 ## Derived facts
 
 ### question 1(?A)
@@ -157,6 +270,22 @@ Clause 7, line 26:
 ### "$answer:1"
 
 No.
+
+### check 1 holds(?A, ?B)
+
+- check 1 holds(Alice, Ben)
+- check 1 holds(Alice, Cleo)
+- check 1 holds(Ben, Dana)
+- check 1 holds(Dana, Eli)
+- check 1 holds(Cleo, Finn)
+- check 1 holds(Alice, Dana)
+- check 1 holds(Alice, Finn)
+- check 1 holds(Ben, Eli)
+- check 1 holds(Alice, Eli)
+
+### check 1 fails(?A, ?B)
+
+No answers.
 
 ## Calls
 
@@ -195,6 +324,94 @@ No.
 ### ancestor(Ben, Finn)
 
 No.
+
+### check 1 holds(?E, ?F)
+
+- check 1 holds(Alice, Ben)
+- check 1 holds(Alice, Cleo)
+- check 1 holds(Ben, Dana)
+- check 1 holds(Dana, Eli)
+- check 1 holds(Cleo, Finn)
+- check 1 holds(Alice, Dana)
+- check 1 holds(Alice, Finn)
+- check 1 holds(Ben, Eli)
+- check 1 holds(Alice, Eli)
+
+### ancestor(Ben, Alice)
+
+No.
+
+### ancestor(Cleo, Alice)
+
+No.
+
+### ancestor(Dana, Ben)
+
+No.
+
+### ancestor(Eli, Dana)
+
+No.
+
+### ancestor(Finn, Cleo)
+
+No.
+
+### ancestor(Dana, Alice)
+
+No.
+
+### ancestor(Finn, Alice)
+
+No.
+
+### ancestor(Eli, Ben)
+
+No.
+
+### ancestor(Eli, Alice)
+
+No.
+
+### check 1 fails(?G, ?H)
+
+No answers.
+
+### check 1 holds(Alice, Ben)
+
+Yes.
+
+### check 1 holds(Alice, Cleo)
+
+Yes.
+
+### check 1 holds(Ben, Dana)
+
+Yes.
+
+### check 1 holds(Dana, Eli)
+
+Yes.
+
+### check 1 holds(Cleo, Finn)
+
+Yes.
+
+### check 1 holds(Alice, Dana)
+
+Yes.
+
+### check 1 holds(Alice, Finn)
+
+Yes.
+
+### check 1 holds(Ben, Eli)
+
+Yes.
+
+### check 1 holds(Alice, Eli)
+
+Yes.
 
 ### ancestor(Alice, Eli)
 

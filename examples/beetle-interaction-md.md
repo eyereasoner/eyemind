@@ -45,6 +45,16 @@ A green car and an inspected one are both accounted for.
 - open green(?car)
 - open inspect(?car)
 
+## Checks
+
+Every car is accounted for, and neither reason is settled.
+
+### car(?car)
+
+- certain accounted_for(?car)
+- not certain green(?car)
+- not certain inspect(?car)
+
 ## Expectations
 
 - [x] certain accounted_for(beetle)

@@ -44,6 +44,15 @@ There is no rule for a blue and glossy car.
 - certain inspect(?car)
 - open inspect(?car)
 
+## Checks
+
+The inspection can go either way, so it is neither certain nor ruled out.
+
+### car(?car)
+
+- not certain inspect(?car)
+- not certain never inspect(?car)
+
 ## Expectations
 
 - [x] open inspect(beetle)

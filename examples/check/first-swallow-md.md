@@ -19,6 +19,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - stay(2025, 165)
 - stay(2026, 178)
 
+## Check results
+
+- [x] seen(?observer, ?year, ?day): holds for 6 answers, shares only seen
+- [x] stay(?year, ?days): holds for 2 answers, shares the rules of arrival
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

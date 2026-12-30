@@ -693,6 +693,20 @@ export const tests = [
     assert.equal(await page.evaluate("document.querySelector('#output-preview strong').textContent"), 'checked');
   }],
 
+  ['Logic Markdown shows the results of its checks, and a failed one beside its answers', async (page, base) => {
+    const p = driver(page);
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=pizza-order-md`, width, width === 390);
+      await p.run();
+      assert.equal(await page.evaluate("document.querySelectorAll('#output-preview .task').length"), 2);
+      const source = readFileSync(new URL('../examples/pizza-order-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
+      await p.type('input', source.replace('ceiling(', 'floor('));
+      await p.run();
+      assert.match(await p.output(), /- order\(gluten-free, 0\)[^]*- \[ \] order\(\?kind, \?pizzas\): fails for 1 of 2 answers/);
+      assert.ok(await page.evaluate("document.body.innerText.includes('failed check order(?kind, ?pizzas)')"));
+    }
+  }],
+
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-dl', 'routes-dl', 'restock-dl']) {

@@ -41,4 +41,18 @@ it, and does not know how a message says where it comes from.
 - known(?name, ?document, ?date)
 - unknown(?name)
 
+## Checks
+
+Two profiles may say where the same name comes from, and then they agree.
+
+### known(?name, ?document, ?date)
+
+- 1 = count(known(?name, ?anyDocument, ?anyDate))
+
+A name of unknown origin has no document.
+
+### unknown(?name)
+
+- 0 = count(known(?name, ?document, ?date))
+
 [name]: http://xmlns.com/foaf/0.1/name

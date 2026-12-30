@@ -119,6 +119,16 @@ Every end of the tree is beautiful, and so is blue.
 - certain beautiful(?car)
 - open nice(?car)
 
+## Checks
+
+Every car is beautiful, and neither the first choice nor the second is settled.
+
+### car(?car)
+
+- certain beautiful(?car)
+- not certain green(?car)
+- not certain nice(?car)
+
 ## Expectations
 
 - [x] certain beautiful(beetle)
@@ -137,6 +147,12 @@ Every end of the tree is beautiful, and so is blue.
 ### open nice(?car)
 
 - open nice(beetle): beautiful(beetle), green(beetle), pretty(beetle), pretty1(beetle), pretty11(beetle), pretty21(beetle), never nice(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

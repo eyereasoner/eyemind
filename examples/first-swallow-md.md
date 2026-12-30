@@ -42,6 +42,23 @@ The stay runs from the first to the last sighting.
 - firstSeenBy(?year, ?observer)
 - stay(?year, ?days)
 
+## Checks
+
+Go through the list again. Nobody saw a swallow before the arrival.
+
+### seen(?observer, ?year, ?day)
+
+- arrival(?year, ?first)
+- ?day >= ?first
+
+Count the days of the stay from the arrival, and somebody saw a swallow then.
+
+### stay(?year, ?days)
+
+- arrival(?year, ?first)
+- seen(?observer, ?year, ?last)
+- ?first + ?days = ?last
+
 ## Expectations
 
 - [x] arrival(2025, 2025-04-09)

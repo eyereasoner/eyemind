@@ -71,6 +71,23 @@ An unnamed thing can take part in further rules like any other.
 - invoice(?customer, ?invoice)
 - attends(?person, ?meeting)
 
+## Checks
+
+Two people are siblings of each other. A customer has one invoice, and two
+people attend a meeting.
+
+### sibling(?one, ?other)
+
+- sibling(?other, ?one)
+
+### invoice(?customer, ?invoice)
+
+- 1 = count(invoice(?customer, ?any))
+
+### attends(?person, ?meeting)
+
+- 2 = count(attends(?anybody, ?meeting))
+
 ## Expectations
 
 - [x] sibling(Dan, Fay)

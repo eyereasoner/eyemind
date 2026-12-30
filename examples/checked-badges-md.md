@@ -164,6 +164,23 @@ Why a message about a clearance does not count.
 - refused(?person)
 - unused(?number, ?reason)
 
+## Checks
+
+Go straight to the messages. Whoever gets in has a clearance of 3 or more in a
+message that says it is meant for doors.
+
+### granted(?person)
+
+- clearance(?person, ?level, ?message)
+- ?level >= 3
+- purpose(?it, [access control], ?message)
+
+No message counts when it was changed after somebody signed it.
+
+### accepted(?message, ?statement)
+
+- 0 = count(broken(?message, ?key))
+
 ## Expectations
 
 - [x] granted([Alice])

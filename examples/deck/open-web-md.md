@@ -78,6 +78,19 @@ Work rests on a person's contribution directly, or through anything it builds on
 
 - restsOn(?work, [Aaron Swartz])
 
+## Checks
+
+Every contributor counts for the work itself, and nobody gets credit without a
+contribution.
+
+### contributed(?person, ?work, ?source)
+
+- restsOn(?work, ?person)
+
+### restsOn(?work, ?person)
+
+- contributed(?person, ?origin, ?source)
+
 ## Expectations
 
 The last box stays empty. Markdown builds on HTML, and the rule never
@@ -115,6 +128,13 @@ credits a contribution backwards.
 - restsOn([RSS 1.0], [Aaron Swartz])
 - restsOn([RDF], [Aaron Swartz])
 - restsOn([JSON-LD], [Aaron Swartz])
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] contributed(?person, ?work, ?source): holds for 4 answers, shares only contributed
+- [x] restsOn(?work, ?person): holds for 8 answers, shares only contributed
 ```
 
 ## What the proof establishes

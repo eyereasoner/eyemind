@@ -69,6 +69,75 @@
 - certain inspect(63)
 - certain inspect(64)
 
+## Check results
+
+### car(?car)
+
+- [x] car(1)
+- [x] car(2)
+- [x] car(3)
+- [x] car(4)
+- [x] car(5)
+- [x] car(6)
+- [x] car(7)
+- [x] car(8)
+- [x] car(9)
+- [x] car(10)
+- [x] car(11)
+- [x] car(12)
+- [x] car(13)
+- [x] car(14)
+- [x] car(15)
+- [x] car(16)
+- [x] car(17)
+- [x] car(18)
+- [x] car(19)
+- [x] car(20)
+- [x] car(21)
+- [x] car(22)
+- [x] car(23)
+- [x] car(24)
+- [x] car(25)
+- [x] car(26)
+- [x] car(27)
+- [x] car(28)
+- [x] car(29)
+- [x] car(30)
+- [x] car(31)
+- [x] car(32)
+- [x] car(33)
+- [x] car(34)
+- [x] car(35)
+- [x] car(36)
+- [x] car(37)
+- [x] car(38)
+- [x] car(39)
+- [x] car(40)
+- [x] car(41)
+- [x] car(42)
+- [x] car(43)
+- [x] car(44)
+- [x] car(45)
+- [x] car(46)
+- [x] car(47)
+- [x] car(48)
+- [x] car(49)
+- [x] car(50)
+- [x] car(51)
+- [x] car(52)
+- [x] car(53)
+- [x] car(54)
+- [x] car(55)
+- [x] car(56)
+- [x] car(57)
+- [x] car(58)
+- [x] car(59)
+- [x] car(60)
+- [x] car(61)
+- [x] car(62)
+- [x] car(63)
+- [x] car(64)
+
 ## Steps
 
 ### question 1(1)
@@ -81,7 +150,7 @@ Clause 68, line 94:
 
 ### certain inspect(1)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(1), `Cs` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\]
 
@@ -91,7 +160,7 @@ Clause 105:
 
 ### cases:possible(inspect(1))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 1
 
@@ -107,7 +176,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(1), \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(1), `Cs` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\], `M` = never inspect(1), `_#0` = ?A
 
@@ -116,7 +185,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(1)\], \[never inspect(1)\], \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(1)\], `Seen` = \[never inspect(1)\], `Cs` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\], `All` = `all(struct('$md:inspect', 1))`, `Old` = `old(never(struct('$md:inspect', 1)))`, `C` = ?B, `_#0` = ?C, `Arity90` = ?D, `I` = ?E, `L` = ?F, `D` = ?G, `_#1` = ?H, `Arity91` = ?I, `J` = ?J, `K` = ?K, `_#2` = ?L, `Arity92` = ?M, `H` = ?N, `S` = ?O, `Cs0` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\]\], `All93` = `all([struct('$md:inspect', 1), never(struct('$md:blue', 1))], [struct('$md:inspect', 1), never(struct('$md:green', 1))])`, `Item96` = ?P, `_#3` = ?Q, `Arity98` = ?R, `I94` = ?S, `H95` = ?T, `Before97` = ?U, `New` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\]\], `Set` = `set([struct('$md:inspect', 1), never(struct('$md:blue', 1))], [struct('$md:inspect', 1), never(struct('$md:green', 1))])`, `_#4` = ?V, `Arity99` = ?W, `_#5` = ?X, `Arity100` = ?Y, `Next` = \[never inspect(1), inspect(1)\], `Met` = `met(never(struct('$md:inspect', 1)), struct('$md:inspect', 1))`, `M` = ?Z, `_#6` = ?A1, `Arity101` = ?B1, `_#7` = ?C1, `Arity102` = ?D1, `_#8` = ?E1, `_#9` = ?F1, `Arity104` = ?G1, `I103` = ?H1, `Item103` = ?I1, `Ms0` = \[blue(1), green(1)\], `All105` = `all(struct('$md:blue', 1), struct('$md:green', 1))`, `Item108` = ?J1, `_#10` = ?K1, `Arity110` = ?L1, `I106` = ?M1, `H107` = ?N1, `Before109` = ?O1, `Ms` = \[blue(1), green(1)\]
 
@@ -135,7 +204,7 @@ Clause 90:
 
 ### cases:further(\[blue(1), green(1)\], \[never inspect(1), inspect(1)\], \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\]\], \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(1), `Ls` = \[green(1)\], `Seen` = \[never inspect(1), inspect(1)\], `New` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\]\], `Cs` = \[\[inspect(1), never blue(1)\], \[inspect(1), never green(1)\], \[green(1), blue(1)\]\], `Rest` = \[\[green(1), blue(1)\]\], `Set` = `set([struct('$md:inspect', 1), never(struct('$md:blue', 1))], [struct('$md:inspect', 1), never(struct('$md:green', 1))])`, `More` = `more([struct('$md:green', 1), struct('$md:blue', 1)])`, `C` = ?P1, `_#0` = ?Q1, `Arity111` = ?R1, `I` = ?S1, `_#1` = ?T1, `Arity112` = ?U1
 
@@ -146,7 +215,7 @@ Clause 92:
 
 ### cases:gather(\[blue(1), green(1)\], \[never inspect(1), inspect(1)\], \[\[green(1), blue(1)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(1), green(1)\], `Seen` = \[never inspect(1), inspect(1)\], `Cs` = \[\[green(1), blue(1)\]\], `All` = `all(struct('$md:blue', 1), struct('$md:green', 1))`, `Old` = `old(never(struct('$md:inspect', 1)), struct('$md:inspect', 1))`, `C` = ?V1, `_#0` = ?W1, `Arity90` = ?X1, `I` = ?Y1, `L` = ?Z1, `D` = ?A2, `_#1` = ?B2, `Arity91` = ?C2, `J` = ?D2, `K` = ?E2, `_#2` = ?F2, `Arity92` = ?G2, `H` = ?H2, `S` = ?I2, `Cs0` = \[\[green(1), blue(1)\], \[green(1), blue(1)\]\], `All93` = `all([struct('$md:green', 1), struct('$md:blue', 1)], [struct('$md:green', 1), struct('$md:blue', 1)])`, `Item96` = ?J2, `_#3` = ?K2, `Arity98` = ?L2, `I94` = ?M2, `H95` = ?N2, `Before97` = ?O2, `New` = \[\[green(1), blue(1)\]\], `Set` = `set([struct('$md:green', 1), struct('$md:blue', 1)])`, `_#4` = ?P2, `Arity99` = ?Q2, `_#5` = ?R2, `Arity100` = ?S2, `Next` = \[never inspect(1), inspect(1), blue(1), green(1)\], `Met` = `met(never(struct('$md:inspect', 1)), struct('$md:inspect', 1), struct('$md:blue', 1), struct('$md:green', 1))`, `M` = ?T2, `_#6` = ?U2, `Arity101` = ?V2, `_#7` = ?W2, `Arity102` = ?X2, `_#8` = ?Y2, `_#9` = ?Z2, `Arity104` = ?A3, `I103` = ?B3, `Item103` = ?C3, `Ms0` = \[never blue(1), never green(1)\], `All105` = `all(never(struct('$md:blue', 1)), never(struct('$md:green', 1)))`, `Item108` = ?D3, `_#10` = ?E3, `Arity110` = ?F3, `I106` = ?G3, `H107` = ?H3, `Before109` = ?I3, `Ms` = \[never blue(1), never green(1)\]
 
@@ -165,7 +234,7 @@ Clause 90:
 
 ### cases:further(\[never blue(1), never green(1)\], \[never inspect(1), inspect(1), blue(1), green(1)\], \[\[green(1), blue(1)\]\], \[\[green(1), blue(1)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(1), `Ls` = \[never green(1)\], `Seen` = \[never inspect(1), inspect(1), blue(1), green(1)\], `New` = \[\[green(1), blue(1)\]\], `Cs` = \[\[green(1), blue(1)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 1), struct('$md:blue', 1)])`, `More` = more, `C` = ?J3, `_#0` = ?K3, `Arity111` = ?L3, `I` = ?M3, `_#1` = ?N3, `Arity112` = ?O3
 
@@ -176,7 +245,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(1), never green(1)\], \[never inspect(1), inspect(1), blue(1), green(1)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(1), never green(1)\], `Seen` = \[never inspect(1), inspect(1), blue(1), green(1)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 1)), never(struct('$md:green', 1)))`, `Old` = `old(never(struct('$md:inspect', 1)), struct('$md:inspect', 1), struct('$md:blue', 1), struct('$md:green', 1))`, `C` = ?P3, `_#0` = ?Q3, `Arity90` = ?R3, `I` = ?S3, `L` = ?T3, `D` = ?U3, `_#1` = ?V3, `Arity91` = ?W3, `J` = ?X3, `K` = ?Y3, `_#2` = ?Z3, `Arity92` = ?A4, `H` = ?B4, `S` = ?C4, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D4, `_#3` = ?E4, `Arity98` = ?F4, `I94` = ?G4, `H95` = ?H4, `Before97` = ?I4, `New` = "\[\]", `Set` = set, `_#4` = ?J4, `Arity99` = ?K4, `_#5` = ?L4, `Arity100` = ?M4, `Next` = \[never inspect(1), inspect(1), blue(1), green(1), never blue(1), never green(1)\], `Met` = `met(never(struct('$md:inspect', 1)), struct('$md:inspect', 1), struct('$md:blue', 1), struct('$md:green', 1), never(struct('$md:blue', 1)), never(struct('$md:green', 1)))`, `M` = ?N4, `_#6` = ?O4, `Arity101` = ?P4, `_#7` = ?Q4, `Arity102` = ?R4, `_#8` = ?S4, `_#9` = ?T4, `Arity104` = ?U4, `I103` = ?V4, `Item103` = ?W4, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X4, `_#10` = ?Y4, `Arity110` = ?Z4, `I106` = ?A5, `H107` = ?B5, `Before109` = ?C5, `Ms` = "\[\]"
 
@@ -203,7 +272,7 @@ Clause 68, line 94:
 
 ### certain inspect(2)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(2), `Cs` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\]
 
@@ -213,7 +282,7 @@ Clause 105:
 
 ### cases:possible(inspect(2))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 2
 
@@ -229,7 +298,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(2), \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(2), `Cs` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\], `M` = never inspect(2), `_#0` = ?D5
 
@@ -238,7 +307,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(2)\], \[never inspect(2)\], \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(2)\], `Seen` = \[never inspect(2)\], `Cs` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\], `All` = `all(struct('$md:inspect', 2))`, `Old` = `old(never(struct('$md:inspect', 2)))`, `C` = ?E5, `_#0` = ?F5, `Arity90` = ?G5, `I` = ?H5, `L` = ?I5, `D` = ?J5, `_#1` = ?K5, `Arity91` = ?L5, `J` = ?M5, `K` = ?N5, `_#2` = ?O5, `Arity92` = ?P5, `H` = ?Q5, `S` = ?R5, `Cs0` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\]\], `All93` = `all([struct('$md:inspect', 2), never(struct('$md:blue', 2))], [struct('$md:inspect', 2), never(struct('$md:green', 2))])`, `Item96` = ?S5, `_#3` = ?T5, `Arity98` = ?U5, `I94` = ?V5, `H95` = ?W5, `Before97` = ?X5, `New` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\]\], `Set` = `set([struct('$md:inspect', 2), never(struct('$md:blue', 2))], [struct('$md:inspect', 2), never(struct('$md:green', 2))])`, `_#4` = ?Y5, `Arity99` = ?Z5, `_#5` = ?A6, `Arity100` = ?B6, `Next` = \[never inspect(2), inspect(2)\], `Met` = `met(never(struct('$md:inspect', 2)), struct('$md:inspect', 2))`, `M` = ?C6, `_#6` = ?D6, `Arity101` = ?E6, `_#7` = ?F6, `Arity102` = ?G6, `_#8` = ?H6, `_#9` = ?I6, `Arity104` = ?J6, `I103` = ?K6, `Item103` = ?L6, `Ms0` = \[blue(2), green(2)\], `All105` = `all(struct('$md:blue', 2), struct('$md:green', 2))`, `Item108` = ?M6, `_#10` = ?N6, `Arity110` = ?O6, `I106` = ?P6, `H107` = ?Q6, `Before109` = ?R6, `Ms` = \[blue(2), green(2)\]
 
@@ -257,7 +326,7 @@ Clause 90:
 
 ### cases:further(\[blue(2), green(2)\], \[never inspect(2), inspect(2)\], \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\]\], \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(2), `Ls` = \[green(2)\], `Seen` = \[never inspect(2), inspect(2)\], `New` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\]\], `Cs` = \[\[inspect(2), never blue(2)\], \[inspect(2), never green(2)\], \[green(2), blue(2)\]\], `Rest` = \[\[green(2), blue(2)\]\], `Set` = `set([struct('$md:inspect', 2), never(struct('$md:blue', 2))], [struct('$md:inspect', 2), never(struct('$md:green', 2))])`, `More` = `more([struct('$md:green', 2), struct('$md:blue', 2)])`, `C` = ?S6, `_#0` = ?T6, `Arity111` = ?U6, `I` = ?V6, `_#1` = ?W6, `Arity112` = ?X6
 
@@ -268,7 +337,7 @@ Clause 92:
 
 ### cases:gather(\[blue(2), green(2)\], \[never inspect(2), inspect(2)\], \[\[green(2), blue(2)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(2), green(2)\], `Seen` = \[never inspect(2), inspect(2)\], `Cs` = \[\[green(2), blue(2)\]\], `All` = `all(struct('$md:blue', 2), struct('$md:green', 2))`, `Old` = `old(never(struct('$md:inspect', 2)), struct('$md:inspect', 2))`, `C` = ?Y6, `_#0` = ?Z6, `Arity90` = ?A7, `I` = ?B7, `L` = ?C7, `D` = ?D7, `_#1` = ?E7, `Arity91` = ?F7, `J` = ?G7, `K` = ?H7, `_#2` = ?I7, `Arity92` = ?J7, `H` = ?K7, `S` = ?L7, `Cs0` = \[\[green(2), blue(2)\], \[green(2), blue(2)\]\], `All93` = `all([struct('$md:green', 2), struct('$md:blue', 2)], [struct('$md:green', 2), struct('$md:blue', 2)])`, `Item96` = ?M7, `_#3` = ?N7, `Arity98` = ?O7, `I94` = ?P7, `H95` = ?Q7, `Before97` = ?R7, `New` = \[\[green(2), blue(2)\]\], `Set` = `set([struct('$md:green', 2), struct('$md:blue', 2)])`, `_#4` = ?S7, `Arity99` = ?T7, `_#5` = ?U7, `Arity100` = ?V7, `Next` = \[never inspect(2), inspect(2), blue(2), green(2)\], `Met` = `met(never(struct('$md:inspect', 2)), struct('$md:inspect', 2), struct('$md:blue', 2), struct('$md:green', 2))`, `M` = ?W7, `_#6` = ?X7, `Arity101` = ?Y7, `_#7` = ?Z7, `Arity102` = ?A8, `_#8` = ?B8, `_#9` = ?C8, `Arity104` = ?D8, `I103` = ?E8, `Item103` = ?F8, `Ms0` = \[never blue(2), never green(2)\], `All105` = `all(never(struct('$md:blue', 2)), never(struct('$md:green', 2)))`, `Item108` = ?G8, `_#10` = ?H8, `Arity110` = ?I8, `I106` = ?J8, `H107` = ?K8, `Before109` = ?L8, `Ms` = \[never blue(2), never green(2)\]
 
@@ -287,7 +356,7 @@ Clause 90:
 
 ### cases:further(\[never blue(2), never green(2)\], \[never inspect(2), inspect(2), blue(2), green(2)\], \[\[green(2), blue(2)\]\], \[\[green(2), blue(2)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(2), `Ls` = \[never green(2)\], `Seen` = \[never inspect(2), inspect(2), blue(2), green(2)\], `New` = \[\[green(2), blue(2)\]\], `Cs` = \[\[green(2), blue(2)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 2), struct('$md:blue', 2)])`, `More` = more, `C` = ?M8, `_#0` = ?N8, `Arity111` = ?O8, `I` = ?P8, `_#1` = ?Q8, `Arity112` = ?R8
 
@@ -298,7 +367,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(2), never green(2)\], \[never inspect(2), inspect(2), blue(2), green(2)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(2), never green(2)\], `Seen` = \[never inspect(2), inspect(2), blue(2), green(2)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 2)), never(struct('$md:green', 2)))`, `Old` = `old(never(struct('$md:inspect', 2)), struct('$md:inspect', 2), struct('$md:blue', 2), struct('$md:green', 2))`, `C` = ?S8, `_#0` = ?T8, `Arity90` = ?U8, `I` = ?V8, `L` = ?W8, `D` = ?X8, `_#1` = ?Y8, `Arity91` = ?Z8, `J` = ?A9, `K` = ?B9, `_#2` = ?C9, `Arity92` = ?D9, `H` = ?E9, `S` = ?F9, `Cs0` = "\[\]", `All93` = all, `Item96` = ?G9, `_#3` = ?H9, `Arity98` = ?I9, `I94` = ?J9, `H95` = ?K9, `Before97` = ?L9, `New` = "\[\]", `Set` = set, `_#4` = ?M9, `Arity99` = ?N9, `_#5` = ?O9, `Arity100` = ?P9, `Next` = \[never inspect(2), inspect(2), blue(2), green(2), never blue(2), never green(2)\], `Met` = `met(never(struct('$md:inspect', 2)), struct('$md:inspect', 2), struct('$md:blue', 2), struct('$md:green', 2), never(struct('$md:blue', 2)), never(struct('$md:green', 2)))`, `M` = ?Q9, `_#6` = ?R9, `Arity101` = ?S9, `_#7` = ?T9, `Arity102` = ?U9, `_#8` = ?V9, `_#9` = ?W9, `Arity104` = ?X9, `I103` = ?Y9, `Item103` = ?Z9, `Ms0` = "\[\]", `All105` = all, `Item108` = ?A10, `_#10` = ?B10, `Arity110` = ?C10, `I106` = ?D10, `H107` = ?E10, `Before109` = ?F10, `Ms` = "\[\]"
 
@@ -325,7 +394,7 @@ Clause 68, line 94:
 
 ### certain inspect(3)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(3), `Cs` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\]
 
@@ -335,7 +404,7 @@ Clause 105:
 
 ### cases:possible(inspect(3))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 3
 
@@ -351,7 +420,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(3), \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(3), `Cs` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\], `M` = never inspect(3), `_#0` = ?G10
 
@@ -360,7 +429,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(3)\], \[never inspect(3)\], \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(3)\], `Seen` = \[never inspect(3)\], `Cs` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\], `All` = `all(struct('$md:inspect', 3))`, `Old` = `old(never(struct('$md:inspect', 3)))`, `C` = ?H10, `_#0` = ?I10, `Arity90` = ?J10, `I` = ?K10, `L` = ?L10, `D` = ?M10, `_#1` = ?N10, `Arity91` = ?O10, `J` = ?P10, `K` = ?Q10, `_#2` = ?R10, `Arity92` = ?S10, `H` = ?T10, `S` = ?U10, `Cs0` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\]\], `All93` = `all([struct('$md:inspect', 3), never(struct('$md:blue', 3))], [struct('$md:inspect', 3), never(struct('$md:green', 3))])`, `Item96` = ?V10, `_#3` = ?W10, `Arity98` = ?X10, `I94` = ?Y10, `H95` = ?Z10, `Before97` = ?A11, `New` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\]\], `Set` = `set([struct('$md:inspect', 3), never(struct('$md:blue', 3))], [struct('$md:inspect', 3), never(struct('$md:green', 3))])`, `_#4` = ?B11, `Arity99` = ?C11, `_#5` = ?D11, `Arity100` = ?E11, `Next` = \[never inspect(3), inspect(3)\], `Met` = `met(never(struct('$md:inspect', 3)), struct('$md:inspect', 3))`, `M` = ?F11, `_#6` = ?G11, `Arity101` = ?H11, `_#7` = ?I11, `Arity102` = ?J11, `_#8` = ?K11, `_#9` = ?L11, `Arity104` = ?M11, `I103` = ?N11, `Item103` = ?O11, `Ms0` = \[blue(3), green(3)\], `All105` = `all(struct('$md:blue', 3), struct('$md:green', 3))`, `Item108` = ?P11, `_#10` = ?Q11, `Arity110` = ?R11, `I106` = ?S11, `H107` = ?T11, `Before109` = ?U11, `Ms` = \[blue(3), green(3)\]
 
@@ -379,7 +448,7 @@ Clause 90:
 
 ### cases:further(\[blue(3), green(3)\], \[never inspect(3), inspect(3)\], \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\]\], \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(3), `Ls` = \[green(3)\], `Seen` = \[never inspect(3), inspect(3)\], `New` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\]\], `Cs` = \[\[inspect(3), never blue(3)\], \[inspect(3), never green(3)\], \[green(3), blue(3)\]\], `Rest` = \[\[green(3), blue(3)\]\], `Set` = `set([struct('$md:inspect', 3), never(struct('$md:blue', 3))], [struct('$md:inspect', 3), never(struct('$md:green', 3))])`, `More` = `more([struct('$md:green', 3), struct('$md:blue', 3)])`, `C` = ?V11, `_#0` = ?W11, `Arity111` = ?X11, `I` = ?Y11, `_#1` = ?Z11, `Arity112` = ?A12
 
@@ -390,7 +459,7 @@ Clause 92:
 
 ### cases:gather(\[blue(3), green(3)\], \[never inspect(3), inspect(3)\], \[\[green(3), blue(3)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(3), green(3)\], `Seen` = \[never inspect(3), inspect(3)\], `Cs` = \[\[green(3), blue(3)\]\], `All` = `all(struct('$md:blue', 3), struct('$md:green', 3))`, `Old` = `old(never(struct('$md:inspect', 3)), struct('$md:inspect', 3))`, `C` = ?B12, `_#0` = ?C12, `Arity90` = ?D12, `I` = ?E12, `L` = ?F12, `D` = ?G12, `_#1` = ?H12, `Arity91` = ?I12, `J` = ?J12, `K` = ?K12, `_#2` = ?L12, `Arity92` = ?M12, `H` = ?N12, `S` = ?O12, `Cs0` = \[\[green(3), blue(3)\], \[green(3), blue(3)\]\], `All93` = `all([struct('$md:green', 3), struct('$md:blue', 3)], [struct('$md:green', 3), struct('$md:blue', 3)])`, `Item96` = ?P12, `_#3` = ?Q12, `Arity98` = ?R12, `I94` = ?S12, `H95` = ?T12, `Before97` = ?U12, `New` = \[\[green(3), blue(3)\]\], `Set` = `set([struct('$md:green', 3), struct('$md:blue', 3)])`, `_#4` = ?V12, `Arity99` = ?W12, `_#5` = ?X12, `Arity100` = ?Y12, `Next` = \[never inspect(3), inspect(3), blue(3), green(3)\], `Met` = `met(never(struct('$md:inspect', 3)), struct('$md:inspect', 3), struct('$md:blue', 3), struct('$md:green', 3))`, `M` = ?Z12, `_#6` = ?A13, `Arity101` = ?B13, `_#7` = ?C13, `Arity102` = ?D13, `_#8` = ?E13, `_#9` = ?F13, `Arity104` = ?G13, `I103` = ?H13, `Item103` = ?I13, `Ms0` = \[never blue(3), never green(3)\], `All105` = `all(never(struct('$md:blue', 3)), never(struct('$md:green', 3)))`, `Item108` = ?J13, `_#10` = ?K13, `Arity110` = ?L13, `I106` = ?M13, `H107` = ?N13, `Before109` = ?O13, `Ms` = \[never blue(3), never green(3)\]
 
@@ -409,7 +478,7 @@ Clause 90:
 
 ### cases:further(\[never blue(3), never green(3)\], \[never inspect(3), inspect(3), blue(3), green(3)\], \[\[green(3), blue(3)\]\], \[\[green(3), blue(3)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(3), `Ls` = \[never green(3)\], `Seen` = \[never inspect(3), inspect(3), blue(3), green(3)\], `New` = \[\[green(3), blue(3)\]\], `Cs` = \[\[green(3), blue(3)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 3), struct('$md:blue', 3)])`, `More` = more, `C` = ?P13, `_#0` = ?Q13, `Arity111` = ?R13, `I` = ?S13, `_#1` = ?T13, `Arity112` = ?U13
 
@@ -420,7 +489,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(3), never green(3)\], \[never inspect(3), inspect(3), blue(3), green(3)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(3), never green(3)\], `Seen` = \[never inspect(3), inspect(3), blue(3), green(3)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 3)), never(struct('$md:green', 3)))`, `Old` = `old(never(struct('$md:inspect', 3)), struct('$md:inspect', 3), struct('$md:blue', 3), struct('$md:green', 3))`, `C` = ?V13, `_#0` = ?W13, `Arity90` = ?X13, `I` = ?Y13, `L` = ?Z13, `D` = ?A14, `_#1` = ?B14, `Arity91` = ?C14, `J` = ?D14, `K` = ?E14, `_#2` = ?F14, `Arity92` = ?G14, `H` = ?H14, `S` = ?I14, `Cs0` = "\[\]", `All93` = all, `Item96` = ?J14, `_#3` = ?K14, `Arity98` = ?L14, `I94` = ?M14, `H95` = ?N14, `Before97` = ?O14, `New` = "\[\]", `Set` = set, `_#4` = ?P14, `Arity99` = ?Q14, `_#5` = ?R14, `Arity100` = ?S14, `Next` = \[never inspect(3), inspect(3), blue(3), green(3), never blue(3), never green(3)\], `Met` = `met(never(struct('$md:inspect', 3)), struct('$md:inspect', 3), struct('$md:blue', 3), struct('$md:green', 3), never(struct('$md:blue', 3)), never(struct('$md:green', 3)))`, `M` = ?T14, `_#6` = ?U14, `Arity101` = ?V14, `_#7` = ?W14, `Arity102` = ?X14, `_#8` = ?Y14, `_#9` = ?Z14, `Arity104` = ?A15, `I103` = ?B15, `Item103` = ?C15, `Ms0` = "\[\]", `All105` = all, `Item108` = ?D15, `_#10` = ?E15, `Arity110` = ?F15, `I106` = ?G15, `H107` = ?H15, `Before109` = ?I15, `Ms` = "\[\]"
 
@@ -447,7 +516,7 @@ Clause 68, line 94:
 
 ### certain inspect(4)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(4), `Cs` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\]
 
@@ -457,7 +526,7 @@ Clause 105:
 
 ### cases:possible(inspect(4))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 4
 
@@ -473,7 +542,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(4), \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(4), `Cs` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\], `M` = never inspect(4), `_#0` = ?J15
 
@@ -482,7 +551,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(4)\], \[never inspect(4)\], \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(4)\], `Seen` = \[never inspect(4)\], `Cs` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\], `All` = `all(struct('$md:inspect', 4))`, `Old` = `old(never(struct('$md:inspect', 4)))`, `C` = ?K15, `_#0` = ?L15, `Arity90` = ?M15, `I` = ?N15, `L` = ?O15, `D` = ?P15, `_#1` = ?Q15, `Arity91` = ?R15, `J` = ?S15, `K` = ?T15, `_#2` = ?U15, `Arity92` = ?V15, `H` = ?W15, `S` = ?X15, `Cs0` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\]\], `All93` = `all([struct('$md:inspect', 4), never(struct('$md:blue', 4))], [struct('$md:inspect', 4), never(struct('$md:green', 4))])`, `Item96` = ?Y15, `_#3` = ?Z15, `Arity98` = ?A16, `I94` = ?B16, `H95` = ?C16, `Before97` = ?D16, `New` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\]\], `Set` = `set([struct('$md:inspect', 4), never(struct('$md:blue', 4))], [struct('$md:inspect', 4), never(struct('$md:green', 4))])`, `_#4` = ?E16, `Arity99` = ?F16, `_#5` = ?G16, `Arity100` = ?H16, `Next` = \[never inspect(4), inspect(4)\], `Met` = `met(never(struct('$md:inspect', 4)), struct('$md:inspect', 4))`, `M` = ?I16, `_#6` = ?J16, `Arity101` = ?K16, `_#7` = ?L16, `Arity102` = ?M16, `_#8` = ?N16, `_#9` = ?O16, `Arity104` = ?P16, `I103` = ?Q16, `Item103` = ?R16, `Ms0` = \[blue(4), green(4)\], `All105` = `all(struct('$md:blue', 4), struct('$md:green', 4))`, `Item108` = ?S16, `_#10` = ?T16, `Arity110` = ?U16, `I106` = ?V16, `H107` = ?W16, `Before109` = ?X16, `Ms` = \[blue(4), green(4)\]
 
@@ -501,7 +570,7 @@ Clause 90:
 
 ### cases:further(\[blue(4), green(4)\], \[never inspect(4), inspect(4)\], \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\]\], \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(4), `Ls` = \[green(4)\], `Seen` = \[never inspect(4), inspect(4)\], `New` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\]\], `Cs` = \[\[inspect(4), never blue(4)\], \[inspect(4), never green(4)\], \[green(4), blue(4)\]\], `Rest` = \[\[green(4), blue(4)\]\], `Set` = `set([struct('$md:inspect', 4), never(struct('$md:blue', 4))], [struct('$md:inspect', 4), never(struct('$md:green', 4))])`, `More` = `more([struct('$md:green', 4), struct('$md:blue', 4)])`, `C` = ?Y16, `_#0` = ?Z16, `Arity111` = ?A17, `I` = ?B17, `_#1` = ?C17, `Arity112` = ?D17
 
@@ -512,7 +581,7 @@ Clause 92:
 
 ### cases:gather(\[blue(4), green(4)\], \[never inspect(4), inspect(4)\], \[\[green(4), blue(4)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(4), green(4)\], `Seen` = \[never inspect(4), inspect(4)\], `Cs` = \[\[green(4), blue(4)\]\], `All` = `all(struct('$md:blue', 4), struct('$md:green', 4))`, `Old` = `old(never(struct('$md:inspect', 4)), struct('$md:inspect', 4))`, `C` = ?E17, `_#0` = ?F17, `Arity90` = ?G17, `I` = ?H17, `L` = ?I17, `D` = ?J17, `_#1` = ?K17, `Arity91` = ?L17, `J` = ?M17, `K` = ?N17, `_#2` = ?O17, `Arity92` = ?P17, `H` = ?Q17, `S` = ?R17, `Cs0` = \[\[green(4), blue(4)\], \[green(4), blue(4)\]\], `All93` = `all([struct('$md:green', 4), struct('$md:blue', 4)], [struct('$md:green', 4), struct('$md:blue', 4)])`, `Item96` = ?S17, `_#3` = ?T17, `Arity98` = ?U17, `I94` = ?V17, `H95` = ?W17, `Before97` = ?X17, `New` = \[\[green(4), blue(4)\]\], `Set` = `set([struct('$md:green', 4), struct('$md:blue', 4)])`, `_#4` = ?Y17, `Arity99` = ?Z17, `_#5` = ?A18, `Arity100` = ?B18, `Next` = \[never inspect(4), inspect(4), blue(4), green(4)\], `Met` = `met(never(struct('$md:inspect', 4)), struct('$md:inspect', 4), struct('$md:blue', 4), struct('$md:green', 4))`, `M` = ?C18, `_#6` = ?D18, `Arity101` = ?E18, `_#7` = ?F18, `Arity102` = ?G18, `_#8` = ?H18, `_#9` = ?I18, `Arity104` = ?J18, `I103` = ?K18, `Item103` = ?L18, `Ms0` = \[never blue(4), never green(4)\], `All105` = `all(never(struct('$md:blue', 4)), never(struct('$md:green', 4)))`, `Item108` = ?M18, `_#10` = ?N18, `Arity110` = ?O18, `I106` = ?P18, `H107` = ?Q18, `Before109` = ?R18, `Ms` = \[never blue(4), never green(4)\]
 
@@ -531,7 +600,7 @@ Clause 90:
 
 ### cases:further(\[never blue(4), never green(4)\], \[never inspect(4), inspect(4), blue(4), green(4)\], \[\[green(4), blue(4)\]\], \[\[green(4), blue(4)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(4), `Ls` = \[never green(4)\], `Seen` = \[never inspect(4), inspect(4), blue(4), green(4)\], `New` = \[\[green(4), blue(4)\]\], `Cs` = \[\[green(4), blue(4)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 4), struct('$md:blue', 4)])`, `More` = more, `C` = ?S18, `_#0` = ?T18, `Arity111` = ?U18, `I` = ?V18, `_#1` = ?W18, `Arity112` = ?X18
 
@@ -542,7 +611,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(4), never green(4)\], \[never inspect(4), inspect(4), blue(4), green(4)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(4), never green(4)\], `Seen` = \[never inspect(4), inspect(4), blue(4), green(4)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 4)), never(struct('$md:green', 4)))`, `Old` = `old(never(struct('$md:inspect', 4)), struct('$md:inspect', 4), struct('$md:blue', 4), struct('$md:green', 4))`, `C` = ?Y18, `_#0` = ?Z18, `Arity90` = ?A19, `I` = ?B19, `L` = ?C19, `D` = ?D19, `_#1` = ?E19, `Arity91` = ?F19, `J` = ?G19, `K` = ?H19, `_#2` = ?I19, `Arity92` = ?J19, `H` = ?K19, `S` = ?L19, `Cs0` = "\[\]", `All93` = all, `Item96` = ?M19, `_#3` = ?N19, `Arity98` = ?O19, `I94` = ?P19, `H95` = ?Q19, `Before97` = ?R19, `New` = "\[\]", `Set` = set, `_#4` = ?S19, `Arity99` = ?T19, `_#5` = ?U19, `Arity100` = ?V19, `Next` = \[never inspect(4), inspect(4), blue(4), green(4), never blue(4), never green(4)\], `Met` = `met(never(struct('$md:inspect', 4)), struct('$md:inspect', 4), struct('$md:blue', 4), struct('$md:green', 4), never(struct('$md:blue', 4)), never(struct('$md:green', 4)))`, `M` = ?W19, `_#6` = ?X19, `Arity101` = ?Y19, `_#7` = ?Z19, `Arity102` = ?A20, `_#8` = ?B20, `_#9` = ?C20, `Arity104` = ?D20, `I103` = ?E20, `Item103` = ?F20, `Ms0` = "\[\]", `All105` = all, `Item108` = ?G20, `_#10` = ?H20, `Arity110` = ?I20, `I106` = ?J20, `H107` = ?K20, `Before109` = ?L20, `Ms` = "\[\]"
 
@@ -569,7 +638,7 @@ Clause 68, line 94:
 
 ### certain inspect(5)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(5), `Cs` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\]
 
@@ -579,7 +648,7 @@ Clause 105:
 
 ### cases:possible(inspect(5))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 5
 
@@ -595,7 +664,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(5), \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(5), `Cs` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\], `M` = never inspect(5), `_#0` = ?M20
 
@@ -604,7 +673,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(5)\], \[never inspect(5)\], \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(5)\], `Seen` = \[never inspect(5)\], `Cs` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\], `All` = `all(struct('$md:inspect', 5))`, `Old` = `old(never(struct('$md:inspect', 5)))`, `C` = ?N20, `_#0` = ?O20, `Arity90` = ?P20, `I` = ?Q20, `L` = ?R20, `D` = ?S20, `_#1` = ?T20, `Arity91` = ?U20, `J` = ?V20, `K` = ?W20, `_#2` = ?X20, `Arity92` = ?Y20, `H` = ?Z20, `S` = ?A21, `Cs0` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\]\], `All93` = `all([struct('$md:inspect', 5), never(struct('$md:blue', 5))], [struct('$md:inspect', 5), never(struct('$md:green', 5))])`, `Item96` = ?B21, `_#3` = ?C21, `Arity98` = ?D21, `I94` = ?E21, `H95` = ?F21, `Before97` = ?G21, `New` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\]\], `Set` = `set([struct('$md:inspect', 5), never(struct('$md:blue', 5))], [struct('$md:inspect', 5), never(struct('$md:green', 5))])`, `_#4` = ?H21, `Arity99` = ?I21, `_#5` = ?J21, `Arity100` = ?K21, `Next` = \[never inspect(5), inspect(5)\], `Met` = `met(never(struct('$md:inspect', 5)), struct('$md:inspect', 5))`, `M` = ?L21, `_#6` = ?M21, `Arity101` = ?N21, `_#7` = ?O21, `Arity102` = ?P21, `_#8` = ?Q21, `_#9` = ?R21, `Arity104` = ?S21, `I103` = ?T21, `Item103` = ?U21, `Ms0` = \[blue(5), green(5)\], `All105` = `all(struct('$md:blue', 5), struct('$md:green', 5))`, `Item108` = ?V21, `_#10` = ?W21, `Arity110` = ?X21, `I106` = ?Y21, `H107` = ?Z21, `Before109` = ?A22, `Ms` = \[blue(5), green(5)\]
 
@@ -623,7 +692,7 @@ Clause 90:
 
 ### cases:further(\[blue(5), green(5)\], \[never inspect(5), inspect(5)\], \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\]\], \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(5), `Ls` = \[green(5)\], `Seen` = \[never inspect(5), inspect(5)\], `New` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\]\], `Cs` = \[\[inspect(5), never blue(5)\], \[inspect(5), never green(5)\], \[green(5), blue(5)\]\], `Rest` = \[\[green(5), blue(5)\]\], `Set` = `set([struct('$md:inspect', 5), never(struct('$md:blue', 5))], [struct('$md:inspect', 5), never(struct('$md:green', 5))])`, `More` = `more([struct('$md:green', 5), struct('$md:blue', 5)])`, `C` = ?B22, `_#0` = ?C22, `Arity111` = ?D22, `I` = ?E22, `_#1` = ?F22, `Arity112` = ?G22
 
@@ -634,7 +703,7 @@ Clause 92:
 
 ### cases:gather(\[blue(5), green(5)\], \[never inspect(5), inspect(5)\], \[\[green(5), blue(5)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(5), green(5)\], `Seen` = \[never inspect(5), inspect(5)\], `Cs` = \[\[green(5), blue(5)\]\], `All` = `all(struct('$md:blue', 5), struct('$md:green', 5))`, `Old` = `old(never(struct('$md:inspect', 5)), struct('$md:inspect', 5))`, `C` = ?H22, `_#0` = ?I22, `Arity90` = ?J22, `I` = ?K22, `L` = ?L22, `D` = ?M22, `_#1` = ?N22, `Arity91` = ?O22, `J` = ?P22, `K` = ?Q22, `_#2` = ?R22, `Arity92` = ?S22, `H` = ?T22, `S` = ?U22, `Cs0` = \[\[green(5), blue(5)\], \[green(5), blue(5)\]\], `All93` = `all([struct('$md:green', 5), struct('$md:blue', 5)], [struct('$md:green', 5), struct('$md:blue', 5)])`, `Item96` = ?V22, `_#3` = ?W22, `Arity98` = ?X22, `I94` = ?Y22, `H95` = ?Z22, `Before97` = ?A23, `New` = \[\[green(5), blue(5)\]\], `Set` = `set([struct('$md:green', 5), struct('$md:blue', 5)])`, `_#4` = ?B23, `Arity99` = ?C23, `_#5` = ?D23, `Arity100` = ?E23, `Next` = \[never inspect(5), inspect(5), blue(5), green(5)\], `Met` = `met(never(struct('$md:inspect', 5)), struct('$md:inspect', 5), struct('$md:blue', 5), struct('$md:green', 5))`, `M` = ?F23, `_#6` = ?G23, `Arity101` = ?H23, `_#7` = ?I23, `Arity102` = ?J23, `_#8` = ?K23, `_#9` = ?L23, `Arity104` = ?M23, `I103` = ?N23, `Item103` = ?O23, `Ms0` = \[never blue(5), never green(5)\], `All105` = `all(never(struct('$md:blue', 5)), never(struct('$md:green', 5)))`, `Item108` = ?P23, `_#10` = ?Q23, `Arity110` = ?R23, `I106` = ?S23, `H107` = ?T23, `Before109` = ?U23, `Ms` = \[never blue(5), never green(5)\]
 
@@ -653,7 +722,7 @@ Clause 90:
 
 ### cases:further(\[never blue(5), never green(5)\], \[never inspect(5), inspect(5), blue(5), green(5)\], \[\[green(5), blue(5)\]\], \[\[green(5), blue(5)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(5), `Ls` = \[never green(5)\], `Seen` = \[never inspect(5), inspect(5), blue(5), green(5)\], `New` = \[\[green(5), blue(5)\]\], `Cs` = \[\[green(5), blue(5)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 5), struct('$md:blue', 5)])`, `More` = more, `C` = ?V23, `_#0` = ?W23, `Arity111` = ?X23, `I` = ?Y23, `_#1` = ?Z23, `Arity112` = ?A24
 
@@ -664,7 +733,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(5), never green(5)\], \[never inspect(5), inspect(5), blue(5), green(5)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(5), never green(5)\], `Seen` = \[never inspect(5), inspect(5), blue(5), green(5)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 5)), never(struct('$md:green', 5)))`, `Old` = `old(never(struct('$md:inspect', 5)), struct('$md:inspect', 5), struct('$md:blue', 5), struct('$md:green', 5))`, `C` = ?B24, `_#0` = ?C24, `Arity90` = ?D24, `I` = ?E24, `L` = ?F24, `D` = ?G24, `_#1` = ?H24, `Arity91` = ?I24, `J` = ?J24, `K` = ?K24, `_#2` = ?L24, `Arity92` = ?M24, `H` = ?N24, `S` = ?O24, `Cs0` = "\[\]", `All93` = all, `Item96` = ?P24, `_#3` = ?Q24, `Arity98` = ?R24, `I94` = ?S24, `H95` = ?T24, `Before97` = ?U24, `New` = "\[\]", `Set` = set, `_#4` = ?V24, `Arity99` = ?W24, `_#5` = ?X24, `Arity100` = ?Y24, `Next` = \[never inspect(5), inspect(5), blue(5), green(5), never blue(5), never green(5)\], `Met` = `met(never(struct('$md:inspect', 5)), struct('$md:inspect', 5), struct('$md:blue', 5), struct('$md:green', 5), never(struct('$md:blue', 5)), never(struct('$md:green', 5)))`, `M` = ?Z24, `_#6` = ?A25, `Arity101` = ?B25, `_#7` = ?C25, `Arity102` = ?D25, `_#8` = ?E25, `_#9` = ?F25, `Arity104` = ?G25, `I103` = ?H25, `Item103` = ?I25, `Ms0` = "\[\]", `All105` = all, `Item108` = ?J25, `_#10` = ?K25, `Arity110` = ?L25, `I106` = ?M25, `H107` = ?N25, `Before109` = ?O25, `Ms` = "\[\]"
 
@@ -691,7 +760,7 @@ Clause 68, line 94:
 
 ### certain inspect(6)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(6), `Cs` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\]
 
@@ -701,7 +770,7 @@ Clause 105:
 
 ### cases:possible(inspect(6))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 6
 
@@ -717,7 +786,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(6), \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(6), `Cs` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\], `M` = never inspect(6), `_#0` = ?P25
 
@@ -726,7 +795,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(6)\], \[never inspect(6)\], \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(6)\], `Seen` = \[never inspect(6)\], `Cs` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\], `All` = `all(struct('$md:inspect', 6))`, `Old` = `old(never(struct('$md:inspect', 6)))`, `C` = ?Q25, `_#0` = ?R25, `Arity90` = ?S25, `I` = ?T25, `L` = ?U25, `D` = ?V25, `_#1` = ?W25, `Arity91` = ?X25, `J` = ?Y25, `K` = ?Z25, `_#2` = ?A26, `Arity92` = ?B26, `H` = ?C26, `S` = ?D26, `Cs0` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\]\], `All93` = `all([struct('$md:inspect', 6), never(struct('$md:blue', 6))], [struct('$md:inspect', 6), never(struct('$md:green', 6))])`, `Item96` = ?E26, `_#3` = ?F26, `Arity98` = ?G26, `I94` = ?H26, `H95` = ?I26, `Before97` = ?J26, `New` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\]\], `Set` = `set([struct('$md:inspect', 6), never(struct('$md:blue', 6))], [struct('$md:inspect', 6), never(struct('$md:green', 6))])`, `_#4` = ?K26, `Arity99` = ?L26, `_#5` = ?M26, `Arity100` = ?N26, `Next` = \[never inspect(6), inspect(6)\], `Met` = `met(never(struct('$md:inspect', 6)), struct('$md:inspect', 6))`, `M` = ?O26, `_#6` = ?P26, `Arity101` = ?Q26, `_#7` = ?R26, `Arity102` = ?S26, `_#8` = ?T26, `_#9` = ?U26, `Arity104` = ?V26, `I103` = ?W26, `Item103` = ?X26, `Ms0` = \[blue(6), green(6)\], `All105` = `all(struct('$md:blue', 6), struct('$md:green', 6))`, `Item108` = ?Y26, `_#10` = ?Z26, `Arity110` = ?A27, `I106` = ?B27, `H107` = ?C27, `Before109` = ?D27, `Ms` = \[blue(6), green(6)\]
 
@@ -745,7 +814,7 @@ Clause 90:
 
 ### cases:further(\[blue(6), green(6)\], \[never inspect(6), inspect(6)\], \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\]\], \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(6), `Ls` = \[green(6)\], `Seen` = \[never inspect(6), inspect(6)\], `New` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\]\], `Cs` = \[\[inspect(6), never blue(6)\], \[inspect(6), never green(6)\], \[green(6), blue(6)\]\], `Rest` = \[\[green(6), blue(6)\]\], `Set` = `set([struct('$md:inspect', 6), never(struct('$md:blue', 6))], [struct('$md:inspect', 6), never(struct('$md:green', 6))])`, `More` = `more([struct('$md:green', 6), struct('$md:blue', 6)])`, `C` = ?E27, `_#0` = ?F27, `Arity111` = ?G27, `I` = ?H27, `_#1` = ?I27, `Arity112` = ?J27
 
@@ -756,7 +825,7 @@ Clause 92:
 
 ### cases:gather(\[blue(6), green(6)\], \[never inspect(6), inspect(6)\], \[\[green(6), blue(6)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(6), green(6)\], `Seen` = \[never inspect(6), inspect(6)\], `Cs` = \[\[green(6), blue(6)\]\], `All` = `all(struct('$md:blue', 6), struct('$md:green', 6))`, `Old` = `old(never(struct('$md:inspect', 6)), struct('$md:inspect', 6))`, `C` = ?K27, `_#0` = ?L27, `Arity90` = ?M27, `I` = ?N27, `L` = ?O27, `D` = ?P27, `_#1` = ?Q27, `Arity91` = ?R27, `J` = ?S27, `K` = ?T27, `_#2` = ?U27, `Arity92` = ?V27, `H` = ?W27, `S` = ?X27, `Cs0` = \[\[green(6), blue(6)\], \[green(6), blue(6)\]\], `All93` = `all([struct('$md:green', 6), struct('$md:blue', 6)], [struct('$md:green', 6), struct('$md:blue', 6)])`, `Item96` = ?Y27, `_#3` = ?Z27, `Arity98` = ?A28, `I94` = ?B28, `H95` = ?C28, `Before97` = ?D28, `New` = \[\[green(6), blue(6)\]\], `Set` = `set([struct('$md:green', 6), struct('$md:blue', 6)])`, `_#4` = ?E28, `Arity99` = ?F28, `_#5` = ?G28, `Arity100` = ?H28, `Next` = \[never inspect(6), inspect(6), blue(6), green(6)\], `Met` = `met(never(struct('$md:inspect', 6)), struct('$md:inspect', 6), struct('$md:blue', 6), struct('$md:green', 6))`, `M` = ?I28, `_#6` = ?J28, `Arity101` = ?K28, `_#7` = ?L28, `Arity102` = ?M28, `_#8` = ?N28, `_#9` = ?O28, `Arity104` = ?P28, `I103` = ?Q28, `Item103` = ?R28, `Ms0` = \[never blue(6), never green(6)\], `All105` = `all(never(struct('$md:blue', 6)), never(struct('$md:green', 6)))`, `Item108` = ?S28, `_#10` = ?T28, `Arity110` = ?U28, `I106` = ?V28, `H107` = ?W28, `Before109` = ?X28, `Ms` = \[never blue(6), never green(6)\]
 
@@ -775,7 +844,7 @@ Clause 90:
 
 ### cases:further(\[never blue(6), never green(6)\], \[never inspect(6), inspect(6), blue(6), green(6)\], \[\[green(6), blue(6)\]\], \[\[green(6), blue(6)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(6), `Ls` = \[never green(6)\], `Seen` = \[never inspect(6), inspect(6), blue(6), green(6)\], `New` = \[\[green(6), blue(6)\]\], `Cs` = \[\[green(6), blue(6)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 6), struct('$md:blue', 6)])`, `More` = more, `C` = ?Y28, `_#0` = ?Z28, `Arity111` = ?A29, `I` = ?B29, `_#1` = ?C29, `Arity112` = ?D29
 
@@ -786,7 +855,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(6), never green(6)\], \[never inspect(6), inspect(6), blue(6), green(6)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(6), never green(6)\], `Seen` = \[never inspect(6), inspect(6), blue(6), green(6)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 6)), never(struct('$md:green', 6)))`, `Old` = `old(never(struct('$md:inspect', 6)), struct('$md:inspect', 6), struct('$md:blue', 6), struct('$md:green', 6))`, `C` = ?E29, `_#0` = ?F29, `Arity90` = ?G29, `I` = ?H29, `L` = ?I29, `D` = ?J29, `_#1` = ?K29, `Arity91` = ?L29, `J` = ?M29, `K` = ?N29, `_#2` = ?O29, `Arity92` = ?P29, `H` = ?Q29, `S` = ?R29, `Cs0` = "\[\]", `All93` = all, `Item96` = ?S29, `_#3` = ?T29, `Arity98` = ?U29, `I94` = ?V29, `H95` = ?W29, `Before97` = ?X29, `New` = "\[\]", `Set` = set, `_#4` = ?Y29, `Arity99` = ?Z29, `_#5` = ?A30, `Arity100` = ?B30, `Next` = \[never inspect(6), inspect(6), blue(6), green(6), never blue(6), never green(6)\], `Met` = `met(never(struct('$md:inspect', 6)), struct('$md:inspect', 6), struct('$md:blue', 6), struct('$md:green', 6), never(struct('$md:blue', 6)), never(struct('$md:green', 6)))`, `M` = ?C30, `_#6` = ?D30, `Arity101` = ?E30, `_#7` = ?F30, `Arity102` = ?G30, `_#8` = ?H30, `_#9` = ?I30, `Arity104` = ?J30, `I103` = ?K30, `Item103` = ?L30, `Ms0` = "\[\]", `All105` = all, `Item108` = ?M30, `_#10` = ?N30, `Arity110` = ?O30, `I106` = ?P30, `H107` = ?Q30, `Before109` = ?R30, `Ms` = "\[\]"
 
@@ -813,7 +882,7 @@ Clause 68, line 94:
 
 ### certain inspect(7)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(7), `Cs` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\]
 
@@ -823,7 +892,7 @@ Clause 105:
 
 ### cases:possible(inspect(7))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 7
 
@@ -839,7 +908,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(7), \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(7), `Cs` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\], `M` = never inspect(7), `_#0` = ?S30
 
@@ -848,7 +917,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(7)\], \[never inspect(7)\], \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(7)\], `Seen` = \[never inspect(7)\], `Cs` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\], `All` = `all(struct('$md:inspect', 7))`, `Old` = `old(never(struct('$md:inspect', 7)))`, `C` = ?T30, `_#0` = ?U30, `Arity90` = ?V30, `I` = ?W30, `L` = ?X30, `D` = ?Y30, `_#1` = ?Z30, `Arity91` = ?A31, `J` = ?B31, `K` = ?C31, `_#2` = ?D31, `Arity92` = ?E31, `H` = ?F31, `S` = ?G31, `Cs0` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\]\], `All93` = `all([struct('$md:inspect', 7), never(struct('$md:blue', 7))], [struct('$md:inspect', 7), never(struct('$md:green', 7))])`, `Item96` = ?H31, `_#3` = ?I31, `Arity98` = ?J31, `I94` = ?K31, `H95` = ?L31, `Before97` = ?M31, `New` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\]\], `Set` = `set([struct('$md:inspect', 7), never(struct('$md:blue', 7))], [struct('$md:inspect', 7), never(struct('$md:green', 7))])`, `_#4` = ?N31, `Arity99` = ?O31, `_#5` = ?P31, `Arity100` = ?Q31, `Next` = \[never inspect(7), inspect(7)\], `Met` = `met(never(struct('$md:inspect', 7)), struct('$md:inspect', 7))`, `M` = ?R31, `_#6` = ?S31, `Arity101` = ?T31, `_#7` = ?U31, `Arity102` = ?V31, `_#8` = ?W31, `_#9` = ?X31, `Arity104` = ?Y31, `I103` = ?Z31, `Item103` = ?A32, `Ms0` = \[blue(7), green(7)\], `All105` = `all(struct('$md:blue', 7), struct('$md:green', 7))`, `Item108` = ?B32, `_#10` = ?C32, `Arity110` = ?D32, `I106` = ?E32, `H107` = ?F32, `Before109` = ?G32, `Ms` = \[blue(7), green(7)\]
 
@@ -867,7 +936,7 @@ Clause 90:
 
 ### cases:further(\[blue(7), green(7)\], \[never inspect(7), inspect(7)\], \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\]\], \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(7), `Ls` = \[green(7)\], `Seen` = \[never inspect(7), inspect(7)\], `New` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\]\], `Cs` = \[\[inspect(7), never blue(7)\], \[inspect(7), never green(7)\], \[green(7), blue(7)\]\], `Rest` = \[\[green(7), blue(7)\]\], `Set` = `set([struct('$md:inspect', 7), never(struct('$md:blue', 7))], [struct('$md:inspect', 7), never(struct('$md:green', 7))])`, `More` = `more([struct('$md:green', 7), struct('$md:blue', 7)])`, `C` = ?H32, `_#0` = ?I32, `Arity111` = ?J32, `I` = ?K32, `_#1` = ?L32, `Arity112` = ?M32
 
@@ -878,7 +947,7 @@ Clause 92:
 
 ### cases:gather(\[blue(7), green(7)\], \[never inspect(7), inspect(7)\], \[\[green(7), blue(7)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(7), green(7)\], `Seen` = \[never inspect(7), inspect(7)\], `Cs` = \[\[green(7), blue(7)\]\], `All` = `all(struct('$md:blue', 7), struct('$md:green', 7))`, `Old` = `old(never(struct('$md:inspect', 7)), struct('$md:inspect', 7))`, `C` = ?N32, `_#0` = ?O32, `Arity90` = ?P32, `I` = ?Q32, `L` = ?R32, `D` = ?S32, `_#1` = ?T32, `Arity91` = ?U32, `J` = ?V32, `K` = ?W32, `_#2` = ?X32, `Arity92` = ?Y32, `H` = ?Z32, `S` = ?A33, `Cs0` = \[\[green(7), blue(7)\], \[green(7), blue(7)\]\], `All93` = `all([struct('$md:green', 7), struct('$md:blue', 7)], [struct('$md:green', 7), struct('$md:blue', 7)])`, `Item96` = ?B33, `_#3` = ?C33, `Arity98` = ?D33, `I94` = ?E33, `H95` = ?F33, `Before97` = ?G33, `New` = \[\[green(7), blue(7)\]\], `Set` = `set([struct('$md:green', 7), struct('$md:blue', 7)])`, `_#4` = ?H33, `Arity99` = ?I33, `_#5` = ?J33, `Arity100` = ?K33, `Next` = \[never inspect(7), inspect(7), blue(7), green(7)\], `Met` = `met(never(struct('$md:inspect', 7)), struct('$md:inspect', 7), struct('$md:blue', 7), struct('$md:green', 7))`, `M` = ?L33, `_#6` = ?M33, `Arity101` = ?N33, `_#7` = ?O33, `Arity102` = ?P33, `_#8` = ?Q33, `_#9` = ?R33, `Arity104` = ?S33, `I103` = ?T33, `Item103` = ?U33, `Ms0` = \[never blue(7), never green(7)\], `All105` = `all(never(struct('$md:blue', 7)), never(struct('$md:green', 7)))`, `Item108` = ?V33, `_#10` = ?W33, `Arity110` = ?X33, `I106` = ?Y33, `H107` = ?Z33, `Before109` = ?A34, `Ms` = \[never blue(7), never green(7)\]
 
@@ -897,7 +966,7 @@ Clause 90:
 
 ### cases:further(\[never blue(7), never green(7)\], \[never inspect(7), inspect(7), blue(7), green(7)\], \[\[green(7), blue(7)\]\], \[\[green(7), blue(7)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(7), `Ls` = \[never green(7)\], `Seen` = \[never inspect(7), inspect(7), blue(7), green(7)\], `New` = \[\[green(7), blue(7)\]\], `Cs` = \[\[green(7), blue(7)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 7), struct('$md:blue', 7)])`, `More` = more, `C` = ?B34, `_#0` = ?C34, `Arity111` = ?D34, `I` = ?E34, `_#1` = ?F34, `Arity112` = ?G34
 
@@ -908,7 +977,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(7), never green(7)\], \[never inspect(7), inspect(7), blue(7), green(7)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(7), never green(7)\], `Seen` = \[never inspect(7), inspect(7), blue(7), green(7)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 7)), never(struct('$md:green', 7)))`, `Old` = `old(never(struct('$md:inspect', 7)), struct('$md:inspect', 7), struct('$md:blue', 7), struct('$md:green', 7))`, `C` = ?H34, `_#0` = ?I34, `Arity90` = ?J34, `I` = ?K34, `L` = ?L34, `D` = ?M34, `_#1` = ?N34, `Arity91` = ?O34, `J` = ?P34, `K` = ?Q34, `_#2` = ?R34, `Arity92` = ?S34, `H` = ?T34, `S` = ?U34, `Cs0` = "\[\]", `All93` = all, `Item96` = ?V34, `_#3` = ?W34, `Arity98` = ?X34, `I94` = ?Y34, `H95` = ?Z34, `Before97` = ?A35, `New` = "\[\]", `Set` = set, `_#4` = ?B35, `Arity99` = ?C35, `_#5` = ?D35, `Arity100` = ?E35, `Next` = \[never inspect(7), inspect(7), blue(7), green(7), never blue(7), never green(7)\], `Met` = `met(never(struct('$md:inspect', 7)), struct('$md:inspect', 7), struct('$md:blue', 7), struct('$md:green', 7), never(struct('$md:blue', 7)), never(struct('$md:green', 7)))`, `M` = ?F35, `_#6` = ?G35, `Arity101` = ?H35, `_#7` = ?I35, `Arity102` = ?J35, `_#8` = ?K35, `_#9` = ?L35, `Arity104` = ?M35, `I103` = ?N35, `Item103` = ?O35, `Ms0` = "\[\]", `All105` = all, `Item108` = ?P35, `_#10` = ?Q35, `Arity110` = ?R35, `I106` = ?S35, `H107` = ?T35, `Before109` = ?U35, `Ms` = "\[\]"
 
@@ -935,7 +1004,7 @@ Clause 68, line 94:
 
 ### certain inspect(8)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(8), `Cs` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\]
 
@@ -945,7 +1014,7 @@ Clause 105:
 
 ### cases:possible(inspect(8))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 8
 
@@ -961,7 +1030,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(8), \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(8), `Cs` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\], `M` = never inspect(8), `_#0` = ?V35
 
@@ -970,7 +1039,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(8)\], \[never inspect(8)\], \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(8)\], `Seen` = \[never inspect(8)\], `Cs` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\], `All` = `all(struct('$md:inspect', 8))`, `Old` = `old(never(struct('$md:inspect', 8)))`, `C` = ?W35, `_#0` = ?X35, `Arity90` = ?Y35, `I` = ?Z35, `L` = ?A36, `D` = ?B36, `_#1` = ?C36, `Arity91` = ?D36, `J` = ?E36, `K` = ?F36, `_#2` = ?G36, `Arity92` = ?H36, `H` = ?I36, `S` = ?J36, `Cs0` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\]\], `All93` = `all([struct('$md:inspect', 8), never(struct('$md:blue', 8))], [struct('$md:inspect', 8), never(struct('$md:green', 8))])`, `Item96` = ?K36, `_#3` = ?L36, `Arity98` = ?M36, `I94` = ?N36, `H95` = ?O36, `Before97` = ?P36, `New` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\]\], `Set` = `set([struct('$md:inspect', 8), never(struct('$md:blue', 8))], [struct('$md:inspect', 8), never(struct('$md:green', 8))])`, `_#4` = ?Q36, `Arity99` = ?R36, `_#5` = ?S36, `Arity100` = ?T36, `Next` = \[never inspect(8), inspect(8)\], `Met` = `met(never(struct('$md:inspect', 8)), struct('$md:inspect', 8))`, `M` = ?U36, `_#6` = ?V36, `Arity101` = ?W36, `_#7` = ?X36, `Arity102` = ?Y36, `_#8` = ?Z36, `_#9` = ?A37, `Arity104` = ?B37, `I103` = ?C37, `Item103` = ?D37, `Ms0` = \[blue(8), green(8)\], `All105` = `all(struct('$md:blue', 8), struct('$md:green', 8))`, `Item108` = ?E37, `_#10` = ?F37, `Arity110` = ?G37, `I106` = ?H37, `H107` = ?I37, `Before109` = ?J37, `Ms` = \[blue(8), green(8)\]
 
@@ -989,7 +1058,7 @@ Clause 90:
 
 ### cases:further(\[blue(8), green(8)\], \[never inspect(8), inspect(8)\], \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\]\], \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(8), `Ls` = \[green(8)\], `Seen` = \[never inspect(8), inspect(8)\], `New` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\]\], `Cs` = \[\[inspect(8), never blue(8)\], \[inspect(8), never green(8)\], \[green(8), blue(8)\]\], `Rest` = \[\[green(8), blue(8)\]\], `Set` = `set([struct('$md:inspect', 8), never(struct('$md:blue', 8))], [struct('$md:inspect', 8), never(struct('$md:green', 8))])`, `More` = `more([struct('$md:green', 8), struct('$md:blue', 8)])`, `C` = ?K37, `_#0` = ?L37, `Arity111` = ?M37, `I` = ?N37, `_#1` = ?O37, `Arity112` = ?P37
 
@@ -1000,7 +1069,7 @@ Clause 92:
 
 ### cases:gather(\[blue(8), green(8)\], \[never inspect(8), inspect(8)\], \[\[green(8), blue(8)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(8), green(8)\], `Seen` = \[never inspect(8), inspect(8)\], `Cs` = \[\[green(8), blue(8)\]\], `All` = `all(struct('$md:blue', 8), struct('$md:green', 8))`, `Old` = `old(never(struct('$md:inspect', 8)), struct('$md:inspect', 8))`, `C` = ?Q37, `_#0` = ?R37, `Arity90` = ?S37, `I` = ?T37, `L` = ?U37, `D` = ?V37, `_#1` = ?W37, `Arity91` = ?X37, `J` = ?Y37, `K` = ?Z37, `_#2` = ?A38, `Arity92` = ?B38, `H` = ?C38, `S` = ?D38, `Cs0` = \[\[green(8), blue(8)\], \[green(8), blue(8)\]\], `All93` = `all([struct('$md:green', 8), struct('$md:blue', 8)], [struct('$md:green', 8), struct('$md:blue', 8)])`, `Item96` = ?E38, `_#3` = ?F38, `Arity98` = ?G38, `I94` = ?H38, `H95` = ?I38, `Before97` = ?J38, `New` = \[\[green(8), blue(8)\]\], `Set` = `set([struct('$md:green', 8), struct('$md:blue', 8)])`, `_#4` = ?K38, `Arity99` = ?L38, `_#5` = ?M38, `Arity100` = ?N38, `Next` = \[never inspect(8), inspect(8), blue(8), green(8)\], `Met` = `met(never(struct('$md:inspect', 8)), struct('$md:inspect', 8), struct('$md:blue', 8), struct('$md:green', 8))`, `M` = ?O38, `_#6` = ?P38, `Arity101` = ?Q38, `_#7` = ?R38, `Arity102` = ?S38, `_#8` = ?T38, `_#9` = ?U38, `Arity104` = ?V38, `I103` = ?W38, `Item103` = ?X38, `Ms0` = \[never blue(8), never green(8)\], `All105` = `all(never(struct('$md:blue', 8)), never(struct('$md:green', 8)))`, `Item108` = ?Y38, `_#10` = ?Z38, `Arity110` = ?A39, `I106` = ?B39, `H107` = ?C39, `Before109` = ?D39, `Ms` = \[never blue(8), never green(8)\]
 
@@ -1019,7 +1088,7 @@ Clause 90:
 
 ### cases:further(\[never blue(8), never green(8)\], \[never inspect(8), inspect(8), blue(8), green(8)\], \[\[green(8), blue(8)\]\], \[\[green(8), blue(8)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(8), `Ls` = \[never green(8)\], `Seen` = \[never inspect(8), inspect(8), blue(8), green(8)\], `New` = \[\[green(8), blue(8)\]\], `Cs` = \[\[green(8), blue(8)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 8), struct('$md:blue', 8)])`, `More` = more, `C` = ?E39, `_#0` = ?F39, `Arity111` = ?G39, `I` = ?H39, `_#1` = ?I39, `Arity112` = ?J39
 
@@ -1030,7 +1099,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(8), never green(8)\], \[never inspect(8), inspect(8), blue(8), green(8)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(8), never green(8)\], `Seen` = \[never inspect(8), inspect(8), blue(8), green(8)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 8)), never(struct('$md:green', 8)))`, `Old` = `old(never(struct('$md:inspect', 8)), struct('$md:inspect', 8), struct('$md:blue', 8), struct('$md:green', 8))`, `C` = ?K39, `_#0` = ?L39, `Arity90` = ?M39, `I` = ?N39, `L` = ?O39, `D` = ?P39, `_#1` = ?Q39, `Arity91` = ?R39, `J` = ?S39, `K` = ?T39, `_#2` = ?U39, `Arity92` = ?V39, `H` = ?W39, `S` = ?X39, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Y39, `_#3` = ?Z39, `Arity98` = ?A40, `I94` = ?B40, `H95` = ?C40, `Before97` = ?D40, `New` = "\[\]", `Set` = set, `_#4` = ?E40, `Arity99` = ?F40, `_#5` = ?G40, `Arity100` = ?H40, `Next` = \[never inspect(8), inspect(8), blue(8), green(8), never blue(8), never green(8)\], `Met` = `met(never(struct('$md:inspect', 8)), struct('$md:inspect', 8), struct('$md:blue', 8), struct('$md:green', 8), never(struct('$md:blue', 8)), never(struct('$md:green', 8)))`, `M` = ?I40, `_#6` = ?J40, `Arity101` = ?K40, `_#7` = ?L40, `Arity102` = ?M40, `_#8` = ?N40, `_#9` = ?O40, `Arity104` = ?P40, `I103` = ?Q40, `Item103` = ?R40, `Ms0` = "\[\]", `All105` = all, `Item108` = ?S40, `_#10` = ?T40, `Arity110` = ?U40, `I106` = ?V40, `H107` = ?W40, `Before109` = ?X40, `Ms` = "\[\]"
 
@@ -1057,7 +1126,7 @@ Clause 68, line 94:
 
 ### certain inspect(9)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(9), `Cs` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\]
 
@@ -1067,7 +1136,7 @@ Clause 105:
 
 ### cases:possible(inspect(9))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 9
 
@@ -1083,7 +1152,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(9), \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(9), `Cs` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\], `M` = never inspect(9), `_#0` = ?Y40
 
@@ -1092,7 +1161,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(9)\], \[never inspect(9)\], \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(9)\], `Seen` = \[never inspect(9)\], `Cs` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\], `All` = `all(struct('$md:inspect', 9))`, `Old` = `old(never(struct('$md:inspect', 9)))`, `C` = ?Z40, `_#0` = ?A41, `Arity90` = ?B41, `I` = ?C41, `L` = ?D41, `D` = ?E41, `_#1` = ?F41, `Arity91` = ?G41, `J` = ?H41, `K` = ?I41, `_#2` = ?J41, `Arity92` = ?K41, `H` = ?L41, `S` = ?M41, `Cs0` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\]\], `All93` = `all([struct('$md:inspect', 9), never(struct('$md:blue', 9))], [struct('$md:inspect', 9), never(struct('$md:green', 9))])`, `Item96` = ?N41, `_#3` = ?O41, `Arity98` = ?P41, `I94` = ?Q41, `H95` = ?R41, `Before97` = ?S41, `New` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\]\], `Set` = `set([struct('$md:inspect', 9), never(struct('$md:blue', 9))], [struct('$md:inspect', 9), never(struct('$md:green', 9))])`, `_#4` = ?T41, `Arity99` = ?U41, `_#5` = ?V41, `Arity100` = ?W41, `Next` = \[never inspect(9), inspect(9)\], `Met` = `met(never(struct('$md:inspect', 9)), struct('$md:inspect', 9))`, `M` = ?X41, `_#6` = ?Y41, `Arity101` = ?Z41, `_#7` = ?A42, `Arity102` = ?B42, `_#8` = ?C42, `_#9` = ?D42, `Arity104` = ?E42, `I103` = ?F42, `Item103` = ?G42, `Ms0` = \[blue(9), green(9)\], `All105` = `all(struct('$md:blue', 9), struct('$md:green', 9))`, `Item108` = ?H42, `_#10` = ?I42, `Arity110` = ?J42, `I106` = ?K42, `H107` = ?L42, `Before109` = ?M42, `Ms` = \[blue(9), green(9)\]
 
@@ -1111,7 +1180,7 @@ Clause 90:
 
 ### cases:further(\[blue(9), green(9)\], \[never inspect(9), inspect(9)\], \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\]\], \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(9), `Ls` = \[green(9)\], `Seen` = \[never inspect(9), inspect(9)\], `New` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\]\], `Cs` = \[\[inspect(9), never blue(9)\], \[inspect(9), never green(9)\], \[green(9), blue(9)\]\], `Rest` = \[\[green(9), blue(9)\]\], `Set` = `set([struct('$md:inspect', 9), never(struct('$md:blue', 9))], [struct('$md:inspect', 9), never(struct('$md:green', 9))])`, `More` = `more([struct('$md:green', 9), struct('$md:blue', 9)])`, `C` = ?N42, `_#0` = ?O42, `Arity111` = ?P42, `I` = ?Q42, `_#1` = ?R42, `Arity112` = ?S42
 
@@ -1122,7 +1191,7 @@ Clause 92:
 
 ### cases:gather(\[blue(9), green(9)\], \[never inspect(9), inspect(9)\], \[\[green(9), blue(9)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(9), green(9)\], `Seen` = \[never inspect(9), inspect(9)\], `Cs` = \[\[green(9), blue(9)\]\], `All` = `all(struct('$md:blue', 9), struct('$md:green', 9))`, `Old` = `old(never(struct('$md:inspect', 9)), struct('$md:inspect', 9))`, `C` = ?T42, `_#0` = ?U42, `Arity90` = ?V42, `I` = ?W42, `L` = ?X42, `D` = ?Y42, `_#1` = ?Z42, `Arity91` = ?A43, `J` = ?B43, `K` = ?C43, `_#2` = ?D43, `Arity92` = ?E43, `H` = ?F43, `S` = ?G43, `Cs0` = \[\[green(9), blue(9)\], \[green(9), blue(9)\]\], `All93` = `all([struct('$md:green', 9), struct('$md:blue', 9)], [struct('$md:green', 9), struct('$md:blue', 9)])`, `Item96` = ?H43, `_#3` = ?I43, `Arity98` = ?J43, `I94` = ?K43, `H95` = ?L43, `Before97` = ?M43, `New` = \[\[green(9), blue(9)\]\], `Set` = `set([struct('$md:green', 9), struct('$md:blue', 9)])`, `_#4` = ?N43, `Arity99` = ?O43, `_#5` = ?P43, `Arity100` = ?Q43, `Next` = \[never inspect(9), inspect(9), blue(9), green(9)\], `Met` = `met(never(struct('$md:inspect', 9)), struct('$md:inspect', 9), struct('$md:blue', 9), struct('$md:green', 9))`, `M` = ?R43, `_#6` = ?S43, `Arity101` = ?T43, `_#7` = ?U43, `Arity102` = ?V43, `_#8` = ?W43, `_#9` = ?X43, `Arity104` = ?Y43, `I103` = ?Z43, `Item103` = ?A44, `Ms0` = \[never blue(9), never green(9)\], `All105` = `all(never(struct('$md:blue', 9)), never(struct('$md:green', 9)))`, `Item108` = ?B44, `_#10` = ?C44, `Arity110` = ?D44, `I106` = ?E44, `H107` = ?F44, `Before109` = ?G44, `Ms` = \[never blue(9), never green(9)\]
 
@@ -1141,7 +1210,7 @@ Clause 90:
 
 ### cases:further(\[never blue(9), never green(9)\], \[never inspect(9), inspect(9), blue(9), green(9)\], \[\[green(9), blue(9)\]\], \[\[green(9), blue(9)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(9), `Ls` = \[never green(9)\], `Seen` = \[never inspect(9), inspect(9), blue(9), green(9)\], `New` = \[\[green(9), blue(9)\]\], `Cs` = \[\[green(9), blue(9)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 9), struct('$md:blue', 9)])`, `More` = more, `C` = ?H44, `_#0` = ?I44, `Arity111` = ?J44, `I` = ?K44, `_#1` = ?L44, `Arity112` = ?M44
 
@@ -1152,7 +1221,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(9), never green(9)\], \[never inspect(9), inspect(9), blue(9), green(9)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(9), never green(9)\], `Seen` = \[never inspect(9), inspect(9), blue(9), green(9)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 9)), never(struct('$md:green', 9)))`, `Old` = `old(never(struct('$md:inspect', 9)), struct('$md:inspect', 9), struct('$md:blue', 9), struct('$md:green', 9))`, `C` = ?N44, `_#0` = ?O44, `Arity90` = ?P44, `I` = ?Q44, `L` = ?R44, `D` = ?S44, `_#1` = ?T44, `Arity91` = ?U44, `J` = ?V44, `K` = ?W44, `_#2` = ?X44, `Arity92` = ?Y44, `H` = ?Z44, `S` = ?A45, `Cs0` = "\[\]", `All93` = all, `Item96` = ?B45, `_#3` = ?C45, `Arity98` = ?D45, `I94` = ?E45, `H95` = ?F45, `Before97` = ?G45, `New` = "\[\]", `Set` = set, `_#4` = ?H45, `Arity99` = ?I45, `_#5` = ?J45, `Arity100` = ?K45, `Next` = \[never inspect(9), inspect(9), blue(9), green(9), never blue(9), never green(9)\], `Met` = `met(never(struct('$md:inspect', 9)), struct('$md:inspect', 9), struct('$md:blue', 9), struct('$md:green', 9), never(struct('$md:blue', 9)), never(struct('$md:green', 9)))`, `M` = ?L45, `_#6` = ?M45, `Arity101` = ?N45, `_#7` = ?O45, `Arity102` = ?P45, `_#8` = ?Q45, `_#9` = ?R45, `Arity104` = ?S45, `I103` = ?T45, `Item103` = ?U45, `Ms0` = "\[\]", `All105` = all, `Item108` = ?V45, `_#10` = ?W45, `Arity110` = ?X45, `I106` = ?Y45, `H107` = ?Z45, `Before109` = ?A46, `Ms` = "\[\]"
 
@@ -1179,7 +1248,7 @@ Clause 68, line 94:
 
 ### certain inspect(10)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(10), `Cs` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\]
 
@@ -1189,7 +1258,7 @@ Clause 105:
 
 ### cases:possible(inspect(10))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 10
 
@@ -1205,7 +1274,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(10), \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(10), `Cs` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\], `M` = never inspect(10), `_#0` = ?B46
 
@@ -1214,7 +1283,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(10)\], \[never inspect(10)\], \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(10)\], `Seen` = \[never inspect(10)\], `Cs` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\], `All` = `all(struct('$md:inspect', 10))`, `Old` = `old(never(struct('$md:inspect', 10)))`, `C` = ?C46, `_#0` = ?D46, `Arity90` = ?E46, `I` = ?F46, `L` = ?G46, `D` = ?H46, `_#1` = ?I46, `Arity91` = ?J46, `J` = ?K46, `K` = ?L46, `_#2` = ?M46, `Arity92` = ?N46, `H` = ?O46, `S` = ?P46, `Cs0` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\]\], `All93` = `all([struct('$md:inspect', 10), never(struct('$md:blue', 10))], [struct('$md:inspect', 10), never(struct('$md:green', 10))])`, `Item96` = ?Q46, `_#3` = ?R46, `Arity98` = ?S46, `I94` = ?T46, `H95` = ?U46, `Before97` = ?V46, `New` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\]\], `Set` = `set([struct('$md:inspect', 10), never(struct('$md:blue', 10))], [struct('$md:inspect', 10), never(struct('$md:green', 10))])`, `_#4` = ?W46, `Arity99` = ?X46, `_#5` = ?Y46, `Arity100` = ?Z46, `Next` = \[never inspect(10), inspect(10)\], `Met` = `met(never(struct('$md:inspect', 10)), struct('$md:inspect', 10))`, `M` = ?A47, `_#6` = ?B47, `Arity101` = ?C47, `_#7` = ?D47, `Arity102` = ?E47, `_#8` = ?F47, `_#9` = ?G47, `Arity104` = ?H47, `I103` = ?I47, `Item103` = ?J47, `Ms0` = \[blue(10), green(10)\], `All105` = `all(struct('$md:blue', 10), struct('$md:green', 10))`, `Item108` = ?K47, `_#10` = ?L47, `Arity110` = ?M47, `I106` = ?N47, `H107` = ?O47, `Before109` = ?P47, `Ms` = \[blue(10), green(10)\]
 
@@ -1233,7 +1302,7 @@ Clause 90:
 
 ### cases:further(\[blue(10), green(10)\], \[never inspect(10), inspect(10)\], \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\]\], \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(10), `Ls` = \[green(10)\], `Seen` = \[never inspect(10), inspect(10)\], `New` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\]\], `Cs` = \[\[inspect(10), never blue(10)\], \[inspect(10), never green(10)\], \[green(10), blue(10)\]\], `Rest` = \[\[green(10), blue(10)\]\], `Set` = `set([struct('$md:inspect', 10), never(struct('$md:blue', 10))], [struct('$md:inspect', 10), never(struct('$md:green', 10))])`, `More` = `more([struct('$md:green', 10), struct('$md:blue', 10)])`, `C` = ?Q47, `_#0` = ?R47, `Arity111` = ?S47, `I` = ?T47, `_#1` = ?U47, `Arity112` = ?V47
 
@@ -1244,7 +1313,7 @@ Clause 92:
 
 ### cases:gather(\[blue(10), green(10)\], \[never inspect(10), inspect(10)\], \[\[green(10), blue(10)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(10), green(10)\], `Seen` = \[never inspect(10), inspect(10)\], `Cs` = \[\[green(10), blue(10)\]\], `All` = `all(struct('$md:blue', 10), struct('$md:green', 10))`, `Old` = `old(never(struct('$md:inspect', 10)), struct('$md:inspect', 10))`, `C` = ?W47, `_#0` = ?X47, `Arity90` = ?Y47, `I` = ?Z47, `L` = ?A48, `D` = ?B48, `_#1` = ?C48, `Arity91` = ?D48, `J` = ?E48, `K` = ?F48, `_#2` = ?G48, `Arity92` = ?H48, `H` = ?I48, `S` = ?J48, `Cs0` = \[\[green(10), blue(10)\], \[green(10), blue(10)\]\], `All93` = `all([struct('$md:green', 10), struct('$md:blue', 10)], [struct('$md:green', 10), struct('$md:blue', 10)])`, `Item96` = ?K48, `_#3` = ?L48, `Arity98` = ?M48, `I94` = ?N48, `H95` = ?O48, `Before97` = ?P48, `New` = \[\[green(10), blue(10)\]\], `Set` = `set([struct('$md:green', 10), struct('$md:blue', 10)])`, `_#4` = ?Q48, `Arity99` = ?R48, `_#5` = ?S48, `Arity100` = ?T48, `Next` = \[never inspect(10), inspect(10), blue(10), green(10)\], `Met` = `met(never(struct('$md:inspect', 10)), struct('$md:inspect', 10), struct('$md:blue', 10), struct('$md:green', 10))`, `M` = ?U48, `_#6` = ?V48, `Arity101` = ?W48, `_#7` = ?X48, `Arity102` = ?Y48, `_#8` = ?Z48, `_#9` = ?A49, `Arity104` = ?B49, `I103` = ?C49, `Item103` = ?D49, `Ms0` = \[never blue(10), never green(10)\], `All105` = `all(never(struct('$md:blue', 10)), never(struct('$md:green', 10)))`, `Item108` = ?E49, `_#10` = ?F49, `Arity110` = ?G49, `I106` = ?H49, `H107` = ?I49, `Before109` = ?J49, `Ms` = \[never blue(10), never green(10)\]
 
@@ -1263,7 +1332,7 @@ Clause 90:
 
 ### cases:further(\[never blue(10), never green(10)\], \[never inspect(10), inspect(10), blue(10), green(10)\], \[\[green(10), blue(10)\]\], \[\[green(10), blue(10)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(10), `Ls` = \[never green(10)\], `Seen` = \[never inspect(10), inspect(10), blue(10), green(10)\], `New` = \[\[green(10), blue(10)\]\], `Cs` = \[\[green(10), blue(10)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 10), struct('$md:blue', 10)])`, `More` = more, `C` = ?K49, `_#0` = ?L49, `Arity111` = ?M49, `I` = ?N49, `_#1` = ?O49, `Arity112` = ?P49
 
@@ -1274,7 +1343,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(10), never green(10)\], \[never inspect(10), inspect(10), blue(10), green(10)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(10), never green(10)\], `Seen` = \[never inspect(10), inspect(10), blue(10), green(10)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 10)), never(struct('$md:green', 10)))`, `Old` = `old(never(struct('$md:inspect', 10)), struct('$md:inspect', 10), struct('$md:blue', 10), struct('$md:green', 10))`, `C` = ?Q49, `_#0` = ?R49, `Arity90` = ?S49, `I` = ?T49, `L` = ?U49, `D` = ?V49, `_#1` = ?W49, `Arity91` = ?X49, `J` = ?Y49, `K` = ?Z49, `_#2` = ?A50, `Arity92` = ?B50, `H` = ?C50, `S` = ?D50, `Cs0` = "\[\]", `All93` = all, `Item96` = ?E50, `_#3` = ?F50, `Arity98` = ?G50, `I94` = ?H50, `H95` = ?I50, `Before97` = ?J50, `New` = "\[\]", `Set` = set, `_#4` = ?K50, `Arity99` = ?L50, `_#5` = ?M50, `Arity100` = ?N50, `Next` = \[never inspect(10), inspect(10), blue(10), green(10), never blue(10), never green(10)\], `Met` = `met(never(struct('$md:inspect', 10)), struct('$md:inspect', 10), struct('$md:blue', 10), struct('$md:green', 10), never(struct('$md:blue', 10)), never(struct('$md:green', 10)))`, `M` = ?O50, `_#6` = ?P50, `Arity101` = ?Q50, `_#7` = ?R50, `Arity102` = ?S50, `_#8` = ?T50, `_#9` = ?U50, `Arity104` = ?V50, `I103` = ?W50, `Item103` = ?X50, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Y50, `_#10` = ?Z50, `Arity110` = ?A51, `I106` = ?B51, `H107` = ?C51, `Before109` = ?D51, `Ms` = "\[\]"
 
@@ -1301,7 +1370,7 @@ Clause 68, line 94:
 
 ### certain inspect(11)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(11), `Cs` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\]
 
@@ -1311,7 +1380,7 @@ Clause 105:
 
 ### cases:possible(inspect(11))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 11
 
@@ -1327,7 +1396,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(11), \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(11), `Cs` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\], `M` = never inspect(11), `_#0` = ?E51
 
@@ -1336,7 +1405,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(11)\], \[never inspect(11)\], \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(11)\], `Seen` = \[never inspect(11)\], `Cs` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\], `All` = `all(struct('$md:inspect', 11))`, `Old` = `old(never(struct('$md:inspect', 11)))`, `C` = ?F51, `_#0` = ?G51, `Arity90` = ?H51, `I` = ?I51, `L` = ?J51, `D` = ?K51, `_#1` = ?L51, `Arity91` = ?M51, `J` = ?N51, `K` = ?O51, `_#2` = ?P51, `Arity92` = ?Q51, `H` = ?R51, `S` = ?S51, `Cs0` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\]\], `All93` = `all([struct('$md:inspect', 11), never(struct('$md:blue', 11))], [struct('$md:inspect', 11), never(struct('$md:green', 11))])`, `Item96` = ?T51, `_#3` = ?U51, `Arity98` = ?V51, `I94` = ?W51, `H95` = ?X51, `Before97` = ?Y51, `New` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\]\], `Set` = `set([struct('$md:inspect', 11), never(struct('$md:blue', 11))], [struct('$md:inspect', 11), never(struct('$md:green', 11))])`, `_#4` = ?Z51, `Arity99` = ?A52, `_#5` = ?B52, `Arity100` = ?C52, `Next` = \[never inspect(11), inspect(11)\], `Met` = `met(never(struct('$md:inspect', 11)), struct('$md:inspect', 11))`, `M` = ?D52, `_#6` = ?E52, `Arity101` = ?F52, `_#7` = ?G52, `Arity102` = ?H52, `_#8` = ?I52, `_#9` = ?J52, `Arity104` = ?K52, `I103` = ?L52, `Item103` = ?M52, `Ms0` = \[blue(11), green(11)\], `All105` = `all(struct('$md:blue', 11), struct('$md:green', 11))`, `Item108` = ?N52, `_#10` = ?O52, `Arity110` = ?P52, `I106` = ?Q52, `H107` = ?R52, `Before109` = ?S52, `Ms` = \[blue(11), green(11)\]
 
@@ -1355,7 +1424,7 @@ Clause 90:
 
 ### cases:further(\[blue(11), green(11)\], \[never inspect(11), inspect(11)\], \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\]\], \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(11), `Ls` = \[green(11)\], `Seen` = \[never inspect(11), inspect(11)\], `New` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\]\], `Cs` = \[\[inspect(11), never blue(11)\], \[inspect(11), never green(11)\], \[green(11), blue(11)\]\], `Rest` = \[\[green(11), blue(11)\]\], `Set` = `set([struct('$md:inspect', 11), never(struct('$md:blue', 11))], [struct('$md:inspect', 11), never(struct('$md:green', 11))])`, `More` = `more([struct('$md:green', 11), struct('$md:blue', 11)])`, `C` = ?T52, `_#0` = ?U52, `Arity111` = ?V52, `I` = ?W52, `_#1` = ?X52, `Arity112` = ?Y52
 
@@ -1366,7 +1435,7 @@ Clause 92:
 
 ### cases:gather(\[blue(11), green(11)\], \[never inspect(11), inspect(11)\], \[\[green(11), blue(11)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(11), green(11)\], `Seen` = \[never inspect(11), inspect(11)\], `Cs` = \[\[green(11), blue(11)\]\], `All` = `all(struct('$md:blue', 11), struct('$md:green', 11))`, `Old` = `old(never(struct('$md:inspect', 11)), struct('$md:inspect', 11))`, `C` = ?Z52, `_#0` = ?A53, `Arity90` = ?B53, `I` = ?C53, `L` = ?D53, `D` = ?E53, `_#1` = ?F53, `Arity91` = ?G53, `J` = ?H53, `K` = ?I53, `_#2` = ?J53, `Arity92` = ?K53, `H` = ?L53, `S` = ?M53, `Cs0` = \[\[green(11), blue(11)\], \[green(11), blue(11)\]\], `All93` = `all([struct('$md:green', 11), struct('$md:blue', 11)], [struct('$md:green', 11), struct('$md:blue', 11)])`, `Item96` = ?N53, `_#3` = ?O53, `Arity98` = ?P53, `I94` = ?Q53, `H95` = ?R53, `Before97` = ?S53, `New` = \[\[green(11), blue(11)\]\], `Set` = `set([struct('$md:green', 11), struct('$md:blue', 11)])`, `_#4` = ?T53, `Arity99` = ?U53, `_#5` = ?V53, `Arity100` = ?W53, `Next` = \[never inspect(11), inspect(11), blue(11), green(11)\], `Met` = `met(never(struct('$md:inspect', 11)), struct('$md:inspect', 11), struct('$md:blue', 11), struct('$md:green', 11))`, `M` = ?X53, `_#6` = ?Y53, `Arity101` = ?Z53, `_#7` = ?A54, `Arity102` = ?B54, `_#8` = ?C54, `_#9` = ?D54, `Arity104` = ?E54, `I103` = ?F54, `Item103` = ?G54, `Ms0` = \[never blue(11), never green(11)\], `All105` = `all(never(struct('$md:blue', 11)), never(struct('$md:green', 11)))`, `Item108` = ?H54, `_#10` = ?I54, `Arity110` = ?J54, `I106` = ?K54, `H107` = ?L54, `Before109` = ?M54, `Ms` = \[never blue(11), never green(11)\]
 
@@ -1385,7 +1454,7 @@ Clause 90:
 
 ### cases:further(\[never blue(11), never green(11)\], \[never inspect(11), inspect(11), blue(11), green(11)\], \[\[green(11), blue(11)\]\], \[\[green(11), blue(11)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(11), `Ls` = \[never green(11)\], `Seen` = \[never inspect(11), inspect(11), blue(11), green(11)\], `New` = \[\[green(11), blue(11)\]\], `Cs` = \[\[green(11), blue(11)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 11), struct('$md:blue', 11)])`, `More` = more, `C` = ?N54, `_#0` = ?O54, `Arity111` = ?P54, `I` = ?Q54, `_#1` = ?R54, `Arity112` = ?S54
 
@@ -1396,7 +1465,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(11), never green(11)\], \[never inspect(11), inspect(11), blue(11), green(11)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(11), never green(11)\], `Seen` = \[never inspect(11), inspect(11), blue(11), green(11)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 11)), never(struct('$md:green', 11)))`, `Old` = `old(never(struct('$md:inspect', 11)), struct('$md:inspect', 11), struct('$md:blue', 11), struct('$md:green', 11))`, `C` = ?T54, `_#0` = ?U54, `Arity90` = ?V54, `I` = ?W54, `L` = ?X54, `D` = ?Y54, `_#1` = ?Z54, `Arity91` = ?A55, `J` = ?B55, `K` = ?C55, `_#2` = ?D55, `Arity92` = ?E55, `H` = ?F55, `S` = ?G55, `Cs0` = "\[\]", `All93` = all, `Item96` = ?H55, `_#3` = ?I55, `Arity98` = ?J55, `I94` = ?K55, `H95` = ?L55, `Before97` = ?M55, `New` = "\[\]", `Set` = set, `_#4` = ?N55, `Arity99` = ?O55, `_#5` = ?P55, `Arity100` = ?Q55, `Next` = \[never inspect(11), inspect(11), blue(11), green(11), never blue(11), never green(11)\], `Met` = `met(never(struct('$md:inspect', 11)), struct('$md:inspect', 11), struct('$md:blue', 11), struct('$md:green', 11), never(struct('$md:blue', 11)), never(struct('$md:green', 11)))`, `M` = ?R55, `_#6` = ?S55, `Arity101` = ?T55, `_#7` = ?U55, `Arity102` = ?V55, `_#8` = ?W55, `_#9` = ?X55, `Arity104` = ?Y55, `I103` = ?Z55, `Item103` = ?A56, `Ms0` = "\[\]", `All105` = all, `Item108` = ?B56, `_#10` = ?C56, `Arity110` = ?D56, `I106` = ?E56, `H107` = ?F56, `Before109` = ?G56, `Ms` = "\[\]"
 
@@ -1423,7 +1492,7 @@ Clause 68, line 94:
 
 ### certain inspect(12)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(12), `Cs` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\]
 
@@ -1433,7 +1502,7 @@ Clause 105:
 
 ### cases:possible(inspect(12))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 12
 
@@ -1449,7 +1518,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(12), \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(12), `Cs` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\], `M` = never inspect(12), `_#0` = ?H56
 
@@ -1458,7 +1527,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(12)\], \[never inspect(12)\], \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(12)\], `Seen` = \[never inspect(12)\], `Cs` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\], `All` = `all(struct('$md:inspect', 12))`, `Old` = `old(never(struct('$md:inspect', 12)))`, `C` = ?I56, `_#0` = ?J56, `Arity90` = ?K56, `I` = ?L56, `L` = ?M56, `D` = ?N56, `_#1` = ?O56, `Arity91` = ?P56, `J` = ?Q56, `K` = ?R56, `_#2` = ?S56, `Arity92` = ?T56, `H` = ?U56, `S` = ?V56, `Cs0` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\]\], `All93` = `all([struct('$md:inspect', 12), never(struct('$md:blue', 12))], [struct('$md:inspect', 12), never(struct('$md:green', 12))])`, `Item96` = ?W56, `_#3` = ?X56, `Arity98` = ?Y56, `I94` = ?Z56, `H95` = ?A57, `Before97` = ?B57, `New` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\]\], `Set` = `set([struct('$md:inspect', 12), never(struct('$md:blue', 12))], [struct('$md:inspect', 12), never(struct('$md:green', 12))])`, `_#4` = ?C57, `Arity99` = ?D57, `_#5` = ?E57, `Arity100` = ?F57, `Next` = \[never inspect(12), inspect(12)\], `Met` = `met(never(struct('$md:inspect', 12)), struct('$md:inspect', 12))`, `M` = ?G57, `_#6` = ?H57, `Arity101` = ?I57, `_#7` = ?J57, `Arity102` = ?K57, `_#8` = ?L57, `_#9` = ?M57, `Arity104` = ?N57, `I103` = ?O57, `Item103` = ?P57, `Ms0` = \[blue(12), green(12)\], `All105` = `all(struct('$md:blue', 12), struct('$md:green', 12))`, `Item108` = ?Q57, `_#10` = ?R57, `Arity110` = ?S57, `I106` = ?T57, `H107` = ?U57, `Before109` = ?V57, `Ms` = \[blue(12), green(12)\]
 
@@ -1477,7 +1546,7 @@ Clause 90:
 
 ### cases:further(\[blue(12), green(12)\], \[never inspect(12), inspect(12)\], \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\]\], \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(12), `Ls` = \[green(12)\], `Seen` = \[never inspect(12), inspect(12)\], `New` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\]\], `Cs` = \[\[inspect(12), never blue(12)\], \[inspect(12), never green(12)\], \[green(12), blue(12)\]\], `Rest` = \[\[green(12), blue(12)\]\], `Set` = `set([struct('$md:inspect', 12), never(struct('$md:blue', 12))], [struct('$md:inspect', 12), never(struct('$md:green', 12))])`, `More` = `more([struct('$md:green', 12), struct('$md:blue', 12)])`, `C` = ?W57, `_#0` = ?X57, `Arity111` = ?Y57, `I` = ?Z57, `_#1` = ?A58, `Arity112` = ?B58
 
@@ -1488,7 +1557,7 @@ Clause 92:
 
 ### cases:gather(\[blue(12), green(12)\], \[never inspect(12), inspect(12)\], \[\[green(12), blue(12)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(12), green(12)\], `Seen` = \[never inspect(12), inspect(12)\], `Cs` = \[\[green(12), blue(12)\]\], `All` = `all(struct('$md:blue', 12), struct('$md:green', 12))`, `Old` = `old(never(struct('$md:inspect', 12)), struct('$md:inspect', 12))`, `C` = ?C58, `_#0` = ?D58, `Arity90` = ?E58, `I` = ?F58, `L` = ?G58, `D` = ?H58, `_#1` = ?I58, `Arity91` = ?J58, `J` = ?K58, `K` = ?L58, `_#2` = ?M58, `Arity92` = ?N58, `H` = ?O58, `S` = ?P58, `Cs0` = \[\[green(12), blue(12)\], \[green(12), blue(12)\]\], `All93` = `all([struct('$md:green', 12), struct('$md:blue', 12)], [struct('$md:green', 12), struct('$md:blue', 12)])`, `Item96` = ?Q58, `_#3` = ?R58, `Arity98` = ?S58, `I94` = ?T58, `H95` = ?U58, `Before97` = ?V58, `New` = \[\[green(12), blue(12)\]\], `Set` = `set([struct('$md:green', 12), struct('$md:blue', 12)])`, `_#4` = ?W58, `Arity99` = ?X58, `_#5` = ?Y58, `Arity100` = ?Z58, `Next` = \[never inspect(12), inspect(12), blue(12), green(12)\], `Met` = `met(never(struct('$md:inspect', 12)), struct('$md:inspect', 12), struct('$md:blue', 12), struct('$md:green', 12))`, `M` = ?A59, `_#6` = ?B59, `Arity101` = ?C59, `_#7` = ?D59, `Arity102` = ?E59, `_#8` = ?F59, `_#9` = ?G59, `Arity104` = ?H59, `I103` = ?I59, `Item103` = ?J59, `Ms0` = \[never blue(12), never green(12)\], `All105` = `all(never(struct('$md:blue', 12)), never(struct('$md:green', 12)))`, `Item108` = ?K59, `_#10` = ?L59, `Arity110` = ?M59, `I106` = ?N59, `H107` = ?O59, `Before109` = ?P59, `Ms` = \[never blue(12), never green(12)\]
 
@@ -1507,7 +1576,7 @@ Clause 90:
 
 ### cases:further(\[never blue(12), never green(12)\], \[never inspect(12), inspect(12), blue(12), green(12)\], \[\[green(12), blue(12)\]\], \[\[green(12), blue(12)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(12), `Ls` = \[never green(12)\], `Seen` = \[never inspect(12), inspect(12), blue(12), green(12)\], `New` = \[\[green(12), blue(12)\]\], `Cs` = \[\[green(12), blue(12)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 12), struct('$md:blue', 12)])`, `More` = more, `C` = ?Q59, `_#0` = ?R59, `Arity111` = ?S59, `I` = ?T59, `_#1` = ?U59, `Arity112` = ?V59
 
@@ -1518,7 +1587,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(12), never green(12)\], \[never inspect(12), inspect(12), blue(12), green(12)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(12), never green(12)\], `Seen` = \[never inspect(12), inspect(12), blue(12), green(12)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 12)), never(struct('$md:green', 12)))`, `Old` = `old(never(struct('$md:inspect', 12)), struct('$md:inspect', 12), struct('$md:blue', 12), struct('$md:green', 12))`, `C` = ?W59, `_#0` = ?X59, `Arity90` = ?Y59, `I` = ?Z59, `L` = ?A60, `D` = ?B60, `_#1` = ?C60, `Arity91` = ?D60, `J` = ?E60, `K` = ?F60, `_#2` = ?G60, `Arity92` = ?H60, `H` = ?I60, `S` = ?J60, `Cs0` = "\[\]", `All93` = all, `Item96` = ?K60, `_#3` = ?L60, `Arity98` = ?M60, `I94` = ?N60, `H95` = ?O60, `Before97` = ?P60, `New` = "\[\]", `Set` = set, `_#4` = ?Q60, `Arity99` = ?R60, `_#5` = ?S60, `Arity100` = ?T60, `Next` = \[never inspect(12), inspect(12), blue(12), green(12), never blue(12), never green(12)\], `Met` = `met(never(struct('$md:inspect', 12)), struct('$md:inspect', 12), struct('$md:blue', 12), struct('$md:green', 12), never(struct('$md:blue', 12)), never(struct('$md:green', 12)))`, `M` = ?U60, `_#6` = ?V60, `Arity101` = ?W60, `_#7` = ?X60, `Arity102` = ?Y60, `_#8` = ?Z60, `_#9` = ?A61, `Arity104` = ?B61, `I103` = ?C61, `Item103` = ?D61, `Ms0` = "\[\]", `All105` = all, `Item108` = ?E61, `_#10` = ?F61, `Arity110` = ?G61, `I106` = ?H61, `H107` = ?I61, `Before109` = ?J61, `Ms` = "\[\]"
 
@@ -1545,7 +1614,7 @@ Clause 68, line 94:
 
 ### certain inspect(13)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(13), `Cs` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\]
 
@@ -1555,7 +1624,7 @@ Clause 105:
 
 ### cases:possible(inspect(13))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 13
 
@@ -1571,7 +1640,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(13), \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(13), `Cs` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\], `M` = never inspect(13), `_#0` = ?K61
 
@@ -1580,7 +1649,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(13)\], \[never inspect(13)\], \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(13)\], `Seen` = \[never inspect(13)\], `Cs` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\], `All` = `all(struct('$md:inspect', 13))`, `Old` = `old(never(struct('$md:inspect', 13)))`, `C` = ?L61, `_#0` = ?M61, `Arity90` = ?N61, `I` = ?O61, `L` = ?P61, `D` = ?Q61, `_#1` = ?R61, `Arity91` = ?S61, `J` = ?T61, `K` = ?U61, `_#2` = ?V61, `Arity92` = ?W61, `H` = ?X61, `S` = ?Y61, `Cs0` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\]\], `All93` = `all([struct('$md:inspect', 13), never(struct('$md:blue', 13))], [struct('$md:inspect', 13), never(struct('$md:green', 13))])`, `Item96` = ?Z61, `_#3` = ?A62, `Arity98` = ?B62, `I94` = ?C62, `H95` = ?D62, `Before97` = ?E62, `New` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\]\], `Set` = `set([struct('$md:inspect', 13), never(struct('$md:blue', 13))], [struct('$md:inspect', 13), never(struct('$md:green', 13))])`, `_#4` = ?F62, `Arity99` = ?G62, `_#5` = ?H62, `Arity100` = ?I62, `Next` = \[never inspect(13), inspect(13)\], `Met` = `met(never(struct('$md:inspect', 13)), struct('$md:inspect', 13))`, `M` = ?J62, `_#6` = ?K62, `Arity101` = ?L62, `_#7` = ?M62, `Arity102` = ?N62, `_#8` = ?O62, `_#9` = ?P62, `Arity104` = ?Q62, `I103` = ?R62, `Item103` = ?S62, `Ms0` = \[blue(13), green(13)\], `All105` = `all(struct('$md:blue', 13), struct('$md:green', 13))`, `Item108` = ?T62, `_#10` = ?U62, `Arity110` = ?V62, `I106` = ?W62, `H107` = ?X62, `Before109` = ?Y62, `Ms` = \[blue(13), green(13)\]
 
@@ -1599,7 +1668,7 @@ Clause 90:
 
 ### cases:further(\[blue(13), green(13)\], \[never inspect(13), inspect(13)\], \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\]\], \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(13), `Ls` = \[green(13)\], `Seen` = \[never inspect(13), inspect(13)\], `New` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\]\], `Cs` = \[\[inspect(13), never blue(13)\], \[inspect(13), never green(13)\], \[green(13), blue(13)\]\], `Rest` = \[\[green(13), blue(13)\]\], `Set` = `set([struct('$md:inspect', 13), never(struct('$md:blue', 13))], [struct('$md:inspect', 13), never(struct('$md:green', 13))])`, `More` = `more([struct('$md:green', 13), struct('$md:blue', 13)])`, `C` = ?Z62, `_#0` = ?A63, `Arity111` = ?B63, `I` = ?C63, `_#1` = ?D63, `Arity112` = ?E63
 
@@ -1610,7 +1679,7 @@ Clause 92:
 
 ### cases:gather(\[blue(13), green(13)\], \[never inspect(13), inspect(13)\], \[\[green(13), blue(13)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(13), green(13)\], `Seen` = \[never inspect(13), inspect(13)\], `Cs` = \[\[green(13), blue(13)\]\], `All` = `all(struct('$md:blue', 13), struct('$md:green', 13))`, `Old` = `old(never(struct('$md:inspect', 13)), struct('$md:inspect', 13))`, `C` = ?F63, `_#0` = ?G63, `Arity90` = ?H63, `I` = ?I63, `L` = ?J63, `D` = ?K63, `_#1` = ?L63, `Arity91` = ?M63, `J` = ?N63, `K` = ?O63, `_#2` = ?P63, `Arity92` = ?Q63, `H` = ?R63, `S` = ?S63, `Cs0` = \[\[green(13), blue(13)\], \[green(13), blue(13)\]\], `All93` = `all([struct('$md:green', 13), struct('$md:blue', 13)], [struct('$md:green', 13), struct('$md:blue', 13)])`, `Item96` = ?T63, `_#3` = ?U63, `Arity98` = ?V63, `I94` = ?W63, `H95` = ?X63, `Before97` = ?Y63, `New` = \[\[green(13), blue(13)\]\], `Set` = `set([struct('$md:green', 13), struct('$md:blue', 13)])`, `_#4` = ?Z63, `Arity99` = ?A64, `_#5` = ?B64, `Arity100` = ?C64, `Next` = \[never inspect(13), inspect(13), blue(13), green(13)\], `Met` = `met(never(struct('$md:inspect', 13)), struct('$md:inspect', 13), struct('$md:blue', 13), struct('$md:green', 13))`, `M` = ?D64, `_#6` = ?E64, `Arity101` = ?F64, `_#7` = ?G64, `Arity102` = ?H64, `_#8` = ?I64, `_#9` = ?J64, `Arity104` = ?K64, `I103` = ?L64, `Item103` = ?M64, `Ms0` = \[never blue(13), never green(13)\], `All105` = `all(never(struct('$md:blue', 13)), never(struct('$md:green', 13)))`, `Item108` = ?N64, `_#10` = ?O64, `Arity110` = ?P64, `I106` = ?Q64, `H107` = ?R64, `Before109` = ?S64, `Ms` = \[never blue(13), never green(13)\]
 
@@ -1629,7 +1698,7 @@ Clause 90:
 
 ### cases:further(\[never blue(13), never green(13)\], \[never inspect(13), inspect(13), blue(13), green(13)\], \[\[green(13), blue(13)\]\], \[\[green(13), blue(13)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(13), `Ls` = \[never green(13)\], `Seen` = \[never inspect(13), inspect(13), blue(13), green(13)\], `New` = \[\[green(13), blue(13)\]\], `Cs` = \[\[green(13), blue(13)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 13), struct('$md:blue', 13)])`, `More` = more, `C` = ?T64, `_#0` = ?U64, `Arity111` = ?V64, `I` = ?W64, `_#1` = ?X64, `Arity112` = ?Y64
 
@@ -1640,7 +1709,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(13), never green(13)\], \[never inspect(13), inspect(13), blue(13), green(13)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(13), never green(13)\], `Seen` = \[never inspect(13), inspect(13), blue(13), green(13)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 13)), never(struct('$md:green', 13)))`, `Old` = `old(never(struct('$md:inspect', 13)), struct('$md:inspect', 13), struct('$md:blue', 13), struct('$md:green', 13))`, `C` = ?Z64, `_#0` = ?A65, `Arity90` = ?B65, `I` = ?C65, `L` = ?D65, `D` = ?E65, `_#1` = ?F65, `Arity91` = ?G65, `J` = ?H65, `K` = ?I65, `_#2` = ?J65, `Arity92` = ?K65, `H` = ?L65, `S` = ?M65, `Cs0` = "\[\]", `All93` = all, `Item96` = ?N65, `_#3` = ?O65, `Arity98` = ?P65, `I94` = ?Q65, `H95` = ?R65, `Before97` = ?S65, `New` = "\[\]", `Set` = set, `_#4` = ?T65, `Arity99` = ?U65, `_#5` = ?V65, `Arity100` = ?W65, `Next` = \[never inspect(13), inspect(13), blue(13), green(13), never blue(13), never green(13)\], `Met` = `met(never(struct('$md:inspect', 13)), struct('$md:inspect', 13), struct('$md:blue', 13), struct('$md:green', 13), never(struct('$md:blue', 13)), never(struct('$md:green', 13)))`, `M` = ?X65, `_#6` = ?Y65, `Arity101` = ?Z65, `_#7` = ?A66, `Arity102` = ?B66, `_#8` = ?C66, `_#9` = ?D66, `Arity104` = ?E66, `I103` = ?F66, `Item103` = ?G66, `Ms0` = "\[\]", `All105` = all, `Item108` = ?H66, `_#10` = ?I66, `Arity110` = ?J66, `I106` = ?K66, `H107` = ?L66, `Before109` = ?M66, `Ms` = "\[\]"
 
@@ -1667,7 +1736,7 @@ Clause 68, line 94:
 
 ### certain inspect(14)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(14), `Cs` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\]
 
@@ -1677,7 +1746,7 @@ Clause 105:
 
 ### cases:possible(inspect(14))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 14
 
@@ -1693,7 +1762,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(14), \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(14), `Cs` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\], `M` = never inspect(14), `_#0` = ?N66
 
@@ -1702,7 +1771,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(14)\], \[never inspect(14)\], \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(14)\], `Seen` = \[never inspect(14)\], `Cs` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\], `All` = `all(struct('$md:inspect', 14))`, `Old` = `old(never(struct('$md:inspect', 14)))`, `C` = ?O66, `_#0` = ?P66, `Arity90` = ?Q66, `I` = ?R66, `L` = ?S66, `D` = ?T66, `_#1` = ?U66, `Arity91` = ?V66, `J` = ?W66, `K` = ?X66, `_#2` = ?Y66, `Arity92` = ?Z66, `H` = ?A67, `S` = ?B67, `Cs0` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\]\], `All93` = `all([struct('$md:inspect', 14), never(struct('$md:blue', 14))], [struct('$md:inspect', 14), never(struct('$md:green', 14))])`, `Item96` = ?C67, `_#3` = ?D67, `Arity98` = ?E67, `I94` = ?F67, `H95` = ?G67, `Before97` = ?H67, `New` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\]\], `Set` = `set([struct('$md:inspect', 14), never(struct('$md:blue', 14))], [struct('$md:inspect', 14), never(struct('$md:green', 14))])`, `_#4` = ?I67, `Arity99` = ?J67, `_#5` = ?K67, `Arity100` = ?L67, `Next` = \[never inspect(14), inspect(14)\], `Met` = `met(never(struct('$md:inspect', 14)), struct('$md:inspect', 14))`, `M` = ?M67, `_#6` = ?N67, `Arity101` = ?O67, `_#7` = ?P67, `Arity102` = ?Q67, `_#8` = ?R67, `_#9` = ?S67, `Arity104` = ?T67, `I103` = ?U67, `Item103` = ?V67, `Ms0` = \[blue(14), green(14)\], `All105` = `all(struct('$md:blue', 14), struct('$md:green', 14))`, `Item108` = ?W67, `_#10` = ?X67, `Arity110` = ?Y67, `I106` = ?Z67, `H107` = ?A68, `Before109` = ?B68, `Ms` = \[blue(14), green(14)\]
 
@@ -1721,7 +1790,7 @@ Clause 90:
 
 ### cases:further(\[blue(14), green(14)\], \[never inspect(14), inspect(14)\], \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\]\], \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(14), `Ls` = \[green(14)\], `Seen` = \[never inspect(14), inspect(14)\], `New` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\]\], `Cs` = \[\[inspect(14), never blue(14)\], \[inspect(14), never green(14)\], \[green(14), blue(14)\]\], `Rest` = \[\[green(14), blue(14)\]\], `Set` = `set([struct('$md:inspect', 14), never(struct('$md:blue', 14))], [struct('$md:inspect', 14), never(struct('$md:green', 14))])`, `More` = `more([struct('$md:green', 14), struct('$md:blue', 14)])`, `C` = ?C68, `_#0` = ?D68, `Arity111` = ?E68, `I` = ?F68, `_#1` = ?G68, `Arity112` = ?H68
 
@@ -1732,7 +1801,7 @@ Clause 92:
 
 ### cases:gather(\[blue(14), green(14)\], \[never inspect(14), inspect(14)\], \[\[green(14), blue(14)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(14), green(14)\], `Seen` = \[never inspect(14), inspect(14)\], `Cs` = \[\[green(14), blue(14)\]\], `All` = `all(struct('$md:blue', 14), struct('$md:green', 14))`, `Old` = `old(never(struct('$md:inspect', 14)), struct('$md:inspect', 14))`, `C` = ?I68, `_#0` = ?J68, `Arity90` = ?K68, `I` = ?L68, `L` = ?M68, `D` = ?N68, `_#1` = ?O68, `Arity91` = ?P68, `J` = ?Q68, `K` = ?R68, `_#2` = ?S68, `Arity92` = ?T68, `H` = ?U68, `S` = ?V68, `Cs0` = \[\[green(14), blue(14)\], \[green(14), blue(14)\]\], `All93` = `all([struct('$md:green', 14), struct('$md:blue', 14)], [struct('$md:green', 14), struct('$md:blue', 14)])`, `Item96` = ?W68, `_#3` = ?X68, `Arity98` = ?Y68, `I94` = ?Z68, `H95` = ?A69, `Before97` = ?B69, `New` = \[\[green(14), blue(14)\]\], `Set` = `set([struct('$md:green', 14), struct('$md:blue', 14)])`, `_#4` = ?C69, `Arity99` = ?D69, `_#5` = ?E69, `Arity100` = ?F69, `Next` = \[never inspect(14), inspect(14), blue(14), green(14)\], `Met` = `met(never(struct('$md:inspect', 14)), struct('$md:inspect', 14), struct('$md:blue', 14), struct('$md:green', 14))`, `M` = ?G69, `_#6` = ?H69, `Arity101` = ?I69, `_#7` = ?J69, `Arity102` = ?K69, `_#8` = ?L69, `_#9` = ?M69, `Arity104` = ?N69, `I103` = ?O69, `Item103` = ?P69, `Ms0` = \[never blue(14), never green(14)\], `All105` = `all(never(struct('$md:blue', 14)), never(struct('$md:green', 14)))`, `Item108` = ?Q69, `_#10` = ?R69, `Arity110` = ?S69, `I106` = ?T69, `H107` = ?U69, `Before109` = ?V69, `Ms` = \[never blue(14), never green(14)\]
 
@@ -1751,7 +1820,7 @@ Clause 90:
 
 ### cases:further(\[never blue(14), never green(14)\], \[never inspect(14), inspect(14), blue(14), green(14)\], \[\[green(14), blue(14)\]\], \[\[green(14), blue(14)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(14), `Ls` = \[never green(14)\], `Seen` = \[never inspect(14), inspect(14), blue(14), green(14)\], `New` = \[\[green(14), blue(14)\]\], `Cs` = \[\[green(14), blue(14)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 14), struct('$md:blue', 14)])`, `More` = more, `C` = ?W69, `_#0` = ?X69, `Arity111` = ?Y69, `I` = ?Z69, `_#1` = ?A70, `Arity112` = ?B70
 
@@ -1762,7 +1831,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(14), never green(14)\], \[never inspect(14), inspect(14), blue(14), green(14)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(14), never green(14)\], `Seen` = \[never inspect(14), inspect(14), blue(14), green(14)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 14)), never(struct('$md:green', 14)))`, `Old` = `old(never(struct('$md:inspect', 14)), struct('$md:inspect', 14), struct('$md:blue', 14), struct('$md:green', 14))`, `C` = ?C70, `_#0` = ?D70, `Arity90` = ?E70, `I` = ?F70, `L` = ?G70, `D` = ?H70, `_#1` = ?I70, `Arity91` = ?J70, `J` = ?K70, `K` = ?L70, `_#2` = ?M70, `Arity92` = ?N70, `H` = ?O70, `S` = ?P70, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Q70, `_#3` = ?R70, `Arity98` = ?S70, `I94` = ?T70, `H95` = ?U70, `Before97` = ?V70, `New` = "\[\]", `Set` = set, `_#4` = ?W70, `Arity99` = ?X70, `_#5` = ?Y70, `Arity100` = ?Z70, `Next` = \[never inspect(14), inspect(14), blue(14), green(14), never blue(14), never green(14)\], `Met` = `met(never(struct('$md:inspect', 14)), struct('$md:inspect', 14), struct('$md:blue', 14), struct('$md:green', 14), never(struct('$md:blue', 14)), never(struct('$md:green', 14)))`, `M` = ?A71, `_#6` = ?B71, `Arity101` = ?C71, `_#7` = ?D71, `Arity102` = ?E71, `_#8` = ?F71, `_#9` = ?G71, `Arity104` = ?H71, `I103` = ?I71, `Item103` = ?J71, `Ms0` = "\[\]", `All105` = all, `Item108` = ?K71, `_#10` = ?L71, `Arity110` = ?M71, `I106` = ?N71, `H107` = ?O71, `Before109` = ?P71, `Ms` = "\[\]"
 
@@ -1789,7 +1858,7 @@ Clause 68, line 94:
 
 ### certain inspect(15)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(15), `Cs` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\]
 
@@ -1799,7 +1868,7 @@ Clause 105:
 
 ### cases:possible(inspect(15))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 15
 
@@ -1815,7 +1884,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(15), \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(15), `Cs` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\], `M` = never inspect(15), `_#0` = ?Q71
 
@@ -1824,7 +1893,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(15)\], \[never inspect(15)\], \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(15)\], `Seen` = \[never inspect(15)\], `Cs` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\], `All` = `all(struct('$md:inspect', 15))`, `Old` = `old(never(struct('$md:inspect', 15)))`, `C` = ?R71, `_#0` = ?S71, `Arity90` = ?T71, `I` = ?U71, `L` = ?V71, `D` = ?W71, `_#1` = ?X71, `Arity91` = ?Y71, `J` = ?Z71, `K` = ?A72, `_#2` = ?B72, `Arity92` = ?C72, `H` = ?D72, `S` = ?E72, `Cs0` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\]\], `All93` = `all([struct('$md:inspect', 15), never(struct('$md:blue', 15))], [struct('$md:inspect', 15), never(struct('$md:green', 15))])`, `Item96` = ?F72, `_#3` = ?G72, `Arity98` = ?H72, `I94` = ?I72, `H95` = ?J72, `Before97` = ?K72, `New` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\]\], `Set` = `set([struct('$md:inspect', 15), never(struct('$md:blue', 15))], [struct('$md:inspect', 15), never(struct('$md:green', 15))])`, `_#4` = ?L72, `Arity99` = ?M72, `_#5` = ?N72, `Arity100` = ?O72, `Next` = \[never inspect(15), inspect(15)\], `Met` = `met(never(struct('$md:inspect', 15)), struct('$md:inspect', 15))`, `M` = ?P72, `_#6` = ?Q72, `Arity101` = ?R72, `_#7` = ?S72, `Arity102` = ?T72, `_#8` = ?U72, `_#9` = ?V72, `Arity104` = ?W72, `I103` = ?X72, `Item103` = ?Y72, `Ms0` = \[blue(15), green(15)\], `All105` = `all(struct('$md:blue', 15), struct('$md:green', 15))`, `Item108` = ?Z72, `_#10` = ?A73, `Arity110` = ?B73, `I106` = ?C73, `H107` = ?D73, `Before109` = ?E73, `Ms` = \[blue(15), green(15)\]
 
@@ -1843,7 +1912,7 @@ Clause 90:
 
 ### cases:further(\[blue(15), green(15)\], \[never inspect(15), inspect(15)\], \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\]\], \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(15), `Ls` = \[green(15)\], `Seen` = \[never inspect(15), inspect(15)\], `New` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\]\], `Cs` = \[\[inspect(15), never blue(15)\], \[inspect(15), never green(15)\], \[green(15), blue(15)\]\], `Rest` = \[\[green(15), blue(15)\]\], `Set` = `set([struct('$md:inspect', 15), never(struct('$md:blue', 15))], [struct('$md:inspect', 15), never(struct('$md:green', 15))])`, `More` = `more([struct('$md:green', 15), struct('$md:blue', 15)])`, `C` = ?F73, `_#0` = ?G73, `Arity111` = ?H73, `I` = ?I73, `_#1` = ?J73, `Arity112` = ?K73
 
@@ -1854,7 +1923,7 @@ Clause 92:
 
 ### cases:gather(\[blue(15), green(15)\], \[never inspect(15), inspect(15)\], \[\[green(15), blue(15)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(15), green(15)\], `Seen` = \[never inspect(15), inspect(15)\], `Cs` = \[\[green(15), blue(15)\]\], `All` = `all(struct('$md:blue', 15), struct('$md:green', 15))`, `Old` = `old(never(struct('$md:inspect', 15)), struct('$md:inspect', 15))`, `C` = ?L73, `_#0` = ?M73, `Arity90` = ?N73, `I` = ?O73, `L` = ?P73, `D` = ?Q73, `_#1` = ?R73, `Arity91` = ?S73, `J` = ?T73, `K` = ?U73, `_#2` = ?V73, `Arity92` = ?W73, `H` = ?X73, `S` = ?Y73, `Cs0` = \[\[green(15), blue(15)\], \[green(15), blue(15)\]\], `All93` = `all([struct('$md:green', 15), struct('$md:blue', 15)], [struct('$md:green', 15), struct('$md:blue', 15)])`, `Item96` = ?Z73, `_#3` = ?A74, `Arity98` = ?B74, `I94` = ?C74, `H95` = ?D74, `Before97` = ?E74, `New` = \[\[green(15), blue(15)\]\], `Set` = `set([struct('$md:green', 15), struct('$md:blue', 15)])`, `_#4` = ?F74, `Arity99` = ?G74, `_#5` = ?H74, `Arity100` = ?I74, `Next` = \[never inspect(15), inspect(15), blue(15), green(15)\], `Met` = `met(never(struct('$md:inspect', 15)), struct('$md:inspect', 15), struct('$md:blue', 15), struct('$md:green', 15))`, `M` = ?J74, `_#6` = ?K74, `Arity101` = ?L74, `_#7` = ?M74, `Arity102` = ?N74, `_#8` = ?O74, `_#9` = ?P74, `Arity104` = ?Q74, `I103` = ?R74, `Item103` = ?S74, `Ms0` = \[never blue(15), never green(15)\], `All105` = `all(never(struct('$md:blue', 15)), never(struct('$md:green', 15)))`, `Item108` = ?T74, `_#10` = ?U74, `Arity110` = ?V74, `I106` = ?W74, `H107` = ?X74, `Before109` = ?Y74, `Ms` = \[never blue(15), never green(15)\]
 
@@ -1873,7 +1942,7 @@ Clause 90:
 
 ### cases:further(\[never blue(15), never green(15)\], \[never inspect(15), inspect(15), blue(15), green(15)\], \[\[green(15), blue(15)\]\], \[\[green(15), blue(15)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(15), `Ls` = \[never green(15)\], `Seen` = \[never inspect(15), inspect(15), blue(15), green(15)\], `New` = \[\[green(15), blue(15)\]\], `Cs` = \[\[green(15), blue(15)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 15), struct('$md:blue', 15)])`, `More` = more, `C` = ?Z74, `_#0` = ?A75, `Arity111` = ?B75, `I` = ?C75, `_#1` = ?D75, `Arity112` = ?E75
 
@@ -1884,7 +1953,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(15), never green(15)\], \[never inspect(15), inspect(15), blue(15), green(15)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(15), never green(15)\], `Seen` = \[never inspect(15), inspect(15), blue(15), green(15)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 15)), never(struct('$md:green', 15)))`, `Old` = `old(never(struct('$md:inspect', 15)), struct('$md:inspect', 15), struct('$md:blue', 15), struct('$md:green', 15))`, `C` = ?F75, `_#0` = ?G75, `Arity90` = ?H75, `I` = ?I75, `L` = ?J75, `D` = ?K75, `_#1` = ?L75, `Arity91` = ?M75, `J` = ?N75, `K` = ?O75, `_#2` = ?P75, `Arity92` = ?Q75, `H` = ?R75, `S` = ?S75, `Cs0` = "\[\]", `All93` = all, `Item96` = ?T75, `_#3` = ?U75, `Arity98` = ?V75, `I94` = ?W75, `H95` = ?X75, `Before97` = ?Y75, `New` = "\[\]", `Set` = set, `_#4` = ?Z75, `Arity99` = ?A76, `_#5` = ?B76, `Arity100` = ?C76, `Next` = \[never inspect(15), inspect(15), blue(15), green(15), never blue(15), never green(15)\], `Met` = `met(never(struct('$md:inspect', 15)), struct('$md:inspect', 15), struct('$md:blue', 15), struct('$md:green', 15), never(struct('$md:blue', 15)), never(struct('$md:green', 15)))`, `M` = ?D76, `_#6` = ?E76, `Arity101` = ?F76, `_#7` = ?G76, `Arity102` = ?H76, `_#8` = ?I76, `_#9` = ?J76, `Arity104` = ?K76, `I103` = ?L76, `Item103` = ?M76, `Ms0` = "\[\]", `All105` = all, `Item108` = ?N76, `_#10` = ?O76, `Arity110` = ?P76, `I106` = ?Q76, `H107` = ?R76, `Before109` = ?S76, `Ms` = "\[\]"
 
@@ -1911,7 +1980,7 @@ Clause 68, line 94:
 
 ### certain inspect(16)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(16), `Cs` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\]
 
@@ -1921,7 +1990,7 @@ Clause 105:
 
 ### cases:possible(inspect(16))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 16
 
@@ -1937,7 +2006,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(16), \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(16), `Cs` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\], `M` = never inspect(16), `_#0` = ?T76
 
@@ -1946,7 +2015,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(16)\], \[never inspect(16)\], \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(16)\], `Seen` = \[never inspect(16)\], `Cs` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\], `All` = `all(struct('$md:inspect', 16))`, `Old` = `old(never(struct('$md:inspect', 16)))`, `C` = ?U76, `_#0` = ?V76, `Arity90` = ?W76, `I` = ?X76, `L` = ?Y76, `D` = ?Z76, `_#1` = ?A77, `Arity91` = ?B77, `J` = ?C77, `K` = ?D77, `_#2` = ?E77, `Arity92` = ?F77, `H` = ?G77, `S` = ?H77, `Cs0` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\]\], `All93` = `all([struct('$md:inspect', 16), never(struct('$md:blue', 16))], [struct('$md:inspect', 16), never(struct('$md:green', 16))])`, `Item96` = ?I77, `_#3` = ?J77, `Arity98` = ?K77, `I94` = ?L77, `H95` = ?M77, `Before97` = ?N77, `New` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\]\], `Set` = `set([struct('$md:inspect', 16), never(struct('$md:blue', 16))], [struct('$md:inspect', 16), never(struct('$md:green', 16))])`, `_#4` = ?O77, `Arity99` = ?P77, `_#5` = ?Q77, `Arity100` = ?R77, `Next` = \[never inspect(16), inspect(16)\], `Met` = `met(never(struct('$md:inspect', 16)), struct('$md:inspect', 16))`, `M` = ?S77, `_#6` = ?T77, `Arity101` = ?U77, `_#7` = ?V77, `Arity102` = ?W77, `_#8` = ?X77, `_#9` = ?Y77, `Arity104` = ?Z77, `I103` = ?A78, `Item103` = ?B78, `Ms0` = \[blue(16), green(16)\], `All105` = `all(struct('$md:blue', 16), struct('$md:green', 16))`, `Item108` = ?C78, `_#10` = ?D78, `Arity110` = ?E78, `I106` = ?F78, `H107` = ?G78, `Before109` = ?H78, `Ms` = \[blue(16), green(16)\]
 
@@ -1965,7 +2034,7 @@ Clause 90:
 
 ### cases:further(\[blue(16), green(16)\], \[never inspect(16), inspect(16)\], \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\]\], \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(16), `Ls` = \[green(16)\], `Seen` = \[never inspect(16), inspect(16)\], `New` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\]\], `Cs` = \[\[inspect(16), never blue(16)\], \[inspect(16), never green(16)\], \[green(16), blue(16)\]\], `Rest` = \[\[green(16), blue(16)\]\], `Set` = `set([struct('$md:inspect', 16), never(struct('$md:blue', 16))], [struct('$md:inspect', 16), never(struct('$md:green', 16))])`, `More` = `more([struct('$md:green', 16), struct('$md:blue', 16)])`, `C` = ?I78, `_#0` = ?J78, `Arity111` = ?K78, `I` = ?L78, `_#1` = ?M78, `Arity112` = ?N78
 
@@ -1976,7 +2045,7 @@ Clause 92:
 
 ### cases:gather(\[blue(16), green(16)\], \[never inspect(16), inspect(16)\], \[\[green(16), blue(16)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(16), green(16)\], `Seen` = \[never inspect(16), inspect(16)\], `Cs` = \[\[green(16), blue(16)\]\], `All` = `all(struct('$md:blue', 16), struct('$md:green', 16))`, `Old` = `old(never(struct('$md:inspect', 16)), struct('$md:inspect', 16))`, `C` = ?O78, `_#0` = ?P78, `Arity90` = ?Q78, `I` = ?R78, `L` = ?S78, `D` = ?T78, `_#1` = ?U78, `Arity91` = ?V78, `J` = ?W78, `K` = ?X78, `_#2` = ?Y78, `Arity92` = ?Z78, `H` = ?A79, `S` = ?B79, `Cs0` = \[\[green(16), blue(16)\], \[green(16), blue(16)\]\], `All93` = `all([struct('$md:green', 16), struct('$md:blue', 16)], [struct('$md:green', 16), struct('$md:blue', 16)])`, `Item96` = ?C79, `_#3` = ?D79, `Arity98` = ?E79, `I94` = ?F79, `H95` = ?G79, `Before97` = ?H79, `New` = \[\[green(16), blue(16)\]\], `Set` = `set([struct('$md:green', 16), struct('$md:blue', 16)])`, `_#4` = ?I79, `Arity99` = ?J79, `_#5` = ?K79, `Arity100` = ?L79, `Next` = \[never inspect(16), inspect(16), blue(16), green(16)\], `Met` = `met(never(struct('$md:inspect', 16)), struct('$md:inspect', 16), struct('$md:blue', 16), struct('$md:green', 16))`, `M` = ?M79, `_#6` = ?N79, `Arity101` = ?O79, `_#7` = ?P79, `Arity102` = ?Q79, `_#8` = ?R79, `_#9` = ?S79, `Arity104` = ?T79, `I103` = ?U79, `Item103` = ?V79, `Ms0` = \[never blue(16), never green(16)\], `All105` = `all(never(struct('$md:blue', 16)), never(struct('$md:green', 16)))`, `Item108` = ?W79, `_#10` = ?X79, `Arity110` = ?Y79, `I106` = ?Z79, `H107` = ?A80, `Before109` = ?B80, `Ms` = \[never blue(16), never green(16)\]
 
@@ -1995,7 +2064,7 @@ Clause 90:
 
 ### cases:further(\[never blue(16), never green(16)\], \[never inspect(16), inspect(16), blue(16), green(16)\], \[\[green(16), blue(16)\]\], \[\[green(16), blue(16)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(16), `Ls` = \[never green(16)\], `Seen` = \[never inspect(16), inspect(16), blue(16), green(16)\], `New` = \[\[green(16), blue(16)\]\], `Cs` = \[\[green(16), blue(16)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 16), struct('$md:blue', 16)])`, `More` = more, `C` = ?C80, `_#0` = ?D80, `Arity111` = ?E80, `I` = ?F80, `_#1` = ?G80, `Arity112` = ?H80
 
@@ -2006,7 +2075,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(16), never green(16)\], \[never inspect(16), inspect(16), blue(16), green(16)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(16), never green(16)\], `Seen` = \[never inspect(16), inspect(16), blue(16), green(16)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 16)), never(struct('$md:green', 16)))`, `Old` = `old(never(struct('$md:inspect', 16)), struct('$md:inspect', 16), struct('$md:blue', 16), struct('$md:green', 16))`, `C` = ?I80, `_#0` = ?J80, `Arity90` = ?K80, `I` = ?L80, `L` = ?M80, `D` = ?N80, `_#1` = ?O80, `Arity91` = ?P80, `J` = ?Q80, `K` = ?R80, `_#2` = ?S80, `Arity92` = ?T80, `H` = ?U80, `S` = ?V80, `Cs0` = "\[\]", `All93` = all, `Item96` = ?W80, `_#3` = ?X80, `Arity98` = ?Y80, `I94` = ?Z80, `H95` = ?A81, `Before97` = ?B81, `New` = "\[\]", `Set` = set, `_#4` = ?C81, `Arity99` = ?D81, `_#5` = ?E81, `Arity100` = ?F81, `Next` = \[never inspect(16), inspect(16), blue(16), green(16), never blue(16), never green(16)\], `Met` = `met(never(struct('$md:inspect', 16)), struct('$md:inspect', 16), struct('$md:blue', 16), struct('$md:green', 16), never(struct('$md:blue', 16)), never(struct('$md:green', 16)))`, `M` = ?G81, `_#6` = ?H81, `Arity101` = ?I81, `_#7` = ?J81, `Arity102` = ?K81, `_#8` = ?L81, `_#9` = ?M81, `Arity104` = ?N81, `I103` = ?O81, `Item103` = ?P81, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Q81, `_#10` = ?R81, `Arity110` = ?S81, `I106` = ?T81, `H107` = ?U81, `Before109` = ?V81, `Ms` = "\[\]"
 
@@ -2033,7 +2102,7 @@ Clause 68, line 94:
 
 ### certain inspect(17)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(17), `Cs` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\]
 
@@ -2043,7 +2112,7 @@ Clause 105:
 
 ### cases:possible(inspect(17))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 17
 
@@ -2059,7 +2128,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(17), \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(17), `Cs` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\], `M` = never inspect(17), `_#0` = ?W81
 
@@ -2068,7 +2137,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(17)\], \[never inspect(17)\], \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(17)\], `Seen` = \[never inspect(17)\], `Cs` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\], `All` = `all(struct('$md:inspect', 17))`, `Old` = `old(never(struct('$md:inspect', 17)))`, `C` = ?X81, `_#0` = ?Y81, `Arity90` = ?Z81, `I` = ?A82, `L` = ?B82, `D` = ?C82, `_#1` = ?D82, `Arity91` = ?E82, `J` = ?F82, `K` = ?G82, `_#2` = ?H82, `Arity92` = ?I82, `H` = ?J82, `S` = ?K82, `Cs0` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\]\], `All93` = `all([struct('$md:inspect', 17), never(struct('$md:blue', 17))], [struct('$md:inspect', 17), never(struct('$md:green', 17))])`, `Item96` = ?L82, `_#3` = ?M82, `Arity98` = ?N82, `I94` = ?O82, `H95` = ?P82, `Before97` = ?Q82, `New` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\]\], `Set` = `set([struct('$md:inspect', 17), never(struct('$md:blue', 17))], [struct('$md:inspect', 17), never(struct('$md:green', 17))])`, `_#4` = ?R82, `Arity99` = ?S82, `_#5` = ?T82, `Arity100` = ?U82, `Next` = \[never inspect(17), inspect(17)\], `Met` = `met(never(struct('$md:inspect', 17)), struct('$md:inspect', 17))`, `M` = ?V82, `_#6` = ?W82, `Arity101` = ?X82, `_#7` = ?Y82, `Arity102` = ?Z82, `_#8` = ?A83, `_#9` = ?B83, `Arity104` = ?C83, `I103` = ?D83, `Item103` = ?E83, `Ms0` = \[blue(17), green(17)\], `All105` = `all(struct('$md:blue', 17), struct('$md:green', 17))`, `Item108` = ?F83, `_#10` = ?G83, `Arity110` = ?H83, `I106` = ?I83, `H107` = ?J83, `Before109` = ?K83, `Ms` = \[blue(17), green(17)\]
 
@@ -2087,7 +2156,7 @@ Clause 90:
 
 ### cases:further(\[blue(17), green(17)\], \[never inspect(17), inspect(17)\], \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\]\], \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(17), `Ls` = \[green(17)\], `Seen` = \[never inspect(17), inspect(17)\], `New` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\]\], `Cs` = \[\[inspect(17), never blue(17)\], \[inspect(17), never green(17)\], \[green(17), blue(17)\]\], `Rest` = \[\[green(17), blue(17)\]\], `Set` = `set([struct('$md:inspect', 17), never(struct('$md:blue', 17))], [struct('$md:inspect', 17), never(struct('$md:green', 17))])`, `More` = `more([struct('$md:green', 17), struct('$md:blue', 17)])`, `C` = ?L83, `_#0` = ?M83, `Arity111` = ?N83, `I` = ?O83, `_#1` = ?P83, `Arity112` = ?Q83
 
@@ -2098,7 +2167,7 @@ Clause 92:
 
 ### cases:gather(\[blue(17), green(17)\], \[never inspect(17), inspect(17)\], \[\[green(17), blue(17)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(17), green(17)\], `Seen` = \[never inspect(17), inspect(17)\], `Cs` = \[\[green(17), blue(17)\]\], `All` = `all(struct('$md:blue', 17), struct('$md:green', 17))`, `Old` = `old(never(struct('$md:inspect', 17)), struct('$md:inspect', 17))`, `C` = ?R83, `_#0` = ?S83, `Arity90` = ?T83, `I` = ?U83, `L` = ?V83, `D` = ?W83, `_#1` = ?X83, `Arity91` = ?Y83, `J` = ?Z83, `K` = ?A84, `_#2` = ?B84, `Arity92` = ?C84, `H` = ?D84, `S` = ?E84, `Cs0` = \[\[green(17), blue(17)\], \[green(17), blue(17)\]\], `All93` = `all([struct('$md:green', 17), struct('$md:blue', 17)], [struct('$md:green', 17), struct('$md:blue', 17)])`, `Item96` = ?F84, `_#3` = ?G84, `Arity98` = ?H84, `I94` = ?I84, `H95` = ?J84, `Before97` = ?K84, `New` = \[\[green(17), blue(17)\]\], `Set` = `set([struct('$md:green', 17), struct('$md:blue', 17)])`, `_#4` = ?L84, `Arity99` = ?M84, `_#5` = ?N84, `Arity100` = ?O84, `Next` = \[never inspect(17), inspect(17), blue(17), green(17)\], `Met` = `met(never(struct('$md:inspect', 17)), struct('$md:inspect', 17), struct('$md:blue', 17), struct('$md:green', 17))`, `M` = ?P84, `_#6` = ?Q84, `Arity101` = ?R84, `_#7` = ?S84, `Arity102` = ?T84, `_#8` = ?U84, `_#9` = ?V84, `Arity104` = ?W84, `I103` = ?X84, `Item103` = ?Y84, `Ms0` = \[never blue(17), never green(17)\], `All105` = `all(never(struct('$md:blue', 17)), never(struct('$md:green', 17)))`, `Item108` = ?Z84, `_#10` = ?A85, `Arity110` = ?B85, `I106` = ?C85, `H107` = ?D85, `Before109` = ?E85, `Ms` = \[never blue(17), never green(17)\]
 
@@ -2117,7 +2186,7 @@ Clause 90:
 
 ### cases:further(\[never blue(17), never green(17)\], \[never inspect(17), inspect(17), blue(17), green(17)\], \[\[green(17), blue(17)\]\], \[\[green(17), blue(17)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(17), `Ls` = \[never green(17)\], `Seen` = \[never inspect(17), inspect(17), blue(17), green(17)\], `New` = \[\[green(17), blue(17)\]\], `Cs` = \[\[green(17), blue(17)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 17), struct('$md:blue', 17)])`, `More` = more, `C` = ?F85, `_#0` = ?G85, `Arity111` = ?H85, `I` = ?I85, `_#1` = ?J85, `Arity112` = ?K85
 
@@ -2128,7 +2197,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(17), never green(17)\], \[never inspect(17), inspect(17), blue(17), green(17)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(17), never green(17)\], `Seen` = \[never inspect(17), inspect(17), blue(17), green(17)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 17)), never(struct('$md:green', 17)))`, `Old` = `old(never(struct('$md:inspect', 17)), struct('$md:inspect', 17), struct('$md:blue', 17), struct('$md:green', 17))`, `C` = ?L85, `_#0` = ?M85, `Arity90` = ?N85, `I` = ?O85, `L` = ?P85, `D` = ?Q85, `_#1` = ?R85, `Arity91` = ?S85, `J` = ?T85, `K` = ?U85, `_#2` = ?V85, `Arity92` = ?W85, `H` = ?X85, `S` = ?Y85, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Z85, `_#3` = ?A86, `Arity98` = ?B86, `I94` = ?C86, `H95` = ?D86, `Before97` = ?E86, `New` = "\[\]", `Set` = set, `_#4` = ?F86, `Arity99` = ?G86, `_#5` = ?H86, `Arity100` = ?I86, `Next` = \[never inspect(17), inspect(17), blue(17), green(17), never blue(17), never green(17)\], `Met` = `met(never(struct('$md:inspect', 17)), struct('$md:inspect', 17), struct('$md:blue', 17), struct('$md:green', 17), never(struct('$md:blue', 17)), never(struct('$md:green', 17)))`, `M` = ?J86, `_#6` = ?K86, `Arity101` = ?L86, `_#7` = ?M86, `Arity102` = ?N86, `_#8` = ?O86, `_#9` = ?P86, `Arity104` = ?Q86, `I103` = ?R86, `Item103` = ?S86, `Ms0` = "\[\]", `All105` = all, `Item108` = ?T86, `_#10` = ?U86, `Arity110` = ?V86, `I106` = ?W86, `H107` = ?X86, `Before109` = ?Y86, `Ms` = "\[\]"
 
@@ -2155,7 +2224,7 @@ Clause 68, line 94:
 
 ### certain inspect(18)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(18), `Cs` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\]
 
@@ -2165,7 +2234,7 @@ Clause 105:
 
 ### cases:possible(inspect(18))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 18
 
@@ -2181,7 +2250,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(18), \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(18), `Cs` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\], `M` = never inspect(18), `_#0` = ?Z86
 
@@ -2190,7 +2259,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(18)\], \[never inspect(18)\], \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(18)\], `Seen` = \[never inspect(18)\], `Cs` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\], `All` = `all(struct('$md:inspect', 18))`, `Old` = `old(never(struct('$md:inspect', 18)))`, `C` = ?A87, `_#0` = ?B87, `Arity90` = ?C87, `I` = ?D87, `L` = ?E87, `D` = ?F87, `_#1` = ?G87, `Arity91` = ?H87, `J` = ?I87, `K` = ?J87, `_#2` = ?K87, `Arity92` = ?L87, `H` = ?M87, `S` = ?N87, `Cs0` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\]\], `All93` = `all([struct('$md:inspect', 18), never(struct('$md:blue', 18))], [struct('$md:inspect', 18), never(struct('$md:green', 18))])`, `Item96` = ?O87, `_#3` = ?P87, `Arity98` = ?Q87, `I94` = ?R87, `H95` = ?S87, `Before97` = ?T87, `New` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\]\], `Set` = `set([struct('$md:inspect', 18), never(struct('$md:blue', 18))], [struct('$md:inspect', 18), never(struct('$md:green', 18))])`, `_#4` = ?U87, `Arity99` = ?V87, `_#5` = ?W87, `Arity100` = ?X87, `Next` = \[never inspect(18), inspect(18)\], `Met` = `met(never(struct('$md:inspect', 18)), struct('$md:inspect', 18))`, `M` = ?Y87, `_#6` = ?Z87, `Arity101` = ?A88, `_#7` = ?B88, `Arity102` = ?C88, `_#8` = ?D88, `_#9` = ?E88, `Arity104` = ?F88, `I103` = ?G88, `Item103` = ?H88, `Ms0` = \[blue(18), green(18)\], `All105` = `all(struct('$md:blue', 18), struct('$md:green', 18))`, `Item108` = ?I88, `_#10` = ?J88, `Arity110` = ?K88, `I106` = ?L88, `H107` = ?M88, `Before109` = ?N88, `Ms` = \[blue(18), green(18)\]
 
@@ -2209,7 +2278,7 @@ Clause 90:
 
 ### cases:further(\[blue(18), green(18)\], \[never inspect(18), inspect(18)\], \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\]\], \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(18), `Ls` = \[green(18)\], `Seen` = \[never inspect(18), inspect(18)\], `New` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\]\], `Cs` = \[\[inspect(18), never blue(18)\], \[inspect(18), never green(18)\], \[green(18), blue(18)\]\], `Rest` = \[\[green(18), blue(18)\]\], `Set` = `set([struct('$md:inspect', 18), never(struct('$md:blue', 18))], [struct('$md:inspect', 18), never(struct('$md:green', 18))])`, `More` = `more([struct('$md:green', 18), struct('$md:blue', 18)])`, `C` = ?O88, `_#0` = ?P88, `Arity111` = ?Q88, `I` = ?R88, `_#1` = ?S88, `Arity112` = ?T88
 
@@ -2220,7 +2289,7 @@ Clause 92:
 
 ### cases:gather(\[blue(18), green(18)\], \[never inspect(18), inspect(18)\], \[\[green(18), blue(18)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(18), green(18)\], `Seen` = \[never inspect(18), inspect(18)\], `Cs` = \[\[green(18), blue(18)\]\], `All` = `all(struct('$md:blue', 18), struct('$md:green', 18))`, `Old` = `old(never(struct('$md:inspect', 18)), struct('$md:inspect', 18))`, `C` = ?U88, `_#0` = ?V88, `Arity90` = ?W88, `I` = ?X88, `L` = ?Y88, `D` = ?Z88, `_#1` = ?A89, `Arity91` = ?B89, `J` = ?C89, `K` = ?D89, `_#2` = ?E89, `Arity92` = ?F89, `H` = ?G89, `S` = ?H89, `Cs0` = \[\[green(18), blue(18)\], \[green(18), blue(18)\]\], `All93` = `all([struct('$md:green', 18), struct('$md:blue', 18)], [struct('$md:green', 18), struct('$md:blue', 18)])`, `Item96` = ?I89, `_#3` = ?J89, `Arity98` = ?K89, `I94` = ?L89, `H95` = ?M89, `Before97` = ?N89, `New` = \[\[green(18), blue(18)\]\], `Set` = `set([struct('$md:green', 18), struct('$md:blue', 18)])`, `_#4` = ?O89, `Arity99` = ?P89, `_#5` = ?Q89, `Arity100` = ?R89, `Next` = \[never inspect(18), inspect(18), blue(18), green(18)\], `Met` = `met(never(struct('$md:inspect', 18)), struct('$md:inspect', 18), struct('$md:blue', 18), struct('$md:green', 18))`, `M` = ?S89, `_#6` = ?T89, `Arity101` = ?U89, `_#7` = ?V89, `Arity102` = ?W89, `_#8` = ?X89, `_#9` = ?Y89, `Arity104` = ?Z89, `I103` = ?A90, `Item103` = ?B90, `Ms0` = \[never blue(18), never green(18)\], `All105` = `all(never(struct('$md:blue', 18)), never(struct('$md:green', 18)))`, `Item108` = ?C90, `_#10` = ?D90, `Arity110` = ?E90, `I106` = ?F90, `H107` = ?G90, `Before109` = ?H90, `Ms` = \[never blue(18), never green(18)\]
 
@@ -2239,7 +2308,7 @@ Clause 90:
 
 ### cases:further(\[never blue(18), never green(18)\], \[never inspect(18), inspect(18), blue(18), green(18)\], \[\[green(18), blue(18)\]\], \[\[green(18), blue(18)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(18), `Ls` = \[never green(18)\], `Seen` = \[never inspect(18), inspect(18), blue(18), green(18)\], `New` = \[\[green(18), blue(18)\]\], `Cs` = \[\[green(18), blue(18)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 18), struct('$md:blue', 18)])`, `More` = more, `C` = ?I90, `_#0` = ?J90, `Arity111` = ?K90, `I` = ?L90, `_#1` = ?M90, `Arity112` = ?N90
 
@@ -2250,7 +2319,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(18), never green(18)\], \[never inspect(18), inspect(18), blue(18), green(18)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(18), never green(18)\], `Seen` = \[never inspect(18), inspect(18), blue(18), green(18)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 18)), never(struct('$md:green', 18)))`, `Old` = `old(never(struct('$md:inspect', 18)), struct('$md:inspect', 18), struct('$md:blue', 18), struct('$md:green', 18))`, `C` = ?O90, `_#0` = ?P90, `Arity90` = ?Q90, `I` = ?R90, `L` = ?S90, `D` = ?T90, `_#1` = ?U90, `Arity91` = ?V90, `J` = ?W90, `K` = ?X90, `_#2` = ?Y90, `Arity92` = ?Z90, `H` = ?A91, `S` = ?B91, `Cs0` = "\[\]", `All93` = all, `Item96` = ?C91, `_#3` = ?D91, `Arity98` = ?E91, `I94` = ?F91, `H95` = ?G91, `Before97` = ?H91, `New` = "\[\]", `Set` = set, `_#4` = ?I91, `Arity99` = ?J91, `_#5` = ?K91, `Arity100` = ?L91, `Next` = \[never inspect(18), inspect(18), blue(18), green(18), never blue(18), never green(18)\], `Met` = `met(never(struct('$md:inspect', 18)), struct('$md:inspect', 18), struct('$md:blue', 18), struct('$md:green', 18), never(struct('$md:blue', 18)), never(struct('$md:green', 18)))`, `M` = ?M91, `_#6` = ?N91, `Arity101` = ?O91, `_#7` = ?P91, `Arity102` = ?Q91, `_#8` = ?R91, `_#9` = ?S91, `Arity104` = ?T91, `I103` = ?U91, `Item103` = ?V91, `Ms0` = "\[\]", `All105` = all, `Item108` = ?W91, `_#10` = ?X91, `Arity110` = ?Y91, `I106` = ?Z91, `H107` = ?A92, `Before109` = ?B92, `Ms` = "\[\]"
 
@@ -2277,7 +2346,7 @@ Clause 68, line 94:
 
 ### certain inspect(19)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(19), `Cs` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\]
 
@@ -2287,7 +2356,7 @@ Clause 105:
 
 ### cases:possible(inspect(19))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 19
 
@@ -2303,7 +2372,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(19), \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(19), `Cs` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\], `M` = never inspect(19), `_#0` = ?C92
 
@@ -2312,7 +2381,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(19)\], \[never inspect(19)\], \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(19)\], `Seen` = \[never inspect(19)\], `Cs` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\], `All` = `all(struct('$md:inspect', 19))`, `Old` = `old(never(struct('$md:inspect', 19)))`, `C` = ?D92, `_#0` = ?E92, `Arity90` = ?F92, `I` = ?G92, `L` = ?H92, `D` = ?I92, `_#1` = ?J92, `Arity91` = ?K92, `J` = ?L92, `K` = ?M92, `_#2` = ?N92, `Arity92` = ?O92, `H` = ?P92, `S` = ?Q92, `Cs0` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\]\], `All93` = `all([struct('$md:inspect', 19), never(struct('$md:blue', 19))], [struct('$md:inspect', 19), never(struct('$md:green', 19))])`, `Item96` = ?R92, `_#3` = ?S92, `Arity98` = ?T92, `I94` = ?U92, `H95` = ?V92, `Before97` = ?W92, `New` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\]\], `Set` = `set([struct('$md:inspect', 19), never(struct('$md:blue', 19))], [struct('$md:inspect', 19), never(struct('$md:green', 19))])`, `_#4` = ?X92, `Arity99` = ?Y92, `_#5` = ?Z92, `Arity100` = ?A93, `Next` = \[never inspect(19), inspect(19)\], `Met` = `met(never(struct('$md:inspect', 19)), struct('$md:inspect', 19))`, `M` = ?B93, `_#6` = ?C93, `Arity101` = ?D93, `_#7` = ?E93, `Arity102` = ?F93, `_#8` = ?G93, `_#9` = ?H93, `Arity104` = ?I93, `I103` = ?J93, `Item103` = ?K93, `Ms0` = \[blue(19), green(19)\], `All105` = `all(struct('$md:blue', 19), struct('$md:green', 19))`, `Item108` = ?L93, `_#10` = ?M93, `Arity110` = ?N93, `I106` = ?O93, `H107` = ?P93, `Before109` = ?Q93, `Ms` = \[blue(19), green(19)\]
 
@@ -2331,7 +2400,7 @@ Clause 90:
 
 ### cases:further(\[blue(19), green(19)\], \[never inspect(19), inspect(19)\], \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\]\], \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(19), `Ls` = \[green(19)\], `Seen` = \[never inspect(19), inspect(19)\], `New` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\]\], `Cs` = \[\[inspect(19), never blue(19)\], \[inspect(19), never green(19)\], \[green(19), blue(19)\]\], `Rest` = \[\[green(19), blue(19)\]\], `Set` = `set([struct('$md:inspect', 19), never(struct('$md:blue', 19))], [struct('$md:inspect', 19), never(struct('$md:green', 19))])`, `More` = `more([struct('$md:green', 19), struct('$md:blue', 19)])`, `C` = ?R93, `_#0` = ?S93, `Arity111` = ?T93, `I` = ?U93, `_#1` = ?V93, `Arity112` = ?W93
 
@@ -2342,7 +2411,7 @@ Clause 92:
 
 ### cases:gather(\[blue(19), green(19)\], \[never inspect(19), inspect(19)\], \[\[green(19), blue(19)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(19), green(19)\], `Seen` = \[never inspect(19), inspect(19)\], `Cs` = \[\[green(19), blue(19)\]\], `All` = `all(struct('$md:blue', 19), struct('$md:green', 19))`, `Old` = `old(never(struct('$md:inspect', 19)), struct('$md:inspect', 19))`, `C` = ?X93, `_#0` = ?Y93, `Arity90` = ?Z93, `I` = ?A94, `L` = ?B94, `D` = ?C94, `_#1` = ?D94, `Arity91` = ?E94, `J` = ?F94, `K` = ?G94, `_#2` = ?H94, `Arity92` = ?I94, `H` = ?J94, `S` = ?K94, `Cs0` = \[\[green(19), blue(19)\], \[green(19), blue(19)\]\], `All93` = `all([struct('$md:green', 19), struct('$md:blue', 19)], [struct('$md:green', 19), struct('$md:blue', 19)])`, `Item96` = ?L94, `_#3` = ?M94, `Arity98` = ?N94, `I94` = ?O94, `H95` = ?P94, `Before97` = ?Q94, `New` = \[\[green(19), blue(19)\]\], `Set` = `set([struct('$md:green', 19), struct('$md:blue', 19)])`, `_#4` = ?R94, `Arity99` = ?S94, `_#5` = ?T94, `Arity100` = ?U94, `Next` = \[never inspect(19), inspect(19), blue(19), green(19)\], `Met` = `met(never(struct('$md:inspect', 19)), struct('$md:inspect', 19), struct('$md:blue', 19), struct('$md:green', 19))`, `M` = ?V94, `_#6` = ?W94, `Arity101` = ?X94, `_#7` = ?Y94, `Arity102` = ?Z94, `_#8` = ?A95, `_#9` = ?B95, `Arity104` = ?C95, `I103` = ?D95, `Item103` = ?E95, `Ms0` = \[never blue(19), never green(19)\], `All105` = `all(never(struct('$md:blue', 19)), never(struct('$md:green', 19)))`, `Item108` = ?F95, `_#10` = ?G95, `Arity110` = ?H95, `I106` = ?I95, `H107` = ?J95, `Before109` = ?K95, `Ms` = \[never blue(19), never green(19)\]
 
@@ -2361,7 +2430,7 @@ Clause 90:
 
 ### cases:further(\[never blue(19), never green(19)\], \[never inspect(19), inspect(19), blue(19), green(19)\], \[\[green(19), blue(19)\]\], \[\[green(19), blue(19)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(19), `Ls` = \[never green(19)\], `Seen` = \[never inspect(19), inspect(19), blue(19), green(19)\], `New` = \[\[green(19), blue(19)\]\], `Cs` = \[\[green(19), blue(19)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 19), struct('$md:blue', 19)])`, `More` = more, `C` = ?L95, `_#0` = ?M95, `Arity111` = ?N95, `I` = ?O95, `_#1` = ?P95, `Arity112` = ?Q95
 
@@ -2372,7 +2441,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(19), never green(19)\], \[never inspect(19), inspect(19), blue(19), green(19)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(19), never green(19)\], `Seen` = \[never inspect(19), inspect(19), blue(19), green(19)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 19)), never(struct('$md:green', 19)))`, `Old` = `old(never(struct('$md:inspect', 19)), struct('$md:inspect', 19), struct('$md:blue', 19), struct('$md:green', 19))`, `C` = ?R95, `_#0` = ?S95, `Arity90` = ?T95, `I` = ?U95, `L` = ?V95, `D` = ?W95, `_#1` = ?X95, `Arity91` = ?Y95, `J` = ?Z95, `K` = ?A96, `_#2` = ?B96, `Arity92` = ?C96, `H` = ?D96, `S` = ?E96, `Cs0` = "\[\]", `All93` = all, `Item96` = ?F96, `_#3` = ?G96, `Arity98` = ?H96, `I94` = ?I96, `H95` = ?J96, `Before97` = ?K96, `New` = "\[\]", `Set` = set, `_#4` = ?L96, `Arity99` = ?M96, `_#5` = ?N96, `Arity100` = ?O96, `Next` = \[never inspect(19), inspect(19), blue(19), green(19), never blue(19), never green(19)\], `Met` = `met(never(struct('$md:inspect', 19)), struct('$md:inspect', 19), struct('$md:blue', 19), struct('$md:green', 19), never(struct('$md:blue', 19)), never(struct('$md:green', 19)))`, `M` = ?P96, `_#6` = ?Q96, `Arity101` = ?R96, `_#7` = ?S96, `Arity102` = ?T96, `_#8` = ?U96, `_#9` = ?V96, `Arity104` = ?W96, `I103` = ?X96, `Item103` = ?Y96, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Z96, `_#10` = ?A97, `Arity110` = ?B97, `I106` = ?C97, `H107` = ?D97, `Before109` = ?E97, `Ms` = "\[\]"
 
@@ -2399,7 +2468,7 @@ Clause 68, line 94:
 
 ### certain inspect(20)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(20), `Cs` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\]
 
@@ -2409,7 +2478,7 @@ Clause 105:
 
 ### cases:possible(inspect(20))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 20
 
@@ -2425,7 +2494,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(20), \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(20), `Cs` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\], `M` = never inspect(20), `_#0` = ?F97
 
@@ -2434,7 +2503,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(20)\], \[never inspect(20)\], \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(20)\], `Seen` = \[never inspect(20)\], `Cs` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\], `All` = `all(struct('$md:inspect', 20))`, `Old` = `old(never(struct('$md:inspect', 20)))`, `C` = ?G97, `_#0` = ?H97, `Arity90` = ?I97, `I` = ?J97, `L` = ?K97, `D` = ?L97, `_#1` = ?M97, `Arity91` = ?N97, `J` = ?O97, `K` = ?P97, `_#2` = ?Q97, `Arity92` = ?R97, `H` = ?S97, `S` = ?T97, `Cs0` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\]\], `All93` = `all([struct('$md:inspect', 20), never(struct('$md:blue', 20))], [struct('$md:inspect', 20), never(struct('$md:green', 20))])`, `Item96` = ?U97, `_#3` = ?V97, `Arity98` = ?W97, `I94` = ?X97, `H95` = ?Y97, `Before97` = ?Z97, `New` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\]\], `Set` = `set([struct('$md:inspect', 20), never(struct('$md:blue', 20))], [struct('$md:inspect', 20), never(struct('$md:green', 20))])`, `_#4` = ?A98, `Arity99` = ?B98, `_#5` = ?C98, `Arity100` = ?D98, `Next` = \[never inspect(20), inspect(20)\], `Met` = `met(never(struct('$md:inspect', 20)), struct('$md:inspect', 20))`, `M` = ?E98, `_#6` = ?F98, `Arity101` = ?G98, `_#7` = ?H98, `Arity102` = ?I98, `_#8` = ?J98, `_#9` = ?K98, `Arity104` = ?L98, `I103` = ?M98, `Item103` = ?N98, `Ms0` = \[blue(20), green(20)\], `All105` = `all(struct('$md:blue', 20), struct('$md:green', 20))`, `Item108` = ?O98, `_#10` = ?P98, `Arity110` = ?Q98, `I106` = ?R98, `H107` = ?S98, `Before109` = ?T98, `Ms` = \[blue(20), green(20)\]
 
@@ -2453,7 +2522,7 @@ Clause 90:
 
 ### cases:further(\[blue(20), green(20)\], \[never inspect(20), inspect(20)\], \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\]\], \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(20), `Ls` = \[green(20)\], `Seen` = \[never inspect(20), inspect(20)\], `New` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\]\], `Cs` = \[\[inspect(20), never blue(20)\], \[inspect(20), never green(20)\], \[green(20), blue(20)\]\], `Rest` = \[\[green(20), blue(20)\]\], `Set` = `set([struct('$md:inspect', 20), never(struct('$md:blue', 20))], [struct('$md:inspect', 20), never(struct('$md:green', 20))])`, `More` = `more([struct('$md:green', 20), struct('$md:blue', 20)])`, `C` = ?U98, `_#0` = ?V98, `Arity111` = ?W98, `I` = ?X98, `_#1` = ?Y98, `Arity112` = ?Z98
 
@@ -2464,7 +2533,7 @@ Clause 92:
 
 ### cases:gather(\[blue(20), green(20)\], \[never inspect(20), inspect(20)\], \[\[green(20), blue(20)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(20), green(20)\], `Seen` = \[never inspect(20), inspect(20)\], `Cs` = \[\[green(20), blue(20)\]\], `All` = `all(struct('$md:blue', 20), struct('$md:green', 20))`, `Old` = `old(never(struct('$md:inspect', 20)), struct('$md:inspect', 20))`, `C` = ?A99, `_#0` = ?B99, `Arity90` = ?C99, `I` = ?D99, `L` = ?E99, `D` = ?F99, `_#1` = ?G99, `Arity91` = ?H99, `J` = ?I99, `K` = ?J99, `_#2` = ?K99, `Arity92` = ?L99, `H` = ?M99, `S` = ?N99, `Cs0` = \[\[green(20), blue(20)\], \[green(20), blue(20)\]\], `All93` = `all([struct('$md:green', 20), struct('$md:blue', 20)], [struct('$md:green', 20), struct('$md:blue', 20)])`, `Item96` = ?O99, `_#3` = ?P99, `Arity98` = ?Q99, `I94` = ?R99, `H95` = ?S99, `Before97` = ?T99, `New` = \[\[green(20), blue(20)\]\], `Set` = `set([struct('$md:green', 20), struct('$md:blue', 20)])`, `_#4` = ?U99, `Arity99` = ?V99, `_#5` = ?W99, `Arity100` = ?X99, `Next` = \[never inspect(20), inspect(20), blue(20), green(20)\], `Met` = `met(never(struct('$md:inspect', 20)), struct('$md:inspect', 20), struct('$md:blue', 20), struct('$md:green', 20))`, `M` = ?Y99, `_#6` = ?Z99, `Arity101` = ?A100, `_#7` = ?B100, `Arity102` = ?C100, `_#8` = ?D100, `_#9` = ?E100, `Arity104` = ?F100, `I103` = ?G100, `Item103` = ?H100, `Ms0` = \[never blue(20), never green(20)\], `All105` = `all(never(struct('$md:blue', 20)), never(struct('$md:green', 20)))`, `Item108` = ?I100, `_#10` = ?J100, `Arity110` = ?K100, `I106` = ?L100, `H107` = ?M100, `Before109` = ?N100, `Ms` = \[never blue(20), never green(20)\]
 
@@ -2483,7 +2552,7 @@ Clause 90:
 
 ### cases:further(\[never blue(20), never green(20)\], \[never inspect(20), inspect(20), blue(20), green(20)\], \[\[green(20), blue(20)\]\], \[\[green(20), blue(20)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(20), `Ls` = \[never green(20)\], `Seen` = \[never inspect(20), inspect(20), blue(20), green(20)\], `New` = \[\[green(20), blue(20)\]\], `Cs` = \[\[green(20), blue(20)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 20), struct('$md:blue', 20)])`, `More` = more, `C` = ?O100, `_#0` = ?P100, `Arity111` = ?Q100, `I` = ?R100, `_#1` = ?S100, `Arity112` = ?T100
 
@@ -2494,7 +2563,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(20), never green(20)\], \[never inspect(20), inspect(20), blue(20), green(20)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(20), never green(20)\], `Seen` = \[never inspect(20), inspect(20), blue(20), green(20)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 20)), never(struct('$md:green', 20)))`, `Old` = `old(never(struct('$md:inspect', 20)), struct('$md:inspect', 20), struct('$md:blue', 20), struct('$md:green', 20))`, `C` = ?U100, `_#0` = ?V100, `Arity90` = ?W100, `I` = ?X100, `L` = ?Y100, `D` = ?Z100, `_#1` = ?A101, `Arity91` = ?B101, `J` = ?C101, `K` = ?D101, `_#2` = ?E101, `Arity92` = ?F101, `H` = ?G101, `S` = ?H101, `Cs0` = "\[\]", `All93` = all, `Item96` = ?I101, `_#3` = ?J101, `Arity98` = ?K101, `I94` = ?L101, `H95` = ?M101, `Before97` = ?N101, `New` = "\[\]", `Set` = set, `_#4` = ?O101, `Arity99` = ?P101, `_#5` = ?Q101, `Arity100` = ?R101, `Next` = \[never inspect(20), inspect(20), blue(20), green(20), never blue(20), never green(20)\], `Met` = `met(never(struct('$md:inspect', 20)), struct('$md:inspect', 20), struct('$md:blue', 20), struct('$md:green', 20), never(struct('$md:blue', 20)), never(struct('$md:green', 20)))`, `M` = ?S101, `_#6` = ?T101, `Arity101` = ?U101, `_#7` = ?V101, `Arity102` = ?W101, `_#8` = ?X101, `_#9` = ?Y101, `Arity104` = ?Z101, `I103` = ?A102, `Item103` = ?B102, `Ms0` = "\[\]", `All105` = all, `Item108` = ?C102, `_#10` = ?D102, `Arity110` = ?E102, `I106` = ?F102, `H107` = ?G102, `Before109` = ?H102, `Ms` = "\[\]"
 
@@ -2521,7 +2590,7 @@ Clause 68, line 94:
 
 ### certain inspect(21)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(21), `Cs` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\]
 
@@ -2531,7 +2600,7 @@ Clause 105:
 
 ### cases:possible(inspect(21))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 21
 
@@ -2547,7 +2616,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(21), \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(21), `Cs` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\], `M` = never inspect(21), `_#0` = ?I102
 
@@ -2556,7 +2625,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(21)\], \[never inspect(21)\], \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(21)\], `Seen` = \[never inspect(21)\], `Cs` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\], `All` = `all(struct('$md:inspect', 21))`, `Old` = `old(never(struct('$md:inspect', 21)))`, `C` = ?J102, `_#0` = ?K102, `Arity90` = ?L102, `I` = ?M102, `L` = ?N102, `D` = ?O102, `_#1` = ?P102, `Arity91` = ?Q102, `J` = ?R102, `K` = ?S102, `_#2` = ?T102, `Arity92` = ?U102, `H` = ?V102, `S` = ?W102, `Cs0` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\]\], `All93` = `all([struct('$md:inspect', 21), never(struct('$md:blue', 21))], [struct('$md:inspect', 21), never(struct('$md:green', 21))])`, `Item96` = ?X102, `_#3` = ?Y102, `Arity98` = ?Z102, `I94` = ?A103, `H95` = ?B103, `Before97` = ?C103, `New` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\]\], `Set` = `set([struct('$md:inspect', 21), never(struct('$md:blue', 21))], [struct('$md:inspect', 21), never(struct('$md:green', 21))])`, `_#4` = ?D103, `Arity99` = ?E103, `_#5` = ?F103, `Arity100` = ?G103, `Next` = \[never inspect(21), inspect(21)\], `Met` = `met(never(struct('$md:inspect', 21)), struct('$md:inspect', 21))`, `M` = ?H103, `_#6` = ?I103, `Arity101` = ?J103, `_#7` = ?K103, `Arity102` = ?L103, `_#8` = ?M103, `_#9` = ?N103, `Arity104` = ?O103, `I103` = ?P103, `Item103` = ?Q103, `Ms0` = \[blue(21), green(21)\], `All105` = `all(struct('$md:blue', 21), struct('$md:green', 21))`, `Item108` = ?R103, `_#10` = ?S103, `Arity110` = ?T103, `I106` = ?U103, `H107` = ?V103, `Before109` = ?W103, `Ms` = \[blue(21), green(21)\]
 
@@ -2575,7 +2644,7 @@ Clause 90:
 
 ### cases:further(\[blue(21), green(21)\], \[never inspect(21), inspect(21)\], \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\]\], \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(21), `Ls` = \[green(21)\], `Seen` = \[never inspect(21), inspect(21)\], `New` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\]\], `Cs` = \[\[inspect(21), never blue(21)\], \[inspect(21), never green(21)\], \[green(21), blue(21)\]\], `Rest` = \[\[green(21), blue(21)\]\], `Set` = `set([struct('$md:inspect', 21), never(struct('$md:blue', 21))], [struct('$md:inspect', 21), never(struct('$md:green', 21))])`, `More` = `more([struct('$md:green', 21), struct('$md:blue', 21)])`, `C` = ?X103, `_#0` = ?Y103, `Arity111` = ?Z103, `I` = ?A104, `_#1` = ?B104, `Arity112` = ?C104
 
@@ -2586,7 +2655,7 @@ Clause 92:
 
 ### cases:gather(\[blue(21), green(21)\], \[never inspect(21), inspect(21)\], \[\[green(21), blue(21)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(21), green(21)\], `Seen` = \[never inspect(21), inspect(21)\], `Cs` = \[\[green(21), blue(21)\]\], `All` = `all(struct('$md:blue', 21), struct('$md:green', 21))`, `Old` = `old(never(struct('$md:inspect', 21)), struct('$md:inspect', 21))`, `C` = ?D104, `_#0` = ?E104, `Arity90` = ?F104, `I` = ?G104, `L` = ?H104, `D` = ?I104, `_#1` = ?J104, `Arity91` = ?K104, `J` = ?L104, `K` = ?M104, `_#2` = ?N104, `Arity92` = ?O104, `H` = ?P104, `S` = ?Q104, `Cs0` = \[\[green(21), blue(21)\], \[green(21), blue(21)\]\], `All93` = `all([struct('$md:green', 21), struct('$md:blue', 21)], [struct('$md:green', 21), struct('$md:blue', 21)])`, `Item96` = ?R104, `_#3` = ?S104, `Arity98` = ?T104, `I94` = ?U104, `H95` = ?V104, `Before97` = ?W104, `New` = \[\[green(21), blue(21)\]\], `Set` = `set([struct('$md:green', 21), struct('$md:blue', 21)])`, `_#4` = ?X104, `Arity99` = ?Y104, `_#5` = ?Z104, `Arity100` = ?A105, `Next` = \[never inspect(21), inspect(21), blue(21), green(21)\], `Met` = `met(never(struct('$md:inspect', 21)), struct('$md:inspect', 21), struct('$md:blue', 21), struct('$md:green', 21))`, `M` = ?B105, `_#6` = ?C105, `Arity101` = ?D105, `_#7` = ?E105, `Arity102` = ?F105, `_#8` = ?G105, `_#9` = ?H105, `Arity104` = ?I105, `I103` = ?J105, `Item103` = ?K105, `Ms0` = \[never blue(21), never green(21)\], `All105` = `all(never(struct('$md:blue', 21)), never(struct('$md:green', 21)))`, `Item108` = ?L105, `_#10` = ?M105, `Arity110` = ?N105, `I106` = ?O105, `H107` = ?P105, `Before109` = ?Q105, `Ms` = \[never blue(21), never green(21)\]
 
@@ -2605,7 +2674,7 @@ Clause 90:
 
 ### cases:further(\[never blue(21), never green(21)\], \[never inspect(21), inspect(21), blue(21), green(21)\], \[\[green(21), blue(21)\]\], \[\[green(21), blue(21)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(21), `Ls` = \[never green(21)\], `Seen` = \[never inspect(21), inspect(21), blue(21), green(21)\], `New` = \[\[green(21), blue(21)\]\], `Cs` = \[\[green(21), blue(21)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 21), struct('$md:blue', 21)])`, `More` = more, `C` = ?R105, `_#0` = ?S105, `Arity111` = ?T105, `I` = ?U105, `_#1` = ?V105, `Arity112` = ?W105
 
@@ -2616,7 +2685,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(21), never green(21)\], \[never inspect(21), inspect(21), blue(21), green(21)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(21), never green(21)\], `Seen` = \[never inspect(21), inspect(21), blue(21), green(21)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 21)), never(struct('$md:green', 21)))`, `Old` = `old(never(struct('$md:inspect', 21)), struct('$md:inspect', 21), struct('$md:blue', 21), struct('$md:green', 21))`, `C` = ?X105, `_#0` = ?Y105, `Arity90` = ?Z105, `I` = ?A106, `L` = ?B106, `D` = ?C106, `_#1` = ?D106, `Arity91` = ?E106, `J` = ?F106, `K` = ?G106, `_#2` = ?H106, `Arity92` = ?I106, `H` = ?J106, `S` = ?K106, `Cs0` = "\[\]", `All93` = all, `Item96` = ?L106, `_#3` = ?M106, `Arity98` = ?N106, `I94` = ?O106, `H95` = ?P106, `Before97` = ?Q106, `New` = "\[\]", `Set` = set, `_#4` = ?R106, `Arity99` = ?S106, `_#5` = ?T106, `Arity100` = ?U106, `Next` = \[never inspect(21), inspect(21), blue(21), green(21), never blue(21), never green(21)\], `Met` = `met(never(struct('$md:inspect', 21)), struct('$md:inspect', 21), struct('$md:blue', 21), struct('$md:green', 21), never(struct('$md:blue', 21)), never(struct('$md:green', 21)))`, `M` = ?V106, `_#6` = ?W106, `Arity101` = ?X106, `_#7` = ?Y106, `Arity102` = ?Z106, `_#8` = ?A107, `_#9` = ?B107, `Arity104` = ?C107, `I103` = ?D107, `Item103` = ?E107, `Ms0` = "\[\]", `All105` = all, `Item108` = ?F107, `_#10` = ?G107, `Arity110` = ?H107, `I106` = ?I107, `H107` = ?J107, `Before109` = ?K107, `Ms` = "\[\]"
 
@@ -2643,7 +2712,7 @@ Clause 68, line 94:
 
 ### certain inspect(22)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(22), `Cs` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\]
 
@@ -2653,7 +2722,7 @@ Clause 105:
 
 ### cases:possible(inspect(22))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 22
 
@@ -2669,7 +2738,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(22), \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(22), `Cs` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\], `M` = never inspect(22), `_#0` = ?L107
 
@@ -2678,7 +2747,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(22)\], \[never inspect(22)\], \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(22)\], `Seen` = \[never inspect(22)\], `Cs` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\], `All` = `all(struct('$md:inspect', 22))`, `Old` = `old(never(struct('$md:inspect', 22)))`, `C` = ?M107, `_#0` = ?N107, `Arity90` = ?O107, `I` = ?P107, `L` = ?Q107, `D` = ?R107, `_#1` = ?S107, `Arity91` = ?T107, `J` = ?U107, `K` = ?V107, `_#2` = ?W107, `Arity92` = ?X107, `H` = ?Y107, `S` = ?Z107, `Cs0` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\]\], `All93` = `all([struct('$md:inspect', 22), never(struct('$md:blue', 22))], [struct('$md:inspect', 22), never(struct('$md:green', 22))])`, `Item96` = ?A108, `_#3` = ?B108, `Arity98` = ?C108, `I94` = ?D108, `H95` = ?E108, `Before97` = ?F108, `New` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\]\], `Set` = `set([struct('$md:inspect', 22), never(struct('$md:blue', 22))], [struct('$md:inspect', 22), never(struct('$md:green', 22))])`, `_#4` = ?G108, `Arity99` = ?H108, `_#5` = ?I108, `Arity100` = ?J108, `Next` = \[never inspect(22), inspect(22)\], `Met` = `met(never(struct('$md:inspect', 22)), struct('$md:inspect', 22))`, `M` = ?K108, `_#6` = ?L108, `Arity101` = ?M108, `_#7` = ?N108, `Arity102` = ?O108, `_#8` = ?P108, `_#9` = ?Q108, `Arity104` = ?R108, `I103` = ?S108, `Item103` = ?T108, `Ms0` = \[blue(22), green(22)\], `All105` = `all(struct('$md:blue', 22), struct('$md:green', 22))`, `Item108` = ?U108, `_#10` = ?V108, `Arity110` = ?W108, `I106` = ?X108, `H107` = ?Y108, `Before109` = ?Z108, `Ms` = \[blue(22), green(22)\]
 
@@ -2697,7 +2766,7 @@ Clause 90:
 
 ### cases:further(\[blue(22), green(22)\], \[never inspect(22), inspect(22)\], \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\]\], \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(22), `Ls` = \[green(22)\], `Seen` = \[never inspect(22), inspect(22)\], `New` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\]\], `Cs` = \[\[inspect(22), never blue(22)\], \[inspect(22), never green(22)\], \[green(22), blue(22)\]\], `Rest` = \[\[green(22), blue(22)\]\], `Set` = `set([struct('$md:inspect', 22), never(struct('$md:blue', 22))], [struct('$md:inspect', 22), never(struct('$md:green', 22))])`, `More` = `more([struct('$md:green', 22), struct('$md:blue', 22)])`, `C` = ?A109, `_#0` = ?B109, `Arity111` = ?C109, `I` = ?D109, `_#1` = ?E109, `Arity112` = ?F109
 
@@ -2708,7 +2777,7 @@ Clause 92:
 
 ### cases:gather(\[blue(22), green(22)\], \[never inspect(22), inspect(22)\], \[\[green(22), blue(22)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(22), green(22)\], `Seen` = \[never inspect(22), inspect(22)\], `Cs` = \[\[green(22), blue(22)\]\], `All` = `all(struct('$md:blue', 22), struct('$md:green', 22))`, `Old` = `old(never(struct('$md:inspect', 22)), struct('$md:inspect', 22))`, `C` = ?G109, `_#0` = ?H109, `Arity90` = ?I109, `I` = ?J109, `L` = ?K109, `D` = ?L109, `_#1` = ?M109, `Arity91` = ?N109, `J` = ?O109, `K` = ?P109, `_#2` = ?Q109, `Arity92` = ?R109, `H` = ?S109, `S` = ?T109, `Cs0` = \[\[green(22), blue(22)\], \[green(22), blue(22)\]\], `All93` = `all([struct('$md:green', 22), struct('$md:blue', 22)], [struct('$md:green', 22), struct('$md:blue', 22)])`, `Item96` = ?U109, `_#3` = ?V109, `Arity98` = ?W109, `I94` = ?X109, `H95` = ?Y109, `Before97` = ?Z109, `New` = \[\[green(22), blue(22)\]\], `Set` = `set([struct('$md:green', 22), struct('$md:blue', 22)])`, `_#4` = ?A110, `Arity99` = ?B110, `_#5` = ?C110, `Arity100` = ?D110, `Next` = \[never inspect(22), inspect(22), blue(22), green(22)\], `Met` = `met(never(struct('$md:inspect', 22)), struct('$md:inspect', 22), struct('$md:blue', 22), struct('$md:green', 22))`, `M` = ?E110, `_#6` = ?F110, `Arity101` = ?G110, `_#7` = ?H110, `Arity102` = ?I110, `_#8` = ?J110, `_#9` = ?K110, `Arity104` = ?L110, `I103` = ?M110, `Item103` = ?N110, `Ms0` = \[never blue(22), never green(22)\], `All105` = `all(never(struct('$md:blue', 22)), never(struct('$md:green', 22)))`, `Item108` = ?O110, `_#10` = ?P110, `Arity110` = ?Q110, `I106` = ?R110, `H107` = ?S110, `Before109` = ?T110, `Ms` = \[never blue(22), never green(22)\]
 
@@ -2727,7 +2796,7 @@ Clause 90:
 
 ### cases:further(\[never blue(22), never green(22)\], \[never inspect(22), inspect(22), blue(22), green(22)\], \[\[green(22), blue(22)\]\], \[\[green(22), blue(22)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(22), `Ls` = \[never green(22)\], `Seen` = \[never inspect(22), inspect(22), blue(22), green(22)\], `New` = \[\[green(22), blue(22)\]\], `Cs` = \[\[green(22), blue(22)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 22), struct('$md:blue', 22)])`, `More` = more, `C` = ?U110, `_#0` = ?V110, `Arity111` = ?W110, `I` = ?X110, `_#1` = ?Y110, `Arity112` = ?Z110
 
@@ -2738,7 +2807,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(22), never green(22)\], \[never inspect(22), inspect(22), blue(22), green(22)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(22), never green(22)\], `Seen` = \[never inspect(22), inspect(22), blue(22), green(22)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 22)), never(struct('$md:green', 22)))`, `Old` = `old(never(struct('$md:inspect', 22)), struct('$md:inspect', 22), struct('$md:blue', 22), struct('$md:green', 22))`, `C` = ?A111, `_#0` = ?B111, `Arity90` = ?C111, `I` = ?D111, `L` = ?E111, `D` = ?F111, `_#1` = ?G111, `Arity91` = ?H111, `J` = ?I111, `K` = ?J111, `_#2` = ?K111, `Arity92` = ?L111, `H` = ?M111, `S` = ?N111, `Cs0` = "\[\]", `All93` = all, `Item96` = ?O111, `_#3` = ?P111, `Arity98` = ?Q111, `I94` = ?R111, `H95` = ?S111, `Before97` = ?T111, `New` = "\[\]", `Set` = set, `_#4` = ?U111, `Arity99` = ?V111, `_#5` = ?W111, `Arity100` = ?X111, `Next` = \[never inspect(22), inspect(22), blue(22), green(22), never blue(22), never green(22)\], `Met` = `met(never(struct('$md:inspect', 22)), struct('$md:inspect', 22), struct('$md:blue', 22), struct('$md:green', 22), never(struct('$md:blue', 22)), never(struct('$md:green', 22)))`, `M` = ?Y111, `_#6` = ?Z111, `Arity101` = ?A112, `_#7` = ?B112, `Arity102` = ?C112, `_#8` = ?D112, `_#9` = ?E112, `Arity104` = ?F112, `I103` = ?G112, `Item103` = ?H112, `Ms0` = "\[\]", `All105` = all, `Item108` = ?I112, `_#10` = ?J112, `Arity110` = ?K112, `I106` = ?L112, `H107` = ?M112, `Before109` = ?N112, `Ms` = "\[\]"
 
@@ -2765,7 +2834,7 @@ Clause 68, line 94:
 
 ### certain inspect(23)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(23), `Cs` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\]
 
@@ -2775,7 +2844,7 @@ Clause 105:
 
 ### cases:possible(inspect(23))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 23
 
@@ -2791,7 +2860,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(23), \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(23), `Cs` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\], `M` = never inspect(23), `_#0` = ?O112
 
@@ -2800,7 +2869,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(23)\], \[never inspect(23)\], \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(23)\], `Seen` = \[never inspect(23)\], `Cs` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\], `All` = `all(struct('$md:inspect', 23))`, `Old` = `old(never(struct('$md:inspect', 23)))`, `C` = ?P112, `_#0` = ?Q112, `Arity90` = ?R112, `I` = ?S112, `L` = ?T112, `D` = ?U112, `_#1` = ?V112, `Arity91` = ?W112, `J` = ?X112, `K` = ?Y112, `_#2` = ?Z112, `Arity92` = ?A113, `H` = ?B113, `S` = ?C113, `Cs0` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\]\], `All93` = `all([struct('$md:inspect', 23), never(struct('$md:blue', 23))], [struct('$md:inspect', 23), never(struct('$md:green', 23))])`, `Item96` = ?D113, `_#3` = ?E113, `Arity98` = ?F113, `I94` = ?G113, `H95` = ?H113, `Before97` = ?I113, `New` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\]\], `Set` = `set([struct('$md:inspect', 23), never(struct('$md:blue', 23))], [struct('$md:inspect', 23), never(struct('$md:green', 23))])`, `_#4` = ?J113, `Arity99` = ?K113, `_#5` = ?L113, `Arity100` = ?M113, `Next` = \[never inspect(23), inspect(23)\], `Met` = `met(never(struct('$md:inspect', 23)), struct('$md:inspect', 23))`, `M` = ?N113, `_#6` = ?O113, `Arity101` = ?P113, `_#7` = ?Q113, `Arity102` = ?R113, `_#8` = ?S113, `_#9` = ?T113, `Arity104` = ?U113, `I103` = ?V113, `Item103` = ?W113, `Ms0` = \[blue(23), green(23)\], `All105` = `all(struct('$md:blue', 23), struct('$md:green', 23))`, `Item108` = ?X113, `_#10` = ?Y113, `Arity110` = ?Z113, `I106` = ?A114, `H107` = ?B114, `Before109` = ?C114, `Ms` = \[blue(23), green(23)\]
 
@@ -2819,7 +2888,7 @@ Clause 90:
 
 ### cases:further(\[blue(23), green(23)\], \[never inspect(23), inspect(23)\], \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\]\], \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(23), `Ls` = \[green(23)\], `Seen` = \[never inspect(23), inspect(23)\], `New` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\]\], `Cs` = \[\[inspect(23), never blue(23)\], \[inspect(23), never green(23)\], \[green(23), blue(23)\]\], `Rest` = \[\[green(23), blue(23)\]\], `Set` = `set([struct('$md:inspect', 23), never(struct('$md:blue', 23))], [struct('$md:inspect', 23), never(struct('$md:green', 23))])`, `More` = `more([struct('$md:green', 23), struct('$md:blue', 23)])`, `C` = ?D114, `_#0` = ?E114, `Arity111` = ?F114, `I` = ?G114, `_#1` = ?H114, `Arity112` = ?I114
 
@@ -2830,7 +2899,7 @@ Clause 92:
 
 ### cases:gather(\[blue(23), green(23)\], \[never inspect(23), inspect(23)\], \[\[green(23), blue(23)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(23), green(23)\], `Seen` = \[never inspect(23), inspect(23)\], `Cs` = \[\[green(23), blue(23)\]\], `All` = `all(struct('$md:blue', 23), struct('$md:green', 23))`, `Old` = `old(never(struct('$md:inspect', 23)), struct('$md:inspect', 23))`, `C` = ?J114, `_#0` = ?K114, `Arity90` = ?L114, `I` = ?M114, `L` = ?N114, `D` = ?O114, `_#1` = ?P114, `Arity91` = ?Q114, `J` = ?R114, `K` = ?S114, `_#2` = ?T114, `Arity92` = ?U114, `H` = ?V114, `S` = ?W114, `Cs0` = \[\[green(23), blue(23)\], \[green(23), blue(23)\]\], `All93` = `all([struct('$md:green', 23), struct('$md:blue', 23)], [struct('$md:green', 23), struct('$md:blue', 23)])`, `Item96` = ?X114, `_#3` = ?Y114, `Arity98` = ?Z114, `I94` = ?A115, `H95` = ?B115, `Before97` = ?C115, `New` = \[\[green(23), blue(23)\]\], `Set` = `set([struct('$md:green', 23), struct('$md:blue', 23)])`, `_#4` = ?D115, `Arity99` = ?E115, `_#5` = ?F115, `Arity100` = ?G115, `Next` = \[never inspect(23), inspect(23), blue(23), green(23)\], `Met` = `met(never(struct('$md:inspect', 23)), struct('$md:inspect', 23), struct('$md:blue', 23), struct('$md:green', 23))`, `M` = ?H115, `_#6` = ?I115, `Arity101` = ?J115, `_#7` = ?K115, `Arity102` = ?L115, `_#8` = ?M115, `_#9` = ?N115, `Arity104` = ?O115, `I103` = ?P115, `Item103` = ?Q115, `Ms0` = \[never blue(23), never green(23)\], `All105` = `all(never(struct('$md:blue', 23)), never(struct('$md:green', 23)))`, `Item108` = ?R115, `_#10` = ?S115, `Arity110` = ?T115, `I106` = ?U115, `H107` = ?V115, `Before109` = ?W115, `Ms` = \[never blue(23), never green(23)\]
 
@@ -2849,7 +2918,7 @@ Clause 90:
 
 ### cases:further(\[never blue(23), never green(23)\], \[never inspect(23), inspect(23), blue(23), green(23)\], \[\[green(23), blue(23)\]\], \[\[green(23), blue(23)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(23), `Ls` = \[never green(23)\], `Seen` = \[never inspect(23), inspect(23), blue(23), green(23)\], `New` = \[\[green(23), blue(23)\]\], `Cs` = \[\[green(23), blue(23)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 23), struct('$md:blue', 23)])`, `More` = more, `C` = ?X115, `_#0` = ?Y115, `Arity111` = ?Z115, `I` = ?A116, `_#1` = ?B116, `Arity112` = ?C116
 
@@ -2860,7 +2929,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(23), never green(23)\], \[never inspect(23), inspect(23), blue(23), green(23)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(23), never green(23)\], `Seen` = \[never inspect(23), inspect(23), blue(23), green(23)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 23)), never(struct('$md:green', 23)))`, `Old` = `old(never(struct('$md:inspect', 23)), struct('$md:inspect', 23), struct('$md:blue', 23), struct('$md:green', 23))`, `C` = ?D116, `_#0` = ?E116, `Arity90` = ?F116, `I` = ?G116, `L` = ?H116, `D` = ?I116, `_#1` = ?J116, `Arity91` = ?K116, `J` = ?L116, `K` = ?M116, `_#2` = ?N116, `Arity92` = ?O116, `H` = ?P116, `S` = ?Q116, `Cs0` = "\[\]", `All93` = all, `Item96` = ?R116, `_#3` = ?S116, `Arity98` = ?T116, `I94` = ?U116, `H95` = ?V116, `Before97` = ?W116, `New` = "\[\]", `Set` = set, `_#4` = ?X116, `Arity99` = ?Y116, `_#5` = ?Z116, `Arity100` = ?A117, `Next` = \[never inspect(23), inspect(23), blue(23), green(23), never blue(23), never green(23)\], `Met` = `met(never(struct('$md:inspect', 23)), struct('$md:inspect', 23), struct('$md:blue', 23), struct('$md:green', 23), never(struct('$md:blue', 23)), never(struct('$md:green', 23)))`, `M` = ?B117, `_#6` = ?C117, `Arity101` = ?D117, `_#7` = ?E117, `Arity102` = ?F117, `_#8` = ?G117, `_#9` = ?H117, `Arity104` = ?I117, `I103` = ?J117, `Item103` = ?K117, `Ms0` = "\[\]", `All105` = all, `Item108` = ?L117, `_#10` = ?M117, `Arity110` = ?N117, `I106` = ?O117, `H107` = ?P117, `Before109` = ?Q117, `Ms` = "\[\]"
 
@@ -2887,7 +2956,7 @@ Clause 68, line 94:
 
 ### certain inspect(24)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(24), `Cs` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\]
 
@@ -2897,7 +2966,7 @@ Clause 105:
 
 ### cases:possible(inspect(24))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 24
 
@@ -2913,7 +2982,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(24), \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(24), `Cs` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\], `M` = never inspect(24), `_#0` = ?R117
 
@@ -2922,7 +2991,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(24)\], \[never inspect(24)\], \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(24)\], `Seen` = \[never inspect(24)\], `Cs` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\], `All` = `all(struct('$md:inspect', 24))`, `Old` = `old(never(struct('$md:inspect', 24)))`, `C` = ?S117, `_#0` = ?T117, `Arity90` = ?U117, `I` = ?V117, `L` = ?W117, `D` = ?X117, `_#1` = ?Y117, `Arity91` = ?Z117, `J` = ?A118, `K` = ?B118, `_#2` = ?C118, `Arity92` = ?D118, `H` = ?E118, `S` = ?F118, `Cs0` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\]\], `All93` = `all([struct('$md:inspect', 24), never(struct('$md:blue', 24))], [struct('$md:inspect', 24), never(struct('$md:green', 24))])`, `Item96` = ?G118, `_#3` = ?H118, `Arity98` = ?I118, `I94` = ?J118, `H95` = ?K118, `Before97` = ?L118, `New` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\]\], `Set` = `set([struct('$md:inspect', 24), never(struct('$md:blue', 24))], [struct('$md:inspect', 24), never(struct('$md:green', 24))])`, `_#4` = ?M118, `Arity99` = ?N118, `_#5` = ?O118, `Arity100` = ?P118, `Next` = \[never inspect(24), inspect(24)\], `Met` = `met(never(struct('$md:inspect', 24)), struct('$md:inspect', 24))`, `M` = ?Q118, `_#6` = ?R118, `Arity101` = ?S118, `_#7` = ?T118, `Arity102` = ?U118, `_#8` = ?V118, `_#9` = ?W118, `Arity104` = ?X118, `I103` = ?Y118, `Item103` = ?Z118, `Ms0` = \[blue(24), green(24)\], `All105` = `all(struct('$md:blue', 24), struct('$md:green', 24))`, `Item108` = ?A119, `_#10` = ?B119, `Arity110` = ?C119, `I106` = ?D119, `H107` = ?E119, `Before109` = ?F119, `Ms` = \[blue(24), green(24)\]
 
@@ -2941,7 +3010,7 @@ Clause 90:
 
 ### cases:further(\[blue(24), green(24)\], \[never inspect(24), inspect(24)\], \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\]\], \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(24), `Ls` = \[green(24)\], `Seen` = \[never inspect(24), inspect(24)\], `New` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\]\], `Cs` = \[\[inspect(24), never blue(24)\], \[inspect(24), never green(24)\], \[green(24), blue(24)\]\], `Rest` = \[\[green(24), blue(24)\]\], `Set` = `set([struct('$md:inspect', 24), never(struct('$md:blue', 24))], [struct('$md:inspect', 24), never(struct('$md:green', 24))])`, `More` = `more([struct('$md:green', 24), struct('$md:blue', 24)])`, `C` = ?G119, `_#0` = ?H119, `Arity111` = ?I119, `I` = ?J119, `_#1` = ?K119, `Arity112` = ?L119
 
@@ -2952,7 +3021,7 @@ Clause 92:
 
 ### cases:gather(\[blue(24), green(24)\], \[never inspect(24), inspect(24)\], \[\[green(24), blue(24)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(24), green(24)\], `Seen` = \[never inspect(24), inspect(24)\], `Cs` = \[\[green(24), blue(24)\]\], `All` = `all(struct('$md:blue', 24), struct('$md:green', 24))`, `Old` = `old(never(struct('$md:inspect', 24)), struct('$md:inspect', 24))`, `C` = ?M119, `_#0` = ?N119, `Arity90` = ?O119, `I` = ?P119, `L` = ?Q119, `D` = ?R119, `_#1` = ?S119, `Arity91` = ?T119, `J` = ?U119, `K` = ?V119, `_#2` = ?W119, `Arity92` = ?X119, `H` = ?Y119, `S` = ?Z119, `Cs0` = \[\[green(24), blue(24)\], \[green(24), blue(24)\]\], `All93` = `all([struct('$md:green', 24), struct('$md:blue', 24)], [struct('$md:green', 24), struct('$md:blue', 24)])`, `Item96` = ?A120, `_#3` = ?B120, `Arity98` = ?C120, `I94` = ?D120, `H95` = ?E120, `Before97` = ?F120, `New` = \[\[green(24), blue(24)\]\], `Set` = `set([struct('$md:green', 24), struct('$md:blue', 24)])`, `_#4` = ?G120, `Arity99` = ?H120, `_#5` = ?I120, `Arity100` = ?J120, `Next` = \[never inspect(24), inspect(24), blue(24), green(24)\], `Met` = `met(never(struct('$md:inspect', 24)), struct('$md:inspect', 24), struct('$md:blue', 24), struct('$md:green', 24))`, `M` = ?K120, `_#6` = ?L120, `Arity101` = ?M120, `_#7` = ?N120, `Arity102` = ?O120, `_#8` = ?P120, `_#9` = ?Q120, `Arity104` = ?R120, `I103` = ?S120, `Item103` = ?T120, `Ms0` = \[never blue(24), never green(24)\], `All105` = `all(never(struct('$md:blue', 24)), never(struct('$md:green', 24)))`, `Item108` = ?U120, `_#10` = ?V120, `Arity110` = ?W120, `I106` = ?X120, `H107` = ?Y120, `Before109` = ?Z120, `Ms` = \[never blue(24), never green(24)\]
 
@@ -2971,7 +3040,7 @@ Clause 90:
 
 ### cases:further(\[never blue(24), never green(24)\], \[never inspect(24), inspect(24), blue(24), green(24)\], \[\[green(24), blue(24)\]\], \[\[green(24), blue(24)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(24), `Ls` = \[never green(24)\], `Seen` = \[never inspect(24), inspect(24), blue(24), green(24)\], `New` = \[\[green(24), blue(24)\]\], `Cs` = \[\[green(24), blue(24)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 24), struct('$md:blue', 24)])`, `More` = more, `C` = ?A121, `_#0` = ?B121, `Arity111` = ?C121, `I` = ?D121, `_#1` = ?E121, `Arity112` = ?F121
 
@@ -2982,7 +3051,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(24), never green(24)\], \[never inspect(24), inspect(24), blue(24), green(24)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(24), never green(24)\], `Seen` = \[never inspect(24), inspect(24), blue(24), green(24)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 24)), never(struct('$md:green', 24)))`, `Old` = `old(never(struct('$md:inspect', 24)), struct('$md:inspect', 24), struct('$md:blue', 24), struct('$md:green', 24))`, `C` = ?G121, `_#0` = ?H121, `Arity90` = ?I121, `I` = ?J121, `L` = ?K121, `D` = ?L121, `_#1` = ?M121, `Arity91` = ?N121, `J` = ?O121, `K` = ?P121, `_#2` = ?Q121, `Arity92` = ?R121, `H` = ?S121, `S` = ?T121, `Cs0` = "\[\]", `All93` = all, `Item96` = ?U121, `_#3` = ?V121, `Arity98` = ?W121, `I94` = ?X121, `H95` = ?Y121, `Before97` = ?Z121, `New` = "\[\]", `Set` = set, `_#4` = ?A122, `Arity99` = ?B122, `_#5` = ?C122, `Arity100` = ?D122, `Next` = \[never inspect(24), inspect(24), blue(24), green(24), never blue(24), never green(24)\], `Met` = `met(never(struct('$md:inspect', 24)), struct('$md:inspect', 24), struct('$md:blue', 24), struct('$md:green', 24), never(struct('$md:blue', 24)), never(struct('$md:green', 24)))`, `M` = ?E122, `_#6` = ?F122, `Arity101` = ?G122, `_#7` = ?H122, `Arity102` = ?I122, `_#8` = ?J122, `_#9` = ?K122, `Arity104` = ?L122, `I103` = ?M122, `Item103` = ?N122, `Ms0` = "\[\]", `All105` = all, `Item108` = ?O122, `_#10` = ?P122, `Arity110` = ?Q122, `I106` = ?R122, `H107` = ?S122, `Before109` = ?T122, `Ms` = "\[\]"
 
@@ -3009,7 +3078,7 @@ Clause 68, line 94:
 
 ### certain inspect(25)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(25), `Cs` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\]
 
@@ -3019,7 +3088,7 @@ Clause 105:
 
 ### cases:possible(inspect(25))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 25
 
@@ -3035,7 +3104,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(25), \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(25), `Cs` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\], `M` = never inspect(25), `_#0` = ?U122
 
@@ -3044,7 +3113,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(25)\], \[never inspect(25)\], \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(25)\], `Seen` = \[never inspect(25)\], `Cs` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\], `All` = `all(struct('$md:inspect', 25))`, `Old` = `old(never(struct('$md:inspect', 25)))`, `C` = ?V122, `_#0` = ?W122, `Arity90` = ?X122, `I` = ?Y122, `L` = ?Z122, `D` = ?A123, `_#1` = ?B123, `Arity91` = ?C123, `J` = ?D123, `K` = ?E123, `_#2` = ?F123, `Arity92` = ?G123, `H` = ?H123, `S` = ?I123, `Cs0` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\]\], `All93` = `all([struct('$md:inspect', 25), never(struct('$md:blue', 25))], [struct('$md:inspect', 25), never(struct('$md:green', 25))])`, `Item96` = ?J123, `_#3` = ?K123, `Arity98` = ?L123, `I94` = ?M123, `H95` = ?N123, `Before97` = ?O123, `New` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\]\], `Set` = `set([struct('$md:inspect', 25), never(struct('$md:blue', 25))], [struct('$md:inspect', 25), never(struct('$md:green', 25))])`, `_#4` = ?P123, `Arity99` = ?Q123, `_#5` = ?R123, `Arity100` = ?S123, `Next` = \[never inspect(25), inspect(25)\], `Met` = `met(never(struct('$md:inspect', 25)), struct('$md:inspect', 25))`, `M` = ?T123, `_#6` = ?U123, `Arity101` = ?V123, `_#7` = ?W123, `Arity102` = ?X123, `_#8` = ?Y123, `_#9` = ?Z123, `Arity104` = ?A124, `I103` = ?B124, `Item103` = ?C124, `Ms0` = \[blue(25), green(25)\], `All105` = `all(struct('$md:blue', 25), struct('$md:green', 25))`, `Item108` = ?D124, `_#10` = ?E124, `Arity110` = ?F124, `I106` = ?G124, `H107` = ?H124, `Before109` = ?I124, `Ms` = \[blue(25), green(25)\]
 
@@ -3063,7 +3132,7 @@ Clause 90:
 
 ### cases:further(\[blue(25), green(25)\], \[never inspect(25), inspect(25)\], \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\]\], \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(25), `Ls` = \[green(25)\], `Seen` = \[never inspect(25), inspect(25)\], `New` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\]\], `Cs` = \[\[inspect(25), never blue(25)\], \[inspect(25), never green(25)\], \[green(25), blue(25)\]\], `Rest` = \[\[green(25), blue(25)\]\], `Set` = `set([struct('$md:inspect', 25), never(struct('$md:blue', 25))], [struct('$md:inspect', 25), never(struct('$md:green', 25))])`, `More` = `more([struct('$md:green', 25), struct('$md:blue', 25)])`, `C` = ?J124, `_#0` = ?K124, `Arity111` = ?L124, `I` = ?M124, `_#1` = ?N124, `Arity112` = ?O124
 
@@ -3074,7 +3143,7 @@ Clause 92:
 
 ### cases:gather(\[blue(25), green(25)\], \[never inspect(25), inspect(25)\], \[\[green(25), blue(25)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(25), green(25)\], `Seen` = \[never inspect(25), inspect(25)\], `Cs` = \[\[green(25), blue(25)\]\], `All` = `all(struct('$md:blue', 25), struct('$md:green', 25))`, `Old` = `old(never(struct('$md:inspect', 25)), struct('$md:inspect', 25))`, `C` = ?P124, `_#0` = ?Q124, `Arity90` = ?R124, `I` = ?S124, `L` = ?T124, `D` = ?U124, `_#1` = ?V124, `Arity91` = ?W124, `J` = ?X124, `K` = ?Y124, `_#2` = ?Z124, `Arity92` = ?A125, `H` = ?B125, `S` = ?C125, `Cs0` = \[\[green(25), blue(25)\], \[green(25), blue(25)\]\], `All93` = `all([struct('$md:green', 25), struct('$md:blue', 25)], [struct('$md:green', 25), struct('$md:blue', 25)])`, `Item96` = ?D125, `_#3` = ?E125, `Arity98` = ?F125, `I94` = ?G125, `H95` = ?H125, `Before97` = ?I125, `New` = \[\[green(25), blue(25)\]\], `Set` = `set([struct('$md:green', 25), struct('$md:blue', 25)])`, `_#4` = ?J125, `Arity99` = ?K125, `_#5` = ?L125, `Arity100` = ?M125, `Next` = \[never inspect(25), inspect(25), blue(25), green(25)\], `Met` = `met(never(struct('$md:inspect', 25)), struct('$md:inspect', 25), struct('$md:blue', 25), struct('$md:green', 25))`, `M` = ?N125, `_#6` = ?O125, `Arity101` = ?P125, `_#7` = ?Q125, `Arity102` = ?R125, `_#8` = ?S125, `_#9` = ?T125, `Arity104` = ?U125, `I103` = ?V125, `Item103` = ?W125, `Ms0` = \[never blue(25), never green(25)\], `All105` = `all(never(struct('$md:blue', 25)), never(struct('$md:green', 25)))`, `Item108` = ?X125, `_#10` = ?Y125, `Arity110` = ?Z125, `I106` = ?A126, `H107` = ?B126, `Before109` = ?C126, `Ms` = \[never blue(25), never green(25)\]
 
@@ -3093,7 +3162,7 @@ Clause 90:
 
 ### cases:further(\[never blue(25), never green(25)\], \[never inspect(25), inspect(25), blue(25), green(25)\], \[\[green(25), blue(25)\]\], \[\[green(25), blue(25)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(25), `Ls` = \[never green(25)\], `Seen` = \[never inspect(25), inspect(25), blue(25), green(25)\], `New` = \[\[green(25), blue(25)\]\], `Cs` = \[\[green(25), blue(25)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 25), struct('$md:blue', 25)])`, `More` = more, `C` = ?D126, `_#0` = ?E126, `Arity111` = ?F126, `I` = ?G126, `_#1` = ?H126, `Arity112` = ?I126
 
@@ -3104,7 +3173,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(25), never green(25)\], \[never inspect(25), inspect(25), blue(25), green(25)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(25), never green(25)\], `Seen` = \[never inspect(25), inspect(25), blue(25), green(25)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 25)), never(struct('$md:green', 25)))`, `Old` = `old(never(struct('$md:inspect', 25)), struct('$md:inspect', 25), struct('$md:blue', 25), struct('$md:green', 25))`, `C` = ?J126, `_#0` = ?K126, `Arity90` = ?L126, `I` = ?M126, `L` = ?N126, `D` = ?O126, `_#1` = ?P126, `Arity91` = ?Q126, `J` = ?R126, `K` = ?S126, `_#2` = ?T126, `Arity92` = ?U126, `H` = ?V126, `S` = ?W126, `Cs0` = "\[\]", `All93` = all, `Item96` = ?X126, `_#3` = ?Y126, `Arity98` = ?Z126, `I94` = ?A127, `H95` = ?B127, `Before97` = ?C127, `New` = "\[\]", `Set` = set, `_#4` = ?D127, `Arity99` = ?E127, `_#5` = ?F127, `Arity100` = ?G127, `Next` = \[never inspect(25), inspect(25), blue(25), green(25), never blue(25), never green(25)\], `Met` = `met(never(struct('$md:inspect', 25)), struct('$md:inspect', 25), struct('$md:blue', 25), struct('$md:green', 25), never(struct('$md:blue', 25)), never(struct('$md:green', 25)))`, `M` = ?H127, `_#6` = ?I127, `Arity101` = ?J127, `_#7` = ?K127, `Arity102` = ?L127, `_#8` = ?M127, `_#9` = ?N127, `Arity104` = ?O127, `I103` = ?P127, `Item103` = ?Q127, `Ms0` = "\[\]", `All105` = all, `Item108` = ?R127, `_#10` = ?S127, `Arity110` = ?T127, `I106` = ?U127, `H107` = ?V127, `Before109` = ?W127, `Ms` = "\[\]"
 
@@ -3131,7 +3200,7 @@ Clause 68, line 94:
 
 ### certain inspect(26)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(26), `Cs` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\]
 
@@ -3141,7 +3210,7 @@ Clause 105:
 
 ### cases:possible(inspect(26))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 26
 
@@ -3157,7 +3226,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(26), \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(26), `Cs` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\], `M` = never inspect(26), `_#0` = ?X127
 
@@ -3166,7 +3235,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(26)\], \[never inspect(26)\], \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(26)\], `Seen` = \[never inspect(26)\], `Cs` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\], `All` = `all(struct('$md:inspect', 26))`, `Old` = `old(never(struct('$md:inspect', 26)))`, `C` = ?Y127, `_#0` = ?Z127, `Arity90` = ?A128, `I` = ?B128, `L` = ?C128, `D` = ?D128, `_#1` = ?E128, `Arity91` = ?F128, `J` = ?G128, `K` = ?H128, `_#2` = ?I128, `Arity92` = ?J128, `H` = ?K128, `S` = ?L128, `Cs0` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\]\], `All93` = `all([struct('$md:inspect', 26), never(struct('$md:blue', 26))], [struct('$md:inspect', 26), never(struct('$md:green', 26))])`, `Item96` = ?M128, `_#3` = ?N128, `Arity98` = ?O128, `I94` = ?P128, `H95` = ?Q128, `Before97` = ?R128, `New` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\]\], `Set` = `set([struct('$md:inspect', 26), never(struct('$md:blue', 26))], [struct('$md:inspect', 26), never(struct('$md:green', 26))])`, `_#4` = ?S128, `Arity99` = ?T128, `_#5` = ?U128, `Arity100` = ?V128, `Next` = \[never inspect(26), inspect(26)\], `Met` = `met(never(struct('$md:inspect', 26)), struct('$md:inspect', 26))`, `M` = ?W128, `_#6` = ?X128, `Arity101` = ?Y128, `_#7` = ?Z128, `Arity102` = ?A129, `_#8` = ?B129, `_#9` = ?C129, `Arity104` = ?D129, `I103` = ?E129, `Item103` = ?F129, `Ms0` = \[blue(26), green(26)\], `All105` = `all(struct('$md:blue', 26), struct('$md:green', 26))`, `Item108` = ?G129, `_#10` = ?H129, `Arity110` = ?I129, `I106` = ?J129, `H107` = ?K129, `Before109` = ?L129, `Ms` = \[blue(26), green(26)\]
 
@@ -3185,7 +3254,7 @@ Clause 90:
 
 ### cases:further(\[blue(26), green(26)\], \[never inspect(26), inspect(26)\], \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\]\], \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(26), `Ls` = \[green(26)\], `Seen` = \[never inspect(26), inspect(26)\], `New` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\]\], `Cs` = \[\[inspect(26), never blue(26)\], \[inspect(26), never green(26)\], \[green(26), blue(26)\]\], `Rest` = \[\[green(26), blue(26)\]\], `Set` = `set([struct('$md:inspect', 26), never(struct('$md:blue', 26))], [struct('$md:inspect', 26), never(struct('$md:green', 26))])`, `More` = `more([struct('$md:green', 26), struct('$md:blue', 26)])`, `C` = ?M129, `_#0` = ?N129, `Arity111` = ?O129, `I` = ?P129, `_#1` = ?Q129, `Arity112` = ?R129
 
@@ -3196,7 +3265,7 @@ Clause 92:
 
 ### cases:gather(\[blue(26), green(26)\], \[never inspect(26), inspect(26)\], \[\[green(26), blue(26)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(26), green(26)\], `Seen` = \[never inspect(26), inspect(26)\], `Cs` = \[\[green(26), blue(26)\]\], `All` = `all(struct('$md:blue', 26), struct('$md:green', 26))`, `Old` = `old(never(struct('$md:inspect', 26)), struct('$md:inspect', 26))`, `C` = ?S129, `_#0` = ?T129, `Arity90` = ?U129, `I` = ?V129, `L` = ?W129, `D` = ?X129, `_#1` = ?Y129, `Arity91` = ?Z129, `J` = ?A130, `K` = ?B130, `_#2` = ?C130, `Arity92` = ?D130, `H` = ?E130, `S` = ?F130, `Cs0` = \[\[green(26), blue(26)\], \[green(26), blue(26)\]\], `All93` = `all([struct('$md:green', 26), struct('$md:blue', 26)], [struct('$md:green', 26), struct('$md:blue', 26)])`, `Item96` = ?G130, `_#3` = ?H130, `Arity98` = ?I130, `I94` = ?J130, `H95` = ?K130, `Before97` = ?L130, `New` = \[\[green(26), blue(26)\]\], `Set` = `set([struct('$md:green', 26), struct('$md:blue', 26)])`, `_#4` = ?M130, `Arity99` = ?N130, `_#5` = ?O130, `Arity100` = ?P130, `Next` = \[never inspect(26), inspect(26), blue(26), green(26)\], `Met` = `met(never(struct('$md:inspect', 26)), struct('$md:inspect', 26), struct('$md:blue', 26), struct('$md:green', 26))`, `M` = ?Q130, `_#6` = ?R130, `Arity101` = ?S130, `_#7` = ?T130, `Arity102` = ?U130, `_#8` = ?V130, `_#9` = ?W130, `Arity104` = ?X130, `I103` = ?Y130, `Item103` = ?Z130, `Ms0` = \[never blue(26), never green(26)\], `All105` = `all(never(struct('$md:blue', 26)), never(struct('$md:green', 26)))`, `Item108` = ?A131, `_#10` = ?B131, `Arity110` = ?C131, `I106` = ?D131, `H107` = ?E131, `Before109` = ?F131, `Ms` = \[never blue(26), never green(26)\]
 
@@ -3215,7 +3284,7 @@ Clause 90:
 
 ### cases:further(\[never blue(26), never green(26)\], \[never inspect(26), inspect(26), blue(26), green(26)\], \[\[green(26), blue(26)\]\], \[\[green(26), blue(26)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(26), `Ls` = \[never green(26)\], `Seen` = \[never inspect(26), inspect(26), blue(26), green(26)\], `New` = \[\[green(26), blue(26)\]\], `Cs` = \[\[green(26), blue(26)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 26), struct('$md:blue', 26)])`, `More` = more, `C` = ?G131, `_#0` = ?H131, `Arity111` = ?I131, `I` = ?J131, `_#1` = ?K131, `Arity112` = ?L131
 
@@ -3226,7 +3295,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(26), never green(26)\], \[never inspect(26), inspect(26), blue(26), green(26)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(26), never green(26)\], `Seen` = \[never inspect(26), inspect(26), blue(26), green(26)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 26)), never(struct('$md:green', 26)))`, `Old` = `old(never(struct('$md:inspect', 26)), struct('$md:inspect', 26), struct('$md:blue', 26), struct('$md:green', 26))`, `C` = ?M131, `_#0` = ?N131, `Arity90` = ?O131, `I` = ?P131, `L` = ?Q131, `D` = ?R131, `_#1` = ?S131, `Arity91` = ?T131, `J` = ?U131, `K` = ?V131, `_#2` = ?W131, `Arity92` = ?X131, `H` = ?Y131, `S` = ?Z131, `Cs0` = "\[\]", `All93` = all, `Item96` = ?A132, `_#3` = ?B132, `Arity98` = ?C132, `I94` = ?D132, `H95` = ?E132, `Before97` = ?F132, `New` = "\[\]", `Set` = set, `_#4` = ?G132, `Arity99` = ?H132, `_#5` = ?I132, `Arity100` = ?J132, `Next` = \[never inspect(26), inspect(26), blue(26), green(26), never blue(26), never green(26)\], `Met` = `met(never(struct('$md:inspect', 26)), struct('$md:inspect', 26), struct('$md:blue', 26), struct('$md:green', 26), never(struct('$md:blue', 26)), never(struct('$md:green', 26)))`, `M` = ?K132, `_#6` = ?L132, `Arity101` = ?M132, `_#7` = ?N132, `Arity102` = ?O132, `_#8` = ?P132, `_#9` = ?Q132, `Arity104` = ?R132, `I103` = ?S132, `Item103` = ?T132, `Ms0` = "\[\]", `All105` = all, `Item108` = ?U132, `_#10` = ?V132, `Arity110` = ?W132, `I106` = ?X132, `H107` = ?Y132, `Before109` = ?Z132, `Ms` = "\[\]"
 
@@ -3253,7 +3322,7 @@ Clause 68, line 94:
 
 ### certain inspect(27)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(27), `Cs` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\]
 
@@ -3263,7 +3332,7 @@ Clause 105:
 
 ### cases:possible(inspect(27))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 27
 
@@ -3279,7 +3348,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(27), \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(27), `Cs` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\], `M` = never inspect(27), `_#0` = ?A133
 
@@ -3288,7 +3357,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(27)\], \[never inspect(27)\], \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(27)\], `Seen` = \[never inspect(27)\], `Cs` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\], `All` = `all(struct('$md:inspect', 27))`, `Old` = `old(never(struct('$md:inspect', 27)))`, `C` = ?B133, `_#0` = ?C133, `Arity90` = ?D133, `I` = ?E133, `L` = ?F133, `D` = ?G133, `_#1` = ?H133, `Arity91` = ?I133, `J` = ?J133, `K` = ?K133, `_#2` = ?L133, `Arity92` = ?M133, `H` = ?N133, `S` = ?O133, `Cs0` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\]\], `All93` = `all([struct('$md:inspect', 27), never(struct('$md:blue', 27))], [struct('$md:inspect', 27), never(struct('$md:green', 27))])`, `Item96` = ?P133, `_#3` = ?Q133, `Arity98` = ?R133, `I94` = ?S133, `H95` = ?T133, `Before97` = ?U133, `New` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\]\], `Set` = `set([struct('$md:inspect', 27), never(struct('$md:blue', 27))], [struct('$md:inspect', 27), never(struct('$md:green', 27))])`, `_#4` = ?V133, `Arity99` = ?W133, `_#5` = ?X133, `Arity100` = ?Y133, `Next` = \[never inspect(27), inspect(27)\], `Met` = `met(never(struct('$md:inspect', 27)), struct('$md:inspect', 27))`, `M` = ?Z133, `_#6` = ?A134, `Arity101` = ?B134, `_#7` = ?C134, `Arity102` = ?D134, `_#8` = ?E134, `_#9` = ?F134, `Arity104` = ?G134, `I103` = ?H134, `Item103` = ?I134, `Ms0` = \[blue(27), green(27)\], `All105` = `all(struct('$md:blue', 27), struct('$md:green', 27))`, `Item108` = ?J134, `_#10` = ?K134, `Arity110` = ?L134, `I106` = ?M134, `H107` = ?N134, `Before109` = ?O134, `Ms` = \[blue(27), green(27)\]
 
@@ -3307,7 +3376,7 @@ Clause 90:
 
 ### cases:further(\[blue(27), green(27)\], \[never inspect(27), inspect(27)\], \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\]\], \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(27), `Ls` = \[green(27)\], `Seen` = \[never inspect(27), inspect(27)\], `New` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\]\], `Cs` = \[\[inspect(27), never blue(27)\], \[inspect(27), never green(27)\], \[green(27), blue(27)\]\], `Rest` = \[\[green(27), blue(27)\]\], `Set` = `set([struct('$md:inspect', 27), never(struct('$md:blue', 27))], [struct('$md:inspect', 27), never(struct('$md:green', 27))])`, `More` = `more([struct('$md:green', 27), struct('$md:blue', 27)])`, `C` = ?P134, `_#0` = ?Q134, `Arity111` = ?R134, `I` = ?S134, `_#1` = ?T134, `Arity112` = ?U134
 
@@ -3318,7 +3387,7 @@ Clause 92:
 
 ### cases:gather(\[blue(27), green(27)\], \[never inspect(27), inspect(27)\], \[\[green(27), blue(27)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(27), green(27)\], `Seen` = \[never inspect(27), inspect(27)\], `Cs` = \[\[green(27), blue(27)\]\], `All` = `all(struct('$md:blue', 27), struct('$md:green', 27))`, `Old` = `old(never(struct('$md:inspect', 27)), struct('$md:inspect', 27))`, `C` = ?V134, `_#0` = ?W134, `Arity90` = ?X134, `I` = ?Y134, `L` = ?Z134, `D` = ?A135, `_#1` = ?B135, `Arity91` = ?C135, `J` = ?D135, `K` = ?E135, `_#2` = ?F135, `Arity92` = ?G135, `H` = ?H135, `S` = ?I135, `Cs0` = \[\[green(27), blue(27)\], \[green(27), blue(27)\]\], `All93` = `all([struct('$md:green', 27), struct('$md:blue', 27)], [struct('$md:green', 27), struct('$md:blue', 27)])`, `Item96` = ?J135, `_#3` = ?K135, `Arity98` = ?L135, `I94` = ?M135, `H95` = ?N135, `Before97` = ?O135, `New` = \[\[green(27), blue(27)\]\], `Set` = `set([struct('$md:green', 27), struct('$md:blue', 27)])`, `_#4` = ?P135, `Arity99` = ?Q135, `_#5` = ?R135, `Arity100` = ?S135, `Next` = \[never inspect(27), inspect(27), blue(27), green(27)\], `Met` = `met(never(struct('$md:inspect', 27)), struct('$md:inspect', 27), struct('$md:blue', 27), struct('$md:green', 27))`, `M` = ?T135, `_#6` = ?U135, `Arity101` = ?V135, `_#7` = ?W135, `Arity102` = ?X135, `_#8` = ?Y135, `_#9` = ?Z135, `Arity104` = ?A136, `I103` = ?B136, `Item103` = ?C136, `Ms0` = \[never blue(27), never green(27)\], `All105` = `all(never(struct('$md:blue', 27)), never(struct('$md:green', 27)))`, `Item108` = ?D136, `_#10` = ?E136, `Arity110` = ?F136, `I106` = ?G136, `H107` = ?H136, `Before109` = ?I136, `Ms` = \[never blue(27), never green(27)\]
 
@@ -3337,7 +3406,7 @@ Clause 90:
 
 ### cases:further(\[never blue(27), never green(27)\], \[never inspect(27), inspect(27), blue(27), green(27)\], \[\[green(27), blue(27)\]\], \[\[green(27), blue(27)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(27), `Ls` = \[never green(27)\], `Seen` = \[never inspect(27), inspect(27), blue(27), green(27)\], `New` = \[\[green(27), blue(27)\]\], `Cs` = \[\[green(27), blue(27)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 27), struct('$md:blue', 27)])`, `More` = more, `C` = ?J136, `_#0` = ?K136, `Arity111` = ?L136, `I` = ?M136, `_#1` = ?N136, `Arity112` = ?O136
 
@@ -3348,7 +3417,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(27), never green(27)\], \[never inspect(27), inspect(27), blue(27), green(27)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(27), never green(27)\], `Seen` = \[never inspect(27), inspect(27), blue(27), green(27)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 27)), never(struct('$md:green', 27)))`, `Old` = `old(never(struct('$md:inspect', 27)), struct('$md:inspect', 27), struct('$md:blue', 27), struct('$md:green', 27))`, `C` = ?P136, `_#0` = ?Q136, `Arity90` = ?R136, `I` = ?S136, `L` = ?T136, `D` = ?U136, `_#1` = ?V136, `Arity91` = ?W136, `J` = ?X136, `K` = ?Y136, `_#2` = ?Z136, `Arity92` = ?A137, `H` = ?B137, `S` = ?C137, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D137, `_#3` = ?E137, `Arity98` = ?F137, `I94` = ?G137, `H95` = ?H137, `Before97` = ?I137, `New` = "\[\]", `Set` = set, `_#4` = ?J137, `Arity99` = ?K137, `_#5` = ?L137, `Arity100` = ?M137, `Next` = \[never inspect(27), inspect(27), blue(27), green(27), never blue(27), never green(27)\], `Met` = `met(never(struct('$md:inspect', 27)), struct('$md:inspect', 27), struct('$md:blue', 27), struct('$md:green', 27), never(struct('$md:blue', 27)), never(struct('$md:green', 27)))`, `M` = ?N137, `_#6` = ?O137, `Arity101` = ?P137, `_#7` = ?Q137, `Arity102` = ?R137, `_#8` = ?S137, `_#9` = ?T137, `Arity104` = ?U137, `I103` = ?V137, `Item103` = ?W137, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X137, `_#10` = ?Y137, `Arity110` = ?Z137, `I106` = ?A138, `H107` = ?B138, `Before109` = ?C138, `Ms` = "\[\]"
 
@@ -3375,7 +3444,7 @@ Clause 68, line 94:
 
 ### certain inspect(28)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(28), `Cs` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\]
 
@@ -3385,7 +3454,7 @@ Clause 105:
 
 ### cases:possible(inspect(28))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 28
 
@@ -3401,7 +3470,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(28), \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(28), `Cs` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\], `M` = never inspect(28), `_#0` = ?D138
 
@@ -3410,7 +3479,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(28)\], \[never inspect(28)\], \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(28)\], `Seen` = \[never inspect(28)\], `Cs` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\], `All` = `all(struct('$md:inspect', 28))`, `Old` = `old(never(struct('$md:inspect', 28)))`, `C` = ?E138, `_#0` = ?F138, `Arity90` = ?G138, `I` = ?H138, `L` = ?I138, `D` = ?J138, `_#1` = ?K138, `Arity91` = ?L138, `J` = ?M138, `K` = ?N138, `_#2` = ?O138, `Arity92` = ?P138, `H` = ?Q138, `S` = ?R138, `Cs0` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\]\], `All93` = `all([struct('$md:inspect', 28), never(struct('$md:blue', 28))], [struct('$md:inspect', 28), never(struct('$md:green', 28))])`, `Item96` = ?S138, `_#3` = ?T138, `Arity98` = ?U138, `I94` = ?V138, `H95` = ?W138, `Before97` = ?X138, `New` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\]\], `Set` = `set([struct('$md:inspect', 28), never(struct('$md:blue', 28))], [struct('$md:inspect', 28), never(struct('$md:green', 28))])`, `_#4` = ?Y138, `Arity99` = ?Z138, `_#5` = ?A139, `Arity100` = ?B139, `Next` = \[never inspect(28), inspect(28)\], `Met` = `met(never(struct('$md:inspect', 28)), struct('$md:inspect', 28))`, `M` = ?C139, `_#6` = ?D139, `Arity101` = ?E139, `_#7` = ?F139, `Arity102` = ?G139, `_#8` = ?H139, `_#9` = ?I139, `Arity104` = ?J139, `I103` = ?K139, `Item103` = ?L139, `Ms0` = \[blue(28), green(28)\], `All105` = `all(struct('$md:blue', 28), struct('$md:green', 28))`, `Item108` = ?M139, `_#10` = ?N139, `Arity110` = ?O139, `I106` = ?P139, `H107` = ?Q139, `Before109` = ?R139, `Ms` = \[blue(28), green(28)\]
 
@@ -3429,7 +3498,7 @@ Clause 90:
 
 ### cases:further(\[blue(28), green(28)\], \[never inspect(28), inspect(28)\], \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\]\], \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(28), `Ls` = \[green(28)\], `Seen` = \[never inspect(28), inspect(28)\], `New` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\]\], `Cs` = \[\[inspect(28), never blue(28)\], \[inspect(28), never green(28)\], \[green(28), blue(28)\]\], `Rest` = \[\[green(28), blue(28)\]\], `Set` = `set([struct('$md:inspect', 28), never(struct('$md:blue', 28))], [struct('$md:inspect', 28), never(struct('$md:green', 28))])`, `More` = `more([struct('$md:green', 28), struct('$md:blue', 28)])`, `C` = ?S139, `_#0` = ?T139, `Arity111` = ?U139, `I` = ?V139, `_#1` = ?W139, `Arity112` = ?X139
 
@@ -3440,7 +3509,7 @@ Clause 92:
 
 ### cases:gather(\[blue(28), green(28)\], \[never inspect(28), inspect(28)\], \[\[green(28), blue(28)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(28), green(28)\], `Seen` = \[never inspect(28), inspect(28)\], `Cs` = \[\[green(28), blue(28)\]\], `All` = `all(struct('$md:blue', 28), struct('$md:green', 28))`, `Old` = `old(never(struct('$md:inspect', 28)), struct('$md:inspect', 28))`, `C` = ?Y139, `_#0` = ?Z139, `Arity90` = ?A140, `I` = ?B140, `L` = ?C140, `D` = ?D140, `_#1` = ?E140, `Arity91` = ?F140, `J` = ?G140, `K` = ?H140, `_#2` = ?I140, `Arity92` = ?J140, `H` = ?K140, `S` = ?L140, `Cs0` = \[\[green(28), blue(28)\], \[green(28), blue(28)\]\], `All93` = `all([struct('$md:green', 28), struct('$md:blue', 28)], [struct('$md:green', 28), struct('$md:blue', 28)])`, `Item96` = ?M140, `_#3` = ?N140, `Arity98` = ?O140, `I94` = ?P140, `H95` = ?Q140, `Before97` = ?R140, `New` = \[\[green(28), blue(28)\]\], `Set` = `set([struct('$md:green', 28), struct('$md:blue', 28)])`, `_#4` = ?S140, `Arity99` = ?T140, `_#5` = ?U140, `Arity100` = ?V140, `Next` = \[never inspect(28), inspect(28), blue(28), green(28)\], `Met` = `met(never(struct('$md:inspect', 28)), struct('$md:inspect', 28), struct('$md:blue', 28), struct('$md:green', 28))`, `M` = ?W140, `_#6` = ?X140, `Arity101` = ?Y140, `_#7` = ?Z140, `Arity102` = ?A141, `_#8` = ?B141, `_#9` = ?C141, `Arity104` = ?D141, `I103` = ?E141, `Item103` = ?F141, `Ms0` = \[never blue(28), never green(28)\], `All105` = `all(never(struct('$md:blue', 28)), never(struct('$md:green', 28)))`, `Item108` = ?G141, `_#10` = ?H141, `Arity110` = ?I141, `I106` = ?J141, `H107` = ?K141, `Before109` = ?L141, `Ms` = \[never blue(28), never green(28)\]
 
@@ -3459,7 +3528,7 @@ Clause 90:
 
 ### cases:further(\[never blue(28), never green(28)\], \[never inspect(28), inspect(28), blue(28), green(28)\], \[\[green(28), blue(28)\]\], \[\[green(28), blue(28)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(28), `Ls` = \[never green(28)\], `Seen` = \[never inspect(28), inspect(28), blue(28), green(28)\], `New` = \[\[green(28), blue(28)\]\], `Cs` = \[\[green(28), blue(28)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 28), struct('$md:blue', 28)])`, `More` = more, `C` = ?M141, `_#0` = ?N141, `Arity111` = ?O141, `I` = ?P141, `_#1` = ?Q141, `Arity112` = ?R141
 
@@ -3470,7 +3539,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(28), never green(28)\], \[never inspect(28), inspect(28), blue(28), green(28)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(28), never green(28)\], `Seen` = \[never inspect(28), inspect(28), blue(28), green(28)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 28)), never(struct('$md:green', 28)))`, `Old` = `old(never(struct('$md:inspect', 28)), struct('$md:inspect', 28), struct('$md:blue', 28), struct('$md:green', 28))`, `C` = ?S141, `_#0` = ?T141, `Arity90` = ?U141, `I` = ?V141, `L` = ?W141, `D` = ?X141, `_#1` = ?Y141, `Arity91` = ?Z141, `J` = ?A142, `K` = ?B142, `_#2` = ?C142, `Arity92` = ?D142, `H` = ?E142, `S` = ?F142, `Cs0` = "\[\]", `All93` = all, `Item96` = ?G142, `_#3` = ?H142, `Arity98` = ?I142, `I94` = ?J142, `H95` = ?K142, `Before97` = ?L142, `New` = "\[\]", `Set` = set, `_#4` = ?M142, `Arity99` = ?N142, `_#5` = ?O142, `Arity100` = ?P142, `Next` = \[never inspect(28), inspect(28), blue(28), green(28), never blue(28), never green(28)\], `Met` = `met(never(struct('$md:inspect', 28)), struct('$md:inspect', 28), struct('$md:blue', 28), struct('$md:green', 28), never(struct('$md:blue', 28)), never(struct('$md:green', 28)))`, `M` = ?Q142, `_#6` = ?R142, `Arity101` = ?S142, `_#7` = ?T142, `Arity102` = ?U142, `_#8` = ?V142, `_#9` = ?W142, `Arity104` = ?X142, `I103` = ?Y142, `Item103` = ?Z142, `Ms0` = "\[\]", `All105` = all, `Item108` = ?A143, `_#10` = ?B143, `Arity110` = ?C143, `I106` = ?D143, `H107` = ?E143, `Before109` = ?F143, `Ms` = "\[\]"
 
@@ -3497,7 +3566,7 @@ Clause 68, line 94:
 
 ### certain inspect(29)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(29), `Cs` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\]
 
@@ -3507,7 +3576,7 @@ Clause 105:
 
 ### cases:possible(inspect(29))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 29
 
@@ -3523,7 +3592,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(29), \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(29), `Cs` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\], `M` = never inspect(29), `_#0` = ?G143
 
@@ -3532,7 +3601,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(29)\], \[never inspect(29)\], \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(29)\], `Seen` = \[never inspect(29)\], `Cs` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\], `All` = `all(struct('$md:inspect', 29))`, `Old` = `old(never(struct('$md:inspect', 29)))`, `C` = ?H143, `_#0` = ?I143, `Arity90` = ?J143, `I` = ?K143, `L` = ?L143, `D` = ?M143, `_#1` = ?N143, `Arity91` = ?O143, `J` = ?P143, `K` = ?Q143, `_#2` = ?R143, `Arity92` = ?S143, `H` = ?T143, `S` = ?U143, `Cs0` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\]\], `All93` = `all([struct('$md:inspect', 29), never(struct('$md:blue', 29))], [struct('$md:inspect', 29), never(struct('$md:green', 29))])`, `Item96` = ?V143, `_#3` = ?W143, `Arity98` = ?X143, `I94` = ?Y143, `H95` = ?Z143, `Before97` = ?A144, `New` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\]\], `Set` = `set([struct('$md:inspect', 29), never(struct('$md:blue', 29))], [struct('$md:inspect', 29), never(struct('$md:green', 29))])`, `_#4` = ?B144, `Arity99` = ?C144, `_#5` = ?D144, `Arity100` = ?E144, `Next` = \[never inspect(29), inspect(29)\], `Met` = `met(never(struct('$md:inspect', 29)), struct('$md:inspect', 29))`, `M` = ?F144, `_#6` = ?G144, `Arity101` = ?H144, `_#7` = ?I144, `Arity102` = ?J144, `_#8` = ?K144, `_#9` = ?L144, `Arity104` = ?M144, `I103` = ?N144, `Item103` = ?O144, `Ms0` = \[blue(29), green(29)\], `All105` = `all(struct('$md:blue', 29), struct('$md:green', 29))`, `Item108` = ?P144, `_#10` = ?Q144, `Arity110` = ?R144, `I106` = ?S144, `H107` = ?T144, `Before109` = ?U144, `Ms` = \[blue(29), green(29)\]
 
@@ -3551,7 +3620,7 @@ Clause 90:
 
 ### cases:further(\[blue(29), green(29)\], \[never inspect(29), inspect(29)\], \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\]\], \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(29), `Ls` = \[green(29)\], `Seen` = \[never inspect(29), inspect(29)\], `New` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\]\], `Cs` = \[\[inspect(29), never blue(29)\], \[inspect(29), never green(29)\], \[green(29), blue(29)\]\], `Rest` = \[\[green(29), blue(29)\]\], `Set` = `set([struct('$md:inspect', 29), never(struct('$md:blue', 29))], [struct('$md:inspect', 29), never(struct('$md:green', 29))])`, `More` = `more([struct('$md:green', 29), struct('$md:blue', 29)])`, `C` = ?V144, `_#0` = ?W144, `Arity111` = ?X144, `I` = ?Y144, `_#1` = ?Z144, `Arity112` = ?A145
 
@@ -3562,7 +3631,7 @@ Clause 92:
 
 ### cases:gather(\[blue(29), green(29)\], \[never inspect(29), inspect(29)\], \[\[green(29), blue(29)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(29), green(29)\], `Seen` = \[never inspect(29), inspect(29)\], `Cs` = \[\[green(29), blue(29)\]\], `All` = `all(struct('$md:blue', 29), struct('$md:green', 29))`, `Old` = `old(never(struct('$md:inspect', 29)), struct('$md:inspect', 29))`, `C` = ?B145, `_#0` = ?C145, `Arity90` = ?D145, `I` = ?E145, `L` = ?F145, `D` = ?G145, `_#1` = ?H145, `Arity91` = ?I145, `J` = ?J145, `K` = ?K145, `_#2` = ?L145, `Arity92` = ?M145, `H` = ?N145, `S` = ?O145, `Cs0` = \[\[green(29), blue(29)\], \[green(29), blue(29)\]\], `All93` = `all([struct('$md:green', 29), struct('$md:blue', 29)], [struct('$md:green', 29), struct('$md:blue', 29)])`, `Item96` = ?P145, `_#3` = ?Q145, `Arity98` = ?R145, `I94` = ?S145, `H95` = ?T145, `Before97` = ?U145, `New` = \[\[green(29), blue(29)\]\], `Set` = `set([struct('$md:green', 29), struct('$md:blue', 29)])`, `_#4` = ?V145, `Arity99` = ?W145, `_#5` = ?X145, `Arity100` = ?Y145, `Next` = \[never inspect(29), inspect(29), blue(29), green(29)\], `Met` = `met(never(struct('$md:inspect', 29)), struct('$md:inspect', 29), struct('$md:blue', 29), struct('$md:green', 29))`, `M` = ?Z145, `_#6` = ?A146, `Arity101` = ?B146, `_#7` = ?C146, `Arity102` = ?D146, `_#8` = ?E146, `_#9` = ?F146, `Arity104` = ?G146, `I103` = ?H146, `Item103` = ?I146, `Ms0` = \[never blue(29), never green(29)\], `All105` = `all(never(struct('$md:blue', 29)), never(struct('$md:green', 29)))`, `Item108` = ?J146, `_#10` = ?K146, `Arity110` = ?L146, `I106` = ?M146, `H107` = ?N146, `Before109` = ?O146, `Ms` = \[never blue(29), never green(29)\]
 
@@ -3581,7 +3650,7 @@ Clause 90:
 
 ### cases:further(\[never blue(29), never green(29)\], \[never inspect(29), inspect(29), blue(29), green(29)\], \[\[green(29), blue(29)\]\], \[\[green(29), blue(29)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(29), `Ls` = \[never green(29)\], `Seen` = \[never inspect(29), inspect(29), blue(29), green(29)\], `New` = \[\[green(29), blue(29)\]\], `Cs` = \[\[green(29), blue(29)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 29), struct('$md:blue', 29)])`, `More` = more, `C` = ?P146, `_#0` = ?Q146, `Arity111` = ?R146, `I` = ?S146, `_#1` = ?T146, `Arity112` = ?U146
 
@@ -3592,7 +3661,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(29), never green(29)\], \[never inspect(29), inspect(29), blue(29), green(29)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(29), never green(29)\], `Seen` = \[never inspect(29), inspect(29), blue(29), green(29)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 29)), never(struct('$md:green', 29)))`, `Old` = `old(never(struct('$md:inspect', 29)), struct('$md:inspect', 29), struct('$md:blue', 29), struct('$md:green', 29))`, `C` = ?V146, `_#0` = ?W146, `Arity90` = ?X146, `I` = ?Y146, `L` = ?Z146, `D` = ?A147, `_#1` = ?B147, `Arity91` = ?C147, `J` = ?D147, `K` = ?E147, `_#2` = ?F147, `Arity92` = ?G147, `H` = ?H147, `S` = ?I147, `Cs0` = "\[\]", `All93` = all, `Item96` = ?J147, `_#3` = ?K147, `Arity98` = ?L147, `I94` = ?M147, `H95` = ?N147, `Before97` = ?O147, `New` = "\[\]", `Set` = set, `_#4` = ?P147, `Arity99` = ?Q147, `_#5` = ?R147, `Arity100` = ?S147, `Next` = \[never inspect(29), inspect(29), blue(29), green(29), never blue(29), never green(29)\], `Met` = `met(never(struct('$md:inspect', 29)), struct('$md:inspect', 29), struct('$md:blue', 29), struct('$md:green', 29), never(struct('$md:blue', 29)), never(struct('$md:green', 29)))`, `M` = ?T147, `_#6` = ?U147, `Arity101` = ?V147, `_#7` = ?W147, `Arity102` = ?X147, `_#8` = ?Y147, `_#9` = ?Z147, `Arity104` = ?A148, `I103` = ?B148, `Item103` = ?C148, `Ms0` = "\[\]", `All105` = all, `Item108` = ?D148, `_#10` = ?E148, `Arity110` = ?F148, `I106` = ?G148, `H107` = ?H148, `Before109` = ?I148, `Ms` = "\[\]"
 
@@ -3619,7 +3688,7 @@ Clause 68, line 94:
 
 ### certain inspect(30)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(30), `Cs` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\]
 
@@ -3629,7 +3698,7 @@ Clause 105:
 
 ### cases:possible(inspect(30))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 30
 
@@ -3645,7 +3714,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(30), \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(30), `Cs` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\], `M` = never inspect(30), `_#0` = ?J148
 
@@ -3654,7 +3723,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(30)\], \[never inspect(30)\], \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(30)\], `Seen` = \[never inspect(30)\], `Cs` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\], `All` = `all(struct('$md:inspect', 30))`, `Old` = `old(never(struct('$md:inspect', 30)))`, `C` = ?K148, `_#0` = ?L148, `Arity90` = ?M148, `I` = ?N148, `L` = ?O148, `D` = ?P148, `_#1` = ?Q148, `Arity91` = ?R148, `J` = ?S148, `K` = ?T148, `_#2` = ?U148, `Arity92` = ?V148, `H` = ?W148, `S` = ?X148, `Cs0` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\]\], `All93` = `all([struct('$md:inspect', 30), never(struct('$md:blue', 30))], [struct('$md:inspect', 30), never(struct('$md:green', 30))])`, `Item96` = ?Y148, `_#3` = ?Z148, `Arity98` = ?A149, `I94` = ?B149, `H95` = ?C149, `Before97` = ?D149, `New` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\]\], `Set` = `set([struct('$md:inspect', 30), never(struct('$md:blue', 30))], [struct('$md:inspect', 30), never(struct('$md:green', 30))])`, `_#4` = ?E149, `Arity99` = ?F149, `_#5` = ?G149, `Arity100` = ?H149, `Next` = \[never inspect(30), inspect(30)\], `Met` = `met(never(struct('$md:inspect', 30)), struct('$md:inspect', 30))`, `M` = ?I149, `_#6` = ?J149, `Arity101` = ?K149, `_#7` = ?L149, `Arity102` = ?M149, `_#8` = ?N149, `_#9` = ?O149, `Arity104` = ?P149, `I103` = ?Q149, `Item103` = ?R149, `Ms0` = \[blue(30), green(30)\], `All105` = `all(struct('$md:blue', 30), struct('$md:green', 30))`, `Item108` = ?S149, `_#10` = ?T149, `Arity110` = ?U149, `I106` = ?V149, `H107` = ?W149, `Before109` = ?X149, `Ms` = \[blue(30), green(30)\]
 
@@ -3673,7 +3742,7 @@ Clause 90:
 
 ### cases:further(\[blue(30), green(30)\], \[never inspect(30), inspect(30)\], \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\]\], \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(30), `Ls` = \[green(30)\], `Seen` = \[never inspect(30), inspect(30)\], `New` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\]\], `Cs` = \[\[inspect(30), never blue(30)\], \[inspect(30), never green(30)\], \[green(30), blue(30)\]\], `Rest` = \[\[green(30), blue(30)\]\], `Set` = `set([struct('$md:inspect', 30), never(struct('$md:blue', 30))], [struct('$md:inspect', 30), never(struct('$md:green', 30))])`, `More` = `more([struct('$md:green', 30), struct('$md:blue', 30)])`, `C` = ?Y149, `_#0` = ?Z149, `Arity111` = ?A150, `I` = ?B150, `_#1` = ?C150, `Arity112` = ?D150
 
@@ -3684,7 +3753,7 @@ Clause 92:
 
 ### cases:gather(\[blue(30), green(30)\], \[never inspect(30), inspect(30)\], \[\[green(30), blue(30)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(30), green(30)\], `Seen` = \[never inspect(30), inspect(30)\], `Cs` = \[\[green(30), blue(30)\]\], `All` = `all(struct('$md:blue', 30), struct('$md:green', 30))`, `Old` = `old(never(struct('$md:inspect', 30)), struct('$md:inspect', 30))`, `C` = ?E150, `_#0` = ?F150, `Arity90` = ?G150, `I` = ?H150, `L` = ?I150, `D` = ?J150, `_#1` = ?K150, `Arity91` = ?L150, `J` = ?M150, `K` = ?N150, `_#2` = ?O150, `Arity92` = ?P150, `H` = ?Q150, `S` = ?R150, `Cs0` = \[\[green(30), blue(30)\], \[green(30), blue(30)\]\], `All93` = `all([struct('$md:green', 30), struct('$md:blue', 30)], [struct('$md:green', 30), struct('$md:blue', 30)])`, `Item96` = ?S150, `_#3` = ?T150, `Arity98` = ?U150, `I94` = ?V150, `H95` = ?W150, `Before97` = ?X150, `New` = \[\[green(30), blue(30)\]\], `Set` = `set([struct('$md:green', 30), struct('$md:blue', 30)])`, `_#4` = ?Y150, `Arity99` = ?Z150, `_#5` = ?A151, `Arity100` = ?B151, `Next` = \[never inspect(30), inspect(30), blue(30), green(30)\], `Met` = `met(never(struct('$md:inspect', 30)), struct('$md:inspect', 30), struct('$md:blue', 30), struct('$md:green', 30))`, `M` = ?C151, `_#6` = ?D151, `Arity101` = ?E151, `_#7` = ?F151, `Arity102` = ?G151, `_#8` = ?H151, `_#9` = ?I151, `Arity104` = ?J151, `I103` = ?K151, `Item103` = ?L151, `Ms0` = \[never blue(30), never green(30)\], `All105` = `all(never(struct('$md:blue', 30)), never(struct('$md:green', 30)))`, `Item108` = ?M151, `_#10` = ?N151, `Arity110` = ?O151, `I106` = ?P151, `H107` = ?Q151, `Before109` = ?R151, `Ms` = \[never blue(30), never green(30)\]
 
@@ -3703,7 +3772,7 @@ Clause 90:
 
 ### cases:further(\[never blue(30), never green(30)\], \[never inspect(30), inspect(30), blue(30), green(30)\], \[\[green(30), blue(30)\]\], \[\[green(30), blue(30)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(30), `Ls` = \[never green(30)\], `Seen` = \[never inspect(30), inspect(30), blue(30), green(30)\], `New` = \[\[green(30), blue(30)\]\], `Cs` = \[\[green(30), blue(30)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 30), struct('$md:blue', 30)])`, `More` = more, `C` = ?S151, `_#0` = ?T151, `Arity111` = ?U151, `I` = ?V151, `_#1` = ?W151, `Arity112` = ?X151
 
@@ -3714,7 +3783,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(30), never green(30)\], \[never inspect(30), inspect(30), blue(30), green(30)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(30), never green(30)\], `Seen` = \[never inspect(30), inspect(30), blue(30), green(30)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 30)), never(struct('$md:green', 30)))`, `Old` = `old(never(struct('$md:inspect', 30)), struct('$md:inspect', 30), struct('$md:blue', 30), struct('$md:green', 30))`, `C` = ?Y151, `_#0` = ?Z151, `Arity90` = ?A152, `I` = ?B152, `L` = ?C152, `D` = ?D152, `_#1` = ?E152, `Arity91` = ?F152, `J` = ?G152, `K` = ?H152, `_#2` = ?I152, `Arity92` = ?J152, `H` = ?K152, `S` = ?L152, `Cs0` = "\[\]", `All93` = all, `Item96` = ?M152, `_#3` = ?N152, `Arity98` = ?O152, `I94` = ?P152, `H95` = ?Q152, `Before97` = ?R152, `New` = "\[\]", `Set` = set, `_#4` = ?S152, `Arity99` = ?T152, `_#5` = ?U152, `Arity100` = ?V152, `Next` = \[never inspect(30), inspect(30), blue(30), green(30), never blue(30), never green(30)\], `Met` = `met(never(struct('$md:inspect', 30)), struct('$md:inspect', 30), struct('$md:blue', 30), struct('$md:green', 30), never(struct('$md:blue', 30)), never(struct('$md:green', 30)))`, `M` = ?W152, `_#6` = ?X152, `Arity101` = ?Y152, `_#7` = ?Z152, `Arity102` = ?A153, `_#8` = ?B153, `_#9` = ?C153, `Arity104` = ?D153, `I103` = ?E153, `Item103` = ?F153, `Ms0` = "\[\]", `All105` = all, `Item108` = ?G153, `_#10` = ?H153, `Arity110` = ?I153, `I106` = ?J153, `H107` = ?K153, `Before109` = ?L153, `Ms` = "\[\]"
 
@@ -3741,7 +3810,7 @@ Clause 68, line 94:
 
 ### certain inspect(31)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(31), `Cs` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\]
 
@@ -3751,7 +3820,7 @@ Clause 105:
 
 ### cases:possible(inspect(31))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 31
 
@@ -3767,7 +3836,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(31), \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(31), `Cs` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\], `M` = never inspect(31), `_#0` = ?M153
 
@@ -3776,7 +3845,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(31)\], \[never inspect(31)\], \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(31)\], `Seen` = \[never inspect(31)\], `Cs` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\], `All` = `all(struct('$md:inspect', 31))`, `Old` = `old(never(struct('$md:inspect', 31)))`, `C` = ?N153, `_#0` = ?O153, `Arity90` = ?P153, `I` = ?Q153, `L` = ?R153, `D` = ?S153, `_#1` = ?T153, `Arity91` = ?U153, `J` = ?V153, `K` = ?W153, `_#2` = ?X153, `Arity92` = ?Y153, `H` = ?Z153, `S` = ?A154, `Cs0` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\]\], `All93` = `all([struct('$md:inspect', 31), never(struct('$md:blue', 31))], [struct('$md:inspect', 31), never(struct('$md:green', 31))])`, `Item96` = ?B154, `_#3` = ?C154, `Arity98` = ?D154, `I94` = ?E154, `H95` = ?F154, `Before97` = ?G154, `New` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\]\], `Set` = `set([struct('$md:inspect', 31), never(struct('$md:blue', 31))], [struct('$md:inspect', 31), never(struct('$md:green', 31))])`, `_#4` = ?H154, `Arity99` = ?I154, `_#5` = ?J154, `Arity100` = ?K154, `Next` = \[never inspect(31), inspect(31)\], `Met` = `met(never(struct('$md:inspect', 31)), struct('$md:inspect', 31))`, `M` = ?L154, `_#6` = ?M154, `Arity101` = ?N154, `_#7` = ?O154, `Arity102` = ?P154, `_#8` = ?Q154, `_#9` = ?R154, `Arity104` = ?S154, `I103` = ?T154, `Item103` = ?U154, `Ms0` = \[blue(31), green(31)\], `All105` = `all(struct('$md:blue', 31), struct('$md:green', 31))`, `Item108` = ?V154, `_#10` = ?W154, `Arity110` = ?X154, `I106` = ?Y154, `H107` = ?Z154, `Before109` = ?A155, `Ms` = \[blue(31), green(31)\]
 
@@ -3795,7 +3864,7 @@ Clause 90:
 
 ### cases:further(\[blue(31), green(31)\], \[never inspect(31), inspect(31)\], \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\]\], \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(31), `Ls` = \[green(31)\], `Seen` = \[never inspect(31), inspect(31)\], `New` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\]\], `Cs` = \[\[inspect(31), never blue(31)\], \[inspect(31), never green(31)\], \[green(31), blue(31)\]\], `Rest` = \[\[green(31), blue(31)\]\], `Set` = `set([struct('$md:inspect', 31), never(struct('$md:blue', 31))], [struct('$md:inspect', 31), never(struct('$md:green', 31))])`, `More` = `more([struct('$md:green', 31), struct('$md:blue', 31)])`, `C` = ?B155, `_#0` = ?C155, `Arity111` = ?D155, `I` = ?E155, `_#1` = ?F155, `Arity112` = ?G155
 
@@ -3806,7 +3875,7 @@ Clause 92:
 
 ### cases:gather(\[blue(31), green(31)\], \[never inspect(31), inspect(31)\], \[\[green(31), blue(31)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(31), green(31)\], `Seen` = \[never inspect(31), inspect(31)\], `Cs` = \[\[green(31), blue(31)\]\], `All` = `all(struct('$md:blue', 31), struct('$md:green', 31))`, `Old` = `old(never(struct('$md:inspect', 31)), struct('$md:inspect', 31))`, `C` = ?H155, `_#0` = ?I155, `Arity90` = ?J155, `I` = ?K155, `L` = ?L155, `D` = ?M155, `_#1` = ?N155, `Arity91` = ?O155, `J` = ?P155, `K` = ?Q155, `_#2` = ?R155, `Arity92` = ?S155, `H` = ?T155, `S` = ?U155, `Cs0` = \[\[green(31), blue(31)\], \[green(31), blue(31)\]\], `All93` = `all([struct('$md:green', 31), struct('$md:blue', 31)], [struct('$md:green', 31), struct('$md:blue', 31)])`, `Item96` = ?V155, `_#3` = ?W155, `Arity98` = ?X155, `I94` = ?Y155, `H95` = ?Z155, `Before97` = ?A156, `New` = \[\[green(31), blue(31)\]\], `Set` = `set([struct('$md:green', 31), struct('$md:blue', 31)])`, `_#4` = ?B156, `Arity99` = ?C156, `_#5` = ?D156, `Arity100` = ?E156, `Next` = \[never inspect(31), inspect(31), blue(31), green(31)\], `Met` = `met(never(struct('$md:inspect', 31)), struct('$md:inspect', 31), struct('$md:blue', 31), struct('$md:green', 31))`, `M` = ?F156, `_#6` = ?G156, `Arity101` = ?H156, `_#7` = ?I156, `Arity102` = ?J156, `_#8` = ?K156, `_#9` = ?L156, `Arity104` = ?M156, `I103` = ?N156, `Item103` = ?O156, `Ms0` = \[never blue(31), never green(31)\], `All105` = `all(never(struct('$md:blue', 31)), never(struct('$md:green', 31)))`, `Item108` = ?P156, `_#10` = ?Q156, `Arity110` = ?R156, `I106` = ?S156, `H107` = ?T156, `Before109` = ?U156, `Ms` = \[never blue(31), never green(31)\]
 
@@ -3825,7 +3894,7 @@ Clause 90:
 
 ### cases:further(\[never blue(31), never green(31)\], \[never inspect(31), inspect(31), blue(31), green(31)\], \[\[green(31), blue(31)\]\], \[\[green(31), blue(31)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(31), `Ls` = \[never green(31)\], `Seen` = \[never inspect(31), inspect(31), blue(31), green(31)\], `New` = \[\[green(31), blue(31)\]\], `Cs` = \[\[green(31), blue(31)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 31), struct('$md:blue', 31)])`, `More` = more, `C` = ?V156, `_#0` = ?W156, `Arity111` = ?X156, `I` = ?Y156, `_#1` = ?Z156, `Arity112` = ?A157
 
@@ -3836,7 +3905,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(31), never green(31)\], \[never inspect(31), inspect(31), blue(31), green(31)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(31), never green(31)\], `Seen` = \[never inspect(31), inspect(31), blue(31), green(31)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 31)), never(struct('$md:green', 31)))`, `Old` = `old(never(struct('$md:inspect', 31)), struct('$md:inspect', 31), struct('$md:blue', 31), struct('$md:green', 31))`, `C` = ?B157, `_#0` = ?C157, `Arity90` = ?D157, `I` = ?E157, `L` = ?F157, `D` = ?G157, `_#1` = ?H157, `Arity91` = ?I157, `J` = ?J157, `K` = ?K157, `_#2` = ?L157, `Arity92` = ?M157, `H` = ?N157, `S` = ?O157, `Cs0` = "\[\]", `All93` = all, `Item96` = ?P157, `_#3` = ?Q157, `Arity98` = ?R157, `I94` = ?S157, `H95` = ?T157, `Before97` = ?U157, `New` = "\[\]", `Set` = set, `_#4` = ?V157, `Arity99` = ?W157, `_#5` = ?X157, `Arity100` = ?Y157, `Next` = \[never inspect(31), inspect(31), blue(31), green(31), never blue(31), never green(31)\], `Met` = `met(never(struct('$md:inspect', 31)), struct('$md:inspect', 31), struct('$md:blue', 31), struct('$md:green', 31), never(struct('$md:blue', 31)), never(struct('$md:green', 31)))`, `M` = ?Z157, `_#6` = ?A158, `Arity101` = ?B158, `_#7` = ?C158, `Arity102` = ?D158, `_#8` = ?E158, `_#9` = ?F158, `Arity104` = ?G158, `I103` = ?H158, `Item103` = ?I158, `Ms0` = "\[\]", `All105` = all, `Item108` = ?J158, `_#10` = ?K158, `Arity110` = ?L158, `I106` = ?M158, `H107` = ?N158, `Before109` = ?O158, `Ms` = "\[\]"
 
@@ -3863,7 +3932,7 @@ Clause 68, line 94:
 
 ### certain inspect(32)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(32), `Cs` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\]
 
@@ -3873,7 +3942,7 @@ Clause 105:
 
 ### cases:possible(inspect(32))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 32
 
@@ -3889,7 +3958,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(32), \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(32), `Cs` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\], `M` = never inspect(32), `_#0` = ?P158
 
@@ -3898,7 +3967,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(32)\], \[never inspect(32)\], \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(32)\], `Seen` = \[never inspect(32)\], `Cs` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\], `All` = `all(struct('$md:inspect', 32))`, `Old` = `old(never(struct('$md:inspect', 32)))`, `C` = ?Q158, `_#0` = ?R158, `Arity90` = ?S158, `I` = ?T158, `L` = ?U158, `D` = ?V158, `_#1` = ?W158, `Arity91` = ?X158, `J` = ?Y158, `K` = ?Z158, `_#2` = ?A159, `Arity92` = ?B159, `H` = ?C159, `S` = ?D159, `Cs0` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\]\], `All93` = `all([struct('$md:inspect', 32), never(struct('$md:blue', 32))], [struct('$md:inspect', 32), never(struct('$md:green', 32))])`, `Item96` = ?E159, `_#3` = ?F159, `Arity98` = ?G159, `I94` = ?H159, `H95` = ?I159, `Before97` = ?J159, `New` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\]\], `Set` = `set([struct('$md:inspect', 32), never(struct('$md:blue', 32))], [struct('$md:inspect', 32), never(struct('$md:green', 32))])`, `_#4` = ?K159, `Arity99` = ?L159, `_#5` = ?M159, `Arity100` = ?N159, `Next` = \[never inspect(32), inspect(32)\], `Met` = `met(never(struct('$md:inspect', 32)), struct('$md:inspect', 32))`, `M` = ?O159, `_#6` = ?P159, `Arity101` = ?Q159, `_#7` = ?R159, `Arity102` = ?S159, `_#8` = ?T159, `_#9` = ?U159, `Arity104` = ?V159, `I103` = ?W159, `Item103` = ?X159, `Ms0` = \[blue(32), green(32)\], `All105` = `all(struct('$md:blue', 32), struct('$md:green', 32))`, `Item108` = ?Y159, `_#10` = ?Z159, `Arity110` = ?A160, `I106` = ?B160, `H107` = ?C160, `Before109` = ?D160, `Ms` = \[blue(32), green(32)\]
 
@@ -3917,7 +3986,7 @@ Clause 90:
 
 ### cases:further(\[blue(32), green(32)\], \[never inspect(32), inspect(32)\], \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\]\], \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(32), `Ls` = \[green(32)\], `Seen` = \[never inspect(32), inspect(32)\], `New` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\]\], `Cs` = \[\[inspect(32), never blue(32)\], \[inspect(32), never green(32)\], \[green(32), blue(32)\]\], `Rest` = \[\[green(32), blue(32)\]\], `Set` = `set([struct('$md:inspect', 32), never(struct('$md:blue', 32))], [struct('$md:inspect', 32), never(struct('$md:green', 32))])`, `More` = `more([struct('$md:green', 32), struct('$md:blue', 32)])`, `C` = ?E160, `_#0` = ?F160, `Arity111` = ?G160, `I` = ?H160, `_#1` = ?I160, `Arity112` = ?J160
 
@@ -3928,7 +3997,7 @@ Clause 92:
 
 ### cases:gather(\[blue(32), green(32)\], \[never inspect(32), inspect(32)\], \[\[green(32), blue(32)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(32), green(32)\], `Seen` = \[never inspect(32), inspect(32)\], `Cs` = \[\[green(32), blue(32)\]\], `All` = `all(struct('$md:blue', 32), struct('$md:green', 32))`, `Old` = `old(never(struct('$md:inspect', 32)), struct('$md:inspect', 32))`, `C` = ?K160, `_#0` = ?L160, `Arity90` = ?M160, `I` = ?N160, `L` = ?O160, `D` = ?P160, `_#1` = ?Q160, `Arity91` = ?R160, `J` = ?S160, `K` = ?T160, `_#2` = ?U160, `Arity92` = ?V160, `H` = ?W160, `S` = ?X160, `Cs0` = \[\[green(32), blue(32)\], \[green(32), blue(32)\]\], `All93` = `all([struct('$md:green', 32), struct('$md:blue', 32)], [struct('$md:green', 32), struct('$md:blue', 32)])`, `Item96` = ?Y160, `_#3` = ?Z160, `Arity98` = ?A161, `I94` = ?B161, `H95` = ?C161, `Before97` = ?D161, `New` = \[\[green(32), blue(32)\]\], `Set` = `set([struct('$md:green', 32), struct('$md:blue', 32)])`, `_#4` = ?E161, `Arity99` = ?F161, `_#5` = ?G161, `Arity100` = ?H161, `Next` = \[never inspect(32), inspect(32), blue(32), green(32)\], `Met` = `met(never(struct('$md:inspect', 32)), struct('$md:inspect', 32), struct('$md:blue', 32), struct('$md:green', 32))`, `M` = ?I161, `_#6` = ?J161, `Arity101` = ?K161, `_#7` = ?L161, `Arity102` = ?M161, `_#8` = ?N161, `_#9` = ?O161, `Arity104` = ?P161, `I103` = ?Q161, `Item103` = ?R161, `Ms0` = \[never blue(32), never green(32)\], `All105` = `all(never(struct('$md:blue', 32)), never(struct('$md:green', 32)))`, `Item108` = ?S161, `_#10` = ?T161, `Arity110` = ?U161, `I106` = ?V161, `H107` = ?W161, `Before109` = ?X161, `Ms` = \[never blue(32), never green(32)\]
 
@@ -3947,7 +4016,7 @@ Clause 90:
 
 ### cases:further(\[never blue(32), never green(32)\], \[never inspect(32), inspect(32), blue(32), green(32)\], \[\[green(32), blue(32)\]\], \[\[green(32), blue(32)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(32), `Ls` = \[never green(32)\], `Seen` = \[never inspect(32), inspect(32), blue(32), green(32)\], `New` = \[\[green(32), blue(32)\]\], `Cs` = \[\[green(32), blue(32)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 32), struct('$md:blue', 32)])`, `More` = more, `C` = ?Y161, `_#0` = ?Z161, `Arity111` = ?A162, `I` = ?B162, `_#1` = ?C162, `Arity112` = ?D162
 
@@ -3958,7 +4027,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(32), never green(32)\], \[never inspect(32), inspect(32), blue(32), green(32)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(32), never green(32)\], `Seen` = \[never inspect(32), inspect(32), blue(32), green(32)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 32)), never(struct('$md:green', 32)))`, `Old` = `old(never(struct('$md:inspect', 32)), struct('$md:inspect', 32), struct('$md:blue', 32), struct('$md:green', 32))`, `C` = ?E162, `_#0` = ?F162, `Arity90` = ?G162, `I` = ?H162, `L` = ?I162, `D` = ?J162, `_#1` = ?K162, `Arity91` = ?L162, `J` = ?M162, `K` = ?N162, `_#2` = ?O162, `Arity92` = ?P162, `H` = ?Q162, `S` = ?R162, `Cs0` = "\[\]", `All93` = all, `Item96` = ?S162, `_#3` = ?T162, `Arity98` = ?U162, `I94` = ?V162, `H95` = ?W162, `Before97` = ?X162, `New` = "\[\]", `Set` = set, `_#4` = ?Y162, `Arity99` = ?Z162, `_#5` = ?A163, `Arity100` = ?B163, `Next` = \[never inspect(32), inspect(32), blue(32), green(32), never blue(32), never green(32)\], `Met` = `met(never(struct('$md:inspect', 32)), struct('$md:inspect', 32), struct('$md:blue', 32), struct('$md:green', 32), never(struct('$md:blue', 32)), never(struct('$md:green', 32)))`, `M` = ?C163, `_#6` = ?D163, `Arity101` = ?E163, `_#7` = ?F163, `Arity102` = ?G163, `_#8` = ?H163, `_#9` = ?I163, `Arity104` = ?J163, `I103` = ?K163, `Item103` = ?L163, `Ms0` = "\[\]", `All105` = all, `Item108` = ?M163, `_#10` = ?N163, `Arity110` = ?O163, `I106` = ?P163, `H107` = ?Q163, `Before109` = ?R163, `Ms` = "\[\]"
 
@@ -3985,7 +4054,7 @@ Clause 68, line 94:
 
 ### certain inspect(33)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(33), `Cs` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\]
 
@@ -3995,7 +4064,7 @@ Clause 105:
 
 ### cases:possible(inspect(33))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 33
 
@@ -4011,7 +4080,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(33), \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(33), `Cs` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\], `M` = never inspect(33), `_#0` = ?S163
 
@@ -4020,7 +4089,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(33)\], \[never inspect(33)\], \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(33)\], `Seen` = \[never inspect(33)\], `Cs` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\], `All` = `all(struct('$md:inspect', 33))`, `Old` = `old(never(struct('$md:inspect', 33)))`, `C` = ?T163, `_#0` = ?U163, `Arity90` = ?V163, `I` = ?W163, `L` = ?X163, `D` = ?Y163, `_#1` = ?Z163, `Arity91` = ?A164, `J` = ?B164, `K` = ?C164, `_#2` = ?D164, `Arity92` = ?E164, `H` = ?F164, `S` = ?G164, `Cs0` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\]\], `All93` = `all([struct('$md:inspect', 33), never(struct('$md:blue', 33))], [struct('$md:inspect', 33), never(struct('$md:green', 33))])`, `Item96` = ?H164, `_#3` = ?I164, `Arity98` = ?J164, `I94` = ?K164, `H95` = ?L164, `Before97` = ?M164, `New` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\]\], `Set` = `set([struct('$md:inspect', 33), never(struct('$md:blue', 33))], [struct('$md:inspect', 33), never(struct('$md:green', 33))])`, `_#4` = ?N164, `Arity99` = ?O164, `_#5` = ?P164, `Arity100` = ?Q164, `Next` = \[never inspect(33), inspect(33)\], `Met` = `met(never(struct('$md:inspect', 33)), struct('$md:inspect', 33))`, `M` = ?R164, `_#6` = ?S164, `Arity101` = ?T164, `_#7` = ?U164, `Arity102` = ?V164, `_#8` = ?W164, `_#9` = ?X164, `Arity104` = ?Y164, `I103` = ?Z164, `Item103` = ?A165, `Ms0` = \[blue(33), green(33)\], `All105` = `all(struct('$md:blue', 33), struct('$md:green', 33))`, `Item108` = ?B165, `_#10` = ?C165, `Arity110` = ?D165, `I106` = ?E165, `H107` = ?F165, `Before109` = ?G165, `Ms` = \[blue(33), green(33)\]
 
@@ -4039,7 +4108,7 @@ Clause 90:
 
 ### cases:further(\[blue(33), green(33)\], \[never inspect(33), inspect(33)\], \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\]\], \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(33), `Ls` = \[green(33)\], `Seen` = \[never inspect(33), inspect(33)\], `New` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\]\], `Cs` = \[\[inspect(33), never blue(33)\], \[inspect(33), never green(33)\], \[green(33), blue(33)\]\], `Rest` = \[\[green(33), blue(33)\]\], `Set` = `set([struct('$md:inspect', 33), never(struct('$md:blue', 33))], [struct('$md:inspect', 33), never(struct('$md:green', 33))])`, `More` = `more([struct('$md:green', 33), struct('$md:blue', 33)])`, `C` = ?H165, `_#0` = ?I165, `Arity111` = ?J165, `I` = ?K165, `_#1` = ?L165, `Arity112` = ?M165
 
@@ -4050,7 +4119,7 @@ Clause 92:
 
 ### cases:gather(\[blue(33), green(33)\], \[never inspect(33), inspect(33)\], \[\[green(33), blue(33)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(33), green(33)\], `Seen` = \[never inspect(33), inspect(33)\], `Cs` = \[\[green(33), blue(33)\]\], `All` = `all(struct('$md:blue', 33), struct('$md:green', 33))`, `Old` = `old(never(struct('$md:inspect', 33)), struct('$md:inspect', 33))`, `C` = ?N165, `_#0` = ?O165, `Arity90` = ?P165, `I` = ?Q165, `L` = ?R165, `D` = ?S165, `_#1` = ?T165, `Arity91` = ?U165, `J` = ?V165, `K` = ?W165, `_#2` = ?X165, `Arity92` = ?Y165, `H` = ?Z165, `S` = ?A166, `Cs0` = \[\[green(33), blue(33)\], \[green(33), blue(33)\]\], `All93` = `all([struct('$md:green', 33), struct('$md:blue', 33)], [struct('$md:green', 33), struct('$md:blue', 33)])`, `Item96` = ?B166, `_#3` = ?C166, `Arity98` = ?D166, `I94` = ?E166, `H95` = ?F166, `Before97` = ?G166, `New` = \[\[green(33), blue(33)\]\], `Set` = `set([struct('$md:green', 33), struct('$md:blue', 33)])`, `_#4` = ?H166, `Arity99` = ?I166, `_#5` = ?J166, `Arity100` = ?K166, `Next` = \[never inspect(33), inspect(33), blue(33), green(33)\], `Met` = `met(never(struct('$md:inspect', 33)), struct('$md:inspect', 33), struct('$md:blue', 33), struct('$md:green', 33))`, `M` = ?L166, `_#6` = ?M166, `Arity101` = ?N166, `_#7` = ?O166, `Arity102` = ?P166, `_#8` = ?Q166, `_#9` = ?R166, `Arity104` = ?S166, `I103` = ?T166, `Item103` = ?U166, `Ms0` = \[never blue(33), never green(33)\], `All105` = `all(never(struct('$md:blue', 33)), never(struct('$md:green', 33)))`, `Item108` = ?V166, `_#10` = ?W166, `Arity110` = ?X166, `I106` = ?Y166, `H107` = ?Z166, `Before109` = ?A167, `Ms` = \[never blue(33), never green(33)\]
 
@@ -4069,7 +4138,7 @@ Clause 90:
 
 ### cases:further(\[never blue(33), never green(33)\], \[never inspect(33), inspect(33), blue(33), green(33)\], \[\[green(33), blue(33)\]\], \[\[green(33), blue(33)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(33), `Ls` = \[never green(33)\], `Seen` = \[never inspect(33), inspect(33), blue(33), green(33)\], `New` = \[\[green(33), blue(33)\]\], `Cs` = \[\[green(33), blue(33)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 33), struct('$md:blue', 33)])`, `More` = more, `C` = ?B167, `_#0` = ?C167, `Arity111` = ?D167, `I` = ?E167, `_#1` = ?F167, `Arity112` = ?G167
 
@@ -4080,7 +4149,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(33), never green(33)\], \[never inspect(33), inspect(33), blue(33), green(33)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(33), never green(33)\], `Seen` = \[never inspect(33), inspect(33), blue(33), green(33)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 33)), never(struct('$md:green', 33)))`, `Old` = `old(never(struct('$md:inspect', 33)), struct('$md:inspect', 33), struct('$md:blue', 33), struct('$md:green', 33))`, `C` = ?H167, `_#0` = ?I167, `Arity90` = ?J167, `I` = ?K167, `L` = ?L167, `D` = ?M167, `_#1` = ?N167, `Arity91` = ?O167, `J` = ?P167, `K` = ?Q167, `_#2` = ?R167, `Arity92` = ?S167, `H` = ?T167, `S` = ?U167, `Cs0` = "\[\]", `All93` = all, `Item96` = ?V167, `_#3` = ?W167, `Arity98` = ?X167, `I94` = ?Y167, `H95` = ?Z167, `Before97` = ?A168, `New` = "\[\]", `Set` = set, `_#4` = ?B168, `Arity99` = ?C168, `_#5` = ?D168, `Arity100` = ?E168, `Next` = \[never inspect(33), inspect(33), blue(33), green(33), never blue(33), never green(33)\], `Met` = `met(never(struct('$md:inspect', 33)), struct('$md:inspect', 33), struct('$md:blue', 33), struct('$md:green', 33), never(struct('$md:blue', 33)), never(struct('$md:green', 33)))`, `M` = ?F168, `_#6` = ?G168, `Arity101` = ?H168, `_#7` = ?I168, `Arity102` = ?J168, `_#8` = ?K168, `_#9` = ?L168, `Arity104` = ?M168, `I103` = ?N168, `Item103` = ?O168, `Ms0` = "\[\]", `All105` = all, `Item108` = ?P168, `_#10` = ?Q168, `Arity110` = ?R168, `I106` = ?S168, `H107` = ?T168, `Before109` = ?U168, `Ms` = "\[\]"
 
@@ -4107,7 +4176,7 @@ Clause 68, line 94:
 
 ### certain inspect(34)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(34), `Cs` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\]
 
@@ -4117,7 +4186,7 @@ Clause 105:
 
 ### cases:possible(inspect(34))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 34
 
@@ -4133,7 +4202,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(34), \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(34), `Cs` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\], `M` = never inspect(34), `_#0` = ?V168
 
@@ -4142,7 +4211,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(34)\], \[never inspect(34)\], \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(34)\], `Seen` = \[never inspect(34)\], `Cs` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\], `All` = `all(struct('$md:inspect', 34))`, `Old` = `old(never(struct('$md:inspect', 34)))`, `C` = ?W168, `_#0` = ?X168, `Arity90` = ?Y168, `I` = ?Z168, `L` = ?A169, `D` = ?B169, `_#1` = ?C169, `Arity91` = ?D169, `J` = ?E169, `K` = ?F169, `_#2` = ?G169, `Arity92` = ?H169, `H` = ?I169, `S` = ?J169, `Cs0` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\]\], `All93` = `all([struct('$md:inspect', 34), never(struct('$md:blue', 34))], [struct('$md:inspect', 34), never(struct('$md:green', 34))])`, `Item96` = ?K169, `_#3` = ?L169, `Arity98` = ?M169, `I94` = ?N169, `H95` = ?O169, `Before97` = ?P169, `New` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\]\], `Set` = `set([struct('$md:inspect', 34), never(struct('$md:blue', 34))], [struct('$md:inspect', 34), never(struct('$md:green', 34))])`, `_#4` = ?Q169, `Arity99` = ?R169, `_#5` = ?S169, `Arity100` = ?T169, `Next` = \[never inspect(34), inspect(34)\], `Met` = `met(never(struct('$md:inspect', 34)), struct('$md:inspect', 34))`, `M` = ?U169, `_#6` = ?V169, `Arity101` = ?W169, `_#7` = ?X169, `Arity102` = ?Y169, `_#8` = ?Z169, `_#9` = ?A170, `Arity104` = ?B170, `I103` = ?C170, `Item103` = ?D170, `Ms0` = \[blue(34), green(34)\], `All105` = `all(struct('$md:blue', 34), struct('$md:green', 34))`, `Item108` = ?E170, `_#10` = ?F170, `Arity110` = ?G170, `I106` = ?H170, `H107` = ?I170, `Before109` = ?J170, `Ms` = \[blue(34), green(34)\]
 
@@ -4161,7 +4230,7 @@ Clause 90:
 
 ### cases:further(\[blue(34), green(34)\], \[never inspect(34), inspect(34)\], \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\]\], \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(34), `Ls` = \[green(34)\], `Seen` = \[never inspect(34), inspect(34)\], `New` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\]\], `Cs` = \[\[inspect(34), never blue(34)\], \[inspect(34), never green(34)\], \[green(34), blue(34)\]\], `Rest` = \[\[green(34), blue(34)\]\], `Set` = `set([struct('$md:inspect', 34), never(struct('$md:blue', 34))], [struct('$md:inspect', 34), never(struct('$md:green', 34))])`, `More` = `more([struct('$md:green', 34), struct('$md:blue', 34)])`, `C` = ?K170, `_#0` = ?L170, `Arity111` = ?M170, `I` = ?N170, `_#1` = ?O170, `Arity112` = ?P170
 
@@ -4172,7 +4241,7 @@ Clause 92:
 
 ### cases:gather(\[blue(34), green(34)\], \[never inspect(34), inspect(34)\], \[\[green(34), blue(34)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(34), green(34)\], `Seen` = \[never inspect(34), inspect(34)\], `Cs` = \[\[green(34), blue(34)\]\], `All` = `all(struct('$md:blue', 34), struct('$md:green', 34))`, `Old` = `old(never(struct('$md:inspect', 34)), struct('$md:inspect', 34))`, `C` = ?Q170, `_#0` = ?R170, `Arity90` = ?S170, `I` = ?T170, `L` = ?U170, `D` = ?V170, `_#1` = ?W170, `Arity91` = ?X170, `J` = ?Y170, `K` = ?Z170, `_#2` = ?A171, `Arity92` = ?B171, `H` = ?C171, `S` = ?D171, `Cs0` = \[\[green(34), blue(34)\], \[green(34), blue(34)\]\], `All93` = `all([struct('$md:green', 34), struct('$md:blue', 34)], [struct('$md:green', 34), struct('$md:blue', 34)])`, `Item96` = ?E171, `_#3` = ?F171, `Arity98` = ?G171, `I94` = ?H171, `H95` = ?I171, `Before97` = ?J171, `New` = \[\[green(34), blue(34)\]\], `Set` = `set([struct('$md:green', 34), struct('$md:blue', 34)])`, `_#4` = ?K171, `Arity99` = ?L171, `_#5` = ?M171, `Arity100` = ?N171, `Next` = \[never inspect(34), inspect(34), blue(34), green(34)\], `Met` = `met(never(struct('$md:inspect', 34)), struct('$md:inspect', 34), struct('$md:blue', 34), struct('$md:green', 34))`, `M` = ?O171, `_#6` = ?P171, `Arity101` = ?Q171, `_#7` = ?R171, `Arity102` = ?S171, `_#8` = ?T171, `_#9` = ?U171, `Arity104` = ?V171, `I103` = ?W171, `Item103` = ?X171, `Ms0` = \[never blue(34), never green(34)\], `All105` = `all(never(struct('$md:blue', 34)), never(struct('$md:green', 34)))`, `Item108` = ?Y171, `_#10` = ?Z171, `Arity110` = ?A172, `I106` = ?B172, `H107` = ?C172, `Before109` = ?D172, `Ms` = \[never blue(34), never green(34)\]
 
@@ -4191,7 +4260,7 @@ Clause 90:
 
 ### cases:further(\[never blue(34), never green(34)\], \[never inspect(34), inspect(34), blue(34), green(34)\], \[\[green(34), blue(34)\]\], \[\[green(34), blue(34)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(34), `Ls` = \[never green(34)\], `Seen` = \[never inspect(34), inspect(34), blue(34), green(34)\], `New` = \[\[green(34), blue(34)\]\], `Cs` = \[\[green(34), blue(34)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 34), struct('$md:blue', 34)])`, `More` = more, `C` = ?E172, `_#0` = ?F172, `Arity111` = ?G172, `I` = ?H172, `_#1` = ?I172, `Arity112` = ?J172
 
@@ -4202,7 +4271,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(34), never green(34)\], \[never inspect(34), inspect(34), blue(34), green(34)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(34), never green(34)\], `Seen` = \[never inspect(34), inspect(34), blue(34), green(34)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 34)), never(struct('$md:green', 34)))`, `Old` = `old(never(struct('$md:inspect', 34)), struct('$md:inspect', 34), struct('$md:blue', 34), struct('$md:green', 34))`, `C` = ?K172, `_#0` = ?L172, `Arity90` = ?M172, `I` = ?N172, `L` = ?O172, `D` = ?P172, `_#1` = ?Q172, `Arity91` = ?R172, `J` = ?S172, `K` = ?T172, `_#2` = ?U172, `Arity92` = ?V172, `H` = ?W172, `S` = ?X172, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Y172, `_#3` = ?Z172, `Arity98` = ?A173, `I94` = ?B173, `H95` = ?C173, `Before97` = ?D173, `New` = "\[\]", `Set` = set, `_#4` = ?E173, `Arity99` = ?F173, `_#5` = ?G173, `Arity100` = ?H173, `Next` = \[never inspect(34), inspect(34), blue(34), green(34), never blue(34), never green(34)\], `Met` = `met(never(struct('$md:inspect', 34)), struct('$md:inspect', 34), struct('$md:blue', 34), struct('$md:green', 34), never(struct('$md:blue', 34)), never(struct('$md:green', 34)))`, `M` = ?I173, `_#6` = ?J173, `Arity101` = ?K173, `_#7` = ?L173, `Arity102` = ?M173, `_#8` = ?N173, `_#9` = ?O173, `Arity104` = ?P173, `I103` = ?Q173, `Item103` = ?R173, `Ms0` = "\[\]", `All105` = all, `Item108` = ?S173, `_#10` = ?T173, `Arity110` = ?U173, `I106` = ?V173, `H107` = ?W173, `Before109` = ?X173, `Ms` = "\[\]"
 
@@ -4229,7 +4298,7 @@ Clause 68, line 94:
 
 ### certain inspect(35)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(35), `Cs` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\]
 
@@ -4239,7 +4308,7 @@ Clause 105:
 
 ### cases:possible(inspect(35))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 35
 
@@ -4255,7 +4324,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(35), \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(35), `Cs` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\], `M` = never inspect(35), `_#0` = ?Y173
 
@@ -4264,7 +4333,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(35)\], \[never inspect(35)\], \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(35)\], `Seen` = \[never inspect(35)\], `Cs` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\], `All` = `all(struct('$md:inspect', 35))`, `Old` = `old(never(struct('$md:inspect', 35)))`, `C` = ?Z173, `_#0` = ?A174, `Arity90` = ?B174, `I` = ?C174, `L` = ?D174, `D` = ?E174, `_#1` = ?F174, `Arity91` = ?G174, `J` = ?H174, `K` = ?I174, `_#2` = ?J174, `Arity92` = ?K174, `H` = ?L174, `S` = ?M174, `Cs0` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\]\], `All93` = `all([struct('$md:inspect', 35), never(struct('$md:blue', 35))], [struct('$md:inspect', 35), never(struct('$md:green', 35))])`, `Item96` = ?N174, `_#3` = ?O174, `Arity98` = ?P174, `I94` = ?Q174, `H95` = ?R174, `Before97` = ?S174, `New` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\]\], `Set` = `set([struct('$md:inspect', 35), never(struct('$md:blue', 35))], [struct('$md:inspect', 35), never(struct('$md:green', 35))])`, `_#4` = ?T174, `Arity99` = ?U174, `_#5` = ?V174, `Arity100` = ?W174, `Next` = \[never inspect(35), inspect(35)\], `Met` = `met(never(struct('$md:inspect', 35)), struct('$md:inspect', 35))`, `M` = ?X174, `_#6` = ?Y174, `Arity101` = ?Z174, `_#7` = ?A175, `Arity102` = ?B175, `_#8` = ?C175, `_#9` = ?D175, `Arity104` = ?E175, `I103` = ?F175, `Item103` = ?G175, `Ms0` = \[blue(35), green(35)\], `All105` = `all(struct('$md:blue', 35), struct('$md:green', 35))`, `Item108` = ?H175, `_#10` = ?I175, `Arity110` = ?J175, `I106` = ?K175, `H107` = ?L175, `Before109` = ?M175, `Ms` = \[blue(35), green(35)\]
 
@@ -4283,7 +4352,7 @@ Clause 90:
 
 ### cases:further(\[blue(35), green(35)\], \[never inspect(35), inspect(35)\], \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\]\], \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(35), `Ls` = \[green(35)\], `Seen` = \[never inspect(35), inspect(35)\], `New` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\]\], `Cs` = \[\[inspect(35), never blue(35)\], \[inspect(35), never green(35)\], \[green(35), blue(35)\]\], `Rest` = \[\[green(35), blue(35)\]\], `Set` = `set([struct('$md:inspect', 35), never(struct('$md:blue', 35))], [struct('$md:inspect', 35), never(struct('$md:green', 35))])`, `More` = `more([struct('$md:green', 35), struct('$md:blue', 35)])`, `C` = ?N175, `_#0` = ?O175, `Arity111` = ?P175, `I` = ?Q175, `_#1` = ?R175, `Arity112` = ?S175
 
@@ -4294,7 +4363,7 @@ Clause 92:
 
 ### cases:gather(\[blue(35), green(35)\], \[never inspect(35), inspect(35)\], \[\[green(35), blue(35)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(35), green(35)\], `Seen` = \[never inspect(35), inspect(35)\], `Cs` = \[\[green(35), blue(35)\]\], `All` = `all(struct('$md:blue', 35), struct('$md:green', 35))`, `Old` = `old(never(struct('$md:inspect', 35)), struct('$md:inspect', 35))`, `C` = ?T175, `_#0` = ?U175, `Arity90` = ?V175, `I` = ?W175, `L` = ?X175, `D` = ?Y175, `_#1` = ?Z175, `Arity91` = ?A176, `J` = ?B176, `K` = ?C176, `_#2` = ?D176, `Arity92` = ?E176, `H` = ?F176, `S` = ?G176, `Cs0` = \[\[green(35), blue(35)\], \[green(35), blue(35)\]\], `All93` = `all([struct('$md:green', 35), struct('$md:blue', 35)], [struct('$md:green', 35), struct('$md:blue', 35)])`, `Item96` = ?H176, `_#3` = ?I176, `Arity98` = ?J176, `I94` = ?K176, `H95` = ?L176, `Before97` = ?M176, `New` = \[\[green(35), blue(35)\]\], `Set` = `set([struct('$md:green', 35), struct('$md:blue', 35)])`, `_#4` = ?N176, `Arity99` = ?O176, `_#5` = ?P176, `Arity100` = ?Q176, `Next` = \[never inspect(35), inspect(35), blue(35), green(35)\], `Met` = `met(never(struct('$md:inspect', 35)), struct('$md:inspect', 35), struct('$md:blue', 35), struct('$md:green', 35))`, `M` = ?R176, `_#6` = ?S176, `Arity101` = ?T176, `_#7` = ?U176, `Arity102` = ?V176, `_#8` = ?W176, `_#9` = ?X176, `Arity104` = ?Y176, `I103` = ?Z176, `Item103` = ?A177, `Ms0` = \[never blue(35), never green(35)\], `All105` = `all(never(struct('$md:blue', 35)), never(struct('$md:green', 35)))`, `Item108` = ?B177, `_#10` = ?C177, `Arity110` = ?D177, `I106` = ?E177, `H107` = ?F177, `Before109` = ?G177, `Ms` = \[never blue(35), never green(35)\]
 
@@ -4313,7 +4382,7 @@ Clause 90:
 
 ### cases:further(\[never blue(35), never green(35)\], \[never inspect(35), inspect(35), blue(35), green(35)\], \[\[green(35), blue(35)\]\], \[\[green(35), blue(35)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(35), `Ls` = \[never green(35)\], `Seen` = \[never inspect(35), inspect(35), blue(35), green(35)\], `New` = \[\[green(35), blue(35)\]\], `Cs` = \[\[green(35), blue(35)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 35), struct('$md:blue', 35)])`, `More` = more, `C` = ?H177, `_#0` = ?I177, `Arity111` = ?J177, `I` = ?K177, `_#1` = ?L177, `Arity112` = ?M177
 
@@ -4324,7 +4393,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(35), never green(35)\], \[never inspect(35), inspect(35), blue(35), green(35)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(35), never green(35)\], `Seen` = \[never inspect(35), inspect(35), blue(35), green(35)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 35)), never(struct('$md:green', 35)))`, `Old` = `old(never(struct('$md:inspect', 35)), struct('$md:inspect', 35), struct('$md:blue', 35), struct('$md:green', 35))`, `C` = ?N177, `_#0` = ?O177, `Arity90` = ?P177, `I` = ?Q177, `L` = ?R177, `D` = ?S177, `_#1` = ?T177, `Arity91` = ?U177, `J` = ?V177, `K` = ?W177, `_#2` = ?X177, `Arity92` = ?Y177, `H` = ?Z177, `S` = ?A178, `Cs0` = "\[\]", `All93` = all, `Item96` = ?B178, `_#3` = ?C178, `Arity98` = ?D178, `I94` = ?E178, `H95` = ?F178, `Before97` = ?G178, `New` = "\[\]", `Set` = set, `_#4` = ?H178, `Arity99` = ?I178, `_#5` = ?J178, `Arity100` = ?K178, `Next` = \[never inspect(35), inspect(35), blue(35), green(35), never blue(35), never green(35)\], `Met` = `met(never(struct('$md:inspect', 35)), struct('$md:inspect', 35), struct('$md:blue', 35), struct('$md:green', 35), never(struct('$md:blue', 35)), never(struct('$md:green', 35)))`, `M` = ?L178, `_#6` = ?M178, `Arity101` = ?N178, `_#7` = ?O178, `Arity102` = ?P178, `_#8` = ?Q178, `_#9` = ?R178, `Arity104` = ?S178, `I103` = ?T178, `Item103` = ?U178, `Ms0` = "\[\]", `All105` = all, `Item108` = ?V178, `_#10` = ?W178, `Arity110` = ?X178, `I106` = ?Y178, `H107` = ?Z178, `Before109` = ?A179, `Ms` = "\[\]"
 
@@ -4351,7 +4420,7 @@ Clause 68, line 94:
 
 ### certain inspect(36)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(36), `Cs` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\]
 
@@ -4361,7 +4430,7 @@ Clause 105:
 
 ### cases:possible(inspect(36))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 36
 
@@ -4377,7 +4446,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(36), \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(36), `Cs` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\], `M` = never inspect(36), `_#0` = ?B179
 
@@ -4386,7 +4455,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(36)\], \[never inspect(36)\], \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(36)\], `Seen` = \[never inspect(36)\], `Cs` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\], `All` = `all(struct('$md:inspect', 36))`, `Old` = `old(never(struct('$md:inspect', 36)))`, `C` = ?C179, `_#0` = ?D179, `Arity90` = ?E179, `I` = ?F179, `L` = ?G179, `D` = ?H179, `_#1` = ?I179, `Arity91` = ?J179, `J` = ?K179, `K` = ?L179, `_#2` = ?M179, `Arity92` = ?N179, `H` = ?O179, `S` = ?P179, `Cs0` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\]\], `All93` = `all([struct('$md:inspect', 36), never(struct('$md:blue', 36))], [struct('$md:inspect', 36), never(struct('$md:green', 36))])`, `Item96` = ?Q179, `_#3` = ?R179, `Arity98` = ?S179, `I94` = ?T179, `H95` = ?U179, `Before97` = ?V179, `New` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\]\], `Set` = `set([struct('$md:inspect', 36), never(struct('$md:blue', 36))], [struct('$md:inspect', 36), never(struct('$md:green', 36))])`, `_#4` = ?W179, `Arity99` = ?X179, `_#5` = ?Y179, `Arity100` = ?Z179, `Next` = \[never inspect(36), inspect(36)\], `Met` = `met(never(struct('$md:inspect', 36)), struct('$md:inspect', 36))`, `M` = ?A180, `_#6` = ?B180, `Arity101` = ?C180, `_#7` = ?D180, `Arity102` = ?E180, `_#8` = ?F180, `_#9` = ?G180, `Arity104` = ?H180, `I103` = ?I180, `Item103` = ?J180, `Ms0` = \[blue(36), green(36)\], `All105` = `all(struct('$md:blue', 36), struct('$md:green', 36))`, `Item108` = ?K180, `_#10` = ?L180, `Arity110` = ?M180, `I106` = ?N180, `H107` = ?O180, `Before109` = ?P180, `Ms` = \[blue(36), green(36)\]
 
@@ -4405,7 +4474,7 @@ Clause 90:
 
 ### cases:further(\[blue(36), green(36)\], \[never inspect(36), inspect(36)\], \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\]\], \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(36), `Ls` = \[green(36)\], `Seen` = \[never inspect(36), inspect(36)\], `New` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\]\], `Cs` = \[\[inspect(36), never blue(36)\], \[inspect(36), never green(36)\], \[green(36), blue(36)\]\], `Rest` = \[\[green(36), blue(36)\]\], `Set` = `set([struct('$md:inspect', 36), never(struct('$md:blue', 36))], [struct('$md:inspect', 36), never(struct('$md:green', 36))])`, `More` = `more([struct('$md:green', 36), struct('$md:blue', 36)])`, `C` = ?Q180, `_#0` = ?R180, `Arity111` = ?S180, `I` = ?T180, `_#1` = ?U180, `Arity112` = ?V180
 
@@ -4416,7 +4485,7 @@ Clause 92:
 
 ### cases:gather(\[blue(36), green(36)\], \[never inspect(36), inspect(36)\], \[\[green(36), blue(36)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(36), green(36)\], `Seen` = \[never inspect(36), inspect(36)\], `Cs` = \[\[green(36), blue(36)\]\], `All` = `all(struct('$md:blue', 36), struct('$md:green', 36))`, `Old` = `old(never(struct('$md:inspect', 36)), struct('$md:inspect', 36))`, `C` = ?W180, `_#0` = ?X180, `Arity90` = ?Y180, `I` = ?Z180, `L` = ?A181, `D` = ?B181, `_#1` = ?C181, `Arity91` = ?D181, `J` = ?E181, `K` = ?F181, `_#2` = ?G181, `Arity92` = ?H181, `H` = ?I181, `S` = ?J181, `Cs0` = \[\[green(36), blue(36)\], \[green(36), blue(36)\]\], `All93` = `all([struct('$md:green', 36), struct('$md:blue', 36)], [struct('$md:green', 36), struct('$md:blue', 36)])`, `Item96` = ?K181, `_#3` = ?L181, `Arity98` = ?M181, `I94` = ?N181, `H95` = ?O181, `Before97` = ?P181, `New` = \[\[green(36), blue(36)\]\], `Set` = `set([struct('$md:green', 36), struct('$md:blue', 36)])`, `_#4` = ?Q181, `Arity99` = ?R181, `_#5` = ?S181, `Arity100` = ?T181, `Next` = \[never inspect(36), inspect(36), blue(36), green(36)\], `Met` = `met(never(struct('$md:inspect', 36)), struct('$md:inspect', 36), struct('$md:blue', 36), struct('$md:green', 36))`, `M` = ?U181, `_#6` = ?V181, `Arity101` = ?W181, `_#7` = ?X181, `Arity102` = ?Y181, `_#8` = ?Z181, `_#9` = ?A182, `Arity104` = ?B182, `I103` = ?C182, `Item103` = ?D182, `Ms0` = \[never blue(36), never green(36)\], `All105` = `all(never(struct('$md:blue', 36)), never(struct('$md:green', 36)))`, `Item108` = ?E182, `_#10` = ?F182, `Arity110` = ?G182, `I106` = ?H182, `H107` = ?I182, `Before109` = ?J182, `Ms` = \[never blue(36), never green(36)\]
 
@@ -4435,7 +4504,7 @@ Clause 90:
 
 ### cases:further(\[never blue(36), never green(36)\], \[never inspect(36), inspect(36), blue(36), green(36)\], \[\[green(36), blue(36)\]\], \[\[green(36), blue(36)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(36), `Ls` = \[never green(36)\], `Seen` = \[never inspect(36), inspect(36), blue(36), green(36)\], `New` = \[\[green(36), blue(36)\]\], `Cs` = \[\[green(36), blue(36)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 36), struct('$md:blue', 36)])`, `More` = more, `C` = ?K182, `_#0` = ?L182, `Arity111` = ?M182, `I` = ?N182, `_#1` = ?O182, `Arity112` = ?P182
 
@@ -4446,7 +4515,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(36), never green(36)\], \[never inspect(36), inspect(36), blue(36), green(36)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(36), never green(36)\], `Seen` = \[never inspect(36), inspect(36), blue(36), green(36)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 36)), never(struct('$md:green', 36)))`, `Old` = `old(never(struct('$md:inspect', 36)), struct('$md:inspect', 36), struct('$md:blue', 36), struct('$md:green', 36))`, `C` = ?Q182, `_#0` = ?R182, `Arity90` = ?S182, `I` = ?T182, `L` = ?U182, `D` = ?V182, `_#1` = ?W182, `Arity91` = ?X182, `J` = ?Y182, `K` = ?Z182, `_#2` = ?A183, `Arity92` = ?B183, `H` = ?C183, `S` = ?D183, `Cs0` = "\[\]", `All93` = all, `Item96` = ?E183, `_#3` = ?F183, `Arity98` = ?G183, `I94` = ?H183, `H95` = ?I183, `Before97` = ?J183, `New` = "\[\]", `Set` = set, `_#4` = ?K183, `Arity99` = ?L183, `_#5` = ?M183, `Arity100` = ?N183, `Next` = \[never inspect(36), inspect(36), blue(36), green(36), never blue(36), never green(36)\], `Met` = `met(never(struct('$md:inspect', 36)), struct('$md:inspect', 36), struct('$md:blue', 36), struct('$md:green', 36), never(struct('$md:blue', 36)), never(struct('$md:green', 36)))`, `M` = ?O183, `_#6` = ?P183, `Arity101` = ?Q183, `_#7` = ?R183, `Arity102` = ?S183, `_#8` = ?T183, `_#9` = ?U183, `Arity104` = ?V183, `I103` = ?W183, `Item103` = ?X183, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Y183, `_#10` = ?Z183, `Arity110` = ?A184, `I106` = ?B184, `H107` = ?C184, `Before109` = ?D184, `Ms` = "\[\]"
 
@@ -4473,7 +4542,7 @@ Clause 68, line 94:
 
 ### certain inspect(37)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(37), `Cs` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\]
 
@@ -4483,7 +4552,7 @@ Clause 105:
 
 ### cases:possible(inspect(37))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 37
 
@@ -4499,7 +4568,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(37), \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(37), `Cs` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\], `M` = never inspect(37), `_#0` = ?E184
 
@@ -4508,7 +4577,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(37)\], \[never inspect(37)\], \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(37)\], `Seen` = \[never inspect(37)\], `Cs` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\], `All` = `all(struct('$md:inspect', 37))`, `Old` = `old(never(struct('$md:inspect', 37)))`, `C` = ?F184, `_#0` = ?G184, `Arity90` = ?H184, `I` = ?I184, `L` = ?J184, `D` = ?K184, `_#1` = ?L184, `Arity91` = ?M184, `J` = ?N184, `K` = ?O184, `_#2` = ?P184, `Arity92` = ?Q184, `H` = ?R184, `S` = ?S184, `Cs0` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\]\], `All93` = `all([struct('$md:inspect', 37), never(struct('$md:blue', 37))], [struct('$md:inspect', 37), never(struct('$md:green', 37))])`, `Item96` = ?T184, `_#3` = ?U184, `Arity98` = ?V184, `I94` = ?W184, `H95` = ?X184, `Before97` = ?Y184, `New` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\]\], `Set` = `set([struct('$md:inspect', 37), never(struct('$md:blue', 37))], [struct('$md:inspect', 37), never(struct('$md:green', 37))])`, `_#4` = ?Z184, `Arity99` = ?A185, `_#5` = ?B185, `Arity100` = ?C185, `Next` = \[never inspect(37), inspect(37)\], `Met` = `met(never(struct('$md:inspect', 37)), struct('$md:inspect', 37))`, `M` = ?D185, `_#6` = ?E185, `Arity101` = ?F185, `_#7` = ?G185, `Arity102` = ?H185, `_#8` = ?I185, `_#9` = ?J185, `Arity104` = ?K185, `I103` = ?L185, `Item103` = ?M185, `Ms0` = \[blue(37), green(37)\], `All105` = `all(struct('$md:blue', 37), struct('$md:green', 37))`, `Item108` = ?N185, `_#10` = ?O185, `Arity110` = ?P185, `I106` = ?Q185, `H107` = ?R185, `Before109` = ?S185, `Ms` = \[blue(37), green(37)\]
 
@@ -4527,7 +4596,7 @@ Clause 90:
 
 ### cases:further(\[blue(37), green(37)\], \[never inspect(37), inspect(37)\], \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\]\], \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(37), `Ls` = \[green(37)\], `Seen` = \[never inspect(37), inspect(37)\], `New` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\]\], `Cs` = \[\[inspect(37), never blue(37)\], \[inspect(37), never green(37)\], \[green(37), blue(37)\]\], `Rest` = \[\[green(37), blue(37)\]\], `Set` = `set([struct('$md:inspect', 37), never(struct('$md:blue', 37))], [struct('$md:inspect', 37), never(struct('$md:green', 37))])`, `More` = `more([struct('$md:green', 37), struct('$md:blue', 37)])`, `C` = ?T185, `_#0` = ?U185, `Arity111` = ?V185, `I` = ?W185, `_#1` = ?X185, `Arity112` = ?Y185
 
@@ -4538,7 +4607,7 @@ Clause 92:
 
 ### cases:gather(\[blue(37), green(37)\], \[never inspect(37), inspect(37)\], \[\[green(37), blue(37)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(37), green(37)\], `Seen` = \[never inspect(37), inspect(37)\], `Cs` = \[\[green(37), blue(37)\]\], `All` = `all(struct('$md:blue', 37), struct('$md:green', 37))`, `Old` = `old(never(struct('$md:inspect', 37)), struct('$md:inspect', 37))`, `C` = ?Z185, `_#0` = ?A186, `Arity90` = ?B186, `I` = ?C186, `L` = ?D186, `D` = ?E186, `_#1` = ?F186, `Arity91` = ?G186, `J` = ?H186, `K` = ?I186, `_#2` = ?J186, `Arity92` = ?K186, `H` = ?L186, `S` = ?M186, `Cs0` = \[\[green(37), blue(37)\], \[green(37), blue(37)\]\], `All93` = `all([struct('$md:green', 37), struct('$md:blue', 37)], [struct('$md:green', 37), struct('$md:blue', 37)])`, `Item96` = ?N186, `_#3` = ?O186, `Arity98` = ?P186, `I94` = ?Q186, `H95` = ?R186, `Before97` = ?S186, `New` = \[\[green(37), blue(37)\]\], `Set` = `set([struct('$md:green', 37), struct('$md:blue', 37)])`, `_#4` = ?T186, `Arity99` = ?U186, `_#5` = ?V186, `Arity100` = ?W186, `Next` = \[never inspect(37), inspect(37), blue(37), green(37)\], `Met` = `met(never(struct('$md:inspect', 37)), struct('$md:inspect', 37), struct('$md:blue', 37), struct('$md:green', 37))`, `M` = ?X186, `_#6` = ?Y186, `Arity101` = ?Z186, `_#7` = ?A187, `Arity102` = ?B187, `_#8` = ?C187, `_#9` = ?D187, `Arity104` = ?E187, `I103` = ?F187, `Item103` = ?G187, `Ms0` = \[never blue(37), never green(37)\], `All105` = `all(never(struct('$md:blue', 37)), never(struct('$md:green', 37)))`, `Item108` = ?H187, `_#10` = ?I187, `Arity110` = ?J187, `I106` = ?K187, `H107` = ?L187, `Before109` = ?M187, `Ms` = \[never blue(37), never green(37)\]
 
@@ -4557,7 +4626,7 @@ Clause 90:
 
 ### cases:further(\[never blue(37), never green(37)\], \[never inspect(37), inspect(37), blue(37), green(37)\], \[\[green(37), blue(37)\]\], \[\[green(37), blue(37)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(37), `Ls` = \[never green(37)\], `Seen` = \[never inspect(37), inspect(37), blue(37), green(37)\], `New` = \[\[green(37), blue(37)\]\], `Cs` = \[\[green(37), blue(37)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 37), struct('$md:blue', 37)])`, `More` = more, `C` = ?N187, `_#0` = ?O187, `Arity111` = ?P187, `I` = ?Q187, `_#1` = ?R187, `Arity112` = ?S187
 
@@ -4568,7 +4637,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(37), never green(37)\], \[never inspect(37), inspect(37), blue(37), green(37)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(37), never green(37)\], `Seen` = \[never inspect(37), inspect(37), blue(37), green(37)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 37)), never(struct('$md:green', 37)))`, `Old` = `old(never(struct('$md:inspect', 37)), struct('$md:inspect', 37), struct('$md:blue', 37), struct('$md:green', 37))`, `C` = ?T187, `_#0` = ?U187, `Arity90` = ?V187, `I` = ?W187, `L` = ?X187, `D` = ?Y187, `_#1` = ?Z187, `Arity91` = ?A188, `J` = ?B188, `K` = ?C188, `_#2` = ?D188, `Arity92` = ?E188, `H` = ?F188, `S` = ?G188, `Cs0` = "\[\]", `All93` = all, `Item96` = ?H188, `_#3` = ?I188, `Arity98` = ?J188, `I94` = ?K188, `H95` = ?L188, `Before97` = ?M188, `New` = "\[\]", `Set` = set, `_#4` = ?N188, `Arity99` = ?O188, `_#5` = ?P188, `Arity100` = ?Q188, `Next` = \[never inspect(37), inspect(37), blue(37), green(37), never blue(37), never green(37)\], `Met` = `met(never(struct('$md:inspect', 37)), struct('$md:inspect', 37), struct('$md:blue', 37), struct('$md:green', 37), never(struct('$md:blue', 37)), never(struct('$md:green', 37)))`, `M` = ?R188, `_#6` = ?S188, `Arity101` = ?T188, `_#7` = ?U188, `Arity102` = ?V188, `_#8` = ?W188, `_#9` = ?X188, `Arity104` = ?Y188, `I103` = ?Z188, `Item103` = ?A189, `Ms0` = "\[\]", `All105` = all, `Item108` = ?B189, `_#10` = ?C189, `Arity110` = ?D189, `I106` = ?E189, `H107` = ?F189, `Before109` = ?G189, `Ms` = "\[\]"
 
@@ -4595,7 +4664,7 @@ Clause 68, line 94:
 
 ### certain inspect(38)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(38), `Cs` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\]
 
@@ -4605,7 +4674,7 @@ Clause 105:
 
 ### cases:possible(inspect(38))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 38
 
@@ -4621,7 +4690,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(38), \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(38), `Cs` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\], `M` = never inspect(38), `_#0` = ?H189
 
@@ -4630,7 +4699,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(38)\], \[never inspect(38)\], \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(38)\], `Seen` = \[never inspect(38)\], `Cs` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\], `All` = `all(struct('$md:inspect', 38))`, `Old` = `old(never(struct('$md:inspect', 38)))`, `C` = ?I189, `_#0` = ?J189, `Arity90` = ?K189, `I` = ?L189, `L` = ?M189, `D` = ?N189, `_#1` = ?O189, `Arity91` = ?P189, `J` = ?Q189, `K` = ?R189, `_#2` = ?S189, `Arity92` = ?T189, `H` = ?U189, `S` = ?V189, `Cs0` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\]\], `All93` = `all([struct('$md:inspect', 38), never(struct('$md:blue', 38))], [struct('$md:inspect', 38), never(struct('$md:green', 38))])`, `Item96` = ?W189, `_#3` = ?X189, `Arity98` = ?Y189, `I94` = ?Z189, `H95` = ?A190, `Before97` = ?B190, `New` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\]\], `Set` = `set([struct('$md:inspect', 38), never(struct('$md:blue', 38))], [struct('$md:inspect', 38), never(struct('$md:green', 38))])`, `_#4` = ?C190, `Arity99` = ?D190, `_#5` = ?E190, `Arity100` = ?F190, `Next` = \[never inspect(38), inspect(38)\], `Met` = `met(never(struct('$md:inspect', 38)), struct('$md:inspect', 38))`, `M` = ?G190, `_#6` = ?H190, `Arity101` = ?I190, `_#7` = ?J190, `Arity102` = ?K190, `_#8` = ?L190, `_#9` = ?M190, `Arity104` = ?N190, `I103` = ?O190, `Item103` = ?P190, `Ms0` = \[blue(38), green(38)\], `All105` = `all(struct('$md:blue', 38), struct('$md:green', 38))`, `Item108` = ?Q190, `_#10` = ?R190, `Arity110` = ?S190, `I106` = ?T190, `H107` = ?U190, `Before109` = ?V190, `Ms` = \[blue(38), green(38)\]
 
@@ -4649,7 +4718,7 @@ Clause 90:
 
 ### cases:further(\[blue(38), green(38)\], \[never inspect(38), inspect(38)\], \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\]\], \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(38), `Ls` = \[green(38)\], `Seen` = \[never inspect(38), inspect(38)\], `New` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\]\], `Cs` = \[\[inspect(38), never blue(38)\], \[inspect(38), never green(38)\], \[green(38), blue(38)\]\], `Rest` = \[\[green(38), blue(38)\]\], `Set` = `set([struct('$md:inspect', 38), never(struct('$md:blue', 38))], [struct('$md:inspect', 38), never(struct('$md:green', 38))])`, `More` = `more([struct('$md:green', 38), struct('$md:blue', 38)])`, `C` = ?W190, `_#0` = ?X190, `Arity111` = ?Y190, `I` = ?Z190, `_#1` = ?A191, `Arity112` = ?B191
 
@@ -4660,7 +4729,7 @@ Clause 92:
 
 ### cases:gather(\[blue(38), green(38)\], \[never inspect(38), inspect(38)\], \[\[green(38), blue(38)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(38), green(38)\], `Seen` = \[never inspect(38), inspect(38)\], `Cs` = \[\[green(38), blue(38)\]\], `All` = `all(struct('$md:blue', 38), struct('$md:green', 38))`, `Old` = `old(never(struct('$md:inspect', 38)), struct('$md:inspect', 38))`, `C` = ?C191, `_#0` = ?D191, `Arity90` = ?E191, `I` = ?F191, `L` = ?G191, `D` = ?H191, `_#1` = ?I191, `Arity91` = ?J191, `J` = ?K191, `K` = ?L191, `_#2` = ?M191, `Arity92` = ?N191, `H` = ?O191, `S` = ?P191, `Cs0` = \[\[green(38), blue(38)\], \[green(38), blue(38)\]\], `All93` = `all([struct('$md:green', 38), struct('$md:blue', 38)], [struct('$md:green', 38), struct('$md:blue', 38)])`, `Item96` = ?Q191, `_#3` = ?R191, `Arity98` = ?S191, `I94` = ?T191, `H95` = ?U191, `Before97` = ?V191, `New` = \[\[green(38), blue(38)\]\], `Set` = `set([struct('$md:green', 38), struct('$md:blue', 38)])`, `_#4` = ?W191, `Arity99` = ?X191, `_#5` = ?Y191, `Arity100` = ?Z191, `Next` = \[never inspect(38), inspect(38), blue(38), green(38)\], `Met` = `met(never(struct('$md:inspect', 38)), struct('$md:inspect', 38), struct('$md:blue', 38), struct('$md:green', 38))`, `M` = ?A192, `_#6` = ?B192, `Arity101` = ?C192, `_#7` = ?D192, `Arity102` = ?E192, `_#8` = ?F192, `_#9` = ?G192, `Arity104` = ?H192, `I103` = ?I192, `Item103` = ?J192, `Ms0` = \[never blue(38), never green(38)\], `All105` = `all(never(struct('$md:blue', 38)), never(struct('$md:green', 38)))`, `Item108` = ?K192, `_#10` = ?L192, `Arity110` = ?M192, `I106` = ?N192, `H107` = ?O192, `Before109` = ?P192, `Ms` = \[never blue(38), never green(38)\]
 
@@ -4679,7 +4748,7 @@ Clause 90:
 
 ### cases:further(\[never blue(38), never green(38)\], \[never inspect(38), inspect(38), blue(38), green(38)\], \[\[green(38), blue(38)\]\], \[\[green(38), blue(38)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(38), `Ls` = \[never green(38)\], `Seen` = \[never inspect(38), inspect(38), blue(38), green(38)\], `New` = \[\[green(38), blue(38)\]\], `Cs` = \[\[green(38), blue(38)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 38), struct('$md:blue', 38)])`, `More` = more, `C` = ?Q192, `_#0` = ?R192, `Arity111` = ?S192, `I` = ?T192, `_#1` = ?U192, `Arity112` = ?V192
 
@@ -4690,7 +4759,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(38), never green(38)\], \[never inspect(38), inspect(38), blue(38), green(38)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(38), never green(38)\], `Seen` = \[never inspect(38), inspect(38), blue(38), green(38)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 38)), never(struct('$md:green', 38)))`, `Old` = `old(never(struct('$md:inspect', 38)), struct('$md:inspect', 38), struct('$md:blue', 38), struct('$md:green', 38))`, `C` = ?W192, `_#0` = ?X192, `Arity90` = ?Y192, `I` = ?Z192, `L` = ?A193, `D` = ?B193, `_#1` = ?C193, `Arity91` = ?D193, `J` = ?E193, `K` = ?F193, `_#2` = ?G193, `Arity92` = ?H193, `H` = ?I193, `S` = ?J193, `Cs0` = "\[\]", `All93` = all, `Item96` = ?K193, `_#3` = ?L193, `Arity98` = ?M193, `I94` = ?N193, `H95` = ?O193, `Before97` = ?P193, `New` = "\[\]", `Set` = set, `_#4` = ?Q193, `Arity99` = ?R193, `_#5` = ?S193, `Arity100` = ?T193, `Next` = \[never inspect(38), inspect(38), blue(38), green(38), never blue(38), never green(38)\], `Met` = `met(never(struct('$md:inspect', 38)), struct('$md:inspect', 38), struct('$md:blue', 38), struct('$md:green', 38), never(struct('$md:blue', 38)), never(struct('$md:green', 38)))`, `M` = ?U193, `_#6` = ?V193, `Arity101` = ?W193, `_#7` = ?X193, `Arity102` = ?Y193, `_#8` = ?Z193, `_#9` = ?A194, `Arity104` = ?B194, `I103` = ?C194, `Item103` = ?D194, `Ms0` = "\[\]", `All105` = all, `Item108` = ?E194, `_#10` = ?F194, `Arity110` = ?G194, `I106` = ?H194, `H107` = ?I194, `Before109` = ?J194, `Ms` = "\[\]"
 
@@ -4717,7 +4786,7 @@ Clause 68, line 94:
 
 ### certain inspect(39)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(39), `Cs` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\]
 
@@ -4727,7 +4796,7 @@ Clause 105:
 
 ### cases:possible(inspect(39))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 39
 
@@ -4743,7 +4812,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(39), \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(39), `Cs` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\], `M` = never inspect(39), `_#0` = ?K194
 
@@ -4752,7 +4821,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(39)\], \[never inspect(39)\], \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(39)\], `Seen` = \[never inspect(39)\], `Cs` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\], `All` = `all(struct('$md:inspect', 39))`, `Old` = `old(never(struct('$md:inspect', 39)))`, `C` = ?L194, `_#0` = ?M194, `Arity90` = ?N194, `I` = ?O194, `L` = ?P194, `D` = ?Q194, `_#1` = ?R194, `Arity91` = ?S194, `J` = ?T194, `K` = ?U194, `_#2` = ?V194, `Arity92` = ?W194, `H` = ?X194, `S` = ?Y194, `Cs0` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\]\], `All93` = `all([struct('$md:inspect', 39), never(struct('$md:blue', 39))], [struct('$md:inspect', 39), never(struct('$md:green', 39))])`, `Item96` = ?Z194, `_#3` = ?A195, `Arity98` = ?B195, `I94` = ?C195, `H95` = ?D195, `Before97` = ?E195, `New` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\]\], `Set` = `set([struct('$md:inspect', 39), never(struct('$md:blue', 39))], [struct('$md:inspect', 39), never(struct('$md:green', 39))])`, `_#4` = ?F195, `Arity99` = ?G195, `_#5` = ?H195, `Arity100` = ?I195, `Next` = \[never inspect(39), inspect(39)\], `Met` = `met(never(struct('$md:inspect', 39)), struct('$md:inspect', 39))`, `M` = ?J195, `_#6` = ?K195, `Arity101` = ?L195, `_#7` = ?M195, `Arity102` = ?N195, `_#8` = ?O195, `_#9` = ?P195, `Arity104` = ?Q195, `I103` = ?R195, `Item103` = ?S195, `Ms0` = \[blue(39), green(39)\], `All105` = `all(struct('$md:blue', 39), struct('$md:green', 39))`, `Item108` = ?T195, `_#10` = ?U195, `Arity110` = ?V195, `I106` = ?W195, `H107` = ?X195, `Before109` = ?Y195, `Ms` = \[blue(39), green(39)\]
 
@@ -4771,7 +4840,7 @@ Clause 90:
 
 ### cases:further(\[blue(39), green(39)\], \[never inspect(39), inspect(39)\], \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\]\], \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(39), `Ls` = \[green(39)\], `Seen` = \[never inspect(39), inspect(39)\], `New` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\]\], `Cs` = \[\[inspect(39), never blue(39)\], \[inspect(39), never green(39)\], \[green(39), blue(39)\]\], `Rest` = \[\[green(39), blue(39)\]\], `Set` = `set([struct('$md:inspect', 39), never(struct('$md:blue', 39))], [struct('$md:inspect', 39), never(struct('$md:green', 39))])`, `More` = `more([struct('$md:green', 39), struct('$md:blue', 39)])`, `C` = ?Z195, `_#0` = ?A196, `Arity111` = ?B196, `I` = ?C196, `_#1` = ?D196, `Arity112` = ?E196
 
@@ -4782,7 +4851,7 @@ Clause 92:
 
 ### cases:gather(\[blue(39), green(39)\], \[never inspect(39), inspect(39)\], \[\[green(39), blue(39)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(39), green(39)\], `Seen` = \[never inspect(39), inspect(39)\], `Cs` = \[\[green(39), blue(39)\]\], `All` = `all(struct('$md:blue', 39), struct('$md:green', 39))`, `Old` = `old(never(struct('$md:inspect', 39)), struct('$md:inspect', 39))`, `C` = ?F196, `_#0` = ?G196, `Arity90` = ?H196, `I` = ?I196, `L` = ?J196, `D` = ?K196, `_#1` = ?L196, `Arity91` = ?M196, `J` = ?N196, `K` = ?O196, `_#2` = ?P196, `Arity92` = ?Q196, `H` = ?R196, `S` = ?S196, `Cs0` = \[\[green(39), blue(39)\], \[green(39), blue(39)\]\], `All93` = `all([struct('$md:green', 39), struct('$md:blue', 39)], [struct('$md:green', 39), struct('$md:blue', 39)])`, `Item96` = ?T196, `_#3` = ?U196, `Arity98` = ?V196, `I94` = ?W196, `H95` = ?X196, `Before97` = ?Y196, `New` = \[\[green(39), blue(39)\]\], `Set` = `set([struct('$md:green', 39), struct('$md:blue', 39)])`, `_#4` = ?Z196, `Arity99` = ?A197, `_#5` = ?B197, `Arity100` = ?C197, `Next` = \[never inspect(39), inspect(39), blue(39), green(39)\], `Met` = `met(never(struct('$md:inspect', 39)), struct('$md:inspect', 39), struct('$md:blue', 39), struct('$md:green', 39))`, `M` = ?D197, `_#6` = ?E197, `Arity101` = ?F197, `_#7` = ?G197, `Arity102` = ?H197, `_#8` = ?I197, `_#9` = ?J197, `Arity104` = ?K197, `I103` = ?L197, `Item103` = ?M197, `Ms0` = \[never blue(39), never green(39)\], `All105` = `all(never(struct('$md:blue', 39)), never(struct('$md:green', 39)))`, `Item108` = ?N197, `_#10` = ?O197, `Arity110` = ?P197, `I106` = ?Q197, `H107` = ?R197, `Before109` = ?S197, `Ms` = \[never blue(39), never green(39)\]
 
@@ -4801,7 +4870,7 @@ Clause 90:
 
 ### cases:further(\[never blue(39), never green(39)\], \[never inspect(39), inspect(39), blue(39), green(39)\], \[\[green(39), blue(39)\]\], \[\[green(39), blue(39)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(39), `Ls` = \[never green(39)\], `Seen` = \[never inspect(39), inspect(39), blue(39), green(39)\], `New` = \[\[green(39), blue(39)\]\], `Cs` = \[\[green(39), blue(39)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 39), struct('$md:blue', 39)])`, `More` = more, `C` = ?T197, `_#0` = ?U197, `Arity111` = ?V197, `I` = ?W197, `_#1` = ?X197, `Arity112` = ?Y197
 
@@ -4812,7 +4881,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(39), never green(39)\], \[never inspect(39), inspect(39), blue(39), green(39)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(39), never green(39)\], `Seen` = \[never inspect(39), inspect(39), blue(39), green(39)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 39)), never(struct('$md:green', 39)))`, `Old` = `old(never(struct('$md:inspect', 39)), struct('$md:inspect', 39), struct('$md:blue', 39), struct('$md:green', 39))`, `C` = ?Z197, `_#0` = ?A198, `Arity90` = ?B198, `I` = ?C198, `L` = ?D198, `D` = ?E198, `_#1` = ?F198, `Arity91` = ?G198, `J` = ?H198, `K` = ?I198, `_#2` = ?J198, `Arity92` = ?K198, `H` = ?L198, `S` = ?M198, `Cs0` = "\[\]", `All93` = all, `Item96` = ?N198, `_#3` = ?O198, `Arity98` = ?P198, `I94` = ?Q198, `H95` = ?R198, `Before97` = ?S198, `New` = "\[\]", `Set` = set, `_#4` = ?T198, `Arity99` = ?U198, `_#5` = ?V198, `Arity100` = ?W198, `Next` = \[never inspect(39), inspect(39), blue(39), green(39), never blue(39), never green(39)\], `Met` = `met(never(struct('$md:inspect', 39)), struct('$md:inspect', 39), struct('$md:blue', 39), struct('$md:green', 39), never(struct('$md:blue', 39)), never(struct('$md:green', 39)))`, `M` = ?X198, `_#6` = ?Y198, `Arity101` = ?Z198, `_#7` = ?A199, `Arity102` = ?B199, `_#8` = ?C199, `_#9` = ?D199, `Arity104` = ?E199, `I103` = ?F199, `Item103` = ?G199, `Ms0` = "\[\]", `All105` = all, `Item108` = ?H199, `_#10` = ?I199, `Arity110` = ?J199, `I106` = ?K199, `H107` = ?L199, `Before109` = ?M199, `Ms` = "\[\]"
 
@@ -4839,7 +4908,7 @@ Clause 68, line 94:
 
 ### certain inspect(40)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(40), `Cs` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\]
 
@@ -4849,7 +4918,7 @@ Clause 105:
 
 ### cases:possible(inspect(40))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 40
 
@@ -4865,7 +4934,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(40), \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(40), `Cs` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\], `M` = never inspect(40), `_#0` = ?N199
 
@@ -4874,7 +4943,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(40)\], \[never inspect(40)\], \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(40)\], `Seen` = \[never inspect(40)\], `Cs` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\], `All` = `all(struct('$md:inspect', 40))`, `Old` = `old(never(struct('$md:inspect', 40)))`, `C` = ?O199, `_#0` = ?P199, `Arity90` = ?Q199, `I` = ?R199, `L` = ?S199, `D` = ?T199, `_#1` = ?U199, `Arity91` = ?V199, `J` = ?W199, `K` = ?X199, `_#2` = ?Y199, `Arity92` = ?Z199, `H` = ?A200, `S` = ?B200, `Cs0` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\]\], `All93` = `all([struct('$md:inspect', 40), never(struct('$md:blue', 40))], [struct('$md:inspect', 40), never(struct('$md:green', 40))])`, `Item96` = ?C200, `_#3` = ?D200, `Arity98` = ?E200, `I94` = ?F200, `H95` = ?G200, `Before97` = ?H200, `New` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\]\], `Set` = `set([struct('$md:inspect', 40), never(struct('$md:blue', 40))], [struct('$md:inspect', 40), never(struct('$md:green', 40))])`, `_#4` = ?I200, `Arity99` = ?J200, `_#5` = ?K200, `Arity100` = ?L200, `Next` = \[never inspect(40), inspect(40)\], `Met` = `met(never(struct('$md:inspect', 40)), struct('$md:inspect', 40))`, `M` = ?M200, `_#6` = ?N200, `Arity101` = ?O200, `_#7` = ?P200, `Arity102` = ?Q200, `_#8` = ?R200, `_#9` = ?S200, `Arity104` = ?T200, `I103` = ?U200, `Item103` = ?V200, `Ms0` = \[blue(40), green(40)\], `All105` = `all(struct('$md:blue', 40), struct('$md:green', 40))`, `Item108` = ?W200, `_#10` = ?X200, `Arity110` = ?Y200, `I106` = ?Z200, `H107` = ?A201, `Before109` = ?B201, `Ms` = \[blue(40), green(40)\]
 
@@ -4893,7 +4962,7 @@ Clause 90:
 
 ### cases:further(\[blue(40), green(40)\], \[never inspect(40), inspect(40)\], \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\]\], \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(40), `Ls` = \[green(40)\], `Seen` = \[never inspect(40), inspect(40)\], `New` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\]\], `Cs` = \[\[inspect(40), never blue(40)\], \[inspect(40), never green(40)\], \[green(40), blue(40)\]\], `Rest` = \[\[green(40), blue(40)\]\], `Set` = `set([struct('$md:inspect', 40), never(struct('$md:blue', 40))], [struct('$md:inspect', 40), never(struct('$md:green', 40))])`, `More` = `more([struct('$md:green', 40), struct('$md:blue', 40)])`, `C` = ?C201, `_#0` = ?D201, `Arity111` = ?E201, `I` = ?F201, `_#1` = ?G201, `Arity112` = ?H201
 
@@ -4904,7 +4973,7 @@ Clause 92:
 
 ### cases:gather(\[blue(40), green(40)\], \[never inspect(40), inspect(40)\], \[\[green(40), blue(40)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(40), green(40)\], `Seen` = \[never inspect(40), inspect(40)\], `Cs` = \[\[green(40), blue(40)\]\], `All` = `all(struct('$md:blue', 40), struct('$md:green', 40))`, `Old` = `old(never(struct('$md:inspect', 40)), struct('$md:inspect', 40))`, `C` = ?I201, `_#0` = ?J201, `Arity90` = ?K201, `I` = ?L201, `L` = ?M201, `D` = ?N201, `_#1` = ?O201, `Arity91` = ?P201, `J` = ?Q201, `K` = ?R201, `_#2` = ?S201, `Arity92` = ?T201, `H` = ?U201, `S` = ?V201, `Cs0` = \[\[green(40), blue(40)\], \[green(40), blue(40)\]\], `All93` = `all([struct('$md:green', 40), struct('$md:blue', 40)], [struct('$md:green', 40), struct('$md:blue', 40)])`, `Item96` = ?W201, `_#3` = ?X201, `Arity98` = ?Y201, `I94` = ?Z201, `H95` = ?A202, `Before97` = ?B202, `New` = \[\[green(40), blue(40)\]\], `Set` = `set([struct('$md:green', 40), struct('$md:blue', 40)])`, `_#4` = ?C202, `Arity99` = ?D202, `_#5` = ?E202, `Arity100` = ?F202, `Next` = \[never inspect(40), inspect(40), blue(40), green(40)\], `Met` = `met(never(struct('$md:inspect', 40)), struct('$md:inspect', 40), struct('$md:blue', 40), struct('$md:green', 40))`, `M` = ?G202, `_#6` = ?H202, `Arity101` = ?I202, `_#7` = ?J202, `Arity102` = ?K202, `_#8` = ?L202, `_#9` = ?M202, `Arity104` = ?N202, `I103` = ?O202, `Item103` = ?P202, `Ms0` = \[never blue(40), never green(40)\], `All105` = `all(never(struct('$md:blue', 40)), never(struct('$md:green', 40)))`, `Item108` = ?Q202, `_#10` = ?R202, `Arity110` = ?S202, `I106` = ?T202, `H107` = ?U202, `Before109` = ?V202, `Ms` = \[never blue(40), never green(40)\]
 
@@ -4923,7 +4992,7 @@ Clause 90:
 
 ### cases:further(\[never blue(40), never green(40)\], \[never inspect(40), inspect(40), blue(40), green(40)\], \[\[green(40), blue(40)\]\], \[\[green(40), blue(40)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(40), `Ls` = \[never green(40)\], `Seen` = \[never inspect(40), inspect(40), blue(40), green(40)\], `New` = \[\[green(40), blue(40)\]\], `Cs` = \[\[green(40), blue(40)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 40), struct('$md:blue', 40)])`, `More` = more, `C` = ?W202, `_#0` = ?X202, `Arity111` = ?Y202, `I` = ?Z202, `_#1` = ?A203, `Arity112` = ?B203
 
@@ -4934,7 +5003,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(40), never green(40)\], \[never inspect(40), inspect(40), blue(40), green(40)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(40), never green(40)\], `Seen` = \[never inspect(40), inspect(40), blue(40), green(40)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 40)), never(struct('$md:green', 40)))`, `Old` = `old(never(struct('$md:inspect', 40)), struct('$md:inspect', 40), struct('$md:blue', 40), struct('$md:green', 40))`, `C` = ?C203, `_#0` = ?D203, `Arity90` = ?E203, `I` = ?F203, `L` = ?G203, `D` = ?H203, `_#1` = ?I203, `Arity91` = ?J203, `J` = ?K203, `K` = ?L203, `_#2` = ?M203, `Arity92` = ?N203, `H` = ?O203, `S` = ?P203, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Q203, `_#3` = ?R203, `Arity98` = ?S203, `I94` = ?T203, `H95` = ?U203, `Before97` = ?V203, `New` = "\[\]", `Set` = set, `_#4` = ?W203, `Arity99` = ?X203, `_#5` = ?Y203, `Arity100` = ?Z203, `Next` = \[never inspect(40), inspect(40), blue(40), green(40), never blue(40), never green(40)\], `Met` = `met(never(struct('$md:inspect', 40)), struct('$md:inspect', 40), struct('$md:blue', 40), struct('$md:green', 40), never(struct('$md:blue', 40)), never(struct('$md:green', 40)))`, `M` = ?A204, `_#6` = ?B204, `Arity101` = ?C204, `_#7` = ?D204, `Arity102` = ?E204, `_#8` = ?F204, `_#9` = ?G204, `Arity104` = ?H204, `I103` = ?I204, `Item103` = ?J204, `Ms0` = "\[\]", `All105` = all, `Item108` = ?K204, `_#10` = ?L204, `Arity110` = ?M204, `I106` = ?N204, `H107` = ?O204, `Before109` = ?P204, `Ms` = "\[\]"
 
@@ -4961,7 +5030,7 @@ Clause 68, line 94:
 
 ### certain inspect(41)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(41), `Cs` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\]
 
@@ -4971,7 +5040,7 @@ Clause 105:
 
 ### cases:possible(inspect(41))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 41
 
@@ -4987,7 +5056,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(41), \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(41), `Cs` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\], `M` = never inspect(41), `_#0` = ?Q204
 
@@ -4996,7 +5065,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(41)\], \[never inspect(41)\], \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(41)\], `Seen` = \[never inspect(41)\], `Cs` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\], `All` = `all(struct('$md:inspect', 41))`, `Old` = `old(never(struct('$md:inspect', 41)))`, `C` = ?R204, `_#0` = ?S204, `Arity90` = ?T204, `I` = ?U204, `L` = ?V204, `D` = ?W204, `_#1` = ?X204, `Arity91` = ?Y204, `J` = ?Z204, `K` = ?A205, `_#2` = ?B205, `Arity92` = ?C205, `H` = ?D205, `S` = ?E205, `Cs0` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\]\], `All93` = `all([struct('$md:inspect', 41), never(struct('$md:blue', 41))], [struct('$md:inspect', 41), never(struct('$md:green', 41))])`, `Item96` = ?F205, `_#3` = ?G205, `Arity98` = ?H205, `I94` = ?I205, `H95` = ?J205, `Before97` = ?K205, `New` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\]\], `Set` = `set([struct('$md:inspect', 41), never(struct('$md:blue', 41))], [struct('$md:inspect', 41), never(struct('$md:green', 41))])`, `_#4` = ?L205, `Arity99` = ?M205, `_#5` = ?N205, `Arity100` = ?O205, `Next` = \[never inspect(41), inspect(41)\], `Met` = `met(never(struct('$md:inspect', 41)), struct('$md:inspect', 41))`, `M` = ?P205, `_#6` = ?Q205, `Arity101` = ?R205, `_#7` = ?S205, `Arity102` = ?T205, `_#8` = ?U205, `_#9` = ?V205, `Arity104` = ?W205, `I103` = ?X205, `Item103` = ?Y205, `Ms0` = \[blue(41), green(41)\], `All105` = `all(struct('$md:blue', 41), struct('$md:green', 41))`, `Item108` = ?Z205, `_#10` = ?A206, `Arity110` = ?B206, `I106` = ?C206, `H107` = ?D206, `Before109` = ?E206, `Ms` = \[blue(41), green(41)\]
 
@@ -5015,7 +5084,7 @@ Clause 90:
 
 ### cases:further(\[blue(41), green(41)\], \[never inspect(41), inspect(41)\], \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\]\], \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(41), `Ls` = \[green(41)\], `Seen` = \[never inspect(41), inspect(41)\], `New` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\]\], `Cs` = \[\[inspect(41), never blue(41)\], \[inspect(41), never green(41)\], \[green(41), blue(41)\]\], `Rest` = \[\[green(41), blue(41)\]\], `Set` = `set([struct('$md:inspect', 41), never(struct('$md:blue', 41))], [struct('$md:inspect', 41), never(struct('$md:green', 41))])`, `More` = `more([struct('$md:green', 41), struct('$md:blue', 41)])`, `C` = ?F206, `_#0` = ?G206, `Arity111` = ?H206, `I` = ?I206, `_#1` = ?J206, `Arity112` = ?K206
 
@@ -5026,7 +5095,7 @@ Clause 92:
 
 ### cases:gather(\[blue(41), green(41)\], \[never inspect(41), inspect(41)\], \[\[green(41), blue(41)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(41), green(41)\], `Seen` = \[never inspect(41), inspect(41)\], `Cs` = \[\[green(41), blue(41)\]\], `All` = `all(struct('$md:blue', 41), struct('$md:green', 41))`, `Old` = `old(never(struct('$md:inspect', 41)), struct('$md:inspect', 41))`, `C` = ?L206, `_#0` = ?M206, `Arity90` = ?N206, `I` = ?O206, `L` = ?P206, `D` = ?Q206, `_#1` = ?R206, `Arity91` = ?S206, `J` = ?T206, `K` = ?U206, `_#2` = ?V206, `Arity92` = ?W206, `H` = ?X206, `S` = ?Y206, `Cs0` = \[\[green(41), blue(41)\], \[green(41), blue(41)\]\], `All93` = `all([struct('$md:green', 41), struct('$md:blue', 41)], [struct('$md:green', 41), struct('$md:blue', 41)])`, `Item96` = ?Z206, `_#3` = ?A207, `Arity98` = ?B207, `I94` = ?C207, `H95` = ?D207, `Before97` = ?E207, `New` = \[\[green(41), blue(41)\]\], `Set` = `set([struct('$md:green', 41), struct('$md:blue', 41)])`, `_#4` = ?F207, `Arity99` = ?G207, `_#5` = ?H207, `Arity100` = ?I207, `Next` = \[never inspect(41), inspect(41), blue(41), green(41)\], `Met` = `met(never(struct('$md:inspect', 41)), struct('$md:inspect', 41), struct('$md:blue', 41), struct('$md:green', 41))`, `M` = ?J207, `_#6` = ?K207, `Arity101` = ?L207, `_#7` = ?M207, `Arity102` = ?N207, `_#8` = ?O207, `_#9` = ?P207, `Arity104` = ?Q207, `I103` = ?R207, `Item103` = ?S207, `Ms0` = \[never blue(41), never green(41)\], `All105` = `all(never(struct('$md:blue', 41)), never(struct('$md:green', 41)))`, `Item108` = ?T207, `_#10` = ?U207, `Arity110` = ?V207, `I106` = ?W207, `H107` = ?X207, `Before109` = ?Y207, `Ms` = \[never blue(41), never green(41)\]
 
@@ -5045,7 +5114,7 @@ Clause 90:
 
 ### cases:further(\[never blue(41), never green(41)\], \[never inspect(41), inspect(41), blue(41), green(41)\], \[\[green(41), blue(41)\]\], \[\[green(41), blue(41)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(41), `Ls` = \[never green(41)\], `Seen` = \[never inspect(41), inspect(41), blue(41), green(41)\], `New` = \[\[green(41), blue(41)\]\], `Cs` = \[\[green(41), blue(41)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 41), struct('$md:blue', 41)])`, `More` = more, `C` = ?Z207, `_#0` = ?A208, `Arity111` = ?B208, `I` = ?C208, `_#1` = ?D208, `Arity112` = ?E208
 
@@ -5056,7 +5125,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(41), never green(41)\], \[never inspect(41), inspect(41), blue(41), green(41)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(41), never green(41)\], `Seen` = \[never inspect(41), inspect(41), blue(41), green(41)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 41)), never(struct('$md:green', 41)))`, `Old` = `old(never(struct('$md:inspect', 41)), struct('$md:inspect', 41), struct('$md:blue', 41), struct('$md:green', 41))`, `C` = ?F208, `_#0` = ?G208, `Arity90` = ?H208, `I` = ?I208, `L` = ?J208, `D` = ?K208, `_#1` = ?L208, `Arity91` = ?M208, `J` = ?N208, `K` = ?O208, `_#2` = ?P208, `Arity92` = ?Q208, `H` = ?R208, `S` = ?S208, `Cs0` = "\[\]", `All93` = all, `Item96` = ?T208, `_#3` = ?U208, `Arity98` = ?V208, `I94` = ?W208, `H95` = ?X208, `Before97` = ?Y208, `New` = "\[\]", `Set` = set, `_#4` = ?Z208, `Arity99` = ?A209, `_#5` = ?B209, `Arity100` = ?C209, `Next` = \[never inspect(41), inspect(41), blue(41), green(41), never blue(41), never green(41)\], `Met` = `met(never(struct('$md:inspect', 41)), struct('$md:inspect', 41), struct('$md:blue', 41), struct('$md:green', 41), never(struct('$md:blue', 41)), never(struct('$md:green', 41)))`, `M` = ?D209, `_#6` = ?E209, `Arity101` = ?F209, `_#7` = ?G209, `Arity102` = ?H209, `_#8` = ?I209, `_#9` = ?J209, `Arity104` = ?K209, `I103` = ?L209, `Item103` = ?M209, `Ms0` = "\[\]", `All105` = all, `Item108` = ?N209, `_#10` = ?O209, `Arity110` = ?P209, `I106` = ?Q209, `H107` = ?R209, `Before109` = ?S209, `Ms` = "\[\]"
 
@@ -5083,7 +5152,7 @@ Clause 68, line 94:
 
 ### certain inspect(42)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(42), `Cs` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\]
 
@@ -5093,7 +5162,7 @@ Clause 105:
 
 ### cases:possible(inspect(42))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 42
 
@@ -5109,7 +5178,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(42), \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(42), `Cs` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\], `M` = never inspect(42), `_#0` = ?T209
 
@@ -5118,7 +5187,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(42)\], \[never inspect(42)\], \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(42)\], `Seen` = \[never inspect(42)\], `Cs` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\], `All` = `all(struct('$md:inspect', 42))`, `Old` = `old(never(struct('$md:inspect', 42)))`, `C` = ?U209, `_#0` = ?V209, `Arity90` = ?W209, `I` = ?X209, `L` = ?Y209, `D` = ?Z209, `_#1` = ?A210, `Arity91` = ?B210, `J` = ?C210, `K` = ?D210, `_#2` = ?E210, `Arity92` = ?F210, `H` = ?G210, `S` = ?H210, `Cs0` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\]\], `All93` = `all([struct('$md:inspect', 42), never(struct('$md:blue', 42))], [struct('$md:inspect', 42), never(struct('$md:green', 42))])`, `Item96` = ?I210, `_#3` = ?J210, `Arity98` = ?K210, `I94` = ?L210, `H95` = ?M210, `Before97` = ?N210, `New` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\]\], `Set` = `set([struct('$md:inspect', 42), never(struct('$md:blue', 42))], [struct('$md:inspect', 42), never(struct('$md:green', 42))])`, `_#4` = ?O210, `Arity99` = ?P210, `_#5` = ?Q210, `Arity100` = ?R210, `Next` = \[never inspect(42), inspect(42)\], `Met` = `met(never(struct('$md:inspect', 42)), struct('$md:inspect', 42))`, `M` = ?S210, `_#6` = ?T210, `Arity101` = ?U210, `_#7` = ?V210, `Arity102` = ?W210, `_#8` = ?X210, `_#9` = ?Y210, `Arity104` = ?Z210, `I103` = ?A211, `Item103` = ?B211, `Ms0` = \[blue(42), green(42)\], `All105` = `all(struct('$md:blue', 42), struct('$md:green', 42))`, `Item108` = ?C211, `_#10` = ?D211, `Arity110` = ?E211, `I106` = ?F211, `H107` = ?G211, `Before109` = ?H211, `Ms` = \[blue(42), green(42)\]
 
@@ -5137,7 +5206,7 @@ Clause 90:
 
 ### cases:further(\[blue(42), green(42)\], \[never inspect(42), inspect(42)\], \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\]\], \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(42), `Ls` = \[green(42)\], `Seen` = \[never inspect(42), inspect(42)\], `New` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\]\], `Cs` = \[\[inspect(42), never blue(42)\], \[inspect(42), never green(42)\], \[green(42), blue(42)\]\], `Rest` = \[\[green(42), blue(42)\]\], `Set` = `set([struct('$md:inspect', 42), never(struct('$md:blue', 42))], [struct('$md:inspect', 42), never(struct('$md:green', 42))])`, `More` = `more([struct('$md:green', 42), struct('$md:blue', 42)])`, `C` = ?I211, `_#0` = ?J211, `Arity111` = ?K211, `I` = ?L211, `_#1` = ?M211, `Arity112` = ?N211
 
@@ -5148,7 +5217,7 @@ Clause 92:
 
 ### cases:gather(\[blue(42), green(42)\], \[never inspect(42), inspect(42)\], \[\[green(42), blue(42)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(42), green(42)\], `Seen` = \[never inspect(42), inspect(42)\], `Cs` = \[\[green(42), blue(42)\]\], `All` = `all(struct('$md:blue', 42), struct('$md:green', 42))`, `Old` = `old(never(struct('$md:inspect', 42)), struct('$md:inspect', 42))`, `C` = ?O211, `_#0` = ?P211, `Arity90` = ?Q211, `I` = ?R211, `L` = ?S211, `D` = ?T211, `_#1` = ?U211, `Arity91` = ?V211, `J` = ?W211, `K` = ?X211, `_#2` = ?Y211, `Arity92` = ?Z211, `H` = ?A212, `S` = ?B212, `Cs0` = \[\[green(42), blue(42)\], \[green(42), blue(42)\]\], `All93` = `all([struct('$md:green', 42), struct('$md:blue', 42)], [struct('$md:green', 42), struct('$md:blue', 42)])`, `Item96` = ?C212, `_#3` = ?D212, `Arity98` = ?E212, `I94` = ?F212, `H95` = ?G212, `Before97` = ?H212, `New` = \[\[green(42), blue(42)\]\], `Set` = `set([struct('$md:green', 42), struct('$md:blue', 42)])`, `_#4` = ?I212, `Arity99` = ?J212, `_#5` = ?K212, `Arity100` = ?L212, `Next` = \[never inspect(42), inspect(42), blue(42), green(42)\], `Met` = `met(never(struct('$md:inspect', 42)), struct('$md:inspect', 42), struct('$md:blue', 42), struct('$md:green', 42))`, `M` = ?M212, `_#6` = ?N212, `Arity101` = ?O212, `_#7` = ?P212, `Arity102` = ?Q212, `_#8` = ?R212, `_#9` = ?S212, `Arity104` = ?T212, `I103` = ?U212, `Item103` = ?V212, `Ms0` = \[never blue(42), never green(42)\], `All105` = `all(never(struct('$md:blue', 42)), never(struct('$md:green', 42)))`, `Item108` = ?W212, `_#10` = ?X212, `Arity110` = ?Y212, `I106` = ?Z212, `H107` = ?A213, `Before109` = ?B213, `Ms` = \[never blue(42), never green(42)\]
 
@@ -5167,7 +5236,7 @@ Clause 90:
 
 ### cases:further(\[never blue(42), never green(42)\], \[never inspect(42), inspect(42), blue(42), green(42)\], \[\[green(42), blue(42)\]\], \[\[green(42), blue(42)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(42), `Ls` = \[never green(42)\], `Seen` = \[never inspect(42), inspect(42), blue(42), green(42)\], `New` = \[\[green(42), blue(42)\]\], `Cs` = \[\[green(42), blue(42)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 42), struct('$md:blue', 42)])`, `More` = more, `C` = ?C213, `_#0` = ?D213, `Arity111` = ?E213, `I` = ?F213, `_#1` = ?G213, `Arity112` = ?H213
 
@@ -5178,7 +5247,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(42), never green(42)\], \[never inspect(42), inspect(42), blue(42), green(42)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(42), never green(42)\], `Seen` = \[never inspect(42), inspect(42), blue(42), green(42)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 42)), never(struct('$md:green', 42)))`, `Old` = `old(never(struct('$md:inspect', 42)), struct('$md:inspect', 42), struct('$md:blue', 42), struct('$md:green', 42))`, `C` = ?I213, `_#0` = ?J213, `Arity90` = ?K213, `I` = ?L213, `L` = ?M213, `D` = ?N213, `_#1` = ?O213, `Arity91` = ?P213, `J` = ?Q213, `K` = ?R213, `_#2` = ?S213, `Arity92` = ?T213, `H` = ?U213, `S` = ?V213, `Cs0` = "\[\]", `All93` = all, `Item96` = ?W213, `_#3` = ?X213, `Arity98` = ?Y213, `I94` = ?Z213, `H95` = ?A214, `Before97` = ?B214, `New` = "\[\]", `Set` = set, `_#4` = ?C214, `Arity99` = ?D214, `_#5` = ?E214, `Arity100` = ?F214, `Next` = \[never inspect(42), inspect(42), blue(42), green(42), never blue(42), never green(42)\], `Met` = `met(never(struct('$md:inspect', 42)), struct('$md:inspect', 42), struct('$md:blue', 42), struct('$md:green', 42), never(struct('$md:blue', 42)), never(struct('$md:green', 42)))`, `M` = ?G214, `_#6` = ?H214, `Arity101` = ?I214, `_#7` = ?J214, `Arity102` = ?K214, `_#8` = ?L214, `_#9` = ?M214, `Arity104` = ?N214, `I103` = ?O214, `Item103` = ?P214, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Q214, `_#10` = ?R214, `Arity110` = ?S214, `I106` = ?T214, `H107` = ?U214, `Before109` = ?V214, `Ms` = "\[\]"
 
@@ -5205,7 +5274,7 @@ Clause 68, line 94:
 
 ### certain inspect(43)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(43), `Cs` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\]
 
@@ -5215,7 +5284,7 @@ Clause 105:
 
 ### cases:possible(inspect(43))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 43
 
@@ -5231,7 +5300,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(43), \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(43), `Cs` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\], `M` = never inspect(43), `_#0` = ?W214
 
@@ -5240,7 +5309,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(43)\], \[never inspect(43)\], \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(43)\], `Seen` = \[never inspect(43)\], `Cs` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\], `All` = `all(struct('$md:inspect', 43))`, `Old` = `old(never(struct('$md:inspect', 43)))`, `C` = ?X214, `_#0` = ?Y214, `Arity90` = ?Z214, `I` = ?A215, `L` = ?B215, `D` = ?C215, `_#1` = ?D215, `Arity91` = ?E215, `J` = ?F215, `K` = ?G215, `_#2` = ?H215, `Arity92` = ?I215, `H` = ?J215, `S` = ?K215, `Cs0` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\]\], `All93` = `all([struct('$md:inspect', 43), never(struct('$md:blue', 43))], [struct('$md:inspect', 43), never(struct('$md:green', 43))])`, `Item96` = ?L215, `_#3` = ?M215, `Arity98` = ?N215, `I94` = ?O215, `H95` = ?P215, `Before97` = ?Q215, `New` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\]\], `Set` = `set([struct('$md:inspect', 43), never(struct('$md:blue', 43))], [struct('$md:inspect', 43), never(struct('$md:green', 43))])`, `_#4` = ?R215, `Arity99` = ?S215, `_#5` = ?T215, `Arity100` = ?U215, `Next` = \[never inspect(43), inspect(43)\], `Met` = `met(never(struct('$md:inspect', 43)), struct('$md:inspect', 43))`, `M` = ?V215, `_#6` = ?W215, `Arity101` = ?X215, `_#7` = ?Y215, `Arity102` = ?Z215, `_#8` = ?A216, `_#9` = ?B216, `Arity104` = ?C216, `I103` = ?D216, `Item103` = ?E216, `Ms0` = \[blue(43), green(43)\], `All105` = `all(struct('$md:blue', 43), struct('$md:green', 43))`, `Item108` = ?F216, `_#10` = ?G216, `Arity110` = ?H216, `I106` = ?I216, `H107` = ?J216, `Before109` = ?K216, `Ms` = \[blue(43), green(43)\]
 
@@ -5259,7 +5328,7 @@ Clause 90:
 
 ### cases:further(\[blue(43), green(43)\], \[never inspect(43), inspect(43)\], \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\]\], \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(43), `Ls` = \[green(43)\], `Seen` = \[never inspect(43), inspect(43)\], `New` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\]\], `Cs` = \[\[inspect(43), never blue(43)\], \[inspect(43), never green(43)\], \[green(43), blue(43)\]\], `Rest` = \[\[green(43), blue(43)\]\], `Set` = `set([struct('$md:inspect', 43), never(struct('$md:blue', 43))], [struct('$md:inspect', 43), never(struct('$md:green', 43))])`, `More` = `more([struct('$md:green', 43), struct('$md:blue', 43)])`, `C` = ?L216, `_#0` = ?M216, `Arity111` = ?N216, `I` = ?O216, `_#1` = ?P216, `Arity112` = ?Q216
 
@@ -5270,7 +5339,7 @@ Clause 92:
 
 ### cases:gather(\[blue(43), green(43)\], \[never inspect(43), inspect(43)\], \[\[green(43), blue(43)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(43), green(43)\], `Seen` = \[never inspect(43), inspect(43)\], `Cs` = \[\[green(43), blue(43)\]\], `All` = `all(struct('$md:blue', 43), struct('$md:green', 43))`, `Old` = `old(never(struct('$md:inspect', 43)), struct('$md:inspect', 43))`, `C` = ?R216, `_#0` = ?S216, `Arity90` = ?T216, `I` = ?U216, `L` = ?V216, `D` = ?W216, `_#1` = ?X216, `Arity91` = ?Y216, `J` = ?Z216, `K` = ?A217, `_#2` = ?B217, `Arity92` = ?C217, `H` = ?D217, `S` = ?E217, `Cs0` = \[\[green(43), blue(43)\], \[green(43), blue(43)\]\], `All93` = `all([struct('$md:green', 43), struct('$md:blue', 43)], [struct('$md:green', 43), struct('$md:blue', 43)])`, `Item96` = ?F217, `_#3` = ?G217, `Arity98` = ?H217, `I94` = ?I217, `H95` = ?J217, `Before97` = ?K217, `New` = \[\[green(43), blue(43)\]\], `Set` = `set([struct('$md:green', 43), struct('$md:blue', 43)])`, `_#4` = ?L217, `Arity99` = ?M217, `_#5` = ?N217, `Arity100` = ?O217, `Next` = \[never inspect(43), inspect(43), blue(43), green(43)\], `Met` = `met(never(struct('$md:inspect', 43)), struct('$md:inspect', 43), struct('$md:blue', 43), struct('$md:green', 43))`, `M` = ?P217, `_#6` = ?Q217, `Arity101` = ?R217, `_#7` = ?S217, `Arity102` = ?T217, `_#8` = ?U217, `_#9` = ?V217, `Arity104` = ?W217, `I103` = ?X217, `Item103` = ?Y217, `Ms0` = \[never blue(43), never green(43)\], `All105` = `all(never(struct('$md:blue', 43)), never(struct('$md:green', 43)))`, `Item108` = ?Z217, `_#10` = ?A218, `Arity110` = ?B218, `I106` = ?C218, `H107` = ?D218, `Before109` = ?E218, `Ms` = \[never blue(43), never green(43)\]
 
@@ -5289,7 +5358,7 @@ Clause 90:
 
 ### cases:further(\[never blue(43), never green(43)\], \[never inspect(43), inspect(43), blue(43), green(43)\], \[\[green(43), blue(43)\]\], \[\[green(43), blue(43)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(43), `Ls` = \[never green(43)\], `Seen` = \[never inspect(43), inspect(43), blue(43), green(43)\], `New` = \[\[green(43), blue(43)\]\], `Cs` = \[\[green(43), blue(43)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 43), struct('$md:blue', 43)])`, `More` = more, `C` = ?F218, `_#0` = ?G218, `Arity111` = ?H218, `I` = ?I218, `_#1` = ?J218, `Arity112` = ?K218
 
@@ -5300,7 +5369,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(43), never green(43)\], \[never inspect(43), inspect(43), blue(43), green(43)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(43), never green(43)\], `Seen` = \[never inspect(43), inspect(43), blue(43), green(43)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 43)), never(struct('$md:green', 43)))`, `Old` = `old(never(struct('$md:inspect', 43)), struct('$md:inspect', 43), struct('$md:blue', 43), struct('$md:green', 43))`, `C` = ?L218, `_#0` = ?M218, `Arity90` = ?N218, `I` = ?O218, `L` = ?P218, `D` = ?Q218, `_#1` = ?R218, `Arity91` = ?S218, `J` = ?T218, `K` = ?U218, `_#2` = ?V218, `Arity92` = ?W218, `H` = ?X218, `S` = ?Y218, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Z218, `_#3` = ?A219, `Arity98` = ?B219, `I94` = ?C219, `H95` = ?D219, `Before97` = ?E219, `New` = "\[\]", `Set` = set, `_#4` = ?F219, `Arity99` = ?G219, `_#5` = ?H219, `Arity100` = ?I219, `Next` = \[never inspect(43), inspect(43), blue(43), green(43), never blue(43), never green(43)\], `Met` = `met(never(struct('$md:inspect', 43)), struct('$md:inspect', 43), struct('$md:blue', 43), struct('$md:green', 43), never(struct('$md:blue', 43)), never(struct('$md:green', 43)))`, `M` = ?J219, `_#6` = ?K219, `Arity101` = ?L219, `_#7` = ?M219, `Arity102` = ?N219, `_#8` = ?O219, `_#9` = ?P219, `Arity104` = ?Q219, `I103` = ?R219, `Item103` = ?S219, `Ms0` = "\[\]", `All105` = all, `Item108` = ?T219, `_#10` = ?U219, `Arity110` = ?V219, `I106` = ?W219, `H107` = ?X219, `Before109` = ?Y219, `Ms` = "\[\]"
 
@@ -5327,7 +5396,7 @@ Clause 68, line 94:
 
 ### certain inspect(44)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(44), `Cs` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\]
 
@@ -5337,7 +5406,7 @@ Clause 105:
 
 ### cases:possible(inspect(44))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 44
 
@@ -5353,7 +5422,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(44), \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(44), `Cs` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\], `M` = never inspect(44), `_#0` = ?Z219
 
@@ -5362,7 +5431,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(44)\], \[never inspect(44)\], \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(44)\], `Seen` = \[never inspect(44)\], `Cs` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\], `All` = `all(struct('$md:inspect', 44))`, `Old` = `old(never(struct('$md:inspect', 44)))`, `C` = ?A220, `_#0` = ?B220, `Arity90` = ?C220, `I` = ?D220, `L` = ?E220, `D` = ?F220, `_#1` = ?G220, `Arity91` = ?H220, `J` = ?I220, `K` = ?J220, `_#2` = ?K220, `Arity92` = ?L220, `H` = ?M220, `S` = ?N220, `Cs0` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\]\], `All93` = `all([struct('$md:inspect', 44), never(struct('$md:blue', 44))], [struct('$md:inspect', 44), never(struct('$md:green', 44))])`, `Item96` = ?O220, `_#3` = ?P220, `Arity98` = ?Q220, `I94` = ?R220, `H95` = ?S220, `Before97` = ?T220, `New` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\]\], `Set` = `set([struct('$md:inspect', 44), never(struct('$md:blue', 44))], [struct('$md:inspect', 44), never(struct('$md:green', 44))])`, `_#4` = ?U220, `Arity99` = ?V220, `_#5` = ?W220, `Arity100` = ?X220, `Next` = \[never inspect(44), inspect(44)\], `Met` = `met(never(struct('$md:inspect', 44)), struct('$md:inspect', 44))`, `M` = ?Y220, `_#6` = ?Z220, `Arity101` = ?A221, `_#7` = ?B221, `Arity102` = ?C221, `_#8` = ?D221, `_#9` = ?E221, `Arity104` = ?F221, `I103` = ?G221, `Item103` = ?H221, `Ms0` = \[blue(44), green(44)\], `All105` = `all(struct('$md:blue', 44), struct('$md:green', 44))`, `Item108` = ?I221, `_#10` = ?J221, `Arity110` = ?K221, `I106` = ?L221, `H107` = ?M221, `Before109` = ?N221, `Ms` = \[blue(44), green(44)\]
 
@@ -5381,7 +5450,7 @@ Clause 90:
 
 ### cases:further(\[blue(44), green(44)\], \[never inspect(44), inspect(44)\], \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\]\], \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(44), `Ls` = \[green(44)\], `Seen` = \[never inspect(44), inspect(44)\], `New` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\]\], `Cs` = \[\[inspect(44), never blue(44)\], \[inspect(44), never green(44)\], \[green(44), blue(44)\]\], `Rest` = \[\[green(44), blue(44)\]\], `Set` = `set([struct('$md:inspect', 44), never(struct('$md:blue', 44))], [struct('$md:inspect', 44), never(struct('$md:green', 44))])`, `More` = `more([struct('$md:green', 44), struct('$md:blue', 44)])`, `C` = ?O221, `_#0` = ?P221, `Arity111` = ?Q221, `I` = ?R221, `_#1` = ?S221, `Arity112` = ?T221
 
@@ -5392,7 +5461,7 @@ Clause 92:
 
 ### cases:gather(\[blue(44), green(44)\], \[never inspect(44), inspect(44)\], \[\[green(44), blue(44)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(44), green(44)\], `Seen` = \[never inspect(44), inspect(44)\], `Cs` = \[\[green(44), blue(44)\]\], `All` = `all(struct('$md:blue', 44), struct('$md:green', 44))`, `Old` = `old(never(struct('$md:inspect', 44)), struct('$md:inspect', 44))`, `C` = ?U221, `_#0` = ?V221, `Arity90` = ?W221, `I` = ?X221, `L` = ?Y221, `D` = ?Z221, `_#1` = ?A222, `Arity91` = ?B222, `J` = ?C222, `K` = ?D222, `_#2` = ?E222, `Arity92` = ?F222, `H` = ?G222, `S` = ?H222, `Cs0` = \[\[green(44), blue(44)\], \[green(44), blue(44)\]\], `All93` = `all([struct('$md:green', 44), struct('$md:blue', 44)], [struct('$md:green', 44), struct('$md:blue', 44)])`, `Item96` = ?I222, `_#3` = ?J222, `Arity98` = ?K222, `I94` = ?L222, `H95` = ?M222, `Before97` = ?N222, `New` = \[\[green(44), blue(44)\]\], `Set` = `set([struct('$md:green', 44), struct('$md:blue', 44)])`, `_#4` = ?O222, `Arity99` = ?P222, `_#5` = ?Q222, `Arity100` = ?R222, `Next` = \[never inspect(44), inspect(44), blue(44), green(44)\], `Met` = `met(never(struct('$md:inspect', 44)), struct('$md:inspect', 44), struct('$md:blue', 44), struct('$md:green', 44))`, `M` = ?S222, `_#6` = ?T222, `Arity101` = ?U222, `_#7` = ?V222, `Arity102` = ?W222, `_#8` = ?X222, `_#9` = ?Y222, `Arity104` = ?Z222, `I103` = ?A223, `Item103` = ?B223, `Ms0` = \[never blue(44), never green(44)\], `All105` = `all(never(struct('$md:blue', 44)), never(struct('$md:green', 44)))`, `Item108` = ?C223, `_#10` = ?D223, `Arity110` = ?E223, `I106` = ?F223, `H107` = ?G223, `Before109` = ?H223, `Ms` = \[never blue(44), never green(44)\]
 
@@ -5411,7 +5480,7 @@ Clause 90:
 
 ### cases:further(\[never blue(44), never green(44)\], \[never inspect(44), inspect(44), blue(44), green(44)\], \[\[green(44), blue(44)\]\], \[\[green(44), blue(44)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(44), `Ls` = \[never green(44)\], `Seen` = \[never inspect(44), inspect(44), blue(44), green(44)\], `New` = \[\[green(44), blue(44)\]\], `Cs` = \[\[green(44), blue(44)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 44), struct('$md:blue', 44)])`, `More` = more, `C` = ?I223, `_#0` = ?J223, `Arity111` = ?K223, `I` = ?L223, `_#1` = ?M223, `Arity112` = ?N223
 
@@ -5422,7 +5491,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(44), never green(44)\], \[never inspect(44), inspect(44), blue(44), green(44)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(44), never green(44)\], `Seen` = \[never inspect(44), inspect(44), blue(44), green(44)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 44)), never(struct('$md:green', 44)))`, `Old` = `old(never(struct('$md:inspect', 44)), struct('$md:inspect', 44), struct('$md:blue', 44), struct('$md:green', 44))`, `C` = ?O223, `_#0` = ?P223, `Arity90` = ?Q223, `I` = ?R223, `L` = ?S223, `D` = ?T223, `_#1` = ?U223, `Arity91` = ?V223, `J` = ?W223, `K` = ?X223, `_#2` = ?Y223, `Arity92` = ?Z223, `H` = ?A224, `S` = ?B224, `Cs0` = "\[\]", `All93` = all, `Item96` = ?C224, `_#3` = ?D224, `Arity98` = ?E224, `I94` = ?F224, `H95` = ?G224, `Before97` = ?H224, `New` = "\[\]", `Set` = set, `_#4` = ?I224, `Arity99` = ?J224, `_#5` = ?K224, `Arity100` = ?L224, `Next` = \[never inspect(44), inspect(44), blue(44), green(44), never blue(44), never green(44)\], `Met` = `met(never(struct('$md:inspect', 44)), struct('$md:inspect', 44), struct('$md:blue', 44), struct('$md:green', 44), never(struct('$md:blue', 44)), never(struct('$md:green', 44)))`, `M` = ?M224, `_#6` = ?N224, `Arity101` = ?O224, `_#7` = ?P224, `Arity102` = ?Q224, `_#8` = ?R224, `_#9` = ?S224, `Arity104` = ?T224, `I103` = ?U224, `Item103` = ?V224, `Ms0` = "\[\]", `All105` = all, `Item108` = ?W224, `_#10` = ?X224, `Arity110` = ?Y224, `I106` = ?Z224, `H107` = ?A225, `Before109` = ?B225, `Ms` = "\[\]"
 
@@ -5449,7 +5518,7 @@ Clause 68, line 94:
 
 ### certain inspect(45)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(45), `Cs` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\]
 
@@ -5459,7 +5528,7 @@ Clause 105:
 
 ### cases:possible(inspect(45))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 45
 
@@ -5475,7 +5544,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(45), \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(45), `Cs` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\], `M` = never inspect(45), `_#0` = ?C225
 
@@ -5484,7 +5553,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(45)\], \[never inspect(45)\], \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(45)\], `Seen` = \[never inspect(45)\], `Cs` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\], `All` = `all(struct('$md:inspect', 45))`, `Old` = `old(never(struct('$md:inspect', 45)))`, `C` = ?D225, `_#0` = ?E225, `Arity90` = ?F225, `I` = ?G225, `L` = ?H225, `D` = ?I225, `_#1` = ?J225, `Arity91` = ?K225, `J` = ?L225, `K` = ?M225, `_#2` = ?N225, `Arity92` = ?O225, `H` = ?P225, `S` = ?Q225, `Cs0` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\]\], `All93` = `all([struct('$md:inspect', 45), never(struct('$md:blue', 45))], [struct('$md:inspect', 45), never(struct('$md:green', 45))])`, `Item96` = ?R225, `_#3` = ?S225, `Arity98` = ?T225, `I94` = ?U225, `H95` = ?V225, `Before97` = ?W225, `New` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\]\], `Set` = `set([struct('$md:inspect', 45), never(struct('$md:blue', 45))], [struct('$md:inspect', 45), never(struct('$md:green', 45))])`, `_#4` = ?X225, `Arity99` = ?Y225, `_#5` = ?Z225, `Arity100` = ?A226, `Next` = \[never inspect(45), inspect(45)\], `Met` = `met(never(struct('$md:inspect', 45)), struct('$md:inspect', 45))`, `M` = ?B226, `_#6` = ?C226, `Arity101` = ?D226, `_#7` = ?E226, `Arity102` = ?F226, `_#8` = ?G226, `_#9` = ?H226, `Arity104` = ?I226, `I103` = ?J226, `Item103` = ?K226, `Ms0` = \[blue(45), green(45)\], `All105` = `all(struct('$md:blue', 45), struct('$md:green', 45))`, `Item108` = ?L226, `_#10` = ?M226, `Arity110` = ?N226, `I106` = ?O226, `H107` = ?P226, `Before109` = ?Q226, `Ms` = \[blue(45), green(45)\]
 
@@ -5503,7 +5572,7 @@ Clause 90:
 
 ### cases:further(\[blue(45), green(45)\], \[never inspect(45), inspect(45)\], \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\]\], \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(45), `Ls` = \[green(45)\], `Seen` = \[never inspect(45), inspect(45)\], `New` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\]\], `Cs` = \[\[inspect(45), never blue(45)\], \[inspect(45), never green(45)\], \[green(45), blue(45)\]\], `Rest` = \[\[green(45), blue(45)\]\], `Set` = `set([struct('$md:inspect', 45), never(struct('$md:blue', 45))], [struct('$md:inspect', 45), never(struct('$md:green', 45))])`, `More` = `more([struct('$md:green', 45), struct('$md:blue', 45)])`, `C` = ?R226, `_#0` = ?S226, `Arity111` = ?T226, `I` = ?U226, `_#1` = ?V226, `Arity112` = ?W226
 
@@ -5514,7 +5583,7 @@ Clause 92:
 
 ### cases:gather(\[blue(45), green(45)\], \[never inspect(45), inspect(45)\], \[\[green(45), blue(45)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(45), green(45)\], `Seen` = \[never inspect(45), inspect(45)\], `Cs` = \[\[green(45), blue(45)\]\], `All` = `all(struct('$md:blue', 45), struct('$md:green', 45))`, `Old` = `old(never(struct('$md:inspect', 45)), struct('$md:inspect', 45))`, `C` = ?X226, `_#0` = ?Y226, `Arity90` = ?Z226, `I` = ?A227, `L` = ?B227, `D` = ?C227, `_#1` = ?D227, `Arity91` = ?E227, `J` = ?F227, `K` = ?G227, `_#2` = ?H227, `Arity92` = ?I227, `H` = ?J227, `S` = ?K227, `Cs0` = \[\[green(45), blue(45)\], \[green(45), blue(45)\]\], `All93` = `all([struct('$md:green', 45), struct('$md:blue', 45)], [struct('$md:green', 45), struct('$md:blue', 45)])`, `Item96` = ?L227, `_#3` = ?M227, `Arity98` = ?N227, `I94` = ?O227, `H95` = ?P227, `Before97` = ?Q227, `New` = \[\[green(45), blue(45)\]\], `Set` = `set([struct('$md:green', 45), struct('$md:blue', 45)])`, `_#4` = ?R227, `Arity99` = ?S227, `_#5` = ?T227, `Arity100` = ?U227, `Next` = \[never inspect(45), inspect(45), blue(45), green(45)\], `Met` = `met(never(struct('$md:inspect', 45)), struct('$md:inspect', 45), struct('$md:blue', 45), struct('$md:green', 45))`, `M` = ?V227, `_#6` = ?W227, `Arity101` = ?X227, `_#7` = ?Y227, `Arity102` = ?Z227, `_#8` = ?A228, `_#9` = ?B228, `Arity104` = ?C228, `I103` = ?D228, `Item103` = ?E228, `Ms0` = \[never blue(45), never green(45)\], `All105` = `all(never(struct('$md:blue', 45)), never(struct('$md:green', 45)))`, `Item108` = ?F228, `_#10` = ?G228, `Arity110` = ?H228, `I106` = ?I228, `H107` = ?J228, `Before109` = ?K228, `Ms` = \[never blue(45), never green(45)\]
 
@@ -5533,7 +5602,7 @@ Clause 90:
 
 ### cases:further(\[never blue(45), never green(45)\], \[never inspect(45), inspect(45), blue(45), green(45)\], \[\[green(45), blue(45)\]\], \[\[green(45), blue(45)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(45), `Ls` = \[never green(45)\], `Seen` = \[never inspect(45), inspect(45), blue(45), green(45)\], `New` = \[\[green(45), blue(45)\]\], `Cs` = \[\[green(45), blue(45)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 45), struct('$md:blue', 45)])`, `More` = more, `C` = ?L228, `_#0` = ?M228, `Arity111` = ?N228, `I` = ?O228, `_#1` = ?P228, `Arity112` = ?Q228
 
@@ -5544,7 +5613,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(45), never green(45)\], \[never inspect(45), inspect(45), blue(45), green(45)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(45), never green(45)\], `Seen` = \[never inspect(45), inspect(45), blue(45), green(45)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 45)), never(struct('$md:green', 45)))`, `Old` = `old(never(struct('$md:inspect', 45)), struct('$md:inspect', 45), struct('$md:blue', 45), struct('$md:green', 45))`, `C` = ?R228, `_#0` = ?S228, `Arity90` = ?T228, `I` = ?U228, `L` = ?V228, `D` = ?W228, `_#1` = ?X228, `Arity91` = ?Y228, `J` = ?Z228, `K` = ?A229, `_#2` = ?B229, `Arity92` = ?C229, `H` = ?D229, `S` = ?E229, `Cs0` = "\[\]", `All93` = all, `Item96` = ?F229, `_#3` = ?G229, `Arity98` = ?H229, `I94` = ?I229, `H95` = ?J229, `Before97` = ?K229, `New` = "\[\]", `Set` = set, `_#4` = ?L229, `Arity99` = ?M229, `_#5` = ?N229, `Arity100` = ?O229, `Next` = \[never inspect(45), inspect(45), blue(45), green(45), never blue(45), never green(45)\], `Met` = `met(never(struct('$md:inspect', 45)), struct('$md:inspect', 45), struct('$md:blue', 45), struct('$md:green', 45), never(struct('$md:blue', 45)), never(struct('$md:green', 45)))`, `M` = ?P229, `_#6` = ?Q229, `Arity101` = ?R229, `_#7` = ?S229, `Arity102` = ?T229, `_#8` = ?U229, `_#9` = ?V229, `Arity104` = ?W229, `I103` = ?X229, `Item103` = ?Y229, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Z229, `_#10` = ?A230, `Arity110` = ?B230, `I106` = ?C230, `H107` = ?D230, `Before109` = ?E230, `Ms` = "\[\]"
 
@@ -5571,7 +5640,7 @@ Clause 68, line 94:
 
 ### certain inspect(46)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(46), `Cs` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\]
 
@@ -5581,7 +5650,7 @@ Clause 105:
 
 ### cases:possible(inspect(46))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 46
 
@@ -5597,7 +5666,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(46), \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(46), `Cs` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\], `M` = never inspect(46), `_#0` = ?F230
 
@@ -5606,7 +5675,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(46)\], \[never inspect(46)\], \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(46)\], `Seen` = \[never inspect(46)\], `Cs` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\], `All` = `all(struct('$md:inspect', 46))`, `Old` = `old(never(struct('$md:inspect', 46)))`, `C` = ?G230, `_#0` = ?H230, `Arity90` = ?I230, `I` = ?J230, `L` = ?K230, `D` = ?L230, `_#1` = ?M230, `Arity91` = ?N230, `J` = ?O230, `K` = ?P230, `_#2` = ?Q230, `Arity92` = ?R230, `H` = ?S230, `S` = ?T230, `Cs0` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\]\], `All93` = `all([struct('$md:inspect', 46), never(struct('$md:blue', 46))], [struct('$md:inspect', 46), never(struct('$md:green', 46))])`, `Item96` = ?U230, `_#3` = ?V230, `Arity98` = ?W230, `I94` = ?X230, `H95` = ?Y230, `Before97` = ?Z230, `New` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\]\], `Set` = `set([struct('$md:inspect', 46), never(struct('$md:blue', 46))], [struct('$md:inspect', 46), never(struct('$md:green', 46))])`, `_#4` = ?A231, `Arity99` = ?B231, `_#5` = ?C231, `Arity100` = ?D231, `Next` = \[never inspect(46), inspect(46)\], `Met` = `met(never(struct('$md:inspect', 46)), struct('$md:inspect', 46))`, `M` = ?E231, `_#6` = ?F231, `Arity101` = ?G231, `_#7` = ?H231, `Arity102` = ?I231, `_#8` = ?J231, `_#9` = ?K231, `Arity104` = ?L231, `I103` = ?M231, `Item103` = ?N231, `Ms0` = \[blue(46), green(46)\], `All105` = `all(struct('$md:blue', 46), struct('$md:green', 46))`, `Item108` = ?O231, `_#10` = ?P231, `Arity110` = ?Q231, `I106` = ?R231, `H107` = ?S231, `Before109` = ?T231, `Ms` = \[blue(46), green(46)\]
 
@@ -5625,7 +5694,7 @@ Clause 90:
 
 ### cases:further(\[blue(46), green(46)\], \[never inspect(46), inspect(46)\], \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\]\], \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(46), `Ls` = \[green(46)\], `Seen` = \[never inspect(46), inspect(46)\], `New` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\]\], `Cs` = \[\[inspect(46), never blue(46)\], \[inspect(46), never green(46)\], \[green(46), blue(46)\]\], `Rest` = \[\[green(46), blue(46)\]\], `Set` = `set([struct('$md:inspect', 46), never(struct('$md:blue', 46))], [struct('$md:inspect', 46), never(struct('$md:green', 46))])`, `More` = `more([struct('$md:green', 46), struct('$md:blue', 46)])`, `C` = ?U231, `_#0` = ?V231, `Arity111` = ?W231, `I` = ?X231, `_#1` = ?Y231, `Arity112` = ?Z231
 
@@ -5636,7 +5705,7 @@ Clause 92:
 
 ### cases:gather(\[blue(46), green(46)\], \[never inspect(46), inspect(46)\], \[\[green(46), blue(46)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(46), green(46)\], `Seen` = \[never inspect(46), inspect(46)\], `Cs` = \[\[green(46), blue(46)\]\], `All` = `all(struct('$md:blue', 46), struct('$md:green', 46))`, `Old` = `old(never(struct('$md:inspect', 46)), struct('$md:inspect', 46))`, `C` = ?A232, `_#0` = ?B232, `Arity90` = ?C232, `I` = ?D232, `L` = ?E232, `D` = ?F232, `_#1` = ?G232, `Arity91` = ?H232, `J` = ?I232, `K` = ?J232, `_#2` = ?K232, `Arity92` = ?L232, `H` = ?M232, `S` = ?N232, `Cs0` = \[\[green(46), blue(46)\], \[green(46), blue(46)\]\], `All93` = `all([struct('$md:green', 46), struct('$md:blue', 46)], [struct('$md:green', 46), struct('$md:blue', 46)])`, `Item96` = ?O232, `_#3` = ?P232, `Arity98` = ?Q232, `I94` = ?R232, `H95` = ?S232, `Before97` = ?T232, `New` = \[\[green(46), blue(46)\]\], `Set` = `set([struct('$md:green', 46), struct('$md:blue', 46)])`, `_#4` = ?U232, `Arity99` = ?V232, `_#5` = ?W232, `Arity100` = ?X232, `Next` = \[never inspect(46), inspect(46), blue(46), green(46)\], `Met` = `met(never(struct('$md:inspect', 46)), struct('$md:inspect', 46), struct('$md:blue', 46), struct('$md:green', 46))`, `M` = ?Y232, `_#6` = ?Z232, `Arity101` = ?A233, `_#7` = ?B233, `Arity102` = ?C233, `_#8` = ?D233, `_#9` = ?E233, `Arity104` = ?F233, `I103` = ?G233, `Item103` = ?H233, `Ms0` = \[never blue(46), never green(46)\], `All105` = `all(never(struct('$md:blue', 46)), never(struct('$md:green', 46)))`, `Item108` = ?I233, `_#10` = ?J233, `Arity110` = ?K233, `I106` = ?L233, `H107` = ?M233, `Before109` = ?N233, `Ms` = \[never blue(46), never green(46)\]
 
@@ -5655,7 +5724,7 @@ Clause 90:
 
 ### cases:further(\[never blue(46), never green(46)\], \[never inspect(46), inspect(46), blue(46), green(46)\], \[\[green(46), blue(46)\]\], \[\[green(46), blue(46)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(46), `Ls` = \[never green(46)\], `Seen` = \[never inspect(46), inspect(46), blue(46), green(46)\], `New` = \[\[green(46), blue(46)\]\], `Cs` = \[\[green(46), blue(46)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 46), struct('$md:blue', 46)])`, `More` = more, `C` = ?O233, `_#0` = ?P233, `Arity111` = ?Q233, `I` = ?R233, `_#1` = ?S233, `Arity112` = ?T233
 
@@ -5666,7 +5735,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(46), never green(46)\], \[never inspect(46), inspect(46), blue(46), green(46)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(46), never green(46)\], `Seen` = \[never inspect(46), inspect(46), blue(46), green(46)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 46)), never(struct('$md:green', 46)))`, `Old` = `old(never(struct('$md:inspect', 46)), struct('$md:inspect', 46), struct('$md:blue', 46), struct('$md:green', 46))`, `C` = ?U233, `_#0` = ?V233, `Arity90` = ?W233, `I` = ?X233, `L` = ?Y233, `D` = ?Z233, `_#1` = ?A234, `Arity91` = ?B234, `J` = ?C234, `K` = ?D234, `_#2` = ?E234, `Arity92` = ?F234, `H` = ?G234, `S` = ?H234, `Cs0` = "\[\]", `All93` = all, `Item96` = ?I234, `_#3` = ?J234, `Arity98` = ?K234, `I94` = ?L234, `H95` = ?M234, `Before97` = ?N234, `New` = "\[\]", `Set` = set, `_#4` = ?O234, `Arity99` = ?P234, `_#5` = ?Q234, `Arity100` = ?R234, `Next` = \[never inspect(46), inspect(46), blue(46), green(46), never blue(46), never green(46)\], `Met` = `met(never(struct('$md:inspect', 46)), struct('$md:inspect', 46), struct('$md:blue', 46), struct('$md:green', 46), never(struct('$md:blue', 46)), never(struct('$md:green', 46)))`, `M` = ?S234, `_#6` = ?T234, `Arity101` = ?U234, `_#7` = ?V234, `Arity102` = ?W234, `_#8` = ?X234, `_#9` = ?Y234, `Arity104` = ?Z234, `I103` = ?A235, `Item103` = ?B235, `Ms0` = "\[\]", `All105` = all, `Item108` = ?C235, `_#10` = ?D235, `Arity110` = ?E235, `I106` = ?F235, `H107` = ?G235, `Before109` = ?H235, `Ms` = "\[\]"
 
@@ -5693,7 +5762,7 @@ Clause 68, line 94:
 
 ### certain inspect(47)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(47), `Cs` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\]
 
@@ -5703,7 +5772,7 @@ Clause 105:
 
 ### cases:possible(inspect(47))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 47
 
@@ -5719,7 +5788,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(47), \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(47), `Cs` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\], `M` = never inspect(47), `_#0` = ?I235
 
@@ -5728,7 +5797,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(47)\], \[never inspect(47)\], \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(47)\], `Seen` = \[never inspect(47)\], `Cs` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\], `All` = `all(struct('$md:inspect', 47))`, `Old` = `old(never(struct('$md:inspect', 47)))`, `C` = ?J235, `_#0` = ?K235, `Arity90` = ?L235, `I` = ?M235, `L` = ?N235, `D` = ?O235, `_#1` = ?P235, `Arity91` = ?Q235, `J` = ?R235, `K` = ?S235, `_#2` = ?T235, `Arity92` = ?U235, `H` = ?V235, `S` = ?W235, `Cs0` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\]\], `All93` = `all([struct('$md:inspect', 47), never(struct('$md:blue', 47))], [struct('$md:inspect', 47), never(struct('$md:green', 47))])`, `Item96` = ?X235, `_#3` = ?Y235, `Arity98` = ?Z235, `I94` = ?A236, `H95` = ?B236, `Before97` = ?C236, `New` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\]\], `Set` = `set([struct('$md:inspect', 47), never(struct('$md:blue', 47))], [struct('$md:inspect', 47), never(struct('$md:green', 47))])`, `_#4` = ?D236, `Arity99` = ?E236, `_#5` = ?F236, `Arity100` = ?G236, `Next` = \[never inspect(47), inspect(47)\], `Met` = `met(never(struct('$md:inspect', 47)), struct('$md:inspect', 47))`, `M` = ?H236, `_#6` = ?I236, `Arity101` = ?J236, `_#7` = ?K236, `Arity102` = ?L236, `_#8` = ?M236, `_#9` = ?N236, `Arity104` = ?O236, `I103` = ?P236, `Item103` = ?Q236, `Ms0` = \[blue(47), green(47)\], `All105` = `all(struct('$md:blue', 47), struct('$md:green', 47))`, `Item108` = ?R236, `_#10` = ?S236, `Arity110` = ?T236, `I106` = ?U236, `H107` = ?V236, `Before109` = ?W236, `Ms` = \[blue(47), green(47)\]
 
@@ -5747,7 +5816,7 @@ Clause 90:
 
 ### cases:further(\[blue(47), green(47)\], \[never inspect(47), inspect(47)\], \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\]\], \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(47), `Ls` = \[green(47)\], `Seen` = \[never inspect(47), inspect(47)\], `New` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\]\], `Cs` = \[\[inspect(47), never blue(47)\], \[inspect(47), never green(47)\], \[green(47), blue(47)\]\], `Rest` = \[\[green(47), blue(47)\]\], `Set` = `set([struct('$md:inspect', 47), never(struct('$md:blue', 47))], [struct('$md:inspect', 47), never(struct('$md:green', 47))])`, `More` = `more([struct('$md:green', 47), struct('$md:blue', 47)])`, `C` = ?X236, `_#0` = ?Y236, `Arity111` = ?Z236, `I` = ?A237, `_#1` = ?B237, `Arity112` = ?C237
 
@@ -5758,7 +5827,7 @@ Clause 92:
 
 ### cases:gather(\[blue(47), green(47)\], \[never inspect(47), inspect(47)\], \[\[green(47), blue(47)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(47), green(47)\], `Seen` = \[never inspect(47), inspect(47)\], `Cs` = \[\[green(47), blue(47)\]\], `All` = `all(struct('$md:blue', 47), struct('$md:green', 47))`, `Old` = `old(never(struct('$md:inspect', 47)), struct('$md:inspect', 47))`, `C` = ?D237, `_#0` = ?E237, `Arity90` = ?F237, `I` = ?G237, `L` = ?H237, `D` = ?I237, `_#1` = ?J237, `Arity91` = ?K237, `J` = ?L237, `K` = ?M237, `_#2` = ?N237, `Arity92` = ?O237, `H` = ?P237, `S` = ?Q237, `Cs0` = \[\[green(47), blue(47)\], \[green(47), blue(47)\]\], `All93` = `all([struct('$md:green', 47), struct('$md:blue', 47)], [struct('$md:green', 47), struct('$md:blue', 47)])`, `Item96` = ?R237, `_#3` = ?S237, `Arity98` = ?T237, `I94` = ?U237, `H95` = ?V237, `Before97` = ?W237, `New` = \[\[green(47), blue(47)\]\], `Set` = `set([struct('$md:green', 47), struct('$md:blue', 47)])`, `_#4` = ?X237, `Arity99` = ?Y237, `_#5` = ?Z237, `Arity100` = ?A238, `Next` = \[never inspect(47), inspect(47), blue(47), green(47)\], `Met` = `met(never(struct('$md:inspect', 47)), struct('$md:inspect', 47), struct('$md:blue', 47), struct('$md:green', 47))`, `M` = ?B238, `_#6` = ?C238, `Arity101` = ?D238, `_#7` = ?E238, `Arity102` = ?F238, `_#8` = ?G238, `_#9` = ?H238, `Arity104` = ?I238, `I103` = ?J238, `Item103` = ?K238, `Ms0` = \[never blue(47), never green(47)\], `All105` = `all(never(struct('$md:blue', 47)), never(struct('$md:green', 47)))`, `Item108` = ?L238, `_#10` = ?M238, `Arity110` = ?N238, `I106` = ?O238, `H107` = ?P238, `Before109` = ?Q238, `Ms` = \[never blue(47), never green(47)\]
 
@@ -5777,7 +5846,7 @@ Clause 90:
 
 ### cases:further(\[never blue(47), never green(47)\], \[never inspect(47), inspect(47), blue(47), green(47)\], \[\[green(47), blue(47)\]\], \[\[green(47), blue(47)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(47), `Ls` = \[never green(47)\], `Seen` = \[never inspect(47), inspect(47), blue(47), green(47)\], `New` = \[\[green(47), blue(47)\]\], `Cs` = \[\[green(47), blue(47)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 47), struct('$md:blue', 47)])`, `More` = more, `C` = ?R238, `_#0` = ?S238, `Arity111` = ?T238, `I` = ?U238, `_#1` = ?V238, `Arity112` = ?W238
 
@@ -5788,7 +5857,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(47), never green(47)\], \[never inspect(47), inspect(47), blue(47), green(47)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(47), never green(47)\], `Seen` = \[never inspect(47), inspect(47), blue(47), green(47)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 47)), never(struct('$md:green', 47)))`, `Old` = `old(never(struct('$md:inspect', 47)), struct('$md:inspect', 47), struct('$md:blue', 47), struct('$md:green', 47))`, `C` = ?X238, `_#0` = ?Y238, `Arity90` = ?Z238, `I` = ?A239, `L` = ?B239, `D` = ?C239, `_#1` = ?D239, `Arity91` = ?E239, `J` = ?F239, `K` = ?G239, `_#2` = ?H239, `Arity92` = ?I239, `H` = ?J239, `S` = ?K239, `Cs0` = "\[\]", `All93` = all, `Item96` = ?L239, `_#3` = ?M239, `Arity98` = ?N239, `I94` = ?O239, `H95` = ?P239, `Before97` = ?Q239, `New` = "\[\]", `Set` = set, `_#4` = ?R239, `Arity99` = ?S239, `_#5` = ?T239, `Arity100` = ?U239, `Next` = \[never inspect(47), inspect(47), blue(47), green(47), never blue(47), never green(47)\], `Met` = `met(never(struct('$md:inspect', 47)), struct('$md:inspect', 47), struct('$md:blue', 47), struct('$md:green', 47), never(struct('$md:blue', 47)), never(struct('$md:green', 47)))`, `M` = ?V239, `_#6` = ?W239, `Arity101` = ?X239, `_#7` = ?Y239, `Arity102` = ?Z239, `_#8` = ?A240, `_#9` = ?B240, `Arity104` = ?C240, `I103` = ?D240, `Item103` = ?E240, `Ms0` = "\[\]", `All105` = all, `Item108` = ?F240, `_#10` = ?G240, `Arity110` = ?H240, `I106` = ?I240, `H107` = ?J240, `Before109` = ?K240, `Ms` = "\[\]"
 
@@ -5815,7 +5884,7 @@ Clause 68, line 94:
 
 ### certain inspect(48)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(48), `Cs` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\]
 
@@ -5825,7 +5894,7 @@ Clause 105:
 
 ### cases:possible(inspect(48))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 48
 
@@ -5841,7 +5910,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(48), \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(48), `Cs` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\], `M` = never inspect(48), `_#0` = ?L240
 
@@ -5850,7 +5919,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(48)\], \[never inspect(48)\], \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(48)\], `Seen` = \[never inspect(48)\], `Cs` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\], `All` = `all(struct('$md:inspect', 48))`, `Old` = `old(never(struct('$md:inspect', 48)))`, `C` = ?M240, `_#0` = ?N240, `Arity90` = ?O240, `I` = ?P240, `L` = ?Q240, `D` = ?R240, `_#1` = ?S240, `Arity91` = ?T240, `J` = ?U240, `K` = ?V240, `_#2` = ?W240, `Arity92` = ?X240, `H` = ?Y240, `S` = ?Z240, `Cs0` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\]\], `All93` = `all([struct('$md:inspect', 48), never(struct('$md:blue', 48))], [struct('$md:inspect', 48), never(struct('$md:green', 48))])`, `Item96` = ?A241, `_#3` = ?B241, `Arity98` = ?C241, `I94` = ?D241, `H95` = ?E241, `Before97` = ?F241, `New` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\]\], `Set` = `set([struct('$md:inspect', 48), never(struct('$md:blue', 48))], [struct('$md:inspect', 48), never(struct('$md:green', 48))])`, `_#4` = ?G241, `Arity99` = ?H241, `_#5` = ?I241, `Arity100` = ?J241, `Next` = \[never inspect(48), inspect(48)\], `Met` = `met(never(struct('$md:inspect', 48)), struct('$md:inspect', 48))`, `M` = ?K241, `_#6` = ?L241, `Arity101` = ?M241, `_#7` = ?N241, `Arity102` = ?O241, `_#8` = ?P241, `_#9` = ?Q241, `Arity104` = ?R241, `I103` = ?S241, `Item103` = ?T241, `Ms0` = \[blue(48), green(48)\], `All105` = `all(struct('$md:blue', 48), struct('$md:green', 48))`, `Item108` = ?U241, `_#10` = ?V241, `Arity110` = ?W241, `I106` = ?X241, `H107` = ?Y241, `Before109` = ?Z241, `Ms` = \[blue(48), green(48)\]
 
@@ -5869,7 +5938,7 @@ Clause 90:
 
 ### cases:further(\[blue(48), green(48)\], \[never inspect(48), inspect(48)\], \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\]\], \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(48), `Ls` = \[green(48)\], `Seen` = \[never inspect(48), inspect(48)\], `New` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\]\], `Cs` = \[\[inspect(48), never blue(48)\], \[inspect(48), never green(48)\], \[green(48), blue(48)\]\], `Rest` = \[\[green(48), blue(48)\]\], `Set` = `set([struct('$md:inspect', 48), never(struct('$md:blue', 48))], [struct('$md:inspect', 48), never(struct('$md:green', 48))])`, `More` = `more([struct('$md:green', 48), struct('$md:blue', 48)])`, `C` = ?A242, `_#0` = ?B242, `Arity111` = ?C242, `I` = ?D242, `_#1` = ?E242, `Arity112` = ?F242
 
@@ -5880,7 +5949,7 @@ Clause 92:
 
 ### cases:gather(\[blue(48), green(48)\], \[never inspect(48), inspect(48)\], \[\[green(48), blue(48)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(48), green(48)\], `Seen` = \[never inspect(48), inspect(48)\], `Cs` = \[\[green(48), blue(48)\]\], `All` = `all(struct('$md:blue', 48), struct('$md:green', 48))`, `Old` = `old(never(struct('$md:inspect', 48)), struct('$md:inspect', 48))`, `C` = ?G242, `_#0` = ?H242, `Arity90` = ?I242, `I` = ?J242, `L` = ?K242, `D` = ?L242, `_#1` = ?M242, `Arity91` = ?N242, `J` = ?O242, `K` = ?P242, `_#2` = ?Q242, `Arity92` = ?R242, `H` = ?S242, `S` = ?T242, `Cs0` = \[\[green(48), blue(48)\], \[green(48), blue(48)\]\], `All93` = `all([struct('$md:green', 48), struct('$md:blue', 48)], [struct('$md:green', 48), struct('$md:blue', 48)])`, `Item96` = ?U242, `_#3` = ?V242, `Arity98` = ?W242, `I94` = ?X242, `H95` = ?Y242, `Before97` = ?Z242, `New` = \[\[green(48), blue(48)\]\], `Set` = `set([struct('$md:green', 48), struct('$md:blue', 48)])`, `_#4` = ?A243, `Arity99` = ?B243, `_#5` = ?C243, `Arity100` = ?D243, `Next` = \[never inspect(48), inspect(48), blue(48), green(48)\], `Met` = `met(never(struct('$md:inspect', 48)), struct('$md:inspect', 48), struct('$md:blue', 48), struct('$md:green', 48))`, `M` = ?E243, `_#6` = ?F243, `Arity101` = ?G243, `_#7` = ?H243, `Arity102` = ?I243, `_#8` = ?J243, `_#9` = ?K243, `Arity104` = ?L243, `I103` = ?M243, `Item103` = ?N243, `Ms0` = \[never blue(48), never green(48)\], `All105` = `all(never(struct('$md:blue', 48)), never(struct('$md:green', 48)))`, `Item108` = ?O243, `_#10` = ?P243, `Arity110` = ?Q243, `I106` = ?R243, `H107` = ?S243, `Before109` = ?T243, `Ms` = \[never blue(48), never green(48)\]
 
@@ -5899,7 +5968,7 @@ Clause 90:
 
 ### cases:further(\[never blue(48), never green(48)\], \[never inspect(48), inspect(48), blue(48), green(48)\], \[\[green(48), blue(48)\]\], \[\[green(48), blue(48)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(48), `Ls` = \[never green(48)\], `Seen` = \[never inspect(48), inspect(48), blue(48), green(48)\], `New` = \[\[green(48), blue(48)\]\], `Cs` = \[\[green(48), blue(48)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 48), struct('$md:blue', 48)])`, `More` = more, `C` = ?U243, `_#0` = ?V243, `Arity111` = ?W243, `I` = ?X243, `_#1` = ?Y243, `Arity112` = ?Z243
 
@@ -5910,7 +5979,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(48), never green(48)\], \[never inspect(48), inspect(48), blue(48), green(48)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(48), never green(48)\], `Seen` = \[never inspect(48), inspect(48), blue(48), green(48)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 48)), never(struct('$md:green', 48)))`, `Old` = `old(never(struct('$md:inspect', 48)), struct('$md:inspect', 48), struct('$md:blue', 48), struct('$md:green', 48))`, `C` = ?A244, `_#0` = ?B244, `Arity90` = ?C244, `I` = ?D244, `L` = ?E244, `D` = ?F244, `_#1` = ?G244, `Arity91` = ?H244, `J` = ?I244, `K` = ?J244, `_#2` = ?K244, `Arity92` = ?L244, `H` = ?M244, `S` = ?N244, `Cs0` = "\[\]", `All93` = all, `Item96` = ?O244, `_#3` = ?P244, `Arity98` = ?Q244, `I94` = ?R244, `H95` = ?S244, `Before97` = ?T244, `New` = "\[\]", `Set` = set, `_#4` = ?U244, `Arity99` = ?V244, `_#5` = ?W244, `Arity100` = ?X244, `Next` = \[never inspect(48), inspect(48), blue(48), green(48), never blue(48), never green(48)\], `Met` = `met(never(struct('$md:inspect', 48)), struct('$md:inspect', 48), struct('$md:blue', 48), struct('$md:green', 48), never(struct('$md:blue', 48)), never(struct('$md:green', 48)))`, `M` = ?Y244, `_#6` = ?Z244, `Arity101` = ?A245, `_#7` = ?B245, `Arity102` = ?C245, `_#8` = ?D245, `_#9` = ?E245, `Arity104` = ?F245, `I103` = ?G245, `Item103` = ?H245, `Ms0` = "\[\]", `All105` = all, `Item108` = ?I245, `_#10` = ?J245, `Arity110` = ?K245, `I106` = ?L245, `H107` = ?M245, `Before109` = ?N245, `Ms` = "\[\]"
 
@@ -5937,7 +6006,7 @@ Clause 68, line 94:
 
 ### certain inspect(49)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(49), `Cs` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\]
 
@@ -5947,7 +6016,7 @@ Clause 105:
 
 ### cases:possible(inspect(49))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 49
 
@@ -5963,7 +6032,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(49), \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(49), `Cs` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\], `M` = never inspect(49), `_#0` = ?O245
 
@@ -5972,7 +6041,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(49)\], \[never inspect(49)\], \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(49)\], `Seen` = \[never inspect(49)\], `Cs` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\], `All` = `all(struct('$md:inspect', 49))`, `Old` = `old(never(struct('$md:inspect', 49)))`, `C` = ?P245, `_#0` = ?Q245, `Arity90` = ?R245, `I` = ?S245, `L` = ?T245, `D` = ?U245, `_#1` = ?V245, `Arity91` = ?W245, `J` = ?X245, `K` = ?Y245, `_#2` = ?Z245, `Arity92` = ?A246, `H` = ?B246, `S` = ?C246, `Cs0` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\]\], `All93` = `all([struct('$md:inspect', 49), never(struct('$md:blue', 49))], [struct('$md:inspect', 49), never(struct('$md:green', 49))])`, `Item96` = ?D246, `_#3` = ?E246, `Arity98` = ?F246, `I94` = ?G246, `H95` = ?H246, `Before97` = ?I246, `New` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\]\], `Set` = `set([struct('$md:inspect', 49), never(struct('$md:blue', 49))], [struct('$md:inspect', 49), never(struct('$md:green', 49))])`, `_#4` = ?J246, `Arity99` = ?K246, `_#5` = ?L246, `Arity100` = ?M246, `Next` = \[never inspect(49), inspect(49)\], `Met` = `met(never(struct('$md:inspect', 49)), struct('$md:inspect', 49))`, `M` = ?N246, `_#6` = ?O246, `Arity101` = ?P246, `_#7` = ?Q246, `Arity102` = ?R246, `_#8` = ?S246, `_#9` = ?T246, `Arity104` = ?U246, `I103` = ?V246, `Item103` = ?W246, `Ms0` = \[blue(49), green(49)\], `All105` = `all(struct('$md:blue', 49), struct('$md:green', 49))`, `Item108` = ?X246, `_#10` = ?Y246, `Arity110` = ?Z246, `I106` = ?A247, `H107` = ?B247, `Before109` = ?C247, `Ms` = \[blue(49), green(49)\]
 
@@ -5991,7 +6060,7 @@ Clause 90:
 
 ### cases:further(\[blue(49), green(49)\], \[never inspect(49), inspect(49)\], \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\]\], \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(49), `Ls` = \[green(49)\], `Seen` = \[never inspect(49), inspect(49)\], `New` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\]\], `Cs` = \[\[inspect(49), never blue(49)\], \[inspect(49), never green(49)\], \[green(49), blue(49)\]\], `Rest` = \[\[green(49), blue(49)\]\], `Set` = `set([struct('$md:inspect', 49), never(struct('$md:blue', 49))], [struct('$md:inspect', 49), never(struct('$md:green', 49))])`, `More` = `more([struct('$md:green', 49), struct('$md:blue', 49)])`, `C` = ?D247, `_#0` = ?E247, `Arity111` = ?F247, `I` = ?G247, `_#1` = ?H247, `Arity112` = ?I247
 
@@ -6002,7 +6071,7 @@ Clause 92:
 
 ### cases:gather(\[blue(49), green(49)\], \[never inspect(49), inspect(49)\], \[\[green(49), blue(49)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(49), green(49)\], `Seen` = \[never inspect(49), inspect(49)\], `Cs` = \[\[green(49), blue(49)\]\], `All` = `all(struct('$md:blue', 49), struct('$md:green', 49))`, `Old` = `old(never(struct('$md:inspect', 49)), struct('$md:inspect', 49))`, `C` = ?J247, `_#0` = ?K247, `Arity90` = ?L247, `I` = ?M247, `L` = ?N247, `D` = ?O247, `_#1` = ?P247, `Arity91` = ?Q247, `J` = ?R247, `K` = ?S247, `_#2` = ?T247, `Arity92` = ?U247, `H` = ?V247, `S` = ?W247, `Cs0` = \[\[green(49), blue(49)\], \[green(49), blue(49)\]\], `All93` = `all([struct('$md:green', 49), struct('$md:blue', 49)], [struct('$md:green', 49), struct('$md:blue', 49)])`, `Item96` = ?X247, `_#3` = ?Y247, `Arity98` = ?Z247, `I94` = ?A248, `H95` = ?B248, `Before97` = ?C248, `New` = \[\[green(49), blue(49)\]\], `Set` = `set([struct('$md:green', 49), struct('$md:blue', 49)])`, `_#4` = ?D248, `Arity99` = ?E248, `_#5` = ?F248, `Arity100` = ?G248, `Next` = \[never inspect(49), inspect(49), blue(49), green(49)\], `Met` = `met(never(struct('$md:inspect', 49)), struct('$md:inspect', 49), struct('$md:blue', 49), struct('$md:green', 49))`, `M` = ?H248, `_#6` = ?I248, `Arity101` = ?J248, `_#7` = ?K248, `Arity102` = ?L248, `_#8` = ?M248, `_#9` = ?N248, `Arity104` = ?O248, `I103` = ?P248, `Item103` = ?Q248, `Ms0` = \[never blue(49), never green(49)\], `All105` = `all(never(struct('$md:blue', 49)), never(struct('$md:green', 49)))`, `Item108` = ?R248, `_#10` = ?S248, `Arity110` = ?T248, `I106` = ?U248, `H107` = ?V248, `Before109` = ?W248, `Ms` = \[never blue(49), never green(49)\]
 
@@ -6021,7 +6090,7 @@ Clause 90:
 
 ### cases:further(\[never blue(49), never green(49)\], \[never inspect(49), inspect(49), blue(49), green(49)\], \[\[green(49), blue(49)\]\], \[\[green(49), blue(49)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(49), `Ls` = \[never green(49)\], `Seen` = \[never inspect(49), inspect(49), blue(49), green(49)\], `New` = \[\[green(49), blue(49)\]\], `Cs` = \[\[green(49), blue(49)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 49), struct('$md:blue', 49)])`, `More` = more, `C` = ?X248, `_#0` = ?Y248, `Arity111` = ?Z248, `I` = ?A249, `_#1` = ?B249, `Arity112` = ?C249
 
@@ -6032,7 +6101,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(49), never green(49)\], \[never inspect(49), inspect(49), blue(49), green(49)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(49), never green(49)\], `Seen` = \[never inspect(49), inspect(49), blue(49), green(49)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 49)), never(struct('$md:green', 49)))`, `Old` = `old(never(struct('$md:inspect', 49)), struct('$md:inspect', 49), struct('$md:blue', 49), struct('$md:green', 49))`, `C` = ?D249, `_#0` = ?E249, `Arity90` = ?F249, `I` = ?G249, `L` = ?H249, `D` = ?I249, `_#1` = ?J249, `Arity91` = ?K249, `J` = ?L249, `K` = ?M249, `_#2` = ?N249, `Arity92` = ?O249, `H` = ?P249, `S` = ?Q249, `Cs0` = "\[\]", `All93` = all, `Item96` = ?R249, `_#3` = ?S249, `Arity98` = ?T249, `I94` = ?U249, `H95` = ?V249, `Before97` = ?W249, `New` = "\[\]", `Set` = set, `_#4` = ?X249, `Arity99` = ?Y249, `_#5` = ?Z249, `Arity100` = ?A250, `Next` = \[never inspect(49), inspect(49), blue(49), green(49), never blue(49), never green(49)\], `Met` = `met(never(struct('$md:inspect', 49)), struct('$md:inspect', 49), struct('$md:blue', 49), struct('$md:green', 49), never(struct('$md:blue', 49)), never(struct('$md:green', 49)))`, `M` = ?B250, `_#6` = ?C250, `Arity101` = ?D250, `_#7` = ?E250, `Arity102` = ?F250, `_#8` = ?G250, `_#9` = ?H250, `Arity104` = ?I250, `I103` = ?J250, `Item103` = ?K250, `Ms0` = "\[\]", `All105` = all, `Item108` = ?L250, `_#10` = ?M250, `Arity110` = ?N250, `I106` = ?O250, `H107` = ?P250, `Before109` = ?Q250, `Ms` = "\[\]"
 
@@ -6059,7 +6128,7 @@ Clause 68, line 94:
 
 ### certain inspect(50)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(50), `Cs` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\]
 
@@ -6069,7 +6138,7 @@ Clause 105:
 
 ### cases:possible(inspect(50))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 50
 
@@ -6085,7 +6154,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(50), \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(50), `Cs` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\], `M` = never inspect(50), `_#0` = ?R250
 
@@ -6094,7 +6163,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(50)\], \[never inspect(50)\], \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(50)\], `Seen` = \[never inspect(50)\], `Cs` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\], `All` = `all(struct('$md:inspect', 50))`, `Old` = `old(never(struct('$md:inspect', 50)))`, `C` = ?S250, `_#0` = ?T250, `Arity90` = ?U250, `I` = ?V250, `L` = ?W250, `D` = ?X250, `_#1` = ?Y250, `Arity91` = ?Z250, `J` = ?A251, `K` = ?B251, `_#2` = ?C251, `Arity92` = ?D251, `H` = ?E251, `S` = ?F251, `Cs0` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\]\], `All93` = `all([struct('$md:inspect', 50), never(struct('$md:blue', 50))], [struct('$md:inspect', 50), never(struct('$md:green', 50))])`, `Item96` = ?G251, `_#3` = ?H251, `Arity98` = ?I251, `I94` = ?J251, `H95` = ?K251, `Before97` = ?L251, `New` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\]\], `Set` = `set([struct('$md:inspect', 50), never(struct('$md:blue', 50))], [struct('$md:inspect', 50), never(struct('$md:green', 50))])`, `_#4` = ?M251, `Arity99` = ?N251, `_#5` = ?O251, `Arity100` = ?P251, `Next` = \[never inspect(50), inspect(50)\], `Met` = `met(never(struct('$md:inspect', 50)), struct('$md:inspect', 50))`, `M` = ?Q251, `_#6` = ?R251, `Arity101` = ?S251, `_#7` = ?T251, `Arity102` = ?U251, `_#8` = ?V251, `_#9` = ?W251, `Arity104` = ?X251, `I103` = ?Y251, `Item103` = ?Z251, `Ms0` = \[blue(50), green(50)\], `All105` = `all(struct('$md:blue', 50), struct('$md:green', 50))`, `Item108` = ?A252, `_#10` = ?B252, `Arity110` = ?C252, `I106` = ?D252, `H107` = ?E252, `Before109` = ?F252, `Ms` = \[blue(50), green(50)\]
 
@@ -6113,7 +6182,7 @@ Clause 90:
 
 ### cases:further(\[blue(50), green(50)\], \[never inspect(50), inspect(50)\], \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\]\], \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(50), `Ls` = \[green(50)\], `Seen` = \[never inspect(50), inspect(50)\], `New` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\]\], `Cs` = \[\[inspect(50), never blue(50)\], \[inspect(50), never green(50)\], \[green(50), blue(50)\]\], `Rest` = \[\[green(50), blue(50)\]\], `Set` = `set([struct('$md:inspect', 50), never(struct('$md:blue', 50))], [struct('$md:inspect', 50), never(struct('$md:green', 50))])`, `More` = `more([struct('$md:green', 50), struct('$md:blue', 50)])`, `C` = ?G252, `_#0` = ?H252, `Arity111` = ?I252, `I` = ?J252, `_#1` = ?K252, `Arity112` = ?L252
 
@@ -6124,7 +6193,7 @@ Clause 92:
 
 ### cases:gather(\[blue(50), green(50)\], \[never inspect(50), inspect(50)\], \[\[green(50), blue(50)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(50), green(50)\], `Seen` = \[never inspect(50), inspect(50)\], `Cs` = \[\[green(50), blue(50)\]\], `All` = `all(struct('$md:blue', 50), struct('$md:green', 50))`, `Old` = `old(never(struct('$md:inspect', 50)), struct('$md:inspect', 50))`, `C` = ?M252, `_#0` = ?N252, `Arity90` = ?O252, `I` = ?P252, `L` = ?Q252, `D` = ?R252, `_#1` = ?S252, `Arity91` = ?T252, `J` = ?U252, `K` = ?V252, `_#2` = ?W252, `Arity92` = ?X252, `H` = ?Y252, `S` = ?Z252, `Cs0` = \[\[green(50), blue(50)\], \[green(50), blue(50)\]\], `All93` = `all([struct('$md:green', 50), struct('$md:blue', 50)], [struct('$md:green', 50), struct('$md:blue', 50)])`, `Item96` = ?A253, `_#3` = ?B253, `Arity98` = ?C253, `I94` = ?D253, `H95` = ?E253, `Before97` = ?F253, `New` = \[\[green(50), blue(50)\]\], `Set` = `set([struct('$md:green', 50), struct('$md:blue', 50)])`, `_#4` = ?G253, `Arity99` = ?H253, `_#5` = ?I253, `Arity100` = ?J253, `Next` = \[never inspect(50), inspect(50), blue(50), green(50)\], `Met` = `met(never(struct('$md:inspect', 50)), struct('$md:inspect', 50), struct('$md:blue', 50), struct('$md:green', 50))`, `M` = ?K253, `_#6` = ?L253, `Arity101` = ?M253, `_#7` = ?N253, `Arity102` = ?O253, `_#8` = ?P253, `_#9` = ?Q253, `Arity104` = ?R253, `I103` = ?S253, `Item103` = ?T253, `Ms0` = \[never blue(50), never green(50)\], `All105` = `all(never(struct('$md:blue', 50)), never(struct('$md:green', 50)))`, `Item108` = ?U253, `_#10` = ?V253, `Arity110` = ?W253, `I106` = ?X253, `H107` = ?Y253, `Before109` = ?Z253, `Ms` = \[never blue(50), never green(50)\]
 
@@ -6143,7 +6212,7 @@ Clause 90:
 
 ### cases:further(\[never blue(50), never green(50)\], \[never inspect(50), inspect(50), blue(50), green(50)\], \[\[green(50), blue(50)\]\], \[\[green(50), blue(50)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(50), `Ls` = \[never green(50)\], `Seen` = \[never inspect(50), inspect(50), blue(50), green(50)\], `New` = \[\[green(50), blue(50)\]\], `Cs` = \[\[green(50), blue(50)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 50), struct('$md:blue', 50)])`, `More` = more, `C` = ?A254, `_#0` = ?B254, `Arity111` = ?C254, `I` = ?D254, `_#1` = ?E254, `Arity112` = ?F254
 
@@ -6154,7 +6223,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(50), never green(50)\], \[never inspect(50), inspect(50), blue(50), green(50)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(50), never green(50)\], `Seen` = \[never inspect(50), inspect(50), blue(50), green(50)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 50)), never(struct('$md:green', 50)))`, `Old` = `old(never(struct('$md:inspect', 50)), struct('$md:inspect', 50), struct('$md:blue', 50), struct('$md:green', 50))`, `C` = ?G254, `_#0` = ?H254, `Arity90` = ?I254, `I` = ?J254, `L` = ?K254, `D` = ?L254, `_#1` = ?M254, `Arity91` = ?N254, `J` = ?O254, `K` = ?P254, `_#2` = ?Q254, `Arity92` = ?R254, `H` = ?S254, `S` = ?T254, `Cs0` = "\[\]", `All93` = all, `Item96` = ?U254, `_#3` = ?V254, `Arity98` = ?W254, `I94` = ?X254, `H95` = ?Y254, `Before97` = ?Z254, `New` = "\[\]", `Set` = set, `_#4` = ?A255, `Arity99` = ?B255, `_#5` = ?C255, `Arity100` = ?D255, `Next` = \[never inspect(50), inspect(50), blue(50), green(50), never blue(50), never green(50)\], `Met` = `met(never(struct('$md:inspect', 50)), struct('$md:inspect', 50), struct('$md:blue', 50), struct('$md:green', 50), never(struct('$md:blue', 50)), never(struct('$md:green', 50)))`, `M` = ?E255, `_#6` = ?F255, `Arity101` = ?G255, `_#7` = ?H255, `Arity102` = ?I255, `_#8` = ?J255, `_#9` = ?K255, `Arity104` = ?L255, `I103` = ?M255, `Item103` = ?N255, `Ms0` = "\[\]", `All105` = all, `Item108` = ?O255, `_#10` = ?P255, `Arity110` = ?Q255, `I106` = ?R255, `H107` = ?S255, `Before109` = ?T255, `Ms` = "\[\]"
 
@@ -6181,7 +6250,7 @@ Clause 68, line 94:
 
 ### certain inspect(51)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(51), `Cs` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\]
 
@@ -6191,7 +6260,7 @@ Clause 105:
 
 ### cases:possible(inspect(51))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 51
 
@@ -6207,7 +6276,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(51), \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(51), `Cs` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\], `M` = never inspect(51), `_#0` = ?U255
 
@@ -6216,7 +6285,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(51)\], \[never inspect(51)\], \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(51)\], `Seen` = \[never inspect(51)\], `Cs` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\], `All` = `all(struct('$md:inspect', 51))`, `Old` = `old(never(struct('$md:inspect', 51)))`, `C` = ?V255, `_#0` = ?W255, `Arity90` = ?X255, `I` = ?Y255, `L` = ?Z255, `D` = ?A256, `_#1` = ?B256, `Arity91` = ?C256, `J` = ?D256, `K` = ?E256, `_#2` = ?F256, `Arity92` = ?G256, `H` = ?H256, `S` = ?I256, `Cs0` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\]\], `All93` = `all([struct('$md:inspect', 51), never(struct('$md:blue', 51))], [struct('$md:inspect', 51), never(struct('$md:green', 51))])`, `Item96` = ?J256, `_#3` = ?K256, `Arity98` = ?L256, `I94` = ?M256, `H95` = ?N256, `Before97` = ?O256, `New` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\]\], `Set` = `set([struct('$md:inspect', 51), never(struct('$md:blue', 51))], [struct('$md:inspect', 51), never(struct('$md:green', 51))])`, `_#4` = ?P256, `Arity99` = ?Q256, `_#5` = ?R256, `Arity100` = ?S256, `Next` = \[never inspect(51), inspect(51)\], `Met` = `met(never(struct('$md:inspect', 51)), struct('$md:inspect', 51))`, `M` = ?T256, `_#6` = ?U256, `Arity101` = ?V256, `_#7` = ?W256, `Arity102` = ?X256, `_#8` = ?Y256, `_#9` = ?Z256, `Arity104` = ?A257, `I103` = ?B257, `Item103` = ?C257, `Ms0` = \[blue(51), green(51)\], `All105` = `all(struct('$md:blue', 51), struct('$md:green', 51))`, `Item108` = ?D257, `_#10` = ?E257, `Arity110` = ?F257, `I106` = ?G257, `H107` = ?H257, `Before109` = ?I257, `Ms` = \[blue(51), green(51)\]
 
@@ -6235,7 +6304,7 @@ Clause 90:
 
 ### cases:further(\[blue(51), green(51)\], \[never inspect(51), inspect(51)\], \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\]\], \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(51), `Ls` = \[green(51)\], `Seen` = \[never inspect(51), inspect(51)\], `New` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\]\], `Cs` = \[\[inspect(51), never blue(51)\], \[inspect(51), never green(51)\], \[green(51), blue(51)\]\], `Rest` = \[\[green(51), blue(51)\]\], `Set` = `set([struct('$md:inspect', 51), never(struct('$md:blue', 51))], [struct('$md:inspect', 51), never(struct('$md:green', 51))])`, `More` = `more([struct('$md:green', 51), struct('$md:blue', 51)])`, `C` = ?J257, `_#0` = ?K257, `Arity111` = ?L257, `I` = ?M257, `_#1` = ?N257, `Arity112` = ?O257
 
@@ -6246,7 +6315,7 @@ Clause 92:
 
 ### cases:gather(\[blue(51), green(51)\], \[never inspect(51), inspect(51)\], \[\[green(51), blue(51)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(51), green(51)\], `Seen` = \[never inspect(51), inspect(51)\], `Cs` = \[\[green(51), blue(51)\]\], `All` = `all(struct('$md:blue', 51), struct('$md:green', 51))`, `Old` = `old(never(struct('$md:inspect', 51)), struct('$md:inspect', 51))`, `C` = ?P257, `_#0` = ?Q257, `Arity90` = ?R257, `I` = ?S257, `L` = ?T257, `D` = ?U257, `_#1` = ?V257, `Arity91` = ?W257, `J` = ?X257, `K` = ?Y257, `_#2` = ?Z257, `Arity92` = ?A258, `H` = ?B258, `S` = ?C258, `Cs0` = \[\[green(51), blue(51)\], \[green(51), blue(51)\]\], `All93` = `all([struct('$md:green', 51), struct('$md:blue', 51)], [struct('$md:green', 51), struct('$md:blue', 51)])`, `Item96` = ?D258, `_#3` = ?E258, `Arity98` = ?F258, `I94` = ?G258, `H95` = ?H258, `Before97` = ?I258, `New` = \[\[green(51), blue(51)\]\], `Set` = `set([struct('$md:green', 51), struct('$md:blue', 51)])`, `_#4` = ?J258, `Arity99` = ?K258, `_#5` = ?L258, `Arity100` = ?M258, `Next` = \[never inspect(51), inspect(51), blue(51), green(51)\], `Met` = `met(never(struct('$md:inspect', 51)), struct('$md:inspect', 51), struct('$md:blue', 51), struct('$md:green', 51))`, `M` = ?N258, `_#6` = ?O258, `Arity101` = ?P258, `_#7` = ?Q258, `Arity102` = ?R258, `_#8` = ?S258, `_#9` = ?T258, `Arity104` = ?U258, `I103` = ?V258, `Item103` = ?W258, `Ms0` = \[never blue(51), never green(51)\], `All105` = `all(never(struct('$md:blue', 51)), never(struct('$md:green', 51)))`, `Item108` = ?X258, `_#10` = ?Y258, `Arity110` = ?Z258, `I106` = ?A259, `H107` = ?B259, `Before109` = ?C259, `Ms` = \[never blue(51), never green(51)\]
 
@@ -6265,7 +6334,7 @@ Clause 90:
 
 ### cases:further(\[never blue(51), never green(51)\], \[never inspect(51), inspect(51), blue(51), green(51)\], \[\[green(51), blue(51)\]\], \[\[green(51), blue(51)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(51), `Ls` = \[never green(51)\], `Seen` = \[never inspect(51), inspect(51), blue(51), green(51)\], `New` = \[\[green(51), blue(51)\]\], `Cs` = \[\[green(51), blue(51)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 51), struct('$md:blue', 51)])`, `More` = more, `C` = ?D259, `_#0` = ?E259, `Arity111` = ?F259, `I` = ?G259, `_#1` = ?H259, `Arity112` = ?I259
 
@@ -6276,7 +6345,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(51), never green(51)\], \[never inspect(51), inspect(51), blue(51), green(51)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(51), never green(51)\], `Seen` = \[never inspect(51), inspect(51), blue(51), green(51)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 51)), never(struct('$md:green', 51)))`, `Old` = `old(never(struct('$md:inspect', 51)), struct('$md:inspect', 51), struct('$md:blue', 51), struct('$md:green', 51))`, `C` = ?J259, `_#0` = ?K259, `Arity90` = ?L259, `I` = ?M259, `L` = ?N259, `D` = ?O259, `_#1` = ?P259, `Arity91` = ?Q259, `J` = ?R259, `K` = ?S259, `_#2` = ?T259, `Arity92` = ?U259, `H` = ?V259, `S` = ?W259, `Cs0` = "\[\]", `All93` = all, `Item96` = ?X259, `_#3` = ?Y259, `Arity98` = ?Z259, `I94` = ?A260, `H95` = ?B260, `Before97` = ?C260, `New` = "\[\]", `Set` = set, `_#4` = ?D260, `Arity99` = ?E260, `_#5` = ?F260, `Arity100` = ?G260, `Next` = \[never inspect(51), inspect(51), blue(51), green(51), never blue(51), never green(51)\], `Met` = `met(never(struct('$md:inspect', 51)), struct('$md:inspect', 51), struct('$md:blue', 51), struct('$md:green', 51), never(struct('$md:blue', 51)), never(struct('$md:green', 51)))`, `M` = ?H260, `_#6` = ?I260, `Arity101` = ?J260, `_#7` = ?K260, `Arity102` = ?L260, `_#8` = ?M260, `_#9` = ?N260, `Arity104` = ?O260, `I103` = ?P260, `Item103` = ?Q260, `Ms0` = "\[\]", `All105` = all, `Item108` = ?R260, `_#10` = ?S260, `Arity110` = ?T260, `I106` = ?U260, `H107` = ?V260, `Before109` = ?W260, `Ms` = "\[\]"
 
@@ -6303,7 +6372,7 @@ Clause 68, line 94:
 
 ### certain inspect(52)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(52), `Cs` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\]
 
@@ -6313,7 +6382,7 @@ Clause 105:
 
 ### cases:possible(inspect(52))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 52
 
@@ -6329,7 +6398,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(52), \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(52), `Cs` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\], `M` = never inspect(52), `_#0` = ?X260
 
@@ -6338,7 +6407,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(52)\], \[never inspect(52)\], \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(52)\], `Seen` = \[never inspect(52)\], `Cs` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\], `All` = `all(struct('$md:inspect', 52))`, `Old` = `old(never(struct('$md:inspect', 52)))`, `C` = ?Y260, `_#0` = ?Z260, `Arity90` = ?A261, `I` = ?B261, `L` = ?C261, `D` = ?D261, `_#1` = ?E261, `Arity91` = ?F261, `J` = ?G261, `K` = ?H261, `_#2` = ?I261, `Arity92` = ?J261, `H` = ?K261, `S` = ?L261, `Cs0` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\]\], `All93` = `all([struct('$md:inspect', 52), never(struct('$md:blue', 52))], [struct('$md:inspect', 52), never(struct('$md:green', 52))])`, `Item96` = ?M261, `_#3` = ?N261, `Arity98` = ?O261, `I94` = ?P261, `H95` = ?Q261, `Before97` = ?R261, `New` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\]\], `Set` = `set([struct('$md:inspect', 52), never(struct('$md:blue', 52))], [struct('$md:inspect', 52), never(struct('$md:green', 52))])`, `_#4` = ?S261, `Arity99` = ?T261, `_#5` = ?U261, `Arity100` = ?V261, `Next` = \[never inspect(52), inspect(52)\], `Met` = `met(never(struct('$md:inspect', 52)), struct('$md:inspect', 52))`, `M` = ?W261, `_#6` = ?X261, `Arity101` = ?Y261, `_#7` = ?Z261, `Arity102` = ?A262, `_#8` = ?B262, `_#9` = ?C262, `Arity104` = ?D262, `I103` = ?E262, `Item103` = ?F262, `Ms0` = \[blue(52), green(52)\], `All105` = `all(struct('$md:blue', 52), struct('$md:green', 52))`, `Item108` = ?G262, `_#10` = ?H262, `Arity110` = ?I262, `I106` = ?J262, `H107` = ?K262, `Before109` = ?L262, `Ms` = \[blue(52), green(52)\]
 
@@ -6357,7 +6426,7 @@ Clause 90:
 
 ### cases:further(\[blue(52), green(52)\], \[never inspect(52), inspect(52)\], \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\]\], \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(52), `Ls` = \[green(52)\], `Seen` = \[never inspect(52), inspect(52)\], `New` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\]\], `Cs` = \[\[inspect(52), never blue(52)\], \[inspect(52), never green(52)\], \[green(52), blue(52)\]\], `Rest` = \[\[green(52), blue(52)\]\], `Set` = `set([struct('$md:inspect', 52), never(struct('$md:blue', 52))], [struct('$md:inspect', 52), never(struct('$md:green', 52))])`, `More` = `more([struct('$md:green', 52), struct('$md:blue', 52)])`, `C` = ?M262, `_#0` = ?N262, `Arity111` = ?O262, `I` = ?P262, `_#1` = ?Q262, `Arity112` = ?R262
 
@@ -6368,7 +6437,7 @@ Clause 92:
 
 ### cases:gather(\[blue(52), green(52)\], \[never inspect(52), inspect(52)\], \[\[green(52), blue(52)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(52), green(52)\], `Seen` = \[never inspect(52), inspect(52)\], `Cs` = \[\[green(52), blue(52)\]\], `All` = `all(struct('$md:blue', 52), struct('$md:green', 52))`, `Old` = `old(never(struct('$md:inspect', 52)), struct('$md:inspect', 52))`, `C` = ?S262, `_#0` = ?T262, `Arity90` = ?U262, `I` = ?V262, `L` = ?W262, `D` = ?X262, `_#1` = ?Y262, `Arity91` = ?Z262, `J` = ?A263, `K` = ?B263, `_#2` = ?C263, `Arity92` = ?D263, `H` = ?E263, `S` = ?F263, `Cs0` = \[\[green(52), blue(52)\], \[green(52), blue(52)\]\], `All93` = `all([struct('$md:green', 52), struct('$md:blue', 52)], [struct('$md:green', 52), struct('$md:blue', 52)])`, `Item96` = ?G263, `_#3` = ?H263, `Arity98` = ?I263, `I94` = ?J263, `H95` = ?K263, `Before97` = ?L263, `New` = \[\[green(52), blue(52)\]\], `Set` = `set([struct('$md:green', 52), struct('$md:blue', 52)])`, `_#4` = ?M263, `Arity99` = ?N263, `_#5` = ?O263, `Arity100` = ?P263, `Next` = \[never inspect(52), inspect(52), blue(52), green(52)\], `Met` = `met(never(struct('$md:inspect', 52)), struct('$md:inspect', 52), struct('$md:blue', 52), struct('$md:green', 52))`, `M` = ?Q263, `_#6` = ?R263, `Arity101` = ?S263, `_#7` = ?T263, `Arity102` = ?U263, `_#8` = ?V263, `_#9` = ?W263, `Arity104` = ?X263, `I103` = ?Y263, `Item103` = ?Z263, `Ms0` = \[never blue(52), never green(52)\], `All105` = `all(never(struct('$md:blue', 52)), never(struct('$md:green', 52)))`, `Item108` = ?A264, `_#10` = ?B264, `Arity110` = ?C264, `I106` = ?D264, `H107` = ?E264, `Before109` = ?F264, `Ms` = \[never blue(52), never green(52)\]
 
@@ -6387,7 +6456,7 @@ Clause 90:
 
 ### cases:further(\[never blue(52), never green(52)\], \[never inspect(52), inspect(52), blue(52), green(52)\], \[\[green(52), blue(52)\]\], \[\[green(52), blue(52)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(52), `Ls` = \[never green(52)\], `Seen` = \[never inspect(52), inspect(52), blue(52), green(52)\], `New` = \[\[green(52), blue(52)\]\], `Cs` = \[\[green(52), blue(52)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 52), struct('$md:blue', 52)])`, `More` = more, `C` = ?G264, `_#0` = ?H264, `Arity111` = ?I264, `I` = ?J264, `_#1` = ?K264, `Arity112` = ?L264
 
@@ -6398,7 +6467,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(52), never green(52)\], \[never inspect(52), inspect(52), blue(52), green(52)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(52), never green(52)\], `Seen` = \[never inspect(52), inspect(52), blue(52), green(52)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 52)), never(struct('$md:green', 52)))`, `Old` = `old(never(struct('$md:inspect', 52)), struct('$md:inspect', 52), struct('$md:blue', 52), struct('$md:green', 52))`, `C` = ?M264, `_#0` = ?N264, `Arity90` = ?O264, `I` = ?P264, `L` = ?Q264, `D` = ?R264, `_#1` = ?S264, `Arity91` = ?T264, `J` = ?U264, `K` = ?V264, `_#2` = ?W264, `Arity92` = ?X264, `H` = ?Y264, `S` = ?Z264, `Cs0` = "\[\]", `All93` = all, `Item96` = ?A265, `_#3` = ?B265, `Arity98` = ?C265, `I94` = ?D265, `H95` = ?E265, `Before97` = ?F265, `New` = "\[\]", `Set` = set, `_#4` = ?G265, `Arity99` = ?H265, `_#5` = ?I265, `Arity100` = ?J265, `Next` = \[never inspect(52), inspect(52), blue(52), green(52), never blue(52), never green(52)\], `Met` = `met(never(struct('$md:inspect', 52)), struct('$md:inspect', 52), struct('$md:blue', 52), struct('$md:green', 52), never(struct('$md:blue', 52)), never(struct('$md:green', 52)))`, `M` = ?K265, `_#6` = ?L265, `Arity101` = ?M265, `_#7` = ?N265, `Arity102` = ?O265, `_#8` = ?P265, `_#9` = ?Q265, `Arity104` = ?R265, `I103` = ?S265, `Item103` = ?T265, `Ms0` = "\[\]", `All105` = all, `Item108` = ?U265, `_#10` = ?V265, `Arity110` = ?W265, `I106` = ?X265, `H107` = ?Y265, `Before109` = ?Z265, `Ms` = "\[\]"
 
@@ -6425,7 +6494,7 @@ Clause 68, line 94:
 
 ### certain inspect(53)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(53), `Cs` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\]
 
@@ -6435,7 +6504,7 @@ Clause 105:
 
 ### cases:possible(inspect(53))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 53
 
@@ -6451,7 +6520,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(53), \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(53), `Cs` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\], `M` = never inspect(53), `_#0` = ?A266
 
@@ -6460,7 +6529,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(53)\], \[never inspect(53)\], \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(53)\], `Seen` = \[never inspect(53)\], `Cs` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\], `All` = `all(struct('$md:inspect', 53))`, `Old` = `old(never(struct('$md:inspect', 53)))`, `C` = ?B266, `_#0` = ?C266, `Arity90` = ?D266, `I` = ?E266, `L` = ?F266, `D` = ?G266, `_#1` = ?H266, `Arity91` = ?I266, `J` = ?J266, `K` = ?K266, `_#2` = ?L266, `Arity92` = ?M266, `H` = ?N266, `S` = ?O266, `Cs0` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\]\], `All93` = `all([struct('$md:inspect', 53), never(struct('$md:blue', 53))], [struct('$md:inspect', 53), never(struct('$md:green', 53))])`, `Item96` = ?P266, `_#3` = ?Q266, `Arity98` = ?R266, `I94` = ?S266, `H95` = ?T266, `Before97` = ?U266, `New` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\]\], `Set` = `set([struct('$md:inspect', 53), never(struct('$md:blue', 53))], [struct('$md:inspect', 53), never(struct('$md:green', 53))])`, `_#4` = ?V266, `Arity99` = ?W266, `_#5` = ?X266, `Arity100` = ?Y266, `Next` = \[never inspect(53), inspect(53)\], `Met` = `met(never(struct('$md:inspect', 53)), struct('$md:inspect', 53))`, `M` = ?Z266, `_#6` = ?A267, `Arity101` = ?B267, `_#7` = ?C267, `Arity102` = ?D267, `_#8` = ?E267, `_#9` = ?F267, `Arity104` = ?G267, `I103` = ?H267, `Item103` = ?I267, `Ms0` = \[blue(53), green(53)\], `All105` = `all(struct('$md:blue', 53), struct('$md:green', 53))`, `Item108` = ?J267, `_#10` = ?K267, `Arity110` = ?L267, `I106` = ?M267, `H107` = ?N267, `Before109` = ?O267, `Ms` = \[blue(53), green(53)\]
 
@@ -6479,7 +6548,7 @@ Clause 90:
 
 ### cases:further(\[blue(53), green(53)\], \[never inspect(53), inspect(53)\], \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\]\], \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(53), `Ls` = \[green(53)\], `Seen` = \[never inspect(53), inspect(53)\], `New` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\]\], `Cs` = \[\[inspect(53), never blue(53)\], \[inspect(53), never green(53)\], \[green(53), blue(53)\]\], `Rest` = \[\[green(53), blue(53)\]\], `Set` = `set([struct('$md:inspect', 53), never(struct('$md:blue', 53))], [struct('$md:inspect', 53), never(struct('$md:green', 53))])`, `More` = `more([struct('$md:green', 53), struct('$md:blue', 53)])`, `C` = ?P267, `_#0` = ?Q267, `Arity111` = ?R267, `I` = ?S267, `_#1` = ?T267, `Arity112` = ?U267
 
@@ -6490,7 +6559,7 @@ Clause 92:
 
 ### cases:gather(\[blue(53), green(53)\], \[never inspect(53), inspect(53)\], \[\[green(53), blue(53)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(53), green(53)\], `Seen` = \[never inspect(53), inspect(53)\], `Cs` = \[\[green(53), blue(53)\]\], `All` = `all(struct('$md:blue', 53), struct('$md:green', 53))`, `Old` = `old(never(struct('$md:inspect', 53)), struct('$md:inspect', 53))`, `C` = ?V267, `_#0` = ?W267, `Arity90` = ?X267, `I` = ?Y267, `L` = ?Z267, `D` = ?A268, `_#1` = ?B268, `Arity91` = ?C268, `J` = ?D268, `K` = ?E268, `_#2` = ?F268, `Arity92` = ?G268, `H` = ?H268, `S` = ?I268, `Cs0` = \[\[green(53), blue(53)\], \[green(53), blue(53)\]\], `All93` = `all([struct('$md:green', 53), struct('$md:blue', 53)], [struct('$md:green', 53), struct('$md:blue', 53)])`, `Item96` = ?J268, `_#3` = ?K268, `Arity98` = ?L268, `I94` = ?M268, `H95` = ?N268, `Before97` = ?O268, `New` = \[\[green(53), blue(53)\]\], `Set` = `set([struct('$md:green', 53), struct('$md:blue', 53)])`, `_#4` = ?P268, `Arity99` = ?Q268, `_#5` = ?R268, `Arity100` = ?S268, `Next` = \[never inspect(53), inspect(53), blue(53), green(53)\], `Met` = `met(never(struct('$md:inspect', 53)), struct('$md:inspect', 53), struct('$md:blue', 53), struct('$md:green', 53))`, `M` = ?T268, `_#6` = ?U268, `Arity101` = ?V268, `_#7` = ?W268, `Arity102` = ?X268, `_#8` = ?Y268, `_#9` = ?Z268, `Arity104` = ?A269, `I103` = ?B269, `Item103` = ?C269, `Ms0` = \[never blue(53), never green(53)\], `All105` = `all(never(struct('$md:blue', 53)), never(struct('$md:green', 53)))`, `Item108` = ?D269, `_#10` = ?E269, `Arity110` = ?F269, `I106` = ?G269, `H107` = ?H269, `Before109` = ?I269, `Ms` = \[never blue(53), never green(53)\]
 
@@ -6509,7 +6578,7 @@ Clause 90:
 
 ### cases:further(\[never blue(53), never green(53)\], \[never inspect(53), inspect(53), blue(53), green(53)\], \[\[green(53), blue(53)\]\], \[\[green(53), blue(53)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(53), `Ls` = \[never green(53)\], `Seen` = \[never inspect(53), inspect(53), blue(53), green(53)\], `New` = \[\[green(53), blue(53)\]\], `Cs` = \[\[green(53), blue(53)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 53), struct('$md:blue', 53)])`, `More` = more, `C` = ?J269, `_#0` = ?K269, `Arity111` = ?L269, `I` = ?M269, `_#1` = ?N269, `Arity112` = ?O269
 
@@ -6520,7 +6589,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(53), never green(53)\], \[never inspect(53), inspect(53), blue(53), green(53)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(53), never green(53)\], `Seen` = \[never inspect(53), inspect(53), blue(53), green(53)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 53)), never(struct('$md:green', 53)))`, `Old` = `old(never(struct('$md:inspect', 53)), struct('$md:inspect', 53), struct('$md:blue', 53), struct('$md:green', 53))`, `C` = ?P269, `_#0` = ?Q269, `Arity90` = ?R269, `I` = ?S269, `L` = ?T269, `D` = ?U269, `_#1` = ?V269, `Arity91` = ?W269, `J` = ?X269, `K` = ?Y269, `_#2` = ?Z269, `Arity92` = ?A270, `H` = ?B270, `S` = ?C270, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D270, `_#3` = ?E270, `Arity98` = ?F270, `I94` = ?G270, `H95` = ?H270, `Before97` = ?I270, `New` = "\[\]", `Set` = set, `_#4` = ?J270, `Arity99` = ?K270, `_#5` = ?L270, `Arity100` = ?M270, `Next` = \[never inspect(53), inspect(53), blue(53), green(53), never blue(53), never green(53)\], `Met` = `met(never(struct('$md:inspect', 53)), struct('$md:inspect', 53), struct('$md:blue', 53), struct('$md:green', 53), never(struct('$md:blue', 53)), never(struct('$md:green', 53)))`, `M` = ?N270, `_#6` = ?O270, `Arity101` = ?P270, `_#7` = ?Q270, `Arity102` = ?R270, `_#8` = ?S270, `_#9` = ?T270, `Arity104` = ?U270, `I103` = ?V270, `Item103` = ?W270, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X270, `_#10` = ?Y270, `Arity110` = ?Z270, `I106` = ?A271, `H107` = ?B271, `Before109` = ?C271, `Ms` = "\[\]"
 
@@ -6547,7 +6616,7 @@ Clause 68, line 94:
 
 ### certain inspect(54)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(54), `Cs` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\]
 
@@ -6557,7 +6626,7 @@ Clause 105:
 
 ### cases:possible(inspect(54))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 54
 
@@ -6573,7 +6642,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(54), \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(54), `Cs` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\], `M` = never inspect(54), `_#0` = ?D271
 
@@ -6582,7 +6651,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(54)\], \[never inspect(54)\], \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(54)\], `Seen` = \[never inspect(54)\], `Cs` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\], `All` = `all(struct('$md:inspect', 54))`, `Old` = `old(never(struct('$md:inspect', 54)))`, `C` = ?E271, `_#0` = ?F271, `Arity90` = ?G271, `I` = ?H271, `L` = ?I271, `D` = ?J271, `_#1` = ?K271, `Arity91` = ?L271, `J` = ?M271, `K` = ?N271, `_#2` = ?O271, `Arity92` = ?P271, `H` = ?Q271, `S` = ?R271, `Cs0` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\]\], `All93` = `all([struct('$md:inspect', 54), never(struct('$md:blue', 54))], [struct('$md:inspect', 54), never(struct('$md:green', 54))])`, `Item96` = ?S271, `_#3` = ?T271, `Arity98` = ?U271, `I94` = ?V271, `H95` = ?W271, `Before97` = ?X271, `New` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\]\], `Set` = `set([struct('$md:inspect', 54), never(struct('$md:blue', 54))], [struct('$md:inspect', 54), never(struct('$md:green', 54))])`, `_#4` = ?Y271, `Arity99` = ?Z271, `_#5` = ?A272, `Arity100` = ?B272, `Next` = \[never inspect(54), inspect(54)\], `Met` = `met(never(struct('$md:inspect', 54)), struct('$md:inspect', 54))`, `M` = ?C272, `_#6` = ?D272, `Arity101` = ?E272, `_#7` = ?F272, `Arity102` = ?G272, `_#8` = ?H272, `_#9` = ?I272, `Arity104` = ?J272, `I103` = ?K272, `Item103` = ?L272, `Ms0` = \[blue(54), green(54)\], `All105` = `all(struct('$md:blue', 54), struct('$md:green', 54))`, `Item108` = ?M272, `_#10` = ?N272, `Arity110` = ?O272, `I106` = ?P272, `H107` = ?Q272, `Before109` = ?R272, `Ms` = \[blue(54), green(54)\]
 
@@ -6601,7 +6670,7 @@ Clause 90:
 
 ### cases:further(\[blue(54), green(54)\], \[never inspect(54), inspect(54)\], \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\]\], \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(54), `Ls` = \[green(54)\], `Seen` = \[never inspect(54), inspect(54)\], `New` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\]\], `Cs` = \[\[inspect(54), never blue(54)\], \[inspect(54), never green(54)\], \[green(54), blue(54)\]\], `Rest` = \[\[green(54), blue(54)\]\], `Set` = `set([struct('$md:inspect', 54), never(struct('$md:blue', 54))], [struct('$md:inspect', 54), never(struct('$md:green', 54))])`, `More` = `more([struct('$md:green', 54), struct('$md:blue', 54)])`, `C` = ?S272, `_#0` = ?T272, `Arity111` = ?U272, `I` = ?V272, `_#1` = ?W272, `Arity112` = ?X272
 
@@ -6612,7 +6681,7 @@ Clause 92:
 
 ### cases:gather(\[blue(54), green(54)\], \[never inspect(54), inspect(54)\], \[\[green(54), blue(54)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(54), green(54)\], `Seen` = \[never inspect(54), inspect(54)\], `Cs` = \[\[green(54), blue(54)\]\], `All` = `all(struct('$md:blue', 54), struct('$md:green', 54))`, `Old` = `old(never(struct('$md:inspect', 54)), struct('$md:inspect', 54))`, `C` = ?Y272, `_#0` = ?Z272, `Arity90` = ?A273, `I` = ?B273, `L` = ?C273, `D` = ?D273, `_#1` = ?E273, `Arity91` = ?F273, `J` = ?G273, `K` = ?H273, `_#2` = ?I273, `Arity92` = ?J273, `H` = ?K273, `S` = ?L273, `Cs0` = \[\[green(54), blue(54)\], \[green(54), blue(54)\]\], `All93` = `all([struct('$md:green', 54), struct('$md:blue', 54)], [struct('$md:green', 54), struct('$md:blue', 54)])`, `Item96` = ?M273, `_#3` = ?N273, `Arity98` = ?O273, `I94` = ?P273, `H95` = ?Q273, `Before97` = ?R273, `New` = \[\[green(54), blue(54)\]\], `Set` = `set([struct('$md:green', 54), struct('$md:blue', 54)])`, `_#4` = ?S273, `Arity99` = ?T273, `_#5` = ?U273, `Arity100` = ?V273, `Next` = \[never inspect(54), inspect(54), blue(54), green(54)\], `Met` = `met(never(struct('$md:inspect', 54)), struct('$md:inspect', 54), struct('$md:blue', 54), struct('$md:green', 54))`, `M` = ?W273, `_#6` = ?X273, `Arity101` = ?Y273, `_#7` = ?Z273, `Arity102` = ?A274, `_#8` = ?B274, `_#9` = ?C274, `Arity104` = ?D274, `I103` = ?E274, `Item103` = ?F274, `Ms0` = \[never blue(54), never green(54)\], `All105` = `all(never(struct('$md:blue', 54)), never(struct('$md:green', 54)))`, `Item108` = ?G274, `_#10` = ?H274, `Arity110` = ?I274, `I106` = ?J274, `H107` = ?K274, `Before109` = ?L274, `Ms` = \[never blue(54), never green(54)\]
 
@@ -6631,7 +6700,7 @@ Clause 90:
 
 ### cases:further(\[never blue(54), never green(54)\], \[never inspect(54), inspect(54), blue(54), green(54)\], \[\[green(54), blue(54)\]\], \[\[green(54), blue(54)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(54), `Ls` = \[never green(54)\], `Seen` = \[never inspect(54), inspect(54), blue(54), green(54)\], `New` = \[\[green(54), blue(54)\]\], `Cs` = \[\[green(54), blue(54)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 54), struct('$md:blue', 54)])`, `More` = more, `C` = ?M274, `_#0` = ?N274, `Arity111` = ?O274, `I` = ?P274, `_#1` = ?Q274, `Arity112` = ?R274
 
@@ -6642,7 +6711,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(54), never green(54)\], \[never inspect(54), inspect(54), blue(54), green(54)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(54), never green(54)\], `Seen` = \[never inspect(54), inspect(54), blue(54), green(54)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 54)), never(struct('$md:green', 54)))`, `Old` = `old(never(struct('$md:inspect', 54)), struct('$md:inspect', 54), struct('$md:blue', 54), struct('$md:green', 54))`, `C` = ?S274, `_#0` = ?T274, `Arity90` = ?U274, `I` = ?V274, `L` = ?W274, `D` = ?X274, `_#1` = ?Y274, `Arity91` = ?Z274, `J` = ?A275, `K` = ?B275, `_#2` = ?C275, `Arity92` = ?D275, `H` = ?E275, `S` = ?F275, `Cs0` = "\[\]", `All93` = all, `Item96` = ?G275, `_#3` = ?H275, `Arity98` = ?I275, `I94` = ?J275, `H95` = ?K275, `Before97` = ?L275, `New` = "\[\]", `Set` = set, `_#4` = ?M275, `Arity99` = ?N275, `_#5` = ?O275, `Arity100` = ?P275, `Next` = \[never inspect(54), inspect(54), blue(54), green(54), never blue(54), never green(54)\], `Met` = `met(never(struct('$md:inspect', 54)), struct('$md:inspect', 54), struct('$md:blue', 54), struct('$md:green', 54), never(struct('$md:blue', 54)), never(struct('$md:green', 54)))`, `M` = ?Q275, `_#6` = ?R275, `Arity101` = ?S275, `_#7` = ?T275, `Arity102` = ?U275, `_#8` = ?V275, `_#9` = ?W275, `Arity104` = ?X275, `I103` = ?Y275, `Item103` = ?Z275, `Ms0` = "\[\]", `All105` = all, `Item108` = ?A276, `_#10` = ?B276, `Arity110` = ?C276, `I106` = ?D276, `H107` = ?E276, `Before109` = ?F276, `Ms` = "\[\]"
 
@@ -6669,7 +6738,7 @@ Clause 68, line 94:
 
 ### certain inspect(55)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(55), `Cs` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\]
 
@@ -6679,7 +6748,7 @@ Clause 105:
 
 ### cases:possible(inspect(55))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 55
 
@@ -6695,7 +6764,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(55), \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(55), `Cs` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\], `M` = never inspect(55), `_#0` = ?G276
 
@@ -6704,7 +6773,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(55)\], \[never inspect(55)\], \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(55)\], `Seen` = \[never inspect(55)\], `Cs` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\], `All` = `all(struct('$md:inspect', 55))`, `Old` = `old(never(struct('$md:inspect', 55)))`, `C` = ?H276, `_#0` = ?I276, `Arity90` = ?J276, `I` = ?K276, `L` = ?L276, `D` = ?M276, `_#1` = ?N276, `Arity91` = ?O276, `J` = ?P276, `K` = ?Q276, `_#2` = ?R276, `Arity92` = ?S276, `H` = ?T276, `S` = ?U276, `Cs0` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\]\], `All93` = `all([struct('$md:inspect', 55), never(struct('$md:blue', 55))], [struct('$md:inspect', 55), never(struct('$md:green', 55))])`, `Item96` = ?V276, `_#3` = ?W276, `Arity98` = ?X276, `I94` = ?Y276, `H95` = ?Z276, `Before97` = ?A277, `New` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\]\], `Set` = `set([struct('$md:inspect', 55), never(struct('$md:blue', 55))], [struct('$md:inspect', 55), never(struct('$md:green', 55))])`, `_#4` = ?B277, `Arity99` = ?C277, `_#5` = ?D277, `Arity100` = ?E277, `Next` = \[never inspect(55), inspect(55)\], `Met` = `met(never(struct('$md:inspect', 55)), struct('$md:inspect', 55))`, `M` = ?F277, `_#6` = ?G277, `Arity101` = ?H277, `_#7` = ?I277, `Arity102` = ?J277, `_#8` = ?K277, `_#9` = ?L277, `Arity104` = ?M277, `I103` = ?N277, `Item103` = ?O277, `Ms0` = \[blue(55), green(55)\], `All105` = `all(struct('$md:blue', 55), struct('$md:green', 55))`, `Item108` = ?P277, `_#10` = ?Q277, `Arity110` = ?R277, `I106` = ?S277, `H107` = ?T277, `Before109` = ?U277, `Ms` = \[blue(55), green(55)\]
 
@@ -6723,7 +6792,7 @@ Clause 90:
 
 ### cases:further(\[blue(55), green(55)\], \[never inspect(55), inspect(55)\], \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\]\], \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(55), `Ls` = \[green(55)\], `Seen` = \[never inspect(55), inspect(55)\], `New` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\]\], `Cs` = \[\[inspect(55), never blue(55)\], \[inspect(55), never green(55)\], \[green(55), blue(55)\]\], `Rest` = \[\[green(55), blue(55)\]\], `Set` = `set([struct('$md:inspect', 55), never(struct('$md:blue', 55))], [struct('$md:inspect', 55), never(struct('$md:green', 55))])`, `More` = `more([struct('$md:green', 55), struct('$md:blue', 55)])`, `C` = ?V277, `_#0` = ?W277, `Arity111` = ?X277, `I` = ?Y277, `_#1` = ?Z277, `Arity112` = ?A278
 
@@ -6734,7 +6803,7 @@ Clause 92:
 
 ### cases:gather(\[blue(55), green(55)\], \[never inspect(55), inspect(55)\], \[\[green(55), blue(55)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(55), green(55)\], `Seen` = \[never inspect(55), inspect(55)\], `Cs` = \[\[green(55), blue(55)\]\], `All` = `all(struct('$md:blue', 55), struct('$md:green', 55))`, `Old` = `old(never(struct('$md:inspect', 55)), struct('$md:inspect', 55))`, `C` = ?B278, `_#0` = ?C278, `Arity90` = ?D278, `I` = ?E278, `L` = ?F278, `D` = ?G278, `_#1` = ?H278, `Arity91` = ?I278, `J` = ?J278, `K` = ?K278, `_#2` = ?L278, `Arity92` = ?M278, `H` = ?N278, `S` = ?O278, `Cs0` = \[\[green(55), blue(55)\], \[green(55), blue(55)\]\], `All93` = `all([struct('$md:green', 55), struct('$md:blue', 55)], [struct('$md:green', 55), struct('$md:blue', 55)])`, `Item96` = ?P278, `_#3` = ?Q278, `Arity98` = ?R278, `I94` = ?S278, `H95` = ?T278, `Before97` = ?U278, `New` = \[\[green(55), blue(55)\]\], `Set` = `set([struct('$md:green', 55), struct('$md:blue', 55)])`, `_#4` = ?V278, `Arity99` = ?W278, `_#5` = ?X278, `Arity100` = ?Y278, `Next` = \[never inspect(55), inspect(55), blue(55), green(55)\], `Met` = `met(never(struct('$md:inspect', 55)), struct('$md:inspect', 55), struct('$md:blue', 55), struct('$md:green', 55))`, `M` = ?Z278, `_#6` = ?A279, `Arity101` = ?B279, `_#7` = ?C279, `Arity102` = ?D279, `_#8` = ?E279, `_#9` = ?F279, `Arity104` = ?G279, `I103` = ?H279, `Item103` = ?I279, `Ms0` = \[never blue(55), never green(55)\], `All105` = `all(never(struct('$md:blue', 55)), never(struct('$md:green', 55)))`, `Item108` = ?J279, `_#10` = ?K279, `Arity110` = ?L279, `I106` = ?M279, `H107` = ?N279, `Before109` = ?O279, `Ms` = \[never blue(55), never green(55)\]
 
@@ -6753,7 +6822,7 @@ Clause 90:
 
 ### cases:further(\[never blue(55), never green(55)\], \[never inspect(55), inspect(55), blue(55), green(55)\], \[\[green(55), blue(55)\]\], \[\[green(55), blue(55)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(55), `Ls` = \[never green(55)\], `Seen` = \[never inspect(55), inspect(55), blue(55), green(55)\], `New` = \[\[green(55), blue(55)\]\], `Cs` = \[\[green(55), blue(55)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 55), struct('$md:blue', 55)])`, `More` = more, `C` = ?P279, `_#0` = ?Q279, `Arity111` = ?R279, `I` = ?S279, `_#1` = ?T279, `Arity112` = ?U279
 
@@ -6764,7 +6833,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(55), never green(55)\], \[never inspect(55), inspect(55), blue(55), green(55)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(55), never green(55)\], `Seen` = \[never inspect(55), inspect(55), blue(55), green(55)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 55)), never(struct('$md:green', 55)))`, `Old` = `old(never(struct('$md:inspect', 55)), struct('$md:inspect', 55), struct('$md:blue', 55), struct('$md:green', 55))`, `C` = ?V279, `_#0` = ?W279, `Arity90` = ?X279, `I` = ?Y279, `L` = ?Z279, `D` = ?A280, `_#1` = ?B280, `Arity91` = ?C280, `J` = ?D280, `K` = ?E280, `_#2` = ?F280, `Arity92` = ?G280, `H` = ?H280, `S` = ?I280, `Cs0` = "\[\]", `All93` = all, `Item96` = ?J280, `_#3` = ?K280, `Arity98` = ?L280, `I94` = ?M280, `H95` = ?N280, `Before97` = ?O280, `New` = "\[\]", `Set` = set, `_#4` = ?P280, `Arity99` = ?Q280, `_#5` = ?R280, `Arity100` = ?S280, `Next` = \[never inspect(55), inspect(55), blue(55), green(55), never blue(55), never green(55)\], `Met` = `met(never(struct('$md:inspect', 55)), struct('$md:inspect', 55), struct('$md:blue', 55), struct('$md:green', 55), never(struct('$md:blue', 55)), never(struct('$md:green', 55)))`, `M` = ?T280, `_#6` = ?U280, `Arity101` = ?V280, `_#7` = ?W280, `Arity102` = ?X280, `_#8` = ?Y280, `_#9` = ?Z280, `Arity104` = ?A281, `I103` = ?B281, `Item103` = ?C281, `Ms0` = "\[\]", `All105` = all, `Item108` = ?D281, `_#10` = ?E281, `Arity110` = ?F281, `I106` = ?G281, `H107` = ?H281, `Before109` = ?I281, `Ms` = "\[\]"
 
@@ -6791,7 +6860,7 @@ Clause 68, line 94:
 
 ### certain inspect(56)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(56), `Cs` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\]
 
@@ -6801,7 +6870,7 @@ Clause 105:
 
 ### cases:possible(inspect(56))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 56
 
@@ -6817,7 +6886,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(56), \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(56), `Cs` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\], `M` = never inspect(56), `_#0` = ?J281
 
@@ -6826,7 +6895,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(56)\], \[never inspect(56)\], \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(56)\], `Seen` = \[never inspect(56)\], `Cs` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\], `All` = `all(struct('$md:inspect', 56))`, `Old` = `old(never(struct('$md:inspect', 56)))`, `C` = ?K281, `_#0` = ?L281, `Arity90` = ?M281, `I` = ?N281, `L` = ?O281, `D` = ?P281, `_#1` = ?Q281, `Arity91` = ?R281, `J` = ?S281, `K` = ?T281, `_#2` = ?U281, `Arity92` = ?V281, `H` = ?W281, `S` = ?X281, `Cs0` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\]\], `All93` = `all([struct('$md:inspect', 56), never(struct('$md:blue', 56))], [struct('$md:inspect', 56), never(struct('$md:green', 56))])`, `Item96` = ?Y281, `_#3` = ?Z281, `Arity98` = ?A282, `I94` = ?B282, `H95` = ?C282, `Before97` = ?D282, `New` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\]\], `Set` = `set([struct('$md:inspect', 56), never(struct('$md:blue', 56))], [struct('$md:inspect', 56), never(struct('$md:green', 56))])`, `_#4` = ?E282, `Arity99` = ?F282, `_#5` = ?G282, `Arity100` = ?H282, `Next` = \[never inspect(56), inspect(56)\], `Met` = `met(never(struct('$md:inspect', 56)), struct('$md:inspect', 56))`, `M` = ?I282, `_#6` = ?J282, `Arity101` = ?K282, `_#7` = ?L282, `Arity102` = ?M282, `_#8` = ?N282, `_#9` = ?O282, `Arity104` = ?P282, `I103` = ?Q282, `Item103` = ?R282, `Ms0` = \[blue(56), green(56)\], `All105` = `all(struct('$md:blue', 56), struct('$md:green', 56))`, `Item108` = ?S282, `_#10` = ?T282, `Arity110` = ?U282, `I106` = ?V282, `H107` = ?W282, `Before109` = ?X282, `Ms` = \[blue(56), green(56)\]
 
@@ -6845,7 +6914,7 @@ Clause 90:
 
 ### cases:further(\[blue(56), green(56)\], \[never inspect(56), inspect(56)\], \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\]\], \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(56), `Ls` = \[green(56)\], `Seen` = \[never inspect(56), inspect(56)\], `New` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\]\], `Cs` = \[\[inspect(56), never blue(56)\], \[inspect(56), never green(56)\], \[green(56), blue(56)\]\], `Rest` = \[\[green(56), blue(56)\]\], `Set` = `set([struct('$md:inspect', 56), never(struct('$md:blue', 56))], [struct('$md:inspect', 56), never(struct('$md:green', 56))])`, `More` = `more([struct('$md:green', 56), struct('$md:blue', 56)])`, `C` = ?Y282, `_#0` = ?Z282, `Arity111` = ?A283, `I` = ?B283, `_#1` = ?C283, `Arity112` = ?D283
 
@@ -6856,7 +6925,7 @@ Clause 92:
 
 ### cases:gather(\[blue(56), green(56)\], \[never inspect(56), inspect(56)\], \[\[green(56), blue(56)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(56), green(56)\], `Seen` = \[never inspect(56), inspect(56)\], `Cs` = \[\[green(56), blue(56)\]\], `All` = `all(struct('$md:blue', 56), struct('$md:green', 56))`, `Old` = `old(never(struct('$md:inspect', 56)), struct('$md:inspect', 56))`, `C` = ?E283, `_#0` = ?F283, `Arity90` = ?G283, `I` = ?H283, `L` = ?I283, `D` = ?J283, `_#1` = ?K283, `Arity91` = ?L283, `J` = ?M283, `K` = ?N283, `_#2` = ?O283, `Arity92` = ?P283, `H` = ?Q283, `S` = ?R283, `Cs0` = \[\[green(56), blue(56)\], \[green(56), blue(56)\]\], `All93` = `all([struct('$md:green', 56), struct('$md:blue', 56)], [struct('$md:green', 56), struct('$md:blue', 56)])`, `Item96` = ?S283, `_#3` = ?T283, `Arity98` = ?U283, `I94` = ?V283, `H95` = ?W283, `Before97` = ?X283, `New` = \[\[green(56), blue(56)\]\], `Set` = `set([struct('$md:green', 56), struct('$md:blue', 56)])`, `_#4` = ?Y283, `Arity99` = ?Z283, `_#5` = ?A284, `Arity100` = ?B284, `Next` = \[never inspect(56), inspect(56), blue(56), green(56)\], `Met` = `met(never(struct('$md:inspect', 56)), struct('$md:inspect', 56), struct('$md:blue', 56), struct('$md:green', 56))`, `M` = ?C284, `_#6` = ?D284, `Arity101` = ?E284, `_#7` = ?F284, `Arity102` = ?G284, `_#8` = ?H284, `_#9` = ?I284, `Arity104` = ?J284, `I103` = ?K284, `Item103` = ?L284, `Ms0` = \[never blue(56), never green(56)\], `All105` = `all(never(struct('$md:blue', 56)), never(struct('$md:green', 56)))`, `Item108` = ?M284, `_#10` = ?N284, `Arity110` = ?O284, `I106` = ?P284, `H107` = ?Q284, `Before109` = ?R284, `Ms` = \[never blue(56), never green(56)\]
 
@@ -6875,7 +6944,7 @@ Clause 90:
 
 ### cases:further(\[never blue(56), never green(56)\], \[never inspect(56), inspect(56), blue(56), green(56)\], \[\[green(56), blue(56)\]\], \[\[green(56), blue(56)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(56), `Ls` = \[never green(56)\], `Seen` = \[never inspect(56), inspect(56), blue(56), green(56)\], `New` = \[\[green(56), blue(56)\]\], `Cs` = \[\[green(56), blue(56)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 56), struct('$md:blue', 56)])`, `More` = more, `C` = ?S284, `_#0` = ?T284, `Arity111` = ?U284, `I` = ?V284, `_#1` = ?W284, `Arity112` = ?X284
 
@@ -6886,7 +6955,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(56), never green(56)\], \[never inspect(56), inspect(56), blue(56), green(56)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(56), never green(56)\], `Seen` = \[never inspect(56), inspect(56), blue(56), green(56)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 56)), never(struct('$md:green', 56)))`, `Old` = `old(never(struct('$md:inspect', 56)), struct('$md:inspect', 56), struct('$md:blue', 56), struct('$md:green', 56))`, `C` = ?Y284, `_#0` = ?Z284, `Arity90` = ?A285, `I` = ?B285, `L` = ?C285, `D` = ?D285, `_#1` = ?E285, `Arity91` = ?F285, `J` = ?G285, `K` = ?H285, `_#2` = ?I285, `Arity92` = ?J285, `H` = ?K285, `S` = ?L285, `Cs0` = "\[\]", `All93` = all, `Item96` = ?M285, `_#3` = ?N285, `Arity98` = ?O285, `I94` = ?P285, `H95` = ?Q285, `Before97` = ?R285, `New` = "\[\]", `Set` = set, `_#4` = ?S285, `Arity99` = ?T285, `_#5` = ?U285, `Arity100` = ?V285, `Next` = \[never inspect(56), inspect(56), blue(56), green(56), never blue(56), never green(56)\], `Met` = `met(never(struct('$md:inspect', 56)), struct('$md:inspect', 56), struct('$md:blue', 56), struct('$md:green', 56), never(struct('$md:blue', 56)), never(struct('$md:green', 56)))`, `M` = ?W285, `_#6` = ?X285, `Arity101` = ?Y285, `_#7` = ?Z285, `Arity102` = ?A286, `_#8` = ?B286, `_#9` = ?C286, `Arity104` = ?D286, `I103` = ?E286, `Item103` = ?F286, `Ms0` = "\[\]", `All105` = all, `Item108` = ?G286, `_#10` = ?H286, `Arity110` = ?I286, `I106` = ?J286, `H107` = ?K286, `Before109` = ?L286, `Ms` = "\[\]"
 
@@ -6913,7 +6982,7 @@ Clause 68, line 94:
 
 ### certain inspect(57)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(57), `Cs` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\]
 
@@ -6923,7 +6992,7 @@ Clause 105:
 
 ### cases:possible(inspect(57))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 57
 
@@ -6939,7 +7008,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(57), \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(57), `Cs` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\], `M` = never inspect(57), `_#0` = ?M286
 
@@ -6948,7 +7017,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(57)\], \[never inspect(57)\], \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(57)\], `Seen` = \[never inspect(57)\], `Cs` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\], `All` = `all(struct('$md:inspect', 57))`, `Old` = `old(never(struct('$md:inspect', 57)))`, `C` = ?N286, `_#0` = ?O286, `Arity90` = ?P286, `I` = ?Q286, `L` = ?R286, `D` = ?S286, `_#1` = ?T286, `Arity91` = ?U286, `J` = ?V286, `K` = ?W286, `_#2` = ?X286, `Arity92` = ?Y286, `H` = ?Z286, `S` = ?A287, `Cs0` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\]\], `All93` = `all([struct('$md:inspect', 57), never(struct('$md:blue', 57))], [struct('$md:inspect', 57), never(struct('$md:green', 57))])`, `Item96` = ?B287, `_#3` = ?C287, `Arity98` = ?D287, `I94` = ?E287, `H95` = ?F287, `Before97` = ?G287, `New` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\]\], `Set` = `set([struct('$md:inspect', 57), never(struct('$md:blue', 57))], [struct('$md:inspect', 57), never(struct('$md:green', 57))])`, `_#4` = ?H287, `Arity99` = ?I287, `_#5` = ?J287, `Arity100` = ?K287, `Next` = \[never inspect(57), inspect(57)\], `Met` = `met(never(struct('$md:inspect', 57)), struct('$md:inspect', 57))`, `M` = ?L287, `_#6` = ?M287, `Arity101` = ?N287, `_#7` = ?O287, `Arity102` = ?P287, `_#8` = ?Q287, `_#9` = ?R287, `Arity104` = ?S287, `I103` = ?T287, `Item103` = ?U287, `Ms0` = \[blue(57), green(57)\], `All105` = `all(struct('$md:blue', 57), struct('$md:green', 57))`, `Item108` = ?V287, `_#10` = ?W287, `Arity110` = ?X287, `I106` = ?Y287, `H107` = ?Z287, `Before109` = ?A288, `Ms` = \[blue(57), green(57)\]
 
@@ -6967,7 +7036,7 @@ Clause 90:
 
 ### cases:further(\[blue(57), green(57)\], \[never inspect(57), inspect(57)\], \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\]\], \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(57), `Ls` = \[green(57)\], `Seen` = \[never inspect(57), inspect(57)\], `New` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\]\], `Cs` = \[\[inspect(57), never blue(57)\], \[inspect(57), never green(57)\], \[green(57), blue(57)\]\], `Rest` = \[\[green(57), blue(57)\]\], `Set` = `set([struct('$md:inspect', 57), never(struct('$md:blue', 57))], [struct('$md:inspect', 57), never(struct('$md:green', 57))])`, `More` = `more([struct('$md:green', 57), struct('$md:blue', 57)])`, `C` = ?B288, `_#0` = ?C288, `Arity111` = ?D288, `I` = ?E288, `_#1` = ?F288, `Arity112` = ?G288
 
@@ -6978,7 +7047,7 @@ Clause 92:
 
 ### cases:gather(\[blue(57), green(57)\], \[never inspect(57), inspect(57)\], \[\[green(57), blue(57)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(57), green(57)\], `Seen` = \[never inspect(57), inspect(57)\], `Cs` = \[\[green(57), blue(57)\]\], `All` = `all(struct('$md:blue', 57), struct('$md:green', 57))`, `Old` = `old(never(struct('$md:inspect', 57)), struct('$md:inspect', 57))`, `C` = ?H288, `_#0` = ?I288, `Arity90` = ?J288, `I` = ?K288, `L` = ?L288, `D` = ?M288, `_#1` = ?N288, `Arity91` = ?O288, `J` = ?P288, `K` = ?Q288, `_#2` = ?R288, `Arity92` = ?S288, `H` = ?T288, `S` = ?U288, `Cs0` = \[\[green(57), blue(57)\], \[green(57), blue(57)\]\], `All93` = `all([struct('$md:green', 57), struct('$md:blue', 57)], [struct('$md:green', 57), struct('$md:blue', 57)])`, `Item96` = ?V288, `_#3` = ?W288, `Arity98` = ?X288, `I94` = ?Y288, `H95` = ?Z288, `Before97` = ?A289, `New` = \[\[green(57), blue(57)\]\], `Set` = `set([struct('$md:green', 57), struct('$md:blue', 57)])`, `_#4` = ?B289, `Arity99` = ?C289, `_#5` = ?D289, `Arity100` = ?E289, `Next` = \[never inspect(57), inspect(57), blue(57), green(57)\], `Met` = `met(never(struct('$md:inspect', 57)), struct('$md:inspect', 57), struct('$md:blue', 57), struct('$md:green', 57))`, `M` = ?F289, `_#6` = ?G289, `Arity101` = ?H289, `_#7` = ?I289, `Arity102` = ?J289, `_#8` = ?K289, `_#9` = ?L289, `Arity104` = ?M289, `I103` = ?N289, `Item103` = ?O289, `Ms0` = \[never blue(57), never green(57)\], `All105` = `all(never(struct('$md:blue', 57)), never(struct('$md:green', 57)))`, `Item108` = ?P289, `_#10` = ?Q289, `Arity110` = ?R289, `I106` = ?S289, `H107` = ?T289, `Before109` = ?U289, `Ms` = \[never blue(57), never green(57)\]
 
@@ -6997,7 +7066,7 @@ Clause 90:
 
 ### cases:further(\[never blue(57), never green(57)\], \[never inspect(57), inspect(57), blue(57), green(57)\], \[\[green(57), blue(57)\]\], \[\[green(57), blue(57)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(57), `Ls` = \[never green(57)\], `Seen` = \[never inspect(57), inspect(57), blue(57), green(57)\], `New` = \[\[green(57), blue(57)\]\], `Cs` = \[\[green(57), blue(57)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 57), struct('$md:blue', 57)])`, `More` = more, `C` = ?V289, `_#0` = ?W289, `Arity111` = ?X289, `I` = ?Y289, `_#1` = ?Z289, `Arity112` = ?A290
 
@@ -7008,7 +7077,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(57), never green(57)\], \[never inspect(57), inspect(57), blue(57), green(57)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(57), never green(57)\], `Seen` = \[never inspect(57), inspect(57), blue(57), green(57)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 57)), never(struct('$md:green', 57)))`, `Old` = `old(never(struct('$md:inspect', 57)), struct('$md:inspect', 57), struct('$md:blue', 57), struct('$md:green', 57))`, `C` = ?B290, `_#0` = ?C290, `Arity90` = ?D290, `I` = ?E290, `L` = ?F290, `D` = ?G290, `_#1` = ?H290, `Arity91` = ?I290, `J` = ?J290, `K` = ?K290, `_#2` = ?L290, `Arity92` = ?M290, `H` = ?N290, `S` = ?O290, `Cs0` = "\[\]", `All93` = all, `Item96` = ?P290, `_#3` = ?Q290, `Arity98` = ?R290, `I94` = ?S290, `H95` = ?T290, `Before97` = ?U290, `New` = "\[\]", `Set` = set, `_#4` = ?V290, `Arity99` = ?W290, `_#5` = ?X290, `Arity100` = ?Y290, `Next` = \[never inspect(57), inspect(57), blue(57), green(57), never blue(57), never green(57)\], `Met` = `met(never(struct('$md:inspect', 57)), struct('$md:inspect', 57), struct('$md:blue', 57), struct('$md:green', 57), never(struct('$md:blue', 57)), never(struct('$md:green', 57)))`, `M` = ?Z290, `_#6` = ?A291, `Arity101` = ?B291, `_#7` = ?C291, `Arity102` = ?D291, `_#8` = ?E291, `_#9` = ?F291, `Arity104` = ?G291, `I103` = ?H291, `Item103` = ?I291, `Ms0` = "\[\]", `All105` = all, `Item108` = ?J291, `_#10` = ?K291, `Arity110` = ?L291, `I106` = ?M291, `H107` = ?N291, `Before109` = ?O291, `Ms` = "\[\]"
 
@@ -7035,7 +7104,7 @@ Clause 68, line 94:
 
 ### certain inspect(58)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(58), `Cs` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\]
 
@@ -7045,7 +7114,7 @@ Clause 105:
 
 ### cases:possible(inspect(58))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 58
 
@@ -7061,7 +7130,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(58), \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(58), `Cs` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\], `M` = never inspect(58), `_#0` = ?P291
 
@@ -7070,7 +7139,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(58)\], \[never inspect(58)\], \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(58)\], `Seen` = \[never inspect(58)\], `Cs` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\], `All` = `all(struct('$md:inspect', 58))`, `Old` = `old(never(struct('$md:inspect', 58)))`, `C` = ?Q291, `_#0` = ?R291, `Arity90` = ?S291, `I` = ?T291, `L` = ?U291, `D` = ?V291, `_#1` = ?W291, `Arity91` = ?X291, `J` = ?Y291, `K` = ?Z291, `_#2` = ?A292, `Arity92` = ?B292, `H` = ?C292, `S` = ?D292, `Cs0` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\]\], `All93` = `all([struct('$md:inspect', 58), never(struct('$md:blue', 58))], [struct('$md:inspect', 58), never(struct('$md:green', 58))])`, `Item96` = ?E292, `_#3` = ?F292, `Arity98` = ?G292, `I94` = ?H292, `H95` = ?I292, `Before97` = ?J292, `New` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\]\], `Set` = `set([struct('$md:inspect', 58), never(struct('$md:blue', 58))], [struct('$md:inspect', 58), never(struct('$md:green', 58))])`, `_#4` = ?K292, `Arity99` = ?L292, `_#5` = ?M292, `Arity100` = ?N292, `Next` = \[never inspect(58), inspect(58)\], `Met` = `met(never(struct('$md:inspect', 58)), struct('$md:inspect', 58))`, `M` = ?O292, `_#6` = ?P292, `Arity101` = ?Q292, `_#7` = ?R292, `Arity102` = ?S292, `_#8` = ?T292, `_#9` = ?U292, `Arity104` = ?V292, `I103` = ?W292, `Item103` = ?X292, `Ms0` = \[blue(58), green(58)\], `All105` = `all(struct('$md:blue', 58), struct('$md:green', 58))`, `Item108` = ?Y292, `_#10` = ?Z292, `Arity110` = ?A293, `I106` = ?B293, `H107` = ?C293, `Before109` = ?D293, `Ms` = \[blue(58), green(58)\]
 
@@ -7089,7 +7158,7 @@ Clause 90:
 
 ### cases:further(\[blue(58), green(58)\], \[never inspect(58), inspect(58)\], \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\]\], \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(58), `Ls` = \[green(58)\], `Seen` = \[never inspect(58), inspect(58)\], `New` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\]\], `Cs` = \[\[inspect(58), never blue(58)\], \[inspect(58), never green(58)\], \[green(58), blue(58)\]\], `Rest` = \[\[green(58), blue(58)\]\], `Set` = `set([struct('$md:inspect', 58), never(struct('$md:blue', 58))], [struct('$md:inspect', 58), never(struct('$md:green', 58))])`, `More` = `more([struct('$md:green', 58), struct('$md:blue', 58)])`, `C` = ?E293, `_#0` = ?F293, `Arity111` = ?G293, `I` = ?H293, `_#1` = ?I293, `Arity112` = ?J293
 
@@ -7100,7 +7169,7 @@ Clause 92:
 
 ### cases:gather(\[blue(58), green(58)\], \[never inspect(58), inspect(58)\], \[\[green(58), blue(58)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(58), green(58)\], `Seen` = \[never inspect(58), inspect(58)\], `Cs` = \[\[green(58), blue(58)\]\], `All` = `all(struct('$md:blue', 58), struct('$md:green', 58))`, `Old` = `old(never(struct('$md:inspect', 58)), struct('$md:inspect', 58))`, `C` = ?K293, `_#0` = ?L293, `Arity90` = ?M293, `I` = ?N293, `L` = ?O293, `D` = ?P293, `_#1` = ?Q293, `Arity91` = ?R293, `J` = ?S293, `K` = ?T293, `_#2` = ?U293, `Arity92` = ?V293, `H` = ?W293, `S` = ?X293, `Cs0` = \[\[green(58), blue(58)\], \[green(58), blue(58)\]\], `All93` = `all([struct('$md:green', 58), struct('$md:blue', 58)], [struct('$md:green', 58), struct('$md:blue', 58)])`, `Item96` = ?Y293, `_#3` = ?Z293, `Arity98` = ?A294, `I94` = ?B294, `H95` = ?C294, `Before97` = ?D294, `New` = \[\[green(58), blue(58)\]\], `Set` = `set([struct('$md:green', 58), struct('$md:blue', 58)])`, `_#4` = ?E294, `Arity99` = ?F294, `_#5` = ?G294, `Arity100` = ?H294, `Next` = \[never inspect(58), inspect(58), blue(58), green(58)\], `Met` = `met(never(struct('$md:inspect', 58)), struct('$md:inspect', 58), struct('$md:blue', 58), struct('$md:green', 58))`, `M` = ?I294, `_#6` = ?J294, `Arity101` = ?K294, `_#7` = ?L294, `Arity102` = ?M294, `_#8` = ?N294, `_#9` = ?O294, `Arity104` = ?P294, `I103` = ?Q294, `Item103` = ?R294, `Ms0` = \[never blue(58), never green(58)\], `All105` = `all(never(struct('$md:blue', 58)), never(struct('$md:green', 58)))`, `Item108` = ?S294, `_#10` = ?T294, `Arity110` = ?U294, `I106` = ?V294, `H107` = ?W294, `Before109` = ?X294, `Ms` = \[never blue(58), never green(58)\]
 
@@ -7119,7 +7188,7 @@ Clause 90:
 
 ### cases:further(\[never blue(58), never green(58)\], \[never inspect(58), inspect(58), blue(58), green(58)\], \[\[green(58), blue(58)\]\], \[\[green(58), blue(58)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(58), `Ls` = \[never green(58)\], `Seen` = \[never inspect(58), inspect(58), blue(58), green(58)\], `New` = \[\[green(58), blue(58)\]\], `Cs` = \[\[green(58), blue(58)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 58), struct('$md:blue', 58)])`, `More` = more, `C` = ?Y294, `_#0` = ?Z294, `Arity111` = ?A295, `I` = ?B295, `_#1` = ?C295, `Arity112` = ?D295
 
@@ -7130,7 +7199,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(58), never green(58)\], \[never inspect(58), inspect(58), blue(58), green(58)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(58), never green(58)\], `Seen` = \[never inspect(58), inspect(58), blue(58), green(58)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 58)), never(struct('$md:green', 58)))`, `Old` = `old(never(struct('$md:inspect', 58)), struct('$md:inspect', 58), struct('$md:blue', 58), struct('$md:green', 58))`, `C` = ?E295, `_#0` = ?F295, `Arity90` = ?G295, `I` = ?H295, `L` = ?I295, `D` = ?J295, `_#1` = ?K295, `Arity91` = ?L295, `J` = ?M295, `K` = ?N295, `_#2` = ?O295, `Arity92` = ?P295, `H` = ?Q295, `S` = ?R295, `Cs0` = "\[\]", `All93` = all, `Item96` = ?S295, `_#3` = ?T295, `Arity98` = ?U295, `I94` = ?V295, `H95` = ?W295, `Before97` = ?X295, `New` = "\[\]", `Set` = set, `_#4` = ?Y295, `Arity99` = ?Z295, `_#5` = ?A296, `Arity100` = ?B296, `Next` = \[never inspect(58), inspect(58), blue(58), green(58), never blue(58), never green(58)\], `Met` = `met(never(struct('$md:inspect', 58)), struct('$md:inspect', 58), struct('$md:blue', 58), struct('$md:green', 58), never(struct('$md:blue', 58)), never(struct('$md:green', 58)))`, `M` = ?C296, `_#6` = ?D296, `Arity101` = ?E296, `_#7` = ?F296, `Arity102` = ?G296, `_#8` = ?H296, `_#9` = ?I296, `Arity104` = ?J296, `I103` = ?K296, `Item103` = ?L296, `Ms0` = "\[\]", `All105` = all, `Item108` = ?M296, `_#10` = ?N296, `Arity110` = ?O296, `I106` = ?P296, `H107` = ?Q296, `Before109` = ?R296, `Ms` = "\[\]"
 
@@ -7157,7 +7226,7 @@ Clause 68, line 94:
 
 ### certain inspect(59)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(59), `Cs` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\]
 
@@ -7167,7 +7236,7 @@ Clause 105:
 
 ### cases:possible(inspect(59))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 59
 
@@ -7183,7 +7252,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(59), \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(59), `Cs` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\], `M` = never inspect(59), `_#0` = ?S296
 
@@ -7192,7 +7261,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(59)\], \[never inspect(59)\], \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(59)\], `Seen` = \[never inspect(59)\], `Cs` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\], `All` = `all(struct('$md:inspect', 59))`, `Old` = `old(never(struct('$md:inspect', 59)))`, `C` = ?T296, `_#0` = ?U296, `Arity90` = ?V296, `I` = ?W296, `L` = ?X296, `D` = ?Y296, `_#1` = ?Z296, `Arity91` = ?A297, `J` = ?B297, `K` = ?C297, `_#2` = ?D297, `Arity92` = ?E297, `H` = ?F297, `S` = ?G297, `Cs0` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\]\], `All93` = `all([struct('$md:inspect', 59), never(struct('$md:blue', 59))], [struct('$md:inspect', 59), never(struct('$md:green', 59))])`, `Item96` = ?H297, `_#3` = ?I297, `Arity98` = ?J297, `I94` = ?K297, `H95` = ?L297, `Before97` = ?M297, `New` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\]\], `Set` = `set([struct('$md:inspect', 59), never(struct('$md:blue', 59))], [struct('$md:inspect', 59), never(struct('$md:green', 59))])`, `_#4` = ?N297, `Arity99` = ?O297, `_#5` = ?P297, `Arity100` = ?Q297, `Next` = \[never inspect(59), inspect(59)\], `Met` = `met(never(struct('$md:inspect', 59)), struct('$md:inspect', 59))`, `M` = ?R297, `_#6` = ?S297, `Arity101` = ?T297, `_#7` = ?U297, `Arity102` = ?V297, `_#8` = ?W297, `_#9` = ?X297, `Arity104` = ?Y297, `I103` = ?Z297, `Item103` = ?A298, `Ms0` = \[blue(59), green(59)\], `All105` = `all(struct('$md:blue', 59), struct('$md:green', 59))`, `Item108` = ?B298, `_#10` = ?C298, `Arity110` = ?D298, `I106` = ?E298, `H107` = ?F298, `Before109` = ?G298, `Ms` = \[blue(59), green(59)\]
 
@@ -7211,7 +7280,7 @@ Clause 90:
 
 ### cases:further(\[blue(59), green(59)\], \[never inspect(59), inspect(59)\], \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\]\], \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(59), `Ls` = \[green(59)\], `Seen` = \[never inspect(59), inspect(59)\], `New` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\]\], `Cs` = \[\[inspect(59), never blue(59)\], \[inspect(59), never green(59)\], \[green(59), blue(59)\]\], `Rest` = \[\[green(59), blue(59)\]\], `Set` = `set([struct('$md:inspect', 59), never(struct('$md:blue', 59))], [struct('$md:inspect', 59), never(struct('$md:green', 59))])`, `More` = `more([struct('$md:green', 59), struct('$md:blue', 59)])`, `C` = ?H298, `_#0` = ?I298, `Arity111` = ?J298, `I` = ?K298, `_#1` = ?L298, `Arity112` = ?M298
 
@@ -7222,7 +7291,7 @@ Clause 92:
 
 ### cases:gather(\[blue(59), green(59)\], \[never inspect(59), inspect(59)\], \[\[green(59), blue(59)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(59), green(59)\], `Seen` = \[never inspect(59), inspect(59)\], `Cs` = \[\[green(59), blue(59)\]\], `All` = `all(struct('$md:blue', 59), struct('$md:green', 59))`, `Old` = `old(never(struct('$md:inspect', 59)), struct('$md:inspect', 59))`, `C` = ?N298, `_#0` = ?O298, `Arity90` = ?P298, `I` = ?Q298, `L` = ?R298, `D` = ?S298, `_#1` = ?T298, `Arity91` = ?U298, `J` = ?V298, `K` = ?W298, `_#2` = ?X298, `Arity92` = ?Y298, `H` = ?Z298, `S` = ?A299, `Cs0` = \[\[green(59), blue(59)\], \[green(59), blue(59)\]\], `All93` = `all([struct('$md:green', 59), struct('$md:blue', 59)], [struct('$md:green', 59), struct('$md:blue', 59)])`, `Item96` = ?B299, `_#3` = ?C299, `Arity98` = ?D299, `I94` = ?E299, `H95` = ?F299, `Before97` = ?G299, `New` = \[\[green(59), blue(59)\]\], `Set` = `set([struct('$md:green', 59), struct('$md:blue', 59)])`, `_#4` = ?H299, `Arity99` = ?I299, `_#5` = ?J299, `Arity100` = ?K299, `Next` = \[never inspect(59), inspect(59), blue(59), green(59)\], `Met` = `met(never(struct('$md:inspect', 59)), struct('$md:inspect', 59), struct('$md:blue', 59), struct('$md:green', 59))`, `M` = ?L299, `_#6` = ?M299, `Arity101` = ?N299, `_#7` = ?O299, `Arity102` = ?P299, `_#8` = ?Q299, `_#9` = ?R299, `Arity104` = ?S299, `I103` = ?T299, `Item103` = ?U299, `Ms0` = \[never blue(59), never green(59)\], `All105` = `all(never(struct('$md:blue', 59)), never(struct('$md:green', 59)))`, `Item108` = ?V299, `_#10` = ?W299, `Arity110` = ?X299, `I106` = ?Y299, `H107` = ?Z299, `Before109` = ?A300, `Ms` = \[never blue(59), never green(59)\]
 
@@ -7241,7 +7310,7 @@ Clause 90:
 
 ### cases:further(\[never blue(59), never green(59)\], \[never inspect(59), inspect(59), blue(59), green(59)\], \[\[green(59), blue(59)\]\], \[\[green(59), blue(59)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(59), `Ls` = \[never green(59)\], `Seen` = \[never inspect(59), inspect(59), blue(59), green(59)\], `New` = \[\[green(59), blue(59)\]\], `Cs` = \[\[green(59), blue(59)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 59), struct('$md:blue', 59)])`, `More` = more, `C` = ?B300, `_#0` = ?C300, `Arity111` = ?D300, `I` = ?E300, `_#1` = ?F300, `Arity112` = ?G300
 
@@ -7252,7 +7321,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(59), never green(59)\], \[never inspect(59), inspect(59), blue(59), green(59)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(59), never green(59)\], `Seen` = \[never inspect(59), inspect(59), blue(59), green(59)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 59)), never(struct('$md:green', 59)))`, `Old` = `old(never(struct('$md:inspect', 59)), struct('$md:inspect', 59), struct('$md:blue', 59), struct('$md:green', 59))`, `C` = ?H300, `_#0` = ?I300, `Arity90` = ?J300, `I` = ?K300, `L` = ?L300, `D` = ?M300, `_#1` = ?N300, `Arity91` = ?O300, `J` = ?P300, `K` = ?Q300, `_#2` = ?R300, `Arity92` = ?S300, `H` = ?T300, `S` = ?U300, `Cs0` = "\[\]", `All93` = all, `Item96` = ?V300, `_#3` = ?W300, `Arity98` = ?X300, `I94` = ?Y300, `H95` = ?Z300, `Before97` = ?A301, `New` = "\[\]", `Set` = set, `_#4` = ?B301, `Arity99` = ?C301, `_#5` = ?D301, `Arity100` = ?E301, `Next` = \[never inspect(59), inspect(59), blue(59), green(59), never blue(59), never green(59)\], `Met` = `met(never(struct('$md:inspect', 59)), struct('$md:inspect', 59), struct('$md:blue', 59), struct('$md:green', 59), never(struct('$md:blue', 59)), never(struct('$md:green', 59)))`, `M` = ?F301, `_#6` = ?G301, `Arity101` = ?H301, `_#7` = ?I301, `Arity102` = ?J301, `_#8` = ?K301, `_#9` = ?L301, `Arity104` = ?M301, `I103` = ?N301, `Item103` = ?O301, `Ms0` = "\[\]", `All105` = all, `Item108` = ?P301, `_#10` = ?Q301, `Arity110` = ?R301, `I106` = ?S301, `H107` = ?T301, `Before109` = ?U301, `Ms` = "\[\]"
 
@@ -7279,7 +7348,7 @@ Clause 68, line 94:
 
 ### certain inspect(60)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(60), `Cs` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\]
 
@@ -7289,7 +7358,7 @@ Clause 105:
 
 ### cases:possible(inspect(60))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 60
 
@@ -7305,7 +7374,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(60), \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(60), `Cs` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\], `M` = never inspect(60), `_#0` = ?V301
 
@@ -7314,7 +7383,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(60)\], \[never inspect(60)\], \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(60)\], `Seen` = \[never inspect(60)\], `Cs` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\], `All` = `all(struct('$md:inspect', 60))`, `Old` = `old(never(struct('$md:inspect', 60)))`, `C` = ?W301, `_#0` = ?X301, `Arity90` = ?Y301, `I` = ?Z301, `L` = ?A302, `D` = ?B302, `_#1` = ?C302, `Arity91` = ?D302, `J` = ?E302, `K` = ?F302, `_#2` = ?G302, `Arity92` = ?H302, `H` = ?I302, `S` = ?J302, `Cs0` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\]\], `All93` = `all([struct('$md:inspect', 60), never(struct('$md:blue', 60))], [struct('$md:inspect', 60), never(struct('$md:green', 60))])`, `Item96` = ?K302, `_#3` = ?L302, `Arity98` = ?M302, `I94` = ?N302, `H95` = ?O302, `Before97` = ?P302, `New` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\]\], `Set` = `set([struct('$md:inspect', 60), never(struct('$md:blue', 60))], [struct('$md:inspect', 60), never(struct('$md:green', 60))])`, `_#4` = ?Q302, `Arity99` = ?R302, `_#5` = ?S302, `Arity100` = ?T302, `Next` = \[never inspect(60), inspect(60)\], `Met` = `met(never(struct('$md:inspect', 60)), struct('$md:inspect', 60))`, `M` = ?U302, `_#6` = ?V302, `Arity101` = ?W302, `_#7` = ?X302, `Arity102` = ?Y302, `_#8` = ?Z302, `_#9` = ?A303, `Arity104` = ?B303, `I103` = ?C303, `Item103` = ?D303, `Ms0` = \[blue(60), green(60)\], `All105` = `all(struct('$md:blue', 60), struct('$md:green', 60))`, `Item108` = ?E303, `_#10` = ?F303, `Arity110` = ?G303, `I106` = ?H303, `H107` = ?I303, `Before109` = ?J303, `Ms` = \[blue(60), green(60)\]
 
@@ -7333,7 +7402,7 @@ Clause 90:
 
 ### cases:further(\[blue(60), green(60)\], \[never inspect(60), inspect(60)\], \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\]\], \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(60), `Ls` = \[green(60)\], `Seen` = \[never inspect(60), inspect(60)\], `New` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\]\], `Cs` = \[\[inspect(60), never blue(60)\], \[inspect(60), never green(60)\], \[green(60), blue(60)\]\], `Rest` = \[\[green(60), blue(60)\]\], `Set` = `set([struct('$md:inspect', 60), never(struct('$md:blue', 60))], [struct('$md:inspect', 60), never(struct('$md:green', 60))])`, `More` = `more([struct('$md:green', 60), struct('$md:blue', 60)])`, `C` = ?K303, `_#0` = ?L303, `Arity111` = ?M303, `I` = ?N303, `_#1` = ?O303, `Arity112` = ?P303
 
@@ -7344,7 +7413,7 @@ Clause 92:
 
 ### cases:gather(\[blue(60), green(60)\], \[never inspect(60), inspect(60)\], \[\[green(60), blue(60)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(60), green(60)\], `Seen` = \[never inspect(60), inspect(60)\], `Cs` = \[\[green(60), blue(60)\]\], `All` = `all(struct('$md:blue', 60), struct('$md:green', 60))`, `Old` = `old(never(struct('$md:inspect', 60)), struct('$md:inspect', 60))`, `C` = ?Q303, `_#0` = ?R303, `Arity90` = ?S303, `I` = ?T303, `L` = ?U303, `D` = ?V303, `_#1` = ?W303, `Arity91` = ?X303, `J` = ?Y303, `K` = ?Z303, `_#2` = ?A304, `Arity92` = ?B304, `H` = ?C304, `S` = ?D304, `Cs0` = \[\[green(60), blue(60)\], \[green(60), blue(60)\]\], `All93` = `all([struct('$md:green', 60), struct('$md:blue', 60)], [struct('$md:green', 60), struct('$md:blue', 60)])`, `Item96` = ?E304, `_#3` = ?F304, `Arity98` = ?G304, `I94` = ?H304, `H95` = ?I304, `Before97` = ?J304, `New` = \[\[green(60), blue(60)\]\], `Set` = `set([struct('$md:green', 60), struct('$md:blue', 60)])`, `_#4` = ?K304, `Arity99` = ?L304, `_#5` = ?M304, `Arity100` = ?N304, `Next` = \[never inspect(60), inspect(60), blue(60), green(60)\], `Met` = `met(never(struct('$md:inspect', 60)), struct('$md:inspect', 60), struct('$md:blue', 60), struct('$md:green', 60))`, `M` = ?O304, `_#6` = ?P304, `Arity101` = ?Q304, `_#7` = ?R304, `Arity102` = ?S304, `_#8` = ?T304, `_#9` = ?U304, `Arity104` = ?V304, `I103` = ?W304, `Item103` = ?X304, `Ms0` = \[never blue(60), never green(60)\], `All105` = `all(never(struct('$md:blue', 60)), never(struct('$md:green', 60)))`, `Item108` = ?Y304, `_#10` = ?Z304, `Arity110` = ?A305, `I106` = ?B305, `H107` = ?C305, `Before109` = ?D305, `Ms` = \[never blue(60), never green(60)\]
 
@@ -7363,7 +7432,7 @@ Clause 90:
 
 ### cases:further(\[never blue(60), never green(60)\], \[never inspect(60), inspect(60), blue(60), green(60)\], \[\[green(60), blue(60)\]\], \[\[green(60), blue(60)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(60), `Ls` = \[never green(60)\], `Seen` = \[never inspect(60), inspect(60), blue(60), green(60)\], `New` = \[\[green(60), blue(60)\]\], `Cs` = \[\[green(60), blue(60)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 60), struct('$md:blue', 60)])`, `More` = more, `C` = ?E305, `_#0` = ?F305, `Arity111` = ?G305, `I` = ?H305, `_#1` = ?I305, `Arity112` = ?J305
 
@@ -7374,7 +7443,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(60), never green(60)\], \[never inspect(60), inspect(60), blue(60), green(60)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(60), never green(60)\], `Seen` = \[never inspect(60), inspect(60), blue(60), green(60)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 60)), never(struct('$md:green', 60)))`, `Old` = `old(never(struct('$md:inspect', 60)), struct('$md:inspect', 60), struct('$md:blue', 60), struct('$md:green', 60))`, `C` = ?K305, `_#0` = ?L305, `Arity90` = ?M305, `I` = ?N305, `L` = ?O305, `D` = ?P305, `_#1` = ?Q305, `Arity91` = ?R305, `J` = ?S305, `K` = ?T305, `_#2` = ?U305, `Arity92` = ?V305, `H` = ?W305, `S` = ?X305, `Cs0` = "\[\]", `All93` = all, `Item96` = ?Y305, `_#3` = ?Z305, `Arity98` = ?A306, `I94` = ?B306, `H95` = ?C306, `Before97` = ?D306, `New` = "\[\]", `Set` = set, `_#4` = ?E306, `Arity99` = ?F306, `_#5` = ?G306, `Arity100` = ?H306, `Next` = \[never inspect(60), inspect(60), blue(60), green(60), never blue(60), never green(60)\], `Met` = `met(never(struct('$md:inspect', 60)), struct('$md:inspect', 60), struct('$md:blue', 60), struct('$md:green', 60), never(struct('$md:blue', 60)), never(struct('$md:green', 60)))`, `M` = ?I306, `_#6` = ?J306, `Arity101` = ?K306, `_#7` = ?L306, `Arity102` = ?M306, `_#8` = ?N306, `_#9` = ?O306, `Arity104` = ?P306, `I103` = ?Q306, `Item103` = ?R306, `Ms0` = "\[\]", `All105` = all, `Item108` = ?S306, `_#10` = ?T306, `Arity110` = ?U306, `I106` = ?V306, `H107` = ?W306, `Before109` = ?X306, `Ms` = "\[\]"
 
@@ -7401,7 +7470,7 @@ Clause 68, line 94:
 
 ### certain inspect(61)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(61), `Cs` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\]
 
@@ -7411,7 +7480,7 @@ Clause 105:
 
 ### cases:possible(inspect(61))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 61
 
@@ -7427,7 +7496,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(61), \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(61), `Cs` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\], `M` = never inspect(61), `_#0` = ?Y306
 
@@ -7436,7 +7505,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(61)\], \[never inspect(61)\], \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(61)\], `Seen` = \[never inspect(61)\], `Cs` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\], `All` = `all(struct('$md:inspect', 61))`, `Old` = `old(never(struct('$md:inspect', 61)))`, `C` = ?Z306, `_#0` = ?A307, `Arity90` = ?B307, `I` = ?C307, `L` = ?D307, `D` = ?E307, `_#1` = ?F307, `Arity91` = ?G307, `J` = ?H307, `K` = ?I307, `_#2` = ?J307, `Arity92` = ?K307, `H` = ?L307, `S` = ?M307, `Cs0` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\]\], `All93` = `all([struct('$md:inspect', 61), never(struct('$md:blue', 61))], [struct('$md:inspect', 61), never(struct('$md:green', 61))])`, `Item96` = ?N307, `_#3` = ?O307, `Arity98` = ?P307, `I94` = ?Q307, `H95` = ?R307, `Before97` = ?S307, `New` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\]\], `Set` = `set([struct('$md:inspect', 61), never(struct('$md:blue', 61))], [struct('$md:inspect', 61), never(struct('$md:green', 61))])`, `_#4` = ?T307, `Arity99` = ?U307, `_#5` = ?V307, `Arity100` = ?W307, `Next` = \[never inspect(61), inspect(61)\], `Met` = `met(never(struct('$md:inspect', 61)), struct('$md:inspect', 61))`, `M` = ?X307, `_#6` = ?Y307, `Arity101` = ?Z307, `_#7` = ?A308, `Arity102` = ?B308, `_#8` = ?C308, `_#9` = ?D308, `Arity104` = ?E308, `I103` = ?F308, `Item103` = ?G308, `Ms0` = \[blue(61), green(61)\], `All105` = `all(struct('$md:blue', 61), struct('$md:green', 61))`, `Item108` = ?H308, `_#10` = ?I308, `Arity110` = ?J308, `I106` = ?K308, `H107` = ?L308, `Before109` = ?M308, `Ms` = \[blue(61), green(61)\]
 
@@ -7455,7 +7524,7 @@ Clause 90:
 
 ### cases:further(\[blue(61), green(61)\], \[never inspect(61), inspect(61)\], \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\]\], \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(61), `Ls` = \[green(61)\], `Seen` = \[never inspect(61), inspect(61)\], `New` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\]\], `Cs` = \[\[inspect(61), never blue(61)\], \[inspect(61), never green(61)\], \[green(61), blue(61)\]\], `Rest` = \[\[green(61), blue(61)\]\], `Set` = `set([struct('$md:inspect', 61), never(struct('$md:blue', 61))], [struct('$md:inspect', 61), never(struct('$md:green', 61))])`, `More` = `more([struct('$md:green', 61), struct('$md:blue', 61)])`, `C` = ?N308, `_#0` = ?O308, `Arity111` = ?P308, `I` = ?Q308, `_#1` = ?R308, `Arity112` = ?S308
 
@@ -7466,7 +7535,7 @@ Clause 92:
 
 ### cases:gather(\[blue(61), green(61)\], \[never inspect(61), inspect(61)\], \[\[green(61), blue(61)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(61), green(61)\], `Seen` = \[never inspect(61), inspect(61)\], `Cs` = \[\[green(61), blue(61)\]\], `All` = `all(struct('$md:blue', 61), struct('$md:green', 61))`, `Old` = `old(never(struct('$md:inspect', 61)), struct('$md:inspect', 61))`, `C` = ?T308, `_#0` = ?U308, `Arity90` = ?V308, `I` = ?W308, `L` = ?X308, `D` = ?Y308, `_#1` = ?Z308, `Arity91` = ?A309, `J` = ?B309, `K` = ?C309, `_#2` = ?D309, `Arity92` = ?E309, `H` = ?F309, `S` = ?G309, `Cs0` = \[\[green(61), blue(61)\], \[green(61), blue(61)\]\], `All93` = `all([struct('$md:green', 61), struct('$md:blue', 61)], [struct('$md:green', 61), struct('$md:blue', 61)])`, `Item96` = ?H309, `_#3` = ?I309, `Arity98` = ?J309, `I94` = ?K309, `H95` = ?L309, `Before97` = ?M309, `New` = \[\[green(61), blue(61)\]\], `Set` = `set([struct('$md:green', 61), struct('$md:blue', 61)])`, `_#4` = ?N309, `Arity99` = ?O309, `_#5` = ?P309, `Arity100` = ?Q309, `Next` = \[never inspect(61), inspect(61), blue(61), green(61)\], `Met` = `met(never(struct('$md:inspect', 61)), struct('$md:inspect', 61), struct('$md:blue', 61), struct('$md:green', 61))`, `M` = ?R309, `_#6` = ?S309, `Arity101` = ?T309, `_#7` = ?U309, `Arity102` = ?V309, `_#8` = ?W309, `_#9` = ?X309, `Arity104` = ?Y309, `I103` = ?Z309, `Item103` = ?A310, `Ms0` = \[never blue(61), never green(61)\], `All105` = `all(never(struct('$md:blue', 61)), never(struct('$md:green', 61)))`, `Item108` = ?B310, `_#10` = ?C310, `Arity110` = ?D310, `I106` = ?E310, `H107` = ?F310, `Before109` = ?G310, `Ms` = \[never blue(61), never green(61)\]
 
@@ -7485,7 +7554,7 @@ Clause 90:
 
 ### cases:further(\[never blue(61), never green(61)\], \[never inspect(61), inspect(61), blue(61), green(61)\], \[\[green(61), blue(61)\]\], \[\[green(61), blue(61)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(61), `Ls` = \[never green(61)\], `Seen` = \[never inspect(61), inspect(61), blue(61), green(61)\], `New` = \[\[green(61), blue(61)\]\], `Cs` = \[\[green(61), blue(61)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 61), struct('$md:blue', 61)])`, `More` = more, `C` = ?H310, `_#0` = ?I310, `Arity111` = ?J310, `I` = ?K310, `_#1` = ?L310, `Arity112` = ?M310
 
@@ -7496,7 +7565,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(61), never green(61)\], \[never inspect(61), inspect(61), blue(61), green(61)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(61), never green(61)\], `Seen` = \[never inspect(61), inspect(61), blue(61), green(61)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 61)), never(struct('$md:green', 61)))`, `Old` = `old(never(struct('$md:inspect', 61)), struct('$md:inspect', 61), struct('$md:blue', 61), struct('$md:green', 61))`, `C` = ?N310, `_#0` = ?O310, `Arity90` = ?P310, `I` = ?Q310, `L` = ?R310, `D` = ?S310, `_#1` = ?T310, `Arity91` = ?U310, `J` = ?V310, `K` = ?W310, `_#2` = ?X310, `Arity92` = ?Y310, `H` = ?Z310, `S` = ?A311, `Cs0` = "\[\]", `All93` = all, `Item96` = ?B311, `_#3` = ?C311, `Arity98` = ?D311, `I94` = ?E311, `H95` = ?F311, `Before97` = ?G311, `New` = "\[\]", `Set` = set, `_#4` = ?H311, `Arity99` = ?I311, `_#5` = ?J311, `Arity100` = ?K311, `Next` = \[never inspect(61), inspect(61), blue(61), green(61), never blue(61), never green(61)\], `Met` = `met(never(struct('$md:inspect', 61)), struct('$md:inspect', 61), struct('$md:blue', 61), struct('$md:green', 61), never(struct('$md:blue', 61)), never(struct('$md:green', 61)))`, `M` = ?L311, `_#6` = ?M311, `Arity101` = ?N311, `_#7` = ?O311, `Arity102` = ?P311, `_#8` = ?Q311, `_#9` = ?R311, `Arity104` = ?S311, `I103` = ?T311, `Item103` = ?U311, `Ms0` = "\[\]", `All105` = all, `Item108` = ?V311, `_#10` = ?W311, `Arity110` = ?X311, `I106` = ?Y311, `H107` = ?Z311, `Before109` = ?A312, `Ms` = "\[\]"
 
@@ -7523,7 +7592,7 @@ Clause 68, line 94:
 
 ### certain inspect(62)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(62), `Cs` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\]
 
@@ -7533,7 +7602,7 @@ Clause 105:
 
 ### cases:possible(inspect(62))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 62
 
@@ -7549,7 +7618,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(62), \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(62), `Cs` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\], `M` = never inspect(62), `_#0` = ?B312
 
@@ -7558,7 +7627,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(62)\], \[never inspect(62)\], \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(62)\], `Seen` = \[never inspect(62)\], `Cs` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\], `All` = `all(struct('$md:inspect', 62))`, `Old` = `old(never(struct('$md:inspect', 62)))`, `C` = ?C312, `_#0` = ?D312, `Arity90` = ?E312, `I` = ?F312, `L` = ?G312, `D` = ?H312, `_#1` = ?I312, `Arity91` = ?J312, `J` = ?K312, `K` = ?L312, `_#2` = ?M312, `Arity92` = ?N312, `H` = ?O312, `S` = ?P312, `Cs0` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\]\], `All93` = `all([struct('$md:inspect', 62), never(struct('$md:blue', 62))], [struct('$md:inspect', 62), never(struct('$md:green', 62))])`, `Item96` = ?Q312, `_#3` = ?R312, `Arity98` = ?S312, `I94` = ?T312, `H95` = ?U312, `Before97` = ?V312, `New` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\]\], `Set` = `set([struct('$md:inspect', 62), never(struct('$md:blue', 62))], [struct('$md:inspect', 62), never(struct('$md:green', 62))])`, `_#4` = ?W312, `Arity99` = ?X312, `_#5` = ?Y312, `Arity100` = ?Z312, `Next` = \[never inspect(62), inspect(62)\], `Met` = `met(never(struct('$md:inspect', 62)), struct('$md:inspect', 62))`, `M` = ?A313, `_#6` = ?B313, `Arity101` = ?C313, `_#7` = ?D313, `Arity102` = ?E313, `_#8` = ?F313, `_#9` = ?G313, `Arity104` = ?H313, `I103` = ?I313, `Item103` = ?J313, `Ms0` = \[blue(62), green(62)\], `All105` = `all(struct('$md:blue', 62), struct('$md:green', 62))`, `Item108` = ?K313, `_#10` = ?L313, `Arity110` = ?M313, `I106` = ?N313, `H107` = ?O313, `Before109` = ?P313, `Ms` = \[blue(62), green(62)\]
 
@@ -7577,7 +7646,7 @@ Clause 90:
 
 ### cases:further(\[blue(62), green(62)\], \[never inspect(62), inspect(62)\], \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\]\], \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(62), `Ls` = \[green(62)\], `Seen` = \[never inspect(62), inspect(62)\], `New` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\]\], `Cs` = \[\[inspect(62), never blue(62)\], \[inspect(62), never green(62)\], \[green(62), blue(62)\]\], `Rest` = \[\[green(62), blue(62)\]\], `Set` = `set([struct('$md:inspect', 62), never(struct('$md:blue', 62))], [struct('$md:inspect', 62), never(struct('$md:green', 62))])`, `More` = `more([struct('$md:green', 62), struct('$md:blue', 62)])`, `C` = ?Q313, `_#0` = ?R313, `Arity111` = ?S313, `I` = ?T313, `_#1` = ?U313, `Arity112` = ?V313
 
@@ -7588,7 +7657,7 @@ Clause 92:
 
 ### cases:gather(\[blue(62), green(62)\], \[never inspect(62), inspect(62)\], \[\[green(62), blue(62)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(62), green(62)\], `Seen` = \[never inspect(62), inspect(62)\], `Cs` = \[\[green(62), blue(62)\]\], `All` = `all(struct('$md:blue', 62), struct('$md:green', 62))`, `Old` = `old(never(struct('$md:inspect', 62)), struct('$md:inspect', 62))`, `C` = ?W313, `_#0` = ?X313, `Arity90` = ?Y313, `I` = ?Z313, `L` = ?A314, `D` = ?B314, `_#1` = ?C314, `Arity91` = ?D314, `J` = ?E314, `K` = ?F314, `_#2` = ?G314, `Arity92` = ?H314, `H` = ?I314, `S` = ?J314, `Cs0` = \[\[green(62), blue(62)\], \[green(62), blue(62)\]\], `All93` = `all([struct('$md:green', 62), struct('$md:blue', 62)], [struct('$md:green', 62), struct('$md:blue', 62)])`, `Item96` = ?K314, `_#3` = ?L314, `Arity98` = ?M314, `I94` = ?N314, `H95` = ?O314, `Before97` = ?P314, `New` = \[\[green(62), blue(62)\]\], `Set` = `set([struct('$md:green', 62), struct('$md:blue', 62)])`, `_#4` = ?Q314, `Arity99` = ?R314, `_#5` = ?S314, `Arity100` = ?T314, `Next` = \[never inspect(62), inspect(62), blue(62), green(62)\], `Met` = `met(never(struct('$md:inspect', 62)), struct('$md:inspect', 62), struct('$md:blue', 62), struct('$md:green', 62))`, `M` = ?U314, `_#6` = ?V314, `Arity101` = ?W314, `_#7` = ?X314, `Arity102` = ?Y314, `_#8` = ?Z314, `_#9` = ?A315, `Arity104` = ?B315, `I103` = ?C315, `Item103` = ?D315, `Ms0` = \[never blue(62), never green(62)\], `All105` = `all(never(struct('$md:blue', 62)), never(struct('$md:green', 62)))`, `Item108` = ?E315, `_#10` = ?F315, `Arity110` = ?G315, `I106` = ?H315, `H107` = ?I315, `Before109` = ?J315, `Ms` = \[never blue(62), never green(62)\]
 
@@ -7607,7 +7676,7 @@ Clause 90:
 
 ### cases:further(\[never blue(62), never green(62)\], \[never inspect(62), inspect(62), blue(62), green(62)\], \[\[green(62), blue(62)\]\], \[\[green(62), blue(62)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(62), `Ls` = \[never green(62)\], `Seen` = \[never inspect(62), inspect(62), blue(62), green(62)\], `New` = \[\[green(62), blue(62)\]\], `Cs` = \[\[green(62), blue(62)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 62), struct('$md:blue', 62)])`, `More` = more, `C` = ?K315, `_#0` = ?L315, `Arity111` = ?M315, `I` = ?N315, `_#1` = ?O315, `Arity112` = ?P315
 
@@ -7618,7 +7687,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(62), never green(62)\], \[never inspect(62), inspect(62), blue(62), green(62)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(62), never green(62)\], `Seen` = \[never inspect(62), inspect(62), blue(62), green(62)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 62)), never(struct('$md:green', 62)))`, `Old` = `old(never(struct('$md:inspect', 62)), struct('$md:inspect', 62), struct('$md:blue', 62), struct('$md:green', 62))`, `C` = ?Q315, `_#0` = ?R315, `Arity90` = ?S315, `I` = ?T315, `L` = ?U315, `D` = ?V315, `_#1` = ?W315, `Arity91` = ?X315, `J` = ?Y315, `K` = ?Z315, `_#2` = ?A316, `Arity92` = ?B316, `H` = ?C316, `S` = ?D316, `Cs0` = "\[\]", `All93` = all, `Item96` = ?E316, `_#3` = ?F316, `Arity98` = ?G316, `I94` = ?H316, `H95` = ?I316, `Before97` = ?J316, `New` = "\[\]", `Set` = set, `_#4` = ?K316, `Arity99` = ?L316, `_#5` = ?M316, `Arity100` = ?N316, `Next` = \[never inspect(62), inspect(62), blue(62), green(62), never blue(62), never green(62)\], `Met` = `met(never(struct('$md:inspect', 62)), struct('$md:inspect', 62), struct('$md:blue', 62), struct('$md:green', 62), never(struct('$md:blue', 62)), never(struct('$md:green', 62)))`, `M` = ?O316, `_#6` = ?P316, `Arity101` = ?Q316, `_#7` = ?R316, `Arity102` = ?S316, `_#8` = ?T316, `_#9` = ?U316, `Arity104` = ?V316, `I103` = ?W316, `Item103` = ?X316, `Ms0` = "\[\]", `All105` = all, `Item108` = ?Y316, `_#10` = ?Z316, `Arity110` = ?A317, `I106` = ?B317, `H107` = ?C317, `Before109` = ?D317, `Ms` = "\[\]"
 
@@ -7645,7 +7714,7 @@ Clause 68, line 94:
 
 ### certain inspect(63)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(63), `Cs` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\]
 
@@ -7655,7 +7724,7 @@ Clause 105:
 
 ### cases:possible(inspect(63))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 63
 
@@ -7671,7 +7740,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(63), \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(63), `Cs` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\], `M` = never inspect(63), `_#0` = ?E317
 
@@ -7680,7 +7749,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(63)\], \[never inspect(63)\], \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(63)\], `Seen` = \[never inspect(63)\], `Cs` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\], `All` = `all(struct('$md:inspect', 63))`, `Old` = `old(never(struct('$md:inspect', 63)))`, `C` = ?F317, `_#0` = ?G317, `Arity90` = ?H317, `I` = ?I317, `L` = ?J317, `D` = ?K317, `_#1` = ?L317, `Arity91` = ?M317, `J` = ?N317, `K` = ?O317, `_#2` = ?P317, `Arity92` = ?Q317, `H` = ?R317, `S` = ?S317, `Cs0` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\]\], `All93` = `all([struct('$md:inspect', 63), never(struct('$md:blue', 63))], [struct('$md:inspect', 63), never(struct('$md:green', 63))])`, `Item96` = ?T317, `_#3` = ?U317, `Arity98` = ?V317, `I94` = ?W317, `H95` = ?X317, `Before97` = ?Y317, `New` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\]\], `Set` = `set([struct('$md:inspect', 63), never(struct('$md:blue', 63))], [struct('$md:inspect', 63), never(struct('$md:green', 63))])`, `_#4` = ?Z317, `Arity99` = ?A318, `_#5` = ?B318, `Arity100` = ?C318, `Next` = \[never inspect(63), inspect(63)\], `Met` = `met(never(struct('$md:inspect', 63)), struct('$md:inspect', 63))`, `M` = ?D318, `_#6` = ?E318, `Arity101` = ?F318, `_#7` = ?G318, `Arity102` = ?H318, `_#8` = ?I318, `_#9` = ?J318, `Arity104` = ?K318, `I103` = ?L318, `Item103` = ?M318, `Ms0` = \[blue(63), green(63)\], `All105` = `all(struct('$md:blue', 63), struct('$md:green', 63))`, `Item108` = ?N318, `_#10` = ?O318, `Arity110` = ?P318, `I106` = ?Q318, `H107` = ?R318, `Before109` = ?S318, `Ms` = \[blue(63), green(63)\]
 
@@ -7699,7 +7768,7 @@ Clause 90:
 
 ### cases:further(\[blue(63), green(63)\], \[never inspect(63), inspect(63)\], \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\]\], \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(63), `Ls` = \[green(63)\], `Seen` = \[never inspect(63), inspect(63)\], `New` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\]\], `Cs` = \[\[inspect(63), never blue(63)\], \[inspect(63), never green(63)\], \[green(63), blue(63)\]\], `Rest` = \[\[green(63), blue(63)\]\], `Set` = `set([struct('$md:inspect', 63), never(struct('$md:blue', 63))], [struct('$md:inspect', 63), never(struct('$md:green', 63))])`, `More` = `more([struct('$md:green', 63), struct('$md:blue', 63)])`, `C` = ?T318, `_#0` = ?U318, `Arity111` = ?V318, `I` = ?W318, `_#1` = ?X318, `Arity112` = ?Y318
 
@@ -7710,7 +7779,7 @@ Clause 92:
 
 ### cases:gather(\[blue(63), green(63)\], \[never inspect(63), inspect(63)\], \[\[green(63), blue(63)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(63), green(63)\], `Seen` = \[never inspect(63), inspect(63)\], `Cs` = \[\[green(63), blue(63)\]\], `All` = `all(struct('$md:blue', 63), struct('$md:green', 63))`, `Old` = `old(never(struct('$md:inspect', 63)), struct('$md:inspect', 63))`, `C` = ?Z318, `_#0` = ?A319, `Arity90` = ?B319, `I` = ?C319, `L` = ?D319, `D` = ?E319, `_#1` = ?F319, `Arity91` = ?G319, `J` = ?H319, `K` = ?I319, `_#2` = ?J319, `Arity92` = ?K319, `H` = ?L319, `S` = ?M319, `Cs0` = \[\[green(63), blue(63)\], \[green(63), blue(63)\]\], `All93` = `all([struct('$md:green', 63), struct('$md:blue', 63)], [struct('$md:green', 63), struct('$md:blue', 63)])`, `Item96` = ?N319, `_#3` = ?O319, `Arity98` = ?P319, `I94` = ?Q319, `H95` = ?R319, `Before97` = ?S319, `New` = \[\[green(63), blue(63)\]\], `Set` = `set([struct('$md:green', 63), struct('$md:blue', 63)])`, `_#4` = ?T319, `Arity99` = ?U319, `_#5` = ?V319, `Arity100` = ?W319, `Next` = \[never inspect(63), inspect(63), blue(63), green(63)\], `Met` = `met(never(struct('$md:inspect', 63)), struct('$md:inspect', 63), struct('$md:blue', 63), struct('$md:green', 63))`, `M` = ?X319, `_#6` = ?Y319, `Arity101` = ?Z319, `_#7` = ?A320, `Arity102` = ?B320, `_#8` = ?C320, `_#9` = ?D320, `Arity104` = ?E320, `I103` = ?F320, `Item103` = ?G320, `Ms0` = \[never blue(63), never green(63)\], `All105` = `all(never(struct('$md:blue', 63)), never(struct('$md:green', 63)))`, `Item108` = ?H320, `_#10` = ?I320, `Arity110` = ?J320, `I106` = ?K320, `H107` = ?L320, `Before109` = ?M320, `Ms` = \[never blue(63), never green(63)\]
 
@@ -7729,7 +7798,7 @@ Clause 90:
 
 ### cases:further(\[never blue(63), never green(63)\], \[never inspect(63), inspect(63), blue(63), green(63)\], \[\[green(63), blue(63)\]\], \[\[green(63), blue(63)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(63), `Ls` = \[never green(63)\], `Seen` = \[never inspect(63), inspect(63), blue(63), green(63)\], `New` = \[\[green(63), blue(63)\]\], `Cs` = \[\[green(63), blue(63)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 63), struct('$md:blue', 63)])`, `More` = more, `C` = ?N320, `_#0` = ?O320, `Arity111` = ?P320, `I` = ?Q320, `_#1` = ?R320, `Arity112` = ?S320
 
@@ -7740,7 +7809,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(63), never green(63)\], \[never inspect(63), inspect(63), blue(63), green(63)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(63), never green(63)\], `Seen` = \[never inspect(63), inspect(63), blue(63), green(63)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 63)), never(struct('$md:green', 63)))`, `Old` = `old(never(struct('$md:inspect', 63)), struct('$md:inspect', 63), struct('$md:blue', 63), struct('$md:green', 63))`, `C` = ?T320, `_#0` = ?U320, `Arity90` = ?V320, `I` = ?W320, `L` = ?X320, `D` = ?Y320, `_#1` = ?Z320, `Arity91` = ?A321, `J` = ?B321, `K` = ?C321, `_#2` = ?D321, `Arity92` = ?E321, `H` = ?F321, `S` = ?G321, `Cs0` = "\[\]", `All93` = all, `Item96` = ?H321, `_#3` = ?I321, `Arity98` = ?J321, `I94` = ?K321, `H95` = ?L321, `Before97` = ?M321, `New` = "\[\]", `Set` = set, `_#4` = ?N321, `Arity99` = ?O321, `_#5` = ?P321, `Arity100` = ?Q321, `Next` = \[never inspect(63), inspect(63), blue(63), green(63), never blue(63), never green(63)\], `Met` = `met(never(struct('$md:inspect', 63)), struct('$md:inspect', 63), struct('$md:blue', 63), struct('$md:green', 63), never(struct('$md:blue', 63)), never(struct('$md:green', 63)))`, `M` = ?R321, `_#6` = ?S321, `Arity101` = ?T321, `_#7` = ?U321, `Arity102` = ?V321, `_#8` = ?W321, `_#9` = ?X321, `Arity104` = ?Y321, `I103` = ?Z321, `Item103` = ?A322, `Ms0` = "\[\]", `All105` = all, `Item108` = ?B322, `_#10` = ?C322, `Arity110` = ?D322, `I106` = ?E322, `H107` = ?F322, `Before109` = ?G322, `Ms` = "\[\]"
 
@@ -7767,7 +7836,7 @@ Clause 68, line 94:
 
 ### certain inspect(64)
 
-Clause 105:
+Clause 109:
 
 `A` = inspect(64), `Cs` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\]
 
@@ -7777,7 +7846,7 @@ Clause 105:
 
 ### cases:possible(inspect(64))
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 64
 
@@ -7793,7 +7862,7 @@ Clause 65, line 80:
 
 ### cases:relevant(inspect(64), \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\])
 
-Clause 89:
+Clause 93:
 
 `L` = inspect(64), `Cs` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\], `M` = never inspect(64), `_#0` = ?H322
 
@@ -7802,7 +7871,7 @@ Clause 89:
 
 ### cases:gather(\[inspect(64)\], \[never inspect(64)\], \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[inspect(64)\], `Seen` = \[never inspect(64)\], `Cs` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\], `All` = `all(struct('$md:inspect', 64))`, `Old` = `old(never(struct('$md:inspect', 64)))`, `C` = ?I322, `_#0` = ?J322, `Arity90` = ?K322, `I` = ?L322, `L` = ?M322, `D` = ?N322, `_#1` = ?O322, `Arity91` = ?P322, `J` = ?Q322, `K` = ?R322, `_#2` = ?S322, `Arity92` = ?T322, `H` = ?U322, `S` = ?V322, `Cs0` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\]\], `All93` = `all([struct('$md:inspect', 64), never(struct('$md:blue', 64))], [struct('$md:inspect', 64), never(struct('$md:green', 64))])`, `Item96` = ?W322, `_#3` = ?X322, `Arity98` = ?Y322, `I94` = ?Z322, `H95` = ?A323, `Before97` = ?B323, `New` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\]\], `Set` = `set([struct('$md:inspect', 64), never(struct('$md:blue', 64))], [struct('$md:inspect', 64), never(struct('$md:green', 64))])`, `_#4` = ?C323, `Arity99` = ?D323, `_#5` = ?E323, `Arity100` = ?F323, `Next` = \[never inspect(64), inspect(64)\], `Met` = `met(never(struct('$md:inspect', 64)), struct('$md:inspect', 64))`, `M` = ?G323, `_#6` = ?H323, `Arity101` = ?I323, `_#7` = ?J323, `Arity102` = ?K323, `_#8` = ?L323, `_#9` = ?M323, `Arity104` = ?N323, `I103` = ?O323, `Item103` = ?P323, `Ms0` = \[blue(64), green(64)\], `All105` = `all(struct('$md:blue', 64), struct('$md:green', 64))`, `Item108` = ?Q323, `_#10` = ?R323, `Arity110` = ?S323, `I106` = ?T323, `H107` = ?U323, `Before109` = ?V323, `Ms` = \[blue(64), green(64)\]
 
@@ -7821,7 +7890,7 @@ Clause 90:
 
 ### cases:further(\[blue(64), green(64)\], \[never inspect(64), inspect(64)\], \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\]\], \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = blue(64), `Ls` = \[green(64)\], `Seen` = \[never inspect(64), inspect(64)\], `New` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\]\], `Cs` = \[\[inspect(64), never blue(64)\], \[inspect(64), never green(64)\], \[green(64), blue(64)\]\], `Rest` = \[\[green(64), blue(64)\]\], `Set` = `set([struct('$md:inspect', 64), never(struct('$md:blue', 64))], [struct('$md:inspect', 64), never(struct('$md:green', 64))])`, `More` = `more([struct('$md:green', 64), struct('$md:blue', 64)])`, `C` = ?W323, `_#0` = ?X323, `Arity111` = ?Y323, `I` = ?Z323, `_#1` = ?A324, `Arity112` = ?B324
 
@@ -7832,7 +7901,7 @@ Clause 92:
 
 ### cases:gather(\[blue(64), green(64)\], \[never inspect(64), inspect(64)\], \[\[green(64), blue(64)\]\])
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[blue(64), green(64)\], `Seen` = \[never inspect(64), inspect(64)\], `Cs` = \[\[green(64), blue(64)\]\], `All` = `all(struct('$md:blue', 64), struct('$md:green', 64))`, `Old` = `old(never(struct('$md:inspect', 64)), struct('$md:inspect', 64))`, `C` = ?C324, `_#0` = ?D324, `Arity90` = ?E324, `I` = ?F324, `L` = ?G324, `D` = ?H324, `_#1` = ?I324, `Arity91` = ?J324, `J` = ?K324, `K` = ?L324, `_#2` = ?M324, `Arity92` = ?N324, `H` = ?O324, `S` = ?P324, `Cs0` = \[\[green(64), blue(64)\], \[green(64), blue(64)\]\], `All93` = `all([struct('$md:green', 64), struct('$md:blue', 64)], [struct('$md:green', 64), struct('$md:blue', 64)])`, `Item96` = ?Q324, `_#3` = ?R324, `Arity98` = ?S324, `I94` = ?T324, `H95` = ?U324, `Before97` = ?V324, `New` = \[\[green(64), blue(64)\]\], `Set` = `set([struct('$md:green', 64), struct('$md:blue', 64)])`, `_#4` = ?W324, `Arity99` = ?X324, `_#5` = ?Y324, `Arity100` = ?Z324, `Next` = \[never inspect(64), inspect(64), blue(64), green(64)\], `Met` = `met(never(struct('$md:inspect', 64)), struct('$md:inspect', 64), struct('$md:blue', 64), struct('$md:green', 64))`, `M` = ?A325, `_#6` = ?B325, `Arity101` = ?C325, `_#7` = ?D325, `Arity102` = ?E325, `_#8` = ?F325, `_#9` = ?G325, `Arity104` = ?H325, `I103` = ?I325, `Item103` = ?J325, `Ms0` = \[never blue(64), never green(64)\], `All105` = `all(never(struct('$md:blue', 64)), never(struct('$md:green', 64)))`, `Item108` = ?K325, `_#10` = ?L325, `Arity110` = ?M325, `I106` = ?N325, `H107` = ?O325, `Before109` = ?P325, `Ms` = \[never blue(64), never green(64)\]
 
@@ -7851,7 +7920,7 @@ Clause 90:
 
 ### cases:further(\[never blue(64), never green(64)\], \[never inspect(64), inspect(64), blue(64), green(64)\], \[\[green(64), blue(64)\]\], \[\[green(64), blue(64)\]\])
 
-Clause 92:
+Clause 96:
 
 `L` = never blue(64), `Ls` = \[never green(64)\], `Seen` = \[never inspect(64), inspect(64), blue(64), green(64)\], `New` = \[\[green(64), blue(64)\]\], `Cs` = \[\[green(64), blue(64)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 64), struct('$md:blue', 64)])`, `More` = more, `C` = ?Q325, `_#0` = ?R325, `Arity111` = ?S325, `I` = ?T325, `_#1` = ?U325, `Arity112` = ?V325
 
@@ -7862,7 +7931,7 @@ Clause 92:
 
 ### cases:gather(\[never blue(64), never green(64)\], \[never inspect(64), inspect(64), blue(64), green(64)\], "\[\]")
 
-Clause 90:
+Clause 94:
 
 `Ls` = \[never blue(64), never green(64)\], `Seen` = \[never inspect(64), inspect(64), blue(64), green(64)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 64)), never(struct('$md:green', 64)))`, `Old` = `old(never(struct('$md:inspect', 64)), struct('$md:inspect', 64), struct('$md:blue', 64), struct('$md:green', 64))`, `C` = ?W325, `_#0` = ?X325, `Arity90` = ?Y325, `I` = ?Z325, `L` = ?A326, `D` = ?B326, `_#1` = ?C326, `Arity91` = ?D326, `J` = ?E326, `K` = ?F326, `_#2` = ?G326, `Arity92` = ?H326, `H` = ?I326, `S` = ?J326, `Cs0` = "\[\]", `All93` = all, `Item96` = ?K326, `_#3` = ?L326, `Arity98` = ?M326, `I94` = ?N326, `H95` = ?O326, `Before97` = ?P326, `New` = "\[\]", `Set` = set, `_#4` = ?Q326, `Arity99` = ?R326, `_#5` = ?S326, `Arity100` = ?T326, `Next` = \[never inspect(64), inspect(64), blue(64), green(64), never blue(64), never green(64)\], `Met` = `met(never(struct('$md:inspect', 64)), struct('$md:inspect', 64), struct('$md:blue', 64), struct('$md:green', 64), never(struct('$md:blue', 64)), never(struct('$md:green', 64)))`, `M` = ?U326, `_#6` = ?V326, `Arity101` = ?W326, `_#7` = ?X326, `Arity102` = ?Y326, `_#8` = ?Z326, `_#9` = ?A327, `Arity104` = ?B327, `I103` = ?C327, `Item103` = ?D327, `Ms0` = "\[\]", `All105` = all, `Item108` = ?E327, `_#10` = ?F327, `Arity110` = ?G327, `I106` = ?H327, `H107` = ?I327, `Before109` = ?J327, `Ms` = "\[\]"
 
@@ -9417,7 +9486,7 @@ Clause 65, line 80:
 
 ### cases:clause(inspect(1), \[inspect(1), never green(1)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 1
 
@@ -9425,7 +9494,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(1), \[inspect(1), never green(1)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 1
 
@@ -9433,7 +9502,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(2), \[inspect(2), never green(2)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 2
 
@@ -9441,7 +9510,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(2), \[inspect(2), never green(2)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 2
 
@@ -9449,7 +9518,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(3), \[inspect(3), never green(3)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 3
 
@@ -9457,7 +9526,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(3), \[inspect(3), never green(3)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 3
 
@@ -9465,7 +9534,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(4), \[inspect(4), never green(4)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 4
 
@@ -9473,7 +9542,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(4), \[inspect(4), never green(4)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 4
 
@@ -9481,7 +9550,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(5), \[inspect(5), never green(5)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 5
 
@@ -9489,7 +9558,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(5), \[inspect(5), never green(5)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 5
 
@@ -9497,7 +9566,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(6), \[inspect(6), never green(6)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 6
 
@@ -9505,7 +9574,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(6), \[inspect(6), never green(6)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 6
 
@@ -9513,7 +9582,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(7), \[inspect(7), never green(7)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 7
 
@@ -9521,7 +9590,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(7), \[inspect(7), never green(7)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 7
 
@@ -9529,7 +9598,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(8), \[inspect(8), never green(8)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 8
 
@@ -9537,7 +9606,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(8), \[inspect(8), never green(8)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 8
 
@@ -9545,7 +9614,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(9), \[inspect(9), never green(9)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 9
 
@@ -9553,7 +9622,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(9), \[inspect(9), never green(9)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 9
 
@@ -9561,7 +9630,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(10), \[inspect(10), never green(10)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 10
 
@@ -9569,7 +9638,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(10), \[inspect(10), never green(10)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 10
 
@@ -9577,7 +9646,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(11), \[inspect(11), never green(11)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 11
 
@@ -9585,7 +9654,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(11), \[inspect(11), never green(11)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 11
 
@@ -9593,7 +9662,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(12), \[inspect(12), never green(12)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 12
 
@@ -9601,7 +9670,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(12), \[inspect(12), never green(12)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 12
 
@@ -9609,7 +9678,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(13), \[inspect(13), never green(13)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 13
 
@@ -9617,7 +9686,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(13), \[inspect(13), never green(13)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 13
 
@@ -9625,7 +9694,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(14), \[inspect(14), never green(14)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 14
 
@@ -9633,7 +9702,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(14), \[inspect(14), never green(14)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 14
 
@@ -9641,7 +9710,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(15), \[inspect(15), never green(15)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 15
 
@@ -9649,7 +9718,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(15), \[inspect(15), never green(15)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 15
 
@@ -9657,7 +9726,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(16), \[inspect(16), never green(16)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 16
 
@@ -9665,7 +9734,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(16), \[inspect(16), never green(16)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 16
 
@@ -9673,7 +9742,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(17), \[inspect(17), never green(17)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 17
 
@@ -9681,7 +9750,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(17), \[inspect(17), never green(17)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 17
 
@@ -9689,7 +9758,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(18), \[inspect(18), never green(18)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 18
 
@@ -9697,7 +9766,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(18), \[inspect(18), never green(18)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 18
 
@@ -9705,7 +9774,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(19), \[inspect(19), never green(19)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 19
 
@@ -9713,7 +9782,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(19), \[inspect(19), never green(19)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 19
 
@@ -9721,7 +9790,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(20), \[inspect(20), never green(20)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 20
 
@@ -9729,7 +9798,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(20), \[inspect(20), never green(20)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 20
 
@@ -9737,7 +9806,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(21), \[inspect(21), never green(21)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 21
 
@@ -9745,7 +9814,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(21), \[inspect(21), never green(21)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 21
 
@@ -9753,7 +9822,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(22), \[inspect(22), never green(22)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 22
 
@@ -9761,7 +9830,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(22), \[inspect(22), never green(22)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 22
 
@@ -9769,7 +9838,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(23), \[inspect(23), never green(23)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 23
 
@@ -9777,7 +9846,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(23), \[inspect(23), never green(23)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 23
 
@@ -9785,7 +9854,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(24), \[inspect(24), never green(24)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 24
 
@@ -9793,7 +9862,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(24), \[inspect(24), never green(24)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 24
 
@@ -9801,7 +9870,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(25), \[inspect(25), never green(25)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 25
 
@@ -9809,7 +9878,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(25), \[inspect(25), never green(25)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 25
 
@@ -9817,7 +9886,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(26), \[inspect(26), never green(26)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 26
 
@@ -9825,7 +9894,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(26), \[inspect(26), never green(26)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 26
 
@@ -9833,7 +9902,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(27), \[inspect(27), never green(27)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 27
 
@@ -9841,7 +9910,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(27), \[inspect(27), never green(27)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 27
 
@@ -9849,7 +9918,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(28), \[inspect(28), never green(28)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 28
 
@@ -9857,7 +9926,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(28), \[inspect(28), never green(28)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 28
 
@@ -9865,7 +9934,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(29), \[inspect(29), never green(29)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 29
 
@@ -9873,7 +9942,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(29), \[inspect(29), never green(29)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 29
 
@@ -9881,7 +9950,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(30), \[inspect(30), never green(30)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 30
 
@@ -9889,7 +9958,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(30), \[inspect(30), never green(30)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 30
 
@@ -9897,7 +9966,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(31), \[inspect(31), never green(31)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 31
 
@@ -9905,7 +9974,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(31), \[inspect(31), never green(31)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 31
 
@@ -9913,7 +9982,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(32), \[inspect(32), never green(32)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 32
 
@@ -9921,7 +9990,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(32), \[inspect(32), never green(32)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 32
 
@@ -9929,7 +9998,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(33), \[inspect(33), never green(33)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 33
 
@@ -9937,7 +10006,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(33), \[inspect(33), never green(33)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 33
 
@@ -9945,7 +10014,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(34), \[inspect(34), never green(34)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 34
 
@@ -9953,7 +10022,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(34), \[inspect(34), never green(34)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 34
 
@@ -9961,7 +10030,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(35), \[inspect(35), never green(35)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 35
 
@@ -9969,7 +10038,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(35), \[inspect(35), never green(35)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 35
 
@@ -9977,7 +10046,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(36), \[inspect(36), never green(36)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 36
 
@@ -9985,7 +10054,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(36), \[inspect(36), never green(36)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 36
 
@@ -9993,7 +10062,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(37), \[inspect(37), never green(37)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 37
 
@@ -10001,7 +10070,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(37), \[inspect(37), never green(37)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 37
 
@@ -10009,7 +10078,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(38), \[inspect(38), never green(38)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 38
 
@@ -10017,7 +10086,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(38), \[inspect(38), never green(38)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 38
 
@@ -10025,7 +10094,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(39), \[inspect(39), never green(39)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 39
 
@@ -10033,7 +10102,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(39), \[inspect(39), never green(39)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 39
 
@@ -10041,7 +10110,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(40), \[inspect(40), never green(40)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 40
 
@@ -10049,7 +10118,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(40), \[inspect(40), never green(40)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 40
 
@@ -10057,7 +10126,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(41), \[inspect(41), never green(41)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 41
 
@@ -10065,7 +10134,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(41), \[inspect(41), never green(41)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 41
 
@@ -10073,7 +10142,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(42), \[inspect(42), never green(42)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 42
 
@@ -10081,7 +10150,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(42), \[inspect(42), never green(42)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 42
 
@@ -10089,7 +10158,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(43), \[inspect(43), never green(43)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 43
 
@@ -10097,7 +10166,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(43), \[inspect(43), never green(43)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 43
 
@@ -10105,7 +10174,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(44), \[inspect(44), never green(44)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 44
 
@@ -10113,7 +10182,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(44), \[inspect(44), never green(44)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 44
 
@@ -10121,7 +10190,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(45), \[inspect(45), never green(45)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 45
 
@@ -10129,7 +10198,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(45), \[inspect(45), never green(45)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 45
 
@@ -10137,7 +10206,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(46), \[inspect(46), never green(46)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 46
 
@@ -10145,7 +10214,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(46), \[inspect(46), never green(46)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 46
 
@@ -10153,7 +10222,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(47), \[inspect(47), never green(47)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 47
 
@@ -10161,7 +10230,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(47), \[inspect(47), never green(47)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 47
 
@@ -10169,7 +10238,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(48), \[inspect(48), never green(48)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 48
 
@@ -10177,7 +10246,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(48), \[inspect(48), never green(48)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 48
 
@@ -10185,7 +10254,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(49), \[inspect(49), never green(49)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 49
 
@@ -10193,7 +10262,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(49), \[inspect(49), never green(49)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 49
 
@@ -10201,7 +10270,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(50), \[inspect(50), never green(50)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 50
 
@@ -10209,7 +10278,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(50), \[inspect(50), never green(50)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 50
 
@@ -10217,7 +10286,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(51), \[inspect(51), never green(51)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 51
 
@@ -10225,7 +10294,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(51), \[inspect(51), never green(51)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 51
 
@@ -10233,7 +10302,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(52), \[inspect(52), never green(52)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 52
 
@@ -10241,7 +10310,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(52), \[inspect(52), never green(52)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 52
 
@@ -10249,7 +10318,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(53), \[inspect(53), never green(53)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 53
 
@@ -10257,7 +10326,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(53), \[inspect(53), never green(53)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 53
 
@@ -10265,7 +10334,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(54), \[inspect(54), never green(54)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 54
 
@@ -10273,7 +10342,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(54), \[inspect(54), never green(54)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 54
 
@@ -10281,7 +10350,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(55), \[inspect(55), never green(55)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 55
 
@@ -10289,7 +10358,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(55), \[inspect(55), never green(55)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 55
 
@@ -10297,7 +10366,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(56), \[inspect(56), never green(56)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 56
 
@@ -10305,7 +10374,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(56), \[inspect(56), never green(56)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 56
 
@@ -10313,7 +10382,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(57), \[inspect(57), never green(57)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 57
 
@@ -10321,7 +10390,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(57), \[inspect(57), never green(57)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 57
 
@@ -10329,7 +10398,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(58), \[inspect(58), never green(58)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 58
 
@@ -10337,7 +10406,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(58), \[inspect(58), never green(58)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 58
 
@@ -10345,7 +10414,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(59), \[inspect(59), never green(59)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 59
 
@@ -10353,7 +10422,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(59), \[inspect(59), never green(59)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 59
 
@@ -10361,7 +10430,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(60), \[inspect(60), never green(60)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 60
 
@@ -10369,7 +10438,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(60), \[inspect(60), never green(60)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 60
 
@@ -10377,7 +10446,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(61), \[inspect(61), never green(61)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 61
 
@@ -10385,7 +10454,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(61), \[inspect(61), never green(61)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 61
 
@@ -10393,7 +10462,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(62), \[inspect(62), never green(62)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 62
 
@@ -10401,7 +10470,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(62), \[inspect(62), never green(62)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 62
 
@@ -10409,7 +10478,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(63), \[inspect(63), never green(63)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 63
 
@@ -10417,7 +10486,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(63), \[inspect(63), never green(63)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 63
 
@@ -10425,7 +10494,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(64), \[inspect(64), never green(64)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 64
 
@@ -10433,7 +10502,7 @@ Clause 74, line 84:
 
 ### cases:clause(never green(64), \[inspect(64), never green(64)\])
 
-Clause 74, line 84:
+Clause 78, line 84:
 
 ?car = 64
 
@@ -10441,7 +10510,7 @@ Clause 74, line 84:
 
 ### cases:clause(inspect(1), \[inspect(1), never blue(1)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 1
 
@@ -10449,7 +10518,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(1), \[inspect(1), never blue(1)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 1
 
@@ -10457,7 +10526,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(2), \[inspect(2), never blue(2)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 2
 
@@ -10465,7 +10534,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(2), \[inspect(2), never blue(2)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 2
 
@@ -10473,7 +10542,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(3), \[inspect(3), never blue(3)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 3
 
@@ -10481,7 +10550,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(3), \[inspect(3), never blue(3)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 3
 
@@ -10489,7 +10558,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(4), \[inspect(4), never blue(4)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 4
 
@@ -10497,7 +10566,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(4), \[inspect(4), never blue(4)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 4
 
@@ -10505,7 +10574,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(5), \[inspect(5), never blue(5)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 5
 
@@ -10513,7 +10582,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(5), \[inspect(5), never blue(5)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 5
 
@@ -10521,7 +10590,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(6), \[inspect(6), never blue(6)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 6
 
@@ -10529,7 +10598,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(6), \[inspect(6), never blue(6)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 6
 
@@ -10537,7 +10606,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(7), \[inspect(7), never blue(7)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 7
 
@@ -10545,7 +10614,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(7), \[inspect(7), never blue(7)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 7
 
@@ -10553,7 +10622,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(8), \[inspect(8), never blue(8)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 8
 
@@ -10561,7 +10630,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(8), \[inspect(8), never blue(8)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 8
 
@@ -10569,7 +10638,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(9), \[inspect(9), never blue(9)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 9
 
@@ -10577,7 +10646,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(9), \[inspect(9), never blue(9)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 9
 
@@ -10585,7 +10654,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(10), \[inspect(10), never blue(10)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 10
 
@@ -10593,7 +10662,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(10), \[inspect(10), never blue(10)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 10
 
@@ -10601,7 +10670,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(11), \[inspect(11), never blue(11)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 11
 
@@ -10609,7 +10678,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(11), \[inspect(11), never blue(11)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 11
 
@@ -10617,7 +10686,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(12), \[inspect(12), never blue(12)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 12
 
@@ -10625,7 +10694,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(12), \[inspect(12), never blue(12)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 12
 
@@ -10633,7 +10702,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(13), \[inspect(13), never blue(13)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 13
 
@@ -10641,7 +10710,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(13), \[inspect(13), never blue(13)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 13
 
@@ -10649,7 +10718,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(14), \[inspect(14), never blue(14)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 14
 
@@ -10657,7 +10726,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(14), \[inspect(14), never blue(14)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 14
 
@@ -10665,7 +10734,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(15), \[inspect(15), never blue(15)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 15
 
@@ -10673,7 +10742,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(15), \[inspect(15), never blue(15)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 15
 
@@ -10681,7 +10750,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(16), \[inspect(16), never blue(16)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 16
 
@@ -10689,7 +10758,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(16), \[inspect(16), never blue(16)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 16
 
@@ -10697,7 +10766,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(17), \[inspect(17), never blue(17)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 17
 
@@ -10705,7 +10774,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(17), \[inspect(17), never blue(17)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 17
 
@@ -10713,7 +10782,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(18), \[inspect(18), never blue(18)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 18
 
@@ -10721,7 +10790,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(18), \[inspect(18), never blue(18)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 18
 
@@ -10729,7 +10798,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(19), \[inspect(19), never blue(19)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 19
 
@@ -10737,7 +10806,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(19), \[inspect(19), never blue(19)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 19
 
@@ -10745,7 +10814,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(20), \[inspect(20), never blue(20)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 20
 
@@ -10753,7 +10822,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(20), \[inspect(20), never blue(20)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 20
 
@@ -10761,7 +10830,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(21), \[inspect(21), never blue(21)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 21
 
@@ -10769,7 +10838,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(21), \[inspect(21), never blue(21)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 21
 
@@ -10777,7 +10846,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(22), \[inspect(22), never blue(22)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 22
 
@@ -10785,7 +10854,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(22), \[inspect(22), never blue(22)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 22
 
@@ -10793,7 +10862,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(23), \[inspect(23), never blue(23)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 23
 
@@ -10801,7 +10870,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(23), \[inspect(23), never blue(23)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 23
 
@@ -10809,7 +10878,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(24), \[inspect(24), never blue(24)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 24
 
@@ -10817,7 +10886,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(24), \[inspect(24), never blue(24)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 24
 
@@ -10825,7 +10894,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(25), \[inspect(25), never blue(25)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 25
 
@@ -10833,7 +10902,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(25), \[inspect(25), never blue(25)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 25
 
@@ -10841,7 +10910,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(26), \[inspect(26), never blue(26)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 26
 
@@ -10849,7 +10918,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(26), \[inspect(26), never blue(26)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 26
 
@@ -10857,7 +10926,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(27), \[inspect(27), never blue(27)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 27
 
@@ -10865,7 +10934,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(27), \[inspect(27), never blue(27)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 27
 
@@ -10873,7 +10942,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(28), \[inspect(28), never blue(28)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 28
 
@@ -10881,7 +10950,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(28), \[inspect(28), never blue(28)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 28
 
@@ -10889,7 +10958,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(29), \[inspect(29), never blue(29)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 29
 
@@ -10897,7 +10966,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(29), \[inspect(29), never blue(29)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 29
 
@@ -10905,7 +10974,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(30), \[inspect(30), never blue(30)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 30
 
@@ -10913,7 +10982,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(30), \[inspect(30), never blue(30)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 30
 
@@ -10921,7 +10990,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(31), \[inspect(31), never blue(31)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 31
 
@@ -10929,7 +10998,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(31), \[inspect(31), never blue(31)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 31
 
@@ -10937,7 +11006,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(32), \[inspect(32), never blue(32)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 32
 
@@ -10945,7 +11014,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(32), \[inspect(32), never blue(32)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 32
 
@@ -10953,7 +11022,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(33), \[inspect(33), never blue(33)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 33
 
@@ -10961,7 +11030,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(33), \[inspect(33), never blue(33)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 33
 
@@ -10969,7 +11038,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(34), \[inspect(34), never blue(34)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 34
 
@@ -10977,7 +11046,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(34), \[inspect(34), never blue(34)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 34
 
@@ -10985,7 +11054,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(35), \[inspect(35), never blue(35)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 35
 
@@ -10993,7 +11062,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(35), \[inspect(35), never blue(35)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 35
 
@@ -11001,7 +11070,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(36), \[inspect(36), never blue(36)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 36
 
@@ -11009,7 +11078,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(36), \[inspect(36), never blue(36)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 36
 
@@ -11017,7 +11086,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(37), \[inspect(37), never blue(37)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 37
 
@@ -11025,7 +11094,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(37), \[inspect(37), never blue(37)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 37
 
@@ -11033,7 +11102,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(38), \[inspect(38), never blue(38)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 38
 
@@ -11041,7 +11110,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(38), \[inspect(38), never blue(38)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 38
 
@@ -11049,7 +11118,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(39), \[inspect(39), never blue(39)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 39
 
@@ -11057,7 +11126,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(39), \[inspect(39), never blue(39)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 39
 
@@ -11065,7 +11134,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(40), \[inspect(40), never blue(40)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 40
 
@@ -11073,7 +11142,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(40), \[inspect(40), never blue(40)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 40
 
@@ -11081,7 +11150,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(41), \[inspect(41), never blue(41)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 41
 
@@ -11089,7 +11158,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(41), \[inspect(41), never blue(41)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 41
 
@@ -11097,7 +11166,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(42), \[inspect(42), never blue(42)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 42
 
@@ -11105,7 +11174,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(42), \[inspect(42), never blue(42)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 42
 
@@ -11113,7 +11182,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(43), \[inspect(43), never blue(43)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 43
 
@@ -11121,7 +11190,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(43), \[inspect(43), never blue(43)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 43
 
@@ -11129,7 +11198,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(44), \[inspect(44), never blue(44)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 44
 
@@ -11137,7 +11206,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(44), \[inspect(44), never blue(44)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 44
 
@@ -11145,7 +11214,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(45), \[inspect(45), never blue(45)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 45
 
@@ -11153,7 +11222,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(45), \[inspect(45), never blue(45)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 45
 
@@ -11161,7 +11230,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(46), \[inspect(46), never blue(46)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 46
 
@@ -11169,7 +11238,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(46), \[inspect(46), never blue(46)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 46
 
@@ -11177,7 +11246,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(47), \[inspect(47), never blue(47)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 47
 
@@ -11185,7 +11254,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(47), \[inspect(47), never blue(47)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 47
 
@@ -11193,7 +11262,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(48), \[inspect(48), never blue(48)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 48
 
@@ -11201,7 +11270,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(48), \[inspect(48), never blue(48)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 48
 
@@ -11209,7 +11278,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(49), \[inspect(49), never blue(49)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 49
 
@@ -11217,7 +11286,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(49), \[inspect(49), never blue(49)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 49
 
@@ -11225,7 +11294,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(50), \[inspect(50), never blue(50)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 50
 
@@ -11233,7 +11302,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(50), \[inspect(50), never blue(50)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 50
 
@@ -11241,7 +11310,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(51), \[inspect(51), never blue(51)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 51
 
@@ -11249,7 +11318,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(51), \[inspect(51), never blue(51)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 51
 
@@ -11257,7 +11326,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(52), \[inspect(52), never blue(52)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 52
 
@@ -11265,7 +11334,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(52), \[inspect(52), never blue(52)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 52
 
@@ -11273,7 +11342,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(53), \[inspect(53), never blue(53)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 53
 
@@ -11281,7 +11350,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(53), \[inspect(53), never blue(53)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 53
 
@@ -11289,7 +11358,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(54), \[inspect(54), never blue(54)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 54
 
@@ -11297,7 +11366,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(54), \[inspect(54), never blue(54)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 54
 
@@ -11305,7 +11374,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(55), \[inspect(55), never blue(55)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 55
 
@@ -11313,7 +11382,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(55), \[inspect(55), never blue(55)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 55
 
@@ -11321,7 +11390,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(56), \[inspect(56), never blue(56)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 56
 
@@ -11329,7 +11398,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(56), \[inspect(56), never blue(56)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 56
 
@@ -11337,7 +11406,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(57), \[inspect(57), never blue(57)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 57
 
@@ -11345,7 +11414,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(57), \[inspect(57), never blue(57)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 57
 
@@ -11353,7 +11422,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(58), \[inspect(58), never blue(58)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 58
 
@@ -11361,7 +11430,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(58), \[inspect(58), never blue(58)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 58
 
@@ -11369,7 +11438,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(59), \[inspect(59), never blue(59)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 59
 
@@ -11377,7 +11446,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(59), \[inspect(59), never blue(59)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 59
 
@@ -11385,7 +11454,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(60), \[inspect(60), never blue(60)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 60
 
@@ -11393,7 +11462,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(60), \[inspect(60), never blue(60)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 60
 
@@ -11401,7 +11470,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(61), \[inspect(61), never blue(61)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 61
 
@@ -11409,7 +11478,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(61), \[inspect(61), never blue(61)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 61
 
@@ -11417,7 +11486,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(62), \[inspect(62), never blue(62)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 62
 
@@ -11425,7 +11494,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(62), \[inspect(62), never blue(62)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 62
 
@@ -11433,7 +11502,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(63), \[inspect(63), never blue(63)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 63
 
@@ -11441,7 +11510,7 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(63), \[inspect(63), never blue(63)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 63
 
@@ -11449,7 +11518,7 @@ Clause 75, line 88:
 
 ### cases:clause(inspect(64), \[inspect(64), never blue(64)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 64
 
@@ -11457,11 +11526,715 @@ Clause 75, line 88:
 
 ### cases:clause(never blue(64), \[inspect(64), never blue(64)\])
 
-Clause 75, line 88:
+Clause 79, line 88:
 
 ?car = 64
 
 - cases:possible(blue(64))
+
+### check 1 holds(1)
+
+Clause 70, line 100:
+
+?car = 1
+
+- car(1)
+- certain inspect(1)
+- not certain green(1)
+- not certain blue(1)
+
+### check 1 holds(2)
+
+Clause 70, line 100:
+
+?car = 2
+
+- car(2)
+- certain inspect(2)
+- not certain green(2)
+- not certain blue(2)
+
+### check 1 holds(3)
+
+Clause 70, line 100:
+
+?car = 3
+
+- car(3)
+- certain inspect(3)
+- not certain green(3)
+- not certain blue(3)
+
+### check 1 holds(4)
+
+Clause 70, line 100:
+
+?car = 4
+
+- car(4)
+- certain inspect(4)
+- not certain green(4)
+- not certain blue(4)
+
+### check 1 holds(5)
+
+Clause 70, line 100:
+
+?car = 5
+
+- car(5)
+- certain inspect(5)
+- not certain green(5)
+- not certain blue(5)
+
+### check 1 holds(6)
+
+Clause 70, line 100:
+
+?car = 6
+
+- car(6)
+- certain inspect(6)
+- not certain green(6)
+- not certain blue(6)
+
+### check 1 holds(7)
+
+Clause 70, line 100:
+
+?car = 7
+
+- car(7)
+- certain inspect(7)
+- not certain green(7)
+- not certain blue(7)
+
+### check 1 holds(8)
+
+Clause 70, line 100:
+
+?car = 8
+
+- car(8)
+- certain inspect(8)
+- not certain green(8)
+- not certain blue(8)
+
+### check 1 holds(9)
+
+Clause 70, line 100:
+
+?car = 9
+
+- car(9)
+- certain inspect(9)
+- not certain green(9)
+- not certain blue(9)
+
+### check 1 holds(10)
+
+Clause 70, line 100:
+
+?car = 10
+
+- car(10)
+- certain inspect(10)
+- not certain green(10)
+- not certain blue(10)
+
+### check 1 holds(11)
+
+Clause 70, line 100:
+
+?car = 11
+
+- car(11)
+- certain inspect(11)
+- not certain green(11)
+- not certain blue(11)
+
+### check 1 holds(12)
+
+Clause 70, line 100:
+
+?car = 12
+
+- car(12)
+- certain inspect(12)
+- not certain green(12)
+- not certain blue(12)
+
+### check 1 holds(13)
+
+Clause 70, line 100:
+
+?car = 13
+
+- car(13)
+- certain inspect(13)
+- not certain green(13)
+- not certain blue(13)
+
+### check 1 holds(14)
+
+Clause 70, line 100:
+
+?car = 14
+
+- car(14)
+- certain inspect(14)
+- not certain green(14)
+- not certain blue(14)
+
+### check 1 holds(15)
+
+Clause 70, line 100:
+
+?car = 15
+
+- car(15)
+- certain inspect(15)
+- not certain green(15)
+- not certain blue(15)
+
+### check 1 holds(16)
+
+Clause 70, line 100:
+
+?car = 16
+
+- car(16)
+- certain inspect(16)
+- not certain green(16)
+- not certain blue(16)
+
+### check 1 holds(17)
+
+Clause 70, line 100:
+
+?car = 17
+
+- car(17)
+- certain inspect(17)
+- not certain green(17)
+- not certain blue(17)
+
+### check 1 holds(18)
+
+Clause 70, line 100:
+
+?car = 18
+
+- car(18)
+- certain inspect(18)
+- not certain green(18)
+- not certain blue(18)
+
+### check 1 holds(19)
+
+Clause 70, line 100:
+
+?car = 19
+
+- car(19)
+- certain inspect(19)
+- not certain green(19)
+- not certain blue(19)
+
+### check 1 holds(20)
+
+Clause 70, line 100:
+
+?car = 20
+
+- car(20)
+- certain inspect(20)
+- not certain green(20)
+- not certain blue(20)
+
+### check 1 holds(21)
+
+Clause 70, line 100:
+
+?car = 21
+
+- car(21)
+- certain inspect(21)
+- not certain green(21)
+- not certain blue(21)
+
+### check 1 holds(22)
+
+Clause 70, line 100:
+
+?car = 22
+
+- car(22)
+- certain inspect(22)
+- not certain green(22)
+- not certain blue(22)
+
+### check 1 holds(23)
+
+Clause 70, line 100:
+
+?car = 23
+
+- car(23)
+- certain inspect(23)
+- not certain green(23)
+- not certain blue(23)
+
+### check 1 holds(24)
+
+Clause 70, line 100:
+
+?car = 24
+
+- car(24)
+- certain inspect(24)
+- not certain green(24)
+- not certain blue(24)
+
+### check 1 holds(25)
+
+Clause 70, line 100:
+
+?car = 25
+
+- car(25)
+- certain inspect(25)
+- not certain green(25)
+- not certain blue(25)
+
+### check 1 holds(26)
+
+Clause 70, line 100:
+
+?car = 26
+
+- car(26)
+- certain inspect(26)
+- not certain green(26)
+- not certain blue(26)
+
+### check 1 holds(27)
+
+Clause 70, line 100:
+
+?car = 27
+
+- car(27)
+- certain inspect(27)
+- not certain green(27)
+- not certain blue(27)
+
+### check 1 holds(28)
+
+Clause 70, line 100:
+
+?car = 28
+
+- car(28)
+- certain inspect(28)
+- not certain green(28)
+- not certain blue(28)
+
+### check 1 holds(29)
+
+Clause 70, line 100:
+
+?car = 29
+
+- car(29)
+- certain inspect(29)
+- not certain green(29)
+- not certain blue(29)
+
+### check 1 holds(30)
+
+Clause 70, line 100:
+
+?car = 30
+
+- car(30)
+- certain inspect(30)
+- not certain green(30)
+- not certain blue(30)
+
+### check 1 holds(31)
+
+Clause 70, line 100:
+
+?car = 31
+
+- car(31)
+- certain inspect(31)
+- not certain green(31)
+- not certain blue(31)
+
+### check 1 holds(32)
+
+Clause 70, line 100:
+
+?car = 32
+
+- car(32)
+- certain inspect(32)
+- not certain green(32)
+- not certain blue(32)
+
+### check 1 holds(33)
+
+Clause 70, line 100:
+
+?car = 33
+
+- car(33)
+- certain inspect(33)
+- not certain green(33)
+- not certain blue(33)
+
+### check 1 holds(34)
+
+Clause 70, line 100:
+
+?car = 34
+
+- car(34)
+- certain inspect(34)
+- not certain green(34)
+- not certain blue(34)
+
+### check 1 holds(35)
+
+Clause 70, line 100:
+
+?car = 35
+
+- car(35)
+- certain inspect(35)
+- not certain green(35)
+- not certain blue(35)
+
+### check 1 holds(36)
+
+Clause 70, line 100:
+
+?car = 36
+
+- car(36)
+- certain inspect(36)
+- not certain green(36)
+- not certain blue(36)
+
+### check 1 holds(37)
+
+Clause 70, line 100:
+
+?car = 37
+
+- car(37)
+- certain inspect(37)
+- not certain green(37)
+- not certain blue(37)
+
+### check 1 holds(38)
+
+Clause 70, line 100:
+
+?car = 38
+
+- car(38)
+- certain inspect(38)
+- not certain green(38)
+- not certain blue(38)
+
+### check 1 holds(39)
+
+Clause 70, line 100:
+
+?car = 39
+
+- car(39)
+- certain inspect(39)
+- not certain green(39)
+- not certain blue(39)
+
+### check 1 holds(40)
+
+Clause 70, line 100:
+
+?car = 40
+
+- car(40)
+- certain inspect(40)
+- not certain green(40)
+- not certain blue(40)
+
+### check 1 holds(41)
+
+Clause 70, line 100:
+
+?car = 41
+
+- car(41)
+- certain inspect(41)
+- not certain green(41)
+- not certain blue(41)
+
+### check 1 holds(42)
+
+Clause 70, line 100:
+
+?car = 42
+
+- car(42)
+- certain inspect(42)
+- not certain green(42)
+- not certain blue(42)
+
+### check 1 holds(43)
+
+Clause 70, line 100:
+
+?car = 43
+
+- car(43)
+- certain inspect(43)
+- not certain green(43)
+- not certain blue(43)
+
+### check 1 holds(44)
+
+Clause 70, line 100:
+
+?car = 44
+
+- car(44)
+- certain inspect(44)
+- not certain green(44)
+- not certain blue(44)
+
+### check 1 holds(45)
+
+Clause 70, line 100:
+
+?car = 45
+
+- car(45)
+- certain inspect(45)
+- not certain green(45)
+- not certain blue(45)
+
+### check 1 holds(46)
+
+Clause 70, line 100:
+
+?car = 46
+
+- car(46)
+- certain inspect(46)
+- not certain green(46)
+- not certain blue(46)
+
+### check 1 holds(47)
+
+Clause 70, line 100:
+
+?car = 47
+
+- car(47)
+- certain inspect(47)
+- not certain green(47)
+- not certain blue(47)
+
+### check 1 holds(48)
+
+Clause 70, line 100:
+
+?car = 48
+
+- car(48)
+- certain inspect(48)
+- not certain green(48)
+- not certain blue(48)
+
+### check 1 holds(49)
+
+Clause 70, line 100:
+
+?car = 49
+
+- car(49)
+- certain inspect(49)
+- not certain green(49)
+- not certain blue(49)
+
+### check 1 holds(50)
+
+Clause 70, line 100:
+
+?car = 50
+
+- car(50)
+- certain inspect(50)
+- not certain green(50)
+- not certain blue(50)
+
+### check 1 holds(51)
+
+Clause 70, line 100:
+
+?car = 51
+
+- car(51)
+- certain inspect(51)
+- not certain green(51)
+- not certain blue(51)
+
+### check 1 holds(52)
+
+Clause 70, line 100:
+
+?car = 52
+
+- car(52)
+- certain inspect(52)
+- not certain green(52)
+- not certain blue(52)
+
+### check 1 holds(53)
+
+Clause 70, line 100:
+
+?car = 53
+
+- car(53)
+- certain inspect(53)
+- not certain green(53)
+- not certain blue(53)
+
+### check 1 holds(54)
+
+Clause 70, line 100:
+
+?car = 54
+
+- car(54)
+- certain inspect(54)
+- not certain green(54)
+- not certain blue(54)
+
+### check 1 holds(55)
+
+Clause 70, line 100:
+
+?car = 55
+
+- car(55)
+- certain inspect(55)
+- not certain green(55)
+- not certain blue(55)
+
+### check 1 holds(56)
+
+Clause 70, line 100:
+
+?car = 56
+
+- car(56)
+- certain inspect(56)
+- not certain green(56)
+- not certain blue(56)
+
+### check 1 holds(57)
+
+Clause 70, line 100:
+
+?car = 57
+
+- car(57)
+- certain inspect(57)
+- not certain green(57)
+- not certain blue(57)
+
+### check 1 holds(58)
+
+Clause 70, line 100:
+
+?car = 58
+
+- car(58)
+- certain inspect(58)
+- not certain green(58)
+- not certain blue(58)
+
+### check 1 holds(59)
+
+Clause 70, line 100:
+
+?car = 59
+
+- car(59)
+- certain inspect(59)
+- not certain green(59)
+- not certain blue(59)
+
+### check 1 holds(60)
+
+Clause 70, line 100:
+
+?car = 60
+
+- car(60)
+- certain inspect(60)
+- not certain green(60)
+- not certain blue(60)
+
+### check 1 holds(61)
+
+Clause 70, line 100:
+
+?car = 61
+
+- car(61)
+- certain inspect(61)
+- not certain green(61)
+- not certain blue(61)
+
+### check 1 holds(62)
+
+Clause 70, line 100:
+
+?car = 62
+
+- car(62)
+- certain inspect(62)
+- not certain green(62)
+- not certain blue(62)
+
+### check 1 holds(63)
+
+Clause 70, line 100:
+
+?car = 63
+
+- car(63)
+- certain inspect(63)
+- not certain green(63)
+- not certain blue(63)
+
+### check 1 holds(64)
+
+Clause 70, line 100:
+
+?car = 64
+
+- car(64)
+- certain inspect(64)
+- not certain green(64)
+- not certain blue(64)
 
 ## Derived facts
 
@@ -12115,6 +12888,77 @@ Clause 75, line 88:
 - cases:clause(never blue(64), \[inspect(64), never blue(64)\])
 
 ### inspect(?K327)
+
+No answers.
+
+### check 1 holds(?K327)
+
+- check 1 holds(1)
+- check 1 holds(2)
+- check 1 holds(3)
+- check 1 holds(4)
+- check 1 holds(5)
+- check 1 holds(6)
+- check 1 holds(7)
+- check 1 holds(8)
+- check 1 holds(9)
+- check 1 holds(10)
+- check 1 holds(11)
+- check 1 holds(12)
+- check 1 holds(13)
+- check 1 holds(14)
+- check 1 holds(15)
+- check 1 holds(16)
+- check 1 holds(17)
+- check 1 holds(18)
+- check 1 holds(19)
+- check 1 holds(20)
+- check 1 holds(21)
+- check 1 holds(22)
+- check 1 holds(23)
+- check 1 holds(24)
+- check 1 holds(25)
+- check 1 holds(26)
+- check 1 holds(27)
+- check 1 holds(28)
+- check 1 holds(29)
+- check 1 holds(30)
+- check 1 holds(31)
+- check 1 holds(32)
+- check 1 holds(33)
+- check 1 holds(34)
+- check 1 holds(35)
+- check 1 holds(36)
+- check 1 holds(37)
+- check 1 holds(38)
+- check 1 holds(39)
+- check 1 holds(40)
+- check 1 holds(41)
+- check 1 holds(42)
+- check 1 holds(43)
+- check 1 holds(44)
+- check 1 holds(45)
+- check 1 holds(46)
+- check 1 holds(47)
+- check 1 holds(48)
+- check 1 holds(49)
+- check 1 holds(50)
+- check 1 holds(51)
+- check 1 holds(52)
+- check 1 holds(53)
+- check 1 holds(54)
+- check 1 holds(55)
+- check 1 holds(56)
+- check 1 holds(57)
+- check 1 holds(58)
+- check 1 holds(59)
+- check 1 holds(60)
+- check 1 holds(61)
+- check 1 holds(62)
+- check 1 holds(63)
+- check 1 holds(64)
+
+### check 1 fails(?K327)
 
 No answers.
 
@@ -23629,6 +24473,73 @@ Yes.
 
 No answers.
 
+### check 1 holds(?S54)
+
+- check 1 holds(1)
+- check 1 holds(2)
+- check 1 holds(3)
+- check 1 holds(4)
+- check 1 holds(5)
+- check 1 holds(6)
+- check 1 holds(7)
+- check 1 holds(8)
+- check 1 holds(9)
+- check 1 holds(10)
+- check 1 holds(11)
+- check 1 holds(12)
+- check 1 holds(13)
+- check 1 holds(14)
+- check 1 holds(15)
+- check 1 holds(16)
+- check 1 holds(17)
+- check 1 holds(18)
+- check 1 holds(19)
+- check 1 holds(20)
+- check 1 holds(21)
+- check 1 holds(22)
+- check 1 holds(23)
+- check 1 holds(24)
+- check 1 holds(25)
+- check 1 holds(26)
+- check 1 holds(27)
+- check 1 holds(28)
+- check 1 holds(29)
+- check 1 holds(30)
+- check 1 holds(31)
+- check 1 holds(32)
+- check 1 holds(33)
+- check 1 holds(34)
+- check 1 holds(35)
+- check 1 holds(36)
+- check 1 holds(37)
+- check 1 holds(38)
+- check 1 holds(39)
+- check 1 holds(40)
+- check 1 holds(41)
+- check 1 holds(42)
+- check 1 holds(43)
+- check 1 holds(44)
+- check 1 holds(45)
+- check 1 holds(46)
+- check 1 holds(47)
+- check 1 holds(48)
+- check 1 holds(49)
+- check 1 holds(50)
+- check 1 holds(51)
+- check 1 holds(52)
+- check 1 holds(53)
+- check 1 holds(54)
+- check 1 holds(55)
+- check 1 holds(56)
+- check 1 holds(57)
+- check 1 holds(58)
+- check 1 holds(59)
+- check 1 holds(60)
+- check 1 holds(61)
+- check 1 holds(62)
+- check 1 holds(63)
+- check 1 holds(64)
+
 ### certain inspect(1)
 
 Yes.
@@ -23637,13 +24548,85 @@ Yes.
 
 Yes.
 
-### certain inspect(64)
+### certain green(1)
+
+No.
+
+### cases:possible(green(1))
 
 Yes.
 
-### cases:possible(inspect(64))
+### cases:relevant(green(1), ?T54)
 
-Yes.
+- cases:relevant(green(1), \[\[green(1), blue(1)\]\])
+
+### cases:gather(\[green(1)\], \[never green(1)\], ?U54)
+
+- cases:gather(\[green(1)\], \[never green(1)\], \[\[green(1), blue(1)\]\])
+
+### cases:further(\[never blue(1)\], \[never green(1), green(1)\], \[\[green(1), blue(1)\]\], ?V54)
+
+- cases:further(\[never blue(1)\], \[never green(1), green(1)\], \[\[green(1), blue(1)\]\], \[\[green(1), blue(1)\]\])
+
+### cases:gather(\[never blue(1)\], \[never green(1), green(1)\], ?W54)
+
+- cases:gather(\[never blue(1)\], \[never green(1), green(1)\], "\[\]")
+
+### cases:further("\[\]", \[never green(1), green(1), never blue(1)\], "\[\]", ?X54)
+
+- cases:further("\[\]", \[never green(1), green(1), never blue(1)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(1)\], \[green(1), blue(1)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 1))), c(struct('$md:green', 1), struct('$md:blue', 1)))`, none)
+
+No.
+
+### cases:step(\[never green(1)\], `set(c(never(struct('$md:green', 1))), c(struct('$md:green', 1), struct('$md:blue', 1)))`, none)
+
+No.
+
+### cases:clash(\[never green(1)\])
+
+No.
+
+### cases:branch(\[never green(1)\], `set(c(never(struct('$md:green', 1))), c(struct('$md:green', 1), struct('$md:blue', 1)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 1)))`, ?Y54)
+
+- cases:search(`set(c(struct('$md:blue', 1)))`, cases:open(\[blue(1)\]))
+
+### cases:step(\[blue(1)\], `set(c(struct('$md:blue', 1)))`, ?Z54)
+
+- cases:step(\[blue(1)\], `set(c(struct('$md:blue', 1)))`, cases:open(\[blue(1)\]))
+
+### cases:clash(\[blue(1)\])
+
+No.
+
+### cases:branch(\[blue(1)\], `set(c(struct('$md:blue', 1)))`, ?A55)
+
+- cases:branch(\[blue(1)\], `set(c(struct('$md:blue', 1)))`, cases:open(\[blue(1)\]))
+
+### cases:search(set, ?B55)
+
+- cases:search(set, cases:open("\[\]"))
+
+### cases:step("\[\]", set, ?C55)
+
+- cases:step("\[\]", set, cases:open("\[\]"))
+
+### cases:record(cases:open("\[\]"), \[blue(1)\], ?D55)
+
+- cases:record(cases:open("\[\]"), \[blue(1)\], cases:open(\[blue(1)\]))
+
+### cases:record(cases:open(\[blue(1)\]), \[never green(1)\], none)
+
+No.
 
 ### certain blue(1)
 
@@ -23653,23 +24636,23 @@ No.
 
 Yes.
 
-### cases:relevant(blue(1), ?S54)
+### cases:relevant(blue(1), ?E55)
 
 - cases:relevant(blue(1), \[\[green(1), blue(1)\]\])
 
-### cases:gather(\[blue(1)\], \[never blue(1)\], ?T54)
+### cases:gather(\[blue(1)\], \[never blue(1)\], ?F55)
 
 - cases:gather(\[blue(1)\], \[never blue(1)\], \[\[green(1), blue(1)\]\])
 
-### cases:further(\[never green(1)\], \[never blue(1), blue(1)\], \[\[green(1), blue(1)\]\], ?U54)
+### cases:further(\[never green(1)\], \[never blue(1), blue(1)\], \[\[green(1), blue(1)\]\], ?G55)
 
 - cases:further(\[never green(1)\], \[never blue(1), blue(1)\], \[\[green(1), blue(1)\]\], \[\[green(1), blue(1)\]\])
 
-### cases:gather(\[never green(1)\], \[never blue(1), blue(1)\], ?V54)
+### cases:gather(\[never green(1)\], \[never blue(1), blue(1)\], ?H55)
 
 - cases:gather(\[never green(1)\], \[never blue(1), blue(1)\], "\[\]")
 
-### cases:further("\[\]", \[never blue(1), blue(1), never green(1)\], "\[\]", ?W54)
+### cases:further("\[\]", \[never blue(1), blue(1), never green(1)\], "\[\]", ?I55)
 
 - cases:further("\[\]", \[never blue(1), blue(1), never green(1)\], "\[\]", "\[\]")
 
@@ -23693,11 +24676,11 @@ No.
 
 No.
 
-### cases:search(`set(c(struct('$md:green', 1)))`, ?X54)
+### cases:search(`set(c(struct('$md:green', 1)))`, ?J55)
 
 - cases:search(`set(c(struct('$md:green', 1)))`, cases:open(\[green(1)\]))
 
-### cases:step(\[green(1)\], `set(c(struct('$md:green', 1)))`, ?Y54)
+### cases:step(\[green(1)\], `set(c(struct('$md:green', 1)))`, ?K55)
 
 - cases:step(\[green(1)\], `set(c(struct('$md:green', 1)))`, cases:open(\[green(1)\]))
 
@@ -23705,25 +24688,9449 @@ No.
 
 No.
 
-### cases:branch(\[green(1)\], `set(c(struct('$md:green', 1)))`, ?Z54)
+### cases:branch(\[green(1)\], `set(c(struct('$md:green', 1)))`, ?L55)
 
 - cases:branch(\[green(1)\], `set(c(struct('$md:green', 1)))`, cases:open(\[green(1)\]))
 
-### cases:search(set, ?A55)
-
-- cases:search(set, cases:open("\[\]"))
-
-### cases:step("\[\]", set, ?B55)
-
-- cases:step("\[\]", set, cases:open("\[\]"))
-
-### cases:record(cases:open("\[\]"), \[green(1)\], ?C55)
+### cases:record(cases:open("\[\]"), \[green(1)\], ?M55)
 
 - cases:record(cases:open("\[\]"), \[green(1)\], cases:open(\[green(1)\]))
 
 ### cases:record(cases:open(\[green(1)\]), \[never blue(1)\], none)
 
 No.
+
+### certain inspect(2)
+
+Yes.
+
+### cases:possible(inspect(2))
+
+Yes.
+
+### certain green(2)
+
+No.
+
+### cases:possible(green(2))
+
+Yes.
+
+### cases:relevant(green(2), ?N55)
+
+- cases:relevant(green(2), \[\[green(2), blue(2)\]\])
+
+### cases:gather(\[green(2)\], \[never green(2)\], ?O55)
+
+- cases:gather(\[green(2)\], \[never green(2)\], \[\[green(2), blue(2)\]\])
+
+### cases:further(\[never blue(2)\], \[never green(2), green(2)\], \[\[green(2), blue(2)\]\], ?P55)
+
+- cases:further(\[never blue(2)\], \[never green(2), green(2)\], \[\[green(2), blue(2)\]\], \[\[green(2), blue(2)\]\])
+
+### cases:gather(\[never blue(2)\], \[never green(2), green(2)\], ?Q55)
+
+- cases:gather(\[never blue(2)\], \[never green(2), green(2)\], "\[\]")
+
+### cases:further("\[\]", \[never green(2), green(2), never blue(2)\], "\[\]", ?R55)
+
+- cases:further("\[\]", \[never green(2), green(2), never blue(2)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(2)\], \[green(2), blue(2)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:step(\[never green(2)\], `set(c(never(struct('$md:green', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:clash(\[never green(2)\])
+
+No.
+
+### cases:branch(\[never green(2)\], `set(c(never(struct('$md:green', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 2)))`, ?S55)
+
+- cases:search(`set(c(struct('$md:blue', 2)))`, cases:open(\[blue(2)\]))
+
+### cases:step(\[blue(2)\], `set(c(struct('$md:blue', 2)))`, ?T55)
+
+- cases:step(\[blue(2)\], `set(c(struct('$md:blue', 2)))`, cases:open(\[blue(2)\]))
+
+### cases:clash(\[blue(2)\])
+
+No.
+
+### cases:branch(\[blue(2)\], `set(c(struct('$md:blue', 2)))`, ?U55)
+
+- cases:branch(\[blue(2)\], `set(c(struct('$md:blue', 2)))`, cases:open(\[blue(2)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(2)\], ?V55)
+
+- cases:record(cases:open("\[\]"), \[blue(2)\], cases:open(\[blue(2)\]))
+
+### cases:record(cases:open(\[blue(2)\]), \[never green(2)\], none)
+
+No.
+
+### certain blue(2)
+
+No.
+
+### cases:possible(blue(2))
+
+Yes.
+
+### cases:relevant(blue(2), ?W55)
+
+- cases:relevant(blue(2), \[\[green(2), blue(2)\]\])
+
+### cases:gather(\[blue(2)\], \[never blue(2)\], ?X55)
+
+- cases:gather(\[blue(2)\], \[never blue(2)\], \[\[green(2), blue(2)\]\])
+
+### cases:further(\[never green(2)\], \[never blue(2), blue(2)\], \[\[green(2), blue(2)\]\], ?Y55)
+
+- cases:further(\[never green(2)\], \[never blue(2), blue(2)\], \[\[green(2), blue(2)\]\], \[\[green(2), blue(2)\]\])
+
+### cases:gather(\[never green(2)\], \[never blue(2), blue(2)\], ?Z55)
+
+- cases:gather(\[never green(2)\], \[never blue(2), blue(2)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(2), blue(2), never green(2)\], "\[\]", ?A56)
+
+- cases:further("\[\]", \[never blue(2), blue(2), never green(2)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(2)\], \[green(2), blue(2)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:step(\[never blue(2)\], `set(c(never(struct('$md:blue', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:clash(\[never blue(2)\])
+
+No.
+
+### cases:branch(\[never blue(2)\], `set(c(never(struct('$md:blue', 2))), c(struct('$md:green', 2), struct('$md:blue', 2)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 2)))`, ?B56)
+
+- cases:search(`set(c(struct('$md:green', 2)))`, cases:open(\[green(2)\]))
+
+### cases:step(\[green(2)\], `set(c(struct('$md:green', 2)))`, ?C56)
+
+- cases:step(\[green(2)\], `set(c(struct('$md:green', 2)))`, cases:open(\[green(2)\]))
+
+### cases:clash(\[green(2)\])
+
+No.
+
+### cases:branch(\[green(2)\], `set(c(struct('$md:green', 2)))`, ?D56)
+
+- cases:branch(\[green(2)\], `set(c(struct('$md:green', 2)))`, cases:open(\[green(2)\]))
+
+### cases:record(cases:open("\[\]"), \[green(2)\], ?E56)
+
+- cases:record(cases:open("\[\]"), \[green(2)\], cases:open(\[green(2)\]))
+
+### cases:record(cases:open(\[green(2)\]), \[never blue(2)\], none)
+
+No.
+
+### certain inspect(3)
+
+Yes.
+
+### cases:possible(inspect(3))
+
+Yes.
+
+### certain green(3)
+
+No.
+
+### cases:possible(green(3))
+
+Yes.
+
+### cases:relevant(green(3), ?F56)
+
+- cases:relevant(green(3), \[\[green(3), blue(3)\]\])
+
+### cases:gather(\[green(3)\], \[never green(3)\], ?G56)
+
+- cases:gather(\[green(3)\], \[never green(3)\], \[\[green(3), blue(3)\]\])
+
+### cases:further(\[never blue(3)\], \[never green(3), green(3)\], \[\[green(3), blue(3)\]\], ?H56)
+
+- cases:further(\[never blue(3)\], \[never green(3), green(3)\], \[\[green(3), blue(3)\]\], \[\[green(3), blue(3)\]\])
+
+### cases:gather(\[never blue(3)\], \[never green(3), green(3)\], ?I56)
+
+- cases:gather(\[never blue(3)\], \[never green(3), green(3)\], "\[\]")
+
+### cases:further("\[\]", \[never green(3), green(3), never blue(3)\], "\[\]", ?J56)
+
+- cases:further("\[\]", \[never green(3), green(3), never blue(3)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(3)\], \[green(3), blue(3)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:step(\[never green(3)\], `set(c(never(struct('$md:green', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:clash(\[never green(3)\])
+
+No.
+
+### cases:branch(\[never green(3)\], `set(c(never(struct('$md:green', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 3)))`, ?K56)
+
+- cases:search(`set(c(struct('$md:blue', 3)))`, cases:open(\[blue(3)\]))
+
+### cases:step(\[blue(3)\], `set(c(struct('$md:blue', 3)))`, ?L56)
+
+- cases:step(\[blue(3)\], `set(c(struct('$md:blue', 3)))`, cases:open(\[blue(3)\]))
+
+### cases:clash(\[blue(3)\])
+
+No.
+
+### cases:branch(\[blue(3)\], `set(c(struct('$md:blue', 3)))`, ?M56)
+
+- cases:branch(\[blue(3)\], `set(c(struct('$md:blue', 3)))`, cases:open(\[blue(3)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(3)\], ?N56)
+
+- cases:record(cases:open("\[\]"), \[blue(3)\], cases:open(\[blue(3)\]))
+
+### cases:record(cases:open(\[blue(3)\]), \[never green(3)\], none)
+
+No.
+
+### certain blue(3)
+
+No.
+
+### cases:possible(blue(3))
+
+Yes.
+
+### cases:relevant(blue(3), ?O56)
+
+- cases:relevant(blue(3), \[\[green(3), blue(3)\]\])
+
+### cases:gather(\[blue(3)\], \[never blue(3)\], ?P56)
+
+- cases:gather(\[blue(3)\], \[never blue(3)\], \[\[green(3), blue(3)\]\])
+
+### cases:further(\[never green(3)\], \[never blue(3), blue(3)\], \[\[green(3), blue(3)\]\], ?Q56)
+
+- cases:further(\[never green(3)\], \[never blue(3), blue(3)\], \[\[green(3), blue(3)\]\], \[\[green(3), blue(3)\]\])
+
+### cases:gather(\[never green(3)\], \[never blue(3), blue(3)\], ?R56)
+
+- cases:gather(\[never green(3)\], \[never blue(3), blue(3)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(3), blue(3), never green(3)\], "\[\]", ?S56)
+
+- cases:further("\[\]", \[never blue(3), blue(3), never green(3)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(3)\], \[green(3), blue(3)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:step(\[never blue(3)\], `set(c(never(struct('$md:blue', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:clash(\[never blue(3)\])
+
+No.
+
+### cases:branch(\[never blue(3)\], `set(c(never(struct('$md:blue', 3))), c(struct('$md:green', 3), struct('$md:blue', 3)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 3)))`, ?T56)
+
+- cases:search(`set(c(struct('$md:green', 3)))`, cases:open(\[green(3)\]))
+
+### cases:step(\[green(3)\], `set(c(struct('$md:green', 3)))`, ?U56)
+
+- cases:step(\[green(3)\], `set(c(struct('$md:green', 3)))`, cases:open(\[green(3)\]))
+
+### cases:clash(\[green(3)\])
+
+No.
+
+### cases:branch(\[green(3)\], `set(c(struct('$md:green', 3)))`, ?V56)
+
+- cases:branch(\[green(3)\], `set(c(struct('$md:green', 3)))`, cases:open(\[green(3)\]))
+
+### cases:record(cases:open("\[\]"), \[green(3)\], ?W56)
+
+- cases:record(cases:open("\[\]"), \[green(3)\], cases:open(\[green(3)\]))
+
+### cases:record(cases:open(\[green(3)\]), \[never blue(3)\], none)
+
+No.
+
+### certain inspect(4)
+
+Yes.
+
+### cases:possible(inspect(4))
+
+Yes.
+
+### certain green(4)
+
+No.
+
+### cases:possible(green(4))
+
+Yes.
+
+### cases:relevant(green(4), ?X56)
+
+- cases:relevant(green(4), \[\[green(4), blue(4)\]\])
+
+### cases:gather(\[green(4)\], \[never green(4)\], ?Y56)
+
+- cases:gather(\[green(4)\], \[never green(4)\], \[\[green(4), blue(4)\]\])
+
+### cases:further(\[never blue(4)\], \[never green(4), green(4)\], \[\[green(4), blue(4)\]\], ?Z56)
+
+- cases:further(\[never blue(4)\], \[never green(4), green(4)\], \[\[green(4), blue(4)\]\], \[\[green(4), blue(4)\]\])
+
+### cases:gather(\[never blue(4)\], \[never green(4), green(4)\], ?A57)
+
+- cases:gather(\[never blue(4)\], \[never green(4), green(4)\], "\[\]")
+
+### cases:further("\[\]", \[never green(4), green(4), never blue(4)\], "\[\]", ?B57)
+
+- cases:further("\[\]", \[never green(4), green(4), never blue(4)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(4)\], \[green(4), blue(4)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:step(\[never green(4)\], `set(c(never(struct('$md:green', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:clash(\[never green(4)\])
+
+No.
+
+### cases:branch(\[never green(4)\], `set(c(never(struct('$md:green', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 4)))`, ?C57)
+
+- cases:search(`set(c(struct('$md:blue', 4)))`, cases:open(\[blue(4)\]))
+
+### cases:step(\[blue(4)\], `set(c(struct('$md:blue', 4)))`, ?D57)
+
+- cases:step(\[blue(4)\], `set(c(struct('$md:blue', 4)))`, cases:open(\[blue(4)\]))
+
+### cases:clash(\[blue(4)\])
+
+No.
+
+### cases:branch(\[blue(4)\], `set(c(struct('$md:blue', 4)))`, ?E57)
+
+- cases:branch(\[blue(4)\], `set(c(struct('$md:blue', 4)))`, cases:open(\[blue(4)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(4)\], ?F57)
+
+- cases:record(cases:open("\[\]"), \[blue(4)\], cases:open(\[blue(4)\]))
+
+### cases:record(cases:open(\[blue(4)\]), \[never green(4)\], none)
+
+No.
+
+### certain blue(4)
+
+No.
+
+### cases:possible(blue(4))
+
+Yes.
+
+### cases:relevant(blue(4), ?G57)
+
+- cases:relevant(blue(4), \[\[green(4), blue(4)\]\])
+
+### cases:gather(\[blue(4)\], \[never blue(4)\], ?H57)
+
+- cases:gather(\[blue(4)\], \[never blue(4)\], \[\[green(4), blue(4)\]\])
+
+### cases:further(\[never green(4)\], \[never blue(4), blue(4)\], \[\[green(4), blue(4)\]\], ?I57)
+
+- cases:further(\[never green(4)\], \[never blue(4), blue(4)\], \[\[green(4), blue(4)\]\], \[\[green(4), blue(4)\]\])
+
+### cases:gather(\[never green(4)\], \[never blue(4), blue(4)\], ?J57)
+
+- cases:gather(\[never green(4)\], \[never blue(4), blue(4)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(4), blue(4), never green(4)\], "\[\]", ?K57)
+
+- cases:further("\[\]", \[never blue(4), blue(4), never green(4)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(4)\], \[green(4), blue(4)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:step(\[never blue(4)\], `set(c(never(struct('$md:blue', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:clash(\[never blue(4)\])
+
+No.
+
+### cases:branch(\[never blue(4)\], `set(c(never(struct('$md:blue', 4))), c(struct('$md:green', 4), struct('$md:blue', 4)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 4)))`, ?L57)
+
+- cases:search(`set(c(struct('$md:green', 4)))`, cases:open(\[green(4)\]))
+
+### cases:step(\[green(4)\], `set(c(struct('$md:green', 4)))`, ?M57)
+
+- cases:step(\[green(4)\], `set(c(struct('$md:green', 4)))`, cases:open(\[green(4)\]))
+
+### cases:clash(\[green(4)\])
+
+No.
+
+### cases:branch(\[green(4)\], `set(c(struct('$md:green', 4)))`, ?N57)
+
+- cases:branch(\[green(4)\], `set(c(struct('$md:green', 4)))`, cases:open(\[green(4)\]))
+
+### cases:record(cases:open("\[\]"), \[green(4)\], ?O57)
+
+- cases:record(cases:open("\[\]"), \[green(4)\], cases:open(\[green(4)\]))
+
+### cases:record(cases:open(\[green(4)\]), \[never blue(4)\], none)
+
+No.
+
+### certain inspect(5)
+
+Yes.
+
+### cases:possible(inspect(5))
+
+Yes.
+
+### certain green(5)
+
+No.
+
+### cases:possible(green(5))
+
+Yes.
+
+### cases:relevant(green(5), ?P57)
+
+- cases:relevant(green(5), \[\[green(5), blue(5)\]\])
+
+### cases:gather(\[green(5)\], \[never green(5)\], ?Q57)
+
+- cases:gather(\[green(5)\], \[never green(5)\], \[\[green(5), blue(5)\]\])
+
+### cases:further(\[never blue(5)\], \[never green(5), green(5)\], \[\[green(5), blue(5)\]\], ?R57)
+
+- cases:further(\[never blue(5)\], \[never green(5), green(5)\], \[\[green(5), blue(5)\]\], \[\[green(5), blue(5)\]\])
+
+### cases:gather(\[never blue(5)\], \[never green(5), green(5)\], ?S57)
+
+- cases:gather(\[never blue(5)\], \[never green(5), green(5)\], "\[\]")
+
+### cases:further("\[\]", \[never green(5), green(5), never blue(5)\], "\[\]", ?T57)
+
+- cases:further("\[\]", \[never green(5), green(5), never blue(5)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(5)\], \[green(5), blue(5)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:step(\[never green(5)\], `set(c(never(struct('$md:green', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:clash(\[never green(5)\])
+
+No.
+
+### cases:branch(\[never green(5)\], `set(c(never(struct('$md:green', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 5)))`, ?U57)
+
+- cases:search(`set(c(struct('$md:blue', 5)))`, cases:open(\[blue(5)\]))
+
+### cases:step(\[blue(5)\], `set(c(struct('$md:blue', 5)))`, ?V57)
+
+- cases:step(\[blue(5)\], `set(c(struct('$md:blue', 5)))`, cases:open(\[blue(5)\]))
+
+### cases:clash(\[blue(5)\])
+
+No.
+
+### cases:branch(\[blue(5)\], `set(c(struct('$md:blue', 5)))`, ?W57)
+
+- cases:branch(\[blue(5)\], `set(c(struct('$md:blue', 5)))`, cases:open(\[blue(5)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(5)\], ?X57)
+
+- cases:record(cases:open("\[\]"), \[blue(5)\], cases:open(\[blue(5)\]))
+
+### cases:record(cases:open(\[blue(5)\]), \[never green(5)\], none)
+
+No.
+
+### certain blue(5)
+
+No.
+
+### cases:possible(blue(5))
+
+Yes.
+
+### cases:relevant(blue(5), ?Y57)
+
+- cases:relevant(blue(5), \[\[green(5), blue(5)\]\])
+
+### cases:gather(\[blue(5)\], \[never blue(5)\], ?Z57)
+
+- cases:gather(\[blue(5)\], \[never blue(5)\], \[\[green(5), blue(5)\]\])
+
+### cases:further(\[never green(5)\], \[never blue(5), blue(5)\], \[\[green(5), blue(5)\]\], ?A58)
+
+- cases:further(\[never green(5)\], \[never blue(5), blue(5)\], \[\[green(5), blue(5)\]\], \[\[green(5), blue(5)\]\])
+
+### cases:gather(\[never green(5)\], \[never blue(5), blue(5)\], ?B58)
+
+- cases:gather(\[never green(5)\], \[never blue(5), blue(5)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(5), blue(5), never green(5)\], "\[\]", ?C58)
+
+- cases:further("\[\]", \[never blue(5), blue(5), never green(5)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(5)\], \[green(5), blue(5)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:step(\[never blue(5)\], `set(c(never(struct('$md:blue', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:clash(\[never blue(5)\])
+
+No.
+
+### cases:branch(\[never blue(5)\], `set(c(never(struct('$md:blue', 5))), c(struct('$md:green', 5), struct('$md:blue', 5)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 5)))`, ?D58)
+
+- cases:search(`set(c(struct('$md:green', 5)))`, cases:open(\[green(5)\]))
+
+### cases:step(\[green(5)\], `set(c(struct('$md:green', 5)))`, ?E58)
+
+- cases:step(\[green(5)\], `set(c(struct('$md:green', 5)))`, cases:open(\[green(5)\]))
+
+### cases:clash(\[green(5)\])
+
+No.
+
+### cases:branch(\[green(5)\], `set(c(struct('$md:green', 5)))`, ?F58)
+
+- cases:branch(\[green(5)\], `set(c(struct('$md:green', 5)))`, cases:open(\[green(5)\]))
+
+### cases:record(cases:open("\[\]"), \[green(5)\], ?G58)
+
+- cases:record(cases:open("\[\]"), \[green(5)\], cases:open(\[green(5)\]))
+
+### cases:record(cases:open(\[green(5)\]), \[never blue(5)\], none)
+
+No.
+
+### certain inspect(6)
+
+Yes.
+
+### cases:possible(inspect(6))
+
+Yes.
+
+### certain green(6)
+
+No.
+
+### cases:possible(green(6))
+
+Yes.
+
+### cases:relevant(green(6), ?H58)
+
+- cases:relevant(green(6), \[\[green(6), blue(6)\]\])
+
+### cases:gather(\[green(6)\], \[never green(6)\], ?I58)
+
+- cases:gather(\[green(6)\], \[never green(6)\], \[\[green(6), blue(6)\]\])
+
+### cases:further(\[never blue(6)\], \[never green(6), green(6)\], \[\[green(6), blue(6)\]\], ?J58)
+
+- cases:further(\[never blue(6)\], \[never green(6), green(6)\], \[\[green(6), blue(6)\]\], \[\[green(6), blue(6)\]\])
+
+### cases:gather(\[never blue(6)\], \[never green(6), green(6)\], ?K58)
+
+- cases:gather(\[never blue(6)\], \[never green(6), green(6)\], "\[\]")
+
+### cases:further("\[\]", \[never green(6), green(6), never blue(6)\], "\[\]", ?L58)
+
+- cases:further("\[\]", \[never green(6), green(6), never blue(6)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(6)\], \[green(6), blue(6)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:step(\[never green(6)\], `set(c(never(struct('$md:green', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:clash(\[never green(6)\])
+
+No.
+
+### cases:branch(\[never green(6)\], `set(c(never(struct('$md:green', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 6)))`, ?M58)
+
+- cases:search(`set(c(struct('$md:blue', 6)))`, cases:open(\[blue(6)\]))
+
+### cases:step(\[blue(6)\], `set(c(struct('$md:blue', 6)))`, ?N58)
+
+- cases:step(\[blue(6)\], `set(c(struct('$md:blue', 6)))`, cases:open(\[blue(6)\]))
+
+### cases:clash(\[blue(6)\])
+
+No.
+
+### cases:branch(\[blue(6)\], `set(c(struct('$md:blue', 6)))`, ?O58)
+
+- cases:branch(\[blue(6)\], `set(c(struct('$md:blue', 6)))`, cases:open(\[blue(6)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(6)\], ?P58)
+
+- cases:record(cases:open("\[\]"), \[blue(6)\], cases:open(\[blue(6)\]))
+
+### cases:record(cases:open(\[blue(6)\]), \[never green(6)\], none)
+
+No.
+
+### certain blue(6)
+
+No.
+
+### cases:possible(blue(6))
+
+Yes.
+
+### cases:relevant(blue(6), ?Q58)
+
+- cases:relevant(blue(6), \[\[green(6), blue(6)\]\])
+
+### cases:gather(\[blue(6)\], \[never blue(6)\], ?R58)
+
+- cases:gather(\[blue(6)\], \[never blue(6)\], \[\[green(6), blue(6)\]\])
+
+### cases:further(\[never green(6)\], \[never blue(6), blue(6)\], \[\[green(6), blue(6)\]\], ?S58)
+
+- cases:further(\[never green(6)\], \[never blue(6), blue(6)\], \[\[green(6), blue(6)\]\], \[\[green(6), blue(6)\]\])
+
+### cases:gather(\[never green(6)\], \[never blue(6), blue(6)\], ?T58)
+
+- cases:gather(\[never green(6)\], \[never blue(6), blue(6)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(6), blue(6), never green(6)\], "\[\]", ?U58)
+
+- cases:further("\[\]", \[never blue(6), blue(6), never green(6)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(6)\], \[green(6), blue(6)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:step(\[never blue(6)\], `set(c(never(struct('$md:blue', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:clash(\[never blue(6)\])
+
+No.
+
+### cases:branch(\[never blue(6)\], `set(c(never(struct('$md:blue', 6))), c(struct('$md:green', 6), struct('$md:blue', 6)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 6)))`, ?V58)
+
+- cases:search(`set(c(struct('$md:green', 6)))`, cases:open(\[green(6)\]))
+
+### cases:step(\[green(6)\], `set(c(struct('$md:green', 6)))`, ?W58)
+
+- cases:step(\[green(6)\], `set(c(struct('$md:green', 6)))`, cases:open(\[green(6)\]))
+
+### cases:clash(\[green(6)\])
+
+No.
+
+### cases:branch(\[green(6)\], `set(c(struct('$md:green', 6)))`, ?X58)
+
+- cases:branch(\[green(6)\], `set(c(struct('$md:green', 6)))`, cases:open(\[green(6)\]))
+
+### cases:record(cases:open("\[\]"), \[green(6)\], ?Y58)
+
+- cases:record(cases:open("\[\]"), \[green(6)\], cases:open(\[green(6)\]))
+
+### cases:record(cases:open(\[green(6)\]), \[never blue(6)\], none)
+
+No.
+
+### certain inspect(7)
+
+Yes.
+
+### cases:possible(inspect(7))
+
+Yes.
+
+### certain green(7)
+
+No.
+
+### cases:possible(green(7))
+
+Yes.
+
+### cases:relevant(green(7), ?Z58)
+
+- cases:relevant(green(7), \[\[green(7), blue(7)\]\])
+
+### cases:gather(\[green(7)\], \[never green(7)\], ?A59)
+
+- cases:gather(\[green(7)\], \[never green(7)\], \[\[green(7), blue(7)\]\])
+
+### cases:further(\[never blue(7)\], \[never green(7), green(7)\], \[\[green(7), blue(7)\]\], ?B59)
+
+- cases:further(\[never blue(7)\], \[never green(7), green(7)\], \[\[green(7), blue(7)\]\], \[\[green(7), blue(7)\]\])
+
+### cases:gather(\[never blue(7)\], \[never green(7), green(7)\], ?C59)
+
+- cases:gather(\[never blue(7)\], \[never green(7), green(7)\], "\[\]")
+
+### cases:further("\[\]", \[never green(7), green(7), never blue(7)\], "\[\]", ?D59)
+
+- cases:further("\[\]", \[never green(7), green(7), never blue(7)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(7)\], \[green(7), blue(7)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:step(\[never green(7)\], `set(c(never(struct('$md:green', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:clash(\[never green(7)\])
+
+No.
+
+### cases:branch(\[never green(7)\], `set(c(never(struct('$md:green', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 7)))`, ?E59)
+
+- cases:search(`set(c(struct('$md:blue', 7)))`, cases:open(\[blue(7)\]))
+
+### cases:step(\[blue(7)\], `set(c(struct('$md:blue', 7)))`, ?F59)
+
+- cases:step(\[blue(7)\], `set(c(struct('$md:blue', 7)))`, cases:open(\[blue(7)\]))
+
+### cases:clash(\[blue(7)\])
+
+No.
+
+### cases:branch(\[blue(7)\], `set(c(struct('$md:blue', 7)))`, ?G59)
+
+- cases:branch(\[blue(7)\], `set(c(struct('$md:blue', 7)))`, cases:open(\[blue(7)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(7)\], ?H59)
+
+- cases:record(cases:open("\[\]"), \[blue(7)\], cases:open(\[blue(7)\]))
+
+### cases:record(cases:open(\[blue(7)\]), \[never green(7)\], none)
+
+No.
+
+### certain blue(7)
+
+No.
+
+### cases:possible(blue(7))
+
+Yes.
+
+### cases:relevant(blue(7), ?I59)
+
+- cases:relevant(blue(7), \[\[green(7), blue(7)\]\])
+
+### cases:gather(\[blue(7)\], \[never blue(7)\], ?J59)
+
+- cases:gather(\[blue(7)\], \[never blue(7)\], \[\[green(7), blue(7)\]\])
+
+### cases:further(\[never green(7)\], \[never blue(7), blue(7)\], \[\[green(7), blue(7)\]\], ?K59)
+
+- cases:further(\[never green(7)\], \[never blue(7), blue(7)\], \[\[green(7), blue(7)\]\], \[\[green(7), blue(7)\]\])
+
+### cases:gather(\[never green(7)\], \[never blue(7), blue(7)\], ?L59)
+
+- cases:gather(\[never green(7)\], \[never blue(7), blue(7)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(7), blue(7), never green(7)\], "\[\]", ?M59)
+
+- cases:further("\[\]", \[never blue(7), blue(7), never green(7)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(7)\], \[green(7), blue(7)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:step(\[never blue(7)\], `set(c(never(struct('$md:blue', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:clash(\[never blue(7)\])
+
+No.
+
+### cases:branch(\[never blue(7)\], `set(c(never(struct('$md:blue', 7))), c(struct('$md:green', 7), struct('$md:blue', 7)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 7)))`, ?N59)
+
+- cases:search(`set(c(struct('$md:green', 7)))`, cases:open(\[green(7)\]))
+
+### cases:step(\[green(7)\], `set(c(struct('$md:green', 7)))`, ?O59)
+
+- cases:step(\[green(7)\], `set(c(struct('$md:green', 7)))`, cases:open(\[green(7)\]))
+
+### cases:clash(\[green(7)\])
+
+No.
+
+### cases:branch(\[green(7)\], `set(c(struct('$md:green', 7)))`, ?P59)
+
+- cases:branch(\[green(7)\], `set(c(struct('$md:green', 7)))`, cases:open(\[green(7)\]))
+
+### cases:record(cases:open("\[\]"), \[green(7)\], ?Q59)
+
+- cases:record(cases:open("\[\]"), \[green(7)\], cases:open(\[green(7)\]))
+
+### cases:record(cases:open(\[green(7)\]), \[never blue(7)\], none)
+
+No.
+
+### certain inspect(8)
+
+Yes.
+
+### cases:possible(inspect(8))
+
+Yes.
+
+### certain green(8)
+
+No.
+
+### cases:possible(green(8))
+
+Yes.
+
+### cases:relevant(green(8), ?R59)
+
+- cases:relevant(green(8), \[\[green(8), blue(8)\]\])
+
+### cases:gather(\[green(8)\], \[never green(8)\], ?S59)
+
+- cases:gather(\[green(8)\], \[never green(8)\], \[\[green(8), blue(8)\]\])
+
+### cases:further(\[never blue(8)\], \[never green(8), green(8)\], \[\[green(8), blue(8)\]\], ?T59)
+
+- cases:further(\[never blue(8)\], \[never green(8), green(8)\], \[\[green(8), blue(8)\]\], \[\[green(8), blue(8)\]\])
+
+### cases:gather(\[never blue(8)\], \[never green(8), green(8)\], ?U59)
+
+- cases:gather(\[never blue(8)\], \[never green(8), green(8)\], "\[\]")
+
+### cases:further("\[\]", \[never green(8), green(8), never blue(8)\], "\[\]", ?V59)
+
+- cases:further("\[\]", \[never green(8), green(8), never blue(8)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(8)\], \[green(8), blue(8)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:step(\[never green(8)\], `set(c(never(struct('$md:green', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:clash(\[never green(8)\])
+
+No.
+
+### cases:branch(\[never green(8)\], `set(c(never(struct('$md:green', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 8)))`, ?W59)
+
+- cases:search(`set(c(struct('$md:blue', 8)))`, cases:open(\[blue(8)\]))
+
+### cases:step(\[blue(8)\], `set(c(struct('$md:blue', 8)))`, ?X59)
+
+- cases:step(\[blue(8)\], `set(c(struct('$md:blue', 8)))`, cases:open(\[blue(8)\]))
+
+### cases:clash(\[blue(8)\])
+
+No.
+
+### cases:branch(\[blue(8)\], `set(c(struct('$md:blue', 8)))`, ?Y59)
+
+- cases:branch(\[blue(8)\], `set(c(struct('$md:blue', 8)))`, cases:open(\[blue(8)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(8)\], ?Z59)
+
+- cases:record(cases:open("\[\]"), \[blue(8)\], cases:open(\[blue(8)\]))
+
+### cases:record(cases:open(\[blue(8)\]), \[never green(8)\], none)
+
+No.
+
+### certain blue(8)
+
+No.
+
+### cases:possible(blue(8))
+
+Yes.
+
+### cases:relevant(blue(8), ?A60)
+
+- cases:relevant(blue(8), \[\[green(8), blue(8)\]\])
+
+### cases:gather(\[blue(8)\], \[never blue(8)\], ?B60)
+
+- cases:gather(\[blue(8)\], \[never blue(8)\], \[\[green(8), blue(8)\]\])
+
+### cases:further(\[never green(8)\], \[never blue(8), blue(8)\], \[\[green(8), blue(8)\]\], ?C60)
+
+- cases:further(\[never green(8)\], \[never blue(8), blue(8)\], \[\[green(8), blue(8)\]\], \[\[green(8), blue(8)\]\])
+
+### cases:gather(\[never green(8)\], \[never blue(8), blue(8)\], ?D60)
+
+- cases:gather(\[never green(8)\], \[never blue(8), blue(8)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(8), blue(8), never green(8)\], "\[\]", ?E60)
+
+- cases:further("\[\]", \[never blue(8), blue(8), never green(8)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(8)\], \[green(8), blue(8)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:step(\[never blue(8)\], `set(c(never(struct('$md:blue', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:clash(\[never blue(8)\])
+
+No.
+
+### cases:branch(\[never blue(8)\], `set(c(never(struct('$md:blue', 8))), c(struct('$md:green', 8), struct('$md:blue', 8)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 8)))`, ?F60)
+
+- cases:search(`set(c(struct('$md:green', 8)))`, cases:open(\[green(8)\]))
+
+### cases:step(\[green(8)\], `set(c(struct('$md:green', 8)))`, ?G60)
+
+- cases:step(\[green(8)\], `set(c(struct('$md:green', 8)))`, cases:open(\[green(8)\]))
+
+### cases:clash(\[green(8)\])
+
+No.
+
+### cases:branch(\[green(8)\], `set(c(struct('$md:green', 8)))`, ?H60)
+
+- cases:branch(\[green(8)\], `set(c(struct('$md:green', 8)))`, cases:open(\[green(8)\]))
+
+### cases:record(cases:open("\[\]"), \[green(8)\], ?I60)
+
+- cases:record(cases:open("\[\]"), \[green(8)\], cases:open(\[green(8)\]))
+
+### cases:record(cases:open(\[green(8)\]), \[never blue(8)\], none)
+
+No.
+
+### certain inspect(9)
+
+Yes.
+
+### cases:possible(inspect(9))
+
+Yes.
+
+### certain green(9)
+
+No.
+
+### cases:possible(green(9))
+
+Yes.
+
+### cases:relevant(green(9), ?J60)
+
+- cases:relevant(green(9), \[\[green(9), blue(9)\]\])
+
+### cases:gather(\[green(9)\], \[never green(9)\], ?K60)
+
+- cases:gather(\[green(9)\], \[never green(9)\], \[\[green(9), blue(9)\]\])
+
+### cases:further(\[never blue(9)\], \[never green(9), green(9)\], \[\[green(9), blue(9)\]\], ?L60)
+
+- cases:further(\[never blue(9)\], \[never green(9), green(9)\], \[\[green(9), blue(9)\]\], \[\[green(9), blue(9)\]\])
+
+### cases:gather(\[never blue(9)\], \[never green(9), green(9)\], ?M60)
+
+- cases:gather(\[never blue(9)\], \[never green(9), green(9)\], "\[\]")
+
+### cases:further("\[\]", \[never green(9), green(9), never blue(9)\], "\[\]", ?N60)
+
+- cases:further("\[\]", \[never green(9), green(9), never blue(9)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(9)\], \[green(9), blue(9)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:step(\[never green(9)\], `set(c(never(struct('$md:green', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:clash(\[never green(9)\])
+
+No.
+
+### cases:branch(\[never green(9)\], `set(c(never(struct('$md:green', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 9)))`, ?O60)
+
+- cases:search(`set(c(struct('$md:blue', 9)))`, cases:open(\[blue(9)\]))
+
+### cases:step(\[blue(9)\], `set(c(struct('$md:blue', 9)))`, ?P60)
+
+- cases:step(\[blue(9)\], `set(c(struct('$md:blue', 9)))`, cases:open(\[blue(9)\]))
+
+### cases:clash(\[blue(9)\])
+
+No.
+
+### cases:branch(\[blue(9)\], `set(c(struct('$md:blue', 9)))`, ?Q60)
+
+- cases:branch(\[blue(9)\], `set(c(struct('$md:blue', 9)))`, cases:open(\[blue(9)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(9)\], ?R60)
+
+- cases:record(cases:open("\[\]"), \[blue(9)\], cases:open(\[blue(9)\]))
+
+### cases:record(cases:open(\[blue(9)\]), \[never green(9)\], none)
+
+No.
+
+### certain blue(9)
+
+No.
+
+### cases:possible(blue(9))
+
+Yes.
+
+### cases:relevant(blue(9), ?S60)
+
+- cases:relevant(blue(9), \[\[green(9), blue(9)\]\])
+
+### cases:gather(\[blue(9)\], \[never blue(9)\], ?T60)
+
+- cases:gather(\[blue(9)\], \[never blue(9)\], \[\[green(9), blue(9)\]\])
+
+### cases:further(\[never green(9)\], \[never blue(9), blue(9)\], \[\[green(9), blue(9)\]\], ?U60)
+
+- cases:further(\[never green(9)\], \[never blue(9), blue(9)\], \[\[green(9), blue(9)\]\], \[\[green(9), blue(9)\]\])
+
+### cases:gather(\[never green(9)\], \[never blue(9), blue(9)\], ?V60)
+
+- cases:gather(\[never green(9)\], \[never blue(9), blue(9)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(9), blue(9), never green(9)\], "\[\]", ?W60)
+
+- cases:further("\[\]", \[never blue(9), blue(9), never green(9)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(9)\], \[green(9), blue(9)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:step(\[never blue(9)\], `set(c(never(struct('$md:blue', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:clash(\[never blue(9)\])
+
+No.
+
+### cases:branch(\[never blue(9)\], `set(c(never(struct('$md:blue', 9))), c(struct('$md:green', 9), struct('$md:blue', 9)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 9)))`, ?X60)
+
+- cases:search(`set(c(struct('$md:green', 9)))`, cases:open(\[green(9)\]))
+
+### cases:step(\[green(9)\], `set(c(struct('$md:green', 9)))`, ?Y60)
+
+- cases:step(\[green(9)\], `set(c(struct('$md:green', 9)))`, cases:open(\[green(9)\]))
+
+### cases:clash(\[green(9)\])
+
+No.
+
+### cases:branch(\[green(9)\], `set(c(struct('$md:green', 9)))`, ?Z60)
+
+- cases:branch(\[green(9)\], `set(c(struct('$md:green', 9)))`, cases:open(\[green(9)\]))
+
+### cases:record(cases:open("\[\]"), \[green(9)\], ?A61)
+
+- cases:record(cases:open("\[\]"), \[green(9)\], cases:open(\[green(9)\]))
+
+### cases:record(cases:open(\[green(9)\]), \[never blue(9)\], none)
+
+No.
+
+### certain inspect(10)
+
+Yes.
+
+### cases:possible(inspect(10))
+
+Yes.
+
+### certain green(10)
+
+No.
+
+### cases:possible(green(10))
+
+Yes.
+
+### cases:relevant(green(10), ?B61)
+
+- cases:relevant(green(10), \[\[green(10), blue(10)\]\])
+
+### cases:gather(\[green(10)\], \[never green(10)\], ?C61)
+
+- cases:gather(\[green(10)\], \[never green(10)\], \[\[green(10), blue(10)\]\])
+
+### cases:further(\[never blue(10)\], \[never green(10), green(10)\], \[\[green(10), blue(10)\]\], ?D61)
+
+- cases:further(\[never blue(10)\], \[never green(10), green(10)\], \[\[green(10), blue(10)\]\], \[\[green(10), blue(10)\]\])
+
+### cases:gather(\[never blue(10)\], \[never green(10), green(10)\], ?E61)
+
+- cases:gather(\[never blue(10)\], \[never green(10), green(10)\], "\[\]")
+
+### cases:further("\[\]", \[never green(10), green(10), never blue(10)\], "\[\]", ?F61)
+
+- cases:further("\[\]", \[never green(10), green(10), never blue(10)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(10)\], \[green(10), blue(10)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:step(\[never green(10)\], `set(c(never(struct('$md:green', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:clash(\[never green(10)\])
+
+No.
+
+### cases:branch(\[never green(10)\], `set(c(never(struct('$md:green', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 10)))`, ?G61)
+
+- cases:search(`set(c(struct('$md:blue', 10)))`, cases:open(\[blue(10)\]))
+
+### cases:step(\[blue(10)\], `set(c(struct('$md:blue', 10)))`, ?H61)
+
+- cases:step(\[blue(10)\], `set(c(struct('$md:blue', 10)))`, cases:open(\[blue(10)\]))
+
+### cases:clash(\[blue(10)\])
+
+No.
+
+### cases:branch(\[blue(10)\], `set(c(struct('$md:blue', 10)))`, ?I61)
+
+- cases:branch(\[blue(10)\], `set(c(struct('$md:blue', 10)))`, cases:open(\[blue(10)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(10)\], ?J61)
+
+- cases:record(cases:open("\[\]"), \[blue(10)\], cases:open(\[blue(10)\]))
+
+### cases:record(cases:open(\[blue(10)\]), \[never green(10)\], none)
+
+No.
+
+### certain blue(10)
+
+No.
+
+### cases:possible(blue(10))
+
+Yes.
+
+### cases:relevant(blue(10), ?K61)
+
+- cases:relevant(blue(10), \[\[green(10), blue(10)\]\])
+
+### cases:gather(\[blue(10)\], \[never blue(10)\], ?L61)
+
+- cases:gather(\[blue(10)\], \[never blue(10)\], \[\[green(10), blue(10)\]\])
+
+### cases:further(\[never green(10)\], \[never blue(10), blue(10)\], \[\[green(10), blue(10)\]\], ?M61)
+
+- cases:further(\[never green(10)\], \[never blue(10), blue(10)\], \[\[green(10), blue(10)\]\], \[\[green(10), blue(10)\]\])
+
+### cases:gather(\[never green(10)\], \[never blue(10), blue(10)\], ?N61)
+
+- cases:gather(\[never green(10)\], \[never blue(10), blue(10)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(10), blue(10), never green(10)\], "\[\]", ?O61)
+
+- cases:further("\[\]", \[never blue(10), blue(10), never green(10)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(10)\], \[green(10), blue(10)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:step(\[never blue(10)\], `set(c(never(struct('$md:blue', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:clash(\[never blue(10)\])
+
+No.
+
+### cases:branch(\[never blue(10)\], `set(c(never(struct('$md:blue', 10))), c(struct('$md:green', 10), struct('$md:blue', 10)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 10)))`, ?P61)
+
+- cases:search(`set(c(struct('$md:green', 10)))`, cases:open(\[green(10)\]))
+
+### cases:step(\[green(10)\], `set(c(struct('$md:green', 10)))`, ?Q61)
+
+- cases:step(\[green(10)\], `set(c(struct('$md:green', 10)))`, cases:open(\[green(10)\]))
+
+### cases:clash(\[green(10)\])
+
+No.
+
+### cases:branch(\[green(10)\], `set(c(struct('$md:green', 10)))`, ?R61)
+
+- cases:branch(\[green(10)\], `set(c(struct('$md:green', 10)))`, cases:open(\[green(10)\]))
+
+### cases:record(cases:open("\[\]"), \[green(10)\], ?S61)
+
+- cases:record(cases:open("\[\]"), \[green(10)\], cases:open(\[green(10)\]))
+
+### cases:record(cases:open(\[green(10)\]), \[never blue(10)\], none)
+
+No.
+
+### certain inspect(11)
+
+Yes.
+
+### cases:possible(inspect(11))
+
+Yes.
+
+### certain green(11)
+
+No.
+
+### cases:possible(green(11))
+
+Yes.
+
+### cases:relevant(green(11), ?T61)
+
+- cases:relevant(green(11), \[\[green(11), blue(11)\]\])
+
+### cases:gather(\[green(11)\], \[never green(11)\], ?U61)
+
+- cases:gather(\[green(11)\], \[never green(11)\], \[\[green(11), blue(11)\]\])
+
+### cases:further(\[never blue(11)\], \[never green(11), green(11)\], \[\[green(11), blue(11)\]\], ?V61)
+
+- cases:further(\[never blue(11)\], \[never green(11), green(11)\], \[\[green(11), blue(11)\]\], \[\[green(11), blue(11)\]\])
+
+### cases:gather(\[never blue(11)\], \[never green(11), green(11)\], ?W61)
+
+- cases:gather(\[never blue(11)\], \[never green(11), green(11)\], "\[\]")
+
+### cases:further("\[\]", \[never green(11), green(11), never blue(11)\], "\[\]", ?X61)
+
+- cases:further("\[\]", \[never green(11), green(11), never blue(11)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(11)\], \[green(11), blue(11)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:step(\[never green(11)\], `set(c(never(struct('$md:green', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:clash(\[never green(11)\])
+
+No.
+
+### cases:branch(\[never green(11)\], `set(c(never(struct('$md:green', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 11)))`, ?Y61)
+
+- cases:search(`set(c(struct('$md:blue', 11)))`, cases:open(\[blue(11)\]))
+
+### cases:step(\[blue(11)\], `set(c(struct('$md:blue', 11)))`, ?Z61)
+
+- cases:step(\[blue(11)\], `set(c(struct('$md:blue', 11)))`, cases:open(\[blue(11)\]))
+
+### cases:clash(\[blue(11)\])
+
+No.
+
+### cases:branch(\[blue(11)\], `set(c(struct('$md:blue', 11)))`, ?A62)
+
+- cases:branch(\[blue(11)\], `set(c(struct('$md:blue', 11)))`, cases:open(\[blue(11)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(11)\], ?B62)
+
+- cases:record(cases:open("\[\]"), \[blue(11)\], cases:open(\[blue(11)\]))
+
+### cases:record(cases:open(\[blue(11)\]), \[never green(11)\], none)
+
+No.
+
+### certain blue(11)
+
+No.
+
+### cases:possible(blue(11))
+
+Yes.
+
+### cases:relevant(blue(11), ?C62)
+
+- cases:relevant(blue(11), \[\[green(11), blue(11)\]\])
+
+### cases:gather(\[blue(11)\], \[never blue(11)\], ?D62)
+
+- cases:gather(\[blue(11)\], \[never blue(11)\], \[\[green(11), blue(11)\]\])
+
+### cases:further(\[never green(11)\], \[never blue(11), blue(11)\], \[\[green(11), blue(11)\]\], ?E62)
+
+- cases:further(\[never green(11)\], \[never blue(11), blue(11)\], \[\[green(11), blue(11)\]\], \[\[green(11), blue(11)\]\])
+
+### cases:gather(\[never green(11)\], \[never blue(11), blue(11)\], ?F62)
+
+- cases:gather(\[never green(11)\], \[never blue(11), blue(11)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(11), blue(11), never green(11)\], "\[\]", ?G62)
+
+- cases:further("\[\]", \[never blue(11), blue(11), never green(11)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(11)\], \[green(11), blue(11)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:step(\[never blue(11)\], `set(c(never(struct('$md:blue', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:clash(\[never blue(11)\])
+
+No.
+
+### cases:branch(\[never blue(11)\], `set(c(never(struct('$md:blue', 11))), c(struct('$md:green', 11), struct('$md:blue', 11)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 11)))`, ?H62)
+
+- cases:search(`set(c(struct('$md:green', 11)))`, cases:open(\[green(11)\]))
+
+### cases:step(\[green(11)\], `set(c(struct('$md:green', 11)))`, ?I62)
+
+- cases:step(\[green(11)\], `set(c(struct('$md:green', 11)))`, cases:open(\[green(11)\]))
+
+### cases:clash(\[green(11)\])
+
+No.
+
+### cases:branch(\[green(11)\], `set(c(struct('$md:green', 11)))`, ?J62)
+
+- cases:branch(\[green(11)\], `set(c(struct('$md:green', 11)))`, cases:open(\[green(11)\]))
+
+### cases:record(cases:open("\[\]"), \[green(11)\], ?K62)
+
+- cases:record(cases:open("\[\]"), \[green(11)\], cases:open(\[green(11)\]))
+
+### cases:record(cases:open(\[green(11)\]), \[never blue(11)\], none)
+
+No.
+
+### certain inspect(12)
+
+Yes.
+
+### cases:possible(inspect(12))
+
+Yes.
+
+### certain green(12)
+
+No.
+
+### cases:possible(green(12))
+
+Yes.
+
+### cases:relevant(green(12), ?L62)
+
+- cases:relevant(green(12), \[\[green(12), blue(12)\]\])
+
+### cases:gather(\[green(12)\], \[never green(12)\], ?M62)
+
+- cases:gather(\[green(12)\], \[never green(12)\], \[\[green(12), blue(12)\]\])
+
+### cases:further(\[never blue(12)\], \[never green(12), green(12)\], \[\[green(12), blue(12)\]\], ?N62)
+
+- cases:further(\[never blue(12)\], \[never green(12), green(12)\], \[\[green(12), blue(12)\]\], \[\[green(12), blue(12)\]\])
+
+### cases:gather(\[never blue(12)\], \[never green(12), green(12)\], ?O62)
+
+- cases:gather(\[never blue(12)\], \[never green(12), green(12)\], "\[\]")
+
+### cases:further("\[\]", \[never green(12), green(12), never blue(12)\], "\[\]", ?P62)
+
+- cases:further("\[\]", \[never green(12), green(12), never blue(12)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(12)\], \[green(12), blue(12)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:step(\[never green(12)\], `set(c(never(struct('$md:green', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:clash(\[never green(12)\])
+
+No.
+
+### cases:branch(\[never green(12)\], `set(c(never(struct('$md:green', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 12)))`, ?Q62)
+
+- cases:search(`set(c(struct('$md:blue', 12)))`, cases:open(\[blue(12)\]))
+
+### cases:step(\[blue(12)\], `set(c(struct('$md:blue', 12)))`, ?R62)
+
+- cases:step(\[blue(12)\], `set(c(struct('$md:blue', 12)))`, cases:open(\[blue(12)\]))
+
+### cases:clash(\[blue(12)\])
+
+No.
+
+### cases:branch(\[blue(12)\], `set(c(struct('$md:blue', 12)))`, ?S62)
+
+- cases:branch(\[blue(12)\], `set(c(struct('$md:blue', 12)))`, cases:open(\[blue(12)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(12)\], ?T62)
+
+- cases:record(cases:open("\[\]"), \[blue(12)\], cases:open(\[blue(12)\]))
+
+### cases:record(cases:open(\[blue(12)\]), \[never green(12)\], none)
+
+No.
+
+### certain blue(12)
+
+No.
+
+### cases:possible(blue(12))
+
+Yes.
+
+### cases:relevant(blue(12), ?U62)
+
+- cases:relevant(blue(12), \[\[green(12), blue(12)\]\])
+
+### cases:gather(\[blue(12)\], \[never blue(12)\], ?V62)
+
+- cases:gather(\[blue(12)\], \[never blue(12)\], \[\[green(12), blue(12)\]\])
+
+### cases:further(\[never green(12)\], \[never blue(12), blue(12)\], \[\[green(12), blue(12)\]\], ?W62)
+
+- cases:further(\[never green(12)\], \[never blue(12), blue(12)\], \[\[green(12), blue(12)\]\], \[\[green(12), blue(12)\]\])
+
+### cases:gather(\[never green(12)\], \[never blue(12), blue(12)\], ?X62)
+
+- cases:gather(\[never green(12)\], \[never blue(12), blue(12)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(12), blue(12), never green(12)\], "\[\]", ?Y62)
+
+- cases:further("\[\]", \[never blue(12), blue(12), never green(12)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(12)\], \[green(12), blue(12)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:step(\[never blue(12)\], `set(c(never(struct('$md:blue', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:clash(\[never blue(12)\])
+
+No.
+
+### cases:branch(\[never blue(12)\], `set(c(never(struct('$md:blue', 12))), c(struct('$md:green', 12), struct('$md:blue', 12)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 12)))`, ?Z62)
+
+- cases:search(`set(c(struct('$md:green', 12)))`, cases:open(\[green(12)\]))
+
+### cases:step(\[green(12)\], `set(c(struct('$md:green', 12)))`, ?A63)
+
+- cases:step(\[green(12)\], `set(c(struct('$md:green', 12)))`, cases:open(\[green(12)\]))
+
+### cases:clash(\[green(12)\])
+
+No.
+
+### cases:branch(\[green(12)\], `set(c(struct('$md:green', 12)))`, ?B63)
+
+- cases:branch(\[green(12)\], `set(c(struct('$md:green', 12)))`, cases:open(\[green(12)\]))
+
+### cases:record(cases:open("\[\]"), \[green(12)\], ?C63)
+
+- cases:record(cases:open("\[\]"), \[green(12)\], cases:open(\[green(12)\]))
+
+### cases:record(cases:open(\[green(12)\]), \[never blue(12)\], none)
+
+No.
+
+### certain inspect(13)
+
+Yes.
+
+### cases:possible(inspect(13))
+
+Yes.
+
+### certain green(13)
+
+No.
+
+### cases:possible(green(13))
+
+Yes.
+
+### cases:relevant(green(13), ?D63)
+
+- cases:relevant(green(13), \[\[green(13), blue(13)\]\])
+
+### cases:gather(\[green(13)\], \[never green(13)\], ?E63)
+
+- cases:gather(\[green(13)\], \[never green(13)\], \[\[green(13), blue(13)\]\])
+
+### cases:further(\[never blue(13)\], \[never green(13), green(13)\], \[\[green(13), blue(13)\]\], ?F63)
+
+- cases:further(\[never blue(13)\], \[never green(13), green(13)\], \[\[green(13), blue(13)\]\], \[\[green(13), blue(13)\]\])
+
+### cases:gather(\[never blue(13)\], \[never green(13), green(13)\], ?G63)
+
+- cases:gather(\[never blue(13)\], \[never green(13), green(13)\], "\[\]")
+
+### cases:further("\[\]", \[never green(13), green(13), never blue(13)\], "\[\]", ?H63)
+
+- cases:further("\[\]", \[never green(13), green(13), never blue(13)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(13)\], \[green(13), blue(13)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:step(\[never green(13)\], `set(c(never(struct('$md:green', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:clash(\[never green(13)\])
+
+No.
+
+### cases:branch(\[never green(13)\], `set(c(never(struct('$md:green', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 13)))`, ?I63)
+
+- cases:search(`set(c(struct('$md:blue', 13)))`, cases:open(\[blue(13)\]))
+
+### cases:step(\[blue(13)\], `set(c(struct('$md:blue', 13)))`, ?J63)
+
+- cases:step(\[blue(13)\], `set(c(struct('$md:blue', 13)))`, cases:open(\[blue(13)\]))
+
+### cases:clash(\[blue(13)\])
+
+No.
+
+### cases:branch(\[blue(13)\], `set(c(struct('$md:blue', 13)))`, ?K63)
+
+- cases:branch(\[blue(13)\], `set(c(struct('$md:blue', 13)))`, cases:open(\[blue(13)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(13)\], ?L63)
+
+- cases:record(cases:open("\[\]"), \[blue(13)\], cases:open(\[blue(13)\]))
+
+### cases:record(cases:open(\[blue(13)\]), \[never green(13)\], none)
+
+No.
+
+### certain blue(13)
+
+No.
+
+### cases:possible(blue(13))
+
+Yes.
+
+### cases:relevant(blue(13), ?M63)
+
+- cases:relevant(blue(13), \[\[green(13), blue(13)\]\])
+
+### cases:gather(\[blue(13)\], \[never blue(13)\], ?N63)
+
+- cases:gather(\[blue(13)\], \[never blue(13)\], \[\[green(13), blue(13)\]\])
+
+### cases:further(\[never green(13)\], \[never blue(13), blue(13)\], \[\[green(13), blue(13)\]\], ?O63)
+
+- cases:further(\[never green(13)\], \[never blue(13), blue(13)\], \[\[green(13), blue(13)\]\], \[\[green(13), blue(13)\]\])
+
+### cases:gather(\[never green(13)\], \[never blue(13), blue(13)\], ?P63)
+
+- cases:gather(\[never green(13)\], \[never blue(13), blue(13)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(13), blue(13), never green(13)\], "\[\]", ?Q63)
+
+- cases:further("\[\]", \[never blue(13), blue(13), never green(13)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(13)\], \[green(13), blue(13)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:step(\[never blue(13)\], `set(c(never(struct('$md:blue', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:clash(\[never blue(13)\])
+
+No.
+
+### cases:branch(\[never blue(13)\], `set(c(never(struct('$md:blue', 13))), c(struct('$md:green', 13), struct('$md:blue', 13)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 13)))`, ?R63)
+
+- cases:search(`set(c(struct('$md:green', 13)))`, cases:open(\[green(13)\]))
+
+### cases:step(\[green(13)\], `set(c(struct('$md:green', 13)))`, ?S63)
+
+- cases:step(\[green(13)\], `set(c(struct('$md:green', 13)))`, cases:open(\[green(13)\]))
+
+### cases:clash(\[green(13)\])
+
+No.
+
+### cases:branch(\[green(13)\], `set(c(struct('$md:green', 13)))`, ?T63)
+
+- cases:branch(\[green(13)\], `set(c(struct('$md:green', 13)))`, cases:open(\[green(13)\]))
+
+### cases:record(cases:open("\[\]"), \[green(13)\], ?U63)
+
+- cases:record(cases:open("\[\]"), \[green(13)\], cases:open(\[green(13)\]))
+
+### cases:record(cases:open(\[green(13)\]), \[never blue(13)\], none)
+
+No.
+
+### certain inspect(14)
+
+Yes.
+
+### cases:possible(inspect(14))
+
+Yes.
+
+### certain green(14)
+
+No.
+
+### cases:possible(green(14))
+
+Yes.
+
+### cases:relevant(green(14), ?V63)
+
+- cases:relevant(green(14), \[\[green(14), blue(14)\]\])
+
+### cases:gather(\[green(14)\], \[never green(14)\], ?W63)
+
+- cases:gather(\[green(14)\], \[never green(14)\], \[\[green(14), blue(14)\]\])
+
+### cases:further(\[never blue(14)\], \[never green(14), green(14)\], \[\[green(14), blue(14)\]\], ?X63)
+
+- cases:further(\[never blue(14)\], \[never green(14), green(14)\], \[\[green(14), blue(14)\]\], \[\[green(14), blue(14)\]\])
+
+### cases:gather(\[never blue(14)\], \[never green(14), green(14)\], ?Y63)
+
+- cases:gather(\[never blue(14)\], \[never green(14), green(14)\], "\[\]")
+
+### cases:further("\[\]", \[never green(14), green(14), never blue(14)\], "\[\]", ?Z63)
+
+- cases:further("\[\]", \[never green(14), green(14), never blue(14)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(14)\], \[green(14), blue(14)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:step(\[never green(14)\], `set(c(never(struct('$md:green', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:clash(\[never green(14)\])
+
+No.
+
+### cases:branch(\[never green(14)\], `set(c(never(struct('$md:green', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 14)))`, ?A64)
+
+- cases:search(`set(c(struct('$md:blue', 14)))`, cases:open(\[blue(14)\]))
+
+### cases:step(\[blue(14)\], `set(c(struct('$md:blue', 14)))`, ?B64)
+
+- cases:step(\[blue(14)\], `set(c(struct('$md:blue', 14)))`, cases:open(\[blue(14)\]))
+
+### cases:clash(\[blue(14)\])
+
+No.
+
+### cases:branch(\[blue(14)\], `set(c(struct('$md:blue', 14)))`, ?C64)
+
+- cases:branch(\[blue(14)\], `set(c(struct('$md:blue', 14)))`, cases:open(\[blue(14)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(14)\], ?D64)
+
+- cases:record(cases:open("\[\]"), \[blue(14)\], cases:open(\[blue(14)\]))
+
+### cases:record(cases:open(\[blue(14)\]), \[never green(14)\], none)
+
+No.
+
+### certain blue(14)
+
+No.
+
+### cases:possible(blue(14))
+
+Yes.
+
+### cases:relevant(blue(14), ?E64)
+
+- cases:relevant(blue(14), \[\[green(14), blue(14)\]\])
+
+### cases:gather(\[blue(14)\], \[never blue(14)\], ?F64)
+
+- cases:gather(\[blue(14)\], \[never blue(14)\], \[\[green(14), blue(14)\]\])
+
+### cases:further(\[never green(14)\], \[never blue(14), blue(14)\], \[\[green(14), blue(14)\]\], ?G64)
+
+- cases:further(\[never green(14)\], \[never blue(14), blue(14)\], \[\[green(14), blue(14)\]\], \[\[green(14), blue(14)\]\])
+
+### cases:gather(\[never green(14)\], \[never blue(14), blue(14)\], ?H64)
+
+- cases:gather(\[never green(14)\], \[never blue(14), blue(14)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(14), blue(14), never green(14)\], "\[\]", ?I64)
+
+- cases:further("\[\]", \[never blue(14), blue(14), never green(14)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(14)\], \[green(14), blue(14)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:step(\[never blue(14)\], `set(c(never(struct('$md:blue', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:clash(\[never blue(14)\])
+
+No.
+
+### cases:branch(\[never blue(14)\], `set(c(never(struct('$md:blue', 14))), c(struct('$md:green', 14), struct('$md:blue', 14)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 14)))`, ?J64)
+
+- cases:search(`set(c(struct('$md:green', 14)))`, cases:open(\[green(14)\]))
+
+### cases:step(\[green(14)\], `set(c(struct('$md:green', 14)))`, ?K64)
+
+- cases:step(\[green(14)\], `set(c(struct('$md:green', 14)))`, cases:open(\[green(14)\]))
+
+### cases:clash(\[green(14)\])
+
+No.
+
+### cases:branch(\[green(14)\], `set(c(struct('$md:green', 14)))`, ?L64)
+
+- cases:branch(\[green(14)\], `set(c(struct('$md:green', 14)))`, cases:open(\[green(14)\]))
+
+### cases:record(cases:open("\[\]"), \[green(14)\], ?M64)
+
+- cases:record(cases:open("\[\]"), \[green(14)\], cases:open(\[green(14)\]))
+
+### cases:record(cases:open(\[green(14)\]), \[never blue(14)\], none)
+
+No.
+
+### certain inspect(15)
+
+Yes.
+
+### cases:possible(inspect(15))
+
+Yes.
+
+### certain green(15)
+
+No.
+
+### cases:possible(green(15))
+
+Yes.
+
+### cases:relevant(green(15), ?N64)
+
+- cases:relevant(green(15), \[\[green(15), blue(15)\]\])
+
+### cases:gather(\[green(15)\], \[never green(15)\], ?O64)
+
+- cases:gather(\[green(15)\], \[never green(15)\], \[\[green(15), blue(15)\]\])
+
+### cases:further(\[never blue(15)\], \[never green(15), green(15)\], \[\[green(15), blue(15)\]\], ?P64)
+
+- cases:further(\[never blue(15)\], \[never green(15), green(15)\], \[\[green(15), blue(15)\]\], \[\[green(15), blue(15)\]\])
+
+### cases:gather(\[never blue(15)\], \[never green(15), green(15)\], ?Q64)
+
+- cases:gather(\[never blue(15)\], \[never green(15), green(15)\], "\[\]")
+
+### cases:further("\[\]", \[never green(15), green(15), never blue(15)\], "\[\]", ?R64)
+
+- cases:further("\[\]", \[never green(15), green(15), never blue(15)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(15)\], \[green(15), blue(15)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:step(\[never green(15)\], `set(c(never(struct('$md:green', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:clash(\[never green(15)\])
+
+No.
+
+### cases:branch(\[never green(15)\], `set(c(never(struct('$md:green', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 15)))`, ?S64)
+
+- cases:search(`set(c(struct('$md:blue', 15)))`, cases:open(\[blue(15)\]))
+
+### cases:step(\[blue(15)\], `set(c(struct('$md:blue', 15)))`, ?T64)
+
+- cases:step(\[blue(15)\], `set(c(struct('$md:blue', 15)))`, cases:open(\[blue(15)\]))
+
+### cases:clash(\[blue(15)\])
+
+No.
+
+### cases:branch(\[blue(15)\], `set(c(struct('$md:blue', 15)))`, ?U64)
+
+- cases:branch(\[blue(15)\], `set(c(struct('$md:blue', 15)))`, cases:open(\[blue(15)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(15)\], ?V64)
+
+- cases:record(cases:open("\[\]"), \[blue(15)\], cases:open(\[blue(15)\]))
+
+### cases:record(cases:open(\[blue(15)\]), \[never green(15)\], none)
+
+No.
+
+### certain blue(15)
+
+No.
+
+### cases:possible(blue(15))
+
+Yes.
+
+### cases:relevant(blue(15), ?W64)
+
+- cases:relevant(blue(15), \[\[green(15), blue(15)\]\])
+
+### cases:gather(\[blue(15)\], \[never blue(15)\], ?X64)
+
+- cases:gather(\[blue(15)\], \[never blue(15)\], \[\[green(15), blue(15)\]\])
+
+### cases:further(\[never green(15)\], \[never blue(15), blue(15)\], \[\[green(15), blue(15)\]\], ?Y64)
+
+- cases:further(\[never green(15)\], \[never blue(15), blue(15)\], \[\[green(15), blue(15)\]\], \[\[green(15), blue(15)\]\])
+
+### cases:gather(\[never green(15)\], \[never blue(15), blue(15)\], ?Z64)
+
+- cases:gather(\[never green(15)\], \[never blue(15), blue(15)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(15), blue(15), never green(15)\], "\[\]", ?A65)
+
+- cases:further("\[\]", \[never blue(15), blue(15), never green(15)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(15)\], \[green(15), blue(15)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:step(\[never blue(15)\], `set(c(never(struct('$md:blue', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:clash(\[never blue(15)\])
+
+No.
+
+### cases:branch(\[never blue(15)\], `set(c(never(struct('$md:blue', 15))), c(struct('$md:green', 15), struct('$md:blue', 15)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 15)))`, ?B65)
+
+- cases:search(`set(c(struct('$md:green', 15)))`, cases:open(\[green(15)\]))
+
+### cases:step(\[green(15)\], `set(c(struct('$md:green', 15)))`, ?C65)
+
+- cases:step(\[green(15)\], `set(c(struct('$md:green', 15)))`, cases:open(\[green(15)\]))
+
+### cases:clash(\[green(15)\])
+
+No.
+
+### cases:branch(\[green(15)\], `set(c(struct('$md:green', 15)))`, ?D65)
+
+- cases:branch(\[green(15)\], `set(c(struct('$md:green', 15)))`, cases:open(\[green(15)\]))
+
+### cases:record(cases:open("\[\]"), \[green(15)\], ?E65)
+
+- cases:record(cases:open("\[\]"), \[green(15)\], cases:open(\[green(15)\]))
+
+### cases:record(cases:open(\[green(15)\]), \[never blue(15)\], none)
+
+No.
+
+### certain inspect(16)
+
+Yes.
+
+### cases:possible(inspect(16))
+
+Yes.
+
+### certain green(16)
+
+No.
+
+### cases:possible(green(16))
+
+Yes.
+
+### cases:relevant(green(16), ?F65)
+
+- cases:relevant(green(16), \[\[green(16), blue(16)\]\])
+
+### cases:gather(\[green(16)\], \[never green(16)\], ?G65)
+
+- cases:gather(\[green(16)\], \[never green(16)\], \[\[green(16), blue(16)\]\])
+
+### cases:further(\[never blue(16)\], \[never green(16), green(16)\], \[\[green(16), blue(16)\]\], ?H65)
+
+- cases:further(\[never blue(16)\], \[never green(16), green(16)\], \[\[green(16), blue(16)\]\], \[\[green(16), blue(16)\]\])
+
+### cases:gather(\[never blue(16)\], \[never green(16), green(16)\], ?I65)
+
+- cases:gather(\[never blue(16)\], \[never green(16), green(16)\], "\[\]")
+
+### cases:further("\[\]", \[never green(16), green(16), never blue(16)\], "\[\]", ?J65)
+
+- cases:further("\[\]", \[never green(16), green(16), never blue(16)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(16)\], \[green(16), blue(16)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:step(\[never green(16)\], `set(c(never(struct('$md:green', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:clash(\[never green(16)\])
+
+No.
+
+### cases:branch(\[never green(16)\], `set(c(never(struct('$md:green', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 16)))`, ?K65)
+
+- cases:search(`set(c(struct('$md:blue', 16)))`, cases:open(\[blue(16)\]))
+
+### cases:step(\[blue(16)\], `set(c(struct('$md:blue', 16)))`, ?L65)
+
+- cases:step(\[blue(16)\], `set(c(struct('$md:blue', 16)))`, cases:open(\[blue(16)\]))
+
+### cases:clash(\[blue(16)\])
+
+No.
+
+### cases:branch(\[blue(16)\], `set(c(struct('$md:blue', 16)))`, ?M65)
+
+- cases:branch(\[blue(16)\], `set(c(struct('$md:blue', 16)))`, cases:open(\[blue(16)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(16)\], ?N65)
+
+- cases:record(cases:open("\[\]"), \[blue(16)\], cases:open(\[blue(16)\]))
+
+### cases:record(cases:open(\[blue(16)\]), \[never green(16)\], none)
+
+No.
+
+### certain blue(16)
+
+No.
+
+### cases:possible(blue(16))
+
+Yes.
+
+### cases:relevant(blue(16), ?O65)
+
+- cases:relevant(blue(16), \[\[green(16), blue(16)\]\])
+
+### cases:gather(\[blue(16)\], \[never blue(16)\], ?P65)
+
+- cases:gather(\[blue(16)\], \[never blue(16)\], \[\[green(16), blue(16)\]\])
+
+### cases:further(\[never green(16)\], \[never blue(16), blue(16)\], \[\[green(16), blue(16)\]\], ?Q65)
+
+- cases:further(\[never green(16)\], \[never blue(16), blue(16)\], \[\[green(16), blue(16)\]\], \[\[green(16), blue(16)\]\])
+
+### cases:gather(\[never green(16)\], \[never blue(16), blue(16)\], ?R65)
+
+- cases:gather(\[never green(16)\], \[never blue(16), blue(16)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(16), blue(16), never green(16)\], "\[\]", ?S65)
+
+- cases:further("\[\]", \[never blue(16), blue(16), never green(16)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(16)\], \[green(16), blue(16)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:step(\[never blue(16)\], `set(c(never(struct('$md:blue', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:clash(\[never blue(16)\])
+
+No.
+
+### cases:branch(\[never blue(16)\], `set(c(never(struct('$md:blue', 16))), c(struct('$md:green', 16), struct('$md:blue', 16)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 16)))`, ?T65)
+
+- cases:search(`set(c(struct('$md:green', 16)))`, cases:open(\[green(16)\]))
+
+### cases:step(\[green(16)\], `set(c(struct('$md:green', 16)))`, ?U65)
+
+- cases:step(\[green(16)\], `set(c(struct('$md:green', 16)))`, cases:open(\[green(16)\]))
+
+### cases:clash(\[green(16)\])
+
+No.
+
+### cases:branch(\[green(16)\], `set(c(struct('$md:green', 16)))`, ?V65)
+
+- cases:branch(\[green(16)\], `set(c(struct('$md:green', 16)))`, cases:open(\[green(16)\]))
+
+### cases:record(cases:open("\[\]"), \[green(16)\], ?W65)
+
+- cases:record(cases:open("\[\]"), \[green(16)\], cases:open(\[green(16)\]))
+
+### cases:record(cases:open(\[green(16)\]), \[never blue(16)\], none)
+
+No.
+
+### certain inspect(17)
+
+Yes.
+
+### cases:possible(inspect(17))
+
+Yes.
+
+### certain green(17)
+
+No.
+
+### cases:possible(green(17))
+
+Yes.
+
+### cases:relevant(green(17), ?X65)
+
+- cases:relevant(green(17), \[\[green(17), blue(17)\]\])
+
+### cases:gather(\[green(17)\], \[never green(17)\], ?Y65)
+
+- cases:gather(\[green(17)\], \[never green(17)\], \[\[green(17), blue(17)\]\])
+
+### cases:further(\[never blue(17)\], \[never green(17), green(17)\], \[\[green(17), blue(17)\]\], ?Z65)
+
+- cases:further(\[never blue(17)\], \[never green(17), green(17)\], \[\[green(17), blue(17)\]\], \[\[green(17), blue(17)\]\])
+
+### cases:gather(\[never blue(17)\], \[never green(17), green(17)\], ?A66)
+
+- cases:gather(\[never blue(17)\], \[never green(17), green(17)\], "\[\]")
+
+### cases:further("\[\]", \[never green(17), green(17), never blue(17)\], "\[\]", ?B66)
+
+- cases:further("\[\]", \[never green(17), green(17), never blue(17)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(17)\], \[green(17), blue(17)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:step(\[never green(17)\], `set(c(never(struct('$md:green', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:clash(\[never green(17)\])
+
+No.
+
+### cases:branch(\[never green(17)\], `set(c(never(struct('$md:green', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 17)))`, ?C66)
+
+- cases:search(`set(c(struct('$md:blue', 17)))`, cases:open(\[blue(17)\]))
+
+### cases:step(\[blue(17)\], `set(c(struct('$md:blue', 17)))`, ?D66)
+
+- cases:step(\[blue(17)\], `set(c(struct('$md:blue', 17)))`, cases:open(\[blue(17)\]))
+
+### cases:clash(\[blue(17)\])
+
+No.
+
+### cases:branch(\[blue(17)\], `set(c(struct('$md:blue', 17)))`, ?E66)
+
+- cases:branch(\[blue(17)\], `set(c(struct('$md:blue', 17)))`, cases:open(\[blue(17)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(17)\], ?F66)
+
+- cases:record(cases:open("\[\]"), \[blue(17)\], cases:open(\[blue(17)\]))
+
+### cases:record(cases:open(\[blue(17)\]), \[never green(17)\], none)
+
+No.
+
+### certain blue(17)
+
+No.
+
+### cases:possible(blue(17))
+
+Yes.
+
+### cases:relevant(blue(17), ?G66)
+
+- cases:relevant(blue(17), \[\[green(17), blue(17)\]\])
+
+### cases:gather(\[blue(17)\], \[never blue(17)\], ?H66)
+
+- cases:gather(\[blue(17)\], \[never blue(17)\], \[\[green(17), blue(17)\]\])
+
+### cases:further(\[never green(17)\], \[never blue(17), blue(17)\], \[\[green(17), blue(17)\]\], ?I66)
+
+- cases:further(\[never green(17)\], \[never blue(17), blue(17)\], \[\[green(17), blue(17)\]\], \[\[green(17), blue(17)\]\])
+
+### cases:gather(\[never green(17)\], \[never blue(17), blue(17)\], ?J66)
+
+- cases:gather(\[never green(17)\], \[never blue(17), blue(17)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(17), blue(17), never green(17)\], "\[\]", ?K66)
+
+- cases:further("\[\]", \[never blue(17), blue(17), never green(17)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(17)\], \[green(17), blue(17)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:step(\[never blue(17)\], `set(c(never(struct('$md:blue', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:clash(\[never blue(17)\])
+
+No.
+
+### cases:branch(\[never blue(17)\], `set(c(never(struct('$md:blue', 17))), c(struct('$md:green', 17), struct('$md:blue', 17)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 17)))`, ?L66)
+
+- cases:search(`set(c(struct('$md:green', 17)))`, cases:open(\[green(17)\]))
+
+### cases:step(\[green(17)\], `set(c(struct('$md:green', 17)))`, ?M66)
+
+- cases:step(\[green(17)\], `set(c(struct('$md:green', 17)))`, cases:open(\[green(17)\]))
+
+### cases:clash(\[green(17)\])
+
+No.
+
+### cases:branch(\[green(17)\], `set(c(struct('$md:green', 17)))`, ?N66)
+
+- cases:branch(\[green(17)\], `set(c(struct('$md:green', 17)))`, cases:open(\[green(17)\]))
+
+### cases:record(cases:open("\[\]"), \[green(17)\], ?O66)
+
+- cases:record(cases:open("\[\]"), \[green(17)\], cases:open(\[green(17)\]))
+
+### cases:record(cases:open(\[green(17)\]), \[never blue(17)\], none)
+
+No.
+
+### certain inspect(18)
+
+Yes.
+
+### cases:possible(inspect(18))
+
+Yes.
+
+### certain green(18)
+
+No.
+
+### cases:possible(green(18))
+
+Yes.
+
+### cases:relevant(green(18), ?P66)
+
+- cases:relevant(green(18), \[\[green(18), blue(18)\]\])
+
+### cases:gather(\[green(18)\], \[never green(18)\], ?Q66)
+
+- cases:gather(\[green(18)\], \[never green(18)\], \[\[green(18), blue(18)\]\])
+
+### cases:further(\[never blue(18)\], \[never green(18), green(18)\], \[\[green(18), blue(18)\]\], ?R66)
+
+- cases:further(\[never blue(18)\], \[never green(18), green(18)\], \[\[green(18), blue(18)\]\], \[\[green(18), blue(18)\]\])
+
+### cases:gather(\[never blue(18)\], \[never green(18), green(18)\], ?S66)
+
+- cases:gather(\[never blue(18)\], \[never green(18), green(18)\], "\[\]")
+
+### cases:further("\[\]", \[never green(18), green(18), never blue(18)\], "\[\]", ?T66)
+
+- cases:further("\[\]", \[never green(18), green(18), never blue(18)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(18)\], \[green(18), blue(18)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:step(\[never green(18)\], `set(c(never(struct('$md:green', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:clash(\[never green(18)\])
+
+No.
+
+### cases:branch(\[never green(18)\], `set(c(never(struct('$md:green', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 18)))`, ?U66)
+
+- cases:search(`set(c(struct('$md:blue', 18)))`, cases:open(\[blue(18)\]))
+
+### cases:step(\[blue(18)\], `set(c(struct('$md:blue', 18)))`, ?V66)
+
+- cases:step(\[blue(18)\], `set(c(struct('$md:blue', 18)))`, cases:open(\[blue(18)\]))
+
+### cases:clash(\[blue(18)\])
+
+No.
+
+### cases:branch(\[blue(18)\], `set(c(struct('$md:blue', 18)))`, ?W66)
+
+- cases:branch(\[blue(18)\], `set(c(struct('$md:blue', 18)))`, cases:open(\[blue(18)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(18)\], ?X66)
+
+- cases:record(cases:open("\[\]"), \[blue(18)\], cases:open(\[blue(18)\]))
+
+### cases:record(cases:open(\[blue(18)\]), \[never green(18)\], none)
+
+No.
+
+### certain blue(18)
+
+No.
+
+### cases:possible(blue(18))
+
+Yes.
+
+### cases:relevant(blue(18), ?Y66)
+
+- cases:relevant(blue(18), \[\[green(18), blue(18)\]\])
+
+### cases:gather(\[blue(18)\], \[never blue(18)\], ?Z66)
+
+- cases:gather(\[blue(18)\], \[never blue(18)\], \[\[green(18), blue(18)\]\])
+
+### cases:further(\[never green(18)\], \[never blue(18), blue(18)\], \[\[green(18), blue(18)\]\], ?A67)
+
+- cases:further(\[never green(18)\], \[never blue(18), blue(18)\], \[\[green(18), blue(18)\]\], \[\[green(18), blue(18)\]\])
+
+### cases:gather(\[never green(18)\], \[never blue(18), blue(18)\], ?B67)
+
+- cases:gather(\[never green(18)\], \[never blue(18), blue(18)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(18), blue(18), never green(18)\], "\[\]", ?C67)
+
+- cases:further("\[\]", \[never blue(18), blue(18), never green(18)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(18)\], \[green(18), blue(18)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:step(\[never blue(18)\], `set(c(never(struct('$md:blue', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:clash(\[never blue(18)\])
+
+No.
+
+### cases:branch(\[never blue(18)\], `set(c(never(struct('$md:blue', 18))), c(struct('$md:green', 18), struct('$md:blue', 18)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 18)))`, ?D67)
+
+- cases:search(`set(c(struct('$md:green', 18)))`, cases:open(\[green(18)\]))
+
+### cases:step(\[green(18)\], `set(c(struct('$md:green', 18)))`, ?E67)
+
+- cases:step(\[green(18)\], `set(c(struct('$md:green', 18)))`, cases:open(\[green(18)\]))
+
+### cases:clash(\[green(18)\])
+
+No.
+
+### cases:branch(\[green(18)\], `set(c(struct('$md:green', 18)))`, ?F67)
+
+- cases:branch(\[green(18)\], `set(c(struct('$md:green', 18)))`, cases:open(\[green(18)\]))
+
+### cases:record(cases:open("\[\]"), \[green(18)\], ?G67)
+
+- cases:record(cases:open("\[\]"), \[green(18)\], cases:open(\[green(18)\]))
+
+### cases:record(cases:open(\[green(18)\]), \[never blue(18)\], none)
+
+No.
+
+### certain inspect(19)
+
+Yes.
+
+### cases:possible(inspect(19))
+
+Yes.
+
+### certain green(19)
+
+No.
+
+### cases:possible(green(19))
+
+Yes.
+
+### cases:relevant(green(19), ?H67)
+
+- cases:relevant(green(19), \[\[green(19), blue(19)\]\])
+
+### cases:gather(\[green(19)\], \[never green(19)\], ?I67)
+
+- cases:gather(\[green(19)\], \[never green(19)\], \[\[green(19), blue(19)\]\])
+
+### cases:further(\[never blue(19)\], \[never green(19), green(19)\], \[\[green(19), blue(19)\]\], ?J67)
+
+- cases:further(\[never blue(19)\], \[never green(19), green(19)\], \[\[green(19), blue(19)\]\], \[\[green(19), blue(19)\]\])
+
+### cases:gather(\[never blue(19)\], \[never green(19), green(19)\], ?K67)
+
+- cases:gather(\[never blue(19)\], \[never green(19), green(19)\], "\[\]")
+
+### cases:further("\[\]", \[never green(19), green(19), never blue(19)\], "\[\]", ?L67)
+
+- cases:further("\[\]", \[never green(19), green(19), never blue(19)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(19)\], \[green(19), blue(19)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:step(\[never green(19)\], `set(c(never(struct('$md:green', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:clash(\[never green(19)\])
+
+No.
+
+### cases:branch(\[never green(19)\], `set(c(never(struct('$md:green', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 19)))`, ?M67)
+
+- cases:search(`set(c(struct('$md:blue', 19)))`, cases:open(\[blue(19)\]))
+
+### cases:step(\[blue(19)\], `set(c(struct('$md:blue', 19)))`, ?N67)
+
+- cases:step(\[blue(19)\], `set(c(struct('$md:blue', 19)))`, cases:open(\[blue(19)\]))
+
+### cases:clash(\[blue(19)\])
+
+No.
+
+### cases:branch(\[blue(19)\], `set(c(struct('$md:blue', 19)))`, ?O67)
+
+- cases:branch(\[blue(19)\], `set(c(struct('$md:blue', 19)))`, cases:open(\[blue(19)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(19)\], ?P67)
+
+- cases:record(cases:open("\[\]"), \[blue(19)\], cases:open(\[blue(19)\]))
+
+### cases:record(cases:open(\[blue(19)\]), \[never green(19)\], none)
+
+No.
+
+### certain blue(19)
+
+No.
+
+### cases:possible(blue(19))
+
+Yes.
+
+### cases:relevant(blue(19), ?Q67)
+
+- cases:relevant(blue(19), \[\[green(19), blue(19)\]\])
+
+### cases:gather(\[blue(19)\], \[never blue(19)\], ?R67)
+
+- cases:gather(\[blue(19)\], \[never blue(19)\], \[\[green(19), blue(19)\]\])
+
+### cases:further(\[never green(19)\], \[never blue(19), blue(19)\], \[\[green(19), blue(19)\]\], ?S67)
+
+- cases:further(\[never green(19)\], \[never blue(19), blue(19)\], \[\[green(19), blue(19)\]\], \[\[green(19), blue(19)\]\])
+
+### cases:gather(\[never green(19)\], \[never blue(19), blue(19)\], ?T67)
+
+- cases:gather(\[never green(19)\], \[never blue(19), blue(19)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(19), blue(19), never green(19)\], "\[\]", ?U67)
+
+- cases:further("\[\]", \[never blue(19), blue(19), never green(19)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(19)\], \[green(19), blue(19)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:step(\[never blue(19)\], `set(c(never(struct('$md:blue', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:clash(\[never blue(19)\])
+
+No.
+
+### cases:branch(\[never blue(19)\], `set(c(never(struct('$md:blue', 19))), c(struct('$md:green', 19), struct('$md:blue', 19)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 19)))`, ?V67)
+
+- cases:search(`set(c(struct('$md:green', 19)))`, cases:open(\[green(19)\]))
+
+### cases:step(\[green(19)\], `set(c(struct('$md:green', 19)))`, ?W67)
+
+- cases:step(\[green(19)\], `set(c(struct('$md:green', 19)))`, cases:open(\[green(19)\]))
+
+### cases:clash(\[green(19)\])
+
+No.
+
+### cases:branch(\[green(19)\], `set(c(struct('$md:green', 19)))`, ?X67)
+
+- cases:branch(\[green(19)\], `set(c(struct('$md:green', 19)))`, cases:open(\[green(19)\]))
+
+### cases:record(cases:open("\[\]"), \[green(19)\], ?Y67)
+
+- cases:record(cases:open("\[\]"), \[green(19)\], cases:open(\[green(19)\]))
+
+### cases:record(cases:open(\[green(19)\]), \[never blue(19)\], none)
+
+No.
+
+### certain inspect(20)
+
+Yes.
+
+### cases:possible(inspect(20))
+
+Yes.
+
+### certain green(20)
+
+No.
+
+### cases:possible(green(20))
+
+Yes.
+
+### cases:relevant(green(20), ?Z67)
+
+- cases:relevant(green(20), \[\[green(20), blue(20)\]\])
+
+### cases:gather(\[green(20)\], \[never green(20)\], ?A68)
+
+- cases:gather(\[green(20)\], \[never green(20)\], \[\[green(20), blue(20)\]\])
+
+### cases:further(\[never blue(20)\], \[never green(20), green(20)\], \[\[green(20), blue(20)\]\], ?B68)
+
+- cases:further(\[never blue(20)\], \[never green(20), green(20)\], \[\[green(20), blue(20)\]\], \[\[green(20), blue(20)\]\])
+
+### cases:gather(\[never blue(20)\], \[never green(20), green(20)\], ?C68)
+
+- cases:gather(\[never blue(20)\], \[never green(20), green(20)\], "\[\]")
+
+### cases:further("\[\]", \[never green(20), green(20), never blue(20)\], "\[\]", ?D68)
+
+- cases:further("\[\]", \[never green(20), green(20), never blue(20)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(20)\], \[green(20), blue(20)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:step(\[never green(20)\], `set(c(never(struct('$md:green', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:clash(\[never green(20)\])
+
+No.
+
+### cases:branch(\[never green(20)\], `set(c(never(struct('$md:green', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 20)))`, ?E68)
+
+- cases:search(`set(c(struct('$md:blue', 20)))`, cases:open(\[blue(20)\]))
+
+### cases:step(\[blue(20)\], `set(c(struct('$md:blue', 20)))`, ?F68)
+
+- cases:step(\[blue(20)\], `set(c(struct('$md:blue', 20)))`, cases:open(\[blue(20)\]))
+
+### cases:clash(\[blue(20)\])
+
+No.
+
+### cases:branch(\[blue(20)\], `set(c(struct('$md:blue', 20)))`, ?G68)
+
+- cases:branch(\[blue(20)\], `set(c(struct('$md:blue', 20)))`, cases:open(\[blue(20)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(20)\], ?H68)
+
+- cases:record(cases:open("\[\]"), \[blue(20)\], cases:open(\[blue(20)\]))
+
+### cases:record(cases:open(\[blue(20)\]), \[never green(20)\], none)
+
+No.
+
+### certain blue(20)
+
+No.
+
+### cases:possible(blue(20))
+
+Yes.
+
+### cases:relevant(blue(20), ?I68)
+
+- cases:relevant(blue(20), \[\[green(20), blue(20)\]\])
+
+### cases:gather(\[blue(20)\], \[never blue(20)\], ?J68)
+
+- cases:gather(\[blue(20)\], \[never blue(20)\], \[\[green(20), blue(20)\]\])
+
+### cases:further(\[never green(20)\], \[never blue(20), blue(20)\], \[\[green(20), blue(20)\]\], ?K68)
+
+- cases:further(\[never green(20)\], \[never blue(20), blue(20)\], \[\[green(20), blue(20)\]\], \[\[green(20), blue(20)\]\])
+
+### cases:gather(\[never green(20)\], \[never blue(20), blue(20)\], ?L68)
+
+- cases:gather(\[never green(20)\], \[never blue(20), blue(20)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(20), blue(20), never green(20)\], "\[\]", ?M68)
+
+- cases:further("\[\]", \[never blue(20), blue(20), never green(20)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(20)\], \[green(20), blue(20)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:step(\[never blue(20)\], `set(c(never(struct('$md:blue', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:clash(\[never blue(20)\])
+
+No.
+
+### cases:branch(\[never blue(20)\], `set(c(never(struct('$md:blue', 20))), c(struct('$md:green', 20), struct('$md:blue', 20)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 20)))`, ?N68)
+
+- cases:search(`set(c(struct('$md:green', 20)))`, cases:open(\[green(20)\]))
+
+### cases:step(\[green(20)\], `set(c(struct('$md:green', 20)))`, ?O68)
+
+- cases:step(\[green(20)\], `set(c(struct('$md:green', 20)))`, cases:open(\[green(20)\]))
+
+### cases:clash(\[green(20)\])
+
+No.
+
+### cases:branch(\[green(20)\], `set(c(struct('$md:green', 20)))`, ?P68)
+
+- cases:branch(\[green(20)\], `set(c(struct('$md:green', 20)))`, cases:open(\[green(20)\]))
+
+### cases:record(cases:open("\[\]"), \[green(20)\], ?Q68)
+
+- cases:record(cases:open("\[\]"), \[green(20)\], cases:open(\[green(20)\]))
+
+### cases:record(cases:open(\[green(20)\]), \[never blue(20)\], none)
+
+No.
+
+### certain inspect(21)
+
+Yes.
+
+### cases:possible(inspect(21))
+
+Yes.
+
+### certain green(21)
+
+No.
+
+### cases:possible(green(21))
+
+Yes.
+
+### cases:relevant(green(21), ?R68)
+
+- cases:relevant(green(21), \[\[green(21), blue(21)\]\])
+
+### cases:gather(\[green(21)\], \[never green(21)\], ?S68)
+
+- cases:gather(\[green(21)\], \[never green(21)\], \[\[green(21), blue(21)\]\])
+
+### cases:further(\[never blue(21)\], \[never green(21), green(21)\], \[\[green(21), blue(21)\]\], ?T68)
+
+- cases:further(\[never blue(21)\], \[never green(21), green(21)\], \[\[green(21), blue(21)\]\], \[\[green(21), blue(21)\]\])
+
+### cases:gather(\[never blue(21)\], \[never green(21), green(21)\], ?U68)
+
+- cases:gather(\[never blue(21)\], \[never green(21), green(21)\], "\[\]")
+
+### cases:further("\[\]", \[never green(21), green(21), never blue(21)\], "\[\]", ?V68)
+
+- cases:further("\[\]", \[never green(21), green(21), never blue(21)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(21)\], \[green(21), blue(21)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:step(\[never green(21)\], `set(c(never(struct('$md:green', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:clash(\[never green(21)\])
+
+No.
+
+### cases:branch(\[never green(21)\], `set(c(never(struct('$md:green', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 21)))`, ?W68)
+
+- cases:search(`set(c(struct('$md:blue', 21)))`, cases:open(\[blue(21)\]))
+
+### cases:step(\[blue(21)\], `set(c(struct('$md:blue', 21)))`, ?X68)
+
+- cases:step(\[blue(21)\], `set(c(struct('$md:blue', 21)))`, cases:open(\[blue(21)\]))
+
+### cases:clash(\[blue(21)\])
+
+No.
+
+### cases:branch(\[blue(21)\], `set(c(struct('$md:blue', 21)))`, ?Y68)
+
+- cases:branch(\[blue(21)\], `set(c(struct('$md:blue', 21)))`, cases:open(\[blue(21)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(21)\], ?Z68)
+
+- cases:record(cases:open("\[\]"), \[blue(21)\], cases:open(\[blue(21)\]))
+
+### cases:record(cases:open(\[blue(21)\]), \[never green(21)\], none)
+
+No.
+
+### certain blue(21)
+
+No.
+
+### cases:possible(blue(21))
+
+Yes.
+
+### cases:relevant(blue(21), ?A69)
+
+- cases:relevant(blue(21), \[\[green(21), blue(21)\]\])
+
+### cases:gather(\[blue(21)\], \[never blue(21)\], ?B69)
+
+- cases:gather(\[blue(21)\], \[never blue(21)\], \[\[green(21), blue(21)\]\])
+
+### cases:further(\[never green(21)\], \[never blue(21), blue(21)\], \[\[green(21), blue(21)\]\], ?C69)
+
+- cases:further(\[never green(21)\], \[never blue(21), blue(21)\], \[\[green(21), blue(21)\]\], \[\[green(21), blue(21)\]\])
+
+### cases:gather(\[never green(21)\], \[never blue(21), blue(21)\], ?D69)
+
+- cases:gather(\[never green(21)\], \[never blue(21), blue(21)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(21), blue(21), never green(21)\], "\[\]", ?E69)
+
+- cases:further("\[\]", \[never blue(21), blue(21), never green(21)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(21)\], \[green(21), blue(21)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:step(\[never blue(21)\], `set(c(never(struct('$md:blue', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:clash(\[never blue(21)\])
+
+No.
+
+### cases:branch(\[never blue(21)\], `set(c(never(struct('$md:blue', 21))), c(struct('$md:green', 21), struct('$md:blue', 21)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 21)))`, ?F69)
+
+- cases:search(`set(c(struct('$md:green', 21)))`, cases:open(\[green(21)\]))
+
+### cases:step(\[green(21)\], `set(c(struct('$md:green', 21)))`, ?G69)
+
+- cases:step(\[green(21)\], `set(c(struct('$md:green', 21)))`, cases:open(\[green(21)\]))
+
+### cases:clash(\[green(21)\])
+
+No.
+
+### cases:branch(\[green(21)\], `set(c(struct('$md:green', 21)))`, ?H69)
+
+- cases:branch(\[green(21)\], `set(c(struct('$md:green', 21)))`, cases:open(\[green(21)\]))
+
+### cases:record(cases:open("\[\]"), \[green(21)\], ?I69)
+
+- cases:record(cases:open("\[\]"), \[green(21)\], cases:open(\[green(21)\]))
+
+### cases:record(cases:open(\[green(21)\]), \[never blue(21)\], none)
+
+No.
+
+### certain inspect(22)
+
+Yes.
+
+### cases:possible(inspect(22))
+
+Yes.
+
+### certain green(22)
+
+No.
+
+### cases:possible(green(22))
+
+Yes.
+
+### cases:relevant(green(22), ?J69)
+
+- cases:relevant(green(22), \[\[green(22), blue(22)\]\])
+
+### cases:gather(\[green(22)\], \[never green(22)\], ?K69)
+
+- cases:gather(\[green(22)\], \[never green(22)\], \[\[green(22), blue(22)\]\])
+
+### cases:further(\[never blue(22)\], \[never green(22), green(22)\], \[\[green(22), blue(22)\]\], ?L69)
+
+- cases:further(\[never blue(22)\], \[never green(22), green(22)\], \[\[green(22), blue(22)\]\], \[\[green(22), blue(22)\]\])
+
+### cases:gather(\[never blue(22)\], \[never green(22), green(22)\], ?M69)
+
+- cases:gather(\[never blue(22)\], \[never green(22), green(22)\], "\[\]")
+
+### cases:further("\[\]", \[never green(22), green(22), never blue(22)\], "\[\]", ?N69)
+
+- cases:further("\[\]", \[never green(22), green(22), never blue(22)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(22)\], \[green(22), blue(22)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:step(\[never green(22)\], `set(c(never(struct('$md:green', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:clash(\[never green(22)\])
+
+No.
+
+### cases:branch(\[never green(22)\], `set(c(never(struct('$md:green', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 22)))`, ?O69)
+
+- cases:search(`set(c(struct('$md:blue', 22)))`, cases:open(\[blue(22)\]))
+
+### cases:step(\[blue(22)\], `set(c(struct('$md:blue', 22)))`, ?P69)
+
+- cases:step(\[blue(22)\], `set(c(struct('$md:blue', 22)))`, cases:open(\[blue(22)\]))
+
+### cases:clash(\[blue(22)\])
+
+No.
+
+### cases:branch(\[blue(22)\], `set(c(struct('$md:blue', 22)))`, ?Q69)
+
+- cases:branch(\[blue(22)\], `set(c(struct('$md:blue', 22)))`, cases:open(\[blue(22)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(22)\], ?R69)
+
+- cases:record(cases:open("\[\]"), \[blue(22)\], cases:open(\[blue(22)\]))
+
+### cases:record(cases:open(\[blue(22)\]), \[never green(22)\], none)
+
+No.
+
+### certain blue(22)
+
+No.
+
+### cases:possible(blue(22))
+
+Yes.
+
+### cases:relevant(blue(22), ?S69)
+
+- cases:relevant(blue(22), \[\[green(22), blue(22)\]\])
+
+### cases:gather(\[blue(22)\], \[never blue(22)\], ?T69)
+
+- cases:gather(\[blue(22)\], \[never blue(22)\], \[\[green(22), blue(22)\]\])
+
+### cases:further(\[never green(22)\], \[never blue(22), blue(22)\], \[\[green(22), blue(22)\]\], ?U69)
+
+- cases:further(\[never green(22)\], \[never blue(22), blue(22)\], \[\[green(22), blue(22)\]\], \[\[green(22), blue(22)\]\])
+
+### cases:gather(\[never green(22)\], \[never blue(22), blue(22)\], ?V69)
+
+- cases:gather(\[never green(22)\], \[never blue(22), blue(22)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(22), blue(22), never green(22)\], "\[\]", ?W69)
+
+- cases:further("\[\]", \[never blue(22), blue(22), never green(22)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(22)\], \[green(22), blue(22)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:step(\[never blue(22)\], `set(c(never(struct('$md:blue', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:clash(\[never blue(22)\])
+
+No.
+
+### cases:branch(\[never blue(22)\], `set(c(never(struct('$md:blue', 22))), c(struct('$md:green', 22), struct('$md:blue', 22)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 22)))`, ?X69)
+
+- cases:search(`set(c(struct('$md:green', 22)))`, cases:open(\[green(22)\]))
+
+### cases:step(\[green(22)\], `set(c(struct('$md:green', 22)))`, ?Y69)
+
+- cases:step(\[green(22)\], `set(c(struct('$md:green', 22)))`, cases:open(\[green(22)\]))
+
+### cases:clash(\[green(22)\])
+
+No.
+
+### cases:branch(\[green(22)\], `set(c(struct('$md:green', 22)))`, ?Z69)
+
+- cases:branch(\[green(22)\], `set(c(struct('$md:green', 22)))`, cases:open(\[green(22)\]))
+
+### cases:record(cases:open("\[\]"), \[green(22)\], ?A70)
+
+- cases:record(cases:open("\[\]"), \[green(22)\], cases:open(\[green(22)\]))
+
+### cases:record(cases:open(\[green(22)\]), \[never blue(22)\], none)
+
+No.
+
+### certain inspect(23)
+
+Yes.
+
+### cases:possible(inspect(23))
+
+Yes.
+
+### certain green(23)
+
+No.
+
+### cases:possible(green(23))
+
+Yes.
+
+### cases:relevant(green(23), ?B70)
+
+- cases:relevant(green(23), \[\[green(23), blue(23)\]\])
+
+### cases:gather(\[green(23)\], \[never green(23)\], ?C70)
+
+- cases:gather(\[green(23)\], \[never green(23)\], \[\[green(23), blue(23)\]\])
+
+### cases:further(\[never blue(23)\], \[never green(23), green(23)\], \[\[green(23), blue(23)\]\], ?D70)
+
+- cases:further(\[never blue(23)\], \[never green(23), green(23)\], \[\[green(23), blue(23)\]\], \[\[green(23), blue(23)\]\])
+
+### cases:gather(\[never blue(23)\], \[never green(23), green(23)\], ?E70)
+
+- cases:gather(\[never blue(23)\], \[never green(23), green(23)\], "\[\]")
+
+### cases:further("\[\]", \[never green(23), green(23), never blue(23)\], "\[\]", ?F70)
+
+- cases:further("\[\]", \[never green(23), green(23), never blue(23)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(23)\], \[green(23), blue(23)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:step(\[never green(23)\], `set(c(never(struct('$md:green', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:clash(\[never green(23)\])
+
+No.
+
+### cases:branch(\[never green(23)\], `set(c(never(struct('$md:green', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 23)))`, ?G70)
+
+- cases:search(`set(c(struct('$md:blue', 23)))`, cases:open(\[blue(23)\]))
+
+### cases:step(\[blue(23)\], `set(c(struct('$md:blue', 23)))`, ?H70)
+
+- cases:step(\[blue(23)\], `set(c(struct('$md:blue', 23)))`, cases:open(\[blue(23)\]))
+
+### cases:clash(\[blue(23)\])
+
+No.
+
+### cases:branch(\[blue(23)\], `set(c(struct('$md:blue', 23)))`, ?I70)
+
+- cases:branch(\[blue(23)\], `set(c(struct('$md:blue', 23)))`, cases:open(\[blue(23)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(23)\], ?J70)
+
+- cases:record(cases:open("\[\]"), \[blue(23)\], cases:open(\[blue(23)\]))
+
+### cases:record(cases:open(\[blue(23)\]), \[never green(23)\], none)
+
+No.
+
+### certain blue(23)
+
+No.
+
+### cases:possible(blue(23))
+
+Yes.
+
+### cases:relevant(blue(23), ?K70)
+
+- cases:relevant(blue(23), \[\[green(23), blue(23)\]\])
+
+### cases:gather(\[blue(23)\], \[never blue(23)\], ?L70)
+
+- cases:gather(\[blue(23)\], \[never blue(23)\], \[\[green(23), blue(23)\]\])
+
+### cases:further(\[never green(23)\], \[never blue(23), blue(23)\], \[\[green(23), blue(23)\]\], ?M70)
+
+- cases:further(\[never green(23)\], \[never blue(23), blue(23)\], \[\[green(23), blue(23)\]\], \[\[green(23), blue(23)\]\])
+
+### cases:gather(\[never green(23)\], \[never blue(23), blue(23)\], ?N70)
+
+- cases:gather(\[never green(23)\], \[never blue(23), blue(23)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(23), blue(23), never green(23)\], "\[\]", ?O70)
+
+- cases:further("\[\]", \[never blue(23), blue(23), never green(23)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(23)\], \[green(23), blue(23)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:step(\[never blue(23)\], `set(c(never(struct('$md:blue', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:clash(\[never blue(23)\])
+
+No.
+
+### cases:branch(\[never blue(23)\], `set(c(never(struct('$md:blue', 23))), c(struct('$md:green', 23), struct('$md:blue', 23)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 23)))`, ?P70)
+
+- cases:search(`set(c(struct('$md:green', 23)))`, cases:open(\[green(23)\]))
+
+### cases:step(\[green(23)\], `set(c(struct('$md:green', 23)))`, ?Q70)
+
+- cases:step(\[green(23)\], `set(c(struct('$md:green', 23)))`, cases:open(\[green(23)\]))
+
+### cases:clash(\[green(23)\])
+
+No.
+
+### cases:branch(\[green(23)\], `set(c(struct('$md:green', 23)))`, ?R70)
+
+- cases:branch(\[green(23)\], `set(c(struct('$md:green', 23)))`, cases:open(\[green(23)\]))
+
+### cases:record(cases:open("\[\]"), \[green(23)\], ?S70)
+
+- cases:record(cases:open("\[\]"), \[green(23)\], cases:open(\[green(23)\]))
+
+### cases:record(cases:open(\[green(23)\]), \[never blue(23)\], none)
+
+No.
+
+### certain inspect(24)
+
+Yes.
+
+### cases:possible(inspect(24))
+
+Yes.
+
+### certain green(24)
+
+No.
+
+### cases:possible(green(24))
+
+Yes.
+
+### cases:relevant(green(24), ?T70)
+
+- cases:relevant(green(24), \[\[green(24), blue(24)\]\])
+
+### cases:gather(\[green(24)\], \[never green(24)\], ?U70)
+
+- cases:gather(\[green(24)\], \[never green(24)\], \[\[green(24), blue(24)\]\])
+
+### cases:further(\[never blue(24)\], \[never green(24), green(24)\], \[\[green(24), blue(24)\]\], ?V70)
+
+- cases:further(\[never blue(24)\], \[never green(24), green(24)\], \[\[green(24), blue(24)\]\], \[\[green(24), blue(24)\]\])
+
+### cases:gather(\[never blue(24)\], \[never green(24), green(24)\], ?W70)
+
+- cases:gather(\[never blue(24)\], \[never green(24), green(24)\], "\[\]")
+
+### cases:further("\[\]", \[never green(24), green(24), never blue(24)\], "\[\]", ?X70)
+
+- cases:further("\[\]", \[never green(24), green(24), never blue(24)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(24)\], \[green(24), blue(24)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:step(\[never green(24)\], `set(c(never(struct('$md:green', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:clash(\[never green(24)\])
+
+No.
+
+### cases:branch(\[never green(24)\], `set(c(never(struct('$md:green', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 24)))`, ?Y70)
+
+- cases:search(`set(c(struct('$md:blue', 24)))`, cases:open(\[blue(24)\]))
+
+### cases:step(\[blue(24)\], `set(c(struct('$md:blue', 24)))`, ?Z70)
+
+- cases:step(\[blue(24)\], `set(c(struct('$md:blue', 24)))`, cases:open(\[blue(24)\]))
+
+### cases:clash(\[blue(24)\])
+
+No.
+
+### cases:branch(\[blue(24)\], `set(c(struct('$md:blue', 24)))`, ?A71)
+
+- cases:branch(\[blue(24)\], `set(c(struct('$md:blue', 24)))`, cases:open(\[blue(24)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(24)\], ?B71)
+
+- cases:record(cases:open("\[\]"), \[blue(24)\], cases:open(\[blue(24)\]))
+
+### cases:record(cases:open(\[blue(24)\]), \[never green(24)\], none)
+
+No.
+
+### certain blue(24)
+
+No.
+
+### cases:possible(blue(24))
+
+Yes.
+
+### cases:relevant(blue(24), ?C71)
+
+- cases:relevant(blue(24), \[\[green(24), blue(24)\]\])
+
+### cases:gather(\[blue(24)\], \[never blue(24)\], ?D71)
+
+- cases:gather(\[blue(24)\], \[never blue(24)\], \[\[green(24), blue(24)\]\])
+
+### cases:further(\[never green(24)\], \[never blue(24), blue(24)\], \[\[green(24), blue(24)\]\], ?E71)
+
+- cases:further(\[never green(24)\], \[never blue(24), blue(24)\], \[\[green(24), blue(24)\]\], \[\[green(24), blue(24)\]\])
+
+### cases:gather(\[never green(24)\], \[never blue(24), blue(24)\], ?F71)
+
+- cases:gather(\[never green(24)\], \[never blue(24), blue(24)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(24), blue(24), never green(24)\], "\[\]", ?G71)
+
+- cases:further("\[\]", \[never blue(24), blue(24), never green(24)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(24)\], \[green(24), blue(24)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:step(\[never blue(24)\], `set(c(never(struct('$md:blue', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:clash(\[never blue(24)\])
+
+No.
+
+### cases:branch(\[never blue(24)\], `set(c(never(struct('$md:blue', 24))), c(struct('$md:green', 24), struct('$md:blue', 24)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 24)))`, ?H71)
+
+- cases:search(`set(c(struct('$md:green', 24)))`, cases:open(\[green(24)\]))
+
+### cases:step(\[green(24)\], `set(c(struct('$md:green', 24)))`, ?I71)
+
+- cases:step(\[green(24)\], `set(c(struct('$md:green', 24)))`, cases:open(\[green(24)\]))
+
+### cases:clash(\[green(24)\])
+
+No.
+
+### cases:branch(\[green(24)\], `set(c(struct('$md:green', 24)))`, ?J71)
+
+- cases:branch(\[green(24)\], `set(c(struct('$md:green', 24)))`, cases:open(\[green(24)\]))
+
+### cases:record(cases:open("\[\]"), \[green(24)\], ?K71)
+
+- cases:record(cases:open("\[\]"), \[green(24)\], cases:open(\[green(24)\]))
+
+### cases:record(cases:open(\[green(24)\]), \[never blue(24)\], none)
+
+No.
+
+### certain inspect(25)
+
+Yes.
+
+### cases:possible(inspect(25))
+
+Yes.
+
+### certain green(25)
+
+No.
+
+### cases:possible(green(25))
+
+Yes.
+
+### cases:relevant(green(25), ?L71)
+
+- cases:relevant(green(25), \[\[green(25), blue(25)\]\])
+
+### cases:gather(\[green(25)\], \[never green(25)\], ?M71)
+
+- cases:gather(\[green(25)\], \[never green(25)\], \[\[green(25), blue(25)\]\])
+
+### cases:further(\[never blue(25)\], \[never green(25), green(25)\], \[\[green(25), blue(25)\]\], ?N71)
+
+- cases:further(\[never blue(25)\], \[never green(25), green(25)\], \[\[green(25), blue(25)\]\], \[\[green(25), blue(25)\]\])
+
+### cases:gather(\[never blue(25)\], \[never green(25), green(25)\], ?O71)
+
+- cases:gather(\[never blue(25)\], \[never green(25), green(25)\], "\[\]")
+
+### cases:further("\[\]", \[never green(25), green(25), never blue(25)\], "\[\]", ?P71)
+
+- cases:further("\[\]", \[never green(25), green(25), never blue(25)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(25)\], \[green(25), blue(25)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:step(\[never green(25)\], `set(c(never(struct('$md:green', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:clash(\[never green(25)\])
+
+No.
+
+### cases:branch(\[never green(25)\], `set(c(never(struct('$md:green', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 25)))`, ?Q71)
+
+- cases:search(`set(c(struct('$md:blue', 25)))`, cases:open(\[blue(25)\]))
+
+### cases:step(\[blue(25)\], `set(c(struct('$md:blue', 25)))`, ?R71)
+
+- cases:step(\[blue(25)\], `set(c(struct('$md:blue', 25)))`, cases:open(\[blue(25)\]))
+
+### cases:clash(\[blue(25)\])
+
+No.
+
+### cases:branch(\[blue(25)\], `set(c(struct('$md:blue', 25)))`, ?S71)
+
+- cases:branch(\[blue(25)\], `set(c(struct('$md:blue', 25)))`, cases:open(\[blue(25)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(25)\], ?T71)
+
+- cases:record(cases:open("\[\]"), \[blue(25)\], cases:open(\[blue(25)\]))
+
+### cases:record(cases:open(\[blue(25)\]), \[never green(25)\], none)
+
+No.
+
+### certain blue(25)
+
+No.
+
+### cases:possible(blue(25))
+
+Yes.
+
+### cases:relevant(blue(25), ?U71)
+
+- cases:relevant(blue(25), \[\[green(25), blue(25)\]\])
+
+### cases:gather(\[blue(25)\], \[never blue(25)\], ?V71)
+
+- cases:gather(\[blue(25)\], \[never blue(25)\], \[\[green(25), blue(25)\]\])
+
+### cases:further(\[never green(25)\], \[never blue(25), blue(25)\], \[\[green(25), blue(25)\]\], ?W71)
+
+- cases:further(\[never green(25)\], \[never blue(25), blue(25)\], \[\[green(25), blue(25)\]\], \[\[green(25), blue(25)\]\])
+
+### cases:gather(\[never green(25)\], \[never blue(25), blue(25)\], ?X71)
+
+- cases:gather(\[never green(25)\], \[never blue(25), blue(25)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(25), blue(25), never green(25)\], "\[\]", ?Y71)
+
+- cases:further("\[\]", \[never blue(25), blue(25), never green(25)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(25)\], \[green(25), blue(25)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:step(\[never blue(25)\], `set(c(never(struct('$md:blue', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:clash(\[never blue(25)\])
+
+No.
+
+### cases:branch(\[never blue(25)\], `set(c(never(struct('$md:blue', 25))), c(struct('$md:green', 25), struct('$md:blue', 25)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 25)))`, ?Z71)
+
+- cases:search(`set(c(struct('$md:green', 25)))`, cases:open(\[green(25)\]))
+
+### cases:step(\[green(25)\], `set(c(struct('$md:green', 25)))`, ?A72)
+
+- cases:step(\[green(25)\], `set(c(struct('$md:green', 25)))`, cases:open(\[green(25)\]))
+
+### cases:clash(\[green(25)\])
+
+No.
+
+### cases:branch(\[green(25)\], `set(c(struct('$md:green', 25)))`, ?B72)
+
+- cases:branch(\[green(25)\], `set(c(struct('$md:green', 25)))`, cases:open(\[green(25)\]))
+
+### cases:record(cases:open("\[\]"), \[green(25)\], ?C72)
+
+- cases:record(cases:open("\[\]"), \[green(25)\], cases:open(\[green(25)\]))
+
+### cases:record(cases:open(\[green(25)\]), \[never blue(25)\], none)
+
+No.
+
+### certain inspect(26)
+
+Yes.
+
+### cases:possible(inspect(26))
+
+Yes.
+
+### certain green(26)
+
+No.
+
+### cases:possible(green(26))
+
+Yes.
+
+### cases:relevant(green(26), ?D72)
+
+- cases:relevant(green(26), \[\[green(26), blue(26)\]\])
+
+### cases:gather(\[green(26)\], \[never green(26)\], ?E72)
+
+- cases:gather(\[green(26)\], \[never green(26)\], \[\[green(26), blue(26)\]\])
+
+### cases:further(\[never blue(26)\], \[never green(26), green(26)\], \[\[green(26), blue(26)\]\], ?F72)
+
+- cases:further(\[never blue(26)\], \[never green(26), green(26)\], \[\[green(26), blue(26)\]\], \[\[green(26), blue(26)\]\])
+
+### cases:gather(\[never blue(26)\], \[never green(26), green(26)\], ?G72)
+
+- cases:gather(\[never blue(26)\], \[never green(26), green(26)\], "\[\]")
+
+### cases:further("\[\]", \[never green(26), green(26), never blue(26)\], "\[\]", ?H72)
+
+- cases:further("\[\]", \[never green(26), green(26), never blue(26)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(26)\], \[green(26), blue(26)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:step(\[never green(26)\], `set(c(never(struct('$md:green', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:clash(\[never green(26)\])
+
+No.
+
+### cases:branch(\[never green(26)\], `set(c(never(struct('$md:green', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 26)))`, ?I72)
+
+- cases:search(`set(c(struct('$md:blue', 26)))`, cases:open(\[blue(26)\]))
+
+### cases:step(\[blue(26)\], `set(c(struct('$md:blue', 26)))`, ?J72)
+
+- cases:step(\[blue(26)\], `set(c(struct('$md:blue', 26)))`, cases:open(\[blue(26)\]))
+
+### cases:clash(\[blue(26)\])
+
+No.
+
+### cases:branch(\[blue(26)\], `set(c(struct('$md:blue', 26)))`, ?K72)
+
+- cases:branch(\[blue(26)\], `set(c(struct('$md:blue', 26)))`, cases:open(\[blue(26)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(26)\], ?L72)
+
+- cases:record(cases:open("\[\]"), \[blue(26)\], cases:open(\[blue(26)\]))
+
+### cases:record(cases:open(\[blue(26)\]), \[never green(26)\], none)
+
+No.
+
+### certain blue(26)
+
+No.
+
+### cases:possible(blue(26))
+
+Yes.
+
+### cases:relevant(blue(26), ?M72)
+
+- cases:relevant(blue(26), \[\[green(26), blue(26)\]\])
+
+### cases:gather(\[blue(26)\], \[never blue(26)\], ?N72)
+
+- cases:gather(\[blue(26)\], \[never blue(26)\], \[\[green(26), blue(26)\]\])
+
+### cases:further(\[never green(26)\], \[never blue(26), blue(26)\], \[\[green(26), blue(26)\]\], ?O72)
+
+- cases:further(\[never green(26)\], \[never blue(26), blue(26)\], \[\[green(26), blue(26)\]\], \[\[green(26), blue(26)\]\])
+
+### cases:gather(\[never green(26)\], \[never blue(26), blue(26)\], ?P72)
+
+- cases:gather(\[never green(26)\], \[never blue(26), blue(26)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(26), blue(26), never green(26)\], "\[\]", ?Q72)
+
+- cases:further("\[\]", \[never blue(26), blue(26), never green(26)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(26)\], \[green(26), blue(26)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:step(\[never blue(26)\], `set(c(never(struct('$md:blue', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:clash(\[never blue(26)\])
+
+No.
+
+### cases:branch(\[never blue(26)\], `set(c(never(struct('$md:blue', 26))), c(struct('$md:green', 26), struct('$md:blue', 26)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 26)))`, ?R72)
+
+- cases:search(`set(c(struct('$md:green', 26)))`, cases:open(\[green(26)\]))
+
+### cases:step(\[green(26)\], `set(c(struct('$md:green', 26)))`, ?S72)
+
+- cases:step(\[green(26)\], `set(c(struct('$md:green', 26)))`, cases:open(\[green(26)\]))
+
+### cases:clash(\[green(26)\])
+
+No.
+
+### cases:branch(\[green(26)\], `set(c(struct('$md:green', 26)))`, ?T72)
+
+- cases:branch(\[green(26)\], `set(c(struct('$md:green', 26)))`, cases:open(\[green(26)\]))
+
+### cases:record(cases:open("\[\]"), \[green(26)\], ?U72)
+
+- cases:record(cases:open("\[\]"), \[green(26)\], cases:open(\[green(26)\]))
+
+### cases:record(cases:open(\[green(26)\]), \[never blue(26)\], none)
+
+No.
+
+### certain inspect(27)
+
+Yes.
+
+### cases:possible(inspect(27))
+
+Yes.
+
+### certain green(27)
+
+No.
+
+### cases:possible(green(27))
+
+Yes.
+
+### cases:relevant(green(27), ?V72)
+
+- cases:relevant(green(27), \[\[green(27), blue(27)\]\])
+
+### cases:gather(\[green(27)\], \[never green(27)\], ?W72)
+
+- cases:gather(\[green(27)\], \[never green(27)\], \[\[green(27), blue(27)\]\])
+
+### cases:further(\[never blue(27)\], \[never green(27), green(27)\], \[\[green(27), blue(27)\]\], ?X72)
+
+- cases:further(\[never blue(27)\], \[never green(27), green(27)\], \[\[green(27), blue(27)\]\], \[\[green(27), blue(27)\]\])
+
+### cases:gather(\[never blue(27)\], \[never green(27), green(27)\], ?Y72)
+
+- cases:gather(\[never blue(27)\], \[never green(27), green(27)\], "\[\]")
+
+### cases:further("\[\]", \[never green(27), green(27), never blue(27)\], "\[\]", ?Z72)
+
+- cases:further("\[\]", \[never green(27), green(27), never blue(27)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(27)\], \[green(27), blue(27)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:step(\[never green(27)\], `set(c(never(struct('$md:green', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:clash(\[never green(27)\])
+
+No.
+
+### cases:branch(\[never green(27)\], `set(c(never(struct('$md:green', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 27)))`, ?A73)
+
+- cases:search(`set(c(struct('$md:blue', 27)))`, cases:open(\[blue(27)\]))
+
+### cases:step(\[blue(27)\], `set(c(struct('$md:blue', 27)))`, ?B73)
+
+- cases:step(\[blue(27)\], `set(c(struct('$md:blue', 27)))`, cases:open(\[blue(27)\]))
+
+### cases:clash(\[blue(27)\])
+
+No.
+
+### cases:branch(\[blue(27)\], `set(c(struct('$md:blue', 27)))`, ?C73)
+
+- cases:branch(\[blue(27)\], `set(c(struct('$md:blue', 27)))`, cases:open(\[blue(27)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(27)\], ?D73)
+
+- cases:record(cases:open("\[\]"), \[blue(27)\], cases:open(\[blue(27)\]))
+
+### cases:record(cases:open(\[blue(27)\]), \[never green(27)\], none)
+
+No.
+
+### certain blue(27)
+
+No.
+
+### cases:possible(blue(27))
+
+Yes.
+
+### cases:relevant(blue(27), ?E73)
+
+- cases:relevant(blue(27), \[\[green(27), blue(27)\]\])
+
+### cases:gather(\[blue(27)\], \[never blue(27)\], ?F73)
+
+- cases:gather(\[blue(27)\], \[never blue(27)\], \[\[green(27), blue(27)\]\])
+
+### cases:further(\[never green(27)\], \[never blue(27), blue(27)\], \[\[green(27), blue(27)\]\], ?G73)
+
+- cases:further(\[never green(27)\], \[never blue(27), blue(27)\], \[\[green(27), blue(27)\]\], \[\[green(27), blue(27)\]\])
+
+### cases:gather(\[never green(27)\], \[never blue(27), blue(27)\], ?H73)
+
+- cases:gather(\[never green(27)\], \[never blue(27), blue(27)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(27), blue(27), never green(27)\], "\[\]", ?I73)
+
+- cases:further("\[\]", \[never blue(27), blue(27), never green(27)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(27)\], \[green(27), blue(27)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:step(\[never blue(27)\], `set(c(never(struct('$md:blue', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:clash(\[never blue(27)\])
+
+No.
+
+### cases:branch(\[never blue(27)\], `set(c(never(struct('$md:blue', 27))), c(struct('$md:green', 27), struct('$md:blue', 27)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 27)))`, ?J73)
+
+- cases:search(`set(c(struct('$md:green', 27)))`, cases:open(\[green(27)\]))
+
+### cases:step(\[green(27)\], `set(c(struct('$md:green', 27)))`, ?K73)
+
+- cases:step(\[green(27)\], `set(c(struct('$md:green', 27)))`, cases:open(\[green(27)\]))
+
+### cases:clash(\[green(27)\])
+
+No.
+
+### cases:branch(\[green(27)\], `set(c(struct('$md:green', 27)))`, ?L73)
+
+- cases:branch(\[green(27)\], `set(c(struct('$md:green', 27)))`, cases:open(\[green(27)\]))
+
+### cases:record(cases:open("\[\]"), \[green(27)\], ?M73)
+
+- cases:record(cases:open("\[\]"), \[green(27)\], cases:open(\[green(27)\]))
+
+### cases:record(cases:open(\[green(27)\]), \[never blue(27)\], none)
+
+No.
+
+### certain inspect(28)
+
+Yes.
+
+### cases:possible(inspect(28))
+
+Yes.
+
+### certain green(28)
+
+No.
+
+### cases:possible(green(28))
+
+Yes.
+
+### cases:relevant(green(28), ?N73)
+
+- cases:relevant(green(28), \[\[green(28), blue(28)\]\])
+
+### cases:gather(\[green(28)\], \[never green(28)\], ?O73)
+
+- cases:gather(\[green(28)\], \[never green(28)\], \[\[green(28), blue(28)\]\])
+
+### cases:further(\[never blue(28)\], \[never green(28), green(28)\], \[\[green(28), blue(28)\]\], ?P73)
+
+- cases:further(\[never blue(28)\], \[never green(28), green(28)\], \[\[green(28), blue(28)\]\], \[\[green(28), blue(28)\]\])
+
+### cases:gather(\[never blue(28)\], \[never green(28), green(28)\], ?Q73)
+
+- cases:gather(\[never blue(28)\], \[never green(28), green(28)\], "\[\]")
+
+### cases:further("\[\]", \[never green(28), green(28), never blue(28)\], "\[\]", ?R73)
+
+- cases:further("\[\]", \[never green(28), green(28), never blue(28)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(28)\], \[green(28), blue(28)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:step(\[never green(28)\], `set(c(never(struct('$md:green', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:clash(\[never green(28)\])
+
+No.
+
+### cases:branch(\[never green(28)\], `set(c(never(struct('$md:green', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 28)))`, ?S73)
+
+- cases:search(`set(c(struct('$md:blue', 28)))`, cases:open(\[blue(28)\]))
+
+### cases:step(\[blue(28)\], `set(c(struct('$md:blue', 28)))`, ?T73)
+
+- cases:step(\[blue(28)\], `set(c(struct('$md:blue', 28)))`, cases:open(\[blue(28)\]))
+
+### cases:clash(\[blue(28)\])
+
+No.
+
+### cases:branch(\[blue(28)\], `set(c(struct('$md:blue', 28)))`, ?U73)
+
+- cases:branch(\[blue(28)\], `set(c(struct('$md:blue', 28)))`, cases:open(\[blue(28)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(28)\], ?V73)
+
+- cases:record(cases:open("\[\]"), \[blue(28)\], cases:open(\[blue(28)\]))
+
+### cases:record(cases:open(\[blue(28)\]), \[never green(28)\], none)
+
+No.
+
+### certain blue(28)
+
+No.
+
+### cases:possible(blue(28))
+
+Yes.
+
+### cases:relevant(blue(28), ?W73)
+
+- cases:relevant(blue(28), \[\[green(28), blue(28)\]\])
+
+### cases:gather(\[blue(28)\], \[never blue(28)\], ?X73)
+
+- cases:gather(\[blue(28)\], \[never blue(28)\], \[\[green(28), blue(28)\]\])
+
+### cases:further(\[never green(28)\], \[never blue(28), blue(28)\], \[\[green(28), blue(28)\]\], ?Y73)
+
+- cases:further(\[never green(28)\], \[never blue(28), blue(28)\], \[\[green(28), blue(28)\]\], \[\[green(28), blue(28)\]\])
+
+### cases:gather(\[never green(28)\], \[never blue(28), blue(28)\], ?Z73)
+
+- cases:gather(\[never green(28)\], \[never blue(28), blue(28)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(28), blue(28), never green(28)\], "\[\]", ?A74)
+
+- cases:further("\[\]", \[never blue(28), blue(28), never green(28)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(28)\], \[green(28), blue(28)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:step(\[never blue(28)\], `set(c(never(struct('$md:blue', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:clash(\[never blue(28)\])
+
+No.
+
+### cases:branch(\[never blue(28)\], `set(c(never(struct('$md:blue', 28))), c(struct('$md:green', 28), struct('$md:blue', 28)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 28)))`, ?B74)
+
+- cases:search(`set(c(struct('$md:green', 28)))`, cases:open(\[green(28)\]))
+
+### cases:step(\[green(28)\], `set(c(struct('$md:green', 28)))`, ?C74)
+
+- cases:step(\[green(28)\], `set(c(struct('$md:green', 28)))`, cases:open(\[green(28)\]))
+
+### cases:clash(\[green(28)\])
+
+No.
+
+### cases:branch(\[green(28)\], `set(c(struct('$md:green', 28)))`, ?D74)
+
+- cases:branch(\[green(28)\], `set(c(struct('$md:green', 28)))`, cases:open(\[green(28)\]))
+
+### cases:record(cases:open("\[\]"), \[green(28)\], ?E74)
+
+- cases:record(cases:open("\[\]"), \[green(28)\], cases:open(\[green(28)\]))
+
+### cases:record(cases:open(\[green(28)\]), \[never blue(28)\], none)
+
+No.
+
+### certain inspect(29)
+
+Yes.
+
+### cases:possible(inspect(29))
+
+Yes.
+
+### certain green(29)
+
+No.
+
+### cases:possible(green(29))
+
+Yes.
+
+### cases:relevant(green(29), ?F74)
+
+- cases:relevant(green(29), \[\[green(29), blue(29)\]\])
+
+### cases:gather(\[green(29)\], \[never green(29)\], ?G74)
+
+- cases:gather(\[green(29)\], \[never green(29)\], \[\[green(29), blue(29)\]\])
+
+### cases:further(\[never blue(29)\], \[never green(29), green(29)\], \[\[green(29), blue(29)\]\], ?H74)
+
+- cases:further(\[never blue(29)\], \[never green(29), green(29)\], \[\[green(29), blue(29)\]\], \[\[green(29), blue(29)\]\])
+
+### cases:gather(\[never blue(29)\], \[never green(29), green(29)\], ?I74)
+
+- cases:gather(\[never blue(29)\], \[never green(29), green(29)\], "\[\]")
+
+### cases:further("\[\]", \[never green(29), green(29), never blue(29)\], "\[\]", ?J74)
+
+- cases:further("\[\]", \[never green(29), green(29), never blue(29)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(29)\], \[green(29), blue(29)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:step(\[never green(29)\], `set(c(never(struct('$md:green', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:clash(\[never green(29)\])
+
+No.
+
+### cases:branch(\[never green(29)\], `set(c(never(struct('$md:green', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 29)))`, ?K74)
+
+- cases:search(`set(c(struct('$md:blue', 29)))`, cases:open(\[blue(29)\]))
+
+### cases:step(\[blue(29)\], `set(c(struct('$md:blue', 29)))`, ?L74)
+
+- cases:step(\[blue(29)\], `set(c(struct('$md:blue', 29)))`, cases:open(\[blue(29)\]))
+
+### cases:clash(\[blue(29)\])
+
+No.
+
+### cases:branch(\[blue(29)\], `set(c(struct('$md:blue', 29)))`, ?M74)
+
+- cases:branch(\[blue(29)\], `set(c(struct('$md:blue', 29)))`, cases:open(\[blue(29)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(29)\], ?N74)
+
+- cases:record(cases:open("\[\]"), \[blue(29)\], cases:open(\[blue(29)\]))
+
+### cases:record(cases:open(\[blue(29)\]), \[never green(29)\], none)
+
+No.
+
+### certain blue(29)
+
+No.
+
+### cases:possible(blue(29))
+
+Yes.
+
+### cases:relevant(blue(29), ?O74)
+
+- cases:relevant(blue(29), \[\[green(29), blue(29)\]\])
+
+### cases:gather(\[blue(29)\], \[never blue(29)\], ?P74)
+
+- cases:gather(\[blue(29)\], \[never blue(29)\], \[\[green(29), blue(29)\]\])
+
+### cases:further(\[never green(29)\], \[never blue(29), blue(29)\], \[\[green(29), blue(29)\]\], ?Q74)
+
+- cases:further(\[never green(29)\], \[never blue(29), blue(29)\], \[\[green(29), blue(29)\]\], \[\[green(29), blue(29)\]\])
+
+### cases:gather(\[never green(29)\], \[never blue(29), blue(29)\], ?R74)
+
+- cases:gather(\[never green(29)\], \[never blue(29), blue(29)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(29), blue(29), never green(29)\], "\[\]", ?S74)
+
+- cases:further("\[\]", \[never blue(29), blue(29), never green(29)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(29)\], \[green(29), blue(29)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:step(\[never blue(29)\], `set(c(never(struct('$md:blue', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:clash(\[never blue(29)\])
+
+No.
+
+### cases:branch(\[never blue(29)\], `set(c(never(struct('$md:blue', 29))), c(struct('$md:green', 29), struct('$md:blue', 29)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 29)))`, ?T74)
+
+- cases:search(`set(c(struct('$md:green', 29)))`, cases:open(\[green(29)\]))
+
+### cases:step(\[green(29)\], `set(c(struct('$md:green', 29)))`, ?U74)
+
+- cases:step(\[green(29)\], `set(c(struct('$md:green', 29)))`, cases:open(\[green(29)\]))
+
+### cases:clash(\[green(29)\])
+
+No.
+
+### cases:branch(\[green(29)\], `set(c(struct('$md:green', 29)))`, ?V74)
+
+- cases:branch(\[green(29)\], `set(c(struct('$md:green', 29)))`, cases:open(\[green(29)\]))
+
+### cases:record(cases:open("\[\]"), \[green(29)\], ?W74)
+
+- cases:record(cases:open("\[\]"), \[green(29)\], cases:open(\[green(29)\]))
+
+### cases:record(cases:open(\[green(29)\]), \[never blue(29)\], none)
+
+No.
+
+### certain inspect(30)
+
+Yes.
+
+### cases:possible(inspect(30))
+
+Yes.
+
+### certain green(30)
+
+No.
+
+### cases:possible(green(30))
+
+Yes.
+
+### cases:relevant(green(30), ?X74)
+
+- cases:relevant(green(30), \[\[green(30), blue(30)\]\])
+
+### cases:gather(\[green(30)\], \[never green(30)\], ?Y74)
+
+- cases:gather(\[green(30)\], \[never green(30)\], \[\[green(30), blue(30)\]\])
+
+### cases:further(\[never blue(30)\], \[never green(30), green(30)\], \[\[green(30), blue(30)\]\], ?Z74)
+
+- cases:further(\[never blue(30)\], \[never green(30), green(30)\], \[\[green(30), blue(30)\]\], \[\[green(30), blue(30)\]\])
+
+### cases:gather(\[never blue(30)\], \[never green(30), green(30)\], ?A75)
+
+- cases:gather(\[never blue(30)\], \[never green(30), green(30)\], "\[\]")
+
+### cases:further("\[\]", \[never green(30), green(30), never blue(30)\], "\[\]", ?B75)
+
+- cases:further("\[\]", \[never green(30), green(30), never blue(30)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(30)\], \[green(30), blue(30)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:step(\[never green(30)\], `set(c(never(struct('$md:green', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:clash(\[never green(30)\])
+
+No.
+
+### cases:branch(\[never green(30)\], `set(c(never(struct('$md:green', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 30)))`, ?C75)
+
+- cases:search(`set(c(struct('$md:blue', 30)))`, cases:open(\[blue(30)\]))
+
+### cases:step(\[blue(30)\], `set(c(struct('$md:blue', 30)))`, ?D75)
+
+- cases:step(\[blue(30)\], `set(c(struct('$md:blue', 30)))`, cases:open(\[blue(30)\]))
+
+### cases:clash(\[blue(30)\])
+
+No.
+
+### cases:branch(\[blue(30)\], `set(c(struct('$md:blue', 30)))`, ?E75)
+
+- cases:branch(\[blue(30)\], `set(c(struct('$md:blue', 30)))`, cases:open(\[blue(30)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(30)\], ?F75)
+
+- cases:record(cases:open("\[\]"), \[blue(30)\], cases:open(\[blue(30)\]))
+
+### cases:record(cases:open(\[blue(30)\]), \[never green(30)\], none)
+
+No.
+
+### certain blue(30)
+
+No.
+
+### cases:possible(blue(30))
+
+Yes.
+
+### cases:relevant(blue(30), ?G75)
+
+- cases:relevant(blue(30), \[\[green(30), blue(30)\]\])
+
+### cases:gather(\[blue(30)\], \[never blue(30)\], ?H75)
+
+- cases:gather(\[blue(30)\], \[never blue(30)\], \[\[green(30), blue(30)\]\])
+
+### cases:further(\[never green(30)\], \[never blue(30), blue(30)\], \[\[green(30), blue(30)\]\], ?I75)
+
+- cases:further(\[never green(30)\], \[never blue(30), blue(30)\], \[\[green(30), blue(30)\]\], \[\[green(30), blue(30)\]\])
+
+### cases:gather(\[never green(30)\], \[never blue(30), blue(30)\], ?J75)
+
+- cases:gather(\[never green(30)\], \[never blue(30), blue(30)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(30), blue(30), never green(30)\], "\[\]", ?K75)
+
+- cases:further("\[\]", \[never blue(30), blue(30), never green(30)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(30)\], \[green(30), blue(30)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:step(\[never blue(30)\], `set(c(never(struct('$md:blue', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:clash(\[never blue(30)\])
+
+No.
+
+### cases:branch(\[never blue(30)\], `set(c(never(struct('$md:blue', 30))), c(struct('$md:green', 30), struct('$md:blue', 30)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 30)))`, ?L75)
+
+- cases:search(`set(c(struct('$md:green', 30)))`, cases:open(\[green(30)\]))
+
+### cases:step(\[green(30)\], `set(c(struct('$md:green', 30)))`, ?M75)
+
+- cases:step(\[green(30)\], `set(c(struct('$md:green', 30)))`, cases:open(\[green(30)\]))
+
+### cases:clash(\[green(30)\])
+
+No.
+
+### cases:branch(\[green(30)\], `set(c(struct('$md:green', 30)))`, ?N75)
+
+- cases:branch(\[green(30)\], `set(c(struct('$md:green', 30)))`, cases:open(\[green(30)\]))
+
+### cases:record(cases:open("\[\]"), \[green(30)\], ?O75)
+
+- cases:record(cases:open("\[\]"), \[green(30)\], cases:open(\[green(30)\]))
+
+### cases:record(cases:open(\[green(30)\]), \[never blue(30)\], none)
+
+No.
+
+### certain inspect(31)
+
+Yes.
+
+### cases:possible(inspect(31))
+
+Yes.
+
+### certain green(31)
+
+No.
+
+### cases:possible(green(31))
+
+Yes.
+
+### cases:relevant(green(31), ?P75)
+
+- cases:relevant(green(31), \[\[green(31), blue(31)\]\])
+
+### cases:gather(\[green(31)\], \[never green(31)\], ?Q75)
+
+- cases:gather(\[green(31)\], \[never green(31)\], \[\[green(31), blue(31)\]\])
+
+### cases:further(\[never blue(31)\], \[never green(31), green(31)\], \[\[green(31), blue(31)\]\], ?R75)
+
+- cases:further(\[never blue(31)\], \[never green(31), green(31)\], \[\[green(31), blue(31)\]\], \[\[green(31), blue(31)\]\])
+
+### cases:gather(\[never blue(31)\], \[never green(31), green(31)\], ?S75)
+
+- cases:gather(\[never blue(31)\], \[never green(31), green(31)\], "\[\]")
+
+### cases:further("\[\]", \[never green(31), green(31), never blue(31)\], "\[\]", ?T75)
+
+- cases:further("\[\]", \[never green(31), green(31), never blue(31)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(31)\], \[green(31), blue(31)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:step(\[never green(31)\], `set(c(never(struct('$md:green', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:clash(\[never green(31)\])
+
+No.
+
+### cases:branch(\[never green(31)\], `set(c(never(struct('$md:green', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 31)))`, ?U75)
+
+- cases:search(`set(c(struct('$md:blue', 31)))`, cases:open(\[blue(31)\]))
+
+### cases:step(\[blue(31)\], `set(c(struct('$md:blue', 31)))`, ?V75)
+
+- cases:step(\[blue(31)\], `set(c(struct('$md:blue', 31)))`, cases:open(\[blue(31)\]))
+
+### cases:clash(\[blue(31)\])
+
+No.
+
+### cases:branch(\[blue(31)\], `set(c(struct('$md:blue', 31)))`, ?W75)
+
+- cases:branch(\[blue(31)\], `set(c(struct('$md:blue', 31)))`, cases:open(\[blue(31)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(31)\], ?X75)
+
+- cases:record(cases:open("\[\]"), \[blue(31)\], cases:open(\[blue(31)\]))
+
+### cases:record(cases:open(\[blue(31)\]), \[never green(31)\], none)
+
+No.
+
+### certain blue(31)
+
+No.
+
+### cases:possible(blue(31))
+
+Yes.
+
+### cases:relevant(blue(31), ?Y75)
+
+- cases:relevant(blue(31), \[\[green(31), blue(31)\]\])
+
+### cases:gather(\[blue(31)\], \[never blue(31)\], ?Z75)
+
+- cases:gather(\[blue(31)\], \[never blue(31)\], \[\[green(31), blue(31)\]\])
+
+### cases:further(\[never green(31)\], \[never blue(31), blue(31)\], \[\[green(31), blue(31)\]\], ?A76)
+
+- cases:further(\[never green(31)\], \[never blue(31), blue(31)\], \[\[green(31), blue(31)\]\], \[\[green(31), blue(31)\]\])
+
+### cases:gather(\[never green(31)\], \[never blue(31), blue(31)\], ?B76)
+
+- cases:gather(\[never green(31)\], \[never blue(31), blue(31)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(31), blue(31), never green(31)\], "\[\]", ?C76)
+
+- cases:further("\[\]", \[never blue(31), blue(31), never green(31)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(31)\], \[green(31), blue(31)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:step(\[never blue(31)\], `set(c(never(struct('$md:blue', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:clash(\[never blue(31)\])
+
+No.
+
+### cases:branch(\[never blue(31)\], `set(c(never(struct('$md:blue', 31))), c(struct('$md:green', 31), struct('$md:blue', 31)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 31)))`, ?D76)
+
+- cases:search(`set(c(struct('$md:green', 31)))`, cases:open(\[green(31)\]))
+
+### cases:step(\[green(31)\], `set(c(struct('$md:green', 31)))`, ?E76)
+
+- cases:step(\[green(31)\], `set(c(struct('$md:green', 31)))`, cases:open(\[green(31)\]))
+
+### cases:clash(\[green(31)\])
+
+No.
+
+### cases:branch(\[green(31)\], `set(c(struct('$md:green', 31)))`, ?F76)
+
+- cases:branch(\[green(31)\], `set(c(struct('$md:green', 31)))`, cases:open(\[green(31)\]))
+
+### cases:record(cases:open("\[\]"), \[green(31)\], ?G76)
+
+- cases:record(cases:open("\[\]"), \[green(31)\], cases:open(\[green(31)\]))
+
+### cases:record(cases:open(\[green(31)\]), \[never blue(31)\], none)
+
+No.
+
+### certain inspect(32)
+
+Yes.
+
+### cases:possible(inspect(32))
+
+Yes.
+
+### certain green(32)
+
+No.
+
+### cases:possible(green(32))
+
+Yes.
+
+### cases:relevant(green(32), ?H76)
+
+- cases:relevant(green(32), \[\[green(32), blue(32)\]\])
+
+### cases:gather(\[green(32)\], \[never green(32)\], ?I76)
+
+- cases:gather(\[green(32)\], \[never green(32)\], \[\[green(32), blue(32)\]\])
+
+### cases:further(\[never blue(32)\], \[never green(32), green(32)\], \[\[green(32), blue(32)\]\], ?J76)
+
+- cases:further(\[never blue(32)\], \[never green(32), green(32)\], \[\[green(32), blue(32)\]\], \[\[green(32), blue(32)\]\])
+
+### cases:gather(\[never blue(32)\], \[never green(32), green(32)\], ?K76)
+
+- cases:gather(\[never blue(32)\], \[never green(32), green(32)\], "\[\]")
+
+### cases:further("\[\]", \[never green(32), green(32), never blue(32)\], "\[\]", ?L76)
+
+- cases:further("\[\]", \[never green(32), green(32), never blue(32)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(32)\], \[green(32), blue(32)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:step(\[never green(32)\], `set(c(never(struct('$md:green', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:clash(\[never green(32)\])
+
+No.
+
+### cases:branch(\[never green(32)\], `set(c(never(struct('$md:green', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 32)))`, ?M76)
+
+- cases:search(`set(c(struct('$md:blue', 32)))`, cases:open(\[blue(32)\]))
+
+### cases:step(\[blue(32)\], `set(c(struct('$md:blue', 32)))`, ?N76)
+
+- cases:step(\[blue(32)\], `set(c(struct('$md:blue', 32)))`, cases:open(\[blue(32)\]))
+
+### cases:clash(\[blue(32)\])
+
+No.
+
+### cases:branch(\[blue(32)\], `set(c(struct('$md:blue', 32)))`, ?O76)
+
+- cases:branch(\[blue(32)\], `set(c(struct('$md:blue', 32)))`, cases:open(\[blue(32)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(32)\], ?P76)
+
+- cases:record(cases:open("\[\]"), \[blue(32)\], cases:open(\[blue(32)\]))
+
+### cases:record(cases:open(\[blue(32)\]), \[never green(32)\], none)
+
+No.
+
+### certain blue(32)
+
+No.
+
+### cases:possible(blue(32))
+
+Yes.
+
+### cases:relevant(blue(32), ?Q76)
+
+- cases:relevant(blue(32), \[\[green(32), blue(32)\]\])
+
+### cases:gather(\[blue(32)\], \[never blue(32)\], ?R76)
+
+- cases:gather(\[blue(32)\], \[never blue(32)\], \[\[green(32), blue(32)\]\])
+
+### cases:further(\[never green(32)\], \[never blue(32), blue(32)\], \[\[green(32), blue(32)\]\], ?S76)
+
+- cases:further(\[never green(32)\], \[never blue(32), blue(32)\], \[\[green(32), blue(32)\]\], \[\[green(32), blue(32)\]\])
+
+### cases:gather(\[never green(32)\], \[never blue(32), blue(32)\], ?T76)
+
+- cases:gather(\[never green(32)\], \[never blue(32), blue(32)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(32), blue(32), never green(32)\], "\[\]", ?U76)
+
+- cases:further("\[\]", \[never blue(32), blue(32), never green(32)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(32)\], \[green(32), blue(32)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:step(\[never blue(32)\], `set(c(never(struct('$md:blue', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:clash(\[never blue(32)\])
+
+No.
+
+### cases:branch(\[never blue(32)\], `set(c(never(struct('$md:blue', 32))), c(struct('$md:green', 32), struct('$md:blue', 32)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 32)))`, ?V76)
+
+- cases:search(`set(c(struct('$md:green', 32)))`, cases:open(\[green(32)\]))
+
+### cases:step(\[green(32)\], `set(c(struct('$md:green', 32)))`, ?W76)
+
+- cases:step(\[green(32)\], `set(c(struct('$md:green', 32)))`, cases:open(\[green(32)\]))
+
+### cases:clash(\[green(32)\])
+
+No.
+
+### cases:branch(\[green(32)\], `set(c(struct('$md:green', 32)))`, ?X76)
+
+- cases:branch(\[green(32)\], `set(c(struct('$md:green', 32)))`, cases:open(\[green(32)\]))
+
+### cases:record(cases:open("\[\]"), \[green(32)\], ?Y76)
+
+- cases:record(cases:open("\[\]"), \[green(32)\], cases:open(\[green(32)\]))
+
+### cases:record(cases:open(\[green(32)\]), \[never blue(32)\], none)
+
+No.
+
+### certain inspect(33)
+
+Yes.
+
+### cases:possible(inspect(33))
+
+Yes.
+
+### certain green(33)
+
+No.
+
+### cases:possible(green(33))
+
+Yes.
+
+### cases:relevant(green(33), ?Z76)
+
+- cases:relevant(green(33), \[\[green(33), blue(33)\]\])
+
+### cases:gather(\[green(33)\], \[never green(33)\], ?A77)
+
+- cases:gather(\[green(33)\], \[never green(33)\], \[\[green(33), blue(33)\]\])
+
+### cases:further(\[never blue(33)\], \[never green(33), green(33)\], \[\[green(33), blue(33)\]\], ?B77)
+
+- cases:further(\[never blue(33)\], \[never green(33), green(33)\], \[\[green(33), blue(33)\]\], \[\[green(33), blue(33)\]\])
+
+### cases:gather(\[never blue(33)\], \[never green(33), green(33)\], ?C77)
+
+- cases:gather(\[never blue(33)\], \[never green(33), green(33)\], "\[\]")
+
+### cases:further("\[\]", \[never green(33), green(33), never blue(33)\], "\[\]", ?D77)
+
+- cases:further("\[\]", \[never green(33), green(33), never blue(33)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(33)\], \[green(33), blue(33)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:step(\[never green(33)\], `set(c(never(struct('$md:green', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:clash(\[never green(33)\])
+
+No.
+
+### cases:branch(\[never green(33)\], `set(c(never(struct('$md:green', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 33)))`, ?E77)
+
+- cases:search(`set(c(struct('$md:blue', 33)))`, cases:open(\[blue(33)\]))
+
+### cases:step(\[blue(33)\], `set(c(struct('$md:blue', 33)))`, ?F77)
+
+- cases:step(\[blue(33)\], `set(c(struct('$md:blue', 33)))`, cases:open(\[blue(33)\]))
+
+### cases:clash(\[blue(33)\])
+
+No.
+
+### cases:branch(\[blue(33)\], `set(c(struct('$md:blue', 33)))`, ?G77)
+
+- cases:branch(\[blue(33)\], `set(c(struct('$md:blue', 33)))`, cases:open(\[blue(33)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(33)\], ?H77)
+
+- cases:record(cases:open("\[\]"), \[blue(33)\], cases:open(\[blue(33)\]))
+
+### cases:record(cases:open(\[blue(33)\]), \[never green(33)\], none)
+
+No.
+
+### certain blue(33)
+
+No.
+
+### cases:possible(blue(33))
+
+Yes.
+
+### cases:relevant(blue(33), ?I77)
+
+- cases:relevant(blue(33), \[\[green(33), blue(33)\]\])
+
+### cases:gather(\[blue(33)\], \[never blue(33)\], ?J77)
+
+- cases:gather(\[blue(33)\], \[never blue(33)\], \[\[green(33), blue(33)\]\])
+
+### cases:further(\[never green(33)\], \[never blue(33), blue(33)\], \[\[green(33), blue(33)\]\], ?K77)
+
+- cases:further(\[never green(33)\], \[never blue(33), blue(33)\], \[\[green(33), blue(33)\]\], \[\[green(33), blue(33)\]\])
+
+### cases:gather(\[never green(33)\], \[never blue(33), blue(33)\], ?L77)
+
+- cases:gather(\[never green(33)\], \[never blue(33), blue(33)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(33), blue(33), never green(33)\], "\[\]", ?M77)
+
+- cases:further("\[\]", \[never blue(33), blue(33), never green(33)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(33)\], \[green(33), blue(33)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:step(\[never blue(33)\], `set(c(never(struct('$md:blue', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:clash(\[never blue(33)\])
+
+No.
+
+### cases:branch(\[never blue(33)\], `set(c(never(struct('$md:blue', 33))), c(struct('$md:green', 33), struct('$md:blue', 33)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 33)))`, ?N77)
+
+- cases:search(`set(c(struct('$md:green', 33)))`, cases:open(\[green(33)\]))
+
+### cases:step(\[green(33)\], `set(c(struct('$md:green', 33)))`, ?O77)
+
+- cases:step(\[green(33)\], `set(c(struct('$md:green', 33)))`, cases:open(\[green(33)\]))
+
+### cases:clash(\[green(33)\])
+
+No.
+
+### cases:branch(\[green(33)\], `set(c(struct('$md:green', 33)))`, ?P77)
+
+- cases:branch(\[green(33)\], `set(c(struct('$md:green', 33)))`, cases:open(\[green(33)\]))
+
+### cases:record(cases:open("\[\]"), \[green(33)\], ?Q77)
+
+- cases:record(cases:open("\[\]"), \[green(33)\], cases:open(\[green(33)\]))
+
+### cases:record(cases:open(\[green(33)\]), \[never blue(33)\], none)
+
+No.
+
+### certain inspect(34)
+
+Yes.
+
+### cases:possible(inspect(34))
+
+Yes.
+
+### certain green(34)
+
+No.
+
+### cases:possible(green(34))
+
+Yes.
+
+### cases:relevant(green(34), ?R77)
+
+- cases:relevant(green(34), \[\[green(34), blue(34)\]\])
+
+### cases:gather(\[green(34)\], \[never green(34)\], ?S77)
+
+- cases:gather(\[green(34)\], \[never green(34)\], \[\[green(34), blue(34)\]\])
+
+### cases:further(\[never blue(34)\], \[never green(34), green(34)\], \[\[green(34), blue(34)\]\], ?T77)
+
+- cases:further(\[never blue(34)\], \[never green(34), green(34)\], \[\[green(34), blue(34)\]\], \[\[green(34), blue(34)\]\])
+
+### cases:gather(\[never blue(34)\], \[never green(34), green(34)\], ?U77)
+
+- cases:gather(\[never blue(34)\], \[never green(34), green(34)\], "\[\]")
+
+### cases:further("\[\]", \[never green(34), green(34), never blue(34)\], "\[\]", ?V77)
+
+- cases:further("\[\]", \[never green(34), green(34), never blue(34)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(34)\], \[green(34), blue(34)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:step(\[never green(34)\], `set(c(never(struct('$md:green', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:clash(\[never green(34)\])
+
+No.
+
+### cases:branch(\[never green(34)\], `set(c(never(struct('$md:green', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 34)))`, ?W77)
+
+- cases:search(`set(c(struct('$md:blue', 34)))`, cases:open(\[blue(34)\]))
+
+### cases:step(\[blue(34)\], `set(c(struct('$md:blue', 34)))`, ?X77)
+
+- cases:step(\[blue(34)\], `set(c(struct('$md:blue', 34)))`, cases:open(\[blue(34)\]))
+
+### cases:clash(\[blue(34)\])
+
+No.
+
+### cases:branch(\[blue(34)\], `set(c(struct('$md:blue', 34)))`, ?Y77)
+
+- cases:branch(\[blue(34)\], `set(c(struct('$md:blue', 34)))`, cases:open(\[blue(34)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(34)\], ?Z77)
+
+- cases:record(cases:open("\[\]"), \[blue(34)\], cases:open(\[blue(34)\]))
+
+### cases:record(cases:open(\[blue(34)\]), \[never green(34)\], none)
+
+No.
+
+### certain blue(34)
+
+No.
+
+### cases:possible(blue(34))
+
+Yes.
+
+### cases:relevant(blue(34), ?A78)
+
+- cases:relevant(blue(34), \[\[green(34), blue(34)\]\])
+
+### cases:gather(\[blue(34)\], \[never blue(34)\], ?B78)
+
+- cases:gather(\[blue(34)\], \[never blue(34)\], \[\[green(34), blue(34)\]\])
+
+### cases:further(\[never green(34)\], \[never blue(34), blue(34)\], \[\[green(34), blue(34)\]\], ?C78)
+
+- cases:further(\[never green(34)\], \[never blue(34), blue(34)\], \[\[green(34), blue(34)\]\], \[\[green(34), blue(34)\]\])
+
+### cases:gather(\[never green(34)\], \[never blue(34), blue(34)\], ?D78)
+
+- cases:gather(\[never green(34)\], \[never blue(34), blue(34)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(34), blue(34), never green(34)\], "\[\]", ?E78)
+
+- cases:further("\[\]", \[never blue(34), blue(34), never green(34)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(34)\], \[green(34), blue(34)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:step(\[never blue(34)\], `set(c(never(struct('$md:blue', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:clash(\[never blue(34)\])
+
+No.
+
+### cases:branch(\[never blue(34)\], `set(c(never(struct('$md:blue', 34))), c(struct('$md:green', 34), struct('$md:blue', 34)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 34)))`, ?F78)
+
+- cases:search(`set(c(struct('$md:green', 34)))`, cases:open(\[green(34)\]))
+
+### cases:step(\[green(34)\], `set(c(struct('$md:green', 34)))`, ?G78)
+
+- cases:step(\[green(34)\], `set(c(struct('$md:green', 34)))`, cases:open(\[green(34)\]))
+
+### cases:clash(\[green(34)\])
+
+No.
+
+### cases:branch(\[green(34)\], `set(c(struct('$md:green', 34)))`, ?H78)
+
+- cases:branch(\[green(34)\], `set(c(struct('$md:green', 34)))`, cases:open(\[green(34)\]))
+
+### cases:record(cases:open("\[\]"), \[green(34)\], ?I78)
+
+- cases:record(cases:open("\[\]"), \[green(34)\], cases:open(\[green(34)\]))
+
+### cases:record(cases:open(\[green(34)\]), \[never blue(34)\], none)
+
+No.
+
+### certain inspect(35)
+
+Yes.
+
+### cases:possible(inspect(35))
+
+Yes.
+
+### certain green(35)
+
+No.
+
+### cases:possible(green(35))
+
+Yes.
+
+### cases:relevant(green(35), ?J78)
+
+- cases:relevant(green(35), \[\[green(35), blue(35)\]\])
+
+### cases:gather(\[green(35)\], \[never green(35)\], ?K78)
+
+- cases:gather(\[green(35)\], \[never green(35)\], \[\[green(35), blue(35)\]\])
+
+### cases:further(\[never blue(35)\], \[never green(35), green(35)\], \[\[green(35), blue(35)\]\], ?L78)
+
+- cases:further(\[never blue(35)\], \[never green(35), green(35)\], \[\[green(35), blue(35)\]\], \[\[green(35), blue(35)\]\])
+
+### cases:gather(\[never blue(35)\], \[never green(35), green(35)\], ?M78)
+
+- cases:gather(\[never blue(35)\], \[never green(35), green(35)\], "\[\]")
+
+### cases:further("\[\]", \[never green(35), green(35), never blue(35)\], "\[\]", ?N78)
+
+- cases:further("\[\]", \[never green(35), green(35), never blue(35)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(35)\], \[green(35), blue(35)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:step(\[never green(35)\], `set(c(never(struct('$md:green', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:clash(\[never green(35)\])
+
+No.
+
+### cases:branch(\[never green(35)\], `set(c(never(struct('$md:green', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 35)))`, ?O78)
+
+- cases:search(`set(c(struct('$md:blue', 35)))`, cases:open(\[blue(35)\]))
+
+### cases:step(\[blue(35)\], `set(c(struct('$md:blue', 35)))`, ?P78)
+
+- cases:step(\[blue(35)\], `set(c(struct('$md:blue', 35)))`, cases:open(\[blue(35)\]))
+
+### cases:clash(\[blue(35)\])
+
+No.
+
+### cases:branch(\[blue(35)\], `set(c(struct('$md:blue', 35)))`, ?Q78)
+
+- cases:branch(\[blue(35)\], `set(c(struct('$md:blue', 35)))`, cases:open(\[blue(35)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(35)\], ?R78)
+
+- cases:record(cases:open("\[\]"), \[blue(35)\], cases:open(\[blue(35)\]))
+
+### cases:record(cases:open(\[blue(35)\]), \[never green(35)\], none)
+
+No.
+
+### certain blue(35)
+
+No.
+
+### cases:possible(blue(35))
+
+Yes.
+
+### cases:relevant(blue(35), ?S78)
+
+- cases:relevant(blue(35), \[\[green(35), blue(35)\]\])
+
+### cases:gather(\[blue(35)\], \[never blue(35)\], ?T78)
+
+- cases:gather(\[blue(35)\], \[never blue(35)\], \[\[green(35), blue(35)\]\])
+
+### cases:further(\[never green(35)\], \[never blue(35), blue(35)\], \[\[green(35), blue(35)\]\], ?U78)
+
+- cases:further(\[never green(35)\], \[never blue(35), blue(35)\], \[\[green(35), blue(35)\]\], \[\[green(35), blue(35)\]\])
+
+### cases:gather(\[never green(35)\], \[never blue(35), blue(35)\], ?V78)
+
+- cases:gather(\[never green(35)\], \[never blue(35), blue(35)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(35), blue(35), never green(35)\], "\[\]", ?W78)
+
+- cases:further("\[\]", \[never blue(35), blue(35), never green(35)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(35)\], \[green(35), blue(35)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:step(\[never blue(35)\], `set(c(never(struct('$md:blue', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:clash(\[never blue(35)\])
+
+No.
+
+### cases:branch(\[never blue(35)\], `set(c(never(struct('$md:blue', 35))), c(struct('$md:green', 35), struct('$md:blue', 35)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 35)))`, ?X78)
+
+- cases:search(`set(c(struct('$md:green', 35)))`, cases:open(\[green(35)\]))
+
+### cases:step(\[green(35)\], `set(c(struct('$md:green', 35)))`, ?Y78)
+
+- cases:step(\[green(35)\], `set(c(struct('$md:green', 35)))`, cases:open(\[green(35)\]))
+
+### cases:clash(\[green(35)\])
+
+No.
+
+### cases:branch(\[green(35)\], `set(c(struct('$md:green', 35)))`, ?Z78)
+
+- cases:branch(\[green(35)\], `set(c(struct('$md:green', 35)))`, cases:open(\[green(35)\]))
+
+### cases:record(cases:open("\[\]"), \[green(35)\], ?A79)
+
+- cases:record(cases:open("\[\]"), \[green(35)\], cases:open(\[green(35)\]))
+
+### cases:record(cases:open(\[green(35)\]), \[never blue(35)\], none)
+
+No.
+
+### certain inspect(36)
+
+Yes.
+
+### cases:possible(inspect(36))
+
+Yes.
+
+### certain green(36)
+
+No.
+
+### cases:possible(green(36))
+
+Yes.
+
+### cases:relevant(green(36), ?B79)
+
+- cases:relevant(green(36), \[\[green(36), blue(36)\]\])
+
+### cases:gather(\[green(36)\], \[never green(36)\], ?C79)
+
+- cases:gather(\[green(36)\], \[never green(36)\], \[\[green(36), blue(36)\]\])
+
+### cases:further(\[never blue(36)\], \[never green(36), green(36)\], \[\[green(36), blue(36)\]\], ?D79)
+
+- cases:further(\[never blue(36)\], \[never green(36), green(36)\], \[\[green(36), blue(36)\]\], \[\[green(36), blue(36)\]\])
+
+### cases:gather(\[never blue(36)\], \[never green(36), green(36)\], ?E79)
+
+- cases:gather(\[never blue(36)\], \[never green(36), green(36)\], "\[\]")
+
+### cases:further("\[\]", \[never green(36), green(36), never blue(36)\], "\[\]", ?F79)
+
+- cases:further("\[\]", \[never green(36), green(36), never blue(36)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(36)\], \[green(36), blue(36)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:step(\[never green(36)\], `set(c(never(struct('$md:green', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:clash(\[never green(36)\])
+
+No.
+
+### cases:branch(\[never green(36)\], `set(c(never(struct('$md:green', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 36)))`, ?G79)
+
+- cases:search(`set(c(struct('$md:blue', 36)))`, cases:open(\[blue(36)\]))
+
+### cases:step(\[blue(36)\], `set(c(struct('$md:blue', 36)))`, ?H79)
+
+- cases:step(\[blue(36)\], `set(c(struct('$md:blue', 36)))`, cases:open(\[blue(36)\]))
+
+### cases:clash(\[blue(36)\])
+
+No.
+
+### cases:branch(\[blue(36)\], `set(c(struct('$md:blue', 36)))`, ?I79)
+
+- cases:branch(\[blue(36)\], `set(c(struct('$md:blue', 36)))`, cases:open(\[blue(36)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(36)\], ?J79)
+
+- cases:record(cases:open("\[\]"), \[blue(36)\], cases:open(\[blue(36)\]))
+
+### cases:record(cases:open(\[blue(36)\]), \[never green(36)\], none)
+
+No.
+
+### certain blue(36)
+
+No.
+
+### cases:possible(blue(36))
+
+Yes.
+
+### cases:relevant(blue(36), ?K79)
+
+- cases:relevant(blue(36), \[\[green(36), blue(36)\]\])
+
+### cases:gather(\[blue(36)\], \[never blue(36)\], ?L79)
+
+- cases:gather(\[blue(36)\], \[never blue(36)\], \[\[green(36), blue(36)\]\])
+
+### cases:further(\[never green(36)\], \[never blue(36), blue(36)\], \[\[green(36), blue(36)\]\], ?M79)
+
+- cases:further(\[never green(36)\], \[never blue(36), blue(36)\], \[\[green(36), blue(36)\]\], \[\[green(36), blue(36)\]\])
+
+### cases:gather(\[never green(36)\], \[never blue(36), blue(36)\], ?N79)
+
+- cases:gather(\[never green(36)\], \[never blue(36), blue(36)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(36), blue(36), never green(36)\], "\[\]", ?O79)
+
+- cases:further("\[\]", \[never blue(36), blue(36), never green(36)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(36)\], \[green(36), blue(36)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:step(\[never blue(36)\], `set(c(never(struct('$md:blue', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:clash(\[never blue(36)\])
+
+No.
+
+### cases:branch(\[never blue(36)\], `set(c(never(struct('$md:blue', 36))), c(struct('$md:green', 36), struct('$md:blue', 36)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 36)))`, ?P79)
+
+- cases:search(`set(c(struct('$md:green', 36)))`, cases:open(\[green(36)\]))
+
+### cases:step(\[green(36)\], `set(c(struct('$md:green', 36)))`, ?Q79)
+
+- cases:step(\[green(36)\], `set(c(struct('$md:green', 36)))`, cases:open(\[green(36)\]))
+
+### cases:clash(\[green(36)\])
+
+No.
+
+### cases:branch(\[green(36)\], `set(c(struct('$md:green', 36)))`, ?R79)
+
+- cases:branch(\[green(36)\], `set(c(struct('$md:green', 36)))`, cases:open(\[green(36)\]))
+
+### cases:record(cases:open("\[\]"), \[green(36)\], ?S79)
+
+- cases:record(cases:open("\[\]"), \[green(36)\], cases:open(\[green(36)\]))
+
+### cases:record(cases:open(\[green(36)\]), \[never blue(36)\], none)
+
+No.
+
+### certain inspect(37)
+
+Yes.
+
+### cases:possible(inspect(37))
+
+Yes.
+
+### certain green(37)
+
+No.
+
+### cases:possible(green(37))
+
+Yes.
+
+### cases:relevant(green(37), ?T79)
+
+- cases:relevant(green(37), \[\[green(37), blue(37)\]\])
+
+### cases:gather(\[green(37)\], \[never green(37)\], ?U79)
+
+- cases:gather(\[green(37)\], \[never green(37)\], \[\[green(37), blue(37)\]\])
+
+### cases:further(\[never blue(37)\], \[never green(37), green(37)\], \[\[green(37), blue(37)\]\], ?V79)
+
+- cases:further(\[never blue(37)\], \[never green(37), green(37)\], \[\[green(37), blue(37)\]\], \[\[green(37), blue(37)\]\])
+
+### cases:gather(\[never blue(37)\], \[never green(37), green(37)\], ?W79)
+
+- cases:gather(\[never blue(37)\], \[never green(37), green(37)\], "\[\]")
+
+### cases:further("\[\]", \[never green(37), green(37), never blue(37)\], "\[\]", ?X79)
+
+- cases:further("\[\]", \[never green(37), green(37), never blue(37)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(37)\], \[green(37), blue(37)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:step(\[never green(37)\], `set(c(never(struct('$md:green', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:clash(\[never green(37)\])
+
+No.
+
+### cases:branch(\[never green(37)\], `set(c(never(struct('$md:green', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 37)))`, ?Y79)
+
+- cases:search(`set(c(struct('$md:blue', 37)))`, cases:open(\[blue(37)\]))
+
+### cases:step(\[blue(37)\], `set(c(struct('$md:blue', 37)))`, ?Z79)
+
+- cases:step(\[blue(37)\], `set(c(struct('$md:blue', 37)))`, cases:open(\[blue(37)\]))
+
+### cases:clash(\[blue(37)\])
+
+No.
+
+### cases:branch(\[blue(37)\], `set(c(struct('$md:blue', 37)))`, ?A80)
+
+- cases:branch(\[blue(37)\], `set(c(struct('$md:blue', 37)))`, cases:open(\[blue(37)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(37)\], ?B80)
+
+- cases:record(cases:open("\[\]"), \[blue(37)\], cases:open(\[blue(37)\]))
+
+### cases:record(cases:open(\[blue(37)\]), \[never green(37)\], none)
+
+No.
+
+### certain blue(37)
+
+No.
+
+### cases:possible(blue(37))
+
+Yes.
+
+### cases:relevant(blue(37), ?C80)
+
+- cases:relevant(blue(37), \[\[green(37), blue(37)\]\])
+
+### cases:gather(\[blue(37)\], \[never blue(37)\], ?D80)
+
+- cases:gather(\[blue(37)\], \[never blue(37)\], \[\[green(37), blue(37)\]\])
+
+### cases:further(\[never green(37)\], \[never blue(37), blue(37)\], \[\[green(37), blue(37)\]\], ?E80)
+
+- cases:further(\[never green(37)\], \[never blue(37), blue(37)\], \[\[green(37), blue(37)\]\], \[\[green(37), blue(37)\]\])
+
+### cases:gather(\[never green(37)\], \[never blue(37), blue(37)\], ?F80)
+
+- cases:gather(\[never green(37)\], \[never blue(37), blue(37)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(37), blue(37), never green(37)\], "\[\]", ?G80)
+
+- cases:further("\[\]", \[never blue(37), blue(37), never green(37)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(37)\], \[green(37), blue(37)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:step(\[never blue(37)\], `set(c(never(struct('$md:blue', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:clash(\[never blue(37)\])
+
+No.
+
+### cases:branch(\[never blue(37)\], `set(c(never(struct('$md:blue', 37))), c(struct('$md:green', 37), struct('$md:blue', 37)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 37)))`, ?H80)
+
+- cases:search(`set(c(struct('$md:green', 37)))`, cases:open(\[green(37)\]))
+
+### cases:step(\[green(37)\], `set(c(struct('$md:green', 37)))`, ?I80)
+
+- cases:step(\[green(37)\], `set(c(struct('$md:green', 37)))`, cases:open(\[green(37)\]))
+
+### cases:clash(\[green(37)\])
+
+No.
+
+### cases:branch(\[green(37)\], `set(c(struct('$md:green', 37)))`, ?J80)
+
+- cases:branch(\[green(37)\], `set(c(struct('$md:green', 37)))`, cases:open(\[green(37)\]))
+
+### cases:record(cases:open("\[\]"), \[green(37)\], ?K80)
+
+- cases:record(cases:open("\[\]"), \[green(37)\], cases:open(\[green(37)\]))
+
+### cases:record(cases:open(\[green(37)\]), \[never blue(37)\], none)
+
+No.
+
+### certain inspect(38)
+
+Yes.
+
+### cases:possible(inspect(38))
+
+Yes.
+
+### certain green(38)
+
+No.
+
+### cases:possible(green(38))
+
+Yes.
+
+### cases:relevant(green(38), ?L80)
+
+- cases:relevant(green(38), \[\[green(38), blue(38)\]\])
+
+### cases:gather(\[green(38)\], \[never green(38)\], ?M80)
+
+- cases:gather(\[green(38)\], \[never green(38)\], \[\[green(38), blue(38)\]\])
+
+### cases:further(\[never blue(38)\], \[never green(38), green(38)\], \[\[green(38), blue(38)\]\], ?N80)
+
+- cases:further(\[never blue(38)\], \[never green(38), green(38)\], \[\[green(38), blue(38)\]\], \[\[green(38), blue(38)\]\])
+
+### cases:gather(\[never blue(38)\], \[never green(38), green(38)\], ?O80)
+
+- cases:gather(\[never blue(38)\], \[never green(38), green(38)\], "\[\]")
+
+### cases:further("\[\]", \[never green(38), green(38), never blue(38)\], "\[\]", ?P80)
+
+- cases:further("\[\]", \[never green(38), green(38), never blue(38)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(38)\], \[green(38), blue(38)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:step(\[never green(38)\], `set(c(never(struct('$md:green', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:clash(\[never green(38)\])
+
+No.
+
+### cases:branch(\[never green(38)\], `set(c(never(struct('$md:green', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 38)))`, ?Q80)
+
+- cases:search(`set(c(struct('$md:blue', 38)))`, cases:open(\[blue(38)\]))
+
+### cases:step(\[blue(38)\], `set(c(struct('$md:blue', 38)))`, ?R80)
+
+- cases:step(\[blue(38)\], `set(c(struct('$md:blue', 38)))`, cases:open(\[blue(38)\]))
+
+### cases:clash(\[blue(38)\])
+
+No.
+
+### cases:branch(\[blue(38)\], `set(c(struct('$md:blue', 38)))`, ?S80)
+
+- cases:branch(\[blue(38)\], `set(c(struct('$md:blue', 38)))`, cases:open(\[blue(38)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(38)\], ?T80)
+
+- cases:record(cases:open("\[\]"), \[blue(38)\], cases:open(\[blue(38)\]))
+
+### cases:record(cases:open(\[blue(38)\]), \[never green(38)\], none)
+
+No.
+
+### certain blue(38)
+
+No.
+
+### cases:possible(blue(38))
+
+Yes.
+
+### cases:relevant(blue(38), ?U80)
+
+- cases:relevant(blue(38), \[\[green(38), blue(38)\]\])
+
+### cases:gather(\[blue(38)\], \[never blue(38)\], ?V80)
+
+- cases:gather(\[blue(38)\], \[never blue(38)\], \[\[green(38), blue(38)\]\])
+
+### cases:further(\[never green(38)\], \[never blue(38), blue(38)\], \[\[green(38), blue(38)\]\], ?W80)
+
+- cases:further(\[never green(38)\], \[never blue(38), blue(38)\], \[\[green(38), blue(38)\]\], \[\[green(38), blue(38)\]\])
+
+### cases:gather(\[never green(38)\], \[never blue(38), blue(38)\], ?X80)
+
+- cases:gather(\[never green(38)\], \[never blue(38), blue(38)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(38), blue(38), never green(38)\], "\[\]", ?Y80)
+
+- cases:further("\[\]", \[never blue(38), blue(38), never green(38)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(38)\], \[green(38), blue(38)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:step(\[never blue(38)\], `set(c(never(struct('$md:blue', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:clash(\[never blue(38)\])
+
+No.
+
+### cases:branch(\[never blue(38)\], `set(c(never(struct('$md:blue', 38))), c(struct('$md:green', 38), struct('$md:blue', 38)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 38)))`, ?Z80)
+
+- cases:search(`set(c(struct('$md:green', 38)))`, cases:open(\[green(38)\]))
+
+### cases:step(\[green(38)\], `set(c(struct('$md:green', 38)))`, ?A81)
+
+- cases:step(\[green(38)\], `set(c(struct('$md:green', 38)))`, cases:open(\[green(38)\]))
+
+### cases:clash(\[green(38)\])
+
+No.
+
+### cases:branch(\[green(38)\], `set(c(struct('$md:green', 38)))`, ?B81)
+
+- cases:branch(\[green(38)\], `set(c(struct('$md:green', 38)))`, cases:open(\[green(38)\]))
+
+### cases:record(cases:open("\[\]"), \[green(38)\], ?C81)
+
+- cases:record(cases:open("\[\]"), \[green(38)\], cases:open(\[green(38)\]))
+
+### cases:record(cases:open(\[green(38)\]), \[never blue(38)\], none)
+
+No.
+
+### certain inspect(39)
+
+Yes.
+
+### cases:possible(inspect(39))
+
+Yes.
+
+### certain green(39)
+
+No.
+
+### cases:possible(green(39))
+
+Yes.
+
+### cases:relevant(green(39), ?D81)
+
+- cases:relevant(green(39), \[\[green(39), blue(39)\]\])
+
+### cases:gather(\[green(39)\], \[never green(39)\], ?E81)
+
+- cases:gather(\[green(39)\], \[never green(39)\], \[\[green(39), blue(39)\]\])
+
+### cases:further(\[never blue(39)\], \[never green(39), green(39)\], \[\[green(39), blue(39)\]\], ?F81)
+
+- cases:further(\[never blue(39)\], \[never green(39), green(39)\], \[\[green(39), blue(39)\]\], \[\[green(39), blue(39)\]\])
+
+### cases:gather(\[never blue(39)\], \[never green(39), green(39)\], ?G81)
+
+- cases:gather(\[never blue(39)\], \[never green(39), green(39)\], "\[\]")
+
+### cases:further("\[\]", \[never green(39), green(39), never blue(39)\], "\[\]", ?H81)
+
+- cases:further("\[\]", \[never green(39), green(39), never blue(39)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(39)\], \[green(39), blue(39)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:step(\[never green(39)\], `set(c(never(struct('$md:green', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:clash(\[never green(39)\])
+
+No.
+
+### cases:branch(\[never green(39)\], `set(c(never(struct('$md:green', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 39)))`, ?I81)
+
+- cases:search(`set(c(struct('$md:blue', 39)))`, cases:open(\[blue(39)\]))
+
+### cases:step(\[blue(39)\], `set(c(struct('$md:blue', 39)))`, ?J81)
+
+- cases:step(\[blue(39)\], `set(c(struct('$md:blue', 39)))`, cases:open(\[blue(39)\]))
+
+### cases:clash(\[blue(39)\])
+
+No.
+
+### cases:branch(\[blue(39)\], `set(c(struct('$md:blue', 39)))`, ?K81)
+
+- cases:branch(\[blue(39)\], `set(c(struct('$md:blue', 39)))`, cases:open(\[blue(39)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(39)\], ?L81)
+
+- cases:record(cases:open("\[\]"), \[blue(39)\], cases:open(\[blue(39)\]))
+
+### cases:record(cases:open(\[blue(39)\]), \[never green(39)\], none)
+
+No.
+
+### certain blue(39)
+
+No.
+
+### cases:possible(blue(39))
+
+Yes.
+
+### cases:relevant(blue(39), ?M81)
+
+- cases:relevant(blue(39), \[\[green(39), blue(39)\]\])
+
+### cases:gather(\[blue(39)\], \[never blue(39)\], ?N81)
+
+- cases:gather(\[blue(39)\], \[never blue(39)\], \[\[green(39), blue(39)\]\])
+
+### cases:further(\[never green(39)\], \[never blue(39), blue(39)\], \[\[green(39), blue(39)\]\], ?O81)
+
+- cases:further(\[never green(39)\], \[never blue(39), blue(39)\], \[\[green(39), blue(39)\]\], \[\[green(39), blue(39)\]\])
+
+### cases:gather(\[never green(39)\], \[never blue(39), blue(39)\], ?P81)
+
+- cases:gather(\[never green(39)\], \[never blue(39), blue(39)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(39), blue(39), never green(39)\], "\[\]", ?Q81)
+
+- cases:further("\[\]", \[never blue(39), blue(39), never green(39)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(39)\], \[green(39), blue(39)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:step(\[never blue(39)\], `set(c(never(struct('$md:blue', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:clash(\[never blue(39)\])
+
+No.
+
+### cases:branch(\[never blue(39)\], `set(c(never(struct('$md:blue', 39))), c(struct('$md:green', 39), struct('$md:blue', 39)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 39)))`, ?R81)
+
+- cases:search(`set(c(struct('$md:green', 39)))`, cases:open(\[green(39)\]))
+
+### cases:step(\[green(39)\], `set(c(struct('$md:green', 39)))`, ?S81)
+
+- cases:step(\[green(39)\], `set(c(struct('$md:green', 39)))`, cases:open(\[green(39)\]))
+
+### cases:clash(\[green(39)\])
+
+No.
+
+### cases:branch(\[green(39)\], `set(c(struct('$md:green', 39)))`, ?T81)
+
+- cases:branch(\[green(39)\], `set(c(struct('$md:green', 39)))`, cases:open(\[green(39)\]))
+
+### cases:record(cases:open("\[\]"), \[green(39)\], ?U81)
+
+- cases:record(cases:open("\[\]"), \[green(39)\], cases:open(\[green(39)\]))
+
+### cases:record(cases:open(\[green(39)\]), \[never blue(39)\], none)
+
+No.
+
+### certain inspect(40)
+
+Yes.
+
+### cases:possible(inspect(40))
+
+Yes.
+
+### certain green(40)
+
+No.
+
+### cases:possible(green(40))
+
+Yes.
+
+### cases:relevant(green(40), ?V81)
+
+- cases:relevant(green(40), \[\[green(40), blue(40)\]\])
+
+### cases:gather(\[green(40)\], \[never green(40)\], ?W81)
+
+- cases:gather(\[green(40)\], \[never green(40)\], \[\[green(40), blue(40)\]\])
+
+### cases:further(\[never blue(40)\], \[never green(40), green(40)\], \[\[green(40), blue(40)\]\], ?X81)
+
+- cases:further(\[never blue(40)\], \[never green(40), green(40)\], \[\[green(40), blue(40)\]\], \[\[green(40), blue(40)\]\])
+
+### cases:gather(\[never blue(40)\], \[never green(40), green(40)\], ?Y81)
+
+- cases:gather(\[never blue(40)\], \[never green(40), green(40)\], "\[\]")
+
+### cases:further("\[\]", \[never green(40), green(40), never blue(40)\], "\[\]", ?Z81)
+
+- cases:further("\[\]", \[never green(40), green(40), never blue(40)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(40)\], \[green(40), blue(40)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:step(\[never green(40)\], `set(c(never(struct('$md:green', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:clash(\[never green(40)\])
+
+No.
+
+### cases:branch(\[never green(40)\], `set(c(never(struct('$md:green', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 40)))`, ?A82)
+
+- cases:search(`set(c(struct('$md:blue', 40)))`, cases:open(\[blue(40)\]))
+
+### cases:step(\[blue(40)\], `set(c(struct('$md:blue', 40)))`, ?B82)
+
+- cases:step(\[blue(40)\], `set(c(struct('$md:blue', 40)))`, cases:open(\[blue(40)\]))
+
+### cases:clash(\[blue(40)\])
+
+No.
+
+### cases:branch(\[blue(40)\], `set(c(struct('$md:blue', 40)))`, ?C82)
+
+- cases:branch(\[blue(40)\], `set(c(struct('$md:blue', 40)))`, cases:open(\[blue(40)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(40)\], ?D82)
+
+- cases:record(cases:open("\[\]"), \[blue(40)\], cases:open(\[blue(40)\]))
+
+### cases:record(cases:open(\[blue(40)\]), \[never green(40)\], none)
+
+No.
+
+### certain blue(40)
+
+No.
+
+### cases:possible(blue(40))
+
+Yes.
+
+### cases:relevant(blue(40), ?E82)
+
+- cases:relevant(blue(40), \[\[green(40), blue(40)\]\])
+
+### cases:gather(\[blue(40)\], \[never blue(40)\], ?F82)
+
+- cases:gather(\[blue(40)\], \[never blue(40)\], \[\[green(40), blue(40)\]\])
+
+### cases:further(\[never green(40)\], \[never blue(40), blue(40)\], \[\[green(40), blue(40)\]\], ?G82)
+
+- cases:further(\[never green(40)\], \[never blue(40), blue(40)\], \[\[green(40), blue(40)\]\], \[\[green(40), blue(40)\]\])
+
+### cases:gather(\[never green(40)\], \[never blue(40), blue(40)\], ?H82)
+
+- cases:gather(\[never green(40)\], \[never blue(40), blue(40)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(40), blue(40), never green(40)\], "\[\]", ?I82)
+
+- cases:further("\[\]", \[never blue(40), blue(40), never green(40)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(40)\], \[green(40), blue(40)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:step(\[never blue(40)\], `set(c(never(struct('$md:blue', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:clash(\[never blue(40)\])
+
+No.
+
+### cases:branch(\[never blue(40)\], `set(c(never(struct('$md:blue', 40))), c(struct('$md:green', 40), struct('$md:blue', 40)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 40)))`, ?J82)
+
+- cases:search(`set(c(struct('$md:green', 40)))`, cases:open(\[green(40)\]))
+
+### cases:step(\[green(40)\], `set(c(struct('$md:green', 40)))`, ?K82)
+
+- cases:step(\[green(40)\], `set(c(struct('$md:green', 40)))`, cases:open(\[green(40)\]))
+
+### cases:clash(\[green(40)\])
+
+No.
+
+### cases:branch(\[green(40)\], `set(c(struct('$md:green', 40)))`, ?L82)
+
+- cases:branch(\[green(40)\], `set(c(struct('$md:green', 40)))`, cases:open(\[green(40)\]))
+
+### cases:record(cases:open("\[\]"), \[green(40)\], ?M82)
+
+- cases:record(cases:open("\[\]"), \[green(40)\], cases:open(\[green(40)\]))
+
+### cases:record(cases:open(\[green(40)\]), \[never blue(40)\], none)
+
+No.
+
+### certain inspect(41)
+
+Yes.
+
+### cases:possible(inspect(41))
+
+Yes.
+
+### certain green(41)
+
+No.
+
+### cases:possible(green(41))
+
+Yes.
+
+### cases:relevant(green(41), ?N82)
+
+- cases:relevant(green(41), \[\[green(41), blue(41)\]\])
+
+### cases:gather(\[green(41)\], \[never green(41)\], ?O82)
+
+- cases:gather(\[green(41)\], \[never green(41)\], \[\[green(41), blue(41)\]\])
+
+### cases:further(\[never blue(41)\], \[never green(41), green(41)\], \[\[green(41), blue(41)\]\], ?P82)
+
+- cases:further(\[never blue(41)\], \[never green(41), green(41)\], \[\[green(41), blue(41)\]\], \[\[green(41), blue(41)\]\])
+
+### cases:gather(\[never blue(41)\], \[never green(41), green(41)\], ?Q82)
+
+- cases:gather(\[never blue(41)\], \[never green(41), green(41)\], "\[\]")
+
+### cases:further("\[\]", \[never green(41), green(41), never blue(41)\], "\[\]", ?R82)
+
+- cases:further("\[\]", \[never green(41), green(41), never blue(41)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(41)\], \[green(41), blue(41)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:step(\[never green(41)\], `set(c(never(struct('$md:green', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:clash(\[never green(41)\])
+
+No.
+
+### cases:branch(\[never green(41)\], `set(c(never(struct('$md:green', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 41)))`, ?S82)
+
+- cases:search(`set(c(struct('$md:blue', 41)))`, cases:open(\[blue(41)\]))
+
+### cases:step(\[blue(41)\], `set(c(struct('$md:blue', 41)))`, ?T82)
+
+- cases:step(\[blue(41)\], `set(c(struct('$md:blue', 41)))`, cases:open(\[blue(41)\]))
+
+### cases:clash(\[blue(41)\])
+
+No.
+
+### cases:branch(\[blue(41)\], `set(c(struct('$md:blue', 41)))`, ?U82)
+
+- cases:branch(\[blue(41)\], `set(c(struct('$md:blue', 41)))`, cases:open(\[blue(41)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(41)\], ?V82)
+
+- cases:record(cases:open("\[\]"), \[blue(41)\], cases:open(\[blue(41)\]))
+
+### cases:record(cases:open(\[blue(41)\]), \[never green(41)\], none)
+
+No.
+
+### certain blue(41)
+
+No.
+
+### cases:possible(blue(41))
+
+Yes.
+
+### cases:relevant(blue(41), ?W82)
+
+- cases:relevant(blue(41), \[\[green(41), blue(41)\]\])
+
+### cases:gather(\[blue(41)\], \[never blue(41)\], ?X82)
+
+- cases:gather(\[blue(41)\], \[never blue(41)\], \[\[green(41), blue(41)\]\])
+
+### cases:further(\[never green(41)\], \[never blue(41), blue(41)\], \[\[green(41), blue(41)\]\], ?Y82)
+
+- cases:further(\[never green(41)\], \[never blue(41), blue(41)\], \[\[green(41), blue(41)\]\], \[\[green(41), blue(41)\]\])
+
+### cases:gather(\[never green(41)\], \[never blue(41), blue(41)\], ?Z82)
+
+- cases:gather(\[never green(41)\], \[never blue(41), blue(41)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(41), blue(41), never green(41)\], "\[\]", ?A83)
+
+- cases:further("\[\]", \[never blue(41), blue(41), never green(41)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(41)\], \[green(41), blue(41)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:step(\[never blue(41)\], `set(c(never(struct('$md:blue', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:clash(\[never blue(41)\])
+
+No.
+
+### cases:branch(\[never blue(41)\], `set(c(never(struct('$md:blue', 41))), c(struct('$md:green', 41), struct('$md:blue', 41)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 41)))`, ?B83)
+
+- cases:search(`set(c(struct('$md:green', 41)))`, cases:open(\[green(41)\]))
+
+### cases:step(\[green(41)\], `set(c(struct('$md:green', 41)))`, ?C83)
+
+- cases:step(\[green(41)\], `set(c(struct('$md:green', 41)))`, cases:open(\[green(41)\]))
+
+### cases:clash(\[green(41)\])
+
+No.
+
+### cases:branch(\[green(41)\], `set(c(struct('$md:green', 41)))`, ?D83)
+
+- cases:branch(\[green(41)\], `set(c(struct('$md:green', 41)))`, cases:open(\[green(41)\]))
+
+### cases:record(cases:open("\[\]"), \[green(41)\], ?E83)
+
+- cases:record(cases:open("\[\]"), \[green(41)\], cases:open(\[green(41)\]))
+
+### cases:record(cases:open(\[green(41)\]), \[never blue(41)\], none)
+
+No.
+
+### certain inspect(42)
+
+Yes.
+
+### cases:possible(inspect(42))
+
+Yes.
+
+### certain green(42)
+
+No.
+
+### cases:possible(green(42))
+
+Yes.
+
+### cases:relevant(green(42), ?F83)
+
+- cases:relevant(green(42), \[\[green(42), blue(42)\]\])
+
+### cases:gather(\[green(42)\], \[never green(42)\], ?G83)
+
+- cases:gather(\[green(42)\], \[never green(42)\], \[\[green(42), blue(42)\]\])
+
+### cases:further(\[never blue(42)\], \[never green(42), green(42)\], \[\[green(42), blue(42)\]\], ?H83)
+
+- cases:further(\[never blue(42)\], \[never green(42), green(42)\], \[\[green(42), blue(42)\]\], \[\[green(42), blue(42)\]\])
+
+### cases:gather(\[never blue(42)\], \[never green(42), green(42)\], ?I83)
+
+- cases:gather(\[never blue(42)\], \[never green(42), green(42)\], "\[\]")
+
+### cases:further("\[\]", \[never green(42), green(42), never blue(42)\], "\[\]", ?J83)
+
+- cases:further("\[\]", \[never green(42), green(42), never blue(42)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(42)\], \[green(42), blue(42)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:step(\[never green(42)\], `set(c(never(struct('$md:green', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:clash(\[never green(42)\])
+
+No.
+
+### cases:branch(\[never green(42)\], `set(c(never(struct('$md:green', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 42)))`, ?K83)
+
+- cases:search(`set(c(struct('$md:blue', 42)))`, cases:open(\[blue(42)\]))
+
+### cases:step(\[blue(42)\], `set(c(struct('$md:blue', 42)))`, ?L83)
+
+- cases:step(\[blue(42)\], `set(c(struct('$md:blue', 42)))`, cases:open(\[blue(42)\]))
+
+### cases:clash(\[blue(42)\])
+
+No.
+
+### cases:branch(\[blue(42)\], `set(c(struct('$md:blue', 42)))`, ?M83)
+
+- cases:branch(\[blue(42)\], `set(c(struct('$md:blue', 42)))`, cases:open(\[blue(42)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(42)\], ?N83)
+
+- cases:record(cases:open("\[\]"), \[blue(42)\], cases:open(\[blue(42)\]))
+
+### cases:record(cases:open(\[blue(42)\]), \[never green(42)\], none)
+
+No.
+
+### certain blue(42)
+
+No.
+
+### cases:possible(blue(42))
+
+Yes.
+
+### cases:relevant(blue(42), ?O83)
+
+- cases:relevant(blue(42), \[\[green(42), blue(42)\]\])
+
+### cases:gather(\[blue(42)\], \[never blue(42)\], ?P83)
+
+- cases:gather(\[blue(42)\], \[never blue(42)\], \[\[green(42), blue(42)\]\])
+
+### cases:further(\[never green(42)\], \[never blue(42), blue(42)\], \[\[green(42), blue(42)\]\], ?Q83)
+
+- cases:further(\[never green(42)\], \[never blue(42), blue(42)\], \[\[green(42), blue(42)\]\], \[\[green(42), blue(42)\]\])
+
+### cases:gather(\[never green(42)\], \[never blue(42), blue(42)\], ?R83)
+
+- cases:gather(\[never green(42)\], \[never blue(42), blue(42)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(42), blue(42), never green(42)\], "\[\]", ?S83)
+
+- cases:further("\[\]", \[never blue(42), blue(42), never green(42)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(42)\], \[green(42), blue(42)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:step(\[never blue(42)\], `set(c(never(struct('$md:blue', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:clash(\[never blue(42)\])
+
+No.
+
+### cases:branch(\[never blue(42)\], `set(c(never(struct('$md:blue', 42))), c(struct('$md:green', 42), struct('$md:blue', 42)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 42)))`, ?T83)
+
+- cases:search(`set(c(struct('$md:green', 42)))`, cases:open(\[green(42)\]))
+
+### cases:step(\[green(42)\], `set(c(struct('$md:green', 42)))`, ?U83)
+
+- cases:step(\[green(42)\], `set(c(struct('$md:green', 42)))`, cases:open(\[green(42)\]))
+
+### cases:clash(\[green(42)\])
+
+No.
+
+### cases:branch(\[green(42)\], `set(c(struct('$md:green', 42)))`, ?V83)
+
+- cases:branch(\[green(42)\], `set(c(struct('$md:green', 42)))`, cases:open(\[green(42)\]))
+
+### cases:record(cases:open("\[\]"), \[green(42)\], ?W83)
+
+- cases:record(cases:open("\[\]"), \[green(42)\], cases:open(\[green(42)\]))
+
+### cases:record(cases:open(\[green(42)\]), \[never blue(42)\], none)
+
+No.
+
+### certain inspect(43)
+
+Yes.
+
+### cases:possible(inspect(43))
+
+Yes.
+
+### certain green(43)
+
+No.
+
+### cases:possible(green(43))
+
+Yes.
+
+### cases:relevant(green(43), ?X83)
+
+- cases:relevant(green(43), \[\[green(43), blue(43)\]\])
+
+### cases:gather(\[green(43)\], \[never green(43)\], ?Y83)
+
+- cases:gather(\[green(43)\], \[never green(43)\], \[\[green(43), blue(43)\]\])
+
+### cases:further(\[never blue(43)\], \[never green(43), green(43)\], \[\[green(43), blue(43)\]\], ?Z83)
+
+- cases:further(\[never blue(43)\], \[never green(43), green(43)\], \[\[green(43), blue(43)\]\], \[\[green(43), blue(43)\]\])
+
+### cases:gather(\[never blue(43)\], \[never green(43), green(43)\], ?A84)
+
+- cases:gather(\[never blue(43)\], \[never green(43), green(43)\], "\[\]")
+
+### cases:further("\[\]", \[never green(43), green(43), never blue(43)\], "\[\]", ?B84)
+
+- cases:further("\[\]", \[never green(43), green(43), never blue(43)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(43)\], \[green(43), blue(43)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:step(\[never green(43)\], `set(c(never(struct('$md:green', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:clash(\[never green(43)\])
+
+No.
+
+### cases:branch(\[never green(43)\], `set(c(never(struct('$md:green', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 43)))`, ?C84)
+
+- cases:search(`set(c(struct('$md:blue', 43)))`, cases:open(\[blue(43)\]))
+
+### cases:step(\[blue(43)\], `set(c(struct('$md:blue', 43)))`, ?D84)
+
+- cases:step(\[blue(43)\], `set(c(struct('$md:blue', 43)))`, cases:open(\[blue(43)\]))
+
+### cases:clash(\[blue(43)\])
+
+No.
+
+### cases:branch(\[blue(43)\], `set(c(struct('$md:blue', 43)))`, ?E84)
+
+- cases:branch(\[blue(43)\], `set(c(struct('$md:blue', 43)))`, cases:open(\[blue(43)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(43)\], ?F84)
+
+- cases:record(cases:open("\[\]"), \[blue(43)\], cases:open(\[blue(43)\]))
+
+### cases:record(cases:open(\[blue(43)\]), \[never green(43)\], none)
+
+No.
+
+### certain blue(43)
+
+No.
+
+### cases:possible(blue(43))
+
+Yes.
+
+### cases:relevant(blue(43), ?G84)
+
+- cases:relevant(blue(43), \[\[green(43), blue(43)\]\])
+
+### cases:gather(\[blue(43)\], \[never blue(43)\], ?H84)
+
+- cases:gather(\[blue(43)\], \[never blue(43)\], \[\[green(43), blue(43)\]\])
+
+### cases:further(\[never green(43)\], \[never blue(43), blue(43)\], \[\[green(43), blue(43)\]\], ?I84)
+
+- cases:further(\[never green(43)\], \[never blue(43), blue(43)\], \[\[green(43), blue(43)\]\], \[\[green(43), blue(43)\]\])
+
+### cases:gather(\[never green(43)\], \[never blue(43), blue(43)\], ?J84)
+
+- cases:gather(\[never green(43)\], \[never blue(43), blue(43)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(43), blue(43), never green(43)\], "\[\]", ?K84)
+
+- cases:further("\[\]", \[never blue(43), blue(43), never green(43)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(43)\], \[green(43), blue(43)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:step(\[never blue(43)\], `set(c(never(struct('$md:blue', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:clash(\[never blue(43)\])
+
+No.
+
+### cases:branch(\[never blue(43)\], `set(c(never(struct('$md:blue', 43))), c(struct('$md:green', 43), struct('$md:blue', 43)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 43)))`, ?L84)
+
+- cases:search(`set(c(struct('$md:green', 43)))`, cases:open(\[green(43)\]))
+
+### cases:step(\[green(43)\], `set(c(struct('$md:green', 43)))`, ?M84)
+
+- cases:step(\[green(43)\], `set(c(struct('$md:green', 43)))`, cases:open(\[green(43)\]))
+
+### cases:clash(\[green(43)\])
+
+No.
+
+### cases:branch(\[green(43)\], `set(c(struct('$md:green', 43)))`, ?N84)
+
+- cases:branch(\[green(43)\], `set(c(struct('$md:green', 43)))`, cases:open(\[green(43)\]))
+
+### cases:record(cases:open("\[\]"), \[green(43)\], ?O84)
+
+- cases:record(cases:open("\[\]"), \[green(43)\], cases:open(\[green(43)\]))
+
+### cases:record(cases:open(\[green(43)\]), \[never blue(43)\], none)
+
+No.
+
+### certain inspect(44)
+
+Yes.
+
+### cases:possible(inspect(44))
+
+Yes.
+
+### certain green(44)
+
+No.
+
+### cases:possible(green(44))
+
+Yes.
+
+### cases:relevant(green(44), ?P84)
+
+- cases:relevant(green(44), \[\[green(44), blue(44)\]\])
+
+### cases:gather(\[green(44)\], \[never green(44)\], ?Q84)
+
+- cases:gather(\[green(44)\], \[never green(44)\], \[\[green(44), blue(44)\]\])
+
+### cases:further(\[never blue(44)\], \[never green(44), green(44)\], \[\[green(44), blue(44)\]\], ?R84)
+
+- cases:further(\[never blue(44)\], \[never green(44), green(44)\], \[\[green(44), blue(44)\]\], \[\[green(44), blue(44)\]\])
+
+### cases:gather(\[never blue(44)\], \[never green(44), green(44)\], ?S84)
+
+- cases:gather(\[never blue(44)\], \[never green(44), green(44)\], "\[\]")
+
+### cases:further("\[\]", \[never green(44), green(44), never blue(44)\], "\[\]", ?T84)
+
+- cases:further("\[\]", \[never green(44), green(44), never blue(44)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(44)\], \[green(44), blue(44)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:step(\[never green(44)\], `set(c(never(struct('$md:green', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:clash(\[never green(44)\])
+
+No.
+
+### cases:branch(\[never green(44)\], `set(c(never(struct('$md:green', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 44)))`, ?U84)
+
+- cases:search(`set(c(struct('$md:blue', 44)))`, cases:open(\[blue(44)\]))
+
+### cases:step(\[blue(44)\], `set(c(struct('$md:blue', 44)))`, ?V84)
+
+- cases:step(\[blue(44)\], `set(c(struct('$md:blue', 44)))`, cases:open(\[blue(44)\]))
+
+### cases:clash(\[blue(44)\])
+
+No.
+
+### cases:branch(\[blue(44)\], `set(c(struct('$md:blue', 44)))`, ?W84)
+
+- cases:branch(\[blue(44)\], `set(c(struct('$md:blue', 44)))`, cases:open(\[blue(44)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(44)\], ?X84)
+
+- cases:record(cases:open("\[\]"), \[blue(44)\], cases:open(\[blue(44)\]))
+
+### cases:record(cases:open(\[blue(44)\]), \[never green(44)\], none)
+
+No.
+
+### certain blue(44)
+
+No.
+
+### cases:possible(blue(44))
+
+Yes.
+
+### cases:relevant(blue(44), ?Y84)
+
+- cases:relevant(blue(44), \[\[green(44), blue(44)\]\])
+
+### cases:gather(\[blue(44)\], \[never blue(44)\], ?Z84)
+
+- cases:gather(\[blue(44)\], \[never blue(44)\], \[\[green(44), blue(44)\]\])
+
+### cases:further(\[never green(44)\], \[never blue(44), blue(44)\], \[\[green(44), blue(44)\]\], ?A85)
+
+- cases:further(\[never green(44)\], \[never blue(44), blue(44)\], \[\[green(44), blue(44)\]\], \[\[green(44), blue(44)\]\])
+
+### cases:gather(\[never green(44)\], \[never blue(44), blue(44)\], ?B85)
+
+- cases:gather(\[never green(44)\], \[never blue(44), blue(44)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(44), blue(44), never green(44)\], "\[\]", ?C85)
+
+- cases:further("\[\]", \[never blue(44), blue(44), never green(44)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(44)\], \[green(44), blue(44)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:step(\[never blue(44)\], `set(c(never(struct('$md:blue', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:clash(\[never blue(44)\])
+
+No.
+
+### cases:branch(\[never blue(44)\], `set(c(never(struct('$md:blue', 44))), c(struct('$md:green', 44), struct('$md:blue', 44)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 44)))`, ?D85)
+
+- cases:search(`set(c(struct('$md:green', 44)))`, cases:open(\[green(44)\]))
+
+### cases:step(\[green(44)\], `set(c(struct('$md:green', 44)))`, ?E85)
+
+- cases:step(\[green(44)\], `set(c(struct('$md:green', 44)))`, cases:open(\[green(44)\]))
+
+### cases:clash(\[green(44)\])
+
+No.
+
+### cases:branch(\[green(44)\], `set(c(struct('$md:green', 44)))`, ?F85)
+
+- cases:branch(\[green(44)\], `set(c(struct('$md:green', 44)))`, cases:open(\[green(44)\]))
+
+### cases:record(cases:open("\[\]"), \[green(44)\], ?G85)
+
+- cases:record(cases:open("\[\]"), \[green(44)\], cases:open(\[green(44)\]))
+
+### cases:record(cases:open(\[green(44)\]), \[never blue(44)\], none)
+
+No.
+
+### certain inspect(45)
+
+Yes.
+
+### cases:possible(inspect(45))
+
+Yes.
+
+### certain green(45)
+
+No.
+
+### cases:possible(green(45))
+
+Yes.
+
+### cases:relevant(green(45), ?H85)
+
+- cases:relevant(green(45), \[\[green(45), blue(45)\]\])
+
+### cases:gather(\[green(45)\], \[never green(45)\], ?I85)
+
+- cases:gather(\[green(45)\], \[never green(45)\], \[\[green(45), blue(45)\]\])
+
+### cases:further(\[never blue(45)\], \[never green(45), green(45)\], \[\[green(45), blue(45)\]\], ?J85)
+
+- cases:further(\[never blue(45)\], \[never green(45), green(45)\], \[\[green(45), blue(45)\]\], \[\[green(45), blue(45)\]\])
+
+### cases:gather(\[never blue(45)\], \[never green(45), green(45)\], ?K85)
+
+- cases:gather(\[never blue(45)\], \[never green(45), green(45)\], "\[\]")
+
+### cases:further("\[\]", \[never green(45), green(45), never blue(45)\], "\[\]", ?L85)
+
+- cases:further("\[\]", \[never green(45), green(45), never blue(45)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(45)\], \[green(45), blue(45)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:step(\[never green(45)\], `set(c(never(struct('$md:green', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:clash(\[never green(45)\])
+
+No.
+
+### cases:branch(\[never green(45)\], `set(c(never(struct('$md:green', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 45)))`, ?M85)
+
+- cases:search(`set(c(struct('$md:blue', 45)))`, cases:open(\[blue(45)\]))
+
+### cases:step(\[blue(45)\], `set(c(struct('$md:blue', 45)))`, ?N85)
+
+- cases:step(\[blue(45)\], `set(c(struct('$md:blue', 45)))`, cases:open(\[blue(45)\]))
+
+### cases:clash(\[blue(45)\])
+
+No.
+
+### cases:branch(\[blue(45)\], `set(c(struct('$md:blue', 45)))`, ?O85)
+
+- cases:branch(\[blue(45)\], `set(c(struct('$md:blue', 45)))`, cases:open(\[blue(45)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(45)\], ?P85)
+
+- cases:record(cases:open("\[\]"), \[blue(45)\], cases:open(\[blue(45)\]))
+
+### cases:record(cases:open(\[blue(45)\]), \[never green(45)\], none)
+
+No.
+
+### certain blue(45)
+
+No.
+
+### cases:possible(blue(45))
+
+Yes.
+
+### cases:relevant(blue(45), ?Q85)
+
+- cases:relevant(blue(45), \[\[green(45), blue(45)\]\])
+
+### cases:gather(\[blue(45)\], \[never blue(45)\], ?R85)
+
+- cases:gather(\[blue(45)\], \[never blue(45)\], \[\[green(45), blue(45)\]\])
+
+### cases:further(\[never green(45)\], \[never blue(45), blue(45)\], \[\[green(45), blue(45)\]\], ?S85)
+
+- cases:further(\[never green(45)\], \[never blue(45), blue(45)\], \[\[green(45), blue(45)\]\], \[\[green(45), blue(45)\]\])
+
+### cases:gather(\[never green(45)\], \[never blue(45), blue(45)\], ?T85)
+
+- cases:gather(\[never green(45)\], \[never blue(45), blue(45)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(45), blue(45), never green(45)\], "\[\]", ?U85)
+
+- cases:further("\[\]", \[never blue(45), blue(45), never green(45)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(45)\], \[green(45), blue(45)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:step(\[never blue(45)\], `set(c(never(struct('$md:blue', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:clash(\[never blue(45)\])
+
+No.
+
+### cases:branch(\[never blue(45)\], `set(c(never(struct('$md:blue', 45))), c(struct('$md:green', 45), struct('$md:blue', 45)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 45)))`, ?V85)
+
+- cases:search(`set(c(struct('$md:green', 45)))`, cases:open(\[green(45)\]))
+
+### cases:step(\[green(45)\], `set(c(struct('$md:green', 45)))`, ?W85)
+
+- cases:step(\[green(45)\], `set(c(struct('$md:green', 45)))`, cases:open(\[green(45)\]))
+
+### cases:clash(\[green(45)\])
+
+No.
+
+### cases:branch(\[green(45)\], `set(c(struct('$md:green', 45)))`, ?X85)
+
+- cases:branch(\[green(45)\], `set(c(struct('$md:green', 45)))`, cases:open(\[green(45)\]))
+
+### cases:record(cases:open("\[\]"), \[green(45)\], ?Y85)
+
+- cases:record(cases:open("\[\]"), \[green(45)\], cases:open(\[green(45)\]))
+
+### cases:record(cases:open(\[green(45)\]), \[never blue(45)\], none)
+
+No.
+
+### certain inspect(46)
+
+Yes.
+
+### cases:possible(inspect(46))
+
+Yes.
+
+### certain green(46)
+
+No.
+
+### cases:possible(green(46))
+
+Yes.
+
+### cases:relevant(green(46), ?Z85)
+
+- cases:relevant(green(46), \[\[green(46), blue(46)\]\])
+
+### cases:gather(\[green(46)\], \[never green(46)\], ?A86)
+
+- cases:gather(\[green(46)\], \[never green(46)\], \[\[green(46), blue(46)\]\])
+
+### cases:further(\[never blue(46)\], \[never green(46), green(46)\], \[\[green(46), blue(46)\]\], ?B86)
+
+- cases:further(\[never blue(46)\], \[never green(46), green(46)\], \[\[green(46), blue(46)\]\], \[\[green(46), blue(46)\]\])
+
+### cases:gather(\[never blue(46)\], \[never green(46), green(46)\], ?C86)
+
+- cases:gather(\[never blue(46)\], \[never green(46), green(46)\], "\[\]")
+
+### cases:further("\[\]", \[never green(46), green(46), never blue(46)\], "\[\]", ?D86)
+
+- cases:further("\[\]", \[never green(46), green(46), never blue(46)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(46)\], \[green(46), blue(46)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:step(\[never green(46)\], `set(c(never(struct('$md:green', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:clash(\[never green(46)\])
+
+No.
+
+### cases:branch(\[never green(46)\], `set(c(never(struct('$md:green', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 46)))`, ?E86)
+
+- cases:search(`set(c(struct('$md:blue', 46)))`, cases:open(\[blue(46)\]))
+
+### cases:step(\[blue(46)\], `set(c(struct('$md:blue', 46)))`, ?F86)
+
+- cases:step(\[blue(46)\], `set(c(struct('$md:blue', 46)))`, cases:open(\[blue(46)\]))
+
+### cases:clash(\[blue(46)\])
+
+No.
+
+### cases:branch(\[blue(46)\], `set(c(struct('$md:blue', 46)))`, ?G86)
+
+- cases:branch(\[blue(46)\], `set(c(struct('$md:blue', 46)))`, cases:open(\[blue(46)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(46)\], ?H86)
+
+- cases:record(cases:open("\[\]"), \[blue(46)\], cases:open(\[blue(46)\]))
+
+### cases:record(cases:open(\[blue(46)\]), \[never green(46)\], none)
+
+No.
+
+### certain blue(46)
+
+No.
+
+### cases:possible(blue(46))
+
+Yes.
+
+### cases:relevant(blue(46), ?I86)
+
+- cases:relevant(blue(46), \[\[green(46), blue(46)\]\])
+
+### cases:gather(\[blue(46)\], \[never blue(46)\], ?J86)
+
+- cases:gather(\[blue(46)\], \[never blue(46)\], \[\[green(46), blue(46)\]\])
+
+### cases:further(\[never green(46)\], \[never blue(46), blue(46)\], \[\[green(46), blue(46)\]\], ?K86)
+
+- cases:further(\[never green(46)\], \[never blue(46), blue(46)\], \[\[green(46), blue(46)\]\], \[\[green(46), blue(46)\]\])
+
+### cases:gather(\[never green(46)\], \[never blue(46), blue(46)\], ?L86)
+
+- cases:gather(\[never green(46)\], \[never blue(46), blue(46)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(46), blue(46), never green(46)\], "\[\]", ?M86)
+
+- cases:further("\[\]", \[never blue(46), blue(46), never green(46)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(46)\], \[green(46), blue(46)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:step(\[never blue(46)\], `set(c(never(struct('$md:blue', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:clash(\[never blue(46)\])
+
+No.
+
+### cases:branch(\[never blue(46)\], `set(c(never(struct('$md:blue', 46))), c(struct('$md:green', 46), struct('$md:blue', 46)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 46)))`, ?N86)
+
+- cases:search(`set(c(struct('$md:green', 46)))`, cases:open(\[green(46)\]))
+
+### cases:step(\[green(46)\], `set(c(struct('$md:green', 46)))`, ?O86)
+
+- cases:step(\[green(46)\], `set(c(struct('$md:green', 46)))`, cases:open(\[green(46)\]))
+
+### cases:clash(\[green(46)\])
+
+No.
+
+### cases:branch(\[green(46)\], `set(c(struct('$md:green', 46)))`, ?P86)
+
+- cases:branch(\[green(46)\], `set(c(struct('$md:green', 46)))`, cases:open(\[green(46)\]))
+
+### cases:record(cases:open("\[\]"), \[green(46)\], ?Q86)
+
+- cases:record(cases:open("\[\]"), \[green(46)\], cases:open(\[green(46)\]))
+
+### cases:record(cases:open(\[green(46)\]), \[never blue(46)\], none)
+
+No.
+
+### certain inspect(47)
+
+Yes.
+
+### cases:possible(inspect(47))
+
+Yes.
+
+### certain green(47)
+
+No.
+
+### cases:possible(green(47))
+
+Yes.
+
+### cases:relevant(green(47), ?R86)
+
+- cases:relevant(green(47), \[\[green(47), blue(47)\]\])
+
+### cases:gather(\[green(47)\], \[never green(47)\], ?S86)
+
+- cases:gather(\[green(47)\], \[never green(47)\], \[\[green(47), blue(47)\]\])
+
+### cases:further(\[never blue(47)\], \[never green(47), green(47)\], \[\[green(47), blue(47)\]\], ?T86)
+
+- cases:further(\[never blue(47)\], \[never green(47), green(47)\], \[\[green(47), blue(47)\]\], \[\[green(47), blue(47)\]\])
+
+### cases:gather(\[never blue(47)\], \[never green(47), green(47)\], ?U86)
+
+- cases:gather(\[never blue(47)\], \[never green(47), green(47)\], "\[\]")
+
+### cases:further("\[\]", \[never green(47), green(47), never blue(47)\], "\[\]", ?V86)
+
+- cases:further("\[\]", \[never green(47), green(47), never blue(47)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(47)\], \[green(47), blue(47)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:step(\[never green(47)\], `set(c(never(struct('$md:green', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:clash(\[never green(47)\])
+
+No.
+
+### cases:branch(\[never green(47)\], `set(c(never(struct('$md:green', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 47)))`, ?W86)
+
+- cases:search(`set(c(struct('$md:blue', 47)))`, cases:open(\[blue(47)\]))
+
+### cases:step(\[blue(47)\], `set(c(struct('$md:blue', 47)))`, ?X86)
+
+- cases:step(\[blue(47)\], `set(c(struct('$md:blue', 47)))`, cases:open(\[blue(47)\]))
+
+### cases:clash(\[blue(47)\])
+
+No.
+
+### cases:branch(\[blue(47)\], `set(c(struct('$md:blue', 47)))`, ?Y86)
+
+- cases:branch(\[blue(47)\], `set(c(struct('$md:blue', 47)))`, cases:open(\[blue(47)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(47)\], ?Z86)
+
+- cases:record(cases:open("\[\]"), \[blue(47)\], cases:open(\[blue(47)\]))
+
+### cases:record(cases:open(\[blue(47)\]), \[never green(47)\], none)
+
+No.
+
+### certain blue(47)
+
+No.
+
+### cases:possible(blue(47))
+
+Yes.
+
+### cases:relevant(blue(47), ?A87)
+
+- cases:relevant(blue(47), \[\[green(47), blue(47)\]\])
+
+### cases:gather(\[blue(47)\], \[never blue(47)\], ?B87)
+
+- cases:gather(\[blue(47)\], \[never blue(47)\], \[\[green(47), blue(47)\]\])
+
+### cases:further(\[never green(47)\], \[never blue(47), blue(47)\], \[\[green(47), blue(47)\]\], ?C87)
+
+- cases:further(\[never green(47)\], \[never blue(47), blue(47)\], \[\[green(47), blue(47)\]\], \[\[green(47), blue(47)\]\])
+
+### cases:gather(\[never green(47)\], \[never blue(47), blue(47)\], ?D87)
+
+- cases:gather(\[never green(47)\], \[never blue(47), blue(47)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(47), blue(47), never green(47)\], "\[\]", ?E87)
+
+- cases:further("\[\]", \[never blue(47), blue(47), never green(47)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(47)\], \[green(47), blue(47)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:step(\[never blue(47)\], `set(c(never(struct('$md:blue', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:clash(\[never blue(47)\])
+
+No.
+
+### cases:branch(\[never blue(47)\], `set(c(never(struct('$md:blue', 47))), c(struct('$md:green', 47), struct('$md:blue', 47)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 47)))`, ?F87)
+
+- cases:search(`set(c(struct('$md:green', 47)))`, cases:open(\[green(47)\]))
+
+### cases:step(\[green(47)\], `set(c(struct('$md:green', 47)))`, ?G87)
+
+- cases:step(\[green(47)\], `set(c(struct('$md:green', 47)))`, cases:open(\[green(47)\]))
+
+### cases:clash(\[green(47)\])
+
+No.
+
+### cases:branch(\[green(47)\], `set(c(struct('$md:green', 47)))`, ?H87)
+
+- cases:branch(\[green(47)\], `set(c(struct('$md:green', 47)))`, cases:open(\[green(47)\]))
+
+### cases:record(cases:open("\[\]"), \[green(47)\], ?I87)
+
+- cases:record(cases:open("\[\]"), \[green(47)\], cases:open(\[green(47)\]))
+
+### cases:record(cases:open(\[green(47)\]), \[never blue(47)\], none)
+
+No.
+
+### certain inspect(48)
+
+Yes.
+
+### cases:possible(inspect(48))
+
+Yes.
+
+### certain green(48)
+
+No.
+
+### cases:possible(green(48))
+
+Yes.
+
+### cases:relevant(green(48), ?J87)
+
+- cases:relevant(green(48), \[\[green(48), blue(48)\]\])
+
+### cases:gather(\[green(48)\], \[never green(48)\], ?K87)
+
+- cases:gather(\[green(48)\], \[never green(48)\], \[\[green(48), blue(48)\]\])
+
+### cases:further(\[never blue(48)\], \[never green(48), green(48)\], \[\[green(48), blue(48)\]\], ?L87)
+
+- cases:further(\[never blue(48)\], \[never green(48), green(48)\], \[\[green(48), blue(48)\]\], \[\[green(48), blue(48)\]\])
+
+### cases:gather(\[never blue(48)\], \[never green(48), green(48)\], ?M87)
+
+- cases:gather(\[never blue(48)\], \[never green(48), green(48)\], "\[\]")
+
+### cases:further("\[\]", \[never green(48), green(48), never blue(48)\], "\[\]", ?N87)
+
+- cases:further("\[\]", \[never green(48), green(48), never blue(48)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(48)\], \[green(48), blue(48)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:step(\[never green(48)\], `set(c(never(struct('$md:green', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:clash(\[never green(48)\])
+
+No.
+
+### cases:branch(\[never green(48)\], `set(c(never(struct('$md:green', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 48)))`, ?O87)
+
+- cases:search(`set(c(struct('$md:blue', 48)))`, cases:open(\[blue(48)\]))
+
+### cases:step(\[blue(48)\], `set(c(struct('$md:blue', 48)))`, ?P87)
+
+- cases:step(\[blue(48)\], `set(c(struct('$md:blue', 48)))`, cases:open(\[blue(48)\]))
+
+### cases:clash(\[blue(48)\])
+
+No.
+
+### cases:branch(\[blue(48)\], `set(c(struct('$md:blue', 48)))`, ?Q87)
+
+- cases:branch(\[blue(48)\], `set(c(struct('$md:blue', 48)))`, cases:open(\[blue(48)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(48)\], ?R87)
+
+- cases:record(cases:open("\[\]"), \[blue(48)\], cases:open(\[blue(48)\]))
+
+### cases:record(cases:open(\[blue(48)\]), \[never green(48)\], none)
+
+No.
+
+### certain blue(48)
+
+No.
+
+### cases:possible(blue(48))
+
+Yes.
+
+### cases:relevant(blue(48), ?S87)
+
+- cases:relevant(blue(48), \[\[green(48), blue(48)\]\])
+
+### cases:gather(\[blue(48)\], \[never blue(48)\], ?T87)
+
+- cases:gather(\[blue(48)\], \[never blue(48)\], \[\[green(48), blue(48)\]\])
+
+### cases:further(\[never green(48)\], \[never blue(48), blue(48)\], \[\[green(48), blue(48)\]\], ?U87)
+
+- cases:further(\[never green(48)\], \[never blue(48), blue(48)\], \[\[green(48), blue(48)\]\], \[\[green(48), blue(48)\]\])
+
+### cases:gather(\[never green(48)\], \[never blue(48), blue(48)\], ?V87)
+
+- cases:gather(\[never green(48)\], \[never blue(48), blue(48)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(48), blue(48), never green(48)\], "\[\]", ?W87)
+
+- cases:further("\[\]", \[never blue(48), blue(48), never green(48)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(48)\], \[green(48), blue(48)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:step(\[never blue(48)\], `set(c(never(struct('$md:blue', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:clash(\[never blue(48)\])
+
+No.
+
+### cases:branch(\[never blue(48)\], `set(c(never(struct('$md:blue', 48))), c(struct('$md:green', 48), struct('$md:blue', 48)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 48)))`, ?X87)
+
+- cases:search(`set(c(struct('$md:green', 48)))`, cases:open(\[green(48)\]))
+
+### cases:step(\[green(48)\], `set(c(struct('$md:green', 48)))`, ?Y87)
+
+- cases:step(\[green(48)\], `set(c(struct('$md:green', 48)))`, cases:open(\[green(48)\]))
+
+### cases:clash(\[green(48)\])
+
+No.
+
+### cases:branch(\[green(48)\], `set(c(struct('$md:green', 48)))`, ?Z87)
+
+- cases:branch(\[green(48)\], `set(c(struct('$md:green', 48)))`, cases:open(\[green(48)\]))
+
+### cases:record(cases:open("\[\]"), \[green(48)\], ?A88)
+
+- cases:record(cases:open("\[\]"), \[green(48)\], cases:open(\[green(48)\]))
+
+### cases:record(cases:open(\[green(48)\]), \[never blue(48)\], none)
+
+No.
+
+### certain inspect(49)
+
+Yes.
+
+### cases:possible(inspect(49))
+
+Yes.
+
+### certain green(49)
+
+No.
+
+### cases:possible(green(49))
+
+Yes.
+
+### cases:relevant(green(49), ?B88)
+
+- cases:relevant(green(49), \[\[green(49), blue(49)\]\])
+
+### cases:gather(\[green(49)\], \[never green(49)\], ?C88)
+
+- cases:gather(\[green(49)\], \[never green(49)\], \[\[green(49), blue(49)\]\])
+
+### cases:further(\[never blue(49)\], \[never green(49), green(49)\], \[\[green(49), blue(49)\]\], ?D88)
+
+- cases:further(\[never blue(49)\], \[never green(49), green(49)\], \[\[green(49), blue(49)\]\], \[\[green(49), blue(49)\]\])
+
+### cases:gather(\[never blue(49)\], \[never green(49), green(49)\], ?E88)
+
+- cases:gather(\[never blue(49)\], \[never green(49), green(49)\], "\[\]")
+
+### cases:further("\[\]", \[never green(49), green(49), never blue(49)\], "\[\]", ?F88)
+
+- cases:further("\[\]", \[never green(49), green(49), never blue(49)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(49)\], \[green(49), blue(49)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:step(\[never green(49)\], `set(c(never(struct('$md:green', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:clash(\[never green(49)\])
+
+No.
+
+### cases:branch(\[never green(49)\], `set(c(never(struct('$md:green', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 49)))`, ?G88)
+
+- cases:search(`set(c(struct('$md:blue', 49)))`, cases:open(\[blue(49)\]))
+
+### cases:step(\[blue(49)\], `set(c(struct('$md:blue', 49)))`, ?H88)
+
+- cases:step(\[blue(49)\], `set(c(struct('$md:blue', 49)))`, cases:open(\[blue(49)\]))
+
+### cases:clash(\[blue(49)\])
+
+No.
+
+### cases:branch(\[blue(49)\], `set(c(struct('$md:blue', 49)))`, ?I88)
+
+- cases:branch(\[blue(49)\], `set(c(struct('$md:blue', 49)))`, cases:open(\[blue(49)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(49)\], ?J88)
+
+- cases:record(cases:open("\[\]"), \[blue(49)\], cases:open(\[blue(49)\]))
+
+### cases:record(cases:open(\[blue(49)\]), \[never green(49)\], none)
+
+No.
+
+### certain blue(49)
+
+No.
+
+### cases:possible(blue(49))
+
+Yes.
+
+### cases:relevant(blue(49), ?K88)
+
+- cases:relevant(blue(49), \[\[green(49), blue(49)\]\])
+
+### cases:gather(\[blue(49)\], \[never blue(49)\], ?L88)
+
+- cases:gather(\[blue(49)\], \[never blue(49)\], \[\[green(49), blue(49)\]\])
+
+### cases:further(\[never green(49)\], \[never blue(49), blue(49)\], \[\[green(49), blue(49)\]\], ?M88)
+
+- cases:further(\[never green(49)\], \[never blue(49), blue(49)\], \[\[green(49), blue(49)\]\], \[\[green(49), blue(49)\]\])
+
+### cases:gather(\[never green(49)\], \[never blue(49), blue(49)\], ?N88)
+
+- cases:gather(\[never green(49)\], \[never blue(49), blue(49)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(49), blue(49), never green(49)\], "\[\]", ?O88)
+
+- cases:further("\[\]", \[never blue(49), blue(49), never green(49)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(49)\], \[green(49), blue(49)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:step(\[never blue(49)\], `set(c(never(struct('$md:blue', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:clash(\[never blue(49)\])
+
+No.
+
+### cases:branch(\[never blue(49)\], `set(c(never(struct('$md:blue', 49))), c(struct('$md:green', 49), struct('$md:blue', 49)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 49)))`, ?P88)
+
+- cases:search(`set(c(struct('$md:green', 49)))`, cases:open(\[green(49)\]))
+
+### cases:step(\[green(49)\], `set(c(struct('$md:green', 49)))`, ?Q88)
+
+- cases:step(\[green(49)\], `set(c(struct('$md:green', 49)))`, cases:open(\[green(49)\]))
+
+### cases:clash(\[green(49)\])
+
+No.
+
+### cases:branch(\[green(49)\], `set(c(struct('$md:green', 49)))`, ?R88)
+
+- cases:branch(\[green(49)\], `set(c(struct('$md:green', 49)))`, cases:open(\[green(49)\]))
+
+### cases:record(cases:open("\[\]"), \[green(49)\], ?S88)
+
+- cases:record(cases:open("\[\]"), \[green(49)\], cases:open(\[green(49)\]))
+
+### cases:record(cases:open(\[green(49)\]), \[never blue(49)\], none)
+
+No.
+
+### certain inspect(50)
+
+Yes.
+
+### cases:possible(inspect(50))
+
+Yes.
+
+### certain green(50)
+
+No.
+
+### cases:possible(green(50))
+
+Yes.
+
+### cases:relevant(green(50), ?T88)
+
+- cases:relevant(green(50), \[\[green(50), blue(50)\]\])
+
+### cases:gather(\[green(50)\], \[never green(50)\], ?U88)
+
+- cases:gather(\[green(50)\], \[never green(50)\], \[\[green(50), blue(50)\]\])
+
+### cases:further(\[never blue(50)\], \[never green(50), green(50)\], \[\[green(50), blue(50)\]\], ?V88)
+
+- cases:further(\[never blue(50)\], \[never green(50), green(50)\], \[\[green(50), blue(50)\]\], \[\[green(50), blue(50)\]\])
+
+### cases:gather(\[never blue(50)\], \[never green(50), green(50)\], ?W88)
+
+- cases:gather(\[never blue(50)\], \[never green(50), green(50)\], "\[\]")
+
+### cases:further("\[\]", \[never green(50), green(50), never blue(50)\], "\[\]", ?X88)
+
+- cases:further("\[\]", \[never green(50), green(50), never blue(50)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(50)\], \[green(50), blue(50)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:step(\[never green(50)\], `set(c(never(struct('$md:green', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:clash(\[never green(50)\])
+
+No.
+
+### cases:branch(\[never green(50)\], `set(c(never(struct('$md:green', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 50)))`, ?Y88)
+
+- cases:search(`set(c(struct('$md:blue', 50)))`, cases:open(\[blue(50)\]))
+
+### cases:step(\[blue(50)\], `set(c(struct('$md:blue', 50)))`, ?Z88)
+
+- cases:step(\[blue(50)\], `set(c(struct('$md:blue', 50)))`, cases:open(\[blue(50)\]))
+
+### cases:clash(\[blue(50)\])
+
+No.
+
+### cases:branch(\[blue(50)\], `set(c(struct('$md:blue', 50)))`, ?A89)
+
+- cases:branch(\[blue(50)\], `set(c(struct('$md:blue', 50)))`, cases:open(\[blue(50)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(50)\], ?B89)
+
+- cases:record(cases:open("\[\]"), \[blue(50)\], cases:open(\[blue(50)\]))
+
+### cases:record(cases:open(\[blue(50)\]), \[never green(50)\], none)
+
+No.
+
+### certain blue(50)
+
+No.
+
+### cases:possible(blue(50))
+
+Yes.
+
+### cases:relevant(blue(50), ?C89)
+
+- cases:relevant(blue(50), \[\[green(50), blue(50)\]\])
+
+### cases:gather(\[blue(50)\], \[never blue(50)\], ?D89)
+
+- cases:gather(\[blue(50)\], \[never blue(50)\], \[\[green(50), blue(50)\]\])
+
+### cases:further(\[never green(50)\], \[never blue(50), blue(50)\], \[\[green(50), blue(50)\]\], ?E89)
+
+- cases:further(\[never green(50)\], \[never blue(50), blue(50)\], \[\[green(50), blue(50)\]\], \[\[green(50), blue(50)\]\])
+
+### cases:gather(\[never green(50)\], \[never blue(50), blue(50)\], ?F89)
+
+- cases:gather(\[never green(50)\], \[never blue(50), blue(50)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(50), blue(50), never green(50)\], "\[\]", ?G89)
+
+- cases:further("\[\]", \[never blue(50), blue(50), never green(50)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(50)\], \[green(50), blue(50)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:step(\[never blue(50)\], `set(c(never(struct('$md:blue', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:clash(\[never blue(50)\])
+
+No.
+
+### cases:branch(\[never blue(50)\], `set(c(never(struct('$md:blue', 50))), c(struct('$md:green', 50), struct('$md:blue', 50)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 50)))`, ?H89)
+
+- cases:search(`set(c(struct('$md:green', 50)))`, cases:open(\[green(50)\]))
+
+### cases:step(\[green(50)\], `set(c(struct('$md:green', 50)))`, ?I89)
+
+- cases:step(\[green(50)\], `set(c(struct('$md:green', 50)))`, cases:open(\[green(50)\]))
+
+### cases:clash(\[green(50)\])
+
+No.
+
+### cases:branch(\[green(50)\], `set(c(struct('$md:green', 50)))`, ?J89)
+
+- cases:branch(\[green(50)\], `set(c(struct('$md:green', 50)))`, cases:open(\[green(50)\]))
+
+### cases:record(cases:open("\[\]"), \[green(50)\], ?K89)
+
+- cases:record(cases:open("\[\]"), \[green(50)\], cases:open(\[green(50)\]))
+
+### cases:record(cases:open(\[green(50)\]), \[never blue(50)\], none)
+
+No.
+
+### certain inspect(51)
+
+Yes.
+
+### cases:possible(inspect(51))
+
+Yes.
+
+### certain green(51)
+
+No.
+
+### cases:possible(green(51))
+
+Yes.
+
+### cases:relevant(green(51), ?L89)
+
+- cases:relevant(green(51), \[\[green(51), blue(51)\]\])
+
+### cases:gather(\[green(51)\], \[never green(51)\], ?M89)
+
+- cases:gather(\[green(51)\], \[never green(51)\], \[\[green(51), blue(51)\]\])
+
+### cases:further(\[never blue(51)\], \[never green(51), green(51)\], \[\[green(51), blue(51)\]\], ?N89)
+
+- cases:further(\[never blue(51)\], \[never green(51), green(51)\], \[\[green(51), blue(51)\]\], \[\[green(51), blue(51)\]\])
+
+### cases:gather(\[never blue(51)\], \[never green(51), green(51)\], ?O89)
+
+- cases:gather(\[never blue(51)\], \[never green(51), green(51)\], "\[\]")
+
+### cases:further("\[\]", \[never green(51), green(51), never blue(51)\], "\[\]", ?P89)
+
+- cases:further("\[\]", \[never green(51), green(51), never blue(51)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(51)\], \[green(51), blue(51)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:step(\[never green(51)\], `set(c(never(struct('$md:green', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:clash(\[never green(51)\])
+
+No.
+
+### cases:branch(\[never green(51)\], `set(c(never(struct('$md:green', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 51)))`, ?Q89)
+
+- cases:search(`set(c(struct('$md:blue', 51)))`, cases:open(\[blue(51)\]))
+
+### cases:step(\[blue(51)\], `set(c(struct('$md:blue', 51)))`, ?R89)
+
+- cases:step(\[blue(51)\], `set(c(struct('$md:blue', 51)))`, cases:open(\[blue(51)\]))
+
+### cases:clash(\[blue(51)\])
+
+No.
+
+### cases:branch(\[blue(51)\], `set(c(struct('$md:blue', 51)))`, ?S89)
+
+- cases:branch(\[blue(51)\], `set(c(struct('$md:blue', 51)))`, cases:open(\[blue(51)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(51)\], ?T89)
+
+- cases:record(cases:open("\[\]"), \[blue(51)\], cases:open(\[blue(51)\]))
+
+### cases:record(cases:open(\[blue(51)\]), \[never green(51)\], none)
+
+No.
+
+### certain blue(51)
+
+No.
+
+### cases:possible(blue(51))
+
+Yes.
+
+### cases:relevant(blue(51), ?U89)
+
+- cases:relevant(blue(51), \[\[green(51), blue(51)\]\])
+
+### cases:gather(\[blue(51)\], \[never blue(51)\], ?V89)
+
+- cases:gather(\[blue(51)\], \[never blue(51)\], \[\[green(51), blue(51)\]\])
+
+### cases:further(\[never green(51)\], \[never blue(51), blue(51)\], \[\[green(51), blue(51)\]\], ?W89)
+
+- cases:further(\[never green(51)\], \[never blue(51), blue(51)\], \[\[green(51), blue(51)\]\], \[\[green(51), blue(51)\]\])
+
+### cases:gather(\[never green(51)\], \[never blue(51), blue(51)\], ?X89)
+
+- cases:gather(\[never green(51)\], \[never blue(51), blue(51)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(51), blue(51), never green(51)\], "\[\]", ?Y89)
+
+- cases:further("\[\]", \[never blue(51), blue(51), never green(51)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(51)\], \[green(51), blue(51)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:step(\[never blue(51)\], `set(c(never(struct('$md:blue', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:clash(\[never blue(51)\])
+
+No.
+
+### cases:branch(\[never blue(51)\], `set(c(never(struct('$md:blue', 51))), c(struct('$md:green', 51), struct('$md:blue', 51)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 51)))`, ?Z89)
+
+- cases:search(`set(c(struct('$md:green', 51)))`, cases:open(\[green(51)\]))
+
+### cases:step(\[green(51)\], `set(c(struct('$md:green', 51)))`, ?A90)
+
+- cases:step(\[green(51)\], `set(c(struct('$md:green', 51)))`, cases:open(\[green(51)\]))
+
+### cases:clash(\[green(51)\])
+
+No.
+
+### cases:branch(\[green(51)\], `set(c(struct('$md:green', 51)))`, ?B90)
+
+- cases:branch(\[green(51)\], `set(c(struct('$md:green', 51)))`, cases:open(\[green(51)\]))
+
+### cases:record(cases:open("\[\]"), \[green(51)\], ?C90)
+
+- cases:record(cases:open("\[\]"), \[green(51)\], cases:open(\[green(51)\]))
+
+### cases:record(cases:open(\[green(51)\]), \[never blue(51)\], none)
+
+No.
+
+### certain inspect(52)
+
+Yes.
+
+### cases:possible(inspect(52))
+
+Yes.
+
+### certain green(52)
+
+No.
+
+### cases:possible(green(52))
+
+Yes.
+
+### cases:relevant(green(52), ?D90)
+
+- cases:relevant(green(52), \[\[green(52), blue(52)\]\])
+
+### cases:gather(\[green(52)\], \[never green(52)\], ?E90)
+
+- cases:gather(\[green(52)\], \[never green(52)\], \[\[green(52), blue(52)\]\])
+
+### cases:further(\[never blue(52)\], \[never green(52), green(52)\], \[\[green(52), blue(52)\]\], ?F90)
+
+- cases:further(\[never blue(52)\], \[never green(52), green(52)\], \[\[green(52), blue(52)\]\], \[\[green(52), blue(52)\]\])
+
+### cases:gather(\[never blue(52)\], \[never green(52), green(52)\], ?G90)
+
+- cases:gather(\[never blue(52)\], \[never green(52), green(52)\], "\[\]")
+
+### cases:further("\[\]", \[never green(52), green(52), never blue(52)\], "\[\]", ?H90)
+
+- cases:further("\[\]", \[never green(52), green(52), never blue(52)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(52)\], \[green(52), blue(52)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:step(\[never green(52)\], `set(c(never(struct('$md:green', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:clash(\[never green(52)\])
+
+No.
+
+### cases:branch(\[never green(52)\], `set(c(never(struct('$md:green', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 52)))`, ?I90)
+
+- cases:search(`set(c(struct('$md:blue', 52)))`, cases:open(\[blue(52)\]))
+
+### cases:step(\[blue(52)\], `set(c(struct('$md:blue', 52)))`, ?J90)
+
+- cases:step(\[blue(52)\], `set(c(struct('$md:blue', 52)))`, cases:open(\[blue(52)\]))
+
+### cases:clash(\[blue(52)\])
+
+No.
+
+### cases:branch(\[blue(52)\], `set(c(struct('$md:blue', 52)))`, ?K90)
+
+- cases:branch(\[blue(52)\], `set(c(struct('$md:blue', 52)))`, cases:open(\[blue(52)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(52)\], ?L90)
+
+- cases:record(cases:open("\[\]"), \[blue(52)\], cases:open(\[blue(52)\]))
+
+### cases:record(cases:open(\[blue(52)\]), \[never green(52)\], none)
+
+No.
+
+### certain blue(52)
+
+No.
+
+### cases:possible(blue(52))
+
+Yes.
+
+### cases:relevant(blue(52), ?M90)
+
+- cases:relevant(blue(52), \[\[green(52), blue(52)\]\])
+
+### cases:gather(\[blue(52)\], \[never blue(52)\], ?N90)
+
+- cases:gather(\[blue(52)\], \[never blue(52)\], \[\[green(52), blue(52)\]\])
+
+### cases:further(\[never green(52)\], \[never blue(52), blue(52)\], \[\[green(52), blue(52)\]\], ?O90)
+
+- cases:further(\[never green(52)\], \[never blue(52), blue(52)\], \[\[green(52), blue(52)\]\], \[\[green(52), blue(52)\]\])
+
+### cases:gather(\[never green(52)\], \[never blue(52), blue(52)\], ?P90)
+
+- cases:gather(\[never green(52)\], \[never blue(52), blue(52)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(52), blue(52), never green(52)\], "\[\]", ?Q90)
+
+- cases:further("\[\]", \[never blue(52), blue(52), never green(52)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(52)\], \[green(52), blue(52)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:step(\[never blue(52)\], `set(c(never(struct('$md:blue', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:clash(\[never blue(52)\])
+
+No.
+
+### cases:branch(\[never blue(52)\], `set(c(never(struct('$md:blue', 52))), c(struct('$md:green', 52), struct('$md:blue', 52)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 52)))`, ?R90)
+
+- cases:search(`set(c(struct('$md:green', 52)))`, cases:open(\[green(52)\]))
+
+### cases:step(\[green(52)\], `set(c(struct('$md:green', 52)))`, ?S90)
+
+- cases:step(\[green(52)\], `set(c(struct('$md:green', 52)))`, cases:open(\[green(52)\]))
+
+### cases:clash(\[green(52)\])
+
+No.
+
+### cases:branch(\[green(52)\], `set(c(struct('$md:green', 52)))`, ?T90)
+
+- cases:branch(\[green(52)\], `set(c(struct('$md:green', 52)))`, cases:open(\[green(52)\]))
+
+### cases:record(cases:open("\[\]"), \[green(52)\], ?U90)
+
+- cases:record(cases:open("\[\]"), \[green(52)\], cases:open(\[green(52)\]))
+
+### cases:record(cases:open(\[green(52)\]), \[never blue(52)\], none)
+
+No.
+
+### certain inspect(53)
+
+Yes.
+
+### cases:possible(inspect(53))
+
+Yes.
+
+### certain green(53)
+
+No.
+
+### cases:possible(green(53))
+
+Yes.
+
+### cases:relevant(green(53), ?V90)
+
+- cases:relevant(green(53), \[\[green(53), blue(53)\]\])
+
+### cases:gather(\[green(53)\], \[never green(53)\], ?W90)
+
+- cases:gather(\[green(53)\], \[never green(53)\], \[\[green(53), blue(53)\]\])
+
+### cases:further(\[never blue(53)\], \[never green(53), green(53)\], \[\[green(53), blue(53)\]\], ?X90)
+
+- cases:further(\[never blue(53)\], \[never green(53), green(53)\], \[\[green(53), blue(53)\]\], \[\[green(53), blue(53)\]\])
+
+### cases:gather(\[never blue(53)\], \[never green(53), green(53)\], ?Y90)
+
+- cases:gather(\[never blue(53)\], \[never green(53), green(53)\], "\[\]")
+
+### cases:further("\[\]", \[never green(53), green(53), never blue(53)\], "\[\]", ?Z90)
+
+- cases:further("\[\]", \[never green(53), green(53), never blue(53)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(53)\], \[green(53), blue(53)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:step(\[never green(53)\], `set(c(never(struct('$md:green', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:clash(\[never green(53)\])
+
+No.
+
+### cases:branch(\[never green(53)\], `set(c(never(struct('$md:green', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 53)))`, ?A91)
+
+- cases:search(`set(c(struct('$md:blue', 53)))`, cases:open(\[blue(53)\]))
+
+### cases:step(\[blue(53)\], `set(c(struct('$md:blue', 53)))`, ?B91)
+
+- cases:step(\[blue(53)\], `set(c(struct('$md:blue', 53)))`, cases:open(\[blue(53)\]))
+
+### cases:clash(\[blue(53)\])
+
+No.
+
+### cases:branch(\[blue(53)\], `set(c(struct('$md:blue', 53)))`, ?C91)
+
+- cases:branch(\[blue(53)\], `set(c(struct('$md:blue', 53)))`, cases:open(\[blue(53)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(53)\], ?D91)
+
+- cases:record(cases:open("\[\]"), \[blue(53)\], cases:open(\[blue(53)\]))
+
+### cases:record(cases:open(\[blue(53)\]), \[never green(53)\], none)
+
+No.
+
+### certain blue(53)
+
+No.
+
+### cases:possible(blue(53))
+
+Yes.
+
+### cases:relevant(blue(53), ?E91)
+
+- cases:relevant(blue(53), \[\[green(53), blue(53)\]\])
+
+### cases:gather(\[blue(53)\], \[never blue(53)\], ?F91)
+
+- cases:gather(\[blue(53)\], \[never blue(53)\], \[\[green(53), blue(53)\]\])
+
+### cases:further(\[never green(53)\], \[never blue(53), blue(53)\], \[\[green(53), blue(53)\]\], ?G91)
+
+- cases:further(\[never green(53)\], \[never blue(53), blue(53)\], \[\[green(53), blue(53)\]\], \[\[green(53), blue(53)\]\])
+
+### cases:gather(\[never green(53)\], \[never blue(53), blue(53)\], ?H91)
+
+- cases:gather(\[never green(53)\], \[never blue(53), blue(53)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(53), blue(53), never green(53)\], "\[\]", ?I91)
+
+- cases:further("\[\]", \[never blue(53), blue(53), never green(53)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(53)\], \[green(53), blue(53)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:step(\[never blue(53)\], `set(c(never(struct('$md:blue', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:clash(\[never blue(53)\])
+
+No.
+
+### cases:branch(\[never blue(53)\], `set(c(never(struct('$md:blue', 53))), c(struct('$md:green', 53), struct('$md:blue', 53)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 53)))`, ?J91)
+
+- cases:search(`set(c(struct('$md:green', 53)))`, cases:open(\[green(53)\]))
+
+### cases:step(\[green(53)\], `set(c(struct('$md:green', 53)))`, ?K91)
+
+- cases:step(\[green(53)\], `set(c(struct('$md:green', 53)))`, cases:open(\[green(53)\]))
+
+### cases:clash(\[green(53)\])
+
+No.
+
+### cases:branch(\[green(53)\], `set(c(struct('$md:green', 53)))`, ?L91)
+
+- cases:branch(\[green(53)\], `set(c(struct('$md:green', 53)))`, cases:open(\[green(53)\]))
+
+### cases:record(cases:open("\[\]"), \[green(53)\], ?M91)
+
+- cases:record(cases:open("\[\]"), \[green(53)\], cases:open(\[green(53)\]))
+
+### cases:record(cases:open(\[green(53)\]), \[never blue(53)\], none)
+
+No.
+
+### certain inspect(54)
+
+Yes.
+
+### cases:possible(inspect(54))
+
+Yes.
+
+### certain green(54)
+
+No.
+
+### cases:possible(green(54))
+
+Yes.
+
+### cases:relevant(green(54), ?N91)
+
+- cases:relevant(green(54), \[\[green(54), blue(54)\]\])
+
+### cases:gather(\[green(54)\], \[never green(54)\], ?O91)
+
+- cases:gather(\[green(54)\], \[never green(54)\], \[\[green(54), blue(54)\]\])
+
+### cases:further(\[never blue(54)\], \[never green(54), green(54)\], \[\[green(54), blue(54)\]\], ?P91)
+
+- cases:further(\[never blue(54)\], \[never green(54), green(54)\], \[\[green(54), blue(54)\]\], \[\[green(54), blue(54)\]\])
+
+### cases:gather(\[never blue(54)\], \[never green(54), green(54)\], ?Q91)
+
+- cases:gather(\[never blue(54)\], \[never green(54), green(54)\], "\[\]")
+
+### cases:further("\[\]", \[never green(54), green(54), never blue(54)\], "\[\]", ?R91)
+
+- cases:further("\[\]", \[never green(54), green(54), never blue(54)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(54)\], \[green(54), blue(54)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:step(\[never green(54)\], `set(c(never(struct('$md:green', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:clash(\[never green(54)\])
+
+No.
+
+### cases:branch(\[never green(54)\], `set(c(never(struct('$md:green', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 54)))`, ?S91)
+
+- cases:search(`set(c(struct('$md:blue', 54)))`, cases:open(\[blue(54)\]))
+
+### cases:step(\[blue(54)\], `set(c(struct('$md:blue', 54)))`, ?T91)
+
+- cases:step(\[blue(54)\], `set(c(struct('$md:blue', 54)))`, cases:open(\[blue(54)\]))
+
+### cases:clash(\[blue(54)\])
+
+No.
+
+### cases:branch(\[blue(54)\], `set(c(struct('$md:blue', 54)))`, ?U91)
+
+- cases:branch(\[blue(54)\], `set(c(struct('$md:blue', 54)))`, cases:open(\[blue(54)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(54)\], ?V91)
+
+- cases:record(cases:open("\[\]"), \[blue(54)\], cases:open(\[blue(54)\]))
+
+### cases:record(cases:open(\[blue(54)\]), \[never green(54)\], none)
+
+No.
+
+### certain blue(54)
+
+No.
+
+### cases:possible(blue(54))
+
+Yes.
+
+### cases:relevant(blue(54), ?W91)
+
+- cases:relevant(blue(54), \[\[green(54), blue(54)\]\])
+
+### cases:gather(\[blue(54)\], \[never blue(54)\], ?X91)
+
+- cases:gather(\[blue(54)\], \[never blue(54)\], \[\[green(54), blue(54)\]\])
+
+### cases:further(\[never green(54)\], \[never blue(54), blue(54)\], \[\[green(54), blue(54)\]\], ?Y91)
+
+- cases:further(\[never green(54)\], \[never blue(54), blue(54)\], \[\[green(54), blue(54)\]\], \[\[green(54), blue(54)\]\])
+
+### cases:gather(\[never green(54)\], \[never blue(54), blue(54)\], ?Z91)
+
+- cases:gather(\[never green(54)\], \[never blue(54), blue(54)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(54), blue(54), never green(54)\], "\[\]", ?A92)
+
+- cases:further("\[\]", \[never blue(54), blue(54), never green(54)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(54)\], \[green(54), blue(54)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:step(\[never blue(54)\], `set(c(never(struct('$md:blue', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:clash(\[never blue(54)\])
+
+No.
+
+### cases:branch(\[never blue(54)\], `set(c(never(struct('$md:blue', 54))), c(struct('$md:green', 54), struct('$md:blue', 54)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 54)))`, ?B92)
+
+- cases:search(`set(c(struct('$md:green', 54)))`, cases:open(\[green(54)\]))
+
+### cases:step(\[green(54)\], `set(c(struct('$md:green', 54)))`, ?C92)
+
+- cases:step(\[green(54)\], `set(c(struct('$md:green', 54)))`, cases:open(\[green(54)\]))
+
+### cases:clash(\[green(54)\])
+
+No.
+
+### cases:branch(\[green(54)\], `set(c(struct('$md:green', 54)))`, ?D92)
+
+- cases:branch(\[green(54)\], `set(c(struct('$md:green', 54)))`, cases:open(\[green(54)\]))
+
+### cases:record(cases:open("\[\]"), \[green(54)\], ?E92)
+
+- cases:record(cases:open("\[\]"), \[green(54)\], cases:open(\[green(54)\]))
+
+### cases:record(cases:open(\[green(54)\]), \[never blue(54)\], none)
+
+No.
+
+### certain inspect(55)
+
+Yes.
+
+### cases:possible(inspect(55))
+
+Yes.
+
+### certain green(55)
+
+No.
+
+### cases:possible(green(55))
+
+Yes.
+
+### cases:relevant(green(55), ?F92)
+
+- cases:relevant(green(55), \[\[green(55), blue(55)\]\])
+
+### cases:gather(\[green(55)\], \[never green(55)\], ?G92)
+
+- cases:gather(\[green(55)\], \[never green(55)\], \[\[green(55), blue(55)\]\])
+
+### cases:further(\[never blue(55)\], \[never green(55), green(55)\], \[\[green(55), blue(55)\]\], ?H92)
+
+- cases:further(\[never blue(55)\], \[never green(55), green(55)\], \[\[green(55), blue(55)\]\], \[\[green(55), blue(55)\]\])
+
+### cases:gather(\[never blue(55)\], \[never green(55), green(55)\], ?I92)
+
+- cases:gather(\[never blue(55)\], \[never green(55), green(55)\], "\[\]")
+
+### cases:further("\[\]", \[never green(55), green(55), never blue(55)\], "\[\]", ?J92)
+
+- cases:further("\[\]", \[never green(55), green(55), never blue(55)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(55)\], \[green(55), blue(55)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:step(\[never green(55)\], `set(c(never(struct('$md:green', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:clash(\[never green(55)\])
+
+No.
+
+### cases:branch(\[never green(55)\], `set(c(never(struct('$md:green', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 55)))`, ?K92)
+
+- cases:search(`set(c(struct('$md:blue', 55)))`, cases:open(\[blue(55)\]))
+
+### cases:step(\[blue(55)\], `set(c(struct('$md:blue', 55)))`, ?L92)
+
+- cases:step(\[blue(55)\], `set(c(struct('$md:blue', 55)))`, cases:open(\[blue(55)\]))
+
+### cases:clash(\[blue(55)\])
+
+No.
+
+### cases:branch(\[blue(55)\], `set(c(struct('$md:blue', 55)))`, ?M92)
+
+- cases:branch(\[blue(55)\], `set(c(struct('$md:blue', 55)))`, cases:open(\[blue(55)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(55)\], ?N92)
+
+- cases:record(cases:open("\[\]"), \[blue(55)\], cases:open(\[blue(55)\]))
+
+### cases:record(cases:open(\[blue(55)\]), \[never green(55)\], none)
+
+No.
+
+### certain blue(55)
+
+No.
+
+### cases:possible(blue(55))
+
+Yes.
+
+### cases:relevant(blue(55), ?O92)
+
+- cases:relevant(blue(55), \[\[green(55), blue(55)\]\])
+
+### cases:gather(\[blue(55)\], \[never blue(55)\], ?P92)
+
+- cases:gather(\[blue(55)\], \[never blue(55)\], \[\[green(55), blue(55)\]\])
+
+### cases:further(\[never green(55)\], \[never blue(55), blue(55)\], \[\[green(55), blue(55)\]\], ?Q92)
+
+- cases:further(\[never green(55)\], \[never blue(55), blue(55)\], \[\[green(55), blue(55)\]\], \[\[green(55), blue(55)\]\])
+
+### cases:gather(\[never green(55)\], \[never blue(55), blue(55)\], ?R92)
+
+- cases:gather(\[never green(55)\], \[never blue(55), blue(55)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(55), blue(55), never green(55)\], "\[\]", ?S92)
+
+- cases:further("\[\]", \[never blue(55), blue(55), never green(55)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(55)\], \[green(55), blue(55)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:step(\[never blue(55)\], `set(c(never(struct('$md:blue', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:clash(\[never blue(55)\])
+
+No.
+
+### cases:branch(\[never blue(55)\], `set(c(never(struct('$md:blue', 55))), c(struct('$md:green', 55), struct('$md:blue', 55)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 55)))`, ?T92)
+
+- cases:search(`set(c(struct('$md:green', 55)))`, cases:open(\[green(55)\]))
+
+### cases:step(\[green(55)\], `set(c(struct('$md:green', 55)))`, ?U92)
+
+- cases:step(\[green(55)\], `set(c(struct('$md:green', 55)))`, cases:open(\[green(55)\]))
+
+### cases:clash(\[green(55)\])
+
+No.
+
+### cases:branch(\[green(55)\], `set(c(struct('$md:green', 55)))`, ?V92)
+
+- cases:branch(\[green(55)\], `set(c(struct('$md:green', 55)))`, cases:open(\[green(55)\]))
+
+### cases:record(cases:open("\[\]"), \[green(55)\], ?W92)
+
+- cases:record(cases:open("\[\]"), \[green(55)\], cases:open(\[green(55)\]))
+
+### cases:record(cases:open(\[green(55)\]), \[never blue(55)\], none)
+
+No.
+
+### certain inspect(56)
+
+Yes.
+
+### cases:possible(inspect(56))
+
+Yes.
+
+### certain green(56)
+
+No.
+
+### cases:possible(green(56))
+
+Yes.
+
+### cases:relevant(green(56), ?X92)
+
+- cases:relevant(green(56), \[\[green(56), blue(56)\]\])
+
+### cases:gather(\[green(56)\], \[never green(56)\], ?Y92)
+
+- cases:gather(\[green(56)\], \[never green(56)\], \[\[green(56), blue(56)\]\])
+
+### cases:further(\[never blue(56)\], \[never green(56), green(56)\], \[\[green(56), blue(56)\]\], ?Z92)
+
+- cases:further(\[never blue(56)\], \[never green(56), green(56)\], \[\[green(56), blue(56)\]\], \[\[green(56), blue(56)\]\])
+
+### cases:gather(\[never blue(56)\], \[never green(56), green(56)\], ?A93)
+
+- cases:gather(\[never blue(56)\], \[never green(56), green(56)\], "\[\]")
+
+### cases:further("\[\]", \[never green(56), green(56), never blue(56)\], "\[\]", ?B93)
+
+- cases:further("\[\]", \[never green(56), green(56), never blue(56)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(56)\], \[green(56), blue(56)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:step(\[never green(56)\], `set(c(never(struct('$md:green', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:clash(\[never green(56)\])
+
+No.
+
+### cases:branch(\[never green(56)\], `set(c(never(struct('$md:green', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 56)))`, ?C93)
+
+- cases:search(`set(c(struct('$md:blue', 56)))`, cases:open(\[blue(56)\]))
+
+### cases:step(\[blue(56)\], `set(c(struct('$md:blue', 56)))`, ?D93)
+
+- cases:step(\[blue(56)\], `set(c(struct('$md:blue', 56)))`, cases:open(\[blue(56)\]))
+
+### cases:clash(\[blue(56)\])
+
+No.
+
+### cases:branch(\[blue(56)\], `set(c(struct('$md:blue', 56)))`, ?E93)
+
+- cases:branch(\[blue(56)\], `set(c(struct('$md:blue', 56)))`, cases:open(\[blue(56)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(56)\], ?F93)
+
+- cases:record(cases:open("\[\]"), \[blue(56)\], cases:open(\[blue(56)\]))
+
+### cases:record(cases:open(\[blue(56)\]), \[never green(56)\], none)
+
+No.
+
+### certain blue(56)
+
+No.
+
+### cases:possible(blue(56))
+
+Yes.
+
+### cases:relevant(blue(56), ?G93)
+
+- cases:relevant(blue(56), \[\[green(56), blue(56)\]\])
+
+### cases:gather(\[blue(56)\], \[never blue(56)\], ?H93)
+
+- cases:gather(\[blue(56)\], \[never blue(56)\], \[\[green(56), blue(56)\]\])
+
+### cases:further(\[never green(56)\], \[never blue(56), blue(56)\], \[\[green(56), blue(56)\]\], ?I93)
+
+- cases:further(\[never green(56)\], \[never blue(56), blue(56)\], \[\[green(56), blue(56)\]\], \[\[green(56), blue(56)\]\])
+
+### cases:gather(\[never green(56)\], \[never blue(56), blue(56)\], ?J93)
+
+- cases:gather(\[never green(56)\], \[never blue(56), blue(56)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(56), blue(56), never green(56)\], "\[\]", ?K93)
+
+- cases:further("\[\]", \[never blue(56), blue(56), never green(56)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(56)\], \[green(56), blue(56)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:step(\[never blue(56)\], `set(c(never(struct('$md:blue', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:clash(\[never blue(56)\])
+
+No.
+
+### cases:branch(\[never blue(56)\], `set(c(never(struct('$md:blue', 56))), c(struct('$md:green', 56), struct('$md:blue', 56)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 56)))`, ?L93)
+
+- cases:search(`set(c(struct('$md:green', 56)))`, cases:open(\[green(56)\]))
+
+### cases:step(\[green(56)\], `set(c(struct('$md:green', 56)))`, ?M93)
+
+- cases:step(\[green(56)\], `set(c(struct('$md:green', 56)))`, cases:open(\[green(56)\]))
+
+### cases:clash(\[green(56)\])
+
+No.
+
+### cases:branch(\[green(56)\], `set(c(struct('$md:green', 56)))`, ?N93)
+
+- cases:branch(\[green(56)\], `set(c(struct('$md:green', 56)))`, cases:open(\[green(56)\]))
+
+### cases:record(cases:open("\[\]"), \[green(56)\], ?O93)
+
+- cases:record(cases:open("\[\]"), \[green(56)\], cases:open(\[green(56)\]))
+
+### cases:record(cases:open(\[green(56)\]), \[never blue(56)\], none)
+
+No.
+
+### certain inspect(57)
+
+Yes.
+
+### cases:possible(inspect(57))
+
+Yes.
+
+### certain green(57)
+
+No.
+
+### cases:possible(green(57))
+
+Yes.
+
+### cases:relevant(green(57), ?P93)
+
+- cases:relevant(green(57), \[\[green(57), blue(57)\]\])
+
+### cases:gather(\[green(57)\], \[never green(57)\], ?Q93)
+
+- cases:gather(\[green(57)\], \[never green(57)\], \[\[green(57), blue(57)\]\])
+
+### cases:further(\[never blue(57)\], \[never green(57), green(57)\], \[\[green(57), blue(57)\]\], ?R93)
+
+- cases:further(\[never blue(57)\], \[never green(57), green(57)\], \[\[green(57), blue(57)\]\], \[\[green(57), blue(57)\]\])
+
+### cases:gather(\[never blue(57)\], \[never green(57), green(57)\], ?S93)
+
+- cases:gather(\[never blue(57)\], \[never green(57), green(57)\], "\[\]")
+
+### cases:further("\[\]", \[never green(57), green(57), never blue(57)\], "\[\]", ?T93)
+
+- cases:further("\[\]", \[never green(57), green(57), never blue(57)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(57)\], \[green(57), blue(57)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:step(\[never green(57)\], `set(c(never(struct('$md:green', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:clash(\[never green(57)\])
+
+No.
+
+### cases:branch(\[never green(57)\], `set(c(never(struct('$md:green', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 57)))`, ?U93)
+
+- cases:search(`set(c(struct('$md:blue', 57)))`, cases:open(\[blue(57)\]))
+
+### cases:step(\[blue(57)\], `set(c(struct('$md:blue', 57)))`, ?V93)
+
+- cases:step(\[blue(57)\], `set(c(struct('$md:blue', 57)))`, cases:open(\[blue(57)\]))
+
+### cases:clash(\[blue(57)\])
+
+No.
+
+### cases:branch(\[blue(57)\], `set(c(struct('$md:blue', 57)))`, ?W93)
+
+- cases:branch(\[blue(57)\], `set(c(struct('$md:blue', 57)))`, cases:open(\[blue(57)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(57)\], ?X93)
+
+- cases:record(cases:open("\[\]"), \[blue(57)\], cases:open(\[blue(57)\]))
+
+### cases:record(cases:open(\[blue(57)\]), \[never green(57)\], none)
+
+No.
+
+### certain blue(57)
+
+No.
+
+### cases:possible(blue(57))
+
+Yes.
+
+### cases:relevant(blue(57), ?Y93)
+
+- cases:relevant(blue(57), \[\[green(57), blue(57)\]\])
+
+### cases:gather(\[blue(57)\], \[never blue(57)\], ?Z93)
+
+- cases:gather(\[blue(57)\], \[never blue(57)\], \[\[green(57), blue(57)\]\])
+
+### cases:further(\[never green(57)\], \[never blue(57), blue(57)\], \[\[green(57), blue(57)\]\], ?A94)
+
+- cases:further(\[never green(57)\], \[never blue(57), blue(57)\], \[\[green(57), blue(57)\]\], \[\[green(57), blue(57)\]\])
+
+### cases:gather(\[never green(57)\], \[never blue(57), blue(57)\], ?B94)
+
+- cases:gather(\[never green(57)\], \[never blue(57), blue(57)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(57), blue(57), never green(57)\], "\[\]", ?C94)
+
+- cases:further("\[\]", \[never blue(57), blue(57), never green(57)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(57)\], \[green(57), blue(57)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:step(\[never blue(57)\], `set(c(never(struct('$md:blue', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:clash(\[never blue(57)\])
+
+No.
+
+### cases:branch(\[never blue(57)\], `set(c(never(struct('$md:blue', 57))), c(struct('$md:green', 57), struct('$md:blue', 57)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 57)))`, ?D94)
+
+- cases:search(`set(c(struct('$md:green', 57)))`, cases:open(\[green(57)\]))
+
+### cases:step(\[green(57)\], `set(c(struct('$md:green', 57)))`, ?E94)
+
+- cases:step(\[green(57)\], `set(c(struct('$md:green', 57)))`, cases:open(\[green(57)\]))
+
+### cases:clash(\[green(57)\])
+
+No.
+
+### cases:branch(\[green(57)\], `set(c(struct('$md:green', 57)))`, ?F94)
+
+- cases:branch(\[green(57)\], `set(c(struct('$md:green', 57)))`, cases:open(\[green(57)\]))
+
+### cases:record(cases:open("\[\]"), \[green(57)\], ?G94)
+
+- cases:record(cases:open("\[\]"), \[green(57)\], cases:open(\[green(57)\]))
+
+### cases:record(cases:open(\[green(57)\]), \[never blue(57)\], none)
+
+No.
+
+### certain inspect(58)
+
+Yes.
+
+### cases:possible(inspect(58))
+
+Yes.
+
+### certain green(58)
+
+No.
+
+### cases:possible(green(58))
+
+Yes.
+
+### cases:relevant(green(58), ?H94)
+
+- cases:relevant(green(58), \[\[green(58), blue(58)\]\])
+
+### cases:gather(\[green(58)\], \[never green(58)\], ?I94)
+
+- cases:gather(\[green(58)\], \[never green(58)\], \[\[green(58), blue(58)\]\])
+
+### cases:further(\[never blue(58)\], \[never green(58), green(58)\], \[\[green(58), blue(58)\]\], ?J94)
+
+- cases:further(\[never blue(58)\], \[never green(58), green(58)\], \[\[green(58), blue(58)\]\], \[\[green(58), blue(58)\]\])
+
+### cases:gather(\[never blue(58)\], \[never green(58), green(58)\], ?K94)
+
+- cases:gather(\[never blue(58)\], \[never green(58), green(58)\], "\[\]")
+
+### cases:further("\[\]", \[never green(58), green(58), never blue(58)\], "\[\]", ?L94)
+
+- cases:further("\[\]", \[never green(58), green(58), never blue(58)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(58)\], \[green(58), blue(58)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:step(\[never green(58)\], `set(c(never(struct('$md:green', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:clash(\[never green(58)\])
+
+No.
+
+### cases:branch(\[never green(58)\], `set(c(never(struct('$md:green', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 58)))`, ?M94)
+
+- cases:search(`set(c(struct('$md:blue', 58)))`, cases:open(\[blue(58)\]))
+
+### cases:step(\[blue(58)\], `set(c(struct('$md:blue', 58)))`, ?N94)
+
+- cases:step(\[blue(58)\], `set(c(struct('$md:blue', 58)))`, cases:open(\[blue(58)\]))
+
+### cases:clash(\[blue(58)\])
+
+No.
+
+### cases:branch(\[blue(58)\], `set(c(struct('$md:blue', 58)))`, ?O94)
+
+- cases:branch(\[blue(58)\], `set(c(struct('$md:blue', 58)))`, cases:open(\[blue(58)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(58)\], ?P94)
+
+- cases:record(cases:open("\[\]"), \[blue(58)\], cases:open(\[blue(58)\]))
+
+### cases:record(cases:open(\[blue(58)\]), \[never green(58)\], none)
+
+No.
+
+### certain blue(58)
+
+No.
+
+### cases:possible(blue(58))
+
+Yes.
+
+### cases:relevant(blue(58), ?Q94)
+
+- cases:relevant(blue(58), \[\[green(58), blue(58)\]\])
+
+### cases:gather(\[blue(58)\], \[never blue(58)\], ?R94)
+
+- cases:gather(\[blue(58)\], \[never blue(58)\], \[\[green(58), blue(58)\]\])
+
+### cases:further(\[never green(58)\], \[never blue(58), blue(58)\], \[\[green(58), blue(58)\]\], ?S94)
+
+- cases:further(\[never green(58)\], \[never blue(58), blue(58)\], \[\[green(58), blue(58)\]\], \[\[green(58), blue(58)\]\])
+
+### cases:gather(\[never green(58)\], \[never blue(58), blue(58)\], ?T94)
+
+- cases:gather(\[never green(58)\], \[never blue(58), blue(58)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(58), blue(58), never green(58)\], "\[\]", ?U94)
+
+- cases:further("\[\]", \[never blue(58), blue(58), never green(58)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(58)\], \[green(58), blue(58)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:step(\[never blue(58)\], `set(c(never(struct('$md:blue', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:clash(\[never blue(58)\])
+
+No.
+
+### cases:branch(\[never blue(58)\], `set(c(never(struct('$md:blue', 58))), c(struct('$md:green', 58), struct('$md:blue', 58)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 58)))`, ?V94)
+
+- cases:search(`set(c(struct('$md:green', 58)))`, cases:open(\[green(58)\]))
+
+### cases:step(\[green(58)\], `set(c(struct('$md:green', 58)))`, ?W94)
+
+- cases:step(\[green(58)\], `set(c(struct('$md:green', 58)))`, cases:open(\[green(58)\]))
+
+### cases:clash(\[green(58)\])
+
+No.
+
+### cases:branch(\[green(58)\], `set(c(struct('$md:green', 58)))`, ?X94)
+
+- cases:branch(\[green(58)\], `set(c(struct('$md:green', 58)))`, cases:open(\[green(58)\]))
+
+### cases:record(cases:open("\[\]"), \[green(58)\], ?Y94)
+
+- cases:record(cases:open("\[\]"), \[green(58)\], cases:open(\[green(58)\]))
+
+### cases:record(cases:open(\[green(58)\]), \[never blue(58)\], none)
+
+No.
+
+### certain inspect(59)
+
+Yes.
+
+### cases:possible(inspect(59))
+
+Yes.
+
+### certain green(59)
+
+No.
+
+### cases:possible(green(59))
+
+Yes.
+
+### cases:relevant(green(59), ?Z94)
+
+- cases:relevant(green(59), \[\[green(59), blue(59)\]\])
+
+### cases:gather(\[green(59)\], \[never green(59)\], ?A95)
+
+- cases:gather(\[green(59)\], \[never green(59)\], \[\[green(59), blue(59)\]\])
+
+### cases:further(\[never blue(59)\], \[never green(59), green(59)\], \[\[green(59), blue(59)\]\], ?B95)
+
+- cases:further(\[never blue(59)\], \[never green(59), green(59)\], \[\[green(59), blue(59)\]\], \[\[green(59), blue(59)\]\])
+
+### cases:gather(\[never blue(59)\], \[never green(59), green(59)\], ?C95)
+
+- cases:gather(\[never blue(59)\], \[never green(59), green(59)\], "\[\]")
+
+### cases:further("\[\]", \[never green(59), green(59), never blue(59)\], "\[\]", ?D95)
+
+- cases:further("\[\]", \[never green(59), green(59), never blue(59)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(59)\], \[green(59), blue(59)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:step(\[never green(59)\], `set(c(never(struct('$md:green', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:clash(\[never green(59)\])
+
+No.
+
+### cases:branch(\[never green(59)\], `set(c(never(struct('$md:green', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 59)))`, ?E95)
+
+- cases:search(`set(c(struct('$md:blue', 59)))`, cases:open(\[blue(59)\]))
+
+### cases:step(\[blue(59)\], `set(c(struct('$md:blue', 59)))`, ?F95)
+
+- cases:step(\[blue(59)\], `set(c(struct('$md:blue', 59)))`, cases:open(\[blue(59)\]))
+
+### cases:clash(\[blue(59)\])
+
+No.
+
+### cases:branch(\[blue(59)\], `set(c(struct('$md:blue', 59)))`, ?G95)
+
+- cases:branch(\[blue(59)\], `set(c(struct('$md:blue', 59)))`, cases:open(\[blue(59)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(59)\], ?H95)
+
+- cases:record(cases:open("\[\]"), \[blue(59)\], cases:open(\[blue(59)\]))
+
+### cases:record(cases:open(\[blue(59)\]), \[never green(59)\], none)
+
+No.
+
+### certain blue(59)
+
+No.
+
+### cases:possible(blue(59))
+
+Yes.
+
+### cases:relevant(blue(59), ?I95)
+
+- cases:relevant(blue(59), \[\[green(59), blue(59)\]\])
+
+### cases:gather(\[blue(59)\], \[never blue(59)\], ?J95)
+
+- cases:gather(\[blue(59)\], \[never blue(59)\], \[\[green(59), blue(59)\]\])
+
+### cases:further(\[never green(59)\], \[never blue(59), blue(59)\], \[\[green(59), blue(59)\]\], ?K95)
+
+- cases:further(\[never green(59)\], \[never blue(59), blue(59)\], \[\[green(59), blue(59)\]\], \[\[green(59), blue(59)\]\])
+
+### cases:gather(\[never green(59)\], \[never blue(59), blue(59)\], ?L95)
+
+- cases:gather(\[never green(59)\], \[never blue(59), blue(59)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(59), blue(59), never green(59)\], "\[\]", ?M95)
+
+- cases:further("\[\]", \[never blue(59), blue(59), never green(59)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(59)\], \[green(59), blue(59)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:step(\[never blue(59)\], `set(c(never(struct('$md:blue', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:clash(\[never blue(59)\])
+
+No.
+
+### cases:branch(\[never blue(59)\], `set(c(never(struct('$md:blue', 59))), c(struct('$md:green', 59), struct('$md:blue', 59)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 59)))`, ?N95)
+
+- cases:search(`set(c(struct('$md:green', 59)))`, cases:open(\[green(59)\]))
+
+### cases:step(\[green(59)\], `set(c(struct('$md:green', 59)))`, ?O95)
+
+- cases:step(\[green(59)\], `set(c(struct('$md:green', 59)))`, cases:open(\[green(59)\]))
+
+### cases:clash(\[green(59)\])
+
+No.
+
+### cases:branch(\[green(59)\], `set(c(struct('$md:green', 59)))`, ?P95)
+
+- cases:branch(\[green(59)\], `set(c(struct('$md:green', 59)))`, cases:open(\[green(59)\]))
+
+### cases:record(cases:open("\[\]"), \[green(59)\], ?Q95)
+
+- cases:record(cases:open("\[\]"), \[green(59)\], cases:open(\[green(59)\]))
+
+### cases:record(cases:open(\[green(59)\]), \[never blue(59)\], none)
+
+No.
+
+### certain inspect(60)
+
+Yes.
+
+### cases:possible(inspect(60))
+
+Yes.
+
+### certain green(60)
+
+No.
+
+### cases:possible(green(60))
+
+Yes.
+
+### cases:relevant(green(60), ?R95)
+
+- cases:relevant(green(60), \[\[green(60), blue(60)\]\])
+
+### cases:gather(\[green(60)\], \[never green(60)\], ?S95)
+
+- cases:gather(\[green(60)\], \[never green(60)\], \[\[green(60), blue(60)\]\])
+
+### cases:further(\[never blue(60)\], \[never green(60), green(60)\], \[\[green(60), blue(60)\]\], ?T95)
+
+- cases:further(\[never blue(60)\], \[never green(60), green(60)\], \[\[green(60), blue(60)\]\], \[\[green(60), blue(60)\]\])
+
+### cases:gather(\[never blue(60)\], \[never green(60), green(60)\], ?U95)
+
+- cases:gather(\[never blue(60)\], \[never green(60), green(60)\], "\[\]")
+
+### cases:further("\[\]", \[never green(60), green(60), never blue(60)\], "\[\]", ?V95)
+
+- cases:further("\[\]", \[never green(60), green(60), never blue(60)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(60)\], \[green(60), blue(60)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:step(\[never green(60)\], `set(c(never(struct('$md:green', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:clash(\[never green(60)\])
+
+No.
+
+### cases:branch(\[never green(60)\], `set(c(never(struct('$md:green', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 60)))`, ?W95)
+
+- cases:search(`set(c(struct('$md:blue', 60)))`, cases:open(\[blue(60)\]))
+
+### cases:step(\[blue(60)\], `set(c(struct('$md:blue', 60)))`, ?X95)
+
+- cases:step(\[blue(60)\], `set(c(struct('$md:blue', 60)))`, cases:open(\[blue(60)\]))
+
+### cases:clash(\[blue(60)\])
+
+No.
+
+### cases:branch(\[blue(60)\], `set(c(struct('$md:blue', 60)))`, ?Y95)
+
+- cases:branch(\[blue(60)\], `set(c(struct('$md:blue', 60)))`, cases:open(\[blue(60)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(60)\], ?Z95)
+
+- cases:record(cases:open("\[\]"), \[blue(60)\], cases:open(\[blue(60)\]))
+
+### cases:record(cases:open(\[blue(60)\]), \[never green(60)\], none)
+
+No.
+
+### certain blue(60)
+
+No.
+
+### cases:possible(blue(60))
+
+Yes.
+
+### cases:relevant(blue(60), ?A96)
+
+- cases:relevant(blue(60), \[\[green(60), blue(60)\]\])
+
+### cases:gather(\[blue(60)\], \[never blue(60)\], ?B96)
+
+- cases:gather(\[blue(60)\], \[never blue(60)\], \[\[green(60), blue(60)\]\])
+
+### cases:further(\[never green(60)\], \[never blue(60), blue(60)\], \[\[green(60), blue(60)\]\], ?C96)
+
+- cases:further(\[never green(60)\], \[never blue(60), blue(60)\], \[\[green(60), blue(60)\]\], \[\[green(60), blue(60)\]\])
+
+### cases:gather(\[never green(60)\], \[never blue(60), blue(60)\], ?D96)
+
+- cases:gather(\[never green(60)\], \[never blue(60), blue(60)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(60), blue(60), never green(60)\], "\[\]", ?E96)
+
+- cases:further("\[\]", \[never blue(60), blue(60), never green(60)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(60)\], \[green(60), blue(60)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:step(\[never blue(60)\], `set(c(never(struct('$md:blue', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:clash(\[never blue(60)\])
+
+No.
+
+### cases:branch(\[never blue(60)\], `set(c(never(struct('$md:blue', 60))), c(struct('$md:green', 60), struct('$md:blue', 60)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 60)))`, ?F96)
+
+- cases:search(`set(c(struct('$md:green', 60)))`, cases:open(\[green(60)\]))
+
+### cases:step(\[green(60)\], `set(c(struct('$md:green', 60)))`, ?G96)
+
+- cases:step(\[green(60)\], `set(c(struct('$md:green', 60)))`, cases:open(\[green(60)\]))
+
+### cases:clash(\[green(60)\])
+
+No.
+
+### cases:branch(\[green(60)\], `set(c(struct('$md:green', 60)))`, ?H96)
+
+- cases:branch(\[green(60)\], `set(c(struct('$md:green', 60)))`, cases:open(\[green(60)\]))
+
+### cases:record(cases:open("\[\]"), \[green(60)\], ?I96)
+
+- cases:record(cases:open("\[\]"), \[green(60)\], cases:open(\[green(60)\]))
+
+### cases:record(cases:open(\[green(60)\]), \[never blue(60)\], none)
+
+No.
+
+### certain inspect(61)
+
+Yes.
+
+### cases:possible(inspect(61))
+
+Yes.
+
+### certain green(61)
+
+No.
+
+### cases:possible(green(61))
+
+Yes.
+
+### cases:relevant(green(61), ?J96)
+
+- cases:relevant(green(61), \[\[green(61), blue(61)\]\])
+
+### cases:gather(\[green(61)\], \[never green(61)\], ?K96)
+
+- cases:gather(\[green(61)\], \[never green(61)\], \[\[green(61), blue(61)\]\])
+
+### cases:further(\[never blue(61)\], \[never green(61), green(61)\], \[\[green(61), blue(61)\]\], ?L96)
+
+- cases:further(\[never blue(61)\], \[never green(61), green(61)\], \[\[green(61), blue(61)\]\], \[\[green(61), blue(61)\]\])
+
+### cases:gather(\[never blue(61)\], \[never green(61), green(61)\], ?M96)
+
+- cases:gather(\[never blue(61)\], \[never green(61), green(61)\], "\[\]")
+
+### cases:further("\[\]", \[never green(61), green(61), never blue(61)\], "\[\]", ?N96)
+
+- cases:further("\[\]", \[never green(61), green(61), never blue(61)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(61)\], \[green(61), blue(61)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:step(\[never green(61)\], `set(c(never(struct('$md:green', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:clash(\[never green(61)\])
+
+No.
+
+### cases:branch(\[never green(61)\], `set(c(never(struct('$md:green', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 61)))`, ?O96)
+
+- cases:search(`set(c(struct('$md:blue', 61)))`, cases:open(\[blue(61)\]))
+
+### cases:step(\[blue(61)\], `set(c(struct('$md:blue', 61)))`, ?P96)
+
+- cases:step(\[blue(61)\], `set(c(struct('$md:blue', 61)))`, cases:open(\[blue(61)\]))
+
+### cases:clash(\[blue(61)\])
+
+No.
+
+### cases:branch(\[blue(61)\], `set(c(struct('$md:blue', 61)))`, ?Q96)
+
+- cases:branch(\[blue(61)\], `set(c(struct('$md:blue', 61)))`, cases:open(\[blue(61)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(61)\], ?R96)
+
+- cases:record(cases:open("\[\]"), \[blue(61)\], cases:open(\[blue(61)\]))
+
+### cases:record(cases:open(\[blue(61)\]), \[never green(61)\], none)
+
+No.
+
+### certain blue(61)
+
+No.
+
+### cases:possible(blue(61))
+
+Yes.
+
+### cases:relevant(blue(61), ?S96)
+
+- cases:relevant(blue(61), \[\[green(61), blue(61)\]\])
+
+### cases:gather(\[blue(61)\], \[never blue(61)\], ?T96)
+
+- cases:gather(\[blue(61)\], \[never blue(61)\], \[\[green(61), blue(61)\]\])
+
+### cases:further(\[never green(61)\], \[never blue(61), blue(61)\], \[\[green(61), blue(61)\]\], ?U96)
+
+- cases:further(\[never green(61)\], \[never blue(61), blue(61)\], \[\[green(61), blue(61)\]\], \[\[green(61), blue(61)\]\])
+
+### cases:gather(\[never green(61)\], \[never blue(61), blue(61)\], ?V96)
+
+- cases:gather(\[never green(61)\], \[never blue(61), blue(61)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(61), blue(61), never green(61)\], "\[\]", ?W96)
+
+- cases:further("\[\]", \[never blue(61), blue(61), never green(61)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(61)\], \[green(61), blue(61)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:step(\[never blue(61)\], `set(c(never(struct('$md:blue', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:clash(\[never blue(61)\])
+
+No.
+
+### cases:branch(\[never blue(61)\], `set(c(never(struct('$md:blue', 61))), c(struct('$md:green', 61), struct('$md:blue', 61)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 61)))`, ?X96)
+
+- cases:search(`set(c(struct('$md:green', 61)))`, cases:open(\[green(61)\]))
+
+### cases:step(\[green(61)\], `set(c(struct('$md:green', 61)))`, ?Y96)
+
+- cases:step(\[green(61)\], `set(c(struct('$md:green', 61)))`, cases:open(\[green(61)\]))
+
+### cases:clash(\[green(61)\])
+
+No.
+
+### cases:branch(\[green(61)\], `set(c(struct('$md:green', 61)))`, ?Z96)
+
+- cases:branch(\[green(61)\], `set(c(struct('$md:green', 61)))`, cases:open(\[green(61)\]))
+
+### cases:record(cases:open("\[\]"), \[green(61)\], ?A97)
+
+- cases:record(cases:open("\[\]"), \[green(61)\], cases:open(\[green(61)\]))
+
+### cases:record(cases:open(\[green(61)\]), \[never blue(61)\], none)
+
+No.
+
+### certain inspect(62)
+
+Yes.
+
+### cases:possible(inspect(62))
+
+Yes.
+
+### certain green(62)
+
+No.
+
+### cases:possible(green(62))
+
+Yes.
+
+### cases:relevant(green(62), ?B97)
+
+- cases:relevant(green(62), \[\[green(62), blue(62)\]\])
+
+### cases:gather(\[green(62)\], \[never green(62)\], ?C97)
+
+- cases:gather(\[green(62)\], \[never green(62)\], \[\[green(62), blue(62)\]\])
+
+### cases:further(\[never blue(62)\], \[never green(62), green(62)\], \[\[green(62), blue(62)\]\], ?D97)
+
+- cases:further(\[never blue(62)\], \[never green(62), green(62)\], \[\[green(62), blue(62)\]\], \[\[green(62), blue(62)\]\])
+
+### cases:gather(\[never blue(62)\], \[never green(62), green(62)\], ?E97)
+
+- cases:gather(\[never blue(62)\], \[never green(62), green(62)\], "\[\]")
+
+### cases:further("\[\]", \[never green(62), green(62), never blue(62)\], "\[\]", ?F97)
+
+- cases:further("\[\]", \[never green(62), green(62), never blue(62)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(62)\], \[green(62), blue(62)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:step(\[never green(62)\], `set(c(never(struct('$md:green', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:clash(\[never green(62)\])
+
+No.
+
+### cases:branch(\[never green(62)\], `set(c(never(struct('$md:green', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 62)))`, ?G97)
+
+- cases:search(`set(c(struct('$md:blue', 62)))`, cases:open(\[blue(62)\]))
+
+### cases:step(\[blue(62)\], `set(c(struct('$md:blue', 62)))`, ?H97)
+
+- cases:step(\[blue(62)\], `set(c(struct('$md:blue', 62)))`, cases:open(\[blue(62)\]))
+
+### cases:clash(\[blue(62)\])
+
+No.
+
+### cases:branch(\[blue(62)\], `set(c(struct('$md:blue', 62)))`, ?I97)
+
+- cases:branch(\[blue(62)\], `set(c(struct('$md:blue', 62)))`, cases:open(\[blue(62)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(62)\], ?J97)
+
+- cases:record(cases:open("\[\]"), \[blue(62)\], cases:open(\[blue(62)\]))
+
+### cases:record(cases:open(\[blue(62)\]), \[never green(62)\], none)
+
+No.
+
+### certain blue(62)
+
+No.
+
+### cases:possible(blue(62))
+
+Yes.
+
+### cases:relevant(blue(62), ?K97)
+
+- cases:relevant(blue(62), \[\[green(62), blue(62)\]\])
+
+### cases:gather(\[blue(62)\], \[never blue(62)\], ?L97)
+
+- cases:gather(\[blue(62)\], \[never blue(62)\], \[\[green(62), blue(62)\]\])
+
+### cases:further(\[never green(62)\], \[never blue(62), blue(62)\], \[\[green(62), blue(62)\]\], ?M97)
+
+- cases:further(\[never green(62)\], \[never blue(62), blue(62)\], \[\[green(62), blue(62)\]\], \[\[green(62), blue(62)\]\])
+
+### cases:gather(\[never green(62)\], \[never blue(62), blue(62)\], ?N97)
+
+- cases:gather(\[never green(62)\], \[never blue(62), blue(62)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(62), blue(62), never green(62)\], "\[\]", ?O97)
+
+- cases:further("\[\]", \[never blue(62), blue(62), never green(62)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(62)\], \[green(62), blue(62)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:step(\[never blue(62)\], `set(c(never(struct('$md:blue', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:clash(\[never blue(62)\])
+
+No.
+
+### cases:branch(\[never blue(62)\], `set(c(never(struct('$md:blue', 62))), c(struct('$md:green', 62), struct('$md:blue', 62)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 62)))`, ?P97)
+
+- cases:search(`set(c(struct('$md:green', 62)))`, cases:open(\[green(62)\]))
+
+### cases:step(\[green(62)\], `set(c(struct('$md:green', 62)))`, ?Q97)
+
+- cases:step(\[green(62)\], `set(c(struct('$md:green', 62)))`, cases:open(\[green(62)\]))
+
+### cases:clash(\[green(62)\])
+
+No.
+
+### cases:branch(\[green(62)\], `set(c(struct('$md:green', 62)))`, ?R97)
+
+- cases:branch(\[green(62)\], `set(c(struct('$md:green', 62)))`, cases:open(\[green(62)\]))
+
+### cases:record(cases:open("\[\]"), \[green(62)\], ?S97)
+
+- cases:record(cases:open("\[\]"), \[green(62)\], cases:open(\[green(62)\]))
+
+### cases:record(cases:open(\[green(62)\]), \[never blue(62)\], none)
+
+No.
+
+### certain inspect(63)
+
+Yes.
+
+### cases:possible(inspect(63))
+
+Yes.
+
+### certain green(63)
+
+No.
+
+### cases:possible(green(63))
+
+Yes.
+
+### cases:relevant(green(63), ?T97)
+
+- cases:relevant(green(63), \[\[green(63), blue(63)\]\])
+
+### cases:gather(\[green(63)\], \[never green(63)\], ?U97)
+
+- cases:gather(\[green(63)\], \[never green(63)\], \[\[green(63), blue(63)\]\])
+
+### cases:further(\[never blue(63)\], \[never green(63), green(63)\], \[\[green(63), blue(63)\]\], ?V97)
+
+- cases:further(\[never blue(63)\], \[never green(63), green(63)\], \[\[green(63), blue(63)\]\], \[\[green(63), blue(63)\]\])
+
+### cases:gather(\[never blue(63)\], \[never green(63), green(63)\], ?W97)
+
+- cases:gather(\[never blue(63)\], \[never green(63), green(63)\], "\[\]")
+
+### cases:further("\[\]", \[never green(63), green(63), never blue(63)\], "\[\]", ?X97)
+
+- cases:further("\[\]", \[never green(63), green(63), never blue(63)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never green(63)\], \[green(63), blue(63)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:green', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:step(\[never green(63)\], `set(c(never(struct('$md:green', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:clash(\[never green(63)\])
+
+No.
+
+### cases:branch(\[never green(63)\], `set(c(never(struct('$md:green', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:blue', 63)))`, ?Y97)
+
+- cases:search(`set(c(struct('$md:blue', 63)))`, cases:open(\[blue(63)\]))
+
+### cases:step(\[blue(63)\], `set(c(struct('$md:blue', 63)))`, ?Z97)
+
+- cases:step(\[blue(63)\], `set(c(struct('$md:blue', 63)))`, cases:open(\[blue(63)\]))
+
+### cases:clash(\[blue(63)\])
+
+No.
+
+### cases:branch(\[blue(63)\], `set(c(struct('$md:blue', 63)))`, ?A98)
+
+- cases:branch(\[blue(63)\], `set(c(struct('$md:blue', 63)))`, cases:open(\[blue(63)\]))
+
+### cases:record(cases:open("\[\]"), \[blue(63)\], ?B98)
+
+- cases:record(cases:open("\[\]"), \[blue(63)\], cases:open(\[blue(63)\]))
+
+### cases:record(cases:open(\[blue(63)\]), \[never green(63)\], none)
+
+No.
+
+### certain blue(63)
+
+No.
+
+### cases:possible(blue(63))
+
+Yes.
+
+### cases:relevant(blue(63), ?C98)
+
+- cases:relevant(blue(63), \[\[green(63), blue(63)\]\])
+
+### cases:gather(\[blue(63)\], \[never blue(63)\], ?D98)
+
+- cases:gather(\[blue(63)\], \[never blue(63)\], \[\[green(63), blue(63)\]\])
+
+### cases:further(\[never green(63)\], \[never blue(63), blue(63)\], \[\[green(63), blue(63)\]\], ?E98)
+
+- cases:further(\[never green(63)\], \[never blue(63), blue(63)\], \[\[green(63), blue(63)\]\], \[\[green(63), blue(63)\]\])
+
+### cases:gather(\[never green(63)\], \[never blue(63), blue(63)\], ?F98)
+
+- cases:gather(\[never green(63)\], \[never blue(63), blue(63)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(63), blue(63), never green(63)\], "\[\]", ?G98)
+
+- cases:further("\[\]", \[never blue(63), blue(63), never green(63)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(63)\], \[green(63), blue(63)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:step(\[never blue(63)\], `set(c(never(struct('$md:blue', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:clash(\[never blue(63)\])
+
+No.
+
+### cases:branch(\[never blue(63)\], `set(c(never(struct('$md:blue', 63))), c(struct('$md:green', 63), struct('$md:blue', 63)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 63)))`, ?H98)
+
+- cases:search(`set(c(struct('$md:green', 63)))`, cases:open(\[green(63)\]))
+
+### cases:step(\[green(63)\], `set(c(struct('$md:green', 63)))`, ?I98)
+
+- cases:step(\[green(63)\], `set(c(struct('$md:green', 63)))`, cases:open(\[green(63)\]))
+
+### cases:clash(\[green(63)\])
+
+No.
+
+### cases:branch(\[green(63)\], `set(c(struct('$md:green', 63)))`, ?J98)
+
+- cases:branch(\[green(63)\], `set(c(struct('$md:green', 63)))`, cases:open(\[green(63)\]))
+
+### cases:record(cases:open("\[\]"), \[green(63)\], ?K98)
+
+- cases:record(cases:open("\[\]"), \[green(63)\], cases:open(\[green(63)\]))
+
+### cases:record(cases:open(\[green(63)\]), \[never blue(63)\], none)
+
+No.
+
+### certain inspect(64)
+
+Yes.
+
+### cases:possible(inspect(64))
+
+Yes.
 
 ### certain green(64)
 
@@ -23733,23 +34140,23 @@ No.
 
 Yes.
 
-### cases:relevant(green(64), ?D55)
+### cases:relevant(green(64), ?L98)
 
 - cases:relevant(green(64), \[\[green(64), blue(64)\]\])
 
-### cases:gather(\[green(64)\], \[never green(64)\], ?E55)
+### cases:gather(\[green(64)\], \[never green(64)\], ?M98)
 
 - cases:gather(\[green(64)\], \[never green(64)\], \[\[green(64), blue(64)\]\])
 
-### cases:further(\[never blue(64)\], \[never green(64), green(64)\], \[\[green(64), blue(64)\]\], ?F55)
+### cases:further(\[never blue(64)\], \[never green(64), green(64)\], \[\[green(64), blue(64)\]\], ?N98)
 
 - cases:further(\[never blue(64)\], \[never green(64), green(64)\], \[\[green(64), blue(64)\]\], \[\[green(64), blue(64)\]\])
 
-### cases:gather(\[never blue(64)\], \[never green(64), green(64)\], ?G55)
+### cases:gather(\[never blue(64)\], \[never green(64), green(64)\], ?O98)
 
 - cases:gather(\[never blue(64)\], \[never green(64), green(64)\], "\[\]")
 
-### cases:further("\[\]", \[never green(64), green(64), never blue(64)\], "\[\]", ?H55)
+### cases:further("\[\]", \[never green(64), green(64), never blue(64)\], "\[\]", ?P98)
 
 - cases:further("\[\]", \[never green(64), green(64), never blue(64)\], "\[\]", "\[\]")
 
@@ -23773,11 +34180,11 @@ No.
 
 No.
 
-### cases:search(`set(c(struct('$md:blue', 64)))`, ?I55)
+### cases:search(`set(c(struct('$md:blue', 64)))`, ?Q98)
 
 - cases:search(`set(c(struct('$md:blue', 64)))`, cases:open(\[blue(64)\]))
 
-### cases:step(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, ?J55)
+### cases:step(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, ?R98)
 
 - cases:step(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, cases:open(\[blue(64)\]))
 
@@ -23785,14 +34192,346 @@ No.
 
 No.
 
-### cases:branch(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, ?K55)
+### cases:branch(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, ?S98)
 
 - cases:branch(\[blue(64)\], `set(c(struct('$md:blue', 64)))`, cases:open(\[blue(64)\]))
 
-### cases:record(cases:open("\[\]"), \[blue(64)\], ?L55)
+### cases:record(cases:open("\[\]"), \[blue(64)\], ?T98)
 
 - cases:record(cases:open("\[\]"), \[blue(64)\], cases:open(\[blue(64)\]))
 
 ### cases:record(cases:open(\[blue(64)\]), \[never green(64)\], none)
 
 No.
+
+### certain blue(64)
+
+No.
+
+### cases:possible(blue(64))
+
+Yes.
+
+### cases:relevant(blue(64), ?U98)
+
+- cases:relevant(blue(64), \[\[green(64), blue(64)\]\])
+
+### cases:gather(\[blue(64)\], \[never blue(64)\], ?V98)
+
+- cases:gather(\[blue(64)\], \[never blue(64)\], \[\[green(64), blue(64)\]\])
+
+### cases:further(\[never green(64)\], \[never blue(64), blue(64)\], \[\[green(64), blue(64)\]\], ?W98)
+
+- cases:further(\[never green(64)\], \[never blue(64), blue(64)\], \[\[green(64), blue(64)\]\], \[\[green(64), blue(64)\]\])
+
+### cases:gather(\[never green(64)\], \[never blue(64), blue(64)\], ?X98)
+
+- cases:gather(\[never green(64)\], \[never blue(64), blue(64)\], "\[\]")
+
+### cases:further("\[\]", \[never blue(64), blue(64), never green(64)\], "\[\]", ?Y98)
+
+- cases:further("\[\]", \[never blue(64), blue(64), never green(64)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[never blue(64)\], \[green(64), blue(64)\]\], none)
+
+No.
+
+### cases:search(`set(c(never(struct('$md:blue', 64))), c(struct('$md:green', 64), struct('$md:blue', 64)))`, none)
+
+No.
+
+### cases:step(\[never blue(64)\], `set(c(never(struct('$md:blue', 64))), c(struct('$md:green', 64), struct('$md:blue', 64)))`, none)
+
+No.
+
+### cases:clash(\[never blue(64)\])
+
+No.
+
+### cases:branch(\[never blue(64)\], `set(c(never(struct('$md:blue', 64))), c(struct('$md:green', 64), struct('$md:blue', 64)))`, none)
+
+No.
+
+### cases:search(`set(c(struct('$md:green', 64)))`, ?Z98)
+
+- cases:search(`set(c(struct('$md:green', 64)))`, cases:open(\[green(64)\]))
+
+### cases:step(\[green(64)\], `set(c(struct('$md:green', 64)))`, ?A99)
+
+- cases:step(\[green(64)\], `set(c(struct('$md:green', 64)))`, cases:open(\[green(64)\]))
+
+### cases:clash(\[green(64)\])
+
+No.
+
+### cases:branch(\[green(64)\], `set(c(struct('$md:green', 64)))`, ?B99)
+
+- cases:branch(\[green(64)\], `set(c(struct('$md:green', 64)))`, cases:open(\[green(64)\]))
+
+### cases:record(cases:open("\[\]"), \[green(64)\], ?C99)
+
+- cases:record(cases:open("\[\]"), \[green(64)\], cases:open(\[green(64)\]))
+
+### cases:record(cases:open(\[green(64)\]), \[never blue(64)\], none)
+
+No.
+
+### check 1 fails(?D99)
+
+No answers.
+
+### check 1 holds(1)
+
+Yes.
+
+### check 1 holds(2)
+
+Yes.
+
+### check 1 holds(3)
+
+Yes.
+
+### check 1 holds(4)
+
+Yes.
+
+### check 1 holds(5)
+
+Yes.
+
+### check 1 holds(6)
+
+Yes.
+
+### check 1 holds(7)
+
+Yes.
+
+### check 1 holds(8)
+
+Yes.
+
+### check 1 holds(9)
+
+Yes.
+
+### check 1 holds(10)
+
+Yes.
+
+### check 1 holds(11)
+
+Yes.
+
+### check 1 holds(12)
+
+Yes.
+
+### check 1 holds(13)
+
+Yes.
+
+### check 1 holds(14)
+
+Yes.
+
+### check 1 holds(15)
+
+Yes.
+
+### check 1 holds(16)
+
+Yes.
+
+### check 1 holds(17)
+
+Yes.
+
+### check 1 holds(18)
+
+Yes.
+
+### check 1 holds(19)
+
+Yes.
+
+### check 1 holds(20)
+
+Yes.
+
+### check 1 holds(21)
+
+Yes.
+
+### check 1 holds(22)
+
+Yes.
+
+### check 1 holds(23)
+
+Yes.
+
+### check 1 holds(24)
+
+Yes.
+
+### check 1 holds(25)
+
+Yes.
+
+### check 1 holds(26)
+
+Yes.
+
+### check 1 holds(27)
+
+Yes.
+
+### check 1 holds(28)
+
+Yes.
+
+### check 1 holds(29)
+
+Yes.
+
+### check 1 holds(30)
+
+Yes.
+
+### check 1 holds(31)
+
+Yes.
+
+### check 1 holds(32)
+
+Yes.
+
+### check 1 holds(33)
+
+Yes.
+
+### check 1 holds(34)
+
+Yes.
+
+### check 1 holds(35)
+
+Yes.
+
+### check 1 holds(36)
+
+Yes.
+
+### check 1 holds(37)
+
+Yes.
+
+### check 1 holds(38)
+
+Yes.
+
+### check 1 holds(39)
+
+Yes.
+
+### check 1 holds(40)
+
+Yes.
+
+### check 1 holds(41)
+
+Yes.
+
+### check 1 holds(42)
+
+Yes.
+
+### check 1 holds(43)
+
+Yes.
+
+### check 1 holds(44)
+
+Yes.
+
+### check 1 holds(45)
+
+Yes.
+
+### check 1 holds(46)
+
+Yes.
+
+### check 1 holds(47)
+
+Yes.
+
+### check 1 holds(48)
+
+Yes.
+
+### check 1 holds(49)
+
+Yes.
+
+### check 1 holds(50)
+
+Yes.
+
+### check 1 holds(51)
+
+Yes.
+
+### check 1 holds(52)
+
+Yes.
+
+### check 1 holds(53)
+
+Yes.
+
+### check 1 holds(54)
+
+Yes.
+
+### check 1 holds(55)
+
+Yes.
+
+### check 1 holds(56)
+
+Yes.
+
+### check 1 holds(57)
+
+Yes.
+
+### check 1 holds(58)
+
+Yes.
+
+### check 1 holds(59)
+
+Yes.
+
+### check 1 holds(60)
+
+Yes.
+
+### check 1 holds(61)
+
+Yes.
+
+### check 1 holds(62)
+
+Yes.
+
+### check 1 holds(63)
+
+Yes.
+
+### check 1 holds(64)
+
+Yes.

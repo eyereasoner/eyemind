@@ -79,6 +79,18 @@ department requires. Every other request is refused.
 - granted(?request, ?person)
 - refused(?request, ?person)
 
+## Checks
+
+Compare the other way around. Whoever is refused has too low a clearance, and
+is not refused because something is missing from the message.
+
+### refused(?request, ?person)
+
+- department(?request, ?department)
+- clearance(?person, ?level)
+- requires(?department, ?minimum)
+- ?level < ?minimum
+
 [requester]: https://example.org/badges#requester
 [department]: https://example.org/badges#department
 [clearance]: https://example.org/badges#clearance
@@ -95,6 +107,13 @@ With `--stream-messages` each message gets an answer of its own. The second refu
 ### refused(?request, ?person)
 
 - refused(<https://example.org/badges#request2>, <https://example.org/badges#bob>)
+```
+
+Each message also reports the check of the page. The first message refuses nobody, so there is nothing to check:
+
+```text
+- [ ] refused(?request, ?person): nothing to check
+- [x] refused(?request, ?person): holds for 1 answer, shares only department, clearance and requires
 ```
 
 Bob's clearance of 2 is below the 3 that finance requires. Alice is let in by

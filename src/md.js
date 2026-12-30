@@ -528,8 +528,8 @@ function checkCreation({ heads, positive, negative, totals }, at, what, rules) {
 
 // The relations that a case decides (LS-SPEC Section 6.5): those of
 // alternatives and denials, and all that follows from them.
-function openRelations({ rules, questions, checks }) {
-  const open = new Set([...questions, ...checks].flatMap(({ goal }) => (goal.never ? [goal.name] : [])));
+function openRelations({ rules, questions, expectations, checks }) {
+  const open = new Set([...questions, ...expectations, ...checks.flatMap(({ positive, negative }) => [...positive, ...negative].map((goal) => ({ goal })))].flatMap(({ goal }) => (goal.never ? [goal.name] : [])));
   for (const { heads, bounds, positive, negative, denied } of rules) {
     for (const goal of [...heads, ...positive, ...negative, ...denied]) if (goal.never || (heads.length + bounds.length > 1 && heads.includes(goal))) open.add(goal.name);
   }
@@ -559,7 +559,7 @@ function selection(text, at, labels) {
 
 // The sections that make a page sign, present or check facts (md-credentials.js).
 const ROLES = ['Credential', 'Presentation', 'Verification'];
-const SECTIONS = ['Data', 'Facts', 'Rules', 'Questions', 'Expectations'];
+const SECTIONS = ['Data', 'Facts', 'Rules', 'Questions', 'Checks', 'Expectations'];
 
 // The section a title seems to mean, although it is not written as one.
 function resembles(title) {
@@ -614,7 +614,9 @@ function read(text, file, program) {
   const whole = (text, at) => withLinks(text, found, (label) =>
     fail(at, 'give ' + label + ' an address on a line of its own after an empty line, as in ' + label + ': https://example.org/name'));
   let section, rule;
+  const started = (at) => ({ at, heads: [], bounds: [], variables: new Map(), labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], totals: [], some: new Map(), amounts: program.amounts, unknown: [] });
   const finish = () => {
+    if (rule?.text && !rule.conditions) fail(rule.at, 'a check needs a condition that its answers must meet');
     // Alternatives and denials about named things need no condition.
     if (rule && !rule.positive.length && !rule.totals.length && (rule.conditions ? rule.variables.size > 0 || !rule.sums.length : rule.heads.length === 1 && !rule.bounds.length && !rule.heads[0].never)) {
       fail(rule.at, 'a rule needs a positive relation');
@@ -644,8 +646,8 @@ function read(text, file, program) {
         }
       }
       else if (heading[1] === '###' && section === 'Rules') {
-        const variables = new Map();
-        rule = { at, heads: [], bounds: [], variables, labels, conditions: 0, positive: [], negative: [], denied: [], tests: [], sums: [], totals: [], some: new Map(), amounts: program.amounts, unknown: [] };
+        rule = started(at);
+        const { variables } = rule;
         const parts = alternatives(whole(title, at));
         for (const part of parts) {
           if (!comparisonIn(part)) rule.heads.push(denial(part, at, variables, labels));
@@ -659,6 +661,14 @@ function read(text, file, program) {
           }
         }
         program.rules.push(rule);
+      } else if (heading[1] === '###' && section === 'Checks') {
+        // A check is a rule whose first condition is the relation it is about.
+        const text = whole(title, at);
+        rule = Object.assign(started(at), { text });
+        const goal = asked(text, at, rule.variables, labels);
+        if (goal.asks === 'open') fail(at, 'a check is about a relation, or about certain with a relation');
+        rule.positive.push(goal);
+        program.checks.push(rule);
       } else if (section && strayHead(withLinks(title, found), section)) {
         fail(at, section === 'Rules' ? 'write this rule head as a ### heading' : 'write this rule under ## Rules, not under ## ' + section);
       }
@@ -671,8 +681,8 @@ function read(text, file, program) {
       const item = section && !box ? whole(source, at) : source;
       if (section === 'Facts') program.facts.push(fact(item, at, labels));
       if (section === 'Data') program.relations.push(selection(item, at, labels));
-      if (section === 'Rules') {
-        if (!rule) fail(at, 'give the rule head in a ### heading');
+      if (section === 'Rules' || section === 'Checks') {
+        if (!rule) fail(at, section === 'Rules' ? 'give the rule head in a ### heading' : 'give the relation to check in a ### heading');
         rule.conditions++;
         condition(rule, item, at);
       } else if (section === 'Questions') {
@@ -680,7 +690,7 @@ function read(text, file, program) {
         program.questions.push({ goal: asked(item, at, variables, labels), variables, text: item });
       } else if (section === 'Expectations') {
         if (!box) fail(at, 'expected [x] or [ ] before a ground relation');
-        program.checks.push({ goal: asked(whole(box[2], at), at, null, labels), expected: box[1] !== ' ', text: item });
+        program.expectations.push({ goal: asked(whole(box[2], at), at, null, labels), expected: box[1] !== ' ', text: item });
       }
     } else if (section) checkProse(s, at, section, { bullet: before?.bullet });
   }
@@ -713,11 +723,11 @@ function amountNames(inputs) {
 const relationKey = ({ name, args }) => (isProperty(name) ? name + ' ' + args.length : name);
 
 export function readPages(inputs) {
-  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], roles: new Map(), labels: new Map(), files: 0 };
+  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], expectations: [], roles: new Map(), labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
   // A property needs no item under ## Data: its triples are its facts.
   const properties = new Map();
-  for (const goal of [...data.facts, ...data.rules.flatMap(({ heads, positive, negative, denied }) => [...heads, ...positive, ...negative, ...denied]), ...[...data.questions, ...data.checks].map(({ goal }) => goal)]) {
+  for (const goal of [...data.facts, ...[...data.rules, ...data.checks].flatMap(({ heads, positive, negative, denied, totals }) => [...heads, ...positive, ...negative, ...denied, ...totals.flatMap(({ atoms }) => atoms)]), ...[...data.questions, ...data.expectations].map(({ goal }) => goal)]) {
     const key = relationKey(goal);
     if (isProperty(goal.name) && !properties.has(key)) properties.set(key, { name: goal.name, at: goal.at, args: goal.args, isClass: false, iri: goal.name });
   }
@@ -749,7 +759,7 @@ function askedOf(inputs, ask) {
   try {
     const data = readPages(inputs.with(page, [start + '- ' + goal + '\n', file]));
     data.questions = data.questions.filter(({ goal: { at } }) => at.line === line && at.number === BigInt(page + 1));
-    data.checks = [];
+    data.checks = data.expectations = [];
     // An error about the goal has no line of the page.
     for (const { goal } of data.questions) goal.at = { file: '--why-not', line: null, number: goal.at.number };
     return data;
@@ -759,6 +769,31 @@ function askedOf(inputs, ask) {
   }
 }
 
+// What a check has in common with the relation it is about: the relations on
+// which both rest. A mistake in one of their rules can escape the check. What
+// a case decides rests on all that its rules mention, in both directions.
+function sharedRelations({ positive: [about, ...conditions], negative, totals }, rules, open) {
+  const mentioned = ({ positive, negative, denied, totals }) => [...positive, ...negative, ...denied, ...totals.flatMap(({ atoms }) => atoms)].map(relationKey);
+  const uses = new Map(), concluded = new Set();
+  for (const rule of rules) {
+    const amounts = rule.unknown.map(({ name }) => name.slice(8)), heads = [...rule.heads.map(relationKey), ...(rule.bounds.length ? amounts : [])];
+    const all = [...mentioned(rule), ...amounts];
+    const deciding = [...heads, ...all].filter((name) => open.has(name) || amounts.includes(name));
+    for (const name of heads) concluded.add(name);
+    for (const name of [...heads, ...deciding]) uses.set(name, [...uses.get(name) ?? [], ...all, ...(deciding.length ? heads : [])]);
+  }
+  const reached = (names) => {
+    const found = new Set(names);
+    for (const name of found) for (const used of uses.get(name) ?? []) found.add(used);
+    return found;
+  };
+  const known = reached([relationKey(about)]);
+  const shared = [...reached(mentioned({ positive: conditions, negative, denied: [], totals }))].filter((name) => known.has(name));
+  const own = shared.filter((name) => concluded.has(name));
+  // A property with another number of places has the number in its key.
+  return { rules: own.length > 0, names: [...new Set((own.length ? own : shared).map((name) => name.split(' ')[0]))] };
+}
+
 // The program of [text, file] pairs, with data, RDF inputs as { name, quads, log }
 // whose triples are facts of the relations under ## Data. With RDF profiles,
 // logic { program, text, triples, switches } is their compiled program, and
@@ -766,7 +801,7 @@ function askedOf(inputs, ask) {
 // ask is a goal that replaces the questions, for --why-not.
 export function compileMd(inputs, rdf = [], logic = null, ask = null) {
   const data = ask === null ? readPages(inputs) : askedOf(inputs, ask);
-  const { relations, facts, rules, questions, checks } = data;
+  const { relations, facts, rules, questions, checks, expectations } = data, bodies = [...rules, ...checks];
   if (!questions.length) throw new EyemindError('Logic Markdown: list at least one question under ## Questions');
   const published = logic ? [] : dataFacts(rdf, relations);
   const arities = new Map();
@@ -794,12 +829,12 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
   const { emit, clauses, sources, stateHelpers } = statements();
   const amounts = data.amounts.size > 0;
   // What a profile concludes can hold decimals that the data do not.
-  const used = new Set(rules.flatMap(({ totals }) => totals.map(({ name }) => name)));
-  const decimals = amounts || [...used].some((name) => name !== 'count') || rules.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
-    rules.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+  const used = new Set(bodies.flatMap(({ totals }) => totals.map(({ name }) => name)));
+  const decimals = amounts || [...used].some((name) => name !== 'count') || bodies.some((rule) => rule.tests.length) && (logic !== null || [...facts, ...published].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
+    bodies.some(({ heads, positive, tests }) => [...heads, ...positive].some(({ args }) => args.some((arg) => needsDecimals(arg, false))) ||
       tests.some(({ left, right }) => [left, right].some(({ value, calculated }) => needsDecimals(value, calculated)))));
-  const dates = logic !== null || [...facts, ...published, ...rules.flatMap(({ heads, positive }) => [...heads, ...positive])].some(({ args }) => args.some(hasDate)) ||
-    rules.some((rule) => rule.tests.some(({ left, right }) => hasDate(left.value) || hasDate(right.value)) || rule.totals.some(({ value, atoms }) => (value && hasDate(value.value)) || atoms.some(({ args }) => args.some(hasDate))));
+  const dates = logic !== null || [...facts, ...published, ...bodies.flatMap(({ heads, positive }) => [...heads, ...positive])].some(({ args }) => args.some(hasDate)) ||
+    bodies.some((rule) => rule.tests.some(({ left, right }) => hasDate(left.value) || hasDate(right.value)) || rule.totals.some(({ value, atoms }) => (value && hasDate(value.value)) || atoms.some(({ args }) => args.some(hasDate))));
   const witnesses = new Map(), names = new Map();
   // The names a statement gives the variables of its clause, for its proofs.
   const named = (variables) => names.set(sources.length, new Map([...variables].map(([label, variable]) => [variable.name, label])));
@@ -813,8 +848,9 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     const goal = new Struct('$md:' + fact.name, fact.args);
     if (!again(goal)) emit('fact', goal, [], null, fact.file);
   }
-  for (const rule of rules) {
-    const { at, heads: [head], heads, bounds, variables, positive, negative, denied } = rule;
+  // The conditions of a rule or a check as goals, with the names of its variables.
+  const conditionsOf = (rule) => {
+    const { at, heads, bounds, variables, positive, negative, denied } = rule;
     for (const { name, atoms } of rule.totals) for (const goal of atoms) settled(goal, 'use ' + name + ' on a relation that a rule concludes with certain ' + goal.name + '(...)');
     const { goals, known, calculation, inside, locals } = tests(rule, decimals, dates, relation);
     const outside = [...heads, ...negative, ...denied].flatMap(({ args }) => args);
@@ -840,6 +876,10 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     if (rule.some.size) checkCreation(rule, rule.some.values().next().value, 'a new thing', rules);
     const body = positive.map(relation);
     body.push(...denied.map(relation), ...goals, ...compared, ...negative.map((goal) => call('not', relation(goal))));
+    return { body, bounded, locals };
+  };
+  for (const rule of rules) {
+    const { at, heads, bounds, variables } = rule, { body, bounded, locals } = conditionsOf(rule);
     // An equality states two comparisons, and its opposite two alternatives.
     const equality = bounds[0]?.symbol === '=';
     const literals = [...heads.map(relation), ...bounded.flat()];
@@ -871,9 +911,27 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     emit('query', answer, [], null, null);
     outputs.set(key, { text, shown, pattern, names: new Map([...variables].map(([label, variable]) => [variable.name, label.slice(1)])) });
   }
-  // A satisfied check has no solutions. A mismatch raises an error during
+  // A check splits the answers of its relation into those that meet its
+  // conditions and the others. Both are asked, so a proof establishes them.
+  const checked = new Map();
+  for (const [index, check] of checks.entries()) {
+    const { at, variables, positive, denied, sums, some, text } = check, [about] = positive;
+    if (some.size) fail(some.values().next().value, 'a check cannot introduce a new thing');
+    if (sums.length) fail(sums[0].at, 'a check compares known numbers; conclude a relation from the comparison and check certain with it');
+    for (const goal of [...positive, ...denied]) settled(goal, 'write certain ' + (goal.never ? 'never ' : '') + goal.name + '(...)');
+    const { body, locals } = conditionsOf(check), pattern = body[0];
+    const shown = [...new Set(about.args.filter((arg) => arg instanceof Var))];
+    const [holds, fails] = ['$holds:', '$fails:'].map((name) => (shown.length ? new Struct(name + index, shown) : name + index));
+    emit('forward', holds, body, at.line, at.file);
+    named([...variables, ...locals]);
+    emit('forward', fails, [pattern, call('not', holds)], at.line, at.file);
+    named(variables);
+    for (const goal of [holds, fails]) emit('query', goal, [], null, null);
+    checked.set(index, { text, shown, pattern, at, shared: sharedRelations(check, rules, open) });
+  }
+  // A satisfied expectation has no solutions. A mismatch raises an error during
   // evaluation of the original questions, including in the proof checker.
-  for (const { goal, expected, text } of checks) {
+  for (const { goal, expected, text } of expectations) {
     settled(goal, 'expect certain or open');
     const pattern = goal.asks === 'open' ? call('open_case', relation(goal), new Var('_')) : relation(goal);
     const mismatch = expected ? call('not', pattern) : pattern;
@@ -897,7 +955,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     for (const source of logic.program.sources) if (source.kind !== 'query') sources.push(Object.assign(source, { line: null, file: null }));
   }
   // Only a program that mentions cases asks for their translation.
-  if (open.size || amounts || [...questions, ...checks].some(({ goal }) => goal.asks) || rules.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
+  if (open.size || amounts || [...questions, ...expectations].some(({ goal }) => goal.asks) || bodies.some(({ positive, negative }) => [...positive, ...negative].some((goal) => goal.asks))) {
     for (const source of sources.slice(0, page)) source.cases = true;
   }
   if (totalTables(used)) stateHelpers('Tables of totals', totalTables(used));
@@ -906,7 +964,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     const { file, line } = program.sources[id - 1];
     return file + ': line ' + line + ': Logic Markdown: ' + message;
   };
-  return { kind: 'md', program, prefixes: {}, compiled: { outputs, witnesses, variables: names, open, selected: new Set(relations.map(({ name }) => name)), labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, checks: checked, witnesses, variables: names, open, selected: new Set(relations.map(({ name }) => name)), labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
@@ -995,6 +1053,7 @@ export function answers(result, loaded, show = presenter(loaded)) {
   for (const text of result.answers) {
     const answer = readTerm(text);
     const key = typeof answer === 'string' ? answer : answer.name;
+    if (checkClaim(answer)) continue;
     if (!rows.has(key)) throw new EyemindError('Logic Markdown output requires answers to its questions');
     rows.get(key).push(answer);
   }
@@ -1011,8 +1070,49 @@ export function answers(result, loaded, show = presenter(loaded)) {
       }
     }
   }
+  const results = checkResults(result.answers, loaded);
+  if (results.length) lines.push('', '## Check results', '');
+  for (const { check: { text, shared }, holds, fails } of results) {
+    const count = holds.length + fails.length, box = (mark, said) => lines.push('- [' + mark + '] ' + question(text) + ': ' + said);
+    const names = listed(shared.names.map((name) => (isProperty(name) ? show(call('iri', name)) : escape(name))));
+    const common = ', shares ' + (shared.rules ? 'the rules of ' + names : names ? 'only ' + names : 'nothing');
+    if (!count) box(' ', 'nothing to check');
+    else if (!fails.length) box('x', 'holds for ' + count + (count === 1 ? ' answer' : ' answers') + common);
+    else {
+      const some = fails.slice(0, MAX_FAILURES).map((goal) => describe(goal, show));
+      if (fails.length > some.length) some.push(fails.length - some.length + ' more');
+      box(' ', 'fails for ' + fails.length + ' of ' + count + ' answers' + common + ': ' + listed(some));
+    }
+  }
   return lines.join('\n') + '\n';
 }
+
+const MAX_FAILURES = 3;
+const listed = (items) => (items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items.at(-1) : items.join(''));
+
+// The check that a claim is about, and whether the claim says that it holds.
+export function checkClaim(claim) {
+  const [, says, index] = /^\$(holds|fails):(\d+)$/.exec(claim.name ?? claim) ?? [];
+  return says ? { index: Number(index), holds: says === 'holds' } : null;
+}
+
+// Each check with the answers that meet its conditions and those that do not.
+export function checkResults(claims, { compiled: { checks } }) {
+  if (!checks?.size) return [];
+  const results = [...checks.values()].map((check) => ({ check, holds: [], fails: [] }));
+  for (const text of claims) {
+    const claim = readTerm(text), about = checkClaim(claim);
+    if (!about) continue;
+    const { check, holds, fails } = results[about.index];
+    (about.holds ? holds : fails).push(answered(check, claim));
+  }
+  for (const { holds, fails } of results) for (const goals of [holds, fails]) goals.sort(compareAnswers);
+  return results;
+}
+
+// One line for each check that fails, with its place in the page.
+export const failedChecks = (claims, loaded) => checkResults(claims, loaded).filter(({ fails }) => fails.length)
+  .map(({ check: { at, text } }) => at.file + ': line ' + at.line + ': Logic Markdown: failed check ' + text);
 
 // A question with the values of an answer in place of its variables.
 function answered({ shown, pattern }, answer) {
@@ -1139,8 +1239,9 @@ export function explainMd(loaded, document, options = {}) {
   const { claims, certificate, stepOf, goals } = readProof(document);
   const { program } = loaded, show = presenter(loaded);
   const lines = [answers(report, loaded, show).trimEnd()];
-  if (claims.length) lines.push('', '## Evidence', '');
-  const pending = claims.includes('false') ? [] : claims.flatMap((claim) => stepOf(claim).uses);
+  const asked = claims.filter((claim) => !checkClaim(claim));
+  if (asked.length) lines.push('', '## Evidence', '');
+  const pending = claims.includes('false') ? [] : asked.flatMap((claim) => stepOf(claim).uses);
   const { published, items, switches } = loaded.compiled;
   const shown = new Set();
   let known = null;
@@ -1206,5 +1307,8 @@ export function explainMd(loaded, document, options = {}) {
   const answered = new Set(claims.map((claim) => claim.name ?? claim));
   const unanswered = claims.includes('false') ? [] : [...loaded.compiled.outputs].filter(([key]) => !answered.has(key)).map(([, output]) => output);
   if (unanswered.length) lines.push('', '## Why not', '', ...reasonsAgainst(loaded, unanswered, options, show));
+  const failed = claims.filter((claim) => checkClaim(claim)?.holds === false).slice(0, MAX_FAILURES);
+  const unmet = failed.map((claim) => ({ pattern: claim instanceof Struct ? new Struct(claim.name.replace('fails', 'holds'), claim.args) : claim.replace('fails', 'holds'), names: new Map() }));
+  if (unmet.length) lines.push('', '## Why checks fail', '', ...reasonsAgainst(loaded, unmet, options, show));
   return shortLinks(lines.join('\n') + '\n', loaded.compiled.labels);
 }

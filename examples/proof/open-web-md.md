@@ -13,6 +13,26 @@
 - restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 - restsOn([Logic Markdown], [Aaron Swartz])
 
+## Check results
+
+### contributed(?person, ?work, ?source)
+
+- [x] contributed([Aaron Swartz], [Markdown], [CommonMark])
+- [x] contributed([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- [x] contributed([Aaron Swartz], [RDF], [RDF Core Working Group])
+- [x] contributed([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+
+### restsOn(?work, ?person)
+
+- [x] restsOn([Markdown], [Aaron Swartz])
+- [x] restsOn([RSS 1.0], [Aaron Swartz])
+- [x] restsOn([RDF], [Aaron Swartz])
+- [x] restsOn([Creative Commons], [Aaron Swartz])
+- [x] restsOn([CommonMark], [Aaron Swartz])
+- [x] restsOn([JSON-LD], [Aaron Swartz])
+- [x] restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- [x] restsOn([Logic Markdown], [Aaron Swartz])
+
 ## Steps
 
 ### question 1([Markdown])
@@ -147,6 +167,114 @@ Clause 12, line 37:
 - buildsOn([Logic Markdown], [GitHub Flavored Markdown])
 - restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 
+### check 1 holds([Aaron Swartz], [Markdown], [CommonMark])
+
+Clause 15, line 51:
+
+?person = [Aaron Swartz], ?work = [Markdown], ?source = [CommonMark]
+
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+- restsOn([Markdown], [Aaron Swartz])
+
+### check 1 holds([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+
+Clause 15, line 51:
+
+?person = [Aaron Swartz], ?work = [RSS 1.0], ?source = [RSS 1.0]
+
+- contributed([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- restsOn([RSS 1.0], [Aaron Swartz])
+
+### check 1 holds([Aaron Swartz], [RDF], [RDF Core Working Group])
+
+Clause 15, line 51:
+
+?person = [Aaron Swartz], ?work = [RDF], ?source = [RDF Core Working Group]
+
+- contributed([Aaron Swartz], [RDF], [RDF Core Working Group])
+- restsOn([RDF], [Aaron Swartz])
+
+### check 1 holds([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+
+Clause 15, line 51:
+
+?person = [Aaron Swartz], ?work = [Creative Commons], ?source = [Remembering Aaron Swartz]
+
+- contributed([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+- restsOn([Creative Commons], [Aaron Swartz])
+
+### check 2 holds([Markdown], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [Markdown], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([Markdown], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([RSS 1.0], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [RSS 1.0], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([RSS 1.0], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([RDF], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [RDF], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([RDF], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([Creative Commons], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [Creative Commons], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([Creative Commons], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([CommonMark], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [CommonMark], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([CommonMark], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([JSON-LD], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [JSON-LD], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([JSON-LD], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([GitHub Flavored Markdown], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [GitHub Flavored Markdown], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
+### check 2 holds([Logic Markdown], [Aaron Swartz])
+
+Clause 19, line 55:
+
+?work = [Logic Markdown], ?person = [Aaron Swartz], ?origin = [Markdown], ?source = [CommonMark]
+
+- restsOn([Logic Markdown], [Aaron Swartz])
+- contributed([Aaron Swartz], [Markdown], [CommonMark])
+
 ## Derived facts
 
 ### question 1(?A)
@@ -170,6 +298,32 @@ Clause 12, line 37:
 - restsOn([JSON-LD], [Aaron Swartz])
 - restsOn([GitHub Flavored Markdown], [Aaron Swartz])
 - restsOn([Logic Markdown], [Aaron Swartz])
+
+### check 1 holds(?A, ?B, ?C)
+
+- check 1 holds([Aaron Swartz], [Markdown], [CommonMark])
+- check 1 holds([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- check 1 holds([Aaron Swartz], [RDF], [RDF Core Working Group])
+- check 1 holds([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+
+### check 1 fails(?A, ?B, ?C)
+
+No answers.
+
+### check 2 holds(?A, ?B)
+
+- check 2 holds([Markdown], [Aaron Swartz])
+- check 2 holds([RSS 1.0], [Aaron Swartz])
+- check 2 holds([RDF], [Aaron Swartz])
+- check 2 holds([Creative Commons], [Aaron Swartz])
+- check 2 holds([CommonMark], [Aaron Swartz])
+- check 2 holds([JSON-LD], [Aaron Swartz])
+- check 2 holds([GitHub Flavored Markdown], [Aaron Swartz])
+- check 2 holds([Logic Markdown], [Aaron Swartz])
+
+### check 2 fails(?A, ?B)
+
+No answers.
 
 ## Calls
 
@@ -214,6 +368,107 @@ No answers.
 ### restsOn([RDF], ?C)
 
 - restsOn([RDF], [Aaron Swartz])
+
+### check 1 holds(?D, ?E, ?F)
+
+- check 1 holds([Aaron Swartz], [Markdown], [CommonMark])
+- check 1 holds([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+- check 1 holds([Aaron Swartz], [RDF], [RDF Core Working Group])
+- check 1 holds([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+
+### restsOn([Markdown], [Aaron Swartz])
+
+Yes.
+
+### restsOn([RSS 1.0], [Aaron Swartz])
+
+Yes.
+
+### restsOn([RDF], [Aaron Swartz])
+
+Yes.
+
+### restsOn([Creative Commons], [Aaron Swartz])
+
+Yes.
+
+### check 1 fails(?G, ?H, ?I)
+
+No answers.
+
+### check 1 holds([Aaron Swartz], [Markdown], [CommonMark])
+
+Yes.
+
+### check 1 holds([Aaron Swartz], [RSS 1.0], [RSS 1.0])
+
+Yes.
+
+### check 1 holds([Aaron Swartz], [RDF], [RDF Core Working Group])
+
+Yes.
+
+### check 1 holds([Aaron Swartz], [Creative Commons], [Remembering Aaron Swartz])
+
+Yes.
+
+### check 2 holds(?J, ?K)
+
+- check 2 holds([Markdown], [Aaron Swartz])
+- check 2 holds([RSS 1.0], [Aaron Swartz])
+- check 2 holds([RDF], [Aaron Swartz])
+- check 2 holds([Creative Commons], [Aaron Swartz])
+- check 2 holds([CommonMark], [Aaron Swartz])
+- check 2 holds([JSON-LD], [Aaron Swartz])
+- check 2 holds([GitHub Flavored Markdown], [Aaron Swartz])
+- check 2 holds([Logic Markdown], [Aaron Swartz])
+
+### restsOn(?L, ?M)
+
+- restsOn([Markdown], [Aaron Swartz])
+- restsOn([RSS 1.0], [Aaron Swartz])
+- restsOn([RDF], [Aaron Swartz])
+- restsOn([Creative Commons], [Aaron Swartz])
+- restsOn([CommonMark], [Aaron Swartz])
+- restsOn([JSON-LD], [Aaron Swartz])
+- restsOn([GitHub Flavored Markdown], [Aaron Swartz])
+- restsOn([Logic Markdown], [Aaron Swartz])
+
+### check 2 fails(?N, ?O)
+
+No answers.
+
+### check 2 holds([Markdown], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([RSS 1.0], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([RDF], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([Creative Commons], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([CommonMark], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([JSON-LD], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([GitHub Flavored Markdown], [Aaron Swartz])
+
+Yes.
+
+### check 2 holds([Logic Markdown], [Aaron Swartz])
+
+Yes.
 
 ### restsOn([Logic Markdown], [Aaron Swartz])
 

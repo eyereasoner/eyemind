@@ -44,6 +44,16 @@ Either finish makes the car varnished.
 - open matte(?car)
 - open glossy(?car)
 
+## Checks
+
+Every car is varnished, and matte can still go either way.
+
+### car(?car)
+
+- certain varnished(?car)
+- not certain matte(?car)
+- not certain never matte(?car)
+
 ## Expectations
 
 - [x] certain varnished(beetle)

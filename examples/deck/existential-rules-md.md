@@ -100,6 +100,23 @@ An unnamed thing can take part in further rules like any other.
 - invoice(?customer, ?invoice)
 - attends(?person, ?meeting)
 
+## Checks
+
+Two people are siblings of each other. A customer has one invoice, and two
+people attend a meeting.
+
+### sibling(?one, ?other)
+
+- sibling(?other, ?one)
+
+### invoice(?customer, ?invoice)
+
+- 1 = count(invoice(?customer, ?any))
+
+### attends(?person, ?meeting)
+
+- 2 = count(attends(?anybody, ?meeting))
+
 ## Expectations
 
 - [x] sibling(Dan, Fay)
@@ -131,6 +148,14 @@ An unnamed thing can take part in further rules like any other.
 
 - attends(Ann, *meeting 1*)
 - attends(Dora, *meeting 1*)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] sibling(?one, ?other): holds for 2 answers, shares the rules of sibling and hasParent
+- [x] invoice(?customer, ?invoice): holds for 2 answers, shares the rules of invoice
+- [x] attends(?person, ?meeting): holds for 2 answers, shares the rules of attends and meeting
 ```
 
 ## What the proof establishes

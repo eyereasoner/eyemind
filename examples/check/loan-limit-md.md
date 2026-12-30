@@ -17,6 +17,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - toolsOut(4)
 
+## Check results
+
+- [x] mayBorrow(?member, ?more): holds for 2 answers, shares only limit and loan
+- [x] toolsOut(?number): holds for 1 answer, shares only loan
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

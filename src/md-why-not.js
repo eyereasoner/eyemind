@@ -3,7 +3,7 @@
 // the same for that condition. The page's own rules are tried, so
 // calculations, totals and negations give what they give in a run.
 import { Solver } from './engine.js';
-import { describe, describeTotal, escape, guardText, inCase, presenter } from './md.js';
+import { checkClaim, describe, describeTotal, escape, guardText, inCase, presenter } from './md.js';
 import { shortLinks } from './md-lines.js';
 import { isCollection, replaced, totalOf } from './md-totals.js';
 import { Env, Struct, Var, compareTerms, copyResolved, freshTerm, unify } from './terms.js';
@@ -129,7 +129,9 @@ class Inquiry {
     const goals = body.filter((item) => !hasAmount(item)), tried = goals.map((item) => this.tried(item));
     let reached = 0;
     while (reached < goals.length && this.matches(tried.slice(0, reached + 1), 'true', 1).length) reached++;
-    const from = (goal) => '- ' + this.say(goal) + ' does not follow from the rule' + place + ': ';
+    // The first condition of a check is the answer that it is about.
+    const check = checkClaim(head) !== null;
+    const from = (goal, about) => '- ' + (check ? this.say(about) + ' fails the check' : this.say(goal) + ' does not follow from the rule') + place + ': ';
     if (reached === goals.length) {
       // Only a case, or a thing that some introduces, can still differ.
       const [{ args }] = this.matches(tried, new Struct('rule', [head, ...goals]), 1);
@@ -139,10 +141,10 @@ class Inquiry {
     }
     const matches = this.matches(tried.slice(0, reached), new Struct('rule', [head, ...goals]), MAX_MATCHES + 1);
     for (const { args: [concluded, ...args] } of matches.slice(0, MAX_MATCHES)) {
-      const before = this.conditions(args.slice(0, reached));
+      const before = this.conditions(args.slice(check ? 1 : 0, reached));
       const fails = this.failure(args, reached);
       const alone = fails.endsWith(' does not') ? fails + ' hold' : fails;
-      this.lines.push(from(concluded) + (before.length ? listed(before) + (before.length > 1 ? ' hold' : ' holds') + ', but ' + fails : alone) + '.');
+      this.lines.push(from(concluded, args[0]) + (before.length ? listed(before) + (before.length > 1 ? ' hold' : ' holds') + ', but ' + fails : alone) + '.');
     }
     if (matches.length > MAX_MATCHES) this.lines.push('- More matches fail at this condition of the rule' + place + '.');
   }

@@ -59,6 +59,16 @@ Each colour is enough.
 - certain beautiful(?car)
 - open green(?car)
 
+## Checks
+
+Every car is beautiful, and no colour is settled. So the proof needs both cases.
+
+### car(?car)
+
+- certain beautiful(?car)
+- not certain green(?car)
+- not certain blue(?car)
+
 ## Expectations
 
 - [x] certain beautiful(beetle)
@@ -76,6 +86,12 @@ Each colour is enough.
 ### open green(?car)
 
 - open green(beetle): beautiful(beetle), blue(beetle), never green(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

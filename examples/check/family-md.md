@@ -16,6 +16,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 No.
 
+## Check results
+
+- [x] ancestor(?person, ?descendant): holds for 9 answers, shares the rules of ancestor
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -54,6 +54,14 @@ waits until the library has repaired it.
 - onList(?title)
 - waiting(?title, ?reason)
 
+## Checks
+
+A book on the list has nothing to wait for.
+
+### onList(?title)
+
+- 0 = count(waiting(?title, ?reason))
+
 ## Expectations
 
 - [x] onList(Moby Whale)

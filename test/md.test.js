@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fullLinks } from '../src/md-lines.js';
 import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, whyNotMd, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
-import { hasRole } from '../src/md.js';
+import { failedChecks, hasRole } from '../src/md.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
 import { mdDecimalRules } from '../src/md-decimal.js';
 import { loadCases } from '../md-conformance/run.js';
@@ -99,11 +99,60 @@ export const tests = {
     assert.match(explanation, /discount\(Carol\) follows from passenger\(Carol, 72, true\)/);
   },
 
+  'a check of a Logic Markdown page is part of its answers, its proof and its explanation'() {
+    const page = readFileSync(new URL('../examples/pizza-order-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
+    const right = compile(page), wrong = compile(page.replace('ceiling(', 'floor('));
+    assert.match(writeMd(run(right.program), right), /- \[x\] order\(\?kind, \?pizzas\): holds for 2 answers, shares only slices and guest\n/);
+    assert.deepEqual(failedChecks(run(right.program).answers, right), []);
+    const { proof, answers } = run(wrong.program, { proof: true });
+    assert.deepEqual(failedChecks(answers, wrong).map((text) => text.replace(/line \d+/, 'line N')),
+      ['fare.md: line N: Logic Markdown: failed check order(?kind, ?pizzas)', 'fare.md: line N: Logic Markdown: failed check guest(?guest, ?slices, ?kind)']);
+    assert.match(explainMd(wrong, proof), /## Why checks fail\n\n- order\(gluten-free, 0\) fails the check \(fare\.md, line \d+\): .*, but 0 \\\* 8 \\>= 4 does not\.\n/);
+    // A proof cannot say that a failed check holds, leave its failure out, or keep it out of sight.
+    assert.ok(checkProof(wrong.program, proof).valid);
+    assert.equal(checkProof(wrong.program, proof.replaceAll('$fails:', '$holds:')).valid, false);
+    assert.equal(checkProof(wrong.program, proof.replace(/^struct\('\$fails:0'.*\n/m, '')).valid, false);
+    const written = proofToMd(wrong, proof);
+    assert.match(written, /## Check results\n\n### order\(\?kind, \?pizzas\)\n\n- \[x\] order\(regular, \d\)\n- \[ \] order\(gluten-free, 0\)\n/);
+    assert.ok(checkProof(wrong.program, mdToProof(wrong, written)).valid);
+    const forged = written.replace('- [ ] order(gluten-free, 0)', '- [x] order(gluten-free, 0)');
+    assert.equal(checkProof(wrong.program, mdToProof(wrong, forged)).valid, false);
+  },
+
+  'every Logic Markdown example has checks, and a mistake in its rules or facts makes one fail'() {
+    const manifest = JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'));
+    for (const { name, files } of manifest.filter(({ name }) => name.endsWith('-md'))) {
+      assert.match(readFileSync(new URL('../examples/' + files[0], import.meta.url), 'utf8'), /^## Checks\n[^]*?^### /m, name);
+    }
+    for (const [name, from, to] of [
+      ['discount', '- ?age >= 65', '- ?age >= 40'], ['loan-limit', '- loan(Noor, sander)', '- loan(Zed, sander)'],
+      ['complex', '- ?real = ?a * ?c - ?b * ?d', '- ?real = ?a * ?c + ?b * ?d'], ['first-swallow', '- ?first = min(', '- ?first = max('],
+      ['pigeonhole', '- hole(west)\n', '- hole(west)\n- hole(attic)\n'], ['beetle', '### beautiful(?car)\n\n- blue(?car)\n', ''],
+    ]) {
+      const page = readFileSync(new URL('../examples/' + name + '-md.md', import.meta.url), 'utf8').split('## Expectations')[0];
+      assert.ok(page.includes(from), name);
+      const changed = compile(page.replace(from, () => to));
+      assert.ok(failedChecks(run(changed.program, { maxInferences: 1e8 }).answers, changed).length, name);
+    }
+  },
+
+  'Logic Markdown says how to write a check'() {
+    const page = '## Facts\n- p(1)\n## Rules\n### a(?x) or b(?x)\n- p(?x)\n## Questions\n- p(?x)\n## Checks\n';
+    for (const [check, message] of [
+      ['- p(1)', /give the relation to check in a ### heading/], ['### p(?x)', /line 9: .*a check needs a condition/],
+      ['### open a(?x)\n- p(?x)', /a check is about a relation, or about certain/], ['### p(?x)\n- a(?x)', /line 10: .*a case decides a, so write certain a/],
+      ['### p(?x)\n- never a(?x)', /write certain never a/], ['### p(?x)\n- not a(?x)', /write not certain a/],
+      ['### p(?x)\n- some ?y', /a check cannot introduce a new thing/], ['### p(?x)\n- p(?x)\n- ?y > 1', /\?y needs a positive body relation/],
+      ['### q(?x)\n- p(?x)', /unknown relation q/],
+    ]) assert.throws(() => compile(page + check + '\n'), message, check);
+    assert.throws(() => compile(page.replace('## Checks', '## Check')), /write the heading as ## Checks/);
+  },
+
   'Logic Markdown keeps names out of arithmetic and compares large integers exactly'() {
     assert.throws(() => run(compile(discount.replace('16, ', 'pi, ')).program), /^EyemindError: fare\.md: line 19: Logic Markdown: arithmetic: \?age must be a number or a date$/);
     const source = discount.replace('72, ', '9007199254740993, ').replace('>= 65', '> 9007199254740992');
     const loaded = compile(source);
-    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n- discount(Alice)\n- discount(Carol)\n');
+    assert.equal(writeMd(run(loaded.program, { proof: true }), loaded), '## Answers\n\n### discount(?person)\n\n- discount(Alice)\n- discount(Carol)\n\n## Check results\n\n- [x] discount(?person): holds for 2 answers, shares only passenger\n');
     assert.throws(() => compile(discount.replace('< 18', '< pi')), /requires numbers/);
   },
 

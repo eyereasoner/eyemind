@@ -13,6 +13,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - unknown(Carol)
 
+## Check results
+
+- [x] known(?name, ?document, ?date): holds for 2 answers, shares the rules of known and retrieved
+- [x] unknown(?name): holds for 1 answer, shares the rules of retrieved
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -65,6 +65,15 @@ A train runs from the first stop to the second.
 - reachable(?stop)
 - reachable(Hill)
 
+## Checks
+
+Whatever the route, the last train goes to an open station.
+
+### reachable(?stop)
+
+- train(?from, ?stop)
+- not closed(?stop)
+
 ## Expectations
 
 - [x] reachable(East Pier)
@@ -80,6 +89,12 @@ A train runs from the first stop to the second.
 - reachable(East Pier)
 - reachable(Market)
 - reachable(Park)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] reachable(?stop): holds for 3 answers, shares only train and closed
 ```
 
 ## What the proof establishes

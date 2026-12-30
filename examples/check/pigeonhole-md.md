@@ -8,6 +8,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - certain crowded(loft)
 
+## Check results
+
+- [x] certain crowded(?place): holds for 1 answer, shares only pigeon and hole
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -12,3 +12,8 @@
 ### toolsOut(?number)
 
 - toolsOut(4)
+
+## Check results
+
+- [x] mayBorrow(?member, ?more): holds for 2 answers, shares only limit and loan
+- [x] toolsOut(?number): holds for 1 answer, shares only loan

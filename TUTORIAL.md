@@ -23,7 +23,7 @@ Nothing you do there leaves your browser unless you share it.
 | Chapter | The question in the shed | What you learn |
 | --- | --- | --- |
 | [1. A page that answers](#1-a-page-that-answers) | May Noor borrow the chainsaw? | facts, rules, questions |
-| [2. Say what you expect](#2-say-what-you-expect) | Did we write the rule we meant? | expectations |
+| [2. Say what you expect](#2-say-what-you-expect) | Did we write the rule we meant? | expectations, checks |
 | [3. What is not written down](#3-what-is-not-written-down) | What is on the shelf? | `not` |
 | [4. Days and money](#4-days-and-money) | What does Sam owe? | dates, counting days, exact sums |
 | [5. Follow the thread](#5-follow-the-thread) | What must come before the course? | recursion |
@@ -183,12 +183,71 @@ Noor's answer is right. The empty box catches it.
 
 <details><summary>Answer</summary><p>Put back the condition <code>- followed(?person, ?course)</code>. Both boxes hold, and the page answers again.</p></details>
 
+Sometimes you do not know the answer in advance. Eleven people come to the chainsaw course, and a trainer takes four.
+A check asks of every answer whether it makes sense. Do the trainers have room for everybody, and would one trainer less be too few?
+
+<!-- file trainers.md -->
+
+```markdown
+## Facts
+
+- comes(chainsaw course, 11)
+- perTrainer(4)
+
+## Rules
+
+### trainers(?course, ?number)
+
+- comes(?course, ?people)
+- perTrainer(?group)
+- ?number = floor(?people / ?group)
+
+## Questions
+
+- trainers(?course, ?number)
+
+## Checks
+
+### trainers(?course, ?number)
+
+- comes(?course, ?people)
+- perTrainer(?group)
+- ?number * ?group >= ?people
+- (?number - 1) * ?group < ?people
+```
+
+<!-- run trainers.md -->
+
+[▶ Run this page with a check](https://eyereasoner.github.io/eyemind/playground/#state=g.H4sIAAAAAAACA7WRvarCQBCFX2WYbTaSeAlYBTWFYK_c0mZdRw1md8L-eC-I7y7RxIiFnd2w53xnzrAXPGORp-g5Ok1YXNAqQ1hgcKqy5PzY7DDFQP8BCxQClkoHv7Ebm4FmQ17qo6qsV3-gOTpPKeR50qoNud9HhpwkLSAErGNN_jEL6DfIsidLG82WXPIaP4gNcVPTe3Z5cByb-2uHwwz2NbOTHQE_8DTdW6wi-VCx7c743EMIWBxJn75fe9TVhPmsp1pZ9noGeTKYpoMHryka3rW_htcbAzh4xtEBAAA)
+
+<!-- answer -->
+
+```text
+## Answers
+
+### trainers(?course, ?number)
+
+- trainers(chainsaw course, 2)
+
+## Check results
+
+- [ ] trainers(?course, ?number): fails for 1 of 1 answers, shares only comes and perTrainer: trainers(chainsaw course, 2)
+eyemind: trainers.md: line 20: Logic Markdown: failed check trainers(?course, ?number)
+```
+
+Two trainers take eight people, so three would stand outside. The answer does follow from the rule, but the rule is wrong.
+
+**Try it.** Repair this rule too.
+
+<details><summary>Answer</summary><p>Round up: write <code>ceiling</code> instead of <code>floor</code>. Three trainers it is, and the check holds.</p></details>
+
 **Where it comes from.** In 2002 Ward Cunningham made Fit, in which customers wrote examples in an ordinary document and
 the cells turned green or red. Programmers still had to connect each document to their software. Here the rule and its test
 are on one page.
 [Framework for integrated test](https://en.wikipedia.org/wiki/Framework_for_integrated_test)
 
-**Next deck:** [A travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
+**Next deck:** [A travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md) ·
+[How many pizzas do we order?](https://eyereasoner.github.io/eyemind/examples/deck/pizza-order-md)
 
 ## 3. What is not written down
 

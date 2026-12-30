@@ -14,3 +14,8 @@
 
 - stay(2025, 165)
 - stay(2026, 178)
+
+## Check results
+
+- [x] seen(?observer, ?year, ?day): holds for 6 answers, shares only seen
+- [x] stay(?year, ?days): holds for 2 answers, shares the rules of arrival

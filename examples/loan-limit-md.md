@@ -56,6 +56,22 @@ A count over all members needs no other condition.
 - atLimit(?member)
 - toolsOut(?number)
 
+## Checks
+
+A member who takes all the tools still allowed ends exactly at the limit.
+
+### mayBorrow(?member, ?more)
+
+- limit(?limit)
+- ?more + count(loan(?member, ?tool)) = ?limit
+
+The members together have all the tools that are out. A loan to somebody who is
+no member would fail here.
+
+### toolsOut(?number)
+
+- ?number = sum(?own for loans(?member, ?own))
+
 ## Expectations
 
 - [x] mayBorrow(Ben, 3)

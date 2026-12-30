@@ -22,6 +22,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - ignored(5, [clearance])
 - ignored(6, [required clearance])
 
+## Check results
+
+- [x] granted(?person, ?department): holds for 2 answers, shares only clearance, signed and holder
+- [x] accepted(?message, ?statement): holds for 6 answers, shares only claimedMinimum
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

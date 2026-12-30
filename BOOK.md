@@ -2004,7 +2004,7 @@ because that is the name the bookings use. Add one more line at the end, and the
 [Carol]: https://example.org/travel#carol
 ```
 
-These five sections are all there is. Only `## Questions` is required, and each of them can do more
+These six sections are all there is. Only `## Questions` is required, and each of them can do more
 than this page shows:
 
 | Section | On this page | Also possible |
@@ -2013,6 +2013,7 @@ than this page shows:
 | `## Facts` | a list with names and numbers | dates and decimals ([7.3](#73-dates-and-sums)), links, short references to them and local names ([7.4](#74-names-on-this-page-and-on-others)) |
 | `## Rules` | a conclusion with two conditions | `not`, calculations, `count` and `sum` ([7.3](#73-dates-and-sums)), `some` ([7.5](#75-saying-less-than-everything)), `or` and `never` ([9.1](#91-either-way)) |
 | `## Questions` | one question | several questions, `certain` and `open` ([9.1](#91-either-way)) |
+| `## Checks` | nothing | a second way to look at every answer ([7.1](#71-boxes-that-test-the-policy)) |
 | `## Expectations` | an answer that must be there and one that must not | catching a mistake in the policy ([7.1](#71-boxes-that-test-the-policy)) |
 
 All other text on the page is for readers. You can explain the policy
@@ -2049,6 +2050,45 @@ the list is complete.
 
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 adds a second age band and a ticket check.
+
+A box needs an answer that you know in advance. Often you do not know it, and
+you can still tell whether it makes sense. If you order pizza for a party, you
+do not recalculate the order. You ask whether everybody has enough, and
+whether one pizza less would do. `## Checks` holds such questions:
+
+```markdown
+## Checks
+
+### order(?kind, ?pizzas)
+
+- slices(?perPizza)
+- ?pizzas * ?perPizza >= sum(?slices for guest(?guest, ?slices, ?kind))
+```
+
+Every answer that fits the heading must meet the conditions below it. Here the
+pizzas must hold what the guests want. The result stands below the answers:
+
+```text
+- [x] order(?kind, ?pizzas): holds for 2 answers, shares only slices and guest
+```
+
+A proof and a check guard against different mistakes. The proof shows that the
+answer follows from the rules. It says nothing about a wrong rule, such as one
+that rounds down. The check takes another way and can disagree. When it does,
+the page names the answers that fail, the run ends with exit status 1, and
+`--explain` tells which condition is not met.
+
+A second opinion is worth less when it comes from the same source. So the
+result says what the two ways share. `shares only slices and guest` means
+that they start from the same facts and have no rule in common. `shares the rules
+of demand` would mean that a mistake in that rule can fool both. eyemind cannot
+see whether you had the same wrong idea twice, and a wrong fact stays wrong.
+A check about guests instead of orders finds the guest who was forgotten.
+
+The page with the [pizzas](https://eyereasoner.github.io/eyemind/examples/deck/pizza-order-md)
+has both checks. [Complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-md)
+are checked by their lengths, and
+[five pigeons in four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md) by counting.
 
 ### 7.2 A proof you can read
 
@@ -3838,7 +3878,7 @@ Logic Script statements, including when read from standard input.
 | `.n3`, `.srl` | Notation3 and SPARQL RL. |
 | `.rq` | A SPARQL query. |
 | `.ru` | A SPARQL Update request. The command prints the updated dataset. |
-| `.md` | Logic Markdown facts, rules, questions and expectations. |
+| `.md` | Logic Markdown facts, rules, questions, checks and expectations. |
 | `.dl` | Typed Datalog facts, rules and output requests. |
 | `.le`, `.pl` | Logical English in the declared language, and Prolog. |
 | `.json` | Supply credentials, keys, earlier presentations and revocation lists alongside an LS program with [`Present`](#37-proofs-that-keep-secrets). |

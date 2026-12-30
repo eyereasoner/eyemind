@@ -22,7 +22,7 @@
   {
     "file": "06-expectations.js",
     "spec": "MD-SPEC.6",
-    "topic": "Expectations"
+    "topic": "Expectations and checks"
   },
   {
     "file": "08-private-facts.js",

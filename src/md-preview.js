@@ -143,7 +143,7 @@ export function renderMarkdown(panel, text, output) {
       table = null;
       if (/^[-*+]\s+/.test(s)) {
         if (block?.localName !== 'ul') block = element(root, 'ul');
-        listItem(block, s.slice(1).trim(), output || ['Data', 'Facts', 'Questions', 'Rules', 'Expectations'].includes(section) ? show : prose);
+        listItem(block, s.slice(1).trim(), output || ['Data', 'Facts', 'Questions', 'Rules', 'Checks', 'Expectations'].includes(section) ? show : prose);
       } else {
         if (block?.localName !== 'p') block = element(root, 'p');
         else block.append(' ');

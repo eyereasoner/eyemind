@@ -70,6 +70,20 @@ it, and does not know how a message says where it comes from.
 - known(?name, ?document, ?date)
 - unknown(?name)
 
+## Checks
+
+Two profiles may say where the same name comes from, and then they agree.
+
+### known(?name, ?document, ?date)
+
+- 1 = count(known(?name, ?anyDocument, ?anyDate))
+
+A name of unknown origin has no document.
+
+### unknown(?name)
+
+- 0 = count(known(?name, ?document, ?date))
+
 [name]: http://xmlns.com/foaf/0.1/name
 ```
 
@@ -162,6 +176,13 @@ Alice's name is in a named graph, and the origin is in the default graph of the 
 ### unknown(?name)
 
 - unknown(Carol)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] known(?name, ?document, ?date): holds for 2 answers, shares the rules of known and retrieved
+- [x] unknown(?name): holds for 1 answer, shares the rules of retrieved
 ```
 
 The answer depends on the profiles that you give:

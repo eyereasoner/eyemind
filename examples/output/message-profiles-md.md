@@ -8,3 +8,8 @@
 ### unknown(?name)
 
 - unknown(Carol)
+
+## Check results
+
+- [x] known(?name, ?document, ?date): holds for 2 answers, shares the rules of known and retrieved
+- [x] unknown(?name): holds for 1 answer, shares the rules of retrieved

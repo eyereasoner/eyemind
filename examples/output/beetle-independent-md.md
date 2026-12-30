@@ -66,3 +66,7 @@
 - certain inspect(62)
 - certain inspect(63)
 - certain inspect(64)
+
+## Check results
+
+- [x] car(?car): holds for 64 answers, shares only car

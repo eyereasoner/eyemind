@@ -18,6 +18,16 @@
 
 - open paint\_test(beetle): glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)
 
+## Check results
+
+### car(?car)
+
+- [x] car(beetle)
+
+### certain new(?car)
+
+- [x] certain new(beetle)
+
 ## Steps
 
 ### question 1(beetle)
@@ -30,7 +40,7 @@ Clause 12, line 66:
 
 ### certain inspect(beetle)
 
-Clause 73:
+Clause 81:
 
 `A` = inspect(beetle), `Cs` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\]
 
@@ -40,7 +50,7 @@ Clause 73:
 
 ### cases:possible(inspect(beetle))
 
-Clause 28, line 38:
+Clause 36, line 38:
 
 ?car = beetle
 
@@ -48,7 +58,7 @@ Clause 28, line 38:
 
 ### cases:possible(paint\_test(beetle))
 
-Clause 26, line 28:
+Clause 34, line 28:
 
 ?car = beetle
 
@@ -73,7 +83,7 @@ Clause 3, line 21:
 
 ### cases:relevant(inspect(beetle), \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 57:
+Clause 65:
 
 `L` = inspect(beetle), `Cs` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `M` = never inspect(beetle), `_#0` = ?A
 
@@ -82,7 +92,7 @@ Clause 57:
 
 ### cases:gather(\[inspect(beetle)\], \[never inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[inspect(beetle)\], `Seen` = \[never inspect(beetle)\], `Cs` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All` = `all(struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')))`, `C` = ?B, `_#0` = ?C, `Arity90` = ?D, `I` = ?E, `L` = ?F, `D` = ?G, `_#1` = ?H, `Arity91` = ?I, `J` = ?J, `K` = ?K, `_#2` = ?L, `Arity92` = ?M, `H` = ?N, `S` = ?O, `Cs0` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `All93` = `all([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:matte', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `Item96` = ?P, `_#3` = ?Q, `Arity98` = ?R, `I94` = ?S, `H95` = ?T, `Before97` = ?U, `New` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:matte', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `_#4` = ?V, `Arity99` = ?W, `_#5` = ?X, `Arity100` = ?Y, `Next` = \[never inspect(beetle), inspect(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `M` = ?Z, `_#6` = ?A1, `Arity101` = ?B1, `_#7` = ?C1, `Arity102` = ?D1, `_#8` = ?E1, `_#9` = ?F1, `Arity104` = ?G1, `I103` = ?H1, `Item103` = ?I1, `Ms0` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `Item108` = ?J1, `_#10` = ?K1, `Arity110` = ?L1, `I106` = ?M1, `H107` = ?N1, `Before109` = ?O1, `Ms` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\]
 
@@ -101,7 +111,7 @@ Clause 58:
 
 ### cases:further(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = blue(beetle), `Ls` = \[glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `New` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\]\], `Cs` = \[\[inspect(beetle), never blue(beetle), never matte(beetle)\], \[inspect(beetle), never green(beetle), never glossy(beetle)\], \[inspect(beetle), never paint\_test(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:matte', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `C` = ?P1, `_#0` = ?Q1, `Arity111` = ?R1, `I` = ?S1, `_#1` = ?T1, `Arity112` = ?U1
 
@@ -112,7 +122,7 @@ Clause 60:
 
 ### cases:gather(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All` = `all(struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'))`, `C` = ?V1, `_#0` = ?W1, `Arity90` = ?X1, `I` = ?Y1, `L` = ?Z1, `D` = ?A2, `_#1` = ?B2, `Arity91` = ?C2, `J` = ?D2, `K` = ?E2, `_#2` = ?F2, `Arity92` = ?G2, `H` = ?H2, `S` = ?I2, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `Item96` = ?J2, `_#3` = ?K2, `Arity98` = ?L2, `I94` = ?M2, `H95` = ?N2, `Before97` = ?O2, `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `_#4` = ?P2, `Arity99` = ?Q2, `_#5` = ?R2, `Arity100` = ?S2, `Next` = \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `M` = ?T2, `_#6` = ?U2, `Arity101` = ?V2, `_#7` = ?W2, `Arity102` = ?X2, `_#8` = ?Y2, `_#9` = ?Z2, `Arity104` = ?A3, `I103` = ?B3, `Item103` = ?C3, `Ms0` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle), never paint\_test(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Item108` = ?D3, `_#10` = ?E3, `Arity110` = ?F3, `I106` = ?G3, `H107` = ?H3, `Before109` = ?I3, `Ms` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\]
 
@@ -131,7 +141,7 @@ Clause 58:
 
 ### cases:further(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = never blue(beetle), `Ls` = \[never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `More` = more, `C` = ?J3, `_#0` = ?K3, `Arity111` = ?L3, `I` = ?M3, `_#1` = ?N3, `Arity112` = ?O3
 
@@ -142,7 +152,7 @@ Clause 60:
 
 ### cases:gather(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\], \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], "\[\]")
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\], `Seen` = \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `Old` = `old(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'))`, `C` = ?P3, `_#0` = ?Q3, `Arity90` = ?R3, `I` = ?S3, `L` = ?T3, `D` = ?U3, `_#1` = ?V3, `Arity91` = ?W3, `J` = ?X3, `K` = ?Y3, `_#2` = ?Z3, `Arity92` = ?A4, `H` = ?B4, `S` = ?C4, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D4, `_#3` = ?E4, `Arity98` = ?F4, `I94` = ?G4, `H95` = ?H4, `Before97` = ?I4, `New` = "\[\]", `Set` = set, `_#4` = ?J4, `Arity99` = ?K4, `_#5` = ?L4, `Arity100` = ?M4, `Next` = \[never inspect(beetle), inspect(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), paint\_test(beetle), never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle), never paint\_test(beetle)\], `Met` = `met(never(struct('$md:inspect', 'beetle')), struct('$md:inspect', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle')))`, `M` = ?N4, `_#6` = ?O4, `Arity101` = ?P4, `_#7` = ?Q4, `Arity102` = ?R4, `_#8` = ?S4, `_#9` = ?T4, `Arity104` = ?U4, `I103` = ?V4, `Item103` = ?W4, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X4, `_#10` = ?Y4, `Arity110` = ?Z4, `I106` = ?A5, `H107` = ?B5, `Before109` = ?C5, `Ms` = "\[\]"
 
@@ -193,7 +203,7 @@ Clause 11, line 60:
 
 ### cases:possible(rusty(beetle))
 
-Clause 31, line 56:
+Clause 39, line 56:
 
 ?car = beetle
 
@@ -249,7 +259,7 @@ Clause 11, line 60:
 
 ### cases:clause(paint\_test(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 26, line 28:
+Clause 34, line 28:
 
 ?car = beetle
 
@@ -258,7 +268,7 @@ Clause 26, line 28:
 
 ### cases:clause(never green(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 26, line 28:
+Clause 34, line 28:
 
 ?car = beetle
 
@@ -267,7 +277,7 @@ Clause 26, line 28:
 
 ### cases:clause(never matte(beetle), \[paint\_test(beetle), never green(beetle), never matte(beetle)\])
 
-Clause 26, line 28:
+Clause 34, line 28:
 
 ?car = beetle
 
@@ -276,7 +286,7 @@ Clause 26, line 28:
 
 ### cases:clause(paint\_test(beetle), \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\])
 
-Clause 27, line 33:
+Clause 35, line 33:
 
 ?car = beetle
 
@@ -285,7 +295,7 @@ Clause 27, line 33:
 
 ### cases:clause(never blue(beetle), \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\])
 
-Clause 27, line 33:
+Clause 35, line 33:
 
 ?car = beetle
 
@@ -294,7 +304,7 @@ Clause 27, line 33:
 
 ### cases:clause(never glossy(beetle), \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\])
 
-Clause 27, line 33:
+Clause 35, line 33:
 
 ?car = beetle
 
@@ -303,7 +313,7 @@ Clause 27, line 33:
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never paint\_test(beetle)\])
 
-Clause 28, line 38:
+Clause 36, line 38:
 
 ?car = beetle
 
@@ -311,7 +321,7 @@ Clause 28, line 38:
 
 ### cases:clause(never paint\_test(beetle), \[inspect(beetle), never paint\_test(beetle)\])
 
-Clause 28, line 38:
+Clause 36, line 38:
 
 ?car = beetle
 
@@ -319,7 +329,7 @@ Clause 28, line 38:
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 29, line 42:
+Clause 37, line 42:
 
 ?car = beetle
 
@@ -328,7 +338,7 @@ Clause 29, line 42:
 
 ### cases:clause(never green(beetle), \[inspect(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 29, line 42:
+Clause 37, line 42:
 
 ?car = beetle
 
@@ -337,7 +347,7 @@ Clause 29, line 42:
 
 ### cases:clause(never glossy(beetle), \[inspect(beetle), never green(beetle), never glossy(beetle)\])
 
-Clause 29, line 42:
+Clause 37, line 42:
 
 ?car = beetle
 
@@ -346,7 +356,7 @@ Clause 29, line 42:
 
 ### cases:clause(inspect(beetle), \[inspect(beetle), never blue(beetle), never matte(beetle)\])
 
-Clause 30, line 47:
+Clause 38, line 47:
 
 ?car = beetle
 
@@ -355,7 +365,7 @@ Clause 30, line 47:
 
 ### cases:clause(never blue(beetle), \[inspect(beetle), never blue(beetle), never matte(beetle)\])
 
-Clause 30, line 47:
+Clause 38, line 47:
 
 ?car = beetle
 
@@ -364,7 +374,7 @@ Clause 30, line 47:
 
 ### cases:clause(never matte(beetle), \[inspect(beetle), never blue(beetle), never matte(beetle)\])
 
-Clause 30, line 47:
+Clause 38, line 47:
 
 ?car = beetle
 
@@ -373,7 +383,7 @@ Clause 30, line 47:
 
 ### cases:clause(rusty(beetle), \[rusty(beetle), never old(beetle)\])
 
-Clause 31, line 56:
+Clause 39, line 56:
 
 ?car = beetle
 
@@ -381,7 +391,7 @@ Clause 31, line 56:
 
 ### cases:clause(never old(beetle), \[rusty(beetle), never old(beetle)\])
 
-Clause 31, line 56:
+Clause 39, line 56:
 
 ?car = beetle
 
@@ -389,7 +399,7 @@ Clause 31, line 56:
 
 ### never rusty(beetle)
 
-Clause 49:
+Clause 57:
 
 `A1` = beetle
 
@@ -397,7 +407,7 @@ Clause 49:
 
 ### cases:denial(rusty(beetle))
 
-Clause 49:
+Clause 57:
 
 `A1` = beetle
 
@@ -413,7 +423,7 @@ Clause 14, line 67:
 
 ### certain new(beetle)
 
-Clause 73:
+Clause 81:
 
 `A` = new(beetle), `Cs` = \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\]
 
@@ -423,7 +433,7 @@ Clause 73:
 
 ### cases:relevant(new(beetle), \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 57:
+Clause 65:
 
 `L` = new(beetle), `Cs` = \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `M` = never new(beetle), `_#0` = ?D5
 
@@ -432,7 +442,7 @@ Clause 57:
 
 ### cases:gather(\[new(beetle)\], \[never new(beetle)\], \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[new(beetle)\], `Seen` = \[never new(beetle)\], `Cs` = \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `All` = `all(struct('$md:new', 'beetle'))`, `Old` = `old(never(struct('$md:new', 'beetle')))`, `C` = ?E5, `_#0` = ?F5, `Arity90` = ?G5, `I` = ?H5, `L` = ?I5, `D` = ?J5, `_#1` = ?K5, `Arity91` = ?L5, `J` = ?M5, `K` = ?N5, `_#2` = ?O5, `Arity92` = ?P5, `H` = ?Q5, `S` = ?R5, `Cs0` = \[\[old(beetle), new(beetle)\]\], `All93` = `all([struct('$md:old', 'beetle'), struct('$md:new', 'beetle')])`, `Item96` = ?S5, `_#3` = ?T5, `Arity98` = ?U5, `I94` = ?V5, `H95` = ?W5, `Before97` = ?X5, `New` = \[\[old(beetle), new(beetle)\]\], `Set` = `set([struct('$md:old', 'beetle'), struct('$md:new', 'beetle')])`, `_#4` = ?Y5, `Arity99` = ?Z5, `_#5` = ?A6, `Arity100` = ?B6, `Next` = \[never new(beetle), new(beetle)\], `Met` = `met(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'))`, `M` = ?C6, `_#6` = ?D6, `Arity101` = ?E6, `_#7` = ?F6, `Arity102` = ?G6, `_#8` = ?H6, `_#9` = ?I6, `Arity104` = ?J6, `I103` = ?K6, `Item103` = ?L6, `Ms0` = \[never old(beetle)\], `All105` = `all(never(struct('$md:old', 'beetle')))`, `Item108` = ?M6, `_#10` = ?N6, `Arity110` = ?O6, `I106` = ?P6, `H107` = ?Q6, `Before109` = ?R6, `Ms` = \[never old(beetle)\]
 
@@ -451,7 +461,7 @@ Clause 58:
 
 ### cases:further(\[never old(beetle)\], \[never new(beetle), new(beetle)\], \[\[old(beetle), new(beetle)\]\], \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = never old(beetle), `Ls` = "\[\]", `Seen` = \[never new(beetle), new(beetle)\], `New` = \[\[old(beetle), new(beetle)\]\], `Cs` = \[\[old(beetle), new(beetle)\], \[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `Rest` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `Set` = `set([struct('$md:old', 'beetle'), struct('$md:new', 'beetle')])`, `More` = `more([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))], [never(struct('$md:rusty', 'beetle'))])`, `C` = ?S6, `_#0` = ?T6, `Arity111` = ?U6, `I` = ?V6, `_#1` = ?W6, `Arity112` = ?X6
 
@@ -462,7 +472,7 @@ Clause 60:
 
 ### cases:gather(\[never old(beetle)\], \[never new(beetle), new(beetle)\], \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[never old(beetle)\], `Seen` = \[never new(beetle), new(beetle)\], `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `All` = `all(never(struct('$md:old', 'beetle')))`, `Old` = `old(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'))`, `C` = ?Y6, `_#0` = ?Z6, `Arity90` = ?A7, `I` = ?B7, `L` = ?C7, `D` = ?D7, `_#1` = ?E7, `Arity91` = ?F7, `J` = ?G7, `K` = ?H7, `_#2` = ?I7, `Arity92` = ?J7, `H` = ?K7, `S` = ?L7, `Cs0` = \[\[rusty(beetle), never old(beetle)\]\], `All93` = `all([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `Item96` = ?M7, `_#3` = ?N7, `Arity98` = ?O7, `I94` = ?P7, `H95` = ?Q7, `Before97` = ?R7, `New` = \[\[rusty(beetle), never old(beetle)\]\], `Set` = `set([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `_#4` = ?S7, `Arity99` = ?T7, `_#5` = ?U7, `Arity100` = ?V7, `Next` = \[never new(beetle), new(beetle), never old(beetle)\], `Met` = `met(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'), never(struct('$md:old', 'beetle')))`, `M` = ?W7, `_#6` = ?X7, `Arity101` = ?Y7, `_#7` = ?Z7, `Arity102` = ?A8, `_#8` = ?B8, `_#9` = ?C8, `Arity104` = ?D8, `I103` = ?E8, `Item103` = ?F8, `Ms0` = \[old(beetle), never rusty(beetle)\], `All105` = `all(struct('$md:old', 'beetle'), never(struct('$md:rusty', 'beetle')))`, `Item108` = ?G8, `_#10` = ?H8, `Arity110` = ?I8, `I106` = ?J8, `H107` = ?K8, `Before109` = ?L8, `Ms` = \[old(beetle), never rusty(beetle)\]
 
@@ -481,7 +491,7 @@ Clause 58:
 
 ### cases:further(\[old(beetle), never rusty(beetle)\], \[never new(beetle), new(beetle), never old(beetle)\], \[\[rusty(beetle), never old(beetle)\]\], \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = old(beetle), `Ls` = \[never rusty(beetle)\], `Seen` = \[never new(beetle), new(beetle), never old(beetle)\], `New` = \[\[rusty(beetle), never old(beetle)\]\], `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `Rest` = \[\[never rusty(beetle)\]\], `Set` = `set([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `More` = `more([never(struct('$md:rusty', 'beetle'))])`, `C` = ?M8, `_#0` = ?N8, `Arity111` = ?O8, `I` = ?P8, `_#1` = ?Q8, `Arity112` = ?R8
 
@@ -492,7 +502,7 @@ Clause 60:
 
 ### cases:gather(\[old(beetle), never rusty(beetle)\], \[never new(beetle), new(beetle), never old(beetle)\], \[\[never rusty(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[old(beetle), never rusty(beetle)\], `Seen` = \[never new(beetle), new(beetle), never old(beetle)\], `Cs` = \[\[never rusty(beetle)\]\], `All` = `all(struct('$md:old', 'beetle'), never(struct('$md:rusty', 'beetle')))`, `Old` = `old(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'), never(struct('$md:old', 'beetle')))`, `C` = ?S8, `_#0` = ?T8, `Arity90` = ?U8, `I` = ?V8, `L` = ?W8, `D` = ?X8, `_#1` = ?Y8, `Arity91` = ?Z8, `J` = ?A9, `K` = ?B9, `_#2` = ?C9, `Arity92` = ?D9, `H` = ?E9, `S` = ?F9, `Cs0` = \[\[never rusty(beetle)\]\], `All93` = `all([never(struct('$md:rusty', 'beetle'))])`, `Item96` = ?G9, `_#3` = ?H9, `Arity98` = ?I9, `I94` = ?J9, `H95` = ?K9, `Before97` = ?L9, `New` = \[\[never rusty(beetle)\]\], `Set` = `set([never(struct('$md:rusty', 'beetle'))])`, `_#4` = ?M9, `Arity99` = ?N9, `_#5` = ?O9, `Arity100` = ?P9, `Next` = \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle)\], `Met` = `met(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'), never(struct('$md:old', 'beetle')), struct('$md:old', 'beetle'), never(struct('$md:rusty', 'beetle')))`, `M` = ?Q9, `_#6` = ?R9, `Arity101` = ?S9, `_#7` = ?T9, `Arity102` = ?U9, `_#8` = ?V9, `_#9` = ?W9, `Arity104` = ?X9, `I103` = ?Y9, `Item103` = ?Z9, `Ms0` = \[rusty(beetle)\], `All105` = `all(struct('$md:rusty', 'beetle'))`, `Item108` = ?A10, `_#10` = ?B10, `Arity110` = ?C10, `I106` = ?D10, `H107` = ?E10, `Before109` = ?F10, `Ms` = \[rusty(beetle)\]
 
@@ -511,7 +521,7 @@ Clause 58:
 
 ### cases:further(\[rusty(beetle)\], \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle)\], \[\[never rusty(beetle)\]\], \[\[never rusty(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = rusty(beetle), `Ls` = "\[\]", `Seen` = \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle)\], `New` = \[\[never rusty(beetle)\]\], `Cs` = \[\[never rusty(beetle)\]\], `Rest` = "\[\]", `Set` = `set([never(struct('$md:rusty', 'beetle'))])`, `More` = more, `C` = ?G10, `_#0` = ?H10, `Arity111` = ?I10, `I` = ?J10, `_#1` = ?K10, `Arity112` = ?L10
 
@@ -522,7 +532,7 @@ Clause 60:
 
 ### cases:gather(\[rusty(beetle)\], \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle)\], "\[\]")
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[rusty(beetle)\], `Seen` = \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle)\], `Cs` = "\[\]", `All` = `all(struct('$md:rusty', 'beetle'))`, `Old` = `old(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'), never(struct('$md:old', 'beetle')), struct('$md:old', 'beetle'), never(struct('$md:rusty', 'beetle')))`, `C` = ?M10, `_#0` = ?N10, `Arity90` = ?O10, `I` = ?P10, `L` = ?Q10, `D` = ?R10, `_#1` = ?S10, `Arity91` = ?T10, `J` = ?U10, `K` = ?V10, `_#2` = ?W10, `Arity92` = ?X10, `H` = ?Y10, `S` = ?Z10, `Cs0` = "\[\]", `All93` = all, `Item96` = ?A11, `_#3` = ?B11, `Arity98` = ?C11, `I94` = ?D11, `H95` = ?E11, `Before97` = ?F11, `New` = "\[\]", `Set` = set, `_#4` = ?G11, `Arity99` = ?H11, `_#5` = ?I11, `Arity100` = ?J11, `Next` = \[never new(beetle), new(beetle), never old(beetle), old(beetle), never rusty(beetle), rusty(beetle)\], `Met` = `met(never(struct('$md:new', 'beetle')), struct('$md:new', 'beetle'), never(struct('$md:old', 'beetle')), struct('$md:old', 'beetle'), never(struct('$md:rusty', 'beetle')), struct('$md:rusty', 'beetle'))`, `M` = ?K11, `_#6` = ?L11, `Arity101` = ?M11, `_#7` = ?N11, `Arity102` = ?O11, `_#8` = ?P11, `_#9` = ?Q11, `Arity104` = ?R11, `I103` = ?S11, `Item103` = ?T11, `Ms0` = "\[\]", `All105` = all, `Item108` = ?U11, `_#10` = ?V11, `Arity110` = ?W11, `I106` = ?X11, `H107` = ?Y11, `Before109` = ?Z11, `Ms` = "\[\]"
 
@@ -549,7 +559,7 @@ Clause 16, line 68:
 
 ### certain never old(beetle)
 
-Clause 74:
+Clause 82:
 
 `A` = old(beetle), `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\]
 
@@ -559,7 +569,7 @@ Clause 74:
 
 ### cases:relevant(never old(beetle), \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 57:
+Clause 65:
 
 `L` = never old(beetle), `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `M` = old(beetle), `_#0` = ?A12
 
@@ -568,7 +578,7 @@ Clause 57:
 
 ### cases:gather(\[never old(beetle)\], \[old(beetle)\], \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[never old(beetle)\], `Seen` = \[old(beetle)\], `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `All` = `all(never(struct('$md:old', 'beetle')))`, `Old` = `old(struct('$md:old', 'beetle'))`, `C` = ?B12, `_#0` = ?C12, `Arity90` = ?D12, `I` = ?E12, `L` = ?F12, `D` = ?G12, `_#1` = ?H12, `Arity91` = ?I12, `J` = ?J12, `K` = ?K12, `_#2` = ?L12, `Arity92` = ?M12, `H` = ?N12, `S` = ?O12, `Cs0` = \[\[rusty(beetle), never old(beetle)\]\], `All93` = `all([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `Item96` = ?P12, `_#3` = ?Q12, `Arity98` = ?R12, `I94` = ?S12, `H95` = ?T12, `Before97` = ?U12, `New` = \[\[rusty(beetle), never old(beetle)\]\], `Set` = `set([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `_#4` = ?V12, `Arity99` = ?W12, `_#5` = ?X12, `Arity100` = ?Y12, `Next` = \[old(beetle), never old(beetle)\], `Met` = `met(struct('$md:old', 'beetle'), never(struct('$md:old', 'beetle')))`, `M` = ?Z12, `_#6` = ?A13, `Arity101` = ?B13, `_#7` = ?C13, `Arity102` = ?D13, `_#8` = ?E13, `_#9` = ?F13, `Arity104` = ?G13, `I103` = ?H13, `Item103` = ?I13, `Ms0` = \[never rusty(beetle)\], `All105` = `all(never(struct('$md:rusty', 'beetle')))`, `Item108` = ?J13, `_#10` = ?K13, `Arity110` = ?L13, `I106` = ?M13, `H107` = ?N13, `Before109` = ?O13, `Ms` = \[never rusty(beetle)\]
 
@@ -587,7 +597,7 @@ Clause 58:
 
 ### cases:further(\[never rusty(beetle)\], \[old(beetle), never old(beetle)\], \[\[rusty(beetle), never old(beetle)\]\], \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = never rusty(beetle), `Ls` = "\[\]", `Seen` = \[old(beetle), never old(beetle)\], `New` = \[\[rusty(beetle), never old(beetle)\]\], `Cs` = \[\[rusty(beetle), never old(beetle)\], \[never rusty(beetle)\]\], `Rest` = \[\[never rusty(beetle)\]\], `Set` = `set([struct('$md:rusty', 'beetle'), never(struct('$md:old', 'beetle'))])`, `More` = `more([never(struct('$md:rusty', 'beetle'))])`, `C` = ?P13, `_#0` = ?Q13, `Arity111` = ?R13, `I` = ?S13, `_#1` = ?T13, `Arity112` = ?U13
 
@@ -598,7 +608,7 @@ Clause 60:
 
 ### cases:gather(\[never rusty(beetle)\], \[old(beetle), never old(beetle)\], \[\[never rusty(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[never rusty(beetle)\], `Seen` = \[old(beetle), never old(beetle)\], `Cs` = \[\[never rusty(beetle)\]\], `All` = `all(never(struct('$md:rusty', 'beetle')))`, `Old` = `old(struct('$md:old', 'beetle'), never(struct('$md:old', 'beetle')))`, `C` = ?V13, `_#0` = ?W13, `Arity90` = ?X13, `I` = ?Y13, `L` = ?Z13, `D` = ?A14, `_#1` = ?B14, `Arity91` = ?C14, `J` = ?D14, `K` = ?E14, `_#2` = ?F14, `Arity92` = ?G14, `H` = ?H14, `S` = ?I14, `Cs0` = \[\[never rusty(beetle)\]\], `All93` = `all([never(struct('$md:rusty', 'beetle'))])`, `Item96` = ?J14, `_#3` = ?K14, `Arity98` = ?L14, `I94` = ?M14, `H95` = ?N14, `Before97` = ?O14, `New` = \[\[never rusty(beetle)\]\], `Set` = `set([never(struct('$md:rusty', 'beetle'))])`, `_#4` = ?P14, `Arity99` = ?Q14, `_#5` = ?R14, `Arity100` = ?S14, `Next` = \[old(beetle), never old(beetle), never rusty(beetle)\], `Met` = `met(struct('$md:old', 'beetle'), never(struct('$md:old', 'beetle')), never(struct('$md:rusty', 'beetle')))`, `M` = ?T14, `_#6` = ?U14, `Arity101` = ?V14, `_#7` = ?W14, `Arity102` = ?X14, `_#8` = ?Y14, `_#9` = ?Z14, `Arity104` = ?A15, `I103` = ?B15, `Item103` = ?C15, `Ms0` = \[rusty(beetle)\], `All105` = `all(struct('$md:rusty', 'beetle'))`, `Item108` = ?D15, `_#10` = ?E15, `Arity110` = ?F15, `I106` = ?G15, `H107` = ?H15, `Before109` = ?I15, `Ms` = \[rusty(beetle)\]
 
@@ -617,7 +627,7 @@ Clause 58:
 
 ### cases:further(\[rusty(beetle)\], \[old(beetle), never old(beetle), never rusty(beetle)\], \[\[never rusty(beetle)\]\], \[\[never rusty(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = rusty(beetle), `Ls` = "\[\]", `Seen` = \[old(beetle), never old(beetle), never rusty(beetle)\], `New` = \[\[never rusty(beetle)\]\], `Cs` = \[\[never rusty(beetle)\]\], `Rest` = "\[\]", `Set` = `set([never(struct('$md:rusty', 'beetle'))])`, `More` = more, `C` = ?J15, `_#0` = ?K15, `Arity111` = ?L15, `I` = ?M15, `_#1` = ?N15, `Arity112` = ?O15
 
@@ -628,7 +638,7 @@ Clause 60:
 
 ### cases:gather(\[rusty(beetle)\], \[old(beetle), never old(beetle), never rusty(beetle)\], "\[\]")
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[rusty(beetle)\], `Seen` = \[old(beetle), never old(beetle), never rusty(beetle)\], `Cs` = "\[\]", `All` = `all(struct('$md:rusty', 'beetle'))`, `Old` = `old(struct('$md:old', 'beetle'), never(struct('$md:old', 'beetle')), never(struct('$md:rusty', 'beetle')))`, `C` = ?P15, `_#0` = ?Q15, `Arity90` = ?R15, `I` = ?S15, `L` = ?T15, `D` = ?U15, `_#1` = ?V15, `Arity91` = ?W15, `J` = ?X15, `K` = ?Y15, `_#2` = ?Z15, `Arity92` = ?A16, `H` = ?B16, `S` = ?C16, `Cs0` = "\[\]", `All93` = all, `Item96` = ?D16, `_#3` = ?E16, `Arity98` = ?F16, `I94` = ?G16, `H95` = ?H16, `Before97` = ?I16, `New` = "\[\]", `Set` = set, `_#4` = ?J16, `Arity99` = ?K16, `_#5` = ?L16, `Arity100` = ?M16, `Next` = \[old(beetle), never old(beetle), never rusty(beetle), rusty(beetle)\], `Met` = `met(struct('$md:old', 'beetle'), never(struct('$md:old', 'beetle')), never(struct('$md:rusty', 'beetle')), struct('$md:rusty', 'beetle'))`, `M` = ?N16, `_#6` = ?O16, `Arity101` = ?P16, `_#7` = ?Q16, `Arity102` = ?R16, `_#8` = ?S16, `_#9` = ?T16, `Arity104` = ?U16, `I103` = ?V16, `Item103` = ?W16, `Ms0` = "\[\]", `All105` = all, `Item108` = ?X16, `_#10` = ?Y16, `Arity110` = ?Z16, `I106` = ?A17, `H107` = ?B17, `Before109` = ?C17, `Ms` = "\[\]"
 
@@ -655,7 +665,7 @@ Clause 18, line 69:
 
 ### open paint\_test(beetle)
 
-Clause 75:
+Clause 83:
 
 `A` = paint\_test(beetle), `Case` = \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\], `Cs` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Ls` = \[never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\]
 
@@ -666,7 +676,7 @@ Clause 75:
 
 ### cases:relevant(paint\_test(beetle), \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-Clause 57:
+Clause 65:
 
 `L` = paint\_test(beetle), `Cs` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `M` = never paint\_test(beetle), `_#0` = ?D17
 
@@ -675,7 +685,7 @@ Clause 57:
 
 ### cases:gather(\[paint\_test(beetle)\], \[never paint\_test(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[paint\_test(beetle)\], `Seen` = \[never paint\_test(beetle)\], `Cs` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `All` = `all(struct('$md:paint_test', 'beetle'))`, `Old` = `old(never(struct('$md:paint_test', 'beetle')))`, `C` = ?E17, `_#0` = ?F17, `Arity90` = ?G17, `I` = ?H17, `L` = ?I17, `D` = ?J17, `_#1` = ?K17, `Arity91` = ?L17, `J` = ?M17, `K` = ?N17, `_#2` = ?O17, `Arity92` = ?P17, `H` = ?Q17, `S` = ?R17, `Cs0` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `All93` = `all([struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `Item96` = ?S17, `_#3` = ?T17, `Arity98` = ?U17, `I94` = ?V17, `H95` = ?W17, `Before97` = ?X17, `New` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Set` = `set([struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `_#4` = ?Y17, `Arity99` = ?Z17, `_#5` = ?A18, `Arity100` = ?B18, `Next` = \[never paint\_test(beetle), paint\_test(beetle)\], `Met` = `met(never(struct('$md:paint_test', 'beetle')), struct('$md:paint_test', 'beetle'))`, `M` = ?C18, `_#6` = ?D18, `Arity101` = ?E18, `_#7` = ?F18, `Arity102` = ?G18, `_#8` = ?H18, `_#9` = ?I18, `Arity104` = ?J18, `I103` = ?K18, `Item103` = ?L18, `Ms0` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], `All105` = `all(struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'))`, `Item108` = ?M18, `_#10` = ?N18, `Arity110` = ?O18, `I106` = ?P18, `H107` = ?Q18, `Before109` = ?R18, `Ms` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle)\]
 
@@ -694,7 +704,7 @@ Clause 58:
 
 ### cases:further(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], \[never paint\_test(beetle), paint\_test(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = blue(beetle), `Ls` = \[glossy(beetle), green(beetle), matte(beetle)\], `Seen` = \[never paint\_test(beetle), paint\_test(beetle)\], `New` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\]\], `Cs` = \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Rest` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Set` = `set([struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))], [struct('$md:paint_test', 'beetle'), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle'))])`, `More` = `more([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')])`, `C` = ?S18, `_#0` = ?T18, `Arity111` = ?U18, `I` = ?V18, `_#1` = ?W18, `Arity112` = ?X18
 
@@ -705,7 +715,7 @@ Clause 60:
 
 ### cases:gather(\[blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], \[never paint\_test(beetle), paint\_test(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], `Seen` = \[never paint\_test(beetle), paint\_test(beetle)\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `All` = `all(struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'))`, `Old` = `old(never(struct('$md:paint_test', 'beetle')), struct('$md:paint_test', 'beetle'))`, `C` = ?Y18, `_#0` = ?Z18, `Arity90` = ?A19, `I` = ?B19, `L` = ?C19, `D` = ?D19, `_#1` = ?E19, `Arity91` = ?F19, `J` = ?G19, `K` = ?H19, `_#2` = ?I19, `Arity92` = ?J19, `H` = ?K19, `S` = ?L19, `Cs0` = \[\[green(beetle), blue(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\], `All93` = `all([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')])`, `Item96` = ?M19, `_#3` = ?N19, `Arity98` = ?O19, `I94` = ?P19, `H95` = ?Q19, `Before97` = ?R19, `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')])`, `_#4` = ?S19, `Arity99` = ?T19, `_#5` = ?U19, `Arity100` = ?V19, `Next` = \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], `Met` = `met(never(struct('$md:paint_test', 'beetle')), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'))`, `M` = ?W19, `_#6` = ?X19, `Arity101` = ?Y19, `_#7` = ?Z19, `Arity102` = ?A20, `_#8` = ?B20, `_#9` = ?C20, `Arity104` = ?D20, `I103` = ?E20, `Item103` = ?F20, `Ms0` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\], `All105` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')))`, `Item108` = ?G20, `_#10` = ?H20, `Arity110` = ?I20, `I106` = ?J20, `H107` = ?K20, `Before109` = ?L20, `Ms` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\]
 
@@ -724,7 +734,7 @@ Clause 58:
 
 ### cases:further(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\], \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-Clause 60:
+Clause 68:
 
 `L` = never blue(beetle), `Ls` = \[never glossy(beetle), never green(beetle), never matte(beetle)\], `Seen` = \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], `New` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Cs` = \[\[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], `Rest` = "\[\]", `Set` = `set([struct('$md:green', 'beetle'), struct('$md:blue', 'beetle')], [struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')])`, `More` = more, `C` = ?M20, `_#0` = ?N20, `Arity111` = ?O20, `I` = ?P20, `_#1` = ?Q20, `Arity112` = ?R20
 
@@ -735,7 +745,7 @@ Clause 60:
 
 ### cases:gather(\[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\], \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], "\[\]")
 
-Clause 58:
+Clause 66:
 
 `Ls` = \[never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\], `Seen` = \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle)\], `Cs` = "\[\]", `All` = `all(never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')))`, `Old` = `old(never(struct('$md:paint_test', 'beetle')), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'))`, `C` = ?S20, `_#0` = ?T20, `Arity90` = ?U20, `I` = ?V20, `L` = ?W20, `D` = ?X20, `_#1` = ?Y20, `Arity91` = ?Z20, `J` = ?A21, `K` = ?B21, `_#2` = ?C21, `Arity92` = ?D21, `H` = ?E21, `S` = ?F21, `Cs0` = "\[\]", `All93` = all, `Item96` = ?G21, `_#3` = ?H21, `Arity98` = ?I21, `I94` = ?J21, `H95` = ?K21, `Before97` = ?L21, `New` = "\[\]", `Set` = set, `_#4` = ?M21, `Arity99` = ?N21, `_#5` = ?O21, `Arity100` = ?P21, `Next` = \[never paint\_test(beetle), paint\_test(beetle), blue(beetle), glossy(beetle), green(beetle), matte(beetle), never blue(beetle), never glossy(beetle), never green(beetle), never matte(beetle)\], `Met` = `met(never(struct('$md:paint_test', 'beetle')), struct('$md:paint_test', 'beetle'), struct('$md:blue', 'beetle'), struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:matte', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle')), never(struct('$md:green', 'beetle')), never(struct('$md:matte', 'beetle')))`, `M` = ?Q21, `_#6` = ?R21, `Arity101` = ?S21, `_#7` = ?T21, `Arity102` = ?U21, `_#8` = ?V21, `_#9` = ?W21, `Arity104` = ?X21, `I103` = ?Y21, `Item103` = ?Z21, `Ms0` = "\[\]", `All105` = all, `Item108` = ?A22, `_#10` = ?B22, `Arity110` = ?C22, `I106` = ?D22, `H107` = ?E22, `Before109` = ?F22, `Ms` = "\[\]"
 
@@ -754,7 +764,7 @@ Clause 58:
 
 ### cases:shown(\[never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
 
-Clause 77:
+Clause 85:
 
 `Ls` = \[never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], `Case` = \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\], `Old` = `old(never(struct('$md:paint_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:matte', 'beetle')), struct('$md:glossy', 'beetle'))`, `K` = ?G22, `_#0` = ?H22, `Arity136` = ?I22, `I` = ?J22, `L` = ?K22, `M` = ?L22, `_#1` = ?M22, `C` = ?N22, `D` = ?O22, `_#2` = ?P22, `Arity137` = ?Q22, `J` = ?R22, `_#3` = ?S22, `Arity139` = ?T22, `I138` = ?U22, `Item138` = ?V22, `_#4` = ?W22, `Arity140` = ?X22, `H` = ?Y22, `N` = ?Z22, `P` = ?A23, `_#5` = ?B23, `_#6` = ?C23, `Arity142` = ?D23, `I141` = ?E23, `Item141` = ?F23, `Ks0` = \[inspect(beetle), inspect(beetle)\], `All143` = `all(struct('$md:inspect', 'beetle'), struct('$md:inspect', 'beetle'))`, `Item146` = ?G23, `_#7` = ?H23, `Arity148` = ?I23, `I144` = ?J23, `H145` = ?K23, `Before147` = ?L23, `Ks` = \[inspect(beetle)\]
 
@@ -766,7 +776,7 @@ Clause 77:
 
 ### cases:completed(\[inspect(beetle)\], \[never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
 
-Clause 79:
+Clause 87:
 
 `K` = inspect(beetle), `Ks` = "\[\]", `Ls` = \[never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], `Case` = \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\], `New` = `struct('new', struct('$md:inspect', 'beetle'))`, `Old` = `old(never(struct('$md:paint_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:matte', 'beetle')), struct('$md:glossy', 'beetle'))`, `L` = ?M23, `_#0` = ?N23, `Arity150` = ?O23, `I` = ?P23, `_#1` = ?Q23, `Arity151` = ?R23, `Ms` = \[inspect(beetle), never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\]
 
@@ -777,7 +787,7 @@ Clause 79:
 
 ### cases:shown(\[inspect(beetle), never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
 
-Clause 77:
+Clause 85:
 
 `Ls` = \[inspect(beetle), never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], `Case` = \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\], `Old` = `old(struct('$md:inspect', 'beetle'), never(struct('$md:paint_test', 'beetle')), never(struct('$md:blue', 'beetle')), struct('$md:green', 'beetle'), never(struct('$md:matte', 'beetle')), struct('$md:glossy', 'beetle'))`, `K` = ?S23, `_#0` = ?T23, `Arity136` = ?U23, `I` = ?V23, `L` = ?W23, `M` = ?X23, `_#1` = ?Y23, `C` = ?Z23, `D` = ?A24, `_#2` = ?B24, `Arity137` = ?C24, `J` = ?D24, `_#3` = ?E24, `Arity139` = ?F24, `I138` = ?G24, `Item138` = ?H24, `_#4` = ?I24, `Arity140` = ?J24, `H` = ?K24, `N` = ?L24, `P` = ?M24, `_#5` = ?N24, `_#6` = ?O24, `Arity142` = ?P24, `I141` = ?Q24, `Item141` = ?R24, `Ks0` = "\[\]", `All143` = all, `Item146` = ?S24, `_#7` = ?T24, `Arity148` = ?U24, `I144` = ?V24, `H145` = ?W24, `Before147` = ?X24, `Ks` = "\[\]"
 
@@ -786,6 +796,26 @@ Clause 77:
 - `univ('all', ['all'])`
 - `findall(S24, and(functor('all', T24, U24), struct('amounts:upto', U24, V24), arg(V24, 'all', S24), once(or(eq(V24, 1), and(is(W24, sub(V24, 1)), arg(W24, 'all', X24), not_identical(S24, X24))))), [])`
 - cases:completed("\[\]", \[inspect(beetle), never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
+
+### check 1 holds(beetle)
+
+Clause 20, line 75:
+
+?car = beetle
+
+- car(beetle)
+- certain inspect(beetle)
+- not certain paint\_test(beetle)
+- not certain never paint\_test(beetle)
+
+### check 2 holds(beetle)
+
+Clause 24, line 83:
+
+?car = beetle
+
+- certain new(beetle)
+- certain never old(beetle)
 
 ## Derived facts
 
@@ -858,6 +888,22 @@ No answers.
 ### question 4(?Y24, ?Z24)
 
 - question 4(beetle, \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
+
+### check 1 holds(?Y24)
+
+- check 1 holds(beetle)
+
+### check 1 fails(?Y24)
+
+No answers.
+
+### check 2 holds(?Y24)
+
+- check 2 holds(beetle)
+
+### check 2 fails(?Y24)
+
+No answers.
 
 ## Calls
 
@@ -1776,6 +1822,10 @@ No answers.
 
 - cases:completed("\[\]", \[inspect(beetle), never paint\_test(beetle), never blue(beetle), green(beetle), never matte(beetle), glossy(beetle)\], \[glossy(beetle), green(beetle), inspect(beetle), never blue(beetle), never matte(beetle), never paint\_test(beetle)\])
 
+### check 1 holds(?P5)
+
+- check 1 holds(beetle)
+
 ### certain inspect(beetle)
 
 Yes.
@@ -1784,37 +1834,13 @@ Yes.
 
 Yes.
 
-### certain new(beetle)
-
-Yes.
-
-### cases:possible(new(beetle))
-
-Yes.
-
-### certain never old(beetle)
-
-Yes.
-
-### cases:possible(never old(beetle))
+### certain paint\_test(beetle)
 
 No.
-
-### cases:possible(old(beetle))
-
-Yes.
-
-### `open_case(struct('$md:paint_test', 'beetle'), _145)`
-
-- `open_case(struct('$md:paint_test', 'beetle'), [struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle'))])`
 
 ### cases:possible(paint\_test(beetle))
 
 Yes.
-
-### certain paint\_test(beetle)
-
-No.
 
 ### cases:solve(\[\[never paint\_test(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[paint\_test(beetle), never green(beetle), never matte(beetle)\], \[green(beetle), blue(beetle)\], \[matte(beetle), glossy(beetle)\]\], none)
 
@@ -1836,6 +1862,94 @@ No.
 
 No.
 
+### certain never paint\_test(beetle)
+
+No.
+
+### cases:possible(never paint\_test(beetle))
+
+No.
+
+### cases:relevant(never paint\_test(beetle), ?Q5)
+
+- cases:relevant(never paint\_test(beetle), "\[\]")
+
+### cases:gather(\[never paint\_test(beetle)\], \[paint\_test(beetle)\], ?R5)
+
+- cases:gather(\[never paint\_test(beetle)\], \[paint\_test(beetle)\], "\[\]")
+
+### cases:further("\[\]", \[paint\_test(beetle), never paint\_test(beetle)\], "\[\]", ?S5)
+
+- cases:further("\[\]", \[paint\_test(beetle), never paint\_test(beetle)\], "\[\]", "\[\]")
+
+### cases:solve(\[\[paint\_test(beetle)\]\], none)
+
+No.
+
+### cases:search(`set(c(struct('$md:paint_test', 'beetle')))`, none)
+
+No.
+
+### cases:step(\[paint\_test(beetle)\], `set(c(struct('$md:paint_test', 'beetle')))`, none)
+
+No.
+
+### cases:clash(\[paint\_test(beetle)\])
+
+No.
+
+### cases:branch(\[paint\_test(beetle)\], `set(c(struct('$md:paint_test', 'beetle')))`, none)
+
+No.
+
+### cases:record(cases:open("\[\]"), \[paint\_test(beetle)\], none)
+
+No.
+
+### check 1 fails(?T5)
+
+No answers.
+
+### check 1 holds(beetle)
+
+Yes.
+
+### check 2 holds(?U5)
+
+- check 2 holds(beetle)
+
+### certain never old(beetle)
+
+Yes.
+
+### cases:possible(never old(beetle))
+
+No.
+
+### cases:possible(old(beetle))
+
+Yes.
+
+### check 2 fails(?V5)
+
+No answers.
+
+### check 2 holds(beetle)
+
+Yes.
+
+### certain new(beetle)
+
+Yes.
+
+### cases:possible(new(beetle))
+
+Yes.
+
+### `open_case(struct('$md:paint_test', 'beetle'), _152)`
+
+- `open_case(struct('$md:paint_test', 'beetle'), [struct('$md:glossy', 'beetle'), struct('$md:green', 'beetle'), struct('$md:inspect', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:matte', 'beetle')), never(struct('$md:paint_test', 'beetle'))])`
+
 ### certain green(beetle)
 
 No.
@@ -1844,39 +1958,39 @@ No.
 
 Yes.
 
-### cases:relevant(green(beetle), ?Q5)
+### cases:relevant(green(beetle), ?X5)
 
 - cases:relevant(green(beetle), \[\[green(beetle), blue(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-### cases:gather(\[green(beetle)\], \[never green(beetle)\], ?R5)
+### cases:gather(\[green(beetle)\], \[never green(beetle)\], ?Y5)
 
 - cases:gather(\[green(beetle)\], \[never green(beetle)\], \[\[green(beetle), blue(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-### cases:further(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], \[\[green(beetle), blue(beetle)\]\], ?S5)
+### cases:further(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], \[\[green(beetle), blue(beetle)\]\], ?Z5)
 
 - cases:further(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], \[\[green(beetle), blue(beetle)\]\], \[\[green(beetle), blue(beetle)\], \[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-### cases:gather(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], ?T5)
+### cases:gather(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], ?A6)
 
 - cases:gather(\[never blue(beetle)\], \[never green(beetle), green(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-### cases:further(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\]\], ?U5)
+### cases:further(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\]\], ?B6)
 
 - cases:further(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\]\], \[\[paint\_test(beetle), never blue(beetle), never glossy(beetle)\], \[matte(beetle), glossy(beetle)\]\])
 
-### cases:gather(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], ?V5)
+### cases:gather(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], ?C6)
 
 - cases:gather(\[blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[never green(beetle), green(beetle), never blue(beetle)\], \[\[matte(beetle), glossy(beetle)\]\])
 
-### cases:further(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[\[matte(beetle), glossy(beetle)\]\], ?W5)
+### cases:further(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[\[matte(beetle), glossy(beetle)\]\], ?D6)
 
 - cases:further(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], \[\[matte(beetle), glossy(beetle)\]\], \[\[matte(beetle), glossy(beetle)\]\])
 
-### cases:gather(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], ?X5)
+### cases:gather(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], ?E6)
 
 - cases:gather(\[never glossy(beetle), never matte(beetle)\], \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle)\], "\[\]")
 
-### cases:further("\[\]", \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle), never glossy(beetle), never matte(beetle)\], "\[\]", ?Y5)
+### cases:further("\[\]", \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle), never glossy(beetle), never matte(beetle)\], "\[\]", ?F6)
 
 - cases:further("\[\]", \[never green(beetle), green(beetle), never blue(beetle), blue(beetle), glossy(beetle), never paint\_test(beetle), never glossy(beetle), never matte(beetle)\], "\[\]", "\[\]")
 
@@ -1900,11 +2014,11 @@ No.
 
 No.
 
-### cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?Z5)
+### cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?G6)
 
 - cases:search(`set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[blue(beetle), paint\_test(beetle), matte(beetle)\]))
 
-### cases:step(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?A6)
+### cases:step(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?H6)
 
 - cases:step(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[blue(beetle), paint\_test(beetle), matte(beetle)\]))
 
@@ -1912,51 +2026,51 @@ No.
 
 No.
 
-### cases:branch(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?B6)
+### cases:branch(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?I6)
 
 - cases:branch(\[blue(beetle)\], `set(c(struct('$md:blue', 'beetle')), c(struct('$md:paint_test', 'beetle'), never(struct('$md:blue', 'beetle')), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[blue(beetle), paint\_test(beetle), matte(beetle)\]))
 
-### cases:search(`set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?C6)
+### cases:search(`set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?J6)
 
 - cases:search(`set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[paint\_test(beetle), matte(beetle)\]))
 
-### cases:step("\[\]", `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?D6)
+### cases:step("\[\]", `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?K6)
 
 - cases:step("\[\]", `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[paint\_test(beetle), matte(beetle)\]))
 
-### cases:branch(\[paint\_test(beetle)\], `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?E6)
+### cases:branch(\[paint\_test(beetle)\], `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?L6)
 
 - cases:branch(\[paint\_test(beetle)\], `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[paint\_test(beetle), matte(beetle)\]))
 
-### cases:search(`set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?F6)
+### cases:search(`set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?M6)
 
 - cases:search(`set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[matte(beetle)\]))
 
-### cases:step("\[\]", `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?G6)
+### cases:step("\[\]", `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?N6)
 
 - cases:step("\[\]", `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[matte(beetle)\]))
 
-### cases:branch(\[matte(beetle)\], `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?H6)
+### cases:branch(\[matte(beetle)\], `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?O6)
 
 - cases:branch(\[matte(beetle)\], `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[matte(beetle)\]))
 
-### cases:record(cases:open("\[\]"), \[matte(beetle)\], ?I6)
+### cases:record(cases:open("\[\]"), \[matte(beetle)\], ?P6)
 
 - cases:record(cases:open("\[\]"), \[matte(beetle)\], cases:open(\[matte(beetle)\]))
 
-### cases:otherwise(cases:open(\[matte(beetle)\]), matte(beetle), `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?J6)
+### cases:otherwise(cases:open(\[matte(beetle)\]), matte(beetle), `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?Q6)
 
 - cases:otherwise(cases:open(\[matte(beetle)\]), matte(beetle), `set(c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[matte(beetle)\]))
 
-### cases:record(cases:open(\[matte(beetle)\]), \[paint\_test(beetle)\], ?K6)
+### cases:record(cases:open(\[matte(beetle)\]), \[paint\_test(beetle)\], ?R6)
 
 - cases:record(cases:open(\[matte(beetle)\]), \[paint\_test(beetle)\], cases:open(\[paint\_test(beetle), matte(beetle)\]))
 
-### cases:otherwise(cases:open(\[paint\_test(beetle), matte(beetle)\]), paint\_test(beetle), `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?L6)
+### cases:otherwise(cases:open(\[paint\_test(beetle), matte(beetle)\]), paint\_test(beetle), `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, ?S6)
 
 - cases:otherwise(cases:open(\[paint\_test(beetle), matte(beetle)\]), paint\_test(beetle), `set(c(struct('$md:paint_test', 'beetle'), never(struct('$md:glossy', 'beetle'))), c(struct('$md:matte', 'beetle'), struct('$md:glossy', 'beetle')))`, cases:open(\[paint\_test(beetle), matte(beetle)\]))
 
-### cases:record(cases:open(\[paint\_test(beetle), matte(beetle)\]), \[blue(beetle)\], ?M6)
+### cases:record(cases:open(\[paint\_test(beetle), matte(beetle)\]), \[blue(beetle)\], ?T6)
 
 - cases:record(cases:open(\[paint\_test(beetle), matte(beetle)\]), \[blue(beetle)\], cases:open(\[blue(beetle), paint\_test(beetle), matte(beetle)\]))
 

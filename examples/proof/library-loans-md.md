@@ -10,6 +10,16 @@
 
 - reminder(Ann, Emma, 15.45)
 
+## Check results
+
+### overdue(?loan)
+
+- [x] overdue([the first loan])
+
+### reminder(?name, ?title, ?cost)
+
+- [x] reminder(Ann, Emma, 15.45)
+
 ## Steps
 
 ### question 1([the first loan])
@@ -67,27 +77,74 @@ Clause 24, line 50:
 - ?fee must be a number or a date
 - 15.45 = 12.95 + 2.5
 
+### check 1 holds([the first loan])
+
+Clause 29, line 70:
+
+?loan = [the first loan], ?today = 2026-11-28, ?date = 2026-11-20, ?day = ?A, `List0` = "\[\]", `Total0` = 0
+
+- overdue([the first loan])
+- today(2026-11-28)
+- due([the first loan], 2026-11-20)
+- ?today must be a number or a date
+- ?date must be a number or a date
+- 2026-11-28 - 2026-11-20 \>= 1
+- every ?A for returned([the first loan], ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(Ann, Emma, 15.45)
+
+Clause 33, line 79:
+
+?name = Ann, ?title = Emma, ?cost = 15.45, ?book = <https://example.org/library#emma>, ?price = 12.95, ?fee = 2.5
+
+- reminder(Ann, Emma, 15.45)
+- title(<https://example.org/library#emma>, Emma)
+- price(<https://example.org/library#emma>, 12.95)
+- fee(2.5)
+- ?cost must be a number or a date
+- ?fee must be a number or a date
+- ?price must be a number or a date
+- 15.45 - 2.5 = 12.95
+
 ## Derived facts
 
-### question 1(?A)
+### question 1(?B)
 
 - question 1([the first loan])
 
-### overdue(?A)
+### overdue(?B)
 
 - overdue([the first loan])
 
-### back(?A)
+### back(?B)
 
 - back([the second loan])
 
-### question 2(?A, ?B, ?C)
+### question 2(?B, ?C, ?D)
 
 - question 2(Ann, Emma, 15.45)
 
-### reminder(?A, ?B, ?C)
+### reminder(?B, ?C, ?D)
 
 - reminder(Ann, Emma, 15.45)
+
+### check 1 holds(?B)
+
+- check 1 holds([the first loan])
+
+### check 1 fails(?B)
+
+No answers.
+
+### check 2 holds(?B, ?C, ?D)
+
+- check 2 holds(Ann, Emma, 15.45)
+
+### check 2 fails(?B, ?C, ?D)
+
+No answers.
 
 ## Calls
 
@@ -230,6 +287,146 @@ No.
 ### md:shortest(1545, 2, ?U)
 
 - md:shortest(1545, 2, 15.45)
+
+### check 1 holds(?V)
+
+- check 1 holds([the first loan])
+
+### md:compare(ge, md:native(`sub(struct('$date', 2026, 11, 28), struct('$date', 2026, 11, 20))`, \[2026-11-28, 2026-11-20\]), 1)
+
+Yes.
+
+### md:eval(md:native(`sub(struct('$date', 2026, 11, 28), struct('$date', 2026, 11, 20))`, \[2026-11-28, 2026-11-20\]), ?W)
+
+- md:eval(md:native(`sub(struct('$date', 2026, 11, 28), struct('$date', 2026, 11, 20))`, \[2026-11-28, 2026-11-20\]), 8)
+
+### md:all\_native(\[2026-11-28, 2026-11-20\])
+
+No.
+
+### md:eval(`sub(struct('$date', 2026, 11, 28), struct('$date', 2026, 11, 20))`, ?X)
+
+- md:eval(`sub(struct('$date', 2026, 11, 28), struct('$date', 2026, 11, 20))`, 8)
+
+### md:eval\_args(\[2026-11-28, 2026-11-20\], ?Y)
+
+- md:eval\_args(\[2026-11-28, 2026-11-20\], \[2026-11-28, 2026-11-20\])
+
+### md:apply(sub, \[2026-11-28, 2026-11-20\], ?Z)
+
+- md:apply(sub, \[2026-11-28, 2026-11-20\], 8)
+
+### md:calculate(sub, \[2026-11-28, 2026-11-20\], ?A1)
+
+No answers.
+
+### md:dated(sub, 2026-11-28, 2026-11-20, ?B1)
+
+- md:dated(sub, 2026-11-28, 2026-11-20, 8)
+
+### md:day\_number(2026-11-28, ?C1)
+
+- md:day\_number(2026-11-28, 20785)
+
+### md:day\_number(2026-11-20, ?D1)
+
+- md:day\_number(2026-11-20, 20777)
+
+### md:day\_step(sub, 2026-11-28, 2026-11-20)
+
+Yes.
+
+### md:order(8, 1, ?E1)
+
+- md:order(8, 1, "\>")
+
+### md:srl\_compare(8, 1, ?F1)
+
+- md:srl\_compare(8, 1, "\>")
+
+### md:count("\[\]", ?G1)
+
+- md:count("\[\]", 0)
+
+### md:compare(eq, 0, 0)
+
+Yes.
+
+### md:order(0, 0, ?H1)
+
+- md:order(0, 0, "=")
+
+### md:srl\_compare(0, 0, ?I1)
+
+- md:srl\_compare(0, 0, "=")
+
+### check 1 fails(?J1)
+
+No answers.
+
+### check 1 holds([the first loan])
+
+Yes.
+
+### check 2 holds(?K1, ?L1, ?M1)
+
+- check 2 holds(Ann, Emma, 15.45)
+
+### md:ordered(15.45)
+
+Yes.
+
+### md:number(15.45)
+
+Yes.
+
+### md:compare(eq, md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), 12.95)
+
+Yes.
+
+### md:eval(md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), ?N1)
+
+- md:eval(md:native(`sub(decimal(1545, 2), decimal(25, 1))`, \[15.45, 2.5\]), 12.95)
+
+### md:all\_native(\[15.45, 2.5\])
+
+No.
+
+### md:eval(`sub(decimal(1545, 2), decimal(25, 1))`, ?O1)
+
+- md:eval(`sub(decimal(1545, 2), decimal(25, 1))`, 12.95)
+
+### md:eval\_args(\[15.45, 2.5\], ?P1)
+
+- md:eval\_args(\[15.45, 2.5\], \[15.45, 2.5\])
+
+### md:apply(sub, \[15.45, 2.5\], ?Q1)
+
+- md:apply(sub, \[15.45, 2.5\], 12.95)
+
+### md:calculate(sub, \[15.45, 2.5\], ?R1)
+
+- md:calculate(sub, \[15.45, 2.5\], 12.95)
+
+### md:shortest(1295, 2, ?S1)
+
+- md:shortest(1295, 2, 12.95)
+
+### md:order(12.95, 12.95, ?T1)
+
+- md:order(12.95, 12.95, "=")
+
+### md:srl\_compare(1295, 1295, ?U1)
+
+- md:srl\_compare(1295, 1295, "=")
+
+### check 2 fails(?V1, ?W1, ?X1)
+
+No answers.
+
+### check 2 holds(Ann, Emma, 15.45)
+
+Yes.
 
 ### overdue([the first loan])
 

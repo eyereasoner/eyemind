@@ -71,6 +71,15 @@ There is no rule for a blue and glossy car.
 - certain inspect(?car)
 - open inspect(?car)
 
+## Checks
+
+The inspection can go either way, so it is neither certain nor ruled out.
+
+### car(?car)
+
+- not certain inspect(?car)
+- not certain never inspect(?car)
+
 ## Expectations
 
 - [x] open inspect(beetle)
@@ -89,6 +98,12 @@ No answers.
 ### open inspect(?car)
 
 - open inspect(beetle): blue(beetle), glossy(beetle), never green(beetle), never inspect(beetle), never matte(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

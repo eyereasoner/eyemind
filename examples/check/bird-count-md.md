@@ -13,6 +13,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 No answers.
 
+## Check results
+
+- [x] increase(?garden, ?bird, ?before, ?after): holds for 2 answers, shares only sighting
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

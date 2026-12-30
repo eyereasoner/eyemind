@@ -18,6 +18,20 @@
 - unused(7, not signed)
 - unused(4, not meant for doors)
 
+## Check results
+
+### granted(?person)
+
+- [x] granted([Alice])
+- [x] granted([Carol])
+
+### accepted(?message, ?statement)
+
+- [x] accepted(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+- [x] accepted(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+- [x] accepted(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+- [x] accepted(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
 ## Steps
 
 ### question 1([Alice])
@@ -491,38 +505,106 @@ Clause 74, line 139:
 
 - signer(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [partner firm])
 
+### check 1 holds([Alice])
+
+Clause 85, line 172:
+
+?person = [Alice], ?level = 3, ?message = <urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, ?it = `bnode('checked-badges-md.trig#message1', 'message')`
+
+- granted([Alice])
+- clearance([Alice], 3, <urn:eyemind:message-log:checked-badges-md.trig#message1/payload>)
+- purpose(`bnode('checked-badges-md.trig#message1', 'message')`, [access control], <urn:eyemind:message-log:checked-badges-md.trig#message1/payload>)
+- ?level must be a number or a date
+- 3 \>= 3
+
+### check 1 holds([Carol])
+
+Clause 85, line 172:
+
+?person = [Carol], ?level = 3, ?message = <urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, ?it = `bnode('checked-badges-md.trig#message2', 'message')`
+
+- granted([Carol])
+- clearance([Carol], 3, <urn:eyemind:message-log:checked-badges-md.trig#message2/payload>)
+- purpose(`bnode('checked-badges-md.trig#message2', 'message')`, [access control], <urn:eyemind:message-log:checked-badges-md.trig#message2/payload>)
+- ?level must be a number or a date
+- 3 \>= 3
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+
+Clause 89, line 180:
+
+?message = <urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, ?statement = [clearance], ?key = ?A, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+- every ?A for broken(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+
+Clause 89, line 180:
+
+?message = <urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, ?statement = [clearance], ?key = ?A, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+- every ?A for broken(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+
+Clause 89, line 180:
+
+?message = <urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, ?statement = [requester], ?key = ?A, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+- every ?A for broken(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
+Clause 89, line 180:
+
+?message = <urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, ?statement = [clearance], ?key = ?A, `List0` = "\[\]", `Total0` = 0
+
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+- every ?A for broken(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, ?A): \[\]
+- 0 = count(\[\])
+- 0 = 0
+
 ## Derived facts
 
-### question 1(?A)
+### question 1(?B)
 
 - question 1([Alice])
 - question 1([Carol])
 
-### granted(?A)
+### granted(?B)
 
 - granted([Alice])
 - granted([Carol])
 
-### asks(?A)
+### asks(?B)
 
 - asks([Alice])
 - asks([Bob])
 - asks([Carol])
 - asks([Mallory])
 
-### cleared(?A)
+### cleared(?B)
 
 - cleared([Alice])
 - cleared([Carol])
 
-### accepted(?A, ?B)
+### accepted(?B, ?C)
 
 - accepted(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
 - accepted(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
 - accepted(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
 - accepted(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
 
-### signer(?A, ?B)
+### signer(?B, ?C)
 
 - signer(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [HR office])
 - signer(<urn:eyemind:message-log:checked-badges-md.trig#message3/payload>, [head office])
@@ -531,40 +613,40 @@ Clause 74, line 139:
 - signer(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [badge readers])
 - signer(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [partner firm])
 
-### vouched(?A, ?B, ?C)
+### vouched(?B, ?C, ?D)
 
 - vouched(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, <https://example.org/badges#partnerKey>, [head office])
 
-### forDoors(?A)
+### forDoors(?B)
 
 - forDoors(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>)
 - forDoors(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>)
 - forDoors(<urn:eyemind:message-log:checked-badges-md.trig#message5/payload>)
 - forDoors(<urn:eyemind:message-log:checked-badges-md.trig#message7/payload>)
 
-### question 2(?A)
+### question 2(?B)
 
 - question 2([Bob])
 - question 2([Mallory])
 
-### refused(?A)
+### refused(?B)
 
 - refused([Bob])
 - refused([Mallory])
 
-### question 3(?A, ?B)
+### question 3(?B, ?C)
 
 - question 3(5, changed after it was signed)
 - question 3(7, not signed)
 - question 3(4, not meant for doors)
 
-### unused(?A, ?B)
+### unused(?B, ?C)
 
 - unused(5, changed after it was signed)
 - unused(7, not signed)
 - unused(4, not meant for doors)
 
-### about(?A, ?B)
+### about(?B, ?C)
 
 - about(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, 1)
 - about(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, 2)
@@ -572,7 +654,7 @@ Clause 74, line 139:
 - about(<urn:eyemind:message-log:checked-badges-md.trig#message5/payload>, 5)
 - about(<urn:eyemind:message-log:checked-badges-md.trig#message7/payload>, 7)
 
-### carriesSignature(?A)
+### carriesSignature(?B)
 
 - carriesSignature(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>)
 - carriesSignature(<urn:eyemind:message-log:checked-badges-md.trig#message3/payload>)
@@ -582,7 +664,7 @@ Clause 74, line 139:
 - carriesSignature(<urn:eyemind:message-log:checked-badges-md.trig#message5/payload>)
 - carriesSignature(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>)
 
-### signedByParty(?A)
+### signedByParty(?B)
 
 - signedByParty(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>)
 - signedByParty(<urn:eyemind:message-log:checked-badges-md.trig#message3/payload>)
@@ -590,6 +672,26 @@ Clause 74, line 139:
 - signedByParty(<urn:eyemind:message-log:checked-badges-md.trig#message6/payload>)
 - signedByParty(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>)
 - signedByParty(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>)
+
+### check 1 holds(?B)
+
+- check 1 holds([Alice])
+- check 1 holds([Carol])
+
+### check 1 fails(?B)
+
+No answers.
+
+### check 2 holds(?B, ?C)
+
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
+### check 2 fails(?B, ?C)
+
+No answers.
 
 ## Calls
 
@@ -749,6 +851,61 @@ No answers.
 
 No answers.
 
+### check 1 holds(?P)
+
+- check 1 holds([Alice])
+- check 1 holds([Carol])
+
+### check 1 fails(?Q)
+
+No answers.
+
+### check 1 holds([Alice])
+
+Yes.
+
+### check 1 holds([Carol])
+
+Yes.
+
+### check 2 holds(?R, ?S)
+
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+- check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
+### accepted(?T, ?U)
+
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+- accepted(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
+### md:count("\[\]", ?V)
+
+- md:count("\[\]", 0)
+
+### check 2 fails(?W, ?X)
+
+No answers.
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message1/payload>, [clearance])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message4/payload>, [clearance])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message8/payload>, [requester])
+
+Yes.
+
+### check 2 holds(<urn:eyemind:message-log:checked-badges-md.trig#message2/payload>, [clearance])
+
+Yes.
+
 ### granted([Alice])
 
 Yes.
@@ -769,9 +926,9 @@ No.
 [Carol]: https://example.org/badges#carol
 [Bob]: https://example.org/badges#bob
 [Mallory]: https://example.org/badges#mallory
+[clearance]: https://example.org/badges#clearance
 [requester]: https://example.org/badges#requester
 [badge readers]: https://example.org/badges#readers
-[clearance]: https://example.org/badges#clearance
 [HR office]: https://example.org/badges#hrOffice
 [access control]: https://w3id.org/dpv#EnforceAccessControl
 [partner firm]: https://example.org/badges#partnerFirm

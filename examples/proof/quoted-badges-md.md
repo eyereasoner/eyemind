@@ -11,6 +11,18 @@
 - refused([request 2], [Mallory])
 - refused([request 3], [Mallory])
 
+## Check results
+
+### refused(?request, ?person)
+
+- [x] refused([request 2], [Mallory])
+- [x] refused([request 3], [Mallory])
+
+### requires(?department, ?level)
+
+- [x] requires(<https://example.org/badges#hr>, 2)
+- [x] requires(<https://example.org/badges#finance>, 3)
+
 ## Steps
 
 ### question 1([request 1], [Dave])
@@ -37,7 +49,7 @@ Clause 1, line 28:
 
 ### requester([request 1], [Dave], <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 
-Clause 243, line 21:
+Clause 252, line 21:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `S` = [request 1], `O` = [Dave], `G` = default\_graph, `V` = [Dave]
 
@@ -46,11 +58,11 @@ Clause 243, line 21:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`
 
-Clause 283.
+Clause 292.
 
 ### department([request 1], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 
-Clause 246, line 22:
+Clause 255, line 22:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `S` = [request 1], `O` = <https://example.org/badges#finance>, `G` = default\_graph, `V` = <https://example.org/badges#finance>
 
@@ -59,11 +71,11 @@ Clause 246, line 22:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 284.
+Clause 293.
 
 ### clearance([Dave], 3, <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 
-Clause 249, line 23:
+Clause 258, line 23:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `S` = [Dave], `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -72,11 +84,11 @@ Clause 249, line 23:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 285.
+Clause 294.
 
 ### requires(<https://example.org/badges#finance>, 3)
 
-Clause 251, line 24:
+Clause 260, line 24:
 
 `S` = <https://example.org/badges#finance>, `O` = 3, `G` = default\_graph, `V` = 3
 
@@ -86,11 +98,11 @@ Clause 251, line 24:
 
 ### <https://example.org/badges#finance> [required clearance] 3
 
-Clause 254.
+Clause 263.
 
 ### requester([request 2], [Mallory], <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 
-Clause 243, line 21:
+Clause 252, line 21:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `S` = [request 2], `O` = [Mallory], `G` = default\_graph, `V` = [Mallory]
 
@@ -99,11 +111,11 @@ Clause 243, line 21:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 286.
+Clause 295.
 
 ### requester([request 3], [Mallory], <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-Clause 243, line 21:
+Clause 252, line 21:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `S` = [request 3], `O` = [Mallory], `G` = default\_graph, `V` = [Mallory]
 
@@ -112,11 +124,11 @@ Clause 243, line 21:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 290.
+Clause 299.
 
 ### department([request 2], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 
-Clause 246, line 22:
+Clause 255, line 22:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `S` = [request 2], `O` = <https://example.org/badges#finance>, `G` = default\_graph, `V` = <https://example.org/badges#finance>
 
@@ -125,11 +137,11 @@ Clause 246, line 22:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 287.
+Clause 296.
 
 ### department([request 3], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-Clause 246, line 22:
+Clause 255, line 22:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `S` = [request 3], `O` = <https://example.org/badges#finance>, `G` = default\_graph, `V` = <https://example.org/badges#finance>
 
@@ -138,11 +150,11 @@ Clause 246, line 22:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 291.
+Clause 300.
 
 ### clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 
-Clause 249, line 23:
+Clause 258, line 23:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `S` = [Mallory], `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -151,11 +163,11 @@ Clause 249, line 23:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`
 
-Clause 288.
+Clause 297.
 
 ### clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-Clause 249, line 23:
+Clause 258, line 23:
 
 `M` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `S` = [Mallory], `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -164,11 +176,11 @@ Clause 249, line 23:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`
 
-Clause 292.
+Clause 301.
 
 ### requires(<https://example.org/badges#hr>, 2)
 
-Clause 251, line 24:
+Clause 260, line 24:
 
 `S` = <https://example.org/badges#hr>, `O` = 2, `G` = default\_graph, `V` = 2
 
@@ -178,11 +190,11 @@ Clause 251, line 24:
 
 ### <https://example.org/badges#hr> [required clearance] 2
 
-Clause 253.
+Clause 262.
 
 ### [required clearance] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -190,7 +202,7 @@ Clause 774:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -198,11 +210,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 255.
+Clause 264.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 3, `G` = default\_graph
 
@@ -210,11 +222,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> 3
 
-Clause 256.
+Clause 265.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -222,11 +234,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> `bnode('quoted-badges-md.trig', 'envelopes1')`
 
-Clause 257.
+Clause 266.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -234,11 +246,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <urn:eyemind:message-log:quoted-badges-md.trig#message1>
 
-Clause 258.
+Clause 267.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `G` = default\_graph
 
@@ -246,11 +258,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <urn:eyemind:message-log:quoted-badges-md.trig#message3>
 
-Clause 259.
+Clause 268.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -258,11 +270,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <urn:eyemind:message-log:quoted-badges-md.trig#message1>
 
-Clause 260.
+Clause 269.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#offset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `O` = 1, `G` = default\_graph
 
@@ -270,11 +282,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#offset> 1
 
-Clause 262.
+Clause 271.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -282,11 +294,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>
 
-Clause 263.
+Clause 272.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `G` = default\_graph
 
@@ -294,11 +306,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <urn:eyemind:message-log:quoted-badges-md.trig#message2>
 
-Clause 264.
+Clause 273.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -306,11 +318,11 @@ Clause 774:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <https://eyereasoner.github.io/eyemind/vocab/message#payload> <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>
 
-Clause 265.
+Clause 274.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -318,11 +330,11 @@ Clause 774:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <urn:eyemind:message-log:quoted-badges-md.trig#message1>
 
-Clause 277.
+Clause 286.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -330,11 +342,11 @@ Clause 774:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('quoted-badges-md.trig', 'envelopes2')`
 
-Clause 278.
+Clause 287.
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`, `G` = default\_graph
 
@@ -342,7 +354,7 @@ Clause 774:
 
 ### [required clearance] <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -350,7 +362,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -358,7 +370,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -366,7 +378,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -374,7 +386,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -382,7 +394,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -390,7 +402,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -398,7 +410,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -406,7 +418,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#offset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -414,7 +426,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -422,7 +434,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -430,7 +442,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -438,7 +450,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -446,7 +458,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -454,7 +466,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -462,7 +474,7 @@ Clause 775:
 
 ### <https://example.org/badges#hr> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -470,7 +482,7 @@ Clause 775:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -478,7 +490,7 @@ Clause 775:
 
 ### <https://example.org/badges#finance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://example.org/badges#finance>, `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -486,7 +498,7 @@ Clause 775:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <https://example.org/badges#finance>, `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -494,7 +506,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -502,7 +514,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -510,7 +522,7 @@ Clause 775:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes1')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -518,7 +530,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -526,7 +538,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `G` = default\_graph
 
@@ -534,7 +546,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -542,11 +554,11 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 261.
+Clause 270.
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `O` = 1, `G` = default\_graph
 
@@ -554,7 +566,7 @@ Clause 775:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -562,7 +574,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `G` = default\_graph
 
@@ -570,7 +582,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -578,7 +590,7 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -586,11 +598,11 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2> <https://eyereasoner.github.io/eyemind/vocab/message#payload> <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>
 
-Clause 271.
+Clause 280.
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -598,11 +610,11 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3> <https://eyereasoner.github.io/eyemind/vocab/message#payload> <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>
 
-Clause 276.
+Clause 285.
 
 ### `bnode('quoted-badges-md.trig', 'envelopes2')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -610,7 +622,7 @@ Clause 775:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes3')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -618,11 +630,11 @@ Clause 775:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes2')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> `bnode('quoted-badges-md.trig', 'envelopes3')`
 
-Clause 280.
+Clause 289.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes3')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -630,11 +642,11 @@ Clause 775:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes3')` <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
 
-Clause 282.
+Clause 291.
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`, `G` = default\_graph
 
@@ -642,7 +654,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -650,7 +662,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -658,7 +670,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -666,7 +678,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -674,7 +686,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -682,7 +694,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -690,11 +702,11 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`
 
-Clause 289.
+Clause 298.
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -702,7 +714,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -710,7 +722,7 @@ Clause 775:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)` <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -718,11 +730,11 @@ Clause 775:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <https://eyereasoner.github.io/eyemind/vocab/message#triple> `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`
 
-Clause 293.
+Clause 302.
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = [required clearance], `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -730,7 +742,7 @@ Clause 776:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = [required clearance], `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -738,7 +750,7 @@ Clause 776:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -746,7 +758,7 @@ Clause 776:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -754,7 +766,7 @@ Clause 776:
 
 ### [required clearance] <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> [required clearance]
 
-Clause 784:
+Clause 793:
 
 `P` = [required clearance], `G` = default\_graph
 
@@ -762,7 +774,7 @@ Clause 784:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -770,7 +782,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -778,7 +790,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -786,7 +798,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -794,7 +806,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -802,7 +814,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -810,7 +822,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#offset> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#offset>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `G` = default\_graph
 
@@ -818,7 +830,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -826,7 +838,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -834,7 +846,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payload> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#payload>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `G` = default\_graph
 
@@ -842,7 +854,7 @@ Clause 784:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -850,7 +862,7 @@ Clause 784:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -858,7 +870,7 @@ Clause 784:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 784:
+Clause 793:
 
 `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -866,7 +878,7 @@ Clause 784:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -874,7 +886,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -882,7 +894,7 @@ Clause 785:
 
 ### `rdf(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')`
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -890,7 +902,7 @@ Clause 785:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 785:
+Clause 794:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -898,7 +910,7 @@ Clause 785:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -906,7 +918,7 @@ Clause 785:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 785:
+Clause 794:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -914,7 +926,7 @@ Clause 785:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -922,7 +934,7 @@ Clause 785:
 
 ### <https://example.org/badges#hr> <http://www.w3.org/2002/07/owl#sameAs> <https://example.org/badges#hr>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -930,7 +942,7 @@ Clause 788:
 
 ### `ent_node(iri('https://example.org/badges#hr'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -938,7 +950,7 @@ Clause 340:
 
 ### [required clearance] <http://www.w3.org/2002/07/owl#sameAs> [required clearance]
 
-Clause 788:
+Clause 797:
 
 `X` = [required clearance], `G` = default\_graph
 
@@ -946,7 +958,7 @@ Clause 788:
 
 ### `ent_node(iri('https://example.org/badges#requiredClearance'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -954,7 +966,7 @@ Clause 340:
 
 ### 2 <http://www.w3.org/2002/07/owl#sameAs> 2
 
-Clause 788:
+Clause 797:
 
 `X` = 2, `G` = default\_graph
 
@@ -962,7 +974,7 @@ Clause 788:
 
 ### `ent_node(2, 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -970,7 +982,7 @@ Clause 340:
 
 ### <https://example.org/badges#finance> <http://www.w3.org/2002/07/owl#sameAs> <https://example.org/badges#finance>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://example.org/badges#finance>, `G` = default\_graph
 
@@ -978,7 +990,7 @@ Clause 788:
 
 ### `ent_node(iri('https://example.org/badges#finance'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#finance>, `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -986,7 +998,7 @@ Clause 340:
 
 ### 3 <http://www.w3.org/2002/07/owl#sameAs> 3
 
-Clause 788:
+Clause 797:
 
 `X` = 3, `G` = default\_graph
 
@@ -994,7 +1006,7 @@ Clause 788:
 
 ### `ent_node(3, 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#finance>, `P` = [required clearance], `O` = 3, `G` = default\_graph
 
@@ -1002,7 +1014,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#stream> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#stream>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `G` = default\_graph
 
@@ -1010,7 +1022,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#stream'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1018,7 +1030,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -1026,7 +1038,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1034,7 +1046,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1042,7 +1054,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1050,7 +1062,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -1058,7 +1070,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#messageCount'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `O` = 3, `G` = default\_graph
 
@@ -1066,7 +1078,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -1074,7 +1086,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -1082,7 +1094,7 @@ Clause 340:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes1')` <http://www.w3.org/2002/07/owl#sameAs> `bnode('quoted-badges-md.trig', 'envelopes1')`
 
-Clause 788:
+Clause 797:
 
 `X` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -1090,7 +1102,7 @@ Clause 788:
 
 ### `ent_node(bnode('quoted-badges-md.trig', 'envelopes1'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `O` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `G` = default\_graph
 
@@ -1098,7 +1110,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -1106,7 +1118,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1114,7 +1126,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message1>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1122,7 +1134,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message1'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1130,7 +1142,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -1138,7 +1150,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `G` = default\_graph
 
@@ -1146,7 +1158,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message3>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `G` = default\_graph
 
@@ -1154,7 +1166,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message3'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `G` = default\_graph
 
@@ -1162,7 +1174,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -1170,7 +1182,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#envelope'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#stream>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1178,7 +1190,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -1186,7 +1198,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -1194,7 +1206,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#offset> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#offset>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `G` = default\_graph
 
@@ -1202,7 +1214,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#offset'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `O` = 1, `G` = default\_graph
 
@@ -1210,7 +1222,7 @@ Clause 340:
 
 ### 1 <http://www.w3.org/2002/07/owl#sameAs> 1
 
-Clause 788:
+Clause 797:
 
 `X` = 1, `G` = default\_graph
 
@@ -1218,7 +1230,7 @@ Clause 788:
 
 ### `ent_node(1, 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `O` = 1, `G` = default\_graph
 
@@ -1226,7 +1238,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -1234,7 +1246,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#payloadKind'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -1242,7 +1254,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -1250,7 +1262,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `O` = <https://eyereasoner.github.io/eyemind/vocab/message#nonEmpty>, `G` = default\_graph
 
@@ -1258,7 +1270,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -1266,7 +1278,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `G` = default\_graph
 
@@ -1274,7 +1286,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message2>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `G` = default\_graph
 
@@ -1282,7 +1294,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message2'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `G` = default\_graph
 
@@ -1290,7 +1302,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payload> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#payload>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `G` = default\_graph
 
@@ -1298,7 +1310,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#payload'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -1306,7 +1318,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -1314,7 +1326,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message1/payload'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `G` = default\_graph
 
@@ -1322,7 +1334,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -1330,7 +1342,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message2/payload'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `G` = default\_graph
 
@@ -1338,7 +1350,7 @@ Clause 340:
 
 ### <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload> <http://www.w3.org/2002/07/owl#sameAs> <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>
 
-Clause 788:
+Clause 797:
 
 `X` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -1346,7 +1358,7 @@ Clause 788:
 
 ### `ent_node(iri('urn:eyemind:message-log:quoted-badges-md.trig#message3/payload'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `G` = default\_graph
 
@@ -1354,7 +1366,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -1362,7 +1374,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `O` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `G` = default\_graph
 
@@ -1370,7 +1382,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -1378,7 +1390,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -1386,7 +1398,7 @@ Clause 340:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes2')` <http://www.w3.org/2002/07/owl#sameAs> `bnode('quoted-badges-md.trig', 'envelopes2')`
 
-Clause 788:
+Clause 797:
 
 `X` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -1394,7 +1406,7 @@ Clause 788:
 
 ### `ent_node(bnode('quoted-badges-md.trig', 'envelopes2'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes1')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `G` = default\_graph
 
@@ -1402,7 +1414,7 @@ Clause 340:
 
 ### `bnode('quoted-badges-md.trig', 'envelopes3')` <http://www.w3.org/2002/07/owl#sameAs> `bnode('quoted-badges-md.trig', 'envelopes3')`
 
-Clause 788:
+Clause 797:
 
 `X` = `bnode('quoted-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -1410,7 +1422,7 @@ Clause 788:
 
 ### `ent_node(bnode('quoted-badges-md.trig', 'envelopes3'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes2')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = `bnode('quoted-badges-md.trig', 'envelopes3')`, `G` = default\_graph
 
@@ -1418,7 +1430,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -1426,7 +1438,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = `bnode('quoted-badges-md.trig', 'envelopes3')`, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>, `G` = default\_graph
 
@@ -1434,7 +1446,7 @@ Clause 340:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/2002/07/owl#sameAs> <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 788:
+Clause 797:
 
 `X` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -1442,7 +1454,7 @@ Clause 788:
 
 ### `ent_node(iri('https://eyereasoner.github.io/eyemind/vocab/message#triple'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`, `G` = default\_graph
 
@@ -1450,7 +1462,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`, `G` = default\_graph
 
@@ -1458,7 +1470,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#dave'))`, `G` = default\_graph
 
@@ -1466,7 +1478,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1474,7 +1486,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request1'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1482,7 +1494,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -1490,7 +1502,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#dave'), iri('https://example.org/badges#clearance'), 3)`, `G` = default\_graph
 
@@ -1498,7 +1510,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -1506,7 +1518,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -1514,7 +1526,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1522,7 +1534,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request2'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1530,7 +1542,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -1538,7 +1550,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#mallory'), iri('https://example.org/badges#clearance'), 2)`, `G` = default\_graph
 
@@ -1546,7 +1558,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -1554,7 +1566,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('http://www.w3.org/2002/07/owl#sameAs'), iri('https://example.org/badges#hr'))`, `G` = default\_graph
 
@@ -1562,7 +1574,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -1570,7 +1582,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#requester'), iri('https://example.org/badges#mallory'))`, `G` = default\_graph
 
@@ -1578,7 +1590,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1586,7 +1598,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance')), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#request3'), iri('https://example.org/badges#department'), iri('https://example.org/badges#finance'))`, `G` = default\_graph
 
@@ -1594,7 +1606,7 @@ Clause 340:
 
 ### `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)` <http://www.w3.org/2002/07/owl#sameAs> `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`
 
-Clause 788:
+Clause 797:
 
 `X` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -1602,7 +1614,7 @@ Clause 788:
 
 ### `ent_node(triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, `P` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `O` = `triple(iri('https://example.org/badges#finance'), iri('https://example.org/badges#requiredClearance'), 1)`, `G` = default\_graph
 
@@ -1610,7 +1622,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 803:
+Clause 812:
 
 `G` = default\_graph
 
@@ -1618,7 +1630,7 @@ Clause 803:
 
 ### `ent_graph('default_graph')`
 
-Clause 339:
+Clause 348:
 
 `S` = <https://example.org/badges#hr>, `P` = [required clearance], `O` = 2, `G` = default\_graph
 
@@ -1626,7 +1638,7 @@ Clause 339:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 804:
+Clause 813:
 
 `G` = default\_graph
 
@@ -1634,7 +1646,7 @@ Clause 804:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 805:
+Clause 814:
 
 `G` = default\_graph
 
@@ -1642,7 +1654,7 @@ Clause 805:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 806:
+Clause 815:
 
 `G` = default\_graph
 
@@ -1650,7 +1662,7 @@ Clause 806:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 807:
+Clause 816:
 
 `G` = default\_graph
 
@@ -1658,7 +1670,7 @@ Clause 807:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 808:
+Clause 817:
 
 `G` = default\_graph
 
@@ -1666,7 +1678,7 @@ Clause 808:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 809:
+Clause 818:
 
 `G` = default\_graph
 
@@ -1674,7 +1686,7 @@ Clause 809:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 810:
+Clause 819:
 
 `G` = default\_graph
 
@@ -1682,7 +1694,7 @@ Clause 810:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 811:
+Clause 820:
 
 `G` = default\_graph
 
@@ -1690,7 +1702,7 @@ Clause 811:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 832:
+Clause 841:
 
 `G` = default\_graph
 
@@ -1698,7 +1710,7 @@ Clause 832:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 832:
+Clause 841:
 
 `G` = default\_graph
 
@@ -1706,7 +1718,7 @@ Clause 832:
 
 ### `rdf(iri('http://www.w3.org/2002/07/owl#Thing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')`
 
-Clause 858:
+Clause 867:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -1714,7 +1726,7 @@ Clause 858:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 858:
+Clause 867:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -1722,7 +1734,7 @@ Clause 858:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 858:
+Clause 867:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -1730,7 +1742,7 @@ Clause 858:
 
 ### `rdf(iri('http://www.w3.org/2002/07/owl#Nothing'), iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')`
 
-Clause 858:
+Clause 867:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -1738,7 +1750,7 @@ Clause 858:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Nothing>
 
-Clause 858:
+Clause 867:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -1746,7 +1758,7 @@ Clause 858:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -1755,7 +1767,7 @@ Clause 860:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `D` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -1764,7 +1776,7 @@ Clause 860:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream> <http://www.w3.org/2002/07/owl#equivalentClass> <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>
 
-Clause 860:
+Clause 869:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#RDFMessageStream>, `G` = default\_graph
 
@@ -1773,7 +1785,7 @@ Clause 860:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope> <http://www.w3.org/2002/07/owl#equivalentClass> <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>
 
-Clause 860:
+Clause 869:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#MessageEnvelope>, `G` = default\_graph
 
@@ -1782,7 +1794,7 @@ Clause 860:
 
 ### [required clearance] <http://www.w3.org/2002/07/owl#equivalentProperty> [required clearance]
 
-Clause 862:
+Clause 871:
 
 `C` = [required clearance], `D` = [required clearance], `G` = default\_graph
 
@@ -1791,7 +1803,7 @@ Clause 862:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `G` = default\_graph
 
@@ -1800,7 +1812,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#messageCount> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#messageCount>, `G` = default\_graph
 
@@ -1809,7 +1821,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#orderedEnvelopes>, `G` = default\_graph
 
@@ -1818,7 +1830,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#firstEnvelope>, `G` = default\_graph
 
@@ -1827,7 +1839,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#lastEnvelope>, `G` = default\_graph
 
@@ -1836,7 +1848,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#envelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#envelope>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#envelope>, `G` = default\_graph
 
@@ -1845,7 +1857,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#offset> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#offset>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `G` = default\_graph
 
@@ -1854,7 +1866,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#payloadKind>, `G` = default\_graph
 
@@ -1863,7 +1875,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#nextEnvelope>, `G` = default\_graph
 
@@ -1872,7 +1884,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#payload> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#payload>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#payload>, `G` = default\_graph
 
@@ -1881,7 +1893,7 @@ Clause 862:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#first>, `G` = default\_graph
 
@@ -1890,7 +1902,7 @@ Clause 862:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>, `G` = default\_graph
 
@@ -1899,7 +1911,7 @@ Clause 862:
 
 ### <https://eyereasoner.github.io/eyemind/vocab/message#triple> <http://www.w3.org/2002/07/owl#equivalentProperty> <https://eyereasoner.github.io/eyemind/vocab/message#triple>
 
-Clause 862:
+Clause 871:
 
 `C` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `D` = <https://eyereasoner.github.io/eyemind/vocab/message#triple>, `G` = default\_graph
 
@@ -1908,7 +1920,7 @@ Clause 862:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -1917,7 +1929,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -1926,7 +1938,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -1935,7 +1947,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -1944,7 +1956,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -1953,7 +1965,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -1962,7 +1974,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -1971,7 +1983,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
@@ -1980,7 +1992,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
@@ -1989,7 +2001,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -1998,7 +2010,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -2007,7 +2019,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -2016,7 +2028,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -2025,7 +2037,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -2034,7 +2046,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#float>
 
@@ -2043,7 +2055,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#double>
 
@@ -2052,7 +2064,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#boolean>
 
@@ -2061,7 +2073,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#string>
 
@@ -2070,7 +2082,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>
 
@@ -2079,7 +2091,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#token>
 
@@ -2088,7 +2100,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#language>
 
@@ -2097,7 +2109,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#Name>
 
@@ -2106,7 +2118,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#NCName>
 
@@ -2115,7 +2127,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
@@ -2124,7 +2136,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#anyURI>
 
@@ -2133,7 +2145,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#date>
 
@@ -2142,7 +2154,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#dateTime>
 
@@ -2151,7 +2163,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
@@ -2160,7 +2172,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#time>
 
@@ -2169,7 +2181,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>
 
@@ -2178,7 +2190,7 @@ Clause 879:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>
 
@@ -2187,7 +2199,7 @@ Clause 879:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
@@ -2196,7 +2208,7 @@ Clause 879:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
@@ -2205,7 +2217,7 @@ Clause 879:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
@@ -2214,7 +2226,7 @@ Clause 879:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 879:
+Clause 888:
 
 `G` = default\_graph, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
@@ -2223,7 +2235,7 @@ Clause 879:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 880:
+Clause 889:
 
 `G` = default\_graph
 
@@ -2231,7 +2243,7 @@ Clause 880:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -2241,7 +2253,7 @@ Clause 882:
 
 ### `ent_literal(2, 'default_graph')`
 
-Clause 881:
+Clause 890:
 
 `_0` = 2, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 2, `G` = default\_graph
 
@@ -2250,7 +2262,7 @@ Clause 881:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -2260,7 +2272,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -2270,7 +2282,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -2280,7 +2292,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -2290,7 +2302,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -2300,7 +2312,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -2310,7 +2322,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -2320,7 +2332,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -2330,7 +2342,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -2340,7 +2352,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -2350,7 +2362,7 @@ Clause 882:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 882:
+Clause 891:
 
 `T` = 2, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -2360,7 +2372,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -2370,7 +2382,7 @@ Clause 882:
 
 ### `ent_literal(3, 'default_graph')`
 
-Clause 881:
+Clause 890:
 
 `_0` = 3, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 3, `G` = default\_graph
 
@@ -2379,7 +2391,7 @@ Clause 881:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -2389,7 +2401,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -2399,7 +2411,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -2409,7 +2421,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -2419,7 +2431,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -2429,7 +2441,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -2439,7 +2451,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -2449,7 +2461,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -2459,7 +2471,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -2469,7 +2481,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -2479,7 +2491,7 @@ Clause 882:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 882:
+Clause 891:
 
 `T` = 3, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -2489,7 +2501,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#integer>
 
@@ -2499,7 +2511,7 @@ Clause 882:
 
 ### `ent_literal(1, 'default_graph')`
 
-Clause 881:
+Clause 890:
 
 `_0` = 1, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 1, `G` = default\_graph
 
@@ -2508,7 +2520,7 @@ Clause 881:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#long>
 
@@ -2518,7 +2530,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#int>
 
@@ -2528,7 +2540,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#short>
 
@@ -2538,7 +2550,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#byte>
 
@@ -2548,7 +2560,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
@@ -2558,7 +2570,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
@@ -2568,7 +2580,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
@@ -2578,7 +2590,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
@@ -2588,7 +2600,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
@@ -2598,7 +2610,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
@@ -2608,7 +2620,7 @@ Clause 882:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 882:
+Clause 891:
 
 `T` = 1, `G` = default\_graph, `D` = <http://www.w3.org/2001/XMLSchema#decimal>
 
@@ -2618,7 +2630,7 @@ Clause 882:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 901:
+Clause 910:
 
 `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`, `L` = `ent_number(decimal(3, 0))`
 
@@ -2627,7 +2639,7 @@ Clause 901:
 
 ### `ent_stated(ent_number(decimal(2, 0)), 'default_graph')`
 
-Clause 900:
+Clause 909:
 
 `_0` = <https://example.org/badges#hr>, `_1` = [required clearance], `T` = 2, `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`
 
@@ -2636,7 +2648,7 @@ Clause 900:
 
 ### `ent_stated(ent_number(decimal(3, 0)), 'default_graph')`
 
-Clause 900:
+Clause 909:
 
 `_0` = <https://example.org/badges#finance>, `_1` = [required clearance], `T` = 3, `G` = default\_graph, `K` = `ent_number(decimal(3, 0))`
 
@@ -2645,7 +2657,7 @@ Clause 900:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 766:
+Clause 775:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `D` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph, `X` = <http://www.w3.org/2002/07/owl#differentFrom>
 
@@ -2654,7 +2666,7 @@ Clause 766:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = [required clearance], `G` = default\_graph
 
@@ -2662,7 +2674,7 @@ Clause 774:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -2670,7 +2682,7 @@ Clause 774:
 
 ### <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <https://example.org/badges#hr>, `P` = <http://www.w3.org/2002/07/owl#sameAs>, `O` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -2678,7 +2690,7 @@ Clause 774:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `O` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -2686,7 +2698,7 @@ Clause 774:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 774:
+Clause 783:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `O` = [required clearance], `G` = default\_graph
 
@@ -2694,7 +2706,7 @@ Clause 774:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -2702,7 +2714,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -2710,7 +2722,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2718,7 +2730,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2726,7 +2738,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#comment>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2734,7 +2746,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2742,7 +2754,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2750,7 +2762,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#deprecated>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2758,7 +2770,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#versionInfo>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2766,7 +2778,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#priorVersion>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2774,7 +2786,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2782,7 +2794,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -2790,7 +2802,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -2798,7 +2810,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -2806,7 +2818,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#Nothing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -2814,7 +2826,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2822,7 +2834,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2830,7 +2842,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#long>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2838,7 +2850,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#int>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2846,7 +2858,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#short>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2854,7 +2866,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#byte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2862,7 +2874,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2870,7 +2882,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2878,7 +2890,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2886,7 +2898,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2894,7 +2906,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2902,7 +2914,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2910,7 +2922,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2918,7 +2930,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2926,7 +2938,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#decimal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2934,7 +2946,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#float>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2942,7 +2954,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#double>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2950,7 +2962,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#boolean>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2958,7 +2970,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#string>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2966,7 +2978,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2974,7 +2986,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#token>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2982,7 +2994,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#language>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2990,7 +3002,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#Name>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -2998,7 +3010,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NCName>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3006,7 +3018,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3014,7 +3026,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#anyURI>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3022,7 +3034,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#date>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3030,7 +3042,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTime>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3038,7 +3050,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3046,7 +3058,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#time>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3054,7 +3066,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3062,7 +3074,7 @@ Clause 775:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3070,7 +3082,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3078,7 +3090,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3086,7 +3098,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3094,7 +3106,7 @@ Clause 775:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3102,7 +3114,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3110,7 +3122,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3118,7 +3130,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3126,7 +3138,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#sameAs>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3134,7 +3146,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#equivalentClass>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3142,7 +3154,7 @@ Clause 775:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 775:
+Clause 784:
 
 `S` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3150,7 +3162,7 @@ Clause 775:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -3158,7 +3170,7 @@ Clause 776:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#label>, `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -3166,7 +3178,7 @@ Clause 776:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -3174,7 +3186,7 @@ Clause 776:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = <http://www.w3.org/2001/XMLSchema#integer>, `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3182,7 +3194,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -3190,7 +3202,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -3198,7 +3210,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -3206,7 +3218,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -3214,7 +3226,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -3222,7 +3234,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -3230,7 +3242,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -3238,7 +3250,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -3246,7 +3258,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -3254,7 +3266,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -3262,7 +3274,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -3270,7 +3282,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -3278,7 +3290,7 @@ Clause 776:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 777:
+Clause 786:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -3286,7 +3298,7 @@ Clause 777:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 777:
+Clause 786:
 
 `X` = <http://www.w3.org/2002/07/owl#Nothing>, `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -3294,7 +3306,7 @@ Clause 777:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -3302,7 +3314,7 @@ Clause 784:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -3310,7 +3322,7 @@ Clause 784:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -3318,7 +3330,7 @@ Clause 784:
 
 ### <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#sameAs>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2002/07/owl#sameAs>, `G` = default\_graph
 
@@ -3326,7 +3338,7 @@ Clause 784:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -3334,7 +3346,7 @@ Clause 784:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 784:
+Clause 793:
 
 `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -3342,7 +3354,7 @@ Clause 784:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -3350,7 +3362,7 @@ Clause 785:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -3358,7 +3370,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -3366,7 +3378,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -3374,7 +3386,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -3382,7 +3394,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -3390,7 +3402,7 @@ Clause 785:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3398,7 +3410,7 @@ Clause 785:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -3406,7 +3418,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -3414,7 +3426,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -3422,7 +3434,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -3430,7 +3442,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -3438,7 +3450,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -3446,7 +3458,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -3454,7 +3466,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -3462,7 +3474,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -3470,7 +3482,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -3478,7 +3490,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -3486,7 +3498,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -3494,7 +3506,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -3502,7 +3514,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -3510,7 +3522,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -3518,7 +3530,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -3526,7 +3538,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -3534,7 +3546,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -3542,7 +3554,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -3550,7 +3562,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -3558,7 +3570,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -3566,7 +3578,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -3574,7 +3586,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -3582,7 +3594,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -3590,7 +3602,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -3598,7 +3610,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -3606,7 +3618,7 @@ Clause 785:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -3614,7 +3626,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -3622,7 +3634,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -3630,7 +3642,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -3638,7 +3650,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -3646,7 +3658,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -3654,7 +3666,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -3662,7 +3674,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -3670,7 +3682,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -3678,7 +3690,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -3686,7 +3698,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -3694,7 +3706,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -3702,7 +3714,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -3710,7 +3722,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -3718,7 +3730,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -3726,7 +3738,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -3734,7 +3746,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -3742,7 +3754,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -3750,7 +3762,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -3758,7 +3770,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -3766,7 +3778,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -3774,7 +3786,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -3782,7 +3794,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -3790,7 +3802,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -3798,7 +3810,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -3806,7 +3818,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -3814,7 +3826,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -3822,7 +3834,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -3830,7 +3842,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -3838,7 +3850,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -3846,7 +3858,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -3854,7 +3866,7 @@ Clause 787:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -3862,7 +3874,7 @@ Clause 787:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -3870,7 +3882,7 @@ Clause 787:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -3878,7 +3890,7 @@ Clause 787:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -3886,7 +3898,7 @@ Clause 787:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -3894,7 +3906,7 @@ Clause 787:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 787:
+Clause 796:
 
 `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -3902,7 +3914,7 @@ Clause 787:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3910,7 +3922,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3918,7 +3930,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Resource> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -3926,7 +3938,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Resource'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = [required clearance], `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Resource>, `G` = default\_graph
 
@@ -3934,7 +3946,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -3942,7 +3954,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Class'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -3950,7 +3962,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -3958,7 +3970,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#subPropertyOf'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `O` = [required clearance], `G` = default\_graph
 
@@ -3966,7 +3978,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -3974,7 +3986,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#subClassOf'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `P` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -3982,7 +3994,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#sameAs>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#sameAs>, `G` = default\_graph
 
@@ -3990,7 +4002,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#sameAs'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <https://example.org/badges#hr>, `P` = <http://www.w3.org/2002/07/owl#sameAs>, `O` = <https://example.org/badges#hr>, `G` = default\_graph
 
@@ -3998,7 +4010,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#label> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#label>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#label>, `G` = default\_graph
 
@@ -4006,7 +4018,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#label'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4014,7 +4026,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4022,7 +4034,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#AnnotationProperty'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#label>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4030,7 +4042,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#comment> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#comment>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#comment>, `G` = default\_graph
 
@@ -4038,7 +4050,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#comment'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#comment>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4046,7 +4058,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#seeAlso>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `G` = default\_graph
 
@@ -4054,7 +4066,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#seeAlso'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#seeAlso>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4062,7 +4074,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `G` = default\_graph
 
@@ -4070,7 +4082,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#isDefinedBy'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#isDefinedBy>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4078,7 +4090,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#deprecated> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#deprecated>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#deprecated>, `G` = default\_graph
 
@@ -4086,7 +4098,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#deprecated'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#deprecated>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4094,7 +4106,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#versionInfo> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#versionInfo>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#versionInfo>, `G` = default\_graph
 
@@ -4102,7 +4114,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#versionInfo'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#versionInfo>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4110,7 +4122,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#priorVersion> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#priorVersion>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#priorVersion>, `G` = default\_graph
 
@@ -4118,7 +4130,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#priorVersion'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#priorVersion>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4126,7 +4138,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#backwardCompatibleWith> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#backwardCompatibleWith>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `G` = default\_graph
 
@@ -4134,7 +4146,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#backwardCompatibleWith'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#backwardCompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4142,7 +4154,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#incompatibleWith> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#incompatibleWith>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `G` = default\_graph
 
@@ -4150,7 +4162,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#incompatibleWith'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#incompatibleWith>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4158,7 +4170,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#Thing> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#Thing>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -4166,7 +4178,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Thing'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -4174,7 +4186,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -4182,7 +4194,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Class'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -4190,7 +4202,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#Nothing> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#Nothing>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#Nothing>, `G` = default\_graph
 
@@ -4198,7 +4210,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#Nothing'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#Nothing>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -4206,7 +4218,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -4214,7 +4226,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#equivalentClass'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#Thing>, `P` = <http://www.w3.org/2002/07/owl#equivalentClass>, `O` = <http://www.w3.org/2002/07/owl#Thing>, `G` = default\_graph
 
@@ -4222,7 +4234,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -4230,7 +4242,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#equivalentProperty'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = [required clearance], `P` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `O` = [required clearance], `G` = default\_graph
 
@@ -4238,7 +4250,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -4246,7 +4258,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#integer'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4254,7 +4266,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4262,7 +4274,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Datatype'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#integer>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4270,7 +4282,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -4278,7 +4290,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#long'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#long>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4286,7 +4298,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -4294,7 +4306,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#int'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#int>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4302,7 +4314,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -4310,7 +4322,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#short'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#short>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4318,7 +4330,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -4326,7 +4338,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#byte'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#byte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4334,7 +4346,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -4342,7 +4354,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#nonNegativeInteger'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4350,7 +4362,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -4358,7 +4370,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#positiveInteger'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4366,7 +4378,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -4374,7 +4386,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#nonPositiveInteger'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4382,7 +4394,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -4390,7 +4402,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#negativeInteger'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4398,7 +4410,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -4406,7 +4418,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedLong'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4414,7 +4426,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -4422,7 +4434,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedInt'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4430,7 +4442,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -4438,7 +4450,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedShort'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4446,7 +4458,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -4454,7 +4466,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#unsignedByte'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4462,7 +4474,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -4470,7 +4482,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#decimal'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#decimal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4478,7 +4490,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -4486,7 +4498,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#float'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#float>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4494,7 +4506,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -4502,7 +4514,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#double'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#double>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4510,7 +4522,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -4518,7 +4530,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#boolean'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#boolean>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4526,7 +4538,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -4534,7 +4546,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#string'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#string>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4542,7 +4554,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -4550,7 +4562,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#normalizedString'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4558,7 +4570,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -4566,7 +4578,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#token'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#token>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4574,7 +4586,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -4582,7 +4594,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#language'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#language>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4590,7 +4602,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -4598,7 +4610,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#Name'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#Name>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4606,7 +4618,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -4614,7 +4626,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#NCName'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NCName>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4622,7 +4634,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -4630,7 +4642,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#NMTOKEN'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4638,7 +4650,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -4646,7 +4658,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#anyURI'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#anyURI>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4654,7 +4666,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -4662,7 +4674,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#date'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#date>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4670,7 +4682,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -4678,7 +4690,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#dateTime'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTime>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4686,7 +4698,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -4694,7 +4706,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#dateTimeStamp'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4702,7 +4714,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -4710,7 +4722,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#time'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#time>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4718,7 +4730,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -4726,7 +4738,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#hexBinary'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4734,7 +4746,7 @@ Clause 340:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -4742,7 +4754,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2001/XMLSchema#base64Binary'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4750,7 +4762,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -4758,7 +4770,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4766,7 +4778,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -4774,7 +4786,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4782,7 +4794,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -4790,7 +4802,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4798,7 +4810,7 @@ Clause 340:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -4806,7 +4818,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4814,7 +4826,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -4822,7 +4834,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4830,7 +4842,7 @@ Clause 340:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 788:
+Clause 797:
 
 `X` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -4838,7 +4850,7 @@ Clause 788:
 
 ### `ent_node(iri('http://www.w3.org/2002/07/owl#differentFrom'), 'default_graph')`
 
-Clause 340:
+Clause 349:
 
 `S` = <http://www.w3.org/2002/07/owl#differentFrom>, `P` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, `O` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>, `G` = default\_graph
 
@@ -4846,7 +4858,7 @@ Clause 340:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Class> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Class>, `D` = <http://www.w3.org/2000/01/rdf-schema#Class>, `G` = default\_graph
 
@@ -4855,7 +4867,7 @@ Clause 860:
 
 ### <http://www.w3.org/2002/07/owl#AnnotationProperty> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#AnnotationProperty>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `D` = <http://www.w3.org/2002/07/owl#AnnotationProperty>, `G` = default\_graph
 
@@ -4864,7 +4876,7 @@ Clause 860:
 
 ### <http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#Class>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2002/07/owl#Class>, `D` = <http://www.w3.org/2002/07/owl#Class>, `G` = default\_graph
 
@@ -4873,7 +4885,7 @@ Clause 860:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Datatype> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Datatype>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `D` = <http://www.w3.org/2000/01/rdf-schema#Datatype>, `G` = default\_graph
 
@@ -4882,7 +4894,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#integer> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#integer>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2001/XMLSchema#integer>, `G` = default\_graph
 
@@ -4891,7 +4903,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#long> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#long>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#long>, `D` = <http://www.w3.org/2001/XMLSchema#long>, `G` = default\_graph
 
@@ -4900,7 +4912,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#int> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#int>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#int>, `D` = <http://www.w3.org/2001/XMLSchema#int>, `G` = default\_graph
 
@@ -4909,7 +4921,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#short> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#short>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#short>, `D` = <http://www.w3.org/2001/XMLSchema#short>, `G` = default\_graph
 
@@ -4918,7 +4930,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#byte> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#byte>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#byte>, `D` = <http://www.w3.org/2001/XMLSchema#byte>, `G` = default\_graph
 
@@ -4927,7 +4939,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `D` = <http://www.w3.org/2001/XMLSchema#nonNegativeInteger>, `G` = default\_graph
 
@@ -4936,7 +4948,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#positiveInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#positiveInteger>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `D` = <http://www.w3.org/2001/XMLSchema#positiveInteger>, `G` = default\_graph
 
@@ -4945,7 +4957,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedLong> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedLong>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedLong>, `G` = default\_graph
 
@@ -4954,7 +4966,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedInt> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedInt>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedInt>, `G` = default\_graph
 
@@ -4963,7 +4975,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedShort> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedShort>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedShort>, `G` = default\_graph
 
@@ -4972,7 +4984,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#unsignedByte> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#unsignedByte>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `D` = <http://www.w3.org/2001/XMLSchema#unsignedByte>, `G` = default\_graph
 
@@ -4981,7 +4993,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#decimal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#decimal>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#decimal>, `D` = <http://www.w3.org/2001/XMLSchema#decimal>, `G` = default\_graph
 
@@ -4990,7 +5002,7 @@ Clause 860:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -4999,7 +5011,7 @@ Clause 860:
 
 ### <http://www.w3.org/2002/07/owl#differentFrom> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#differentFrom>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2002/07/owl#differentFrom>, `D` = <http://www.w3.org/2002/07/owl#differentFrom>, `G` = default\_graph
 
@@ -5008,7 +5020,7 @@ Clause 862:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `D` = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>, `G` = default\_graph
 
@@ -5017,7 +5029,7 @@ Clause 862:
 
 ### <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `D` = <http://www.w3.org/2000/01/rdf-schema#subClassOf>, `G` = default\_graph
 
@@ -5026,7 +5038,7 @@ Clause 862:
 
 ### <http://www.w3.org/2002/07/owl#sameAs> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#sameAs>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2002/07/owl#sameAs>, `D` = <http://www.w3.org/2002/07/owl#sameAs>, `G` = default\_graph
 
@@ -5035,7 +5047,7 @@ Clause 862:
 
 ### <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentClass>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2002/07/owl#equivalentClass>, `D` = <http://www.w3.org/2002/07/owl#equivalentClass>, `G` = default\_graph
 
@@ -5044,7 +5056,7 @@ Clause 862:
 
 ### <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/2002/07/owl#equivalentProperty>
 
-Clause 862:
+Clause 871:
 
 `C` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `D` = <http://www.w3.org/2002/07/owl#equivalentProperty>, `G` = default\_graph
 
@@ -5053,7 +5065,7 @@ Clause 862:
 
 ### 2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 766:
+Clause 775:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 2
 
@@ -5062,7 +5074,7 @@ Clause 766:
 
 ### 3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 766:
+Clause 775:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 3
 
@@ -5071,7 +5083,7 @@ Clause 766:
 
 ### 1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Literal>
 
-Clause 766:
+Clause 775:
 
 `C` = <http://www.w3.org/2001/XMLSchema#integer>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph, `X` = 1
 
@@ -5080,7 +5092,7 @@ Clause 766:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 776:
+Clause 785:
 
 `X` = 2, `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5088,7 +5100,7 @@ Clause 776:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5096,7 +5108,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5104,7 +5116,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5112,7 +5124,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5120,7 +5132,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5128,7 +5140,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5136,7 +5148,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5144,7 +5156,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5152,7 +5164,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5160,7 +5172,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5168,7 +5180,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5176,7 +5188,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5184,7 +5196,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5192,7 +5204,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5200,7 +5212,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5208,7 +5220,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5216,7 +5228,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5224,7 +5236,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5232,7 +5244,7 @@ Clause 782:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5240,7 +5252,7 @@ Clause 782:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5248,7 +5260,7 @@ Clause 782:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5256,7 +5268,7 @@ Clause 782:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5264,7 +5276,7 @@ Clause 782:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class>
 
-Clause 782:
+Clause 791:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `D` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5272,7 +5284,7 @@ Clause 782:
 
 ### <http://www.w3.org/2000/01/rdf-schema#Literal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2000/01/rdf-schema#Literal>, `G` = default\_graph
 
@@ -5280,7 +5292,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -5288,7 +5300,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -5296,7 +5308,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -5304,7 +5316,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -5312,7 +5324,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -5320,7 +5332,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -5328,7 +5340,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -5336,7 +5348,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -5344,7 +5356,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -5352,7 +5364,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -5360,7 +5372,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -5368,7 +5380,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -5376,7 +5388,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -5384,7 +5396,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -5392,7 +5404,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -5400,7 +5412,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -5408,7 +5420,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -5416,7 +5428,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -5424,7 +5436,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -5432,7 +5444,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -5440,7 +5452,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -5448,7 +5460,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -5456,7 +5468,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -5464,7 +5476,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -5472,7 +5484,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -5480,7 +5492,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -5488,7 +5500,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -5496,7 +5508,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -5504,7 +5516,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -5512,7 +5524,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -5520,7 +5532,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -5528,7 +5540,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -5536,7 +5548,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -5544,7 +5556,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -5552,7 +5564,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -5560,7 +5572,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -5568,7 +5580,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -5576,7 +5588,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -5584,7 +5596,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -5592,7 +5604,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -5600,7 +5612,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -5608,7 +5620,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -5616,7 +5628,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -5624,7 +5636,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -5632,7 +5644,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -5640,7 +5652,7 @@ Clause 785:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Resource>
 
-Clause 785:
+Clause 794:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -5648,7 +5660,7 @@ Clause 785:
 
 ### <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `D` = <http://www.w3.org/2001/XMLSchema#nonPositiveInteger>, `G` = default\_graph
 
@@ -5657,7 +5669,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#negativeInteger> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#negativeInteger>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `D` = <http://www.w3.org/2001/XMLSchema#negativeInteger>, `G` = default\_graph
 
@@ -5666,7 +5678,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#float> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#float>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#float>, `D` = <http://www.w3.org/2001/XMLSchema#float>, `G` = default\_graph
 
@@ -5675,7 +5687,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#double> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#double>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#double>, `D` = <http://www.w3.org/2001/XMLSchema#double>, `G` = default\_graph
 
@@ -5684,7 +5696,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#boolean> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#boolean>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#boolean>, `D` = <http://www.w3.org/2001/XMLSchema#boolean>, `G` = default\_graph
 
@@ -5693,7 +5705,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#string> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#string>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#string>, `D` = <http://www.w3.org/2001/XMLSchema#string>, `G` = default\_graph
 
@@ -5702,7 +5714,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#normalizedString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#normalizedString>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `D` = <http://www.w3.org/2001/XMLSchema#normalizedString>, `G` = default\_graph
 
@@ -5711,7 +5723,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#token> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#token>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#token>, `D` = <http://www.w3.org/2001/XMLSchema#token>, `G` = default\_graph
 
@@ -5720,7 +5732,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#language> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#language>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#language>, `D` = <http://www.w3.org/2001/XMLSchema#language>, `G` = default\_graph
 
@@ -5729,7 +5741,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#Name> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#Name>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#Name>, `D` = <http://www.w3.org/2001/XMLSchema#Name>, `G` = default\_graph
 
@@ -5738,7 +5750,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#NCName> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#NCName>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NCName>, `D` = <http://www.w3.org/2001/XMLSchema#NCName>, `G` = default\_graph
 
@@ -5747,7 +5759,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#NMTOKEN> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#NMTOKEN>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `D` = <http://www.w3.org/2001/XMLSchema#NMTOKEN>, `G` = default\_graph
 
@@ -5756,7 +5768,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#anyURI> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#anyURI>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#anyURI>, `D` = <http://www.w3.org/2001/XMLSchema#anyURI>, `G` = default\_graph
 
@@ -5765,7 +5777,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#date>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#date>, `D` = <http://www.w3.org/2001/XMLSchema#date>, `G` = default\_graph
 
@@ -5774,7 +5786,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#dateTime>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTime>, `D` = <http://www.w3.org/2001/XMLSchema#dateTime>, `G` = default\_graph
 
@@ -5783,7 +5795,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#dateTimeStamp>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `D` = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>, `G` = default\_graph
 
@@ -5792,7 +5804,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#time>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#time>, `D` = <http://www.w3.org/2001/XMLSchema#time>, `G` = default\_graph
 
@@ -5801,7 +5813,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#hexBinary> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#hexBinary>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `D` = <http://www.w3.org/2001/XMLSchema#hexBinary>, `G` = default\_graph
 
@@ -5810,7 +5822,7 @@ Clause 860:
 
 ### <http://www.w3.org/2001/XMLSchema#base64Binary> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/2001/XMLSchema#base64Binary>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `D` = <http://www.w3.org/2001/XMLSchema#base64Binary>, `G` = default\_graph
 
@@ -5819,7 +5831,7 @@ Clause 860:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>, `G` = default\_graph
 
@@ -5828,7 +5840,7 @@ Clause 860:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>, `G` = default\_graph
 
@@ -5837,7 +5849,7 @@ Clause 860:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>, `G` = default\_graph
 
@@ -5846,7 +5858,7 @@ Clause 860:
 
 ### <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> <http://www.w3.org/2002/07/owl#equivalentClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
 
-Clause 860:
+Clause 869:
 
 `C` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `D` = <http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>, `G` = default\_graph
 
@@ -5855,7 +5867,7 @@ Clause 860:
 
 ### `ent_keyed(ent_number(decimal(2, 0)), 2, 'default_graph')`
 
-Clause 884:
+Clause 893:
 
 `_0` = 2, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 2, `G` = default\_graph, `K` = `ent_number(decimal(2, 0))`
 
@@ -5864,7 +5876,7 @@ Clause 884:
 
 ### `ent_keyed(ent_number(decimal(3, 0)), 3, 'default_graph')`
 
-Clause 884:
+Clause 893:
 
 `_0` = 3, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 3, `G` = default\_graph, `K` = `ent_number(decimal(3, 0))`
 
@@ -5873,7 +5885,7 @@ Clause 884:
 
 ### `ent_keyed(ent_number(decimal(1, 0)), 1, 'default_graph')`
 
-Clause 884:
+Clause 893:
 
 `_0` = 1, `_1` = <http://www.w3.org/2002/07/owl#sameAs>, `T` = 1, `G` = default\_graph, `K` = `ent_number(decimal(1, 0))`
 
@@ -5882,7 +5894,7 @@ Clause 884:
 
 ### `ent_stated(ent_number(decimal(1, 0)), 'default_graph')`
 
-Clause 900:
+Clause 909:
 
 `_0` = <urn:eyemind:message-log:quoted-badges-md.trig#message1>, `_1` = <https://eyereasoner.github.io/eyemind/vocab/message#offset>, `T` = 1, `G` = default\_graph, `K` = `ent_number(decimal(1, 0))`
 
@@ -5923,40 +5935,90 @@ Clause 2, line 36:
 - requester([request 3], [Mallory], <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 - not granted([request 3], [Mallory])
 
+### check 1 holds([request 2], [Mallory])
+
+Clause 7, line 51:
+
+?request = [request 2], ?person = [Mallory], ?department = <https://example.org/badges#finance>, ?message = <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>, ?level = 2, ?minimum = 3
+
+- refused([request 2], [Mallory])
+- department([request 2], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
+- clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
+- requires(<https://example.org/badges#finance>, 3)
+- ?level must be a number or a date
+- ?minimum must be a number or a date
+- 2 \< 3
+
+### check 1 holds([request 3], [Mallory])
+
+Clause 7, line 51:
+
+?request = [request 3], ?person = [Mallory], ?department = <https://example.org/badges#finance>, ?message = <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>, ?level = 2, ?minimum = 3
+
+- refused([request 3], [Mallory])
+- department([request 3], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
+- clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
+- requires(<https://example.org/badges#finance>, 3)
+- ?level must be a number or a date
+- ?minimum must be a number or a date
+- 2 \< 3
+
+### check 2 holds(<https://example.org/badges#hr>, 2)
+
+Clause 11, line 60:
+
+?department = <https://example.org/badges#hr>, ?level = 2, ?any = ?A, `List0` = \[2\], `Total0` = 1
+
+- requires(<https://example.org/badges#hr>, 2)
+- every ?A for requires(<https://example.org/badges#hr>, ?A): \[2\]
+- 1 = count(\[2\])
+- 1 = 1
+
+### check 2 holds(<https://example.org/badges#finance>, 3)
+
+Clause 11, line 60:
+
+?department = <https://example.org/badges#finance>, ?level = 3, ?any = ?A, `List0` = \[3\], `Total0` = 1
+
+- requires(<https://example.org/badges#finance>, 3)
+- every ?A for requires(<https://example.org/badges#finance>, ?A): \[3\]
+- 1 = count(\[3\])
+- 1 = 1
+
 ## Derived facts
 
-### question 1(?A, ?B)
+### question 1(?B, ?C)
 
 - question 1([request 1], [Dave])
 
-### granted(?A, ?B)
+### granted(?B, ?C)
 
 - granted([request 1], [Dave])
 
-### requester(?A, ?B, ?C)
+### requester(?B, ?C, ?D)
 
 - requester([request 1], [Dave], <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 - requester([request 2], [Mallory], <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 - requester([request 3], [Mallory], <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-### department(?A, ?B, ?C)
+### department(?B, ?C, ?D)
 
 - department([request 1], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 - department([request 2], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 - department([request 3], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-### clearance(?A, ?B, ?C)
+### clearance(?B, ?C, ?D)
 
 - clearance([Dave], 3, <urn:eyemind:message-log:quoted-badges-md.trig#message1/payload>)
 - clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
 - clearance([Mallory], 2, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
 
-### requires(?A, ?B)
+### requires(?B, ?C)
 
 - requires(<https://example.org/badges#hr>, 2)
 - requires(<https://example.org/badges#finance>, 3)
 
-### `rdf(A, B, C, D)`
+### `rdf(B, C, D, E)`
 
 - `rdf(iri('https://example.org/badges#requiredClearance'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
 - `rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'), 'default_graph')`
@@ -6528,7 +6590,7 @@ Clause 2, line 36:
 - `rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral'), 'default_graph')`
 - `rdf(iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), iri('http://www.w3.org/2002/07/owl#equivalentClass'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral'), 'default_graph')`
 
-### `ent_node(A, B)`
+### `ent_node(B, C)`
 
 - `ent_node(iri('https://example.org/badges#hr'), 'default_graph')`
 - `ent_node(iri('https://example.org/badges#requiredClearance'), 'default_graph')`
@@ -6633,41 +6695,59 @@ Clause 2, line 36:
 - `ent_node(iri('http://www.w3.org/2000/01/rdf-schema#Literal'), 'default_graph')`
 - `ent_node(iri('http://www.w3.org/2002/07/owl#differentFrom'), 'default_graph')`
 
-### `ent_graph(A)`
+### `ent_graph(B)`
 
 - `ent_graph('default_graph')`
 
-### `ent_qualified(A, B, C, D, E, F)`
+### `ent_qualified(B, C, D, E, F, G)`
 
 No answers.
 
-### `ent_literal(A, B)`
+### `ent_literal(B, C)`
 
 - `ent_literal(2, 'default_graph')`
 - `ent_literal(3, 'default_graph')`
 - `ent_literal(1, 'default_graph')`
 
-### `ent_keyed(A, B, C)`
+### `ent_keyed(B, C, D)`
 
 - `ent_keyed(ent_number(decimal(2, 0)), 2, 'default_graph')`
 - `ent_keyed(ent_number(decimal(3, 0)), 3, 'default_graph')`
 - `ent_keyed(ent_number(decimal(1, 0)), 1, 'default_graph')`
 
-### `ent_stated(A, B)`
+### `ent_stated(B, C)`
 
 - `ent_stated(ent_number(decimal(2, 0)), 'default_graph')`
 - `ent_stated(ent_number(decimal(3, 0)), 'default_graph')`
 - `ent_stated(ent_number(decimal(1, 0)), 'default_graph')`
 
-### question 2(?A, ?B)
+### question 2(?B, ?C)
 
 - question 2([request 2], [Mallory])
 - question 2([request 3], [Mallory])
 
-### refused(?A, ?B)
+### refused(?B, ?C)
 
 - refused([request 2], [Mallory])
 - refused([request 3], [Mallory])
+
+### check 1 holds(?B, ?C)
+
+- check 1 holds([request 2], [Mallory])
+- check 1 holds([request 3], [Mallory])
+
+### check 1 fails(?B, ?C)
+
+No answers.
+
+### check 2 holds(?B, ?C)
+
+- check 2 holds(<https://example.org/badges#hr>, 2)
+- check 2 holds(<https://example.org/badges#finance>, 3)
+
+### check 2 fails(?B, ?C)
+
+No answers.
 
 ## Calls
 
@@ -19152,6 +19232,81 @@ No.
 ### granted([request 3], [Mallory])
 
 No.
+
+### check 1 holds(?T32, ?U32)
+
+- check 1 holds([request 2], [Mallory])
+- check 1 holds([request 3], [Mallory])
+
+### department([request 2], ?V32, ?W32)
+
+- department([request 2], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message2/payload>)
+
+### md:compare(lt, 2, 3)
+
+Yes.
+
+### department([request 3], ?V32, ?W32)
+
+- department([request 3], <https://example.org/badges#finance>, <urn:eyemind:message-log:quoted-badges-md.trig#message3/payload>)
+
+### check 1 fails(?X32, ?Y32)
+
+No answers.
+
+### check 1 holds([request 2], [Mallory])
+
+Yes.
+
+### check 1 holds([request 3], [Mallory])
+
+Yes.
+
+### check 2 holds(?Z32, ?A33)
+
+- check 2 holds(<https://example.org/badges#hr>, 2)
+- check 2 holds(<https://example.org/badges#finance>, 3)
+
+### requires(?B33, ?C33)
+
+- requires(<https://example.org/badges#hr>, 2)
+- requires(<https://example.org/badges#finance>, 3)
+
+### requires(<https://example.org/badges#hr>, ?D33)
+
+- requires(<https://example.org/badges#hr>, 2)
+
+### md:count(\[2\], ?E33)
+
+- md:count(\[2\], 1)
+
+### md:compare(eq, 1, 1)
+
+Yes.
+
+### md:order(1, 1, ?F33)
+
+- md:order(1, 1, "=")
+
+### md:srl\_compare(1, 1, ?G33)
+
+- md:srl\_compare(1, 1, "=")
+
+### md:count(\[3\], ?E33)
+
+- md:count(\[3\], 1)
+
+### check 2 fails(?H33, ?I33)
+
+No answers.
+
+### check 2 holds(<https://example.org/badges#hr>, 2)
+
+Yes.
+
+### check 2 holds(<https://example.org/badges#finance>, 3)
+
+Yes.
 
 [request 1]: https://example.org/badges#request1
 [Dave]: https://example.org/badges#dave

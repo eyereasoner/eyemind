@@ -38,6 +38,18 @@ department requires. Every other request is refused.
 - granted(?request, ?person)
 - refused(?request, ?person)
 
+## Checks
+
+Compare the other way around. Whoever is refused has too low a clearance, and
+is not refused because something is missing from the message.
+
+### refused(?request, ?person)
+
+- department(?request, ?department)
+- clearance(?person, ?level)
+- requires(?department, ?minimum)
+- ?level < ?minimum
+
 [requester]: https://example.org/badges#requester
 [department]: https://example.org/badges#department
 [clearance]: https://example.org/badges#clearance

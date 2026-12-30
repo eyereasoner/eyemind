@@ -75,6 +75,16 @@ Nothing leads into this loop.
 - certain heavy(?car)
 - open bright(?car)
 
+## Checks
+
+Every car is visible, and the loop without evidence settles nothing.
+
+### car(?car)
+
+- certain visible(?car)
+- not certain large(?car)
+- not certain heavy(?car)
+
 ## Expectations
 
 - [x] certain visible(beetle)
@@ -98,6 +108,12 @@ No answers.
 ### open bright(?car)
 
 - open bright(beetle): blue(beetle), visible(beetle), never bright(beetle), never green(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

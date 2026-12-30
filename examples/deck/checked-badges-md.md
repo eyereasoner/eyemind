@@ -228,6 +228,23 @@ Why a message about a clearance does not count.
 - refused(?person)
 - unused(?number, ?reason)
 
+## Checks
+
+Go straight to the messages. Whoever gets in has a clearance of 3 or more in a
+message that says it is meant for doors.
+
+### granted(?person)
+
+- clearance(?person, ?level, ?message)
+- ?level >= 3
+- purpose(?it, [access control], ?message)
+
+No message counts when it was changed after somebody signed it.
+
+### accepted(?message, ?statement)
+
+- 0 = count(broken(?message, ?key))
+
 ## Expectations
 
 - [x] granted([Alice])
@@ -274,6 +291,13 @@ Why a message about a clearance does not count.
 - unused(4, not meant for doors)
 - unused(5, changed after it was signed)
 - unused(7, not signed)
+```
+
+The page also has checks, which look at the results in a second way:
+
+```text
+- [x] granted(?person): holds for 2 answers, shares only clearance and purpose
+- [x] accepted(?message, ?statement): holds for 4 answers, shares nothing
 ```
 
 Carol gets in. The branch cannot check message 2 itself, but its digest and key are those of the

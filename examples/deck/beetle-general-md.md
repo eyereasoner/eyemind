@@ -70,6 +70,16 @@ Green reaches beauty through nice, and blue reaches it directly.
 - certain visible(?car)
 - open nice(?car)
 
+## Checks
+
+Every car has both properties, and the step in between stays open.
+
+### car(?car)
+
+- certain beautiful(?car)
+- certain visible(?car)
+- not certain nice(?car)
+
 ## Expectations
 
 - [x] certain beautiful(beetle)
@@ -93,6 +103,12 @@ Green reaches beauty through nice, and blue reaches it directly.
 ### open nice(?car)
 
 - open nice(beetle): beautiful(beetle), blue(beetle), visible(beetle), never green(beetle), never nice(beetle)
+```
+
+The page also has a check, which looks at the result in a second way:
+
+```text
+- [x] car(?car): holds for 1 answer, shares only car
 ```
 
 ## What the proof establishes

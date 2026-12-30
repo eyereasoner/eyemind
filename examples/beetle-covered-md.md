@@ -50,6 +50,16 @@ Every colour and every finish.
 - open inspect(?car)
 - open green(?car)
 
+## Checks
+
+Every car needs an inspection, and neither choice is settled.
+
+### car(?car)
+
+- certain inspect(?car)
+- not certain green(?car)
+- not certain matte(?car)
+
 ## Expectations
 
 - [x] certain inspect(beetle)

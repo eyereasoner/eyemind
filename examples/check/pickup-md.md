@@ -14,6 +14,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 - whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
 - whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
 
+## Check results
+
+- [x] take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool): holds for 1 answer, shares the rules of inTime
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

@@ -48,6 +48,23 @@ The coach is one price for everybody. Each child needs a ticket.
 - affordable(?outing, ?total, ?left)
 - tooExpensive(?outing, ?missing)
 
+## Checks
+
+Spend the money again. The coach, the tickets and what is left make up the
+budget, and a trip that is too expensive costs the budget and what is missing.
+
+### affordable(?outing, ?total, ?left)
+
+- outing(?outing, ?coach, ?ticket)
+- group(?children, ?budget)
+- ?coach + ?ticket * ?children + ?left = ?budget
+
+### tooExpensive(?outing, ?missing)
+
+- outing(?outing, ?coach, ?ticket)
+- group(?children, ?budget)
+- ?coach + ?ticket * ?children = ?budget + ?missing
+
 ## Expectations
 
 - [x] affordable(City farm, 422, 78)

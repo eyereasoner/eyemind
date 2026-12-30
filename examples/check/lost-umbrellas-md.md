@@ -16,6 +16,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - keep([scarf])
 
+## Check results
+
+- [x] handBack(?item, ?person): holds for 1 answer, shares the rules of candidate
+- [x] keep(?item): holds for 1 answer, shares the rules of candidate
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

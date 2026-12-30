@@ -92,6 +92,16 @@ Every end of the tree is beautiful, and so is blue.
 - certain beautiful(?car)
 - open nice(?car)
 
+## Checks
+
+Every car is beautiful, and neither the first choice nor the second is settled.
+
+### car(?car)
+
+- certain beautiful(?car)
+- not certain green(?car)
+- not certain nice(?car)
+
 ## Expectations
 
 - [x] certain beautiful(beetle)

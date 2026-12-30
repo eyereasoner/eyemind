@@ -17,6 +17,10 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - average(9.41)
 
+## Check results
+
+- [x] average(?amount): holds for 1 answer, shares only sale and price
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

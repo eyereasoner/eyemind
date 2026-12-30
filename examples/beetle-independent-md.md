@@ -93,6 +93,16 @@ One of the two holds, and nobody says which.
 
 - certain inspect(?car)
 
+## Checks
+
+No car is forgotten, and no colour is settled.
+
+### car(?car)
+
+- certain inspect(?car)
+- not certain green(?car)
+- not certain blue(?car)
+
 ## Expectations
 
 - [x] certain inspect(1)

@@ -46,6 +46,11 @@ The proof is **checked**. These are all the answers, and they follow from the pr
 
 - arccosine(2, 0.0e0, -1.3169578969248166e0)
 
+## Check results
+
+- [x] product(?x, ?y, ?real, ?imaginary): holds for 81 answers, shares only whole
+- [x] arcsine(?x, ?real, ?imaginary): holds for 13 answers, shares the rules of distances and number
+
 ## What was checked
 
 - Every claim is an answer, and no answer is missing.

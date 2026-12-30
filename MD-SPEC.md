@@ -31,6 +31,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
   - [4.2 Unknown amounts](#42-unknown-amounts)
 - [5. Answers](#5-answers)
 - [6. Expectations](#6-expectations)
+  - [6.1 Checks](#61-checks)
 - [7. Proofs](#7-proofs)
 - [8. Private facts](#8-private-facts)
 
@@ -45,7 +46,7 @@ source directly. It does not interpret HTML, execute code, retrieve links or
 parse natural language. Within values it reads links and refuses other inline
 Markdown formatting.
 
-A processor must reject malformed logical constructs and unmet expectations.
+A processor must reject malformed logical constructs and unmet expectations, and report failed checks.
 A successful evaluation must return the complete answers below or report a
 resource limit. The translation to [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 defines what a proof establishes.
@@ -59,7 +60,7 @@ input participates. At least one question is required.
 
 A heading has one to six leading hashes, whitespace and a title. Ignore
 optional trailing hashes preceded by whitespace. A level one or two heading
-ends the preceding section. Five exact level two titles open logical sections.
+ends the preceding section. Six exact level two titles open logical sections.
 
 | Heading | Meaning |
 | --- | --- |
@@ -67,6 +68,7 @@ ends the preceding section. Five exact level two titles open logical sections.
 | `## Facts` | Each bullet states one fact. |
 | `## Rules` | Each level three heading gives one rule head, or alternatives. |
 | `## Questions` | Each bullet asks one question. |
+| `## Checks` | Each level three heading names answers, and its bullets the conditions they must meet. |
 | `## Expectations` | Each bullet tests one ground question. |
 
 Three more titles, `## Credential`, `## Presentation` and `## Verification`, make a page sign, present or
@@ -93,13 +95,13 @@ or fact changes the answers. Reject the following lines outside fences and comme
     unless it starts with `*` and has another `*`;
   - a line of prose directly after a bullet, without a blank line, comment or fence between them;
   - a line that starts with a pipe, because facts are bullets and not table rows.
-- A heading that resembles one of the five titles, or equals one of the three except for case, periods, colons and whitespace at its end, without being that level two heading. Headings below
+- A heading that resembles one of the six titles, or equals one of the three except for case, periods, colons and whitespace at its end, without being that level two heading. Headings below
   level two inside a logical section are exempt.
-- A heading below level two in a logical section that reads as a rule head, except a level three heading under `## Rules`. It does when each of its
+- A heading below level two in a logical section that reads as a rule head, except a level three heading under `## Rules` or `## Checks`. It does when each of its
   alternatives is a relation directly followed by its values in parentheses, with or without `never`, or a comparison that starts
   with a name directly followed by an opening parenthesis. Under `## Facts`, a single relation without `never` is
   exempt, because answers copied there have their question as heading.
-- A line of only `=` or only `-` directly after a line that resembles one of the five titles.
+- A line of only `=` or only `-` directly after a line that resembles one of the six titles.
 
 A list marker is `-`, `+`, `*`, or one to nine digits with a period or closing parenthesis.
 A title resembles a reserved one when, in lower case and without periods, colons
@@ -724,6 +726,64 @@ After the questions, compile each test to a query that raises an error on
 a mismatch and otherwise has no solutions. A mismatch fails the run.
 A valid proof must also establish that these queries have no answers.
 
+### 6.1 Checks
+
+An answer can follow from the rules while the rules are wrong. A check looks at
+the answers in a second way that can disagree with the first.
+
+```markdown
+## Checks
+
+### order(?kind, ?pizzas)
+
+- slices(?perPizza)
+- ?pizzas * ?perPizza >= sum(?slices for guest(?guest, ?slices, ?kind))
+```
+
+The heading is an atom, or `certain` with a literal. The bullets are conditions as in
+[Section 4](#4-rules), at least one, that can use the variables of the heading. The
+check **holds** for an answer to the heading when some values of the other variables
+meet all conditions, and otherwise it **fails** for that answer. The heading can name any relation. One
+about given facts can require an answer for each of them.
+
+A check concludes nothing that a rule, question or other check can use. In a check:
+
+- `open`, `some` and comparisons of unknown amounts are errors;
+- a relation that a case decides needs `certain`, in the heading and in the conditions.
+
+Every check runs in every run. After the questions, the answer document has the heading `## Check results` and a
+list with one item per check, in order: a box, the text of the heading, a colon, a space and the result.
+
+| Answers to the heading | Box | Result |
+| --- | --- | --- |
+| None | `[ ]` | `nothing to check` |
+| The check holds for all N | `[x]` | `holds for N answers`, or `holds for 1 answer`, and what is shared |
+| It fails for M of them | `[ ]` | `fails for M of N answers`, what is shared, a colon and the answers for which it fails |
+
+List at most three failing answers in the order of Section 5, and then the number of others, as in `and 2 more`.
+Leave this heading out of a page without checks, and when no case is left.
+
+**What is shared** tells how independent the check is. A relation rests on the relations in the rules that conclude it, on
+those these rest on, and so on. What a case decides also rests on every relation in
+a rule that mentions it, in its head or its body. Take the relations on which both the heading and the conditions rest, themselves included.
+
+| These relations | Text |
+| --- | --- |
+| Some have a rule in the page | `, shares the rules of` and those relations |
+| None has, but there are some | `, shares only` and the relations |
+| There are none | `, shares nothing` |
+
+Name them in the order in which they are reached from the conditions, breadth first, with commas and `and` before the last.
+A mistake in a shared rule can escape the check. That nothing is shared does not
+show that two ways are independent: both can rest on the same wrong idea.
+
+A failed check is no error in the document. The run writes its answers, names each failed check with its line on standard error and
+ends with exit status 1. A check with nothing to check does not fail.
+
+The translation concludes `$holds:0` with the variables of the heading from the heading and the conditions, and `$fails:0` from the heading and
+`not` of the former, where 0 is the number of the check, counted from 0. Both are queries after those of the questions. So a proof
+establishes the results, and a valid proof can establish that a check fails.
+
 ## 7. Proofs
 
 A proof of a Logic Markdown program can itself be a Logic Markdown document. It
@@ -742,16 +802,17 @@ Clause 5, line 19:
 ```
 
 The document starts with the line `# Proof in Logic Markdown` and has these
-sections, of which the last three are left out when empty.
+sections. The first is always there, and the others are left out when empty.
 
 | Section | Contents |
 | --- | --- |
 | `## Answers` | The claims, under their questions as in Section 5. Claims of a contradiction are a list. |
+| `## Check results` | Under the heading of each check, the answers for which it holds, with `[x]`, and then those for which it fails, with `[ ]`. Without either, `Nothing to check.` |
 | `## Steps` | The steps. Each has its conclusion as heading, its clause and source line, or the input of a fact of RDF data, a line with the value of each variable, and the conditions with these values. A disjunction in a rule of a profile (Section 3.3) has `By its parts:` and the goals that solved it instead. |
 | `## Derived facts` | Each listing, with the pattern as heading and its facts in a list. |
 | `## Calls` | Each call table in the same form. `Yes.` and `No.` answer a call without variables. |
 
-`question N(...)` is an answer to the Nth question, and `some x(...)` is the thing
+`question N(...)` is an answer to the Nth question, `check N holds(...)` and `check N fails(...)` are results of the Nth check, and `some x(...)` is the thing
 that a rule introduces for `some ?x` from the values in parentheses. Relations with a
 colon in their name, such as `cases:solve`, belong to the rules that
 implement Sections 4.1 and 4.2. A term without a notation here is written as Logic Script
@@ -814,7 +875,7 @@ are `add`, `sub` and `mul`. The rules can stand in a file of their own, so that 
 A page with `## Credential` has facts and nothing else. The first value of each is the same text, the person they are about.
 The other two sections need exactly one question, a relation without variables. Reject the following.
 
-- `## Data` and `## Expectations`, RDF inputs and RDF profiles beside these sections.
+- `## Data`, `## Checks` and `## Expectations`, RDF inputs and RDF profiles beside these sections.
 - A rule with anything besides one relation as its head and relations and comparisons as conditions, or with a head variable that occurs in no relation.
 - Another comparison or calculation, a relation named by an address, a date and a number that is not whole.
 - A name after `hide` or `never use` that the question and the conditions do not use, because a misspelled name would hide nothing.

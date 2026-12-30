@@ -527,6 +527,12 @@ export function main(argv, io, { load = loadInputs } = {}) {
       stdout(unusedClauses(program, { goals, ...options }));
       return 0;
     }
+    // A failed check of a Logic Markdown page is part of its answers, and an error too.
+    const finished = ({ haltCode, answers }) => {
+      const failed = loaded.kind === 'md' && !haltCode && !goals.length ? optional.md.failedChecks(answers, loaded) : [];
+      for (const message of failed) stderr(`eyemind: ${message}\n`);
+      return haltCode || (failed.length ? 1 : 0);
+    };
     if (explain) {
       if (!['le', 'md', 'ls-jsonld'].includes(loaded.kind)) throw new UsageError('--explain explains the answers of Logical English (.le) inputs, Logic Markdown (.md) inputs and Logic Script (.jsonld) inputs');
       // The explanations are read from the proof, which is checked first.
@@ -534,7 +540,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       const describe = loaded.kind === 'ls-jsonld' ? explainLsJson : loaded.kind === 'md' ? optional.md.explainMd : optional.leExplain.explainLe;
       stdout(describe(loaded, result.proof, options));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return result.haltCode || 0;
+      return finished(result);
     }
     const result = run(program, { goals, ...options, proof: options.proof || proveAndCheck });
     if (proveAndCheck) {
@@ -543,7 +549,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       const checked = checkProof(program, result.proof, { goals });
       stdout(report(checked));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return checked.valid ? result.haltCode || 0 : 2;
+      return checked.valid ? finished(result) : 2;
     }
     // A SHACL-SPARQL solution with ?failure true stops validation without a report.
     const failure = rdfLogic.shacl && result.haltCode !== null ? result.answers.find((a) => a.startsWith('sh_failure(')) : undefined;
@@ -566,7 +572,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
     if (io.messageIndex !== undefined && outputFormat === 'md') stdout(`${io.messageIndex > 1 ? '\n' : ''}# Message ${io.messageIndex}\n\n`);
     stdout(written ?? result.stdout);
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-    return result.haltCode || 0;
+    return finished(result);
   } catch (error) {
     if (error instanceof UsageError || error instanceof EyemindError || (optional.srl && error instanceof optional.srl.SrlError) || error instanceof SyntaxErrorWithLocation) {
       const hint = error.message.endsWith('reasoning exceeded max_inferences') ? '. Use --max-inferences N to raise the limit.' : '';

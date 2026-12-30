@@ -8,7 +8,7 @@
 // is written again, and has to come out the same. So no line of it can say
 // anything other than what the checker checks. Terms Logic Markdown has no
 // notation for stand in their canonical LS text, as code.
-import { answers, describe, escape, guardText, instance, linked, literal, question, term } from './md.js';
+import { answers, checkClaim, describe, escape, guardText, instance, linked, literal, question, term } from './md.js';
 import { isCollection } from './md-totals.js';
 import { fullLinks, shortLinks } from './md-lines.js';
 import { readTerm, readTerms } from './reader.js';
@@ -18,7 +18,7 @@ import { quote, write } from './writer.js';
 const HEADING = '# Proof in Logic Markdown';
 const CONTROL = 'By its parts:';
 const HALTED = 'The facts and rules contradict each other, so no question has an answer.';
-const SECTIONS = ['## Answers', '## Steps', '## Derived facts', '## Calls'];
+const SECTIONS = ['## Answers', '## Steps', '## Derived facts', '## Calls', '## Check results'];
 
 // The relations of the rules eyemind adds, which no Logic Markdown name can have.
 const HELPER = /^[a-z]+:[a-z_]+$/;
@@ -84,6 +84,8 @@ function notation({ compiled: { labels, witnesses } }) {
     }
     if (name === 'never' || name === 'certain') return name + ' ' + say(args[0]);
     if (name.startsWith('$answer:')) return 'question ' + (Number(name.slice(8)) + 1) + inner();
+    const check = checkClaim(value);
+    if (check) return 'check ' + (check.index + 1) + (check.holds ? ' holds' : ' fails') + inner();
     if (name.startsWith('$md:')) return (name.includes(':', 4) ? say(new Struct('iri', [name.slice(4)])) : escape(name.slice(4))) + inner();
     if (name.startsWith('$amount:')) return 'amount:' + escape(name.slice(8)) + inner();
     if (RENAMED.has(name) || HELPER.test(name)) return escape(RENAMED.get(name) ?? name) + inner();
@@ -124,10 +126,12 @@ function notation({ compiled: { labels, witnesses } }) {
     }
     const [, property, bare, places] = /^(?:\[(?:[^[\]\\]|\\.)+\]\(([^()\s]+)\)|<([^<>\s]+)>)\((.*)\)$/.exec(text) ?? [];
     if (places !== undefined) return new Struct('$md:' + (property ?? bare), split(places, ',').map(hear));
-    const [, name, args] = /^(question \d+|(?:\w|:|\\_)+)\((.*)\)$/.exec(text) ?? [];
+    const [, name, args] = /^(question \d+|check \d+ (?:holds|fails)|(?:\w|:|\\_)+)\((.*)\)$/.exec(text) ?? [];
     if (name) {
       const plain = unescape(name), inner = split(args, ',').map(hear);
       if (plain.startsWith('question ')) return new Struct('$answer:' + (Number(plain.slice(9)) - 1), inner);
+      const [, number, says] = /^check (\d+) (holds|fails)$/.exec(plain) ?? [];
+      if (says) return new Struct('$' + says + ':' + (Number(number) - 1), inner);
       if (plain.startsWith('amount:')) return new Struct('$' + plain, inner);
       return new Struct(ORIGINAL.get(plain) ?? (HELPER.test(plain) ? plain : '$md:' + plain), inner);
     }
@@ -250,7 +254,7 @@ function writer(loaded) {
   };
 
   function claimLines(claims) {
-    if (!claims.every((claim) => (claim.name ?? claim).startsWith('$answer:'))) return ['', HALTED, '', ...claims.map((claim) => '- ' + say(claim))];
+    if (!claims.every((claim) => (claim.name ?? claim).startsWith('$answer:') || checkClaim(claim))) return ['', HALTED, '', ...claims.map((claim) => '- ' + say(claim))];
     const lines = [];
     for (const [key, { text, shown, pattern }] of compiled.outputs) {
       const found = claims.filter((claim) => (claim.name ?? claim) === key);
@@ -258,6 +262,13 @@ function writer(loaded) {
       if (!shown.length) lines.push(found.length ? 'Yes.' : 'No.');
       else if (!found.length) lines.push('No answers.');
       else lines.push(...found.map(({ args }) => '- ' + answer(instance(pattern, new Map(shown.map(({ name }, i) => [name, args[i]]))))));
+    }
+    if (compiled.checks.size) lines.push('', SECTIONS[4]);
+    for (const [index, { text, shown, pattern }] of compiled.checks) {
+      const found = claims.filter((claim) => checkClaim(claim)?.index === index);
+      lines.push('', '### ' + question(text), '');
+      if (!found.length) lines.push('Nothing to check.');
+      lines.push(...found.map((claim) => '- [' + (checkClaim(claim).holds ? 'x' : ' ') + '] ' + say(instance(pattern, new Map(shown.map(({ name }, i) => [name, claim.args[i]]))))));
     }
     return lines;
   }
@@ -291,11 +302,12 @@ function writer(loaded) {
       }
     }
     const outputs = [...compiled.outputs];
-    let asked = 0;
+    let asked = 0, checked = 0;
     const statements = [];
     for (const block of blocks) {
       try {
         if (block.section === 0) statements.push(...(block.heading === null ? block.items.map(hear) : claimsOf(block, outputs[asked++])));
+        else if (block.section === 4) statements.push(...resultsOf(block, checked++));
         else if (block.section === 1) statements.push(stepOf(block));
         else if (block.section !== null) statements.push(new Struct(block.section === 2 ? 'derived' : 'called', listingOf(block)));
       } catch (error) {
@@ -313,6 +325,15 @@ function writer(loaded) {
       const values = new Map();
       if (!matching(pattern, heardAnswer(item, pattern), values)) fail('has an answer to another question');
       return new Struct(key, shown.map(({ name }) => values.get(name)));
+    });
+  }
+  function resultsOf(block, index) {
+    const { shown, pattern } = compiled.checks.get(index) ?? fail('has the result of a check that the program does not have');
+    return block.items.map((item) => {
+      const [, mark, text] = /^\[([x ])\] (.*)$/.exec(item) ?? fail('needs [x] or [ ] before each result of a check');
+      const values = new Map(), name = (mark === 'x' ? '$holds:' : '$fails:') + index;
+      if (!matching(pattern, hear(text), values)) fail('has the result of another check');
+      return shown.length ? new Struct(name, shown.map(({ name }) => values.get(name))) : name;
     });
   }
   function stepOf(block) {
