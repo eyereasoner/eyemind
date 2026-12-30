@@ -293,7 +293,7 @@ absence. A program without such an order is an error, except where LS-SPEC
 Section 6.4 can order the chains of the facts themselves.
 
 With `log:collectAllIn` a value is listed once for every way in which P holds,
-so a value can occur more than once. The list is empty when there is none.
+so a value can occur more than once. A triple that the documents state twice counts once. The list is empty when there is none.
 `log:forAllIn` holds when P holds for no values.
 
 ```text

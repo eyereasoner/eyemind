@@ -1248,8 +1248,19 @@ function readSources(sources, { base = '', baseOf = () => '' } = {}) {
     }
     for (const [name, ns] of d.prefixes) if (!doc.prefixes.has(name)) doc.prefixes.set(name, ns);
   });
+  // A document is a set of triples. Only what lists the ways a premise holds
+  // can tell that one is stated twice.
+  if (LISTED.some((p) => usesPredicate(doc.triples, p))) {
+    const ctx = new Context(false), once = (triples) => {
+      const seen = new Set();
+      return triples.filter((x) => isRule(x) || seen.size !== seen.add(ctx.rdf(x)).size);
+    };
+    doc.triples = once(doc.triples);
+    for (const graph of graphs.values()) graph.triples = once(graph.triples);
+  }
   return doc;
 }
+const LISTED = [`${LOG}collectAllIn`, `${LIST}map`];
 
 // N3 as data for LE. A quoted formula is a value, including any
 // rules it contains. The surrounding document only supplies stated triples.

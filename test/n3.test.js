@@ -996,3 +996,15 @@ test('what cases cannot decide is refused in the words of Notation3', () => {
   // Without a formula on either side these are no rules of plain triples either.
   assert.throws(() => reasonN3(`${P}@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n:a log:never :b.`), /log:never takes the object true/);
 });
+
+test('log:collectAllIn and list:map list a triple once that documents state twice', () => {
+  const R = '{ ?s :all ?any. (?v { ?s :n ?v } ?l) log:collectAllIn ?S } => { ?s :values ?l }. { ((:a) :n) list:map ?l } => { :a :mapped ?l }.';
+  const text = `${P}:a :n 1, 1, 2; :all true. :b :all true; :n 1. :b :n 1.0, 1. ${R}`;
+  assert.match(checkedReason(text), /:a :values \(1 2\)[^]*:b :values \(1 1\.0\)[^]*:a :mapped \(1 2\)/);
+  // Also when the second one is in another file, and in RDF data.
+  const inputs = [[text, 'a.n3'], [`${P}:a :n 2, 3.`, 'b.n3'], ['<http://example.org/#a> <http://example.org/#n> 3, 1 .', 'c.ttl']];
+  const loaded = loadInputs(inputs);
+  assert.match(writeConclusions(loaded, run(loaded.program), { format: 'n3' }), /:a :values \(1 2 3\)/);
+  // Two ways to hold with one value still count twice.
+  assert.match(checkedReason(`${P}:a :n _:x, _:y. _:x :v 5. _:y :v 5. { (?v { :a :n ?k. ?k :v ?v } ?l) log:collectAllIn ?S. ?l math:sum ?t } => { :a :sum ?t }.`), /:a :sum 10/);
+});
