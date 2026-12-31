@@ -962,6 +962,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     const mismatch = expected ? call('not', pattern) : pattern;
     const message = goal.at.file + ': line ' + goal.at.line + ': Logic Markdown: unmet expectation ' + text;
     emit('query', call('and', mismatch, call('raise_error', message)), [], goal.at.line, goal.at.file);
+    sources.at(-1).last = true;
   }
   const page = sources.length, items = new Set();
   if (decimals || logic) stateHelpers('Logic Markdown decimal arithmetic', mdDecimalRules(dates));

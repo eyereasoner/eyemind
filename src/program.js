@@ -193,6 +193,8 @@ export class Program {
       clause.statedBody = guard === null ? body : body.slice(0, stated);
       clause.parentId = source.parentId ?? null;
       clause.origin = source.origin ?? null;
+      // An expectation runs when nothing else can, so a contradiction comes first.
+      clause.last = source.last === true;
       // A restricted rule does not fire where its conclusion already holds.
       clause.restricted = source.kind === 'restricted';
       clause.prefixLength = source.prefixLength ?? 0;

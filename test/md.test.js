@@ -246,6 +246,10 @@ export const tests = {
     // A fact of RDF data has the name of its file.
     const linked = loadInputs([['## Data\n- wet(?c) is a [W](https://e.org/W)\n- green(?c) is a [G](https://e.org/G)\n## Rules\n### never green(?c) if\n- wet(?c)\n## Questions\n- wet(?c)\n', 'page.md'], ['<https://e.org/b> a <https://e.org/W>, <https://e.org/G> .', 'data.ttl']]);
     assert.match(writeMd(run(linked.program), linked), /be true: green\([^ ]*\) \(data\.ttl\) and never green\([^ ]*\) \(line 5\)\.\n$/);
+    // The contradiction comes before an expectation that is not met, and its proof checks.
+    const unmet = compile(facts + denied + '## Expectations\n- [ ] car(A)\n- [ ] certain green(A)\n'), halted = run(unmet.program, { proof: true });
+    assert.equal(halted.haltCode, 65);
+    assert.equal(checkProof(unmet.program, halted.proof).valid, true);
     // A comparison of amounts has a line only when one rule can state it.
     const sums = compile('## Facts\n- p(A)\n## Rules\n### x(?p) >= 9 if\n- p(?p)\n### x(?p) >= 1 if\n- p(?p)\n### x(?p) < 5 if\n- p(?p)\n## Questions\n- p(?p)\n');
     assert.match(writeMd(run(sums.program), sums), /be true: x\(A\) \\< 5 \(line 8\), x\(A\) \\>= 1 and x\(A\) \\>= 9\.\n$/);

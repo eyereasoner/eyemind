@@ -2777,8 +2777,11 @@ If the statements leave no case at all, they contradict each other. The run
 then halts, instead of calling everything certain, and names the statements that clash, with their lines:
 
 ```text
-These cannot all be true: green(beetle) (line 4) and never green(beetle) (line 6).
+These cannot all be true: comes(Eli) (line 23) and never comes(Eli) (line 29).
 ```
+
+Here [a guest](https://eyereasoner.github.io/eyemind/examples/deck/clash-md) accepts an invitation for a day abroad. One rule
+says that who accepts comes, and another that who is abroad never does. Each rule makes sense, and only together do they go wrong.
 
 #### The car that escapes
 

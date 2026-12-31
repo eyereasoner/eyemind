@@ -160,6 +160,63 @@ conformance("MD: an expected certainty that is open fails", [
   stdout([]),
 ])
 
+conformance("MD: a contradiction of cases comes before an unmet expectation", [
+  spec("MD-SPEC.6"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- a(x)",
+    "- b(x)",
+    "## Rules",
+    "### never b(?x) if",
+    "- a(?x)",
+    "## Questions",
+    "- a(?x)",
+    "## Expectations",
+    "- [ ] certain b(x)",
+    "- [ ] a(x)",
+  ]),
+  exit(65),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "The facts and rules contradict each other, so no question has an answer.",
+    "",
+    "These cannot all be true: b(x) (line 3) and never b(x) (line 5).",
+  ]),
+])
+
+conformance("MD: a fuse over an absence comes before an unmet expectation", [
+  spec("MD-SPEC.6"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- a(x)",
+    "- b(x)",
+    "## Rules",
+    "### c(?x) if",
+    "- a(?x)",
+    "- not b(?x)",
+    "### never if",
+    "- a(?x)",
+    "- not c(?x)",
+    "## Questions",
+    "- a(?x)",
+    "## Expectations",
+    "- [ ] a(x)",
+  ]),
+  exit(65),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "The facts and rules contradict each other, so no question has an answer.",
+    "",
+    "The rule never if on line 8 says that this cannot be: a(x) and not c(x).",
+  ]),
+])
+
 conformance("MD: a check holds and shares only given relations", [
   spec("MD-SPEC.6.1"),
   args("p0.md"),

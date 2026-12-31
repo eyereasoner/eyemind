@@ -37,6 +37,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 
 ## Rules and proofs
 
+- [A guest who comes and never comes](https://eyereasoner.github.io/eyemind/examples/deck/clash-md) (Logic Markdown) — One rule says that Eli comes to dinner and another that it is false, so a page answers nothing and names both statements
 - [A policy that enables a rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule-n3) (Notation3) — An active policy derives and reports a membership rule
 - [A restricted route through a cycle](https://eyereasoner.github.io/eyemind/examples/deck/paths-pl) (Prolog) — A recursive rule restricted to a final link to Ada finds who reaches her in a three-person cycle, without concluding that Ada reaches herself
 - [A rule that makes a rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule) (Logic Script) — A rule whose head is an implies term switches on a rule that waits for a dog

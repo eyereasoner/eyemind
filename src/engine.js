@@ -1550,7 +1550,7 @@ export class Solver {
   forwardRounds(reporting) {
     const layers = new Map();
     for (const clause of this.program.forward) {
-      const rank = this.program.strata.get(clause.id) || 0;
+      const rank = clause.last ? Infinity : this.program.strata.get(clause.id) || 0;
       if (!layers.has(rank)) layers.set(rank, []);
       layers.get(rank).push(clause);
     }

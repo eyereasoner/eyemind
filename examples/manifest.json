@@ -776,6 +776,14 @@
     "halt_code": 65
   },
   {
+    "name": "clash-md",
+    "files": [
+      "clash-md.md"
+    ],
+    "description": "One rule says that Eli comes to dinner and another that it is false, so a page answers nothing and names both statements",
+    "halt_code": 65
+  },
+  {
     "name": "fuse-n3",
     "files": [
       "fuse-n3.n3"

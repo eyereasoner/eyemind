@@ -788,6 +788,7 @@ about unlisted values. It cannot supply a fact.
 
 After the questions, compile each test to a query that raises an error on
 a mismatch and otherwise has no solutions. A mismatch fails the run.
+Run these queries only when no other rule can conclude anything new. So when the facts and rules contradict each other, the run ends as Section 5 describes, also if an expectation is unmet.
 A valid proof must also establish that these queries have no answers.
 
 ### 6.1 Checks
