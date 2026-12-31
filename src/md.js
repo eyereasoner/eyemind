@@ -13,7 +13,7 @@ import { checkProof, readProof } from './proof.js';
 import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerm } from './reader.js';
 import { statements } from './statement.js';
-import { EyemindError, Struct, Var, compareTerms, properListItems } from './terms.js';
+import { Env, EyemindError, Struct, Var, compareTerms, compareText, flattenConjunction, freshTerm, key, properListItems, unify } from './terms.js';
 import { write } from './writer.js';
 
 const name = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -1072,12 +1072,46 @@ export function fuseOf({ program }, { by }) {
   return source?.kind === 'contradiction' && source.line ? source : null;
 }
 
+// Where a statement stands: its line, with the file when there are several, or
+// the file of RDF data.
+function placeOf({ compiled: { files } }, { line, file }) {
+  const name = file && escape(file.replace(/[\r\n]+/g, ' '));
+  return line ? 'line ' + line + (files.length > 1 ? ' of ' + name : '') : name;
+}
+
+// The statements that leave no case, in the order of the page, or null when a
+// profile finds the contradiction.
+function clashText(loaded, { uses }, show) {
+  const connected = uses.find(({ name }) => name === 'cases:connected');
+  if (!connected) return null;
+  const { program, compiled: { files } } = loaded;
+  const meets = (left, right) => key(left) === key(right) && unify(freshTerm(left, 'l'), freshTerm(right, 'r'), new Env());
+  // Every place that can say it: the steps do not always tell which one did.
+  const placesOf = ({ name, args: [, clause] }) => {
+    const [literal, ...others] = properListItems(clause), stated = program.sources.filter(({ line, file, kind }) => (line || file) && kind !== 'query');
+    if (!others.length) {
+      const given = stated.filter(({ kind, head }) => kind === 'fact' && compareTerms(head, literal) === 0);
+      if (given.length) return given;
+    }
+    const states = (source) => !others.length && flattenConjunction(source.head).some((head) => meets(head, literal));
+    const recorded = new Set(program.clauses.filter(({ origin, heads, head }) => origin && (heads ?? [head]).some((item) => meets(item, new Struct(name, [literal, clause])))).map(({ origin }) => program.sources[origin - 1]));
+    return stated.filter((source) => recorded.has(source) || states(source));
+  };
+  // The numbers of a comparison of amounts are calculated, so any rule about amounts could have said it.
+  const known = (statement, places) => (places.length <= (properListItems(statement.args[1]).some((item) => isSum(item) || isSum(item.args?.[0])) ? 1 : 3) ? places : []);
+  const found = connectedStatements(connected).map((statement) => ({ text: describe(statement, show), places: known(statement, placesOf(statement)) }));
+  const position = ({ places: [first] }) => (first ? files.indexOf(first.file) * 1e9 + (first.line || 0) : Infinity);
+  found.sort((a, b) => Math.sign(position(a) - position(b)) || compareText(a.text, b.text));
+  const said = found.slice(0, MAX_CLASHES).map(({ text, places }) => text + (places.length ? ' (' + places.map((source) => placeOf(loaded, source)).join(' or ') + ')' : ''));
+  if (found.length > said.length) said.push(found.length - said.length + ' more');
+  return 'These cannot all be true: ' + listed(said) + '.';
+}
+
 // What that rule says, with the conditions that all held.
 function fuseText(loaded, { by, uses }, show) {
   const source = fuseOf(loaded, { by });
   if (!source) return null;
-  const file = loaded.compiled.files.length > 1 ? ' of ' + escape(source.file.replace(/[\r\n]+/g, ' ')) : '';
-  return 'The rule never if on line ' + source.line + file + ' says that this cannot be: ' + premises(loaded, { by, uses }, show).reasons.join(' and ') + '.';
+  return 'The rule never if on ' + placeOf(loaded, source) + ' says that this cannot be: ' + premises(loaded, { by, uses }, show).reasons.join(' and ') + '.';
 }
 
 export function writeMd(result, loaded) {
@@ -1085,10 +1119,10 @@ export function writeMd(result, loaded) {
 }
 
 // The answers with whole links, for a document that shortens them itself.
-export function answers(result, loaded, show = presenter(loaded), halt = result.halt) {
+export function answers(result, loaded, show = presenter(loaded)) {
   if (result.answers.includes("'false'")) {
-    const fuse = halt && fuseText(loaded, halt, show);
-    return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n' + (fuse ? '\n' + fuse + '\n' : '');
+    const { halt } = result, reason = halt && (fuseText(loaded, halt, show) ?? clashText(loaded, halt, show));
+    return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n' + (reason ? '\n' + reason + '\n' : '');
   }
   const rows = new Map([...loaded.compiled.outputs.keys()].map((key) => [key, []]));
   for (const text of result.answers) {
@@ -1128,7 +1162,7 @@ export function answers(result, loaded, show = presenter(loaded), halt = result.
   return lines.join('\n') + '\n';
 }
 
-const MAX_FAILURES = 3;
+const MAX_FAILURES = 3, MAX_CLASHES = 10;
 const listed = (items) => (items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items.at(-1) : items.join(''));
 
 // The check that a claim is about, and whether the claim says that it holds.
@@ -1298,7 +1332,7 @@ export function explainMd(loaded, document, options = {}) {
   const { claims, certificate, stepOf, goals } = readProof(document);
   const { program } = loaded, show = presenter(loaded);
   const halted = claims.includes('false') ? stepOf('false') : null;
-  const lines = [answers(report, loaded, show, halted).trimEnd()];
+  const lines = [answers(report, loaded, show).trimEnd()];
   const asked = claims.filter((claim) => !checkClaim(claim));
   if (asked.length) lines.push('', '## Evidence', '');
   const pending = claims.includes('false') ? [] : asked.flatMap((claim) => stepOf(claim).uses);

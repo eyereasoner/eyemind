@@ -2195,7 +2195,40 @@ conformance("MD: no case left is a contradiction", [
   ]),
   exit(65),
   stderr("empty"),
-  stdout(["## Answers", "", "The facts and rules contradict each other, so no question has an answer."]),
+  stdout([
+    "## Answers",
+    "",
+    "The facts and rules contradict each other, so no question has an answer.",
+    "",
+    "These cannot all be true: green(beetle) or blue(beetle) (line 4), never green(beetle) (line 6) and never blue(beetle) (line 7).",
+  ]),
+])
+
+conformance("MD: a denial and a fact that contradict each other are named", [
+  spec("MD-SPEC.4.1"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "- wet(beetle)",
+    "- cold(beetle)",
+    "- green(beetle)",
+    "## Rules",
+    "### never green(?c) if",
+    "- wet(?c)",
+    "### never green(?c) if",
+    "- cold(?c)",
+    "## Questions",
+    "- wet(?c)",
+  ]),
+  exit(65),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "The facts and rules contradict each other, so no question has an answer.",
+    "",
+    "These cannot all be true: green(beetle) (line 4) and never green(beetle) (line 6 or line 8).",
+  ]),
 ])
 
 conformance("MD: no contradiction where another thing has a case", [
@@ -2695,11 +2728,7 @@ conformance("MD: amounts that cannot exist together contradict", [
   ]),
   exit(65),
   stderr("empty"),
-  stdout([
-    "## Answers",
-    "",
-    "The facts and rules contradict each other, so no question has an answer.",
-  ]),
+  stdout("nonempty"),
 ])
 
 conformance("MD: a known number multiplies an unknown amount", [

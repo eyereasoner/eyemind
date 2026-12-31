@@ -234,6 +234,21 @@ export const tests = {
     assert.equal(haltCode, 65);
     assert.ok(!explainMd(none, proof).includes('The rule never if'));
     assert.match(explainMd(none, proof), /No case is left, given /);
+    // The answers, the explanation and the check report name the statements that clash.
+    const clash = '\n\nThese cannot all be true: green(beetle) or blue(beetle) (line 4), never green(beetle) (line 6) and never blue(beetle) (line 8).\n';
+    assert.ok(writeMd(run(none.program), none).endsWith(clash), writeMd(run(none.program), none));
+    assert.ok(explainMd(none, proof).includes(clash) && reportToMd(none, checkProof(none.program, proof)).includes(clash));
+    // A fact and a denial, of two pages, and one that two rules can state.
+    const denied = '## Rules\n### never green(?c) if\n- car(?c)\n', facts = '## Facts\n- car(A)\n- green(A)\n## Questions\n- car(?c)\n';
+    const pages = compileMd([[facts, 'one.md'], [denied, 'two.md']]), twice = compile(facts + denied + denied.split('## Rules\n')[1]);
+    assert.match(writeMd(run(pages.program), pages), /be true: green\(A\) \(line 3 of one\.md\) and never green\(A\) \(line 2 of two\.md\)\.\n$/);
+    assert.match(writeMd(run(twice.program), twice), /green\(A\) \(line 3\) and never green\(A\) \(line 7 or line 9\)\.\n$/);
+    // A fact of RDF data has the name of its file.
+    const linked = loadInputs([['## Data\n- wet(?c) is a [W](https://e.org/W)\n- green(?c) is a [G](https://e.org/G)\n## Rules\n### never green(?c) if\n- wet(?c)\n## Questions\n- wet(?c)\n', 'page.md'], ['<https://e.org/b> a <https://e.org/W>, <https://e.org/G> .', 'data.ttl']]);
+    assert.match(writeMd(run(linked.program), linked), /be true: green\([^ ]*\) \(data\.ttl\) and never green\([^ ]*\) \(line 5\)\.\n$/);
+    // A comparison of amounts has a line only when one rule can state it.
+    const sums = compile('## Facts\n- p(A)\n## Rules\n### x(?p) >= 9 if\n- p(?p)\n### x(?p) >= 1 if\n- p(?p)\n### x(?p) < 5 if\n- p(?p)\n## Questions\n- p(?p)\n');
+    assert.match(writeMd(run(sums.program), sums), /be true: x\(A\) \\< 5 \(line 8\), x\(A\) \\>= 1 and x\(A\) \\>= 9\.\n$/);
     // Amounts are excluded in the same way.
     const amounts = compile('## Facts\n- parent(Ann)\n## Rules\n### income(?p) >= 5 if\n- parent(?p)\n### rich(?p) if\n- parent(?p)\n- income(?p) >= 20\n### never if\n- parent(?p)\n- income(?p) < 20\n## Questions\n- certain rich(?p)\n');
     assert.match(writeMd(run(amounts.program, { proof: true }), amounts), /- certain rich\(Ann\)\n$/);

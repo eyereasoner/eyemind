@@ -625,6 +625,9 @@ later goal supplies what it needs. That is why `implied_by(total(T),
 after the sum. `when_ground([X], G)` asks for the same waiting explicitly:
 the goal `G` waits until `X` has a value.
 
+This "not" says that nothing was found. Saying that something is false is another matter,
+and has a word of its own: [two ways to say no](#two-ways-to-say-no).
+
 ### 2.1 An empty field is not a no
 
 ![Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.](assets/book/incomplete-records/01-register.svg)
@@ -2092,6 +2095,16 @@ pizzas must hold what the guests want. The result stands below the answers:
 - [x] order(?kind, ?pizzas): holds for 2 answers, shares only slices and guest
 ```
 
+Why `only if`? Because a check turns the arrow around. A rule goes from its conditions to its
+heading, and a check goes from its heading to its conditions. Everyday language has the same
+two directions. *You may enter if you have a ticket*: a ticket is enough. *You may
+enter only if you have a ticket*: without one you stay outside, and with one there may still be
+another reason to refuse you. For the pizzas, enough slices are necessary and not sufficient. With a plain `if`,
+every number that is large enough would be the order, and ten pizzas would be as right as five.
+
+So a check never adds an answer. It can only object to one that is there. In
+conversation *only if* sometimes means *exactly if*. Here it never does.
+
 A proof and a check guard against different mistakes. The proof shows that the
 answer follows from the rules. It says nothing about a wrong rule, such as one
 that rounds down. The check takes another way and can disagree. When it does,
@@ -2154,8 +2167,15 @@ The facts and rules contradict each other, so no question has an answer.
 The rule never if on line 28 says that this cannot be: state(front door, locked) and state(front door, open).
 ```
 
-So the word after a heading tells what happens. `if` concludes, `only if` looks at an answer and
-complains, and `never if` stops everything. A fuse also looks at facts that no question asks about, as
+So the last words of a heading tell what happens:
+
+| Heading | Read it as | When it goes wrong |
+| --- | --- | --- |
+| `A if` | where the conditions hold, A holds | a wrong answer, or none |
+| `A only if` | where A holds, the conditions must hold | the check names the answer |
+| `never if` | the conditions never hold together | no question is answered |
+
+A fuse also looks at facts that no question asks about, as
 [the two sensors on one door](https://eyereasoner.github.io/eyemind/examples/deck/fuse-md) show.
 Beside alternatives it does something gentler: it rules out the cases that cannot be ([9.1](#91-either-way)).
 
@@ -2723,9 +2743,26 @@ Markdown, Notation3 and Logical English, and most of them in Logic Script.
 
 #### Two ways to say no
 
-`not` means that something cannot be derived, and `never` that it is
-false. The difference matters as soon as something is unknown. We cannot
-derive that the Beetle is green, and yet it may well be.
+You look in the letterbox and find no letter. That is `not`: nothing here says that there is one.
+The postman tells you that there was no letter for you today. That is `never`: somebody states that it is false.
+The first is about what the page knows, the second about the world.
+
+| | `not A` | `never A` |
+| --- | --- | --- |
+| It says | the page cannot derive A | A is false |
+| It rests on | a complete search that finds nothing | a statement or a rule that says so |
+| Where it stands | in a condition | in a heading or a condition |
+| When A turns up after all | the conclusion is withdrawn | the page contradicts itself and answers nothing |
+
+The difference matters as soon as something is unknown. We cannot
+derive that the Beetle is green, and yet it may well be. So once an `or` or a `never` is
+about a colour, eyemind refuses `not green(?car)` in a condition and asks you to choose. Write `not certain green(?car)`
+when it is enough that nobody can be sure, and `never green(?car)` when the car must really
+not be green. For shop hours or a list of loans, which are complete, `not` is the right word.
+
+The headings with `never` belong together. `### never green(?car) if` with the condition `wet(?car)` rules out the same as
+the fuse `### never if` with both `green(?car)` and `wet(?car)` as conditions ([7.1](#71-boxes-that-test-the-policy)).
+Both tell you what went wrong when a wet car is green after all.
 
 A statement with `never` works like any other. In
 [explicit exclusions](https://eyereasoner.github.io/eyemind/examples/deck/beetle-resolution-md)
@@ -2737,7 +2774,11 @@ denial away and nothing is settled. The mere lack of a proof of beauty
 rules out nothing.
 
 If the statements leave no case at all, they contradict each other. The run
-then halts and says so, instead of calling everything certain.
+then halts, instead of calling everything certain, and names the statements that clash, with their lines:
+
+```text
+These cannot all be true: green(beetle) (line 4) and never green(beetle) (line 6).
+```
 
 #### The car that escapes
 

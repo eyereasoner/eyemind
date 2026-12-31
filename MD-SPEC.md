@@ -547,7 +547,8 @@ binary64 in a logarithm.
 An undefined result, such as `1 / 0`, `ln(0)` or `sqrt(-1)`, and a float beyond the range
 of binary64 are errors that end the run, also when a later condition would fail. An earlier condition in the
 rule can exclude such operands.
-A negative atom succeeds when the corresponding fact is absent.
+A negative atom succeeds when the corresponding fact is absent: no fact states it and no rule concludes it.
+That something is false is stated with `never` ([Section 4.1](#41-alternatives-and-cases)).
 Conclude the head when all conditions hold. Multiple rules give alternatives.
 Use the forward evaluation and stratification of LS Sections 6–8, including
 its rejection of unstratifiable programs. A relation depends on the relations in
@@ -606,8 +607,19 @@ quoted strings, links and parentheses. The words `never`, `certain` and `open`
 have this meaning only before whitespace and a name, so `open(?door)` is an ordinary atom.
 Conditions, questions and expectations have no `or`.
 
-`not` tests that a fact is absent and `never` states that it is false. `open`
-answers for every atom that can hold and is not certain, also for one that is
+There are two negations. `not A` says that the page cannot derive `A`, and `never A` that `A` is false.
+
+| | `not A` | `never A` |
+| --- | --- | --- |
+| Where | A condition | A rule head, an alternative, a condition, or after `certain` or `open` |
+| Rests on | The absence of `A` from all facts, given and concluded | A rule that states the denial, or alternatives that leave nothing else |
+| When `A` is added as a fact | The condition fails, and what rested on it is not concluded | No case is left, if `never A` was certain |
+
+An atom that is not derived is not thereby false, so `not A` never gives `never A`. For a relation that a case decides, `not A` is an
+error, and there are two conditions to choose from: `not certain A` holds when some case leaves out `A`, or when no rule can
+reach it, and `never A` holds in the cases where `A` is false.
+
+`open` answers for every atom that can hold and is not certain, also for one that is
 certainly false. Ask `certain never A` to tell the two apart.
 
 A case **decides** a relation when an `or` or `never` names it, in a rule or after
@@ -625,6 +637,9 @@ conditions is allowed when its head has alternatives or a denial and no variable
 A fuse with a condition that a case decides does not end the run by itself. It excludes the cases in which its conditions hold, so
 `never if` with `green(?car)` and `rusty(?car)` says that no green car is rusty. The run ends when no case is left. Such a fuse must not also have a
 condition `certain L` or `not certain L`.
+
+The head `never green(?car)` with the condition `rusty(?car)` excludes the same cases as that fuse. It also makes `green` a relation that a case decides,
+which the fuse does not do by itself. So with the fuse, and no other rule that lets a case decide `green`, a question can ask for `green(?car)` without `certain`.
 
 The meaning is that of [LS Section 6.5](https://eyereasoner.github.io/eyemind/LS-SPEC#65-alternatives-and-cases),
 with `certain L` as `certain(L)` and `open L` as `open_case(L, Case)`. An atom that no
@@ -731,9 +746,9 @@ with the name of a file. With streaming, the answer to each message has its own 
 [clearance]: https://example.org/badges#clearance
 ```
 
-When no case is left, the document has the sentence `The facts and rules contradict each other,
+When a fuse ends the run or no case is left, the document has the sentence `The facts and rules contradict each other,
 so no question has an answer.` on one line in place of the questions, and the exit status is 65.
-When the conditions of a fuse hold, an empty line and one more sentence follow. It names the line of the fuse, and its file when
+An empty line and one more sentence follow, which tells what clashes. For a fuse whose conditions hold it names the line of the fuse, and its file when
 there are several, and gives the conditions with their values:
 
 ```markdown
@@ -741,6 +756,18 @@ The rule never if on line 28 says that this cannot be: state(front door, locked)
 ```
 
 A run may name any fuse whose conditions hold, with any values for which they do.
+
+When no case is left, the sentence names statements that cannot all be true instead:
+
+```markdown
+These cannot all be true: green(beetle) (line 4) and never green(beetle) (line 6 or line 8).
+```
+
+They are atoms, denials and alternatives that the page states or concludes, with those of RDF data first, then in the order of their lines, and those without a place last. A
+place is the line of the fact or rule that says so, and its file when there are several. For RDF data it is only the file. When more than one can say the same, up to three are named
+with `or`. Otherwise the place is left out, as it is for a comparison of unknown amounts that more than one rule could have made.
+At most ten statements are listed, followed by the number of others, as in `and 2 more`. An implementation may name other statements, as long as they cannot
+all be true together. A contradiction that a profile finds has no such sentence.
 
 The LS translation represents an IRI as `iri(Text)` and the blank node of a local link as
 `'$local'(File, Name)`, with the number of its input file counted from 1, and a date as
@@ -799,7 +826,7 @@ list with one item per check, in order: a box, the text of the heading without `
 | It fails for M of them | `[ ]` | `fails for M of N answers`, what is shared, a colon and the answers for which it fails |
 
 List at most three failing answers in the order of Section 5, and then the number of others, as in `and 2 more`.
-Leave this heading out of a page without checks, and when no case is left.
+Leave this heading out of a page without checks, and when the facts and rules contradict each other.
 
 **What is shared** tells how independent the check is. A relation rests on the relations in the rules that conclude it, on
 those these rest on, and so on. What a case decides also rests on every relation in
