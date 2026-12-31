@@ -31,6 +31,42 @@ conformance("MD: prose comments and fences", [
   ]),
 ])
 
+conformance("MD: text after a comment in a section", [
+  spec("MD-SPEC.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "## Facts",
+    "<!-- new --> - member(Bob)",
+    "- member(Alice)",
+    "## Questions",
+    "- member(?who)",
+  ]),
+  exit(1),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("MD: comments on a line and text after one outside the sections", [
+  spec("MD-SPEC.2"),
+  args("p0.md"),
+  file("p0.md", [
+    "<!-- a --> Welcome.",
+    "## Facts",
+    "<!-- - member(Bob) --> <!-- b -->",
+    "- member(Alice)",
+    "## Questions",
+    "- member(?who)",
+  ]),
+  stderr("empty"),
+  stdout([
+    "## Answers",
+    "",
+    "### member(?who)",
+    "",
+    "- member(Alice)",
+  ]),
+])
+
 conformance("MD: files form one program", [
   spec("MD-SPEC.2"),
   args("p0.md p1.md"),

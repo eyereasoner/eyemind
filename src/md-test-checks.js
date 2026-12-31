@@ -2,7 +2,7 @@
 // in its rules (--test-checks): each trial changes one line of a rule, as a
 // slip of the pen would, and runs the page again.
 import { run } from './engine.js';
-import { answers, comparisonIn, failedLines, fuseOf, headingParts } from './md.js';
+import { answers, comparisonIn, failedLines, fuseOf, headingParts, reasonText } from './md.js';
 import { VALUES, markdownLines, shortLinks } from './md-lines.js';
 import { EyemindError } from './terms.js';
 
@@ -99,7 +99,10 @@ const counted = (count, what) => count + ' ' + what + (count === 1 ? '' : 's');
 // with these texts, and pages tells which inputs are Logic Markdown.
 export function testChecks(loaded, inputs, pages, load, options) {
   const before = run(loaded.program, options), stats = { ...before.stats, trials: 0 };
-  if (before.haltCode !== null) throw new EyemindError('--test-checks: the facts and rules contradict each other; repair the page first');
+  if (before.haltCode !== null) {
+    const reason = reasonText(loaded, before.halt);
+    throw new EyemindError('--test-checks: the facts and rules contradict each other; repair the page first' + (reason ? ': ' + reason : ''));
+  }
   const [broken] = failedLines(before.answers, loaded);
   if (broken) throw new EyemindError('--test-checks: a check fails already; repair the page first: ' + broken.message);
   const known = answerLines(before, loaded), texts = inputs.map(([text]) => text);

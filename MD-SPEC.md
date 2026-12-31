@@ -80,12 +80,12 @@ line. Ignore surrounding whitespace, blank lines, lines indented by at least fou
 spaces or a tab, and other prose, except as stated below. A fence of three or more backticks or
 tildes with up to three leading spaces hides lines through a closing fence
 of at least as many of the same character. A line starting with `<!--`
-after trimming hides lines through the first line containing `-->`.
+after trimming hides lines through the first line containing `-->`, with any text after it.
 Close each comment and fence in the same file. Examples in prose should
 use fences so they contribute no statements.
 
 A line that a reader takes for logic must not be ignored, because a missing condition
-or fact changes the answers. Reject the following lines outside fences and comments.
+or fact changes the answers. Reject the following lines outside fences, and outside comments except where stated.
 
 - In a logical section:
   - an indented line, as above, that starts with a list marker and whitespace or with a pipe,
@@ -94,7 +94,8 @@ or fact changes the answers. Reject the following lines outside fences and comme
   - a line that starts with `-`, `+` or `*` directly followed by a Unicode letter, `?`, `(` or `[`,
     unless it starts with `*` and has another `*`;
   - a line of prose directly after a bullet, without a blank line, comment or fence between them;
-  - a line that starts with a pipe, because facts are bullets and not table rows.
+  - a line that starts with a pipe, because facts are bullets and not table rows;
+  - the last line of a comment when it has anything after `-->` besides whitespace and whole comments.
 - A heading that resembles one of the six titles, or equals one of the three except for case, periods, colons and whitespace at its end, without being that level two heading. Headings below
   level two inside a logical section are exempt.
 - A heading below level two in a logical section that reads as a rule head, except a level three heading under `## Rules` or `## Checks`. It does when each of its
@@ -102,6 +103,7 @@ or fact changes the answers. Reject the following lines outside fences and comme
   with a name directly followed by an opening parenthesis. Leave out `if` or `only if` at its end first. The heading `never if` reads as a rule head too. Under `## Facts`, a single relation without `never` and `if` is
   exempt, because answers copied there have their question as heading.
 - A line of only `=` or only `-` directly after a line that resembles one of the six titles.
+- The last line of a comment when the text after `-->` reads as a heading that resembles one of the titles or equals one.
 
 A list marker is `-`, `+`, `*`, or one to nine digits with a period or closing parenthesis.
 A title resembles a reserved one when, in lower case and without periods, colons

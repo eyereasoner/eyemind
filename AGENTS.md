@@ -37,7 +37,7 @@ instead.
     reading documents back without executing them.
   - `lang.js`: stating Logic Script programs in JavaScript (the implicit-name
     scope, statements, line numbers). `goals.js`: arrays as conjunctions.
-  - `program.js`: clause validation, indexing and stratification, and the
+  - `program.js`: clause validation, indexing and stratification, statements that run last (the expectations of Logic Markdown), and the
     guards and restraint order of restricted rules. `chains.js`: chain
     stratification for programs whose negations lie on a dependency cycle.
     `cases.js`: `or` and `never` in conclusions, `certain` and `open_case`, translated to ordinary clauses (LS-SPEC Section 6.5), also for Logic Markdown, and for Notation3 with

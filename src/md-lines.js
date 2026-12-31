@@ -11,7 +11,11 @@ export function* markdownLines(text) {
         yield { line, kind: 'blank' };
       } else yield { line, kind: 'code', text: raw };
     } else if (comment || content.startsWith('<!--')) {
-      comment = !content.includes('-->');
+      const end = content.indexOf('-->');
+      comment = end < 0;
+      // What stands behind a comment is not read, so the compiler can refuse it.
+      const rest = comment ? '' : content.slice(end + 3).replace(/<!--.*?-->/g, '').trim();
+      if (rest) yield { line, kind: 'hidden', text: rest };
     } else {
       const opening = /^ {0,3}(`{3,}|~{3,})/.exec(raw);
       if (opening) {

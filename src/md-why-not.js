@@ -3,7 +3,7 @@
 // the same for that condition. The page's own rules are tried, so
 // calculations, totals and negations give what they give in a run.
 import { Solver } from './engine.js';
-import { checkClaim, describe, describeTotal, escape, guardText, inCase, presenter } from './md.js';
+import { checkClaim, describe, describeTotal, escape, guardText, inCase, presenter, reasonText } from './md.js';
 import { shortLinks } from './md-lines.js';
 import { isCollection, replaced, totalOf } from './md-totals.js';
 import { Env, Struct, Var, compareTerms, copyResolved, freshTerm, unify } from './terms.js';
@@ -250,7 +250,10 @@ export function whyNotMd(loaded, options = {}) {
   const show = presenter(loaded), inquiry = new Inquiry(loaded, options, show), { solver } = inquiry;
   const document = (lines) => ({ stdout: shortLinks(lines.join('\n') + '\n', loaded.compiled.labels), stats: solver.stats, haltCode: solver.haltCode });
   const goal = patternOf([...loaded.compiled.outputs.values()][0]), heading = '## Why not ' + inquiry.say(goal);
-  if (solver.haltCode !== null) return document([heading, '', 'The facts and rules contradict each other, so no question has an answer.']);
+  if (solver.haltCode !== null) {
+    const reason = reasonText(loaded, solver.halt, show);
+    return document([heading, '', 'The facts and rules contradict each other, so no question has an answer.', ...(reason ? ['', reason] : [])]);
+  }
   const [answer] = inquiry.matches([goal], goal, 1);
   if (answer) return document([heading, '', 'It holds: ' + inquiry.say(answer) + '.']);
   return document([heading, '', ...inquiry.explain([goal])]);

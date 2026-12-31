@@ -636,6 +636,7 @@ function read(text, file, program) {
   for (const { line, kind, text: s, indented } of markdownLines(text)) {
     const at = { file, line, number };
     if (kind === 'unclosed') fail(at, 'unclosed code fence or comment');
+    if (kind === 'hidden' && (section || resembles(/^#{1,6}\s+(.+?)(?:\s+#+)?$/.exec(s)?.[1] ?? ''))) fail(at, 'text after a comment is not read; put the comment on a line of its own');
     const before = previous?.line === line - 1 ? previous : null;
     previous = kind === 'text' ? { line, text: s, bullet: /^[-*+]\s+/.test(s) } : null;
     if (section && indented) checkProse(s.trim(), at, section, { indented, bullet: before?.bullet });
@@ -1108,6 +1109,9 @@ function clashText(loaded, { uses }, show) {
   return 'These cannot all be true: ' + listed(said) + '.';
 }
 
+// What ended a halted run, or null when a profile did.
+export const reasonText = (loaded, halt, show = presenter(loaded)) => (halt ? fuseText(loaded, halt, show) ?? clashText(loaded, halt, show) : null);
+
 // What that rule says, with the conditions that all held.
 function fuseText(loaded, { by, uses }, show) {
   const source = fuseOf(loaded, { by });
@@ -1122,7 +1126,7 @@ export function writeMd(result, loaded) {
 // The answers with whole links, for a document that shortens them itself.
 export function answers(result, loaded, show = presenter(loaded)) {
   if (result.answers.includes("'false'")) {
-    const { halt } = result, reason = halt && (fuseText(loaded, halt, show) ?? clashText(loaded, halt, show));
+    const reason = reasonText(loaded, result.halt, show);
     return '## Answers\n\nThe facts and rules contradict each other, so no question has an answer.\n' + (reason ? '\n' + reason + '\n' : '');
   }
   const rows = new Map([...loaded.compiled.outputs.keys()].map((key) => [key, []]));

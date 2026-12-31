@@ -144,6 +144,8 @@ export const tests = {
       const failing = test([...page, '## Checks', '### young(?p) only if', '- age(?p, 1)', ''].join('\n'));
       assert.deepEqual([failing.code, failing.stdout], [1, '']);
       assert.match(failing.stderr, /--test-checks: a check fails already; repair the page first: .*line 20: Logic Markdown: failed check young\(\?p\)/);
+      const clash = cli(['--test-checks', new URL('../examples/clash-md.md', import.meta.url).pathname]);
+      assert.match(clash.stderr, /repair the page first: These cannot all be true: comes\(Eli\) \(line 23\) and never comes\(Eli\) \(line 29\)\.$/m);
       assert.match(cli(['--test-checks', 'test/programs/socrates.jsonld']).stderr, /tests the checks of Logic Markdown/);
       for (const option of ['--proof', '-c', '--explain', '--unused', '--program', '--all', '--stream-messages', '--review-le']) assert.match(cli(['--test-checks', option, file]).stderr, /--test-checks .*cannot be combined/, option);
       assert.match(cli(['--test-checks', '--goal', 'a', file]).stderr, /cannot be combined/);
@@ -305,10 +307,15 @@ export const tests = {
       [discount.replace('- passenger(Alice, 16, true)', '| Alice | 16 | true |'), /line 12: Logic Markdown: write each fact as a list item, such as - passenger\(Alice, 16\), and not in a table/],
       [discount.replace('- passenger(Alice, 16, true)', '- [Human](Alice)'), /line 12: Logic Markdown: \[Human\] has one place here, .*write a class as in \[type\]\(Ann, \[Human\]\)/],
       [discount.replace('Alice, 16', '?who, 16'), /line 12: Logic Markdown: a fact or expectation must be ground/],
+      [discount.replace('- passenger(Alice', '<!-- new --> - passenger(Alice'), /line 12: Logic Markdown: text after a comment is not read; put the comment on a line of its own/],
+      [discount.replace('- passenger(Alice', '<!--\nnew --> - passenger(Alice'), /line 13: Logic Markdown: text after a comment is not read/],
+      [discount.replace('## Facts', '<!-- new --> ## Facts'), /text after a comment is not read/],
       [discount.replace('true)', 'true) or late(Alice)'), /line 12: Logic Markdown: a fact is one relation/],
       [discount.replace('true)', 'true) = late(Alice)'), /line 12: Logic Markdown: a fact is one relation/],
       [discount.replace('passenger(Alice', 'not passenger(Alice'), /line 12: Logic Markdown: a fact is one relation/],
     ]) assert.throws(() => compile(source), message);
+    // Several comments on a line hide nothing, and prose outside the sections is free.
+    compile('<!-- a --> Welcome.\n\n<!-- b --> Questions\n\n' + discount.replace('- passenger(Alice', '<!-- a --> <!-- b -->\n- passenger(Alice'));
   },
 
   'Logic Markdown explains a comparison of dates and rejects a proof with another date'() {
@@ -614,6 +621,10 @@ export const tests = {
       ['loop(Bob)', 'loop(Bob) does not hold.'],
       ['owes(Eve, ?sum)', 'It holds: owes(Eve, 5).'],
     ]) for (const reason of reasons) assert.ok(why(goal).includes(reason), goal + '\n' + why(goal));
+    // A page that contradicts itself answers with what clashes.
+    const clash = '## Facts\n- a(x)\n- b(x)\n## Rules\n### never b(?x) if\n- a(?x)\n## Questions\n- a(?x)\n', fuse = clash.replace('never b(?x) if', 'never if\n- b(?x)');
+    assert.match(whyNotMd(compileMd([[clash, 'p.md']], [], null, 'a(x)')).stdout, /has an answer\.\n\nThese cannot all be true: b\(x\) \(line 3\) and never b\(x\) \(line 5\)\.\n$/);
+    assert.match(whyNotMd(compileMd([[fuse, 'p.md']], [], null, 'a(x)')).stdout, /\n\nThe rule never if on line 5 says that this cannot be: /);
     assert.throws(() => why('nobody(Bob)'), /^EyemindError: --why-not: unknown relation nobody$/);
     assert.throws(() => why('either(Bob)'), /--why-not: a case decides either, so ask certain/);
     const loaded = compile(page), explained = explainMd(loaded, run(loaded.program, { proof: true }).proof);

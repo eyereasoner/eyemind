@@ -2040,10 +2040,11 @@ than this page shows:
 
 All other text on the page is for readers. You can explain the policy
 between the lists, quote the law it comes from, or put an
-example that should stay inert in a fenced code block.
+example that should stay inert in a fenced code block. A note that readers should not see
+goes in a comment, `<!-- ... -->`, on lines of its own. To switch off a fact for a while, put its bullet in one.
 
 What if a line only looks like logic? A condition numbered `1.`, an
-indented bullet or a heading `## Rule` would be ordinary prose, and the
+indented bullet, a fact behind a comment on the same line or a heading `## Rule` would not be read, and the
 answers would change without a word. eyemind refuses such a line, and the
 message says how to write it.
 
@@ -2068,7 +2069,7 @@ the answer.
 A blank box requires absence from the computed answers. It says nothing
 about people outside the data. That is the "not" of
 [chapter 2](#2-what-is-not-there), and it is just as careful: it waits until
-the list is complete.
+the list is complete. If the page turns out to contradict itself, you hear that first, and the boxes wait.
 
 The [travel discount](https://eyereasoner.github.io/eyemind/examples/deck/discount-md)
 adds a second age band and a ticket check.
@@ -4197,6 +4198,8 @@ serialization with `--to`.
 Use `--program --to ls-jsonld` or `--program --to cbor-ld` to export the
 supported clauses as a runnable Logic Script file. For a `.srl` rule set,
 `--program --to rq` produces one SPARQL `CONSTRUCT` query per rule.
+The exported clauses of a Logic Markdown page do not say that its expectations run last. When
+such a page contradicts itself and also has an unmet expectation, the exported file reports the expectation.
 
 To migrate a trusted JavaScript program from 0.10, use that version's
 `--program` option with the JSON-LD export format listed by its `--help`.
