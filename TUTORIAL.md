@@ -2,7 +2,7 @@
 
 ```text
 Title:      From data to proof: a tutorial in Logic Markdown
-Version:    eyemind 1.5.11
+Version:    eyemind 1.5.12
 Date:       2027-01-01
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
