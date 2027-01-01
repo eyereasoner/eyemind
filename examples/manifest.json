@@ -1910,6 +1910,11 @@
     "description": "Exact products give the square roots of minus one, and the polar form gives powers, an arcsine and an arccosine"
   },
   {
+    "name": "finite-numbers-md",
+    "files": ["finite-numbers-md.md"],
+    "description": "Count to five, call the rest many, and check that the laws of arithmetic survive while one contradiction stays with the largest number"
+  },
+  {
     "name": "library-loans-md",
     "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
     "description": "Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost"
