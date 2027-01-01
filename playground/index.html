@@ -359,10 +359,34 @@
       </section>
     </main>
     <script type="module">
-      import { renderMarkdown } from '../src/md-preview.js';
-      import { leLanguage, leLanguages } from '../src/le-languages.js';
-
       const projectRoot = new URL('../', location.href);
+
+      // GitHub Pages lets a browser keep a file for ten minutes, and reloading a
+      // page does not renew the modules that it imports. So after a deployment,
+      // which changes the date of every file, this fetches each module again,
+      // before any is imported: never a new page with parts of an old eyemind.
+      async function renewModules() {
+        const key = 'eyemind-playground-deployed';
+        const head = await fetch(new URL('src/version.js', projectRoot), { method: 'HEAD', cache: 'no-store' });
+        const deployed = head.headers.get('last-modified');
+        if (!head.ok || !deployed || localStorage.getItem(key) === deployed) return;
+        const seen = new Set();
+        const renew = async (url) => {
+          if (seen.has(url)) return;
+          seen.add(url);
+          const response = await fetch(url, { cache: 'no-cache' });
+          if (!response.ok) return;
+          const imports = [...(await response.text()).matchAll(/\b(?:from|import)\s*\(?\s*'(\.[^']+\.js)'/g)];
+          await Promise.all(imports.map(([, path]) => renew(new URL(path, url).href)));
+        };
+        await Promise.all(['src/cli.js', 'src/version.js', 'src/md-preview.js', 'src/le-languages.js', 'src/cbor-ld.js', 'src/formats.js']
+          .map((path) => renew(new URL(path, projectRoot).href)));
+        localStorage.setItem(key, deployed);
+      }
+      // Without a connection or storage, the files the browser has still work.
+      try { await renewModules(); } catch {}
+      const [{ renderMarkdown }, { leLanguage, leLanguages }] = await Promise.all([import('../src/md-preview.js'), import('../src/le-languages.js')]);
+
       const byId = (id) => document.getElementById(id);
       // One pass over a program or document: comments, strings, numbers,
       // variables (capitalized or _ names), the statements and controls,
@@ -1080,8 +1104,7 @@
       // with the inputs as its files.
       function ensureWorker() {
         if (worker) return workerReady;
-        const cacheKey = Date.now().toString(36);
-        const moduleUrl = (path) => { const url = new URL(path, projectRoot); url.searchParams.set('v', cacheKey); return url.href; };
+        const moduleUrl = (path) => new URL(path, projectRoot).href;
         const code = `
           import { main } from ${JSON.stringify(moduleUrl('./src/cli.js'))};
           import { VERSION } from ${JSON.stringify(moduleUrl('./src/version.js'))};
@@ -1256,7 +1279,8 @@
       async function fetchSource(url, name, signal) {
         const value = new URL(url, location.href);
         if (!['http:', 'https:'].includes(value.protocol)) throw new Error('Use an HTTP or HTTPS input URL.');
-        const response = await fetch(value, { signal, referrerPolicy: 'no-referrer' });
+        const own = value.href.startsWith(projectRoot.href);
+        const response = await fetch(value, { signal, referrerPolicy: 'no-referrer', ...(own && { cache: 'no-cache' }) });
         if (!response.ok) throw new Error(`Could not load ${value.href}: HTTP ${response.status}.`);
         // Jelly and CBOR-LD are binary: one character per byte, as the command reads them.
         const text = /\.(?:jelly|cborld|cbor)$/i.test(value.pathname) ? Array.from(new Uint8Array(await response.arrayBuffer()), (byte) => String.fromCharCode(byte)).join('')
@@ -1352,7 +1376,7 @@
       }
 
       try {
-        const response = await fetch('../examples/manifest.json');
+        const response = await fetch('../examples/manifest.json', { cache: 'no-cache' });
         if (response.ok) examples = await response.json();
       } catch { /* The editor still works without the bundled examples. */ }
       // The examples are grouped by input language, each Logical English

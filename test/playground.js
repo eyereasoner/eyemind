@@ -4,6 +4,7 @@
 // the URL of playground/ and opens or sets up what it needs.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { loadCases } from '../ls-conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
@@ -16,6 +17,7 @@ import { LS_JSONLD_CONTEXT } from '../src/jsonld-rules.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
 import { jsonProgram } from './helpers.js';
+import { serve } from './chrome.js';
 import { tutorialRuns } from '../tools/tutorial.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -60,7 +62,7 @@ export function driver(page) {
     const end = Date.now() + ms;
     while (Date.now() < end) {
       if (await read(expression)) return;
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 10));
     }
     const status = await read("document.getElementById('status')?.textContent ?? ''");
     throw new Error(`timed out waiting for ${what}${status ? ': ' + status : ''}`);
@@ -862,6 +864,29 @@ export const tests = [
       await p.until("document.getElementById('output').value.includes('p(a)') && !document.getElementById('output').value.includes('step(')", 'the run after Run');
     } finally {
       await page.evaluate("localStorage.setItem('eyemind-playground-auto', 'off')");
+    }
+  }],
+
+  ['after a deployment the page runs the new modules, not those the browser kept', async (page) => {
+    const p = driver(page);
+    const site = { date: 'Fri, 01 Jan 2027 13:00:00 GMT', change: (file, body) => file.endsWith('md-qa.js') ? String(body).replace("'[answerExplanation](", "'[oldName](") : body };
+    const server = await serve(fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, ''), site);
+    try {
+      const url = `${server.url}playground/#example=pickup-md&mode=--qa`;
+      await p.open(url);
+      await p.run();
+      assert.match(await p.output(), /\[oldName\]/);
+      site.date = 'Fri, 01 Jan 2027 14:00:00 GMT';
+      site.change = (file, body) => body;
+      await p.open(url);
+      await p.run();
+      assert.match(await p.output(), /\[answerExplanation\]/);
+      assert.doesNotMatch(await p.output(), /oldName/);
+      // Without a new deployment the browser uses what it has.
+      await p.open(url);
+      assert.deepEqual(await page.evaluate("performance.getEntriesByType('resource').filter((entry) => entry.initiatorType === 'fetch' && entry.name.endsWith('/src/md-qa.js')).length"), 0);
+    } finally {
+      await server.close();
     }
   }],
 

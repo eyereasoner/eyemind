@@ -37,7 +37,9 @@ export function findChrome() {
 
 // The files under root, served on a free port of this machine. One run uses
 // a fresh Chrome profile, so its fixed assets can be cached across pages.
-export async function serve(root) {
+// A test can change what it serves with `deployed`, which gives the text of a
+// file and the date of the deployment, as GitHub Pages does.
+export async function serve(root, deployed = null) {
   const server = createServer((request, response) => {
     const path = normalize(join(root, decodeURIComponent(new URL(request.url, 'http://x').pathname)));
     if (!path.startsWith(root + sep) && path !== root) {
@@ -48,8 +50,9 @@ export async function serve(root) {
     if (!existsSync(file) && !extname(file) && existsSync(`${file}.html`)) file += '.html';
     try {
       if (statSync(file).isDirectory()) file = join(file, 'index.html');
-      const body = readFileSync(file);
-      response.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=3600' });
+      const body = deployed ? deployed.change(file, readFileSync(file)) : readFileSync(file);
+      response.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=3600',
+        ...(deployed && { 'last-modified': deployed.date }) });
       response.end(body);
     } catch {
       response.writeHead(404).end();
