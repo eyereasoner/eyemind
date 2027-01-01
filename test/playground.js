@@ -776,6 +776,12 @@ export const tests = [
       assert.match(await p.output(), /^step\(/m);
     }
     await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`);
+    // No empty space: each card starts right below the one above it.
+    for (const [above, below] of [['intro', 'input'], ['options', 'output']]) {
+      const gap = await page.evaluate(`document.querySelector('.${below}-card').getBoundingClientRect().top - document.querySelector('.${above}-card').getBoundingClientRect().bottom`);
+      assert.ok(gap > 0 && gap < 24, `${above} to ${below}: ${gap}`);
+    }
+    assert.ok(await page.evaluate("(() => { const card = document.querySelector('.intro-card').getBoundingClientRect(), last = document.querySelector('.run-toolbar').getBoundingClientRect(); return card.bottom - last.bottom < 24 && last.top - document.querySelector('header').getBoundingClientRect().bottom < 24; })()"));
     assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
     for (const [name, expected] of [['socrates-n3', /^n3 eyemind turtle .*jelly$/], ['socrates-pl', /^pl eyemind$/], ['species-rq', /^sparql-json sparql-xml csv tsv$/], ['correct-reading-ru', /^trig n-quads$/]]) {
       await p.open(`${base}#example=${name}`);
