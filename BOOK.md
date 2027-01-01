@@ -201,12 +201,18 @@ The [browser conformance suites](https://eyereasoner.github.io/eyemind/playgroun
 let you run individual cases for Logic Script, Logical English, Prolog, Datalog,
 Logic Markdown and Notation3.
 
-The playground runs the reasoner in your own browser. **Share link** copies
+The playground runs the reasoner in your own browser. An example runs when it
+opens, and again when you choose another output or option, so its answer is
+always beside it. A program of your own, or one that somebody shared with you,
+waits until you press **Run**. Switch off **Run automatically** to start every
+run yourself. After a run of more than five seconds, a new option also waits
+for **Run**. **Share link** copies
 a link that contains your program, its options and a loaded proof, so a
 colleague who opens it sees what you see. A link to an example can also choose
 the output and its format, as in
 [`#example=pickup-md&mode=--qa`](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md&mode=--qa),
-with `&to=json-ld` for another format. For inputs too long for a link,
+with `&to=json-ld` for another format. **Share link** makes such a short link
+when you did not change the example. For inputs too long for a link,
 **Create Gist share** uploads them to an unlisted GitHub Gist, which anyone
 with the link can read.
 
@@ -2258,6 +2264,8 @@ Question: whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
 #### whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
 
+[answerExplanation]
+
 - whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735) follows from train(1720, 1730, 1736) and bus(Express, 1735, 1750) and 1736 \> 1735 (pickup-md.md, line 39).
 - train(1720, 1730, 1736) is a given fact.
 - bus(Express, 1735, 1750) is a given fact.
@@ -2280,7 +2288,8 @@ The second command needs the page and the file. Checker first checks the proof. 
 page and the proof, and must come out the same. Change one answer, one word of an explanation or one fact of the page, and the check fails.
 
 Websites and datasets often describe questions with the words of [Schema.org](https://schema.org/Question): a `Question` has an
-`acceptedAnswer`, and an `Answer` has an [`answerExplanation`](https://schema.org/answerExplanation). `eyemind --qa --to json-ld` writes the
+`acceptedAnswer`, and an `Answer` has an [`answerExplanation`](https://schema.org/answerExplanation). That is the link above each explanation in the
+Logic Markdown file. `eyemind --qa --to json-ld` writes the
 same content that way, and `--check-proof` checks it as strictly. A collection of such files is a set of questions with answers and explanations that nobody has to take on trust: whoever has the pages can check it all. The facts are another matter. If the bus
 leaves earlier than the page says, the proof still checks, and you still miss the bus.
 

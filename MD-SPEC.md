@@ -912,6 +912,8 @@ Question: discount(?person)
 
 #### discount(Alice)
 
+[answerExplanation]
+
 - discount(Alice) follows from passenger(Alice, 16) and 16 \< 18 (fare.md, line 12).
 - passenger(Alice, 16) is a given fact.
 
@@ -922,7 +924,7 @@ Question: discount(?person)
 # Proof in Logic Markdown
 ```
 
-It has these parts, in this order.
+After the proof stands the address `[answerExplanation]: https://schema.org/answerExplanation`. The document has these parts, in this order.
 
 | Part | Contents |
 | --- | --- |
@@ -935,7 +937,8 @@ A question has a name when the last paragraph before its bullet, in the same `##
 joined with a space. This paragraph is prose: it has no effect on the answers. The name is the heading, and a line with `Question:`
 and the question follows. Without a name, the question is the heading. Questions are written as in the headings of Section 5.
 
-Each answer that Section 5 lists has a level four heading, in the same order, with its explanation as a list. Without variables the answer is `Yes.` or
+Each answer that Section 5 lists has a level four heading, in the same order. Below it stand a link `answerExplanation` to
+`https://schema.org/answerExplanation`, the property of [Schema.org](https://schema.org/) for the explanation of an answer, and the explanation as a list. Without variables the answer is `Yes.` or
 `No.`, and a question with variables but no answer has the one answer `No answers.` The wording of an
 explanation is up to the implementation. Links are written as references with their definitions at the end of the document. Inputs that
 contradict each other have no such document.

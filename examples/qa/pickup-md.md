@@ -8,6 +8,8 @@ Question: take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
 
 #### take(1712, Express, 1734, 1735, 1750)
 
+[answerExplanation]
+
 - take(1712, Express, 1734, 1735, 1750) follows from inTime(1712, Express, 1734, 1735, 1750) and not canLeaveLater(1712) (pickup-md.md, line 69).
 - inTime(1712, Express, 1734, 1735, 1750) follows from train(1712, 1728, 1734) and bus(Express, 1735, 1750) and pickupBy(1800) and 1734 \<= 1735 and 1750 \<= 1800 (pickup-md.md, line 53).
 - train(1712, 1728, 1734) is a given fact.
@@ -20,17 +22,23 @@ Question: whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
 #### whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
 
+[answerExplanation]
+
 - whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735) follows from train(1720, 1730, 1736) and bus(Express, 1735, 1750) and 1736 \> 1735 (pickup-md.md, line 39).
 - train(1720, 1730, 1736) is a given fact.
 - bus(Express, 1735, 1750) is a given fact.
 
 #### whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728)
 
+[answerExplanation]
+
 - whyNot(1720, Local, I reach the stop after the bus leaves, 1736, 1728) follows from train(1720, 1730, 1736) and bus(Local, 1728, 1756) and 1736 \> 1728 (pickup-md.md, line 39).
 - train(1720, 1730, 1736) is a given fact.
 - bus(Local, 1728, 1756) is a given fact.
 
 #### whyNot(1720, Riverside, I reach school after it closes, 1803, 1800)
+
+[answerExplanation]
 
 - whyNot(1720, Riverside, I reach school after it closes, 1803, 1800) follows from train(1720, 1730, 1736) and bus(Riverside, 1740, 1803) and pickupBy(1800) and 1736 \<= 1740 and 1803 \> 1800 (pickup-md.md, line 45).
 - train(1720, 1730, 1736) is a given fact.
@@ -988,3 +996,5 @@ Yes.
 ### md:furthest(max, "\[\]", 1712, 1712)
 
 Yes.
+
+[answerExplanation]: https://schema.org/answerExplanation

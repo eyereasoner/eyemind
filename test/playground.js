@@ -74,7 +74,7 @@ export function driver(page) {
       await command('Page.navigate', { url: 'about:blank' });
       await until("location.href === 'about:blank'", 'a blank page', 30000, duringNavigation);
       await command('Page.navigate', { url });
-      await until("document.readyState === 'complete' && !!document.getElementById('status') && /^(Ready|Could)/.test(document.getElementById('status').textContent)", 'the page', 30000, duringNavigation);
+      await until("document.readyState === 'complete' && !!document.getElementById('status') && /^(Ready|Could|Done|Failed|Contradiction|Proof not)/.test(document.getElementById('status').textContent)", 'the page', 30000, duringNavigation);
     },
     async follow(selector, url) {
       await duringNavigation(`document.querySelector(${JSON.stringify(selector)}).click()`);
@@ -293,7 +293,7 @@ export const tests = [
     await p.open(`${base}#example=socrates`);
     assert.equal(await page.evaluate('document.title'), 'The eyemind playground');
     assert.equal(await page.evaluate("document.querySelector('h1').textContent"), 'The eyemind playground');
-    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /^Write facts, rules and questions .* Logic Markdown page/);
+    assert.match(await page.evaluate("document.querySelector('.about-card p').textContent"), /^Write facts, rules and questions .* Logic Markdown page/);
     assert.equal(await page.evaluate("document.querySelector('a[href=\"https://github.com/eyereasoner/eyemind\"]').textContent"), 'Repository ↗');
     assert.equal(await page.evaluate("document.getElementById('version').textContent"), expected);
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'socrates');
@@ -319,7 +319,7 @@ export const tests = [
     assert.deepEqual(formats.slice(0, 2), ['', 'Logic Script']);
     assert.equal(formats[2][0], 'Compiled to Logic Script');
     assert.ok(['Prolog', 'Notation3', 'Logical English', 'RDF'].every((label) => formats[2][1].includes(label)));
-    assert.match(await page.evaluate("document.querySelector('header p + p').textContent"), /^The other languages here are Logic Script.*Prolog.*Notation3/);
+    assert.match(await page.evaluate("document.querySelector('.about-card p + p').textContent"), /^The other languages here are Logic Script.*Prolog.*Notation3/);
     assert.ok(groups['Logic Script'].includes('train-network'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
@@ -730,6 +730,8 @@ export const tests = [
       assert.equal(await page.evaluate("document.getElementById('mode').value"), '--qa');
       await p.run();
       assert.equal(await p.output(), saved);
+      // Each explanation stands under a live link to its Schema.org property.
+      assert.equal(await page.evaluate("document.querySelectorAll('#output-preview a[href=\"https://schema.org/answerExplanation\"]').length"), 4);
       assert.ok(await page.evaluate("document.querySelectorAll('#output-preview h4').length > 3"));
       assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --qa examples\/pickup-md\.md$/);
       await p.select('mode', '--check-proof');
@@ -776,12 +778,6 @@ export const tests = [
       assert.match(await p.output(), /^step\(/m);
     }
     await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`);
-    // No empty space: each card starts right below the one above it.
-    for (const [above, below] of [['intro', 'input'], ['options', 'output']]) {
-      const gap = await page.evaluate(`document.querySelector('.${below}-card').getBoundingClientRect().top - document.querySelector('.${above}-card').getBoundingClientRect().bottom`);
-      assert.ok(gap > 0 && gap < 24, `${above} to ${below}: ${gap}`);
-    }
-    assert.ok(await page.evaluate("(() => { const card = document.querySelector('.intro-card').getBoundingClientRect(), last = document.querySelector('.run-toolbar').getBoundingClientRect(); return card.bottom - last.bottom < 24 && last.top - document.querySelector('header').getBoundingClientRect().bottom < 24; })()"));
     assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
     for (const [name, expected] of [['socrates-n3', /^n3 eyemind turtle .*jelly$/], ['socrates-pl', /^pl eyemind$/], ['species-rq', /^sparql-json sparql-xml csv tsv$/], ['correct-reading-ru', /^trig n-quads$/]]) {
       await p.open(`${base}#example=${name}`);
@@ -797,6 +793,113 @@ export const tests = [
         }
       }
     }
+  }],
+
+  ['the bar stays in view, the panes scroll beside each other, and everything fits a phone', async (page, base) => {
+    const p = driver(page);
+    const top = (selector) => page.evaluate(`document.querySelector('${selector}').getBoundingClientRect().top`);
+    const inView = (selector) => page.evaluate(`(() => { const box = document.querySelector('${selector}').getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; })()`);
+    await p.open(`${base}#example=pickup-md`);
+    await p.run();
+    // The input starts high, beside the options, and the output is in view.
+    assert.ok(await top('.input-card') < 260);
+    assert.ok(Math.abs(await top('.input-card') - await top('.options-card')) < 2);
+    assert.ok(await top('.output-card') < 700);
+    const before = await top('.output-card');
+    await page.evaluate("document.querySelector('.column.left').scrollTop = 600; scrollTo(0, 100000)");
+    assert.ok(await inView('#run') && await inView('#command') && await inView('#examples'));
+    await page.evaluate('scrollTo(0, 0)');
+    assert.equal(await top('.output-card'), before);
+    assert.ok(await top('.input-card') < 0);
+    // A low window scrolls as one page, and a phone has one column.
+    await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 600, deviceScaleFactor: 1, mobile: false });
+    assert.equal(await page.evaluate("getComputedStyle(document.querySelector('.column.left')).overflowY"), 'visible');
+    await p.open(`${base}#example=pickup-md`, 390, true);
+    const order = [];
+    for (const card of ['header', '.run-toolbar', '.input-card', '.options-card', '.command', '.output-card', '.about-card']) order.push(await top(card));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  }],
+
+  ['an example runs when it opens and when an option changes, and a shared program waits for Run', async (page, base) => {
+    const p = driver(page);
+    const click = (group, value) => page.evaluate(`document.querySelector('#${group} input[value="${value}"]').click()`);
+    const done = () => p.until("/^(Done|Failed|Contradiction)/.test(document.getElementById('status').textContent) && !document.getElementById('run').disabled", 'the automatic run');
+    await p.open(`${base}#example=pickup-md`);
+    assert.equal(await p.status(), 'Ready.');
+    await page.evaluate("document.getElementById('auto').click()");
+    await done();
+    try {
+      for (const [width, mobile] of [[1280, false], [390, true]]) {
+        await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`, width, mobile);
+        await done();
+        assert.match(await p.output(), /"answerExplanation": \{/);
+        assert.equal(await page.evaluate('scrollY'), 0);
+        await page.evaluate("document.querySelector('#mode input[value=\"--explain\"]').focus()");
+        await click('mode', '--explain');
+        await done();
+        assert.match(await p.output(), /follows from/);
+        assert.doesNotMatch(await p.output(), /answerExplanation/);
+        assert.equal(await page.evaluate('document.activeElement.value'), '--explain');
+      }
+      // Choosing an example runs it; checking a proof waits for the proof.
+      await p.select('examples', 'discount-md');
+      await p.until("document.getElementById('output').value.includes('discount(Alice)')", 'the chosen example');
+      await done();
+      await click('mode', '--check-proof');
+      assert.match(await p.status(), /^Done/);
+      assert.equal(await page.evaluate("document.getElementById('run').disabled"), false);
+      // Nobody here has read a shared program yet.
+      const state = Buffer.from(JSON.stringify({ v: 1, source: { name: 'page.pl', text: 'p(a).\n?- p(X).\n' } })).toString('base64url');
+      await p.open(`${base}#state=j.${state}`);
+      assert.equal(await p.status(), 'Ready.');
+      await click('mode', '--proof');
+      assert.equal(await p.status(), 'Ready.');
+      assert.equal(await p.output(), '');
+      await p.run();
+      await click('mode', '');
+      await done();
+      await p.until("document.getElementById('output').value.includes('p(a)') && !document.getElementById('output').value.includes('step(')", 'the run after Run');
+    } finally {
+      await page.evaluate("localStorage.setItem('eyemind-playground-auto', 'off')");
+    }
+  }],
+
+  ['a shared example has a short link, with the output and format that were chosen', async (page, base) => {
+    const p = driver(page);
+    const share = async () => {
+      await page.evaluate("document.getElementById('share-url').value = ''; document.getElementById('share-link').click()");
+      await p.until("document.getElementById('share-url').value !== '' && !document.getElementById('share-link').disabled", 'the share link');
+      return (await page.evaluate("document.getElementById('share-url').value")).slice(base.length);
+    };
+    const link = '#example=pickup-md&mode=--qa&to=json-ld';
+    await p.open(base + link);
+    assert.equal(await share(), link);
+    await p.run();
+    assert.match(await p.output(), /"answerExplanation": \{/);
+    assert.equal(await share(), link);
+    await p.select('format', '');
+    assert.equal(await share(), '#example=pickup-md&mode=--qa');
+    await p.select('mode', '');
+    assert.equal(await share(), '#example=pickup-md');
+    await p.select('format', 'eyemind');
+    assert.equal(await share(), '#example=pickup-md&to=eyemind');
+    // A changed page, a goal or a report as JSON needs the whole state.
+    await p.select('mode', '--prove-and-check');
+    await p.select('format', '');
+    assert.equal(await share(), '#example=pickup-md&mode=--prove-and-check');
+    await page.evaluate("document.getElementById('json').click()");
+    assert.match(await share(), /^#state=/);
+    await page.evaluate("document.getElementById('json').click()");
+    await p.select('mode', '--qa');
+    await p.type('input', readFileSync(new URL('../examples/pickup-md.md', import.meta.url), 'utf8').replace('1735', '1736'));
+    const changed = await share();
+    assert.match(changed, /^#state=/);
+    await p.open(base + changed);
+    assert.equal(await page.evaluate("document.getElementById('command').textContent"), 'eyemind --qa examples/pickup-md.md');
+    const streamed = manifest.find((entry) => entry.stream_messages).name;
+    await p.open(`${base}#example=${streamed}`);
+    assert.equal(await share(), `#example=${streamed}`);
   }],
 
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
@@ -1311,7 +1414,7 @@ vraag scores is:
     // A streamed message is its own triples, with no envelope for the rule to read.
     assert.equal(await p.output(), '');
     await page.evaluate("document.getElementById('share-link').click()");
-    await p.until("document.getElementById('share-url').value.includes('#state=')", 'the shared streaming mode');
+    await p.until("document.getElementById('share-url').value.endsWith('#example=message-alerts-n3&mode=--stream-messages')", 'the shared streaming mode');
     const url = await page.evaluate("document.getElementById('share-url').value");
     await p.open(url, 390, true);
     assert.equal(await page.evaluate("document.getElementById('mode').value"), '--stream-messages');
@@ -1754,4 +1857,7 @@ query(or(q(X), r(X)))`));
 export async function prepare(page) {
   await page.command('Page.enable');
   await page.command('Runtime.enable');
+  // The tests press Run themselves; the one about automatic runs switches them on.
+  await page.command('Page.addScriptToEvaluateOnNewDocument', {
+    source: "try { if (!localStorage.getItem('eyemind-playground-auto')) localStorage.setItem('eyemind-playground-auto', 'off'); } catch {}" });
 }

@@ -74,13 +74,14 @@ export const tests = {
       // The Logic Markdown document has the same content, and the same strict check.
       const text = cli(['--qa', page]).stdout;
       assert.equal(cli(['--qa', '--to', 'md', page]).stdout, text);
-      assert.ok(text.startsWith('# Who pays less?\n\n## Questions and answers\n\n### Who gets a discount?\n\nQuestion: discount(?person)\n\n#### discount(Alice)\n\n' + alice.text + '\n\n### Does Bob?\n\nQuestion: discount(Bob)\n\n#### No.\n\n- discount(Bob) does not'), text);
+      assert.ok(text.startsWith('# Who pays less?\n\n## Questions and answers\n\n### Who gets a discount?\n\nQuestion: discount(?person)\n\n#### discount(Alice)\n\n[answerExplanation]\n\n' + alice.text + '\n\n### Does Bob?\n\nQuestion: discount(Bob)\n\n#### No.\n\n[answerExplanation]\n\n- discount(Bob) does not'), text);
       assert.ok(text.includes('\n### discount(Alice)\n\n#### Yes.\n'));
-      assert.ok(text.endsWith('\n\n## Based on\n\n- fare.md, sha256 ' + value.isBasedOn[0].sha256 + '\n\n' + value.hasPart.text), text);
+      assert.ok(text.endsWith('\n\n## Based on\n\n- fare.md, sha256 ' + value.isBasedOn[0].sha256 + '\n\n' + value.hasPart.text + '\n[answerExplanation]: https://schema.org/answerExplanation\n'), text);
       for (const same of [text, '\uFEFF' + text, text.replaceAll('\n', '\r\n')]) assert.equal(check(same, page).code, 0);
       for (const [from, to, message] of [
         ['#### discount(Alice)', '#### discount(Bob)', 'line 9 should be #### discount(Alice) and is #### discount(Bob)'],
         ['#### No.', '#### Yes.', 'should be #### No. and is #### Yes.'],
+        ['[answerExplanation]: https://schema.org/', '[answerExplanation]: https://example.org/', 'are not what the page and the proof give'],
         ['### Does Bob?', '### Does Eve?', 'are not what the page and the proof give'],
         ['- passenger(Alice, 16) is a given fact.\n', '', 'are not what the page and the proof give'],
         ['## Based on', 'By the way.\n\n## Based on', 'are not what the page and the proof give'],

@@ -17,6 +17,8 @@ import { rdfFormat } from './rdf.js';
 import { EyemindError } from './terms.js';
 
 const MARKDOWN = 'text/markdown', PROOF = '#proof';
+// Each explanation is under a link to the property it is the value of.
+const EXPLANATION = '[answerExplanation](https://schema.org/answerExplanation)';
 const ANSWERS = '## Questions and answers', INPUTS = '## Based on';
 const MEDIA_TYPES = { turtle: 'text/turtle', trig: 'application/trig', 'n-triples': 'application/n-triples', 'n-quads': 'application/n-quads', 'rdf-xml': 'application/rdf+xml',
   'json-ld': 'application/ld+json', 'yaml-ld': 'application/ld+yaml', 'cbor-ld': 'application/cbor', jelly: 'application/x-jelly-rdf' };
@@ -44,7 +46,7 @@ function markdown({ compiled: { labels } }, { name, isBasedOn, mainEntity, hasPa
   for (const { name, text, acceptedAnswer } of mainEntity) {
     lines.push('', '### ' + (name ?? text));
     if (name) lines.push('', 'Question: ' + text);
-    for (const { text, answerExplanation } of acceptedAnswer) lines.push('', '#### ' + text, '', answerExplanation.text);
+    for (const { text, answerExplanation } of acceptedAnswer) lines.push('', '#### ' + text, '', EXPLANATION, '', answerExplanation.text);
   }
   lines.push('', INPUTS, '', ...isBasedOn.map(({ name, sha256 }) => '- ' + escape(name) + ', sha256 ' + sha256));
   return shortLinks(lines.join('\n') + '\n\n' + fullLinks(hasPart.text), labels);
