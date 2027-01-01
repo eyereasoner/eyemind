@@ -133,10 +133,11 @@ also when the other one disagrees.
 
 ## Questions
 
-Is there a dictator in every voting rule that meets the demands? And who can it be?
+Is there a dictator in every voting rule that meets the demands? And is it always the
+same voter?
 
 - certain unfair(voting)
-- open dictator(?voter)
+- certain dictator(?voter)
 
 ## Checks
 
@@ -162,18 +163,14 @@ Turn a ranking around, and it is still a ranking.
 ### certain unfair(voting)
 
 Yes.
+
+### certain dictator(?voter)
+
+No answers.
 ```
 
-Whatever voting rule you think of, if it meets the three demands, it has a dictator. The next
-question asks who that can be. The answer gives two voting rules in full, so it is long. The start of each line says who the dictator is:
-
-```text
-- open dictator(Ann): dictator(Bob), unfair(voting), group(pasta, pizza, no, yes), group(pasta, pizza, yes, yes), group(pasta, soup, no, yes), group(pasta, soup, yes, yes), group(pizza, pasta, no, yes), group(pizza, pasta, yes, yes), group(pizza, soup, no, yes), group(pizza, soup, yes, yes), group(soup, pasta, no, yes), group(soup, pasta, yes, yes), group(soup, pizza, no, yes), group(soup, pizza, yes, yes), never dictator(Ann), never group(pasta, pizza, no, no), never group(pasta, pizza, yes, no), never group(pasta, soup, no, no), never group(pasta, soup, yes, no), never group(pizza, pasta, no, no), never group(pizza, pasta, yes, no), never group(pizza, soup, no, no), never group(pizza, soup, yes, no), never group(soup, pasta, no, no), never group(soup, pasta, yes, no), never group(soup, pizza, no, no), never group(soup, pizza, yes, no)
-- open dictator(Bob): dictator(Ann), unfair(voting), group(pasta, pizza, yes, no), group(pasta, pizza, yes, yes), group(pasta, soup, yes, no), group(pasta, soup, yes, yes), group(pizza, pasta, yes, no), group(pizza, pasta, yes, yes), group(pizza, soup, yes, no), group(pizza, soup, yes, yes), group(soup, pasta, yes, no), group(soup, pasta, yes, yes), group(soup, pizza, yes, no), group(soup, pizza, yes, yes), never dictator(Bob), never group(pasta, pizza, no, no), never group(pasta, pizza, no, yes), never group(pasta, soup, no, no), never group(pasta, soup, no, yes), never group(pizza, pasta, no, no), never group(pizza, pasta, no, yes), never group(pizza, soup, no, no), never group(pizza, soup, no, yes), never group(soup, pasta, no, no), never group(soup, pasta, no, yes), never group(soup, pizza, no, no), never group(soup, pizza, no, yes)
-```
-
-In the first one Bob decides, and in the second one Ann. So it is certain that there is a dictator, and it is not certain who. Nobody wrote
-either of these voting rules down. They follow from the demands.
+Whatever voting rule you think of, if it meets the three demands, it has a dictator. But nobody is the dictator in all of
+them: in some voting rules it is Ann, and in others Bob. So it is certain that there is a dictator, and it is not certain who.
 
 ## What the proof establishes
 
@@ -190,6 +187,10 @@ that one of the demands has to go, and so which choice we have to make.
 node bin/eyemind.js examples/fair-vote-md.md
 node bin/eyemind.js --prove-and-check --to md examples/fair-vote-md.md
 ```
+
+See a voting rule in full. Add the question `- open dictator(?voter)`. eyemind then writes one voting rule in which Ann is not the dictator
+and one in which Bob is not. Nobody wrote these down: they follow from the demands. In `group(pasta, pizza, no, yes)` Ann does not put pasta
+above pizza, Bob does, and the group finds pasta at least as good. In the first voting rule the group always follows Bob, and in the second one Ann.
 
 Forbid dictators. Add these two rules above `## Questions`:
 

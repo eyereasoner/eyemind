@@ -97,10 +97,11 @@ also when the other one disagrees.
 
 ## Questions
 
-Is there a dictator in every voting rule that meets the demands? And who can it be?
+Is there a dictator in every voting rule that meets the demands? And is it always the
+same voter?
 
 - certain unfair(voting)
-- open dictator(?voter)
+- certain dictator(?voter)
 
 ## Checks
 
