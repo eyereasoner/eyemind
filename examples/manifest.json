@@ -1920,6 +1920,11 @@
     "description": "Two voters and three dishes show Arrow's theorem: in every voting rule that meets three reasonable demands, one voter is a dictator"
   },
   {
+    "name": "endless-lamp-md",
+    "files": ["endless-lamp-md.md"],
+    "description": "Thomson's lamp shows that no finished task was endless: proof by cases finds a last press, while counting may go on for ever"
+  },
+  {
     "name": "library-loans-md",
     "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
     "description": "Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost"
