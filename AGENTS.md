@@ -108,7 +108,6 @@ instead.
     `md-why-not.js` explains questions and goals without an answer by the first condition that fails in each rule, for `--explain` and `--why-not`.
     `md-test-checks.js` makes mistakes in the rules of a page and lists those that no check or expectation notices, for `--test-checks`.
     `md-proofs.js` writes proofs and check reports as Logic Markdown for `--to md`, and reads such a proof back as the LS proof it holds.
-    `md-qa.js` writes the questions of a page with answers, explanations and proof for `--qa`, as Logic Markdown or as Schema.org JSON-LD, and compares such a document with the page and its checked proof (MD-SPEC Section 7.1).
     `md-lines.js` reads lines, quoted fields, links and their references for the compiler and `md-preview.js`,
     which renders the playground's Markdown inputs and answers.
     `md-data.js` turns RDF data into facts of the relations under `## Data`, with a last place for the graph or replayed message, or two for both;
@@ -228,7 +227,6 @@ instead.
   and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
   for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.jsonld` for its proof.
   Logic Markdown uses `name-md.md` for programs, answers, proofs and checks, and `data/name-md.ttl` for RDF data. Pages that go with a page, such as message profiles, are `data/name-md-role.md`.
-  A manifest entry with `qa` also saves its questions and answers from `--qa` as `qa/name-md.md` and, as Schema.org data, `qa/name-md.jsonld`.
   Datalog uses `name-dl.dl` for programs and answers and `name-dl.jsonld` for proofs and checks.
   A selective disclosure example is an LS holder program `private-eligibility.jsonld` with its credential in `data/private-eligibility.json`, or with
   several documents named after their role, as in `data/private-rent-keys.json` and `data/private-rent-employer.json`; it

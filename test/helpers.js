@@ -199,3 +199,21 @@ export function caseInputs({ args, files }) {
     options: Object.fromEntries(flags.map((flag) => [flag.slice(2), true])),
   };
 }
+
+// The cases that run again through the command, or through the browser's file
+// access. The conformance section has already run every case in process through
+// the same main(); these add only how arguments, files, standard streams and
+// the exit code get there. So by default they are every case tagged
+// README.command-line and the first case of each kind (case file, exit code,
+// standard input or not, standard error setting). EYEMIND_CLI_ALL=1, as CI
+// sets it, runs them all.
+export function casesOfEachKind(cases) {
+  if (process.env.EYEMIND_CLI_ALL === '1') return cases;
+  const kinds = new Set();
+  return cases.filter((item) => {
+    const kind = [item.path, item.exit, item.stdin !== null, item.stderr].join('\0');
+    const first = !kinds.has(kind);
+    kinds.add(kind);
+    return item.spec.split(/,\s*/).includes('README.command-line') || first;
+  });
+}

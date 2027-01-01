@@ -73,12 +73,7 @@ Of the journeys that work, keep those with the latest train.
 
 ## Questions
 
-Which is the last train I can take, and which bus do I catch?
-
 - take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
-
-Why can't I take the 17:20 train?
-
 - whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
 ## Checks

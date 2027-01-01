@@ -15,7 +15,7 @@ import { readTerm, readTerms } from './reader.js';
 import { EyemindError, Struct, Var, compareTerms, isTerm, listFromItems, properListItems } from './terms.js';
 import { quote, write } from './writer.js';
 
-export const HEADING = '# Proof in Logic Markdown';
+const HEADING = '# Proof in Logic Markdown';
 const CONTROL = 'By its parts:';
 const HALTED = 'The facts and rules contradict each other, so no question has an answer.';
 const SECTIONS = ['## Answers', '## Steps', '## Derived facts', '## Calls', '## Check results'];
@@ -387,7 +387,7 @@ export function mdToProof(loaded, text) {
 }
 
 // A line without the escapes of Markdown, which a report adds again.
-export function excerpt(line) {
+function excerpt(line) {
   if (line === undefined) return 'the end of the document';
   if (!line) return 'an empty line';
   const text = unescape(line);

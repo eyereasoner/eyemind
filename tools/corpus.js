@@ -12,12 +12,10 @@ import { main } from '../src/cli.js';
 import { leLanguages } from '../src/le-languages.js';
 
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
-export const KINDS = ['output', 'proof', 'check', 'qa', 'qa-json-ld'];
+export const KINDS = ['output', 'proof', 'check'];
 const LE_LANGUAGES = new Set(['en', 'nl', ...Object.keys(leLanguages)]);
-// Streams, updates and LS presentations save only the command output. A Logic
-// Markdown example with qa also saves its questions and answers from --qa, in
-// both formats.
-export const artifactKinds = (entry) => entry.stream_messages || entry.output === 'json' || /\.ru$/.test(nativeSource(entry) ?? '') ? ['output'] : KINDS.filter((kind) => !kind.startsWith('qa') || entry.qa);
+// Streams, updates and LS presentations save only the command output.
+export const artifactKinds = (entry) => entry.stream_messages || entry.output === 'json' || /\.ru$/.test(nativeSource(entry) ?? '') ? ['output'] : KINDS;
 
 export function readManifest() {
   const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -83,9 +81,9 @@ const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|ls-
 // of Logic Markdown with --to md.
 export const proofFormat = (entry) => (outputExtension(entry) === 'md' ? 'md' : 'ls-jsonld');
 export function artifactPath(kind, entry) {
-  const extension = kind === 'qa-json-ld' ? 'jsonld' : kind === 'output' ? outputExtension(entry) : proofFormat(entry) === 'md' ? 'md' : 'jsonld';
+  const extension = kind === 'output' ? outputExtension(entry) : proofFormat(entry) === 'md' ? 'md' : 'jsonld';
   const stem = kind === 'output' && extension === 'le' ? basename(nativeSource(entry), '.le') : entry.name;
-  return join(ROOT, kind === 'qa-json-ld' ? 'qa' : kind, `${stem}.${extension}`);
+  return join(ROOT, kind, `${stem}.${extension}`);
 }
 
 export function loadExampleInputs(entry) {
@@ -129,9 +127,9 @@ export const exampleArgs = (entry) => [
 export const artifactEncoding = (path) => path.endsWith('.jelly') ? 'latin1' : 'utf8';
 
 // What the command line writes for an example with only output artifacts.
-export function cliOutput(entry, options = []) {
+export function cliOutput(entry) {
   const out = [], err = [];
-  const code = main([...options, ...exampleArgs(entry)], { ...nodeIO, streamMessages: undefined,
+  const code = main(exampleArgs(entry), { ...nodeIO, streamMessages: undefined,
     readFile: (path) => nodeIO.readFile(join(dirname(ROOT), path)), stdout: (text) => out.push(text), stderr: (text) => err.push(text) });
   if (code !== (entry.halt_code ?? 0)) throw new Error(`${entry.name}: exit ${code}: ${err.join('')}`);
   return out.map((chunk) => typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('latin1')).join('');
@@ -152,6 +150,5 @@ export function evaluate(entry) {
   const limits = exampleLimits(loaded);
   const output = run(program, limits);
   const proved = certify(entry, program, output, limits);
-  return { output: outputText(loaded, output), proof: proofText(loaded, proved), check: checkText(loaded, proved.proofReport),
-    ...(entry.qa && { qa: cliOutput(entry, ['--qa']), 'qa-json-ld': cliOutput(entry, ['--qa', '--to', 'json-ld']) }) };
+  return { output: outputText(loaded, output), proof: proofText(loaded, proved), check: checkText(loaded, proved.proofReport) };
 }

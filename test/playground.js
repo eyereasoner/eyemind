@@ -725,24 +725,6 @@ export const tests = [
     }
   }],
 
-  ['the questions and answers of a Logic Markdown page stand in one document, which is checked', async (page, base) => {
-    const p = driver(page), saved = readFileSync(new URL('../examples/qa/pickup-md.md', import.meta.url), 'utf8');
-    for (const width of [1280, 390]) {
-      await p.open(`${base}#example=pickup-md&mode=--qa`, width, width === 390);
-      assert.equal(await page.evaluate("document.getElementById('mode').value"), '--qa');
-      await p.run();
-      assert.equal(await p.output(), saved);
-      // Each explanation stands under a live link to its Schema.org property.
-      assert.equal(await page.evaluate("document.querySelectorAll('#output-preview a[href=\"https://schema.org/answerExplanation\"]').length"), 4);
-      assert.ok(await page.evaluate("document.querySelectorAll('#output-preview h4').length > 3"));
-      assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --qa examples\/pickup-md\.md$/);
-      await p.select('mode', '--check-proof');
-      await p.type('proof-input', saved);
-      await p.run();
-      assert.match(await p.output(), /The proof is \*\*checked\*\*/);
-    }
-  }],
-
   ['every output and format is a visible button, and only formats that fit can be chosen', async (page, base) => {
     const p = driver(page);
     const fitting = () => page.evaluate("[...document.querySelectorAll('#format input:not(:disabled)')].map((button) => button.value).filter(Boolean).join(' ')");
@@ -762,25 +744,22 @@ export const tests = [
       await p.open(`${base}#example=pickup-md`, width, width === 390);
       assert.ok(await page.evaluate("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.choice span')].length > 25 && [...document.querySelectorAll('.choice span')].every((label) => { const box = label.getBoundingClientRect(); return box.width > 0 && box.left >= 0 && box.right <= innerWidth; })"));
       assert.equal(await fitting(), 'md eyemind');
-      await click('mode', '--qa');
-      assert.equal(await fitting(), 'md json-ld');
-      assert.match(await page.evaluate("document.getElementById('mode-hint').textContent"), /questions with answers, explanations and proof/);
-      await click('format', 'json-ld');
-      assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
+      await click('mode', '--proof');
+      assert.equal(await fitting(), 'md eyemind ls-jsonld cbor-ld');
+      assert.match(await page.evaluate("document.getElementById('mode-hint').textContent"), /^A proof of the conclusions$/);
+      await click('format', 'eyemind');
+      assert.equal(await commandLine(), 'eyemind --proof --to eyemind examples/pickup-md.md');
       await p.run();
-      assert.equal(await p.output(), readFileSync(new URL('../examples/qa/pickup-md.jsonld', import.meta.url), 'utf8'));
-      assert.equal((await saved())[0], 'qa.jsonld');
+      assert.match(await p.output(), /^step\(/m);
+      assert.match((await saved())[0], /^proof\./);
       // A format that the next output does not have gives way to the default.
       await click('mode', '--explain');
       assert.equal(await commandLine(), 'eyemind --explain examples/pickup-md.md');
       await click('mode', '--proof');
       assert.equal(await commandLine(), 'eyemind --proof --to md examples/pickup-md.md');
-      await click('format', 'eyemind');
-      await p.run();
-      assert.match(await p.output(), /^step\(/m);
     }
-    await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`);
-    assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
+    await p.open(`${base}#example=pickup-md&mode=--proof&to=eyemind`);
+    assert.equal(await commandLine(), 'eyemind --proof --to eyemind examples/pickup-md.md');
     for (const [name, expected] of [['socrates-n3', /^n3 eyemind turtle .*jelly$/], ['socrates-pl', /^pl eyemind$/], ['species-rq', /^sparql-json sparql-xml csv tsv$/], ['correct-reading-ru', /^trig n-quads$/]]) {
       await p.open(`${base}#example=${name}`);
       assert.match(await fitting(), expected, name);
@@ -833,15 +812,15 @@ export const tests = [
     await done();
     try {
       for (const [width, mobile] of [[1280, false], [390, true]]) {
-        await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`, width, mobile);
+        await p.open(`${base}#example=pickup-md&mode=--proof&to=eyemind`, width, mobile);
         await done();
-        assert.match(await p.output(), /"answerExplanation": \{/);
+        assert.match(await p.output(), /^step\(/m);
         assert.equal(await page.evaluate('scrollY'), 0);
         await page.evaluate("document.querySelector('#mode input[value=\"--explain\"]').focus()");
         await click('mode', '--explain');
         await done();
         assert.match(await p.output(), /follows from/);
-        assert.doesNotMatch(await p.output(), /answerExplanation/);
+        assert.doesNotMatch(await p.output(), /^step\(/m);
         assert.equal(await page.evaluate('document.activeElement.value'), '--explain');
       }
       // Choosing an example runs it; checking a proof waits for the proof.
@@ -869,22 +848,21 @@ export const tests = [
 
   ['after a deployment the page runs the new modules, not those the browser kept', async (page) => {
     const p = driver(page);
-    const site = { date: 'Fri, 01 Jan 2027 13:00:00 GMT', change: (file, body) => file.endsWith('md-qa.js') ? String(body).replace("'[answerExplanation](", "'[oldName](") : body };
+    const site = { date: 'Fri, 01 Jan 2027 13:00:00 GMT', change: (file, body) => file.endsWith('/md.js') ? String(body).replaceAll('## Answers', '## Old answers') : body };
     const server = await serve(fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, ''), site);
     try {
-      const url = `${server.url}playground/#example=pickup-md&mode=--qa`;
+      const url = `${server.url}playground/#example=pickup-md`;
       await p.open(url);
       await p.run();
-      assert.match(await p.output(), /\[oldName\]/);
+      assert.match(await p.output(), /^## Old answers/);
       site.date = 'Fri, 01 Jan 2027 14:00:00 GMT';
       site.change = (file, body) => body;
       await p.open(url);
       await p.run();
-      assert.match(await p.output(), /\[answerExplanation\]/);
-      assert.doesNotMatch(await p.output(), /oldName/);
+      assert.match(await p.output(), /^## Answers/);
       // Without a new deployment the browser uses what it has.
       await p.open(url);
-      assert.deepEqual(await page.evaluate("performance.getEntriesByType('resource').filter((entry) => entry.initiatorType === 'fetch' && entry.name.endsWith('/src/md-qa.js')).length"), 0);
+      assert.deepEqual(await page.evaluate("performance.getEntriesByType('resource').filter((entry) => entry.initiatorType === 'fetch' && entry.name.endsWith('/src/md.js')).length"), 0);
     } finally {
       await server.close();
     }
@@ -897,14 +875,14 @@ export const tests = [
       await p.until("document.getElementById('share-url').value !== '' && !document.getElementById('share-link').disabled", 'the share link');
       return (await page.evaluate("document.getElementById('share-url').value")).slice(base.length);
     };
-    const link = '#example=pickup-md&mode=--qa&to=json-ld';
+    const link = '#example=pickup-md&mode=--proof&to=eyemind';
     await p.open(base + link);
     assert.equal(await share(), link);
     await p.run();
-    assert.match(await p.output(), /"answerExplanation": \{/);
+    assert.match(await p.output(), /^step\(/m);
     assert.equal(await share(), link);
     await p.select('format', '');
-    assert.equal(await share(), '#example=pickup-md&mode=--qa');
+    assert.equal(await share(), '#example=pickup-md&mode=--proof');
     await p.select('mode', '');
     assert.equal(await share(), '#example=pickup-md');
     await p.select('format', 'eyemind');
@@ -916,12 +894,12 @@ export const tests = [
     await page.evaluate("document.getElementById('json').click()");
     assert.match(await share(), /^#state=/);
     await page.evaluate("document.getElementById('json').click()");
-    await p.select('mode', '--qa');
+    await p.select('mode', '--proof');
     await p.type('input', readFileSync(new URL('../examples/pickup-md.md', import.meta.url), 'utf8').replace('1735', '1736'));
     const changed = await share();
     assert.match(changed, /^#state=/);
     await p.open(base + changed);
-    assert.equal(await page.evaluate("document.getElementById('command').textContent"), 'eyemind --qa examples/pickup-md.md');
+    assert.equal(await page.evaluate("document.getElementById('command').textContent"), 'eyemind --proof --to md examples/pickup-md.md');
     const streamed = manifest.find((entry) => entry.stream_messages).name;
     await p.open(`${base}#example=${streamed}`);
     assert.equal(await share(), `#example=${streamed}`);

@@ -1,7 +1,7 @@
 // The example corpus: every program reproduces its saved output, proof and
 // check report, its saved proof checks from disk, and a tampered one does not.
 import { readFileSync, readdirSync } from 'node:fs';
-import { basename, dirname, join, relative } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { checkProof, publicReport, readTerms, run, write } from '../src/index.js';
 import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, checkText, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, proofFormat, proofText, readManifest, savedProof, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
@@ -92,9 +92,10 @@ export const tests = {
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
     const inputs = MANIFEST.flatMap(sourceFiles);
     assert.deepEqual(sources.sort(), inputs.sort());
-    const saved = MANIFEST.flatMap((entry) => artifactKinds(entry).map((kind) => relative(examples, artifactPath(kind, entry))));
-    const folders = new Set(KINDS.map((kind) => dirname(relative(examples, artifactPath(kind, MANIFEST[0])))));
-    assert.deepEqual([...folders].flatMap((folder) => readdirSync(join(examples, folder)).map((name) => `${folder}/${name}`)).sort(), saved.sort());
+    for (const kind of KINDS) {
+      assert.deepEqual(readdirSync(join(examples, kind)).sort(),
+        MANIFEST.filter((entry) => artifactKinds(entry).includes(kind)).map((entry) => basename(artifactPath(kind, entry))).sort());
+    }
     const decks = MANIFEST.map((entry) => `${entry.name}.md`).sort();
     assert.deepEqual(readdirSync(join(examples, 'deck')).filter((name) => name.endsWith('.md')).sort(), decks);
   },
@@ -137,15 +138,6 @@ for (const entry of MANIFEST) {
   tests[`${source} output: ${entry.description}`] = () => checkOutput(entry);
   tests[`${source} proof`] = () => checkProofOf(entry);
   tests[`${source} check`] = () => checkCheck(entry);
-  if (entry.qa) tests[`${source} questions and answers`] = () => {
-    for (const [kind, ...format] of [['qa'], ['qa-json-ld', '--to', 'json-ld']]) {
-      const saved = artifactPath(kind, entry);
-      assert.equal(cliOutput(entry, ['--qa', ...format]), read(saved), CHANGED(kind));
-      const checked = cli(['--check-proof', relative(ROOT, saved), '--to', 'md', ...inputs(entry)]);
-      assert.equal(checked.code, 0, checked.stderr);
-      assert.equal(checked.stdout, read(artifactPath('check', entry)));
-    }
-  };
   // A page that contradicts itself has no answers, so another page serves for those.
   const format = outputExtension(entry) + (proofFormat(entry) === 'md' && entry.halt_code ? ' halted' : '');
   if (checkedFormats.has(format)) continue;

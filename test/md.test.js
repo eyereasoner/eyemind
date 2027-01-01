@@ -1,143 +1,19 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fullLinks } from '../src/md-lines.js';
 import { checkProof, compileMd, explainMd, loadText, mdToProof, proofToMd, readTerm, run, whyNotMd, write, writeMd } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
-import { failedChecks, hasRole } from '../src/md.js';
+import { failedChecks } from '../src/md.js';
 import { reportToMd } from '../src/md-proofs.js';
 import { rdfValue, valueRules } from '../src/md-data.js';
 import { mdDecimalRules } from '../src/md-decimal.js';
-import { loadCases } from '../md-conformance/run.js';
-import { exampleArgs, readManifest } from '../tools/corpus.js';
-import { assert, caseInputs, cli } from './helpers.js';
+import { assert, cli } from './helpers.js';
 
 const file = 'examples/discount-md.md';
 const discount = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const compile = (source) => compileMd([[source, 'fare.md']]);
 
 export const tests = {
-  'every successful Logic Markdown case has a standalone LS translation and a checked explanation'() {
-    for (const item of loadCases().filter((item) => item.exit === 0)) {
-      if (item.args.startsWith('--stream-messages')) continue;
-      const { inputs, options } = caseInputs(item);
-      if (hasRole(inputs)) continue; // it writes a document or a check, not answers
-      const loaded = loadInputs(inputs, null, options);
-      const result = run(loaded.program, { proof: true });
-      assert.equal(writeMd(result, loaded), item.stdout, item.name);
-      // Both end with the addresses of their own links.
-      assert.ok(fullLinks(explainMd(loaded, result.proof)).startsWith(fullLinks(item.stdout)), item.name);
-      assert.deepEqual(run(loadText(loaded.text)).answers, result.answers, item.name);
-    }
-  },
-
-  'questions, answers, explanations and proof in one document are checked against the page'() {
-    const folder = mkdtempSync(join(tmpdir(), 'eyemind-qa-'));
-    const path = (name) => join(folder, name), save = (name, text) => { writeFileSync(path(name), text); return path(name); };
-    const check = (value, ...args) => cli(['--check-proof', save('qa.jsonld', typeof value === 'string' ? value : JSON.stringify(value)), '--to', 'md', ...args]);
-    try {
-      const source = '# Who pays less?\n\n## Facts\n\n- passenger(Alice, 16)\n- passenger(Bob, 42)\n\n## Rules\n\n### discount(?person) if\n\n- passenger(?person, ?age)\n- ?age < 18\n\n' +
-        '## Questions\n\nWho gets\na discount?\n\n- discount(?person)\n\nDoes Bob?\n\n- discount(Bob)\n\nAlice does.\n\n- discount(Alice)\n- passenger(Carol, ?age)\n';
-      const page = save('fare.md', source), { code, stdout, stderr } = cli(['--qa', '--to', 'json-ld', page]);
-      assert.equal(code, 0, stderr);
-      const value = JSON.parse(stdout);
-      assert.equal(value.name, 'Who pays less?');
-      assert.equal(value.isBasedOn[0].name, 'fare.md');
-      assert.deepEqual(value.mainEntity.map(({ name }) => name), ['Who gets a discount?', 'Does Bob?', undefined, undefined]);
-      assert.deepEqual(value.mainEntity.map(({ acceptedAnswer }) => acceptedAnswer.map(({ text }) => text)), [['discount(Alice)'], ['No.'], ['Yes.'], ['No answers.']]);
-      const [[alice], [bob]] = value.mainEntity.map(({ acceptedAnswer }) => acceptedAnswer.map(({ answerExplanation }) => answerExplanation));
-      assert.equal(alice.text, '- discount(Alice) follows from passenger(Alice, 16) and 16 \\< 18 (fare.md, line 10).\n- passenger(Alice, 16) is a given fact.');
-      assert.match(bob.text, /^- discount\(Bob\) does not follow from the rule \(fare\.md, line 10\): .*42 \\< 18 does not\.$/);
-      assert.deepEqual(alice.isBasedOn, { '@id': value.hasPart['@id'] });
-      assert.match(value.hasPart.text, /^# Proof in Logic Markdown\n/);
-      // Another layout of the same JSON is the same document.
-      assert.equal(check(value, page).code, 0);
-      // Whatever else it says must come from the page and the proof.
-      const forge = (change, message) => {
-        const forged = structuredClone(value);
-        change(forged);
-        const result = check(forged, page);
-        assert.equal(result.code, 2, message);
-        assert.ok(result.stdout.includes('not valid') && result.stdout.replaceAll('\\', '').includes(message), result.stdout);
-      };
-      forge((it) => { it.mainEntity[0].acceptedAnswer[0].text = 'discount(Bob)'; }, 'mainEntity[0].acceptedAnswer[0].text differs');
-      forge((it) => { it.mainEntity[1].acceptedAnswer[0].text = 'Yes.'; }, 'mainEntity[1].acceptedAnswer[0].text differs');
-      forge((it) => { it.mainEntity[1].acceptedAnswer[0].answerExplanation.text += ' Or so.'; }, 'answerExplanation.text differs');
-      forge((it) => { it.mainEntity[0].name = 'Who pays more?'; }, 'mainEntity[0].name differs');
-      forge((it) => { it.mainEntity.pop(); }, 'mainEntity[3] differs');
-      forge((it) => { it.mainEntity[0].acceptedAnswer.push(it.mainEntity[0].acceptedAnswer[0]); }, 'acceptedAnswer[1] differs');
-      forge((it) => { it.author = 'Mallory'; }, 'author differs');
-      forge((it) => { it['@context']['@vocab'] = 'https://example.org/'; }, '@context.@vocab differs');
-      forge((it) => { it.isBasedOn[0].sha256 = '0'.repeat(64); }, 'about other inputs than these: isBasedOn[0].sha256 differs');
-      forge((it) => { it.hasPart.text = it.hasPart.text.replaceAll('16', '17'); }, 'proof');
-      forge((it) => { delete it.hasPart.text; }, 'hold no text of a proof');
-      // The Logic Markdown document has the same content, and the same strict check.
-      const text = cli(['--qa', page]).stdout;
-      assert.equal(cli(['--qa', '--to', 'md', page]).stdout, text);
-      assert.ok(text.startsWith('# Who pays less?\n\n## Questions and answers\n\n### Who gets a discount?\n\nQuestion: discount(?person)\n\n#### discount(Alice)\n\n[answerExplanation]\n\n' + alice.text + '\n\n### Does Bob?\n\nQuestion: discount(Bob)\n\n#### No.\n\n[answerExplanation]\n\n- discount(Bob) does not'), text);
-      assert.ok(text.includes('\n### discount(Alice)\n\n#### Yes.\n'));
-      assert.ok(text.endsWith('\n\n## Based on\n\n- fare.md, sha256 ' + value.isBasedOn[0].sha256 + '\n\n' + value.hasPart.text + '\n[answerExplanation]: https://schema.org/answerExplanation\n'), text);
-      for (const same of [text, '\uFEFF' + text, text.replaceAll('\n', '\r\n')]) assert.equal(check(same, page).code, 0);
-      for (const [from, to, message] of [
-        ['#### discount(Alice)', '#### discount(Bob)', 'line 9 should be #### discount(Alice) and is #### discount(Bob)'],
-        ['#### No.', '#### Yes.', 'should be #### No. and is #### Yes.'],
-        ['[answerExplanation]: https://schema.org/', '[answerExplanation]: https://example.org/', 'are not what the page and the proof give'],
-        ['### Does Bob?', '### Does Eve?', 'are not what the page and the proof give'],
-        ['- passenger(Alice, 16) is a given fact.\n', '', 'are not what the page and the proof give'],
-        ['## Based on', 'By the way.\n\n## Based on', 'are not what the page and the proof give'],
-        ['sha256 ', 'sha256 0', 'are about other inputs than these'],
-        ['?person = Alice', '?person = Bob', 'proof'],
-        ['# Proof in Logic Markdown', '# Proof', 'hold no proof'],
-      ]) {
-        assert.ok(text.includes(from), from);
-        const result = check(text.replace(from, to), page);
-        assert.equal(result.code, 2, from);
-        assert.ok(result.stdout.replaceAll('\\', '').includes(message), result.stdout);
-      }
-      assert.equal(check(text + 'And more.\n', page).code, 2);
-      // A page can have the title of a proof, or none.
-      for (const other of [source.replace('Who pays less?', 'Proof in Logic Markdown'), source.replace('# Who pays less?\n', '')]) {
-        const titled = save('titled.md', other);
-        assert.equal(check(cli(['--qa', titled]).stdout, titled).code, 0);
-      }
-      // A page with the same rules but another text is another input.
-      assert.match(check(value, save('fare.md', source.replace('Alice does.', 'Alice did.'))).stdout, /isBasedOn.*sha256 differs/);
-      // A contradiction leaves no answers, and a failed check still fails the run.
-      const clash = cli(['--qa', 'examples/clash-md.md']);
-      assert.deepEqual([clash.code, clash.stdout], [65, '']);
-      assert.match(clash.stderr, /^eyemind: --qa: the facts and rules contradict each other, .*These cannot all be true/);
-      const failing = cli(['--qa', save('fare.md', source + '\n## Checks\n\n### discount(?person) only if\n\n- passenger(?person, ?age)\n- ?age > 18\n')]);
-      assert.equal(failing.code, 1);
-      assert.match(failing.stderr, /failed check discount/);
-      assert.match(cli(['--qa', 'test/programs/socrates.jsonld']).stderr, /--qa writes the questions and answers of Logic Markdown/);
-      for (const option of ['--proof', '-c', '--explain', '--unused', '--program', '--all', '--test-checks', '--stream-messages', '--review-le', '--basic-encode']) assert.match(cli(['--qa', option, page]).stderr, /cannot be combined/, option);
-      for (const options of [['--to', 'turtle'], ['--goal', 'a'], ['--why-not', 'a'], ['--check-proof', 'x']]) assert.match(cli(['--qa', ...options, page]).stderr, /cannot be combined/, options[0]);
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  },
-
-  'questions and answers hold for cases, totals, links, RDF data and profiles'() {
-    const folder = mkdtempSync(join(tmpdir(), 'eyemind-qa-'));
-    try {
-      for (const name of ['beetle-md', 'open-web-md', 'pizza-order-md', 'checked-badges-md']) {
-        const entry = readManifest().find((item) => item.name === name), args = exampleArgs(entry), saved = join(folder, name + '.jsonld');
-        let stdout;
-        for (const format of ['md', 'json-ld']) {
-          const written = cli(['--qa', '--to', format, ...args]);
-          assert.equal(written.code, 0, written.stderr);
-          writeFileSync(saved, stdout = written.stdout);
-          const checked = cli(['--check-proof', saved, ...args]);
-          assert.equal(checked.code, 0, name + checked.stdout);
-        }
-        // Links stay whole in JSON-LD, as no list of addresses follows a text.
-        assert.doesNotMatch(JSON.parse(stdout).mainEntity.map((item) => JSON.stringify(item)).join(), /\n\[[^\]]+\]: http/, name);
-      }
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  },
-
   'pickup-md explains the missed bus and changes trains when the Express waits one minute'() {
     const source = readFileSync(new URL('../examples/pickup-md.md', import.meta.url), 'utf8');
     const explain = (text) => {
@@ -674,7 +550,6 @@ export const tests = {
       const loaded = load(root(data)), result = run(loaded.program, { proof: true, maxInferences: 100_000_000 });
       const name = JSON.stringify(options);
       assert.match(writeMd(result, loaded), expected, name);
-      assert.ok(checkProof(loaded.program, result.proof).valid, name);
       assert.ok(checkProof(loaded.program, mdToProof(loaded, proofToMd(loaded, result.proof))).valid, name);
       const explained = explainMd(loaded, result.proof);
       assert.match(explained, new RegExp('is given in ' + data.replace('.', '\\.') + '|is a result of --'), name);

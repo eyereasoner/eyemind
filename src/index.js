@@ -20,7 +20,6 @@ export { compileLe } from './le.js';
 export { writeLe } from './le-answers.js';
 export { compileMd, writeMd, explainMd, whyNotMd } from './md.js';
 export { mdToProof, proofToMd } from './md-proofs.js';
-export { qaToProof, readQa, writeQa } from './md-qa.js';
 export { compileDl, writeDl } from './dl.js';
 export { compilePl, writePl } from './pl.js';
 export { explainLe } from './le-explain.js';

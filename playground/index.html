@@ -298,7 +298,6 @@
               <label class="choice" title="The answers with a proof that is checked at once"><input type="radio" name="mode" value="--prove-and-check" /><span>--prove-and-check</span></label>
               <label class="choice" title="Check a saved proof against the program"><input type="radio" name="mode" value="--check-proof" /><span>--check-proof FILE</span></label>
               <label class="choice" title="Explain the answers of Logic Markdown, Logical English or Logic Script"><input type="radio" name="mode" value="--explain" /><span>--explain</span></label>
-              <label class="choice" title="Logic Markdown questions with answers, explanations and proof in one document"><input type="radio" name="mode" value="--qa" /><span>--qa</span></label>
               <label class="choice" title="Mistakes that no check of a Logic Markdown page notices"><input type="radio" name="mode" value="--test-checks" /><span>--test-checks</span></label>
               <label class="choice" title="Clauses that make no difference to the conclusions"><input type="radio" name="mode" value="--unused" /><span>--unused</span></label>
               <label class="choice" title="Run the rules for each RDF message apart"><input type="radio" name="mode" value="--stream-messages" /><span>--stream-messages</span></label>
@@ -317,7 +316,7 @@
               <label class="choice" title="RDF in N-Triples"><input type="radio" name="format" value="n-triples" /><span>n-triples</span></label>
               <label class="choice" title="RDF in N-Quads"><input type="radio" name="format" value="n-quads" /><span>n-quads</span></label>
               <label class="choice" title="RDF in RDF/XML"><input type="radio" name="format" value="rdf-xml" /><span>rdf-xml</span></label>
-              <label class="choice" title="RDF in JSON-LD, or Schema.org data with --qa"><input type="radio" name="format" value="json-ld" /><span>json-ld</span></label>
+              <label class="choice" title="RDF in JSON-LD"><input type="radio" name="format" value="json-ld" /><span>json-ld</span></label>
               <label class="choice" title="RDF in YAML-LD"><input type="radio" name="format" value="yaml-ld" /><span>yaml-ld</span></label>
               <label class="choice" title="CBOR-LD, a binary file to save"><input type="radio" name="format" value="cbor-ld" /><span>cbor-ld</span></label>
               <label class="choice" title="RDF in Jelly, a binary file to save"><input type="radio" name="format" value="jelly" /><span>jelly</span></label>
@@ -684,7 +683,7 @@
       const autoKey = 'eyemind-playground-auto';
       const logicFlags = ['odrl', 'owl2rl', 'qudt', 'skos', 'shacl', 'tabling'];
       const gistTokenKey = 'eyemind.playground.github.gistToken.v1';
-      const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--qa', '--test-checks', '--stream-messages'];
+      const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--test-checks', '--stream-messages'];
       // The output and its format are groups of buttons that read and set like a menu.
       for (const id of ['mode', 'format']) {
         const buttons = [...byId(id).querySelectorAll('input')];
@@ -809,7 +808,6 @@
           if (mode !== '--proof' && byId('json').checked) return [];
           return [...(own === 'md' && !goal ? ['md'] : []), 'eyemind', 'ls-jsonld', 'cbor-ld'];
         }
-        if (mode === '--qa') return own === 'md' ? ['md', 'json-ld'] : [];
         if (!['', '--stream-messages'].includes(mode)) return [];
         if (own) return goal ? ['eyemind'] : [own, 'eyemind'];
         if (/\.ru$/i.test(name)) return ['trig', 'n-quads'];
@@ -1208,12 +1206,12 @@
         const format = args.includes('--to') ? args[args.indexOf('--to') + 1] : '';
         const defaultOutput = !format && (mode === '' || (mode === '--stream-messages' && isMarkdown(name))) && !byId('goal').value.trim();
         const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
-        const markdown = isMarkdown(name) && (!format || format === 'md') && (format === 'md' || defaultOutput || ['--explain', '--qa', '--test-checks'].includes(mode) || writesMarkdownProof());
+        const markdown = isMarkdown(name) && (!format || format === 'md') && (format === 'md' || defaultOutput || ['--explain', '--test-checks'].includes(mode) || writesMarkdownProof());
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
         outputBytes = [];
-        const formatName = format && ({ '--proof': 'proof', '--prove-and-check': 'check', '--check-proof': 'check', '--qa': 'qa' }[mode] ?? 'output') + '.' + (extensions[format] ?? format);
+        const formatName = format && ({ '--proof': 'proof', '--prove-and-check': 'check', '--check-proof': 'check' }[mode] ?? 'output') + '.' + (extensions[format] ?? format);
         outputView.load(false);
         output.setValue('', jsonReport ? null : markdown ? mdTokens : tokensForFile(answerFormat ? 'output.' + answerFormat : formatName || outputName, source.text));
         input.markLine(null);
@@ -1232,7 +1230,6 @@
           if (defaultOutput && /\.rq$/i.test(name)) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
           if (mode === '--explain') outputName = isMarkdown(name) ? 'explanation.md' : 'explanation.txt';
-          if (mode === '--qa') outputName = 'qa.md';
           if (mode === '--test-checks') outputName = 'test.md';
           if (writesMarkdownProof()) outputName = mode === '--proof' ? 'proof.md' : 'check.md';
           if (formatName) outputName = formatName;
@@ -1351,7 +1348,7 @@
               if (token !== null) applyState(await unpackState(token));
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
-                // An example link can name the output and its format too, as in #example=pickup-md&mode=--qa&to=json-ld.
+                // An example link can name the output and its format too, as in #example=pickup-md&mode=--proof&to=eyemind.
                 applyState(normalizeState({ source: { name: '-', text: defaultProgram }, mode: hashParams.get('mode') ?? '', format: hashParams.get('to') ?? '' }));
                 await loadExample(example.replace(/\.(?:js|n3|srl|jsonld|rq|ttl|trig)$/, ''), signal);
               }

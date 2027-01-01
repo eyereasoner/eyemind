@@ -194,7 +194,7 @@ ${body}
     assert.equal(help.stderr, '');
     for (const line of help.stdout.split('\n')) assert.ok(line.length < 80, line);
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
-      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--why-not', '--what-must-change', '--add-fact', '--remove-fact', '--unused', '--explain', '--qa', '--test-checks', '--review-le', '--tabling', '--stats',
+      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--why-not', '--what-must-change', '--add-fact', '--remove-fact', '--unused', '--explain', '--test-checks', '--review-le', '--tabling', '--stats',
       '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--basic-encode', '--basic-decode', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {

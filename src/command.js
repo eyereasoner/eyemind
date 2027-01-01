@@ -58,9 +58,6 @@ Questions and explanations
       --unused            List clauses that do not affect the conclusions
       --explain           Explain answers from .le, .md or .jsonld inputs
                           using the checked proof
-      --qa                Write the questions of .md inputs with answers,
-                          explanations and proof, for --check-proof
-                          Use --to json-ld for Schema.org data
       --test-checks       Make mistakes in the rules of .md inputs and
                           list those that no check or expectation notices
       --review-le         Flag ambiguous English wording without reasoning
@@ -149,7 +146,6 @@ function parseArguments(argv) {
   const edits = [];
   let unused = false;
   let explain = false;
-  let qa = false;
   let testChecks = false;
   let reviewLe = false;
   let proveAndCheck = false;
@@ -181,8 +177,6 @@ function parseArguments(argv) {
       unused = true;
     } else if (arg === '--explain') {
       explain = true;
-    } else if (arg === '--qa') {
-      qa = true;
     } else if (arg === '--test-checks') {
       testChecks = true;
     } else if (arg === '--review-le') {
@@ -246,7 +240,7 @@ function parseArguments(argv) {
     }
   }
   return {
-    files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, qa, testChecks, reviewLe, proveAndCheck, format, all,
+    files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, testChecks, reviewLe, proveAndCheck, format, all,
     printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, filePositions, basicTransform,
   };
 }
@@ -361,7 +355,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       return 0;
     }
     const {
-      files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, qa, testChecks, reviewLe, proveAndCheck, format, all,
+      files, options, goals, proofFile, stats, asJson, diagnose, edits, unused, explain, testChecks, reviewLe, proveAndCheck, format, all,
       printProgram, base, streamMessages, odrl, tabling, updateDocuments, rdfLogic, shapeFiles, basicTransform,
     } = parsed;
     if (edits.length && diagnose !== '--what-must-change') {
@@ -372,7 +366,7 @@ export function main(argv, io, { load = loadInputs } = {}) {
       throw new UsageError(`${diagnose} takes one goal and cannot be combined with --goal or another output mode`);
     }
     if (basicTransform) {
-      if (proofFile !== null || Object.keys(options).length || proveAndCheck || asJson || unused || explain || qa || reviewLe || goals.length ||
+      if (proofFile !== null || Object.keys(options).length || proveAndCheck || asJson || unused || explain || reviewLe || goals.length ||
           printProgram || stats || streamMessages || odrl || tabling || updateDocuments.length || Object.keys(rdfLogic).length ||
           shapeFiles.shaclIn.length || shapeFiles.shaclOut.length) {
         throw new UsageError(`${basicTransform} converts RDF datasets and cannot be combined with reasoning, proof or message stream options`);
@@ -406,9 +400,6 @@ export function main(argv, io, { load = loadInputs } = {}) {
     }
     if (explain && (proofFile !== null || options.proof || proveAndCheck || unused || goals.length || format !== null || streamMessages)) {
       throw new UsageError('--explain cannot be combined with --proof, --check-proof, --prove-and-check, --unused, --goal, --to or --stream-messages');
-    }
-    if (qa && (proofFile !== null || options.proof || proveAndCheck || unused || explain || testChecks || reviewLe || diagnose || printProgram || goals.length || ![null, 'md', 'json-ld'].includes(format) || all || streamMessages)) {
-      throw new UsageError('--qa writes the questions, answers and proof of a Logic Markdown page with --to md or json-ld and cannot be combined with another output mode or --stream-messages');
     }
     if (testChecks && (proofFile !== null || options.proof || proveAndCheck || unused || explain || reviewLe || diagnose || printProgram || goals.length || format !== null || all || streamMessages)) {
       throw new UsageError('--test-checks runs a Logic Markdown page with mistakes in its rules and cannot be combined with another output mode or --stream-messages');
@@ -484,11 +475,9 @@ export function main(argv, io, { load = loadInputs } = {}) {
       throw new UsageError('--to md writes the proof or check report of the questions of Logic Markdown (.md) inputs; leave it out for other inputs and for --goal');
     }
     // A Logic Markdown proof is read with the program it is about, whose lines it shows.
-    // Questions and answers from --qa hold such a proof.
-    const answersFile = document !== null && loaded.kind === 'md' && !loaded.request ? optional.mdQa.readQa(document) : null;
-    if (answersFile || (document !== null && loaded.kind === 'md' && optional.mdProofs.isMdProof(document))) {
+    if (document !== null && loaded.kind === 'md' && optional.mdProofs.isMdProof(document)) {
       try {
-        document = answersFile ? optional.mdQa.qaToProof(loaded, answersFile) : optional.mdProofs.mdToProof(loaded, document);
+        document = optional.mdProofs.mdToProof(loaded, document);
       } catch (error) {
         if (!(error instanceof EyemindError)) throw error;
         [document, unreadable] = ['', error.message];
@@ -496,9 +485,6 @@ export function main(argv, io, { load = loadInputs } = {}) {
     }
     if (testChecks && (loaded.kind !== 'md' || loaded.request)) {
       throw new UsageError('--test-checks tests the checks of Logic Markdown (.md) inputs with questions');
-    }
-    if (qa && (loaded.kind !== 'md' || loaded.request)) {
-      throw new UsageError('--qa writes the questions and answers of Logic Markdown (.md) inputs with questions');
     }
     // An LS credential request writes a credential or a presentation, or with
     // --check-proof checks a presentation against a verifier's document.
@@ -535,10 +521,8 @@ export function main(argv, io, { load = loadInputs } = {}) {
     // Compiled inputs have larger default bounds.
     if (loaded.kind !== 'rdf') for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
-      const refused = (detail) => ({ valid: false, claims: 0, steps: 0, answers: [], halted: false, failures: [{ detail }], failureTerms: [null] });
-      let checked = unreadable === null ? checkProof(program, document, { goals }) : refused(unreadable);
-      const mistake = answersFile && checked.valid ? optional.mdQa.qaMistake(loaded, answersFile, document, inputs, options) : null;
-      if (mistake) checked = refused(mistake);
+      const checked = unreadable === null ? checkProof(program, document, { goals })
+        : { valid: false, claims: 0, steps: 0, answers: [], halted: false, failures: [{ detail: unreadable }], failureTerms: [null] };
       stdout(report(checked));
       // An invalid proof is a result, not an error: it has its own exit code.
       return checked.valid ? 0 : 2;
@@ -574,14 +558,6 @@ export function main(argv, io, { load = loadInputs } = {}) {
       const result = run(program, { ...options, proof: true });
       const describe = loaded.kind === 'ls-jsonld' ? explainLsJson : loaded.kind === 'md' ? optional.md.explainMd : optional.leExplain.explainLe;
       stdout(describe(loaded, result.proof, options));
-      if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return finished(result);
-    }
-    if (qa) {
-      // Every proof is checked before run returns it.
-      const result = run(program, { ...options, proof: true });
-      if (result.haltCode !== null) stderr(`eyemind: --qa: ${optional.mdQa.contradictionOf(loaded, result.halt)}\n`);
-      else stdout(optional.mdQa.writeQa(loaded, result.proof, inputs, { ...options, format: format ?? 'md' }));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return finished(result);
     }

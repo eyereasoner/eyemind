@@ -632,8 +632,7 @@ function read(text, file, program) {
     }
     rule = null;
   };
-  // The paragraph above a list of questions, which names them when it asks something.
-  let previous = null, paragraph = '';
+  let previous = null;
   for (const { line, kind, text: s, indented } of markdownLines(text)) {
     const at = { file, line, number };
     if (kind === 'unclosed') fail(at, 'unclosed code fence or comment');
@@ -646,9 +645,7 @@ function read(text, file, program) {
     const heading = /^(#{1,6})\s+(.+)$/.exec(s);
     if (heading) {
       finish();
-      paragraph = '';
       const title = heading[2].replace(/\s+#+$/, '');
-      if (heading[1] === '#') program.title ??= title;
       const meant = section && heading[1].length > 2 ? null : resembles(title);
       if (meant && (heading[1] !== '##' || title !== meant)) fail(at, 'write the heading as ## ' + meant);
       if (heading[1].length <= 2) {
@@ -706,15 +703,12 @@ function read(text, file, program) {
         condition(rule, item, at);
       } else if (section === 'Questions') {
         const variables = new Map();
-        program.questions.push({ goal: asked(item, at, variables, labels), variables, text: item, name: paragraph.endsWith('?') ? paragraph : null });
+        program.questions.push({ goal: asked(item, at, variables, labels), variables, text: item });
       } else if (section === 'Expectations') {
         if (!box) fail(at, 'expected [x] or [ ] before a ground relation');
         program.expectations.push({ goal: asked(whole(box[2], at), at, null, labels), expected: box[1] !== ' ', text: item });
       }
-    } else if (section) {
-      checkProse(s, at, section, { bullet: before?.bullet });
-      paragraph = before && paragraph ? paragraph + ' ' + s : s;
-    }
+    } else if (section) checkProse(s, at, section, { bullet: before?.bullet });
   }
   finish();
   // An address without another label is shown with the one of its reference.
@@ -745,7 +739,7 @@ function amountNames(inputs) {
 const relationKey = ({ name, args }) => (isProperty(name) ? name + ' ' + args.length : name);
 
 export function readPages(inputs) {
-  const data = { title: null, amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], expectations: [], roles: new Map(), labels: new Map(), files: 0 };
+  const data = { amounts: amountNames(inputs), relations: [], facts: [], rules: [], questions: [], checks: [], expectations: [], roles: new Map(), labels: new Map(), files: 0 };
   for (const [text, file] of inputs) read(text, file, data);
   // A property needs no item under ## Data: its triples are its facts.
   const properties = new Map();
@@ -928,7 +922,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
   // Project once per question. Independent names keep overlapping questions
   // separate even when their answers have the same values.
   const outputs = new Map();
-  for (const { goal, variables, text, name } of questions) {
+  for (const { goal, variables, text } of questions) {
     const key = '$answer:' + outputs.size;
     settled(goal, 'ask certain ' + text + ' or open ' + text);
     const shown = [...variables.values()];
@@ -941,7 +935,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     emit('forward', answer, [pattern], goal.at.line, goal.at.file);
     named(variables);
     emit('query', answer, [], null, null);
-    outputs.set(key, { text, name, shown, pattern, names: new Map([...variables].map(([label, variable]) => [variable.name, label.slice(1)])) });
+    outputs.set(key, { text, shown, pattern, names: new Map([...variables].map(([label, variable]) => [variable.name, label.slice(1)])) });
   }
   // A check splits the answers of its relation into those that meet its
   // conditions and the others. Both are asked, so a proof establishes them.
@@ -997,7 +991,7 @@ export function compileMd(inputs, rdf = [], logic = null, ask = null) {
     const { file, line } = program.sources[id - 1];
     return file + ': line ' + line + ': Logic Markdown: ' + message;
   };
-  return { kind: 'md', program, prefixes: {}, compiled: { title: data.title, outputs, checks: checked, witnesses, variables: names, open, selected: new Set(relations.map(({ name }) => name)), labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
+  return { kind: 'md', program, prefixes: {}, compiled: { outputs, checks: checked, witnesses, variables: names, open, selected: new Set(relations.map(({ name }) => name)), labels: data.labels, published: publishedIn(rdf, published, logic), items, switches: logic?.switches, files: inputs.map(([, file]) => String(file)) },
     text: '// Compiled from Logic Markdown to Logic Script.\n\n' + clauses.join('\n') + '\n' };
 }
 
@@ -1063,7 +1057,7 @@ export const question = (text) => text.replace(new RegExp(VALUES + '|[^"[<]+|.',
 });
 
 // The order of answers: the LS order of terms, with decimals among the numbers.
-export function compareAnswers(left, right) {
+function compareAnswers(left, right) {
   if (typeof left === 'string') return 0;
   for (const [i, l] of left.args.entries()) {
     const r = right.args[i];
@@ -1150,7 +1144,10 @@ export function answers(result, loaded, show = presenter(loaded)) {
     if (!output.shown.length) lines.push(found.length ? 'Yes.' : 'No.');
     else if (!found.length) lines.push('No answers.');
     else {
-      for (const answer of found.sort(compareAnswers)) lines.push('- ' + answerText(output, answer, show));
+      for (const answer of found.sort(compareAnswers)) {
+        const goal = answered(output, answer);
+        lines.push('- ' + describe(goal, show) + (goal.name === 'open_case' && goal.args[1] instanceof Struct ? ': ' + inCase(goal.args[1], show) : ''));
+      }
     }
   }
   const results = checkResults(result.answers, loaded);
@@ -1168,12 +1165,6 @@ export function answers(result, loaded, show = presenter(loaded)) {
     }
   }
   return lines.join('\n') + '\n';
-}
-
-// One answer as its question with the values filled in, and its case after a colon.
-export function answerText(output, answer, show) {
-  const goal = answered(output, answer);
-  return describe(goal, show) + (goal.name === 'open_case' && goal.args[1] instanceof Struct ? ': ' + inCase(goal.args[1], show) : '');
 }
 
 const MAX_FAILURES = 3, MAX_CLASHES = 10;
@@ -1337,15 +1328,21 @@ function premises({ program, compiled }, { by, uses }, show, known = () => new M
   return { uses: left, reasons, counted };
 }
 
-// The place of a rule, for a reader of the page.
-export const rulePlace = ({ compiled: { fileName = String } }, { file, line }) => ' (' + escape(fileName(file).replace(/[\r\n]+/g, ' ')) + ', line ' + line + ')';
-
-// The evidence of a checked proof: a function from claims to the lines that explain them.
-// Follow only the steps reachable from the claims. A shared premise needs
-// just one explanation, even when many paths reach it.
-export function evidenceOf(loaded, { certificate, stepOf, goals }, show) {
-  const { program } = loaded, { published, switches } = loaded.compiled;
-  const explained = ({ name }) => name?.startsWith('$md:') || ['rdf', 'ent_report', 'odrl_input', 'never', 'certain'].includes(name);
+// Follow only the steps reachable from answers. A shared premise needs
+// just one explanation, even when many paths reach it. A question without an
+// answer gets the conditions that fail, which the check found complete.
+export function explainMd(loaded, document, options = {}) {
+  const report = checkProof(loaded.program, document);
+  if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
+  const { claims, certificate, stepOf, goals } = readProof(document);
+  const { program } = loaded, show = presenter(loaded);
+  const halted = claims.includes('false') ? stepOf('false') : null;
+  const lines = [answers(report, loaded, show).trimEnd()];
+  const asked = claims.filter((claim) => !checkClaim(claim));
+  if (asked.length) lines.push('', '## Evidence', '');
+  const pending = claims.includes('false') ? [] : asked.flatMap((claim) => stepOf(claim).uses);
+  const { published, switches } = loaded.compiled;
+  const shown = new Set(), explained = ({ name }) => name?.startsWith('$md:') || ['rdf', 'ent_report', 'odrl_input', 'never', 'certain'].includes(name);
   let known = null;
   const facts = () => (known ??= Map.groupBy([...program.sources.filter(({ kind }) => kind === 'fact').map(({ head }) => head), ...goals()].filter(({ name }) => name?.startsWith('$md:')), ({ name }) => name));
   const given = (statements) => statements.map((term) => describe(term, show)).join('; ');
@@ -1354,68 +1351,53 @@ export function evidenceOf(loaded, { certificate, stepOf, goals }, show) {
     const by = goal.name === 'cases:clause' && stepOf(goal)?.by;
     return by && program.byId.get(Number(by.args[0])).origin === 0 ? properListItems(goal.args[1])[0] : goal;
   };
-  return (claims) => {
-    const lines = [], shown = new Set(), halted = claims.includes('false') ? stepOf('false') : null;
-    const pending = halted ? [] : claims.flatMap((claim) => stepOf(claim).uses);
-    const [contradiction] = claims.includes('false') ? stepOf('false').uses.filter(({ name }) => name === 'cases:connected') : [];
-    if (contradiction) {
-      const statements = connectedStatements(contradiction).map(plainly);
-      lines.push('- No case is left, given ' + given(statements) + '.');
-      pending.push(...statements);
-    } else if (halted && fuseText(loaded, halted, show)) {
-      const { uses, counted } = premises(loaded, halted, show, facts);
-      pending.push(...uses.filter(explained), ...counted);
-    } else if (claims.includes('false')) {
-      const triples = stepOf('false').uses.filter(isTriple);
-      lines.push('- ' + switches + ' finds a contradiction' + (triples.length ? ' in ' + given(triples) : '') + '.');
-      pending.push(...triples);
+  const [contradiction] = claims.includes('false') ? stepOf('false').uses.filter(({ name }) => name === 'cases:connected') : [];
+  if (contradiction) {
+    const statements = connectedStatements(contradiction).map(plainly);
+    lines.push('- No case is left, given ' + given(statements) + '.');
+    pending.push(...statements);
+  } else if (halted && fuseText(loaded, halted, show)) {
+    const { uses, counted } = premises(loaded, halted, show, facts);
+    pending.push(...uses.filter(explained), ...counted);
+  } else if (claims.includes('false')) {
+    const triples = stepOf('false').uses.filter(isTriple);
+    lines.push('- ' + switches + ' finds a contradiction' + (triples.length ? ' in ' + given(triples) : '') + '.');
+    pending.push(...triples);
+  }
+  for (const goal of pending) {
+    const key = write(goal);
+    if (shown.has(key)) continue;
+    shown.add(key);
+    const label = describe(goal, show);
+    if (goal.name === 'certain' || goal.name === 'open_case') {
+      const [about] = goal.args;
+      const statements = caseStatements(certificate, about)?.map(plainly);
+      if (!statements) lines.push('- ' + label + ' because it holds without alternatives.');
+      else if (goal.name === 'certain') lines.push('- ' + label + ' in every case, given ' + given(statements) + '.');
+      else lines.push('- ' + label + ' in the case ' + inCase(goal.args[1], show) + ', given ' + given(statements) + '.');
+      pending.push(...(statements ?? [about]));
+      continue;
     }
-    for (const goal of pending) {
-      const key = write(goal);
-      if (shown.has(key)) continue;
-      shown.add(key);
-      const label = describe(goal, show);
-      if (goal.name === 'certain' || goal.name === 'open_case') {
-        const [about] = goal.args;
-        const statements = caseStatements(certificate, about)?.map(plainly);
-        if (!statements) lines.push('- ' + label + ' because it holds without alternatives.');
-        else if (goal.name === 'certain') lines.push('- ' + label + ' in every case, given ' + given(statements) + '.');
-        else lines.push('- ' + label + ' in the case ' + inCase(goal.args[1], show) + ', given ' + given(statements) + '.');
-        pending.push(...(statements ?? [about]));
-        continue;
-      }
-      const step = stepOf(goal);
-      // A contradiction can stop the run before the proof records this step.
-      if (!step && goal.name === 'cases:clause') continue;
-      if (isTriple(goal)) {
-        const triples = step?.uses.filter(isTriple) ?? [], source = published.get(key);
-        lines.push('- ' + label + (source ? ' is given in ' + escape(source) : triples.length ? ' follows from ' + given(triples) + ' with ' + switches : ' is a result of ' + switches) + '.');
-        if (!source) pending.push(...triples);
-        continue;
-      }
-      if (!step?.uses.length) lines.push('- ' + label + (published.has(key) ? ' is given in ' + escape(published.get(key).replace(/[\r\n]+/g, ' ')) + '.' : ' is a given fact.'));
-      else {
-        const id = Number(step.by.args[0]);
-        const source = program.sources[(program.byId.get(id).origin || id) - 1];
-        const { uses, reasons, counted } = premises(loaded, step, show, facts);
-        pending.push(...counted);
-        lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + rulePlace(loaded, source) + '.');
-        pending.push(...uses.filter(explained));
-      }
+    const step = stepOf(goal);
+    // A contradiction can stop the run before the proof records this step.
+    if (!step && goal.name === 'cases:clause') continue;
+    if (isTriple(goal)) {
+      const triples = step?.uses.filter(isTriple) ?? [], source = published.get(key);
+      lines.push('- ' + label + (source ? ' is given in ' + escape(source) : triples.length ? ' follows from ' + given(triples) + ' with ' + switches : ' is a result of ' + switches) + '.');
+      if (!source) pending.push(...triples);
+      continue;
     }
-    return lines;
-  };
-}
-
-// The answers with the evidence for them. A question without an answer gets
-// the conditions that fail, which the check found complete.
-export function explainMd(loaded, document, options = {}) {
-  const report = checkProof(loaded.program, document);
-  if (!report.valid) throw new EyemindError('cannot explain an invalid Logic Markdown proof');
-  const proof = readProof(document), { claims } = proof, show = presenter(loaded);
-  const lines = [answers(report, loaded, show).trimEnd()];
-  const asked = claims.filter((claim) => !checkClaim(claim));
-  if (asked.length) lines.push('', '## Evidence', '', ...evidenceOf(loaded, proof, show)(asked));
+    if (!step?.uses.length) lines.push('- ' + label + (published.has(key) ? ' is given in ' + escape(published.get(key).replace(/[\r\n]+/g, ' ')) + '.' : ' is a given fact.'));
+    else {
+      const id = Number(step.by.args[0]);
+      const source = program.sources[(program.byId.get(id).origin || id) - 1];
+      const { uses, reasons, counted } = premises(loaded, step, show, facts);
+      pending.push(...counted);
+      const place = ' (' + escape(source.file.replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ').';
+      lines.push('- ' + label + (reasons.length ? ' follows from ' + reasons.join(' and ') : ' is stated') + place);
+      pending.push(...uses.filter(explained));
+    }
+  }
   const answered = new Set(claims.map((claim) => claim.name ?? claim));
   const unanswered = claims.includes('false') ? [] : [...loaded.compiled.outputs].filter(([key]) => !answered.has(key)).map(([, output]) => output);
   if (unanswered.length) lines.push('', '## Why not', '', ...reasonsAgainst(loaded, unanswered, options, show));

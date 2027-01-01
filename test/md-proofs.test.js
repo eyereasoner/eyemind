@@ -6,9 +6,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fullLinks } from '../src/md-lines.js';
-import { checkProof, mdToProof, proofToMd, run } from '../src/index.js';
+import { checkProof, loadText, mdToProof, proofToMd, run } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
-import { hasRole } from '../src/md.js';
+import { explainMd, hasRole, writeMd } from '../src/md.js';
 import { loadCases } from '../md-conformance/run.js';
 import { readTerms } from '../src/reader.js';
 import { write } from '../src/writer.js';
@@ -28,8 +28,8 @@ function statements(proof) {
   return claims < 0 ? all.sort() : [...all.slice(0, claims).sort(), ...all.slice(claims)];
 }
 
-function roundTrip(inputs, name, options) {
-  const { loaded, proof } = proved(inputs, options), document = proofToMd(loaded, proof), back = mdToProof(loaded, document);
+function roundTrip(inputs, name, options, made = proved(inputs, options)) {
+  const { loaded, proof } = made, document = proofToMd(loaded, proof), back = mdToProof(loaded, document);
   assert.deepEqual(statements(back), statements(proof), name);
   assert.ok(checkProof(loaded.program, back).valid, name);
   return document;
@@ -40,11 +40,17 @@ const discount = example('discount-md.md');
 const CASES = '## Rules\n\n### green(car) or blue(car)\n\n### bright(?c) if\n\n- green(?c)\n\n## Questions\n\n- certain bright(car)\n- open blue(car)\n';
 
 export const tests = {
-  'the Logic Markdown proof of every conformance case holds its whole LS proof'() {
+  'every conformance case has a standalone LS translation, a checked explanation, and a Logic Markdown proof that holds its whole LS proof'() {
     for (const item of loadCases().filter(({ exit, args }) => (exit === 0 || exit === 65) && !args.startsWith('--stream-messages'))) {
       const { inputs, options } = caseInputs(item);
-      // A page about private facts writes its own documents, no proof.
-      if (!hasRole(inputs)) roundTrip(inputs, item.name, options);
+      if (hasRole(inputs)) continue; // it writes its own documents, no proof
+      const loaded = loadInputs(inputs, null, options), result = run(loaded.program, LIMITS);
+      roundTrip(inputs, item.name, options, { loaded, proof: result.proof });
+      if (item.exit !== 0) continue;
+      assert.equal(writeMd(result, loaded), item.stdout, item.name);
+      // Both end with the addresses of their own links.
+      assert.ok(fullLinks(explainMd(loaded, result.proof)).startsWith(fullLinks(item.stdout)), item.name);
+      assert.deepEqual(run(loadText(loaded.text)).answers, result.answers, item.name);
     }
   },
 

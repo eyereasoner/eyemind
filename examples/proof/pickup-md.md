@@ -28,7 +28,7 @@
 
 ### question 1(1712, Express, 1734, 1735, 1750)
 
-Clause 13, line 78:
+Clause 13, line 76:
 
 ?train = 1712, ?bus = Express, ?atStop = 1734, ?busLeaves = 1735, ?atSchool = 1750
 
@@ -105,7 +105,7 @@ Clause 11, line 63:
 
 ### question 2(Local, I reach the stop after the bus leaves, 1736, 1728)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
 ?bus = Local, ?reason = I reach the stop after the bus leaves, ?arrival = 1736, ?deadline = 1728
 
@@ -125,7 +125,7 @@ Clause 8, line 39:
 
 ### question 2(Express, I reach the stop after the bus leaves, 1736, 1735)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
 ?bus = Express, ?reason = I reach the stop after the bus leaves, ?arrival = 1736, ?deadline = 1735
 
@@ -145,7 +145,7 @@ Clause 8, line 39:
 
 ### question 2(Riverside, I reach school after it closes, 1803, 1800)
 
-Clause 15, line 82:
+Clause 15, line 77:
 
 ?bus = Riverside, ?reason = I reach school after it closes, ?arrival = 1803, ?deadline = 1800
 
@@ -213,7 +213,7 @@ Clause 9, line 45:
 
 ### check 1 holds(1712, Express, 1734, 1735, 1750)
 
-Clause 17, line 89:
+Clause 17, line 84:
 
 ?train = 1712, ?bus = Express, ?atStop = 1734, ?busLeaves = 1735, ?atSchool = 1750, ?closing = 1800, ?departure = ?A, ?anyBus = ?B, ?stop = ?C, ?leaves = ?D, ?arrives = ?E, `List0` = \[1705, 1705, 1712\], `Total0` = 1712
 
@@ -246,7 +246,7 @@ Clause 211:
 
 ### check 2 holds(1705, 1720, 1726)
 
-Clause 21, line 100:
+Clause 21, line 95:
 
 ?train = 1705, ?arrived = 1720, ?atStop = 1726, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = \[\[Express, 1726, 1735, 1750\], \[Local, 1726, 1728, 1756\]\], `Total1` = 2, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 1
 
@@ -261,7 +261,7 @@ Clause 21, line 100:
 
 ### check 2 holds(1712, 1728, 1734)
 
-Clause 21, line 100:
+Clause 21, line 95:
 
 ?train = 1712, ?arrived = 1728, ?atStop = 1734, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = \[\[Express, 1734, 1735, 1750\]\], `Total1` = 1, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Local, I reach the stop after the bus leaves, 1734, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 2
 
@@ -276,7 +276,7 @@ Clause 21, line 100:
 
 ### check 2 holds(1720, 1730, 1736)
 
-Clause 21, line 100:
+Clause 21, line 95:
 
 ?train = 1720, ?arrived = 1730, ?atStop = 1736, ?bus = ?F, ?leaves = ?G, ?atSchool = ?H, `List0` = \[\[Express, 1735, 1750\], \[Local, 1728, 1756\], \[Riverside, 1740, 1803\]\], `Total0` = 3, ?anyBus = ?I, ?stop = ?J, ?departure = ?K, ?time = ?L, `List1` = "\[\]", `Total1` = 0, ?otherBus = ?M, ?reason = ?N, ?arrival = ?O, ?deadline = ?P, `List2` = \[\[Express, I reach the stop after the bus leaves, 1736, 1735\], \[Local, I reach the stop after the bus leaves, 1736, 1728\], \[Riverside, I reach school after it closes, 1803, 1800\]\], `Total2` = 3
 

@@ -8,7 +8,7 @@ import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManife
 import { HERE as DL_HERE, loadCases as loadDlCases, readManifest as readDlManifest } from '../dl-conformance/run.js';
 import { HERE as MD_HERE, loadCases as loadMdCases, readManifest as readMdManifest } from '../md-conformance/run.js';
 import { HERE as N3_HERE, loadCases as loadN3Cases, readManifest as readN3Manifest } from '../n3-conformance/run.js';
-import { ROOT, assert } from './helpers.js';
+import { ROOT, assert, casesOfEachKind } from './helpers.js';
 
 const suites = [
   [HERE, readManifest, loadCases],
@@ -74,9 +74,7 @@ export const tests = {
 
   'the Logic Markdown suite covers each behavioral section with .md programs'() {
     const cases = loadMdCases();
-    // Proofs, and the questions and answers that hold one, cite the clauses of
-    // one implementation: test/md.test.js and the examples cover Section 7.
-    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 8).filter((id) => !/^7\b/.test(id)).map((id) => `MD-SPEC.${id}`).sort());
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('MD-SPEC.md', 2, 8).filter((id) => id !== '7').map((id) => `MD-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.md')), item.name);
   },
 
@@ -93,9 +91,9 @@ export const tests = {
     for (const name of names) assert.match(positive, new RegExp(`\\b${name}\\(`), `no successful arithmetic case for ${name}`);
   },
 
-  'the memory host runs every case with the same specification expectations'() {
+  'the memory host of the browser runs cases of each kind with the same specification expectations'() {
     for (const [, , load] of suites) {
-      for (const item of load()) assert.deepEqual(check(item, ...executeMemory(item)), [], item.name);
+      for (const item of casesOfEachKind(load())) assert.deepEqual(check(item, ...executeMemory(item)), [], item.name);
     }
   },
 

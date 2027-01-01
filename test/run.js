@@ -37,6 +37,7 @@ import { SECTIONS, SECTION_INFO, selectTests } from './selection.js';
 import { collect, jobsOf, outcomeOf, postponed, problemOf, takeJobs } from './divided.js';
 import { VERSION } from '../src/index.js';
 import { check, execute, shellSplit } from '../ls-conformance/run.js';
+import { casesOfEachKind } from './helpers.js';
 import { isScriptCase } from '../ls-conformance/script-cli.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
 import { writeEarlReports } from '../tools/earl.js';
@@ -290,29 +291,12 @@ function runInProcess(reporter, cases) {
   }
 }
 
-// The cases that run through the command. The conformance section has already
-// run every case in process through the same main(); a process adds only what
-// bin/eyemind.js does with its arguments, standard streams and exit code. So
-// by default these are every case tagged README.command-line and the first case
-// of each kind (case file, exit code, standard input or not, standard error setting).
-// EYEMIND_CLI_ALL=1, as CI sets it, runs them all.
-function throughCommand(cases) {
-  if (process.env.EYEMIND_CLI_ALL === '1') return cases;
-  const kinds = new Set();
-  return cases.filter((item) => {
-    const kind = [item.path, item.exit, item.stdin !== null, item.stderr].join('\0');
-    const first = !kinds.has(kind);
-    kinds.add(kind);
-    return item.spec.split(/,\s*/).includes('README.command-line') || first;
-  });
-}
-
 // Cases run through the actual command, each in a process and directory of
 // its own. Results retain case order; bounded concurrency keeps process
 // startup from dominating the suite.
 async function runThroughCommandLine(reporter, jobs) {
   const all = casesFor(reporter, Object.values(SECTION_INFO).flatMap(({ load }) => load ? load() : []));
-  const cases = throughCommand(all);
+  const cases = casesOfEachKind(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
   }
