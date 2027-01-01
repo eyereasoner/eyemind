@@ -2,7 +2,7 @@
 
 ```text
 Title:      The art of eyemind: rules, answers and proofs anyone can check
-Version:    eyemind 1.5.5
+Version:    eyemind 1.5.6
 Date:       2027-01-01
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
