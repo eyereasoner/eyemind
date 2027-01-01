@@ -318,6 +318,7 @@ and language code, as in `socrates-en.le`, `socrates-nl.le` and `socrates-es.le`
 - [Integer and float arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/arithmetic-pl) (Prolog) — Exact integers and floats side by side give integer divisions, roundings, bit operations, extrema of a large integer and a float, and a trigonometric round trip
 - [Integer partitions](https://eyereasoner.github.io/eyemind/examples/deck/integer-partitions-pl) (Prolog) — A tabled recurrence on the largest part counts partitions exactly, p(12) = 77 and p(15) = 176, and an aggregate sums p(1) to p(8)
 - [Interval relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
+- [Is there a fair way to vote?](https://eyereasoner.github.io/eyemind/examples/deck/fair-vote-md) (Logic Markdown) — Two voters and three dishes show Arrow's theorem: in every voting rule that meets three reasonable demands, one voter is a dictator
 - [Kaprekar's 6174](https://eyereasoner.github.io/eyemind/examples/deck/kaprekar) (Logic Script) — Every four-digit Kaprekar routine reaches 6174 within seven steps
 - [Lagrange's theorem and the cosets of S3](https://eyereasoner.github.io/eyemind/examples/deck/lagrange-cosets-pl) (Prolog) — The three left cosets of a two-element subgroup of S3 confirm Lagrange's identity 6 = 2 × 3 with counts and show the subgroup is not normal
 - [Lists](https://eyereasoner.github.io/eyemind/examples/deck/lists) (Logic Script) — Concatenation, mapping and summation

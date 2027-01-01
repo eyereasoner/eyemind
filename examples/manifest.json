@@ -1915,6 +1915,11 @@
     "description": "Count to five, call the rest many, and check that the laws of arithmetic survive while one contradiction stays with the largest number"
   },
   {
+    "name": "fair-vote-md",
+    "files": ["fair-vote-md.md"],
+    "description": "Two voters and three dishes show Arrow's theorem: in every voting rule that meets three reasonable demands, one voter is a dictator"
+  },
+  {
     "name": "library-loans-md",
     "files": ["library-loans-md.md", "data/library-loans-md.ttl"],
     "description": "Published loans in RDF join the fee on a page, which finds the overdue loan and what a lost copy would cost"

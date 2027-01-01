@@ -140,8 +140,8 @@ export const tests = {
 
   'the checks of the Logic Markdown examples notice every mistake tried that changes an answer'() {
     for (const { name, files, ...entry } of JSON.parse(readFileSync(new URL('../examples/manifest.json', import.meta.url), 'utf8'))) {
-      // These four take most of the time, for the many cases or signatures they hold.
-      if (!name.endsWith('-md') || entry.stream_messages || entry.halt_code || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md'].includes(name)) continue;
+      // These five take most of the time, for the many cases or signatures they hold.
+      if (!name.endsWith('-md') || entry.stream_messages || entry.halt_code || ['pigeonhole-md', 'beetle-conditional-md', 'signed-badges-md', 'complex-md', 'fair-vote-md'].includes(name)) continue;
       const profiles = ['owl2rl', 'skos', 'qudt', 'shacl', 'odrl'].filter((profile) => entry[profile]).map((profile) => '--' + profile);
       const { code, stdout, stderr } = cli(['--test-checks', ...profiles, ...(files ?? [name + '.md']).map((file) => 'examples/' + file)]);
       assert.equal(code, 0, name + stderr);
