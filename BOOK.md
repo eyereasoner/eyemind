@@ -2,8 +2,8 @@
 
 ```text
 Title:      The art of eyemind: rules, answers and proofs anyone can check
-Version:    eyemind 1.5.12
-Date:       2027-01-01
+Version:    eyemind 1.5.13
+Date:       2027-01-02
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
