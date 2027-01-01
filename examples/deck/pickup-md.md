@@ -175,7 +175,8 @@ arrive, but it gets me to school three minutes late. The result assumes
 the times in the facts, including the walk.
 
 The [questions and answers](https://github.com/eyereasoner/eyemind/blob/main/examples/qa/pickup-md.md) can also
-travel in one file, where each answer has its explanation and the proof stands at the end. Anyone who has
+travel in one file, where each answer has its explanation and the proof stands at the end.
+[Make that file in the playground](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md&mode=--qa) with **Run**. Anyone who has
 this page can check that file: an answer or explanation that was changed on the way makes the check fail.
 For websites and datasets there is the same content as
 [Schema.org data](https://github.com/eyereasoner/eyemind/blob/main/examples/qa/pickup-md.jsonld).

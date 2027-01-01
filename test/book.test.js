@@ -131,7 +131,10 @@ export const tests = {
         const [place, hash = ''] = target.slice(SITE.length).split('#');
         const page = place.split('?')[0];
         if (page === 'playground/' && hash.startsWith('example=')) {
-          assert.ok(examples.has(hash.slice('example='.length)), `${where}: no such example`);
+          // The link can also choose the output and its format.
+          const chosen = new URLSearchParams(hash), choices = { mode: chosen.get('mode'), format: chosen.get('to') };
+          assert.ok(examples.has(chosen.get('example')), `${where}: no such example`);
+          for (const [name, value] of Object.entries(choices)) assert.ok(value === null || read('playground/index.html').includes(`name="${name}" value="${value}"`), `${where}: no such ${name}`);
           continue;
         }
         [file, fragment] = [sitePage(page), hash];

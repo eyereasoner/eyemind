@@ -203,7 +203,10 @@ Logic Markdown and Notation3.
 
 The playground runs the reasoner in your own browser. **Share link** copies
 a link that contains your program, its options and a loaded proof, so a
-colleague who opens it sees what you see. For inputs too long for a link,
+colleague who opens it sees what you see. A link to an example can also choose
+the output and its format, as in
+[`#example=pickup-md&mode=--qa`](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md&mode=--qa),
+with `&to=json-ld` for another format. For inputs too long for a link,
 **Create Gist share** uploads them to an unlisted GitHub Gist, which anyone
 with the link can read.
 

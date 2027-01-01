@@ -46,8 +46,18 @@
       .field { display: grid; gap: 0.3rem; }
       .field > span, .field > label { font-size: 0.85rem; font-weight: 600; }
       .options-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 0.75rem; }
-      .output-mode { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem; }
-      .output-mode select { flex: 1; }
+      /* Every choice stays in view, and one that does not fit the input is dimmed. */
+      .choices { display: flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; margin: 0; border: 0; padding: 0; }
+      .choices legend { margin-bottom: 0.3rem; font-size: 0.85rem; font-weight: 600; }
+      .choices .hint { flex-basis: 100%; margin: 0.1rem 0 0; }
+      .choice { position: relative; display: inline-flex; }
+      .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .choice span { display: inline-flex; align-items: center; min-height: 30px; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.15rem 0.55rem; font: 0.82rem/1.3 ui-monospace, monospace; }
+      .choice input:hover:not(:disabled) + span { border-color: var(--accent); }
+      .choice input:checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
+      .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .choice input:disabled { cursor: default; }
+      .choice input:disabled:not(:checked) + span { border-style: dashed; color: #9ca3af; }
       .wide { grid-column: 1 / -1; }
       .flags { gap: 0.8rem 1.5rem; }
       .toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
@@ -61,7 +71,7 @@
       .options-card h2 { margin-bottom: 0.5rem; }
       .options-card .flags { margin-top: 0.5rem; gap: 0.25rem 1rem; }
       .options-card .toggle { min-height: 32px; }
-      .options-card input[type="text"], .options-card input[type="number"], .options-card select { min-height: 34px; padding: 0.35rem 0.5rem; font-size: 0.9rem; }
+      .options-card input[type="text"], .options-card input[type="number"] { min-height: 34px; padding: 0.35rem 0.5rem; font-size: 0.9rem; }
       .output-card { grid-area: output; }
       .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem; }
       .panel-heading h2 { margin: 0; margin-right: auto; }
@@ -165,7 +175,8 @@
         .markdown th, .markdown td { padding-inline: 0.4rem; font-size: 0.85rem; }
         .url-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
         button, select, input[type="search"], input[type="text"], input[type="url"], input[type="number"] { min-height: 44px; font-size: 16px; }
-        .options-card input[type="text"], .options-card input[type="number"], .options-card select { min-height: 44px; font-size: 16px; }
+        .options-card input[type="text"], .options-card input[type="number"] { min-height: 44px; font-size: 16px; }
+        .choice span { min-height: 44px; padding-inline: 0.7rem; }
         .options-card .toggle { min-height: 44px; }
         .toggle { min-height: 44px; }
         .flags { gap: 0 1rem; }
@@ -258,19 +269,41 @@
         <section class="card options-card" aria-labelledby="options-heading">
           <h2 id="options-heading">Options</h2>
           <div class="options-fields">
-            <label class="field output-mode" for="mode"><span>Output</span>
-              <select id="mode">
-                <option value="">Conclusions (default)</option>
-                <option value="--proof">--proof · Proof document</option>
-                <option value="--prove-and-check">--prove-and-check · Checked answers</option>
-                <option value="--check-proof">--check-proof FILE · Check a saved proof</option>
-                <option value="--unused">--unused · Clauses that make no difference</option>
-                <option value="--explain">--explain · Explain LE, Logic Markdown or LS in JSON-LD answers</option>
-                <option value="--qa">--qa · Logic Markdown questions with answers, explanations and proof</option>
-                <option value="--test-checks">--test-checks · Mistakes that no Logic Markdown check notices</option>
-                <option value="--stream-messages">--stream-messages · Independent RDF Messages</option>
-              </select>
-            </label>
+            <fieldset class="choices wide" id="mode" aria-describedby="mode-hint"><legend>Output</legend>
+              <label class="choice" title="The conclusions or answers of the program"><input type="radio" name="mode" value="" checked /><span>conclusions</span></label>
+              <label class="choice" title="A proof of the conclusions"><input type="radio" name="mode" value="--proof" /><span>--proof</span></label>
+              <label class="choice" title="The answers with a proof that is checked at once"><input type="radio" name="mode" value="--prove-and-check" /><span>--prove-and-check</span></label>
+              <label class="choice" title="Check a saved proof against the program"><input type="radio" name="mode" value="--check-proof" /><span>--check-proof FILE</span></label>
+              <label class="choice" title="Explain the answers of Logic Markdown, Logical English or Logic Script"><input type="radio" name="mode" value="--explain" /><span>--explain</span></label>
+              <label class="choice" title="Logic Markdown questions with answers, explanations and proof in one document"><input type="radio" name="mode" value="--qa" /><span>--qa</span></label>
+              <label class="choice" title="Mistakes that no check of a Logic Markdown page notices"><input type="radio" name="mode" value="--test-checks" /><span>--test-checks</span></label>
+              <label class="choice" title="Clauses that make no difference to the conclusions"><input type="radio" name="mode" value="--unused" /><span>--unused</span></label>
+              <label class="choice" title="Run the rules for each RDF message apart"><input type="radio" name="mode" value="--stream-messages" /><span>--stream-messages</span></label>
+              <p class="hint" id="mode-hint"></p>
+            </fieldset>
+            <fieldset class="choices wide" id="format"><legend>--to FORMAT</legend>
+              <label class="choice" title="The default of eyemind for this input; proofs of a Logic Markdown page are Logic Markdown too"><input type="radio" name="format" value="" checked /><span>automatic</span></label>
+              <label class="choice" title="Logic Markdown"><input type="radio" name="format" value="md" /><span>md</span></label>
+              <label class="choice" title="Logical English"><input type="radio" name="format" value="le" /><span>le</span></label>
+              <label class="choice" title="Prolog"><input type="radio" name="format" value="pl" /><span>pl</span></label>
+              <label class="choice" title="Datalog"><input type="radio" name="format" value="dl" /><span>dl</span></label>
+              <label class="choice" title="Notation3"><input type="radio" name="format" value="n3" /><span>n3</span></label>
+              <label class="choice" title="Logic Script terms as text"><input type="radio" name="format" value="eyemind" /><span>eyemind</span></label>
+              <label class="choice" title="A proof or check report as Logic Script in JSON-LD"><input type="radio" name="format" value="ls-jsonld" /><span>ls-jsonld</span></label>
+              <label class="choice" title="RDF in Turtle"><input type="radio" name="format" value="turtle" /><span>turtle</span></label>
+              <label class="choice" title="RDF in TriG"><input type="radio" name="format" value="trig" /><span>trig</span></label>
+              <label class="choice" title="RDF in N-Triples"><input type="radio" name="format" value="n-triples" /><span>n-triples</span></label>
+              <label class="choice" title="RDF in N-Quads"><input type="radio" name="format" value="n-quads" /><span>n-quads</span></label>
+              <label class="choice" title="RDF in RDF/XML"><input type="radio" name="format" value="rdf-xml" /><span>rdf-xml</span></label>
+              <label class="choice" title="RDF in JSON-LD, or Schema.org data with --qa"><input type="radio" name="format" value="json-ld" /><span>json-ld</span></label>
+              <label class="choice" title="RDF in YAML-LD"><input type="radio" name="format" value="yaml-ld" /><span>yaml-ld</span></label>
+              <label class="choice" title="CBOR-LD, a binary file to save"><input type="radio" name="format" value="cbor-ld" /><span>cbor-ld</span></label>
+              <label class="choice" title="RDF in Jelly, a binary file to save"><input type="radio" name="format" value="jelly" /><span>jelly</span></label>
+              <label class="choice" title="SPARQL results in JSON"><input type="radio" name="format" value="sparql-json" /><span>sparql-json</span></label>
+              <label class="choice" title="SPARQL results in XML"><input type="radio" name="format" value="sparql-xml" /><span>sparql-xml</span></label>
+              <label class="choice" title="SELECT results in CSV"><input type="radio" name="format" value="csv" /><span>csv</span></label>
+              <label class="choice" title="SELECT results in TSV"><input type="radio" name="format" value="tsv" /><span>tsv</span></label>
+            </fieldset>
             <label class="field wide" for="goal"><span>--goal GOAL</span><input id="goal" type="text" placeholder="Ask a goal, such as type(X, 'mortal')" spellcheck="false" autocapitalize="off" /></label>
             <label class="field" for="max-depth"><span>--max-depth N</span><input id="max-depth" type="number" min="1" step="1" placeholder="1000000 (default)" /></label>
             <label class="field" for="max-inferences"><span>--max-inferences N</span><input id="max-inferences" type="number" min="1" step="1" placeholder="Default for input format" /></label>
@@ -600,12 +633,24 @@
       const logicFlags = ['odrl', 'owl2rl', 'qudt', 'skos', 'shacl', 'tabling'];
       const gistTokenKey = 'eyemind.playground.github.gistToken.v1';
       const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--qa', '--test-checks', '--stream-messages'];
+      // The output and its format are groups of buttons that read and set like a menu.
+      for (const id of ['mode', 'format']) {
+        const buttons = [...byId(id).querySelectorAll('input')];
+        Object.defineProperty(byId(id), 'value', {
+          get: () => buttons.find((button) => button.checked)?.value ?? '',
+          set: (value) => { for (const button of buttons) button.checked = button.value === value; },
+        });
+      }
+      const formats = [...byId('format').querySelectorAll('input')].map((button) => button.value);
+      const extensions = { turtle: 'ttl', trig: 'trig', 'n-triples': 'nt', 'n-quads': 'nq', 'rdf-xml': 'rdf', 'json-ld': 'jsonld', 'yaml-ld': 'yamlld', 'cbor-ld': 'cborld', jelly: 'jelly',
+        eyemind: 'js', 'ls-jsonld': 'jsonld', 'sparql-json': 'srj', 'sparql-xml': 'srx' };
       let examples = [];
       let activeExample = '';
       let source = { name: '-', text: defaultProgram };
       let originalExample = null;
       let proofName = 'proof.js';
       let outputName = 'output.js';
+      let outputBytes = []; // of a binary format
       let restoring = false;
       let busy = false;
       let sharing = false;
@@ -699,10 +744,29 @@
         updateOptions();
       }
 
+      // The values of --to that fit the input and the chosen output.
+      function fittingFormats() {
+        const mode = byId('mode').value, name = filePath(source.name), own = name.match(/\.(md|le|pl|dl)$/i)?.[1].toLowerCase(), goal = byId('goal').value.trim();
+        if (['--proof', '--prove-and-check', '--check-proof'].includes(mode)) {
+          if (mode !== '--proof' && byId('json').checked) return [];
+          return [...(own === 'md' && !goal ? ['md'] : []), 'eyemind', 'ls-jsonld', 'cbor-ld'];
+        }
+        if (mode === '--qa') return own === 'md' ? ['md', 'json-ld'] : [];
+        if (!['', '--stream-messages'].includes(mode)) return [];
+        if (own) return goal ? ['eyemind'] : [own, 'eyemind'];
+        if (/\.ru$/i.test(name)) return ['trig', 'n-quads'];
+        const rdf = ['turtle', 'trig', 'n-triples', 'n-quads', 'yaml-ld', 'jelly', ...(mode ? [] : ['rdf-xml', 'json-ld', 'cbor-ld'])];
+        if (/\.rq$/i.test(name) && !goal) {
+          const form = source.text.replace(/<[^<>\s]*>|#.*/g, '').match(/\b(?:SELECT|ASK|CONSTRUCT|DESCRIBE)\b/i)?.[0].toUpperCase();
+          return form === 'SELECT' ? ['sparql-json', 'sparql-xml', 'csv', 'tsv'] : form === 'ASK' ? ['sparql-json', 'sparql-xml'] : rdf;
+        }
+        return ['eyemind', ...rdf, ...(/\.n3$/i.test(name) && !goal ? ['n3'] : [])];
+      }
+
       // Logic Markdown has its proofs and check reports in Logic Markdown.
       function writesMarkdownProof() {
         const mode = byId('mode').value;
-        return ['--proof', '--prove-and-check', '--check-proof'].includes(mode) && isMarkdown(source.name) &&
+        return ['', 'md'].includes(byId('format').value) && ['--proof', '--prove-and-check', '--check-proof'].includes(mode) && isMarkdown(source.name) &&
           !byId('goal').value.trim() && !(byId('json').checked && mode !== '--proof');
       }
 
@@ -716,7 +780,8 @@
         if (mode === '--check-proof' || mode === '--prove-and-check') {
           if (byId('json').checked) args.push('--json');
         }
-        if (writesMarkdownProof()) args.push('--to', 'md');
+        const format = writesMarkdownProof() ? 'md' : byId('format').value;
+        if (format) args.push('--to', format);
         if (byId('stats').checked && mode !== '--check-proof') args.push('--stats');
         for (const id of logicFlags) if (byId(id).checked && (id !== 'tabling' || tablingApplies())) args.push('--' + id);
         const goal = byId('goal').value.trim();
@@ -747,6 +812,10 @@
         const mode = byId('mode').value;
         const checking = mode === '--check-proof' || mode === '--prove-and-check';
         byId('proof-panel').hidden = mode !== '--check-proof';
+        byId('mode-hint').textContent = byId('mode').querySelector('input:checked')?.closest('label').title ?? '';
+        const fitting = ['', ...fittingFormats()];
+        if (!fitting.includes(byId('format').value)) byId('format').value = '';
+        for (const button of byId('format').querySelectorAll('input')) button.disabled = busy || !fitting.includes(button.value);
         byId('json').disabled = busy || !checking;
         byId('tabling').disabled = busy || !tablingApplies();
         byId('command').textContent = 'eyemind ' + argumentsForRun().map(quoteArgument).join(' ');
@@ -754,7 +823,7 @@
       }
 
       function state() {
-        return { v: 1, source, mode: byId('mode').value, goal: byId('goal').value,
+        return { v: 1, source, mode: byId('mode').value, format: byId('format').value, goal: byId('goal').value,
           json: byId('json').checked, stats: byId('stats').checked,
           ...Object.fromEntries(logicFlags.map((id) => [id, byId(id).checked])),
           maxDepth: byId('max-depth').value, maxInferences: byId('max-inferences').value,
@@ -803,6 +872,8 @@
         }
         const mode = raw.mode ?? '';
         if (!modes.includes(mode)) throw new Error('Unknown shared output mode.');
+        const format = raw.format ?? '';
+        if (!formats.includes(format)) throw new Error('Unknown shared output format.');
         for (const key of ['json', 'stats', ...logicFlags]) {
           if (raw[key] !== undefined && typeof raw[key] !== 'boolean') throw new Error(`Invalid shared option: ${key}.`);
         }
@@ -812,7 +883,7 @@
         if (raw.proof !== undefined && (!raw.proof || typeof raw.proof.name !== 'string' || typeof raw.proof.text !== 'string')) throw new Error('Invalid shared proof.');
         const source = { name: raw.source.name, text: raw.source.text };
         if (companions?.length) source.companions = companions.map(({ name, text, document }) => ({ name, text, ...(document === true && { document }) }));
-        return { v: 1, source, mode, goal: raw.goal ?? '',
+        return { v: 1, source, mode, format, goal: raw.goal ?? '',
           json: raw.json ?? false, stats: raw.stats ?? false,
           ...Object.fromEntries(logicFlags.map((id) => [id, raw[id] ?? false])),
           maxDepth: raw.maxDepth ?? '', maxInferences: raw.maxInferences ?? '',
@@ -823,6 +894,7 @@
         originalExample = null;
         source = saved.source;
         byId('mode').value = saved.mode;
+        byId('format').value = saved.format;
         byId('goal').value = saved.goal;
         byId('json').checked = saved.json;
         byId('stats').checked = saved.stats;
@@ -1004,7 +1076,8 @@
               failReady = null;
               resolve();
             } else if (message.type === 'output') {
-              output.append(message.text);
+              if (typeof message.text === 'string') output.append(message.text);
+              else outputBytes.push(message.text);
               if (message.text) byId('save-output').disabled = false;
             } else if (message.type === 'done') {
               if (finishRun) finishRun(message.report);
@@ -1046,14 +1119,17 @@
         setBusy(true);
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
-        const defaultOutput = (mode === '' || (mode === '--stream-messages' && isMarkdown(name))) && !byId('goal').value.trim();
+        const format = args.includes('--to') ? args[args.indexOf('--to') + 1] : '';
+        const defaultOutput = !format && (mode === '' || (mode === '--stream-messages' && isMarkdown(name))) && !byId('goal').value.trim();
         const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
-        const markdown = isMarkdown(name) && (defaultOutput || ['--explain', '--qa', '--test-checks'].includes(mode) || writesMarkdownProof());
+        const markdown = isMarkdown(name) && (!format || format === 'md') && (format === 'md' || defaultOutput || ['--explain', '--qa', '--test-checks'].includes(mode) || writesMarkdownProof());
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
+        outputBytes = [];
+        const formatName = format && ({ '--proof': 'proof', '--prove-and-check': 'check', '--check-proof': 'check', '--qa': 'qa' }[mode] ?? 'output') + '.' + (extensions[format] ?? format);
         outputView.load(false);
-        output.setValue('', jsonReport ? null : markdown ? mdTokens : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName, source.text));
+        output.setValue('', jsonReport ? null : markdown ? mdTokens : tokensForFile(answerFormat ? 'output.' + answerFormat : formatName || outputName, source.text));
         input.markLine(null);
         for (const editor of companionEditors) editor?.markLine(null);
         messages.hidden = true;
@@ -1073,6 +1149,9 @@
           if (mode === '--qa') outputName = 'qa.md';
           if (mode === '--test-checks') outputName = 'test.md';
           if (writesMarkdownProof()) outputName = mode === '--proof' ? 'proof.md' : 'check.md';
+          if (formatName) outputName = formatName;
+          // A binary file has no text to show, so the output says what there is to save.
+          if (outputBytes.length) output.setValue(`${outputName} is a binary file of ${outputBytes.reduce((size, { length }) => size + length, 0)} bytes. Use Save output to keep it.\n`, null);
           // A page that signs or presents facts writes a JSON document.
           if (markdown && output.getValue().startsWith('{')) {
             outputName = 'output.json';
@@ -1176,7 +1255,8 @@
               if (token !== null) applyState(await unpackState(token));
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
-                applyState(normalizeState({ source: { name: '-', text: defaultProgram } }));
+                // An example link can name the output and its format too, as in #example=pickup-md&mode=--qa&to=json-ld.
+                applyState(normalizeState({ source: { name: '-', text: defaultProgram }, mode: hashParams.get('mode') ?? '', format: hashParams.get('to') ?? '' }));
                 await loadExample(example.replace(/\.(?:js|n3|srl|jsonld|rq|ttl|trig)$/, ''), signal);
               }
               sharedLoaded = true;
@@ -1258,7 +1338,7 @@
       filterExamples();
       input.on('change', () => { if (!restoring) { source.text = input.getValue(); scheduleSave(); } });
       proof.on('change', scheduleSave);
-      for (const id of ['mode', 'goal', 'json', 'stats', ...logicFlags, 'max-depth', 'max-inferences']) {
+      for (const id of ['mode', 'format', 'goal', 'json', 'stats', ...logicFlags, 'max-depth', 'max-inferences']) {
         byId(id).addEventListener('input', updateOptions);
       }
       byId('mode').addEventListener('change', () => {
@@ -1304,7 +1384,7 @@
       byId('create-gist-share').addEventListener('click', () => sharePlayground(true));
       byId('share-url').addEventListener('click', () => byId('share-url').select());
       byId('save-output').addEventListener('click', () => {
-        const url = URL.createObjectURL(new Blob([output.getValue()], { type: 'text/plain;charset=utf-8' }));
+        const url = URL.createObjectURL(outputBytes.length ? new Blob(outputBytes) : new Blob([output.getValue()], { type: 'text/plain;charset=utf-8' }));
         const link = document.createElement('a'); link.href = url; link.download = outputName;
         link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       });

@@ -726,8 +726,8 @@ export const tests = [
   ['the questions and answers of a Logic Markdown page stand in one document, which is checked', async (page, base) => {
     const p = driver(page), saved = readFileSync(new URL('../examples/qa/pickup-md.md', import.meta.url), 'utf8');
     for (const width of [1280, 390]) {
-      await p.open(`${base}#example=pickup-md`, width, width === 390);
-      await p.select('mode', '--qa');
+      await p.open(`${base}#example=pickup-md&mode=--qa`, width, width === 390);
+      assert.equal(await page.evaluate("document.getElementById('mode').value"), '--qa');
       await p.run();
       assert.equal(await p.output(), saved);
       assert.ok(await page.evaluate("document.querySelectorAll('#output-preview h4').length > 3"));
@@ -736,6 +736,60 @@ export const tests = [
       await p.type('proof-input', saved);
       await p.run();
       assert.match(await p.output(), /The proof is \*\*checked\*\*/);
+    }
+  }],
+
+  ['every output and format is a visible button, and only formats that fit can be chosen', async (page, base) => {
+    const p = driver(page);
+    const fitting = () => page.evaluate("[...document.querySelectorAll('#format input:not(:disabled)')].map((button) => button.value).filter(Boolean).join(' ')");
+    const click = (group, value) => page.evaluate(`document.querySelector('#${group} input[value="${value}"]').click()`);
+    const commandLine = () => page.evaluate("document.getElementById('command').textContent");
+    const saved = () => page.evaluate(`(async () => {
+      let blob, name;
+      const create = URL.createObjectURL, open = HTMLAnchorElement.prototype.click;
+      URL.createObjectURL = (value) => { blob = value; return create.call(URL, value); };
+      HTMLAnchorElement.prototype.click = function () { name = this.download; };
+      document.getElementById('save-output').click();
+      URL.createObjectURL = create;
+      HTMLAnchorElement.prototype.click = open;
+      return [name, [...new Uint8Array(await blob.arrayBuffer())].slice(0, 4), blob.size];
+    })()`);
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=pickup-md`, width, width === 390);
+      assert.ok(await page.evaluate("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.choice span')].length > 25 && [...document.querySelectorAll('.choice span')].every((label) => { const box = label.getBoundingClientRect(); return box.width > 0 && box.left >= 0 && box.right <= innerWidth; })"));
+      assert.equal(await fitting(), 'md eyemind');
+      await click('mode', '--qa');
+      assert.equal(await fitting(), 'md json-ld');
+      assert.match(await page.evaluate("document.getElementById('mode-hint').textContent"), /questions with answers, explanations and proof/);
+      await click('format', 'json-ld');
+      assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
+      await p.run();
+      assert.equal(await p.output(), readFileSync(new URL('../examples/qa/pickup-md.jsonld', import.meta.url), 'utf8'));
+      assert.equal((await saved())[0], 'qa.jsonld');
+      // A format that the next output does not have gives way to the default.
+      await click('mode', '--explain');
+      assert.equal(await commandLine(), 'eyemind --explain examples/pickup-md.md');
+      await click('mode', '--proof');
+      assert.equal(await commandLine(), 'eyemind --proof --to md examples/pickup-md.md');
+      await click('format', 'eyemind');
+      await p.run();
+      assert.match(await p.output(), /^step\(/m);
+    }
+    await p.open(`${base}#example=pickup-md&mode=--qa&to=json-ld`);
+    assert.equal(await commandLine(), 'eyemind --qa --to json-ld examples/pickup-md.md');
+    for (const [name, expected] of [['socrates-n3', /^n3 eyemind turtle .*jelly$/], ['socrates-pl', /^pl eyemind$/], ['species-rq', /^sparql-json sparql-xml csv tsv$/], ['correct-reading-ru', /^trig n-quads$/]]) {
+      await p.open(`${base}#example=${name}`);
+      assert.match(await fitting(), expected, name);
+      for (const format of (await fitting()).split(' ')) {
+        await click('format', format);
+        await p.run();
+        assert.match(await p.status(), /^Done · exit 0/, name + ' ' + format + await p.messages());
+        if (format === 'jelly') {
+          assert.match(await p.output(), /^output\.jelly is a binary file of \d+ bytes\./);
+          const [file, bytes, size] = await saved();
+          assert.ok(file === 'output.jelly' && bytes.length === 4 && (await p.output()).includes(` ${size} bytes`));
+        }
+      }
     }
   }],
 
@@ -1164,7 +1218,7 @@ vraag scores is:
   ['shared example links resolve catalog entries and language-coded sources', async (page, base) => {
     const p = driver(page);
     for (const [link, name] of [
-      ['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates'],
+      ['annotation', 'annotation-n3'], ['annotation-evidence', 'annotation-evidence-srl'], ['socrates', 'socrates'],
       ['socrates-fr-le', 'socrates-fr-le'], ['socrates-pl.le', 'socrates-pl-le'],
       ['socrates-pl', 'socrates-pl'], ['molar-mass-en-le', 'molar-mass-en-le'],
     ]) {
