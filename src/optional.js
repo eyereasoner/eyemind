@@ -18,6 +18,7 @@ const PARTS = {
   md: () => import('./md.js'),
   mdCredentials: () => import('./md-credentials.js'),
   mdProofs: () => import('./md-proofs.js'),
+  mdQa: () => import('./md-qa.js'),
   mdTestChecks: () => import('./md-test-checks.js'),
   pl: () => import('./pl.js'),
   rdfLogic: () => import('./rdf-logic.js'),

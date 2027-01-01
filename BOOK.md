@@ -2235,6 +2235,55 @@ it shows the facts that come closest, so a spelling mistake is easy to see. For 
 `certain` answer it describes a case in which the statement does not hold.
 `--explain` adds the same reasons for each question of the page that has no answer.
 
+#### Answers that travel
+
+An answer that leaves its page soon loses its reasons. Someone copies "take the 17:12 train" into a message, and nobody can tell why, or
+whether it was changed on the way. So the reasons can travel along:
+
+```sh
+eyemind --qa examples/pickup-md.md > pickup-answers.md
+eyemind --check-proof pickup-answers.md --to md examples/pickup-md.md
+```
+
+The first command writes the questions of the page, all their answers, an explanation of each answer and the proof in one
+Logic Markdown file. It reads from top to bottom:
+
+```markdown
+### Why can't I take the 17:20 train?
+
+Question: whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
+
+#### whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735)
+
+- whyNot(1720, Express, I reach the stop after the bus leaves, 1736, 1735) follows from train(1720, 1730, 1736) and bus(Express, 1735, 1750) and 1736 \> 1735 (pickup-md.md, line 39).
+- train(1720, 1730, 1736) is a given fact.
+- bus(Express, 1735, 1750) is a given fact.
+```
+
+A program can ask `whyNot(1720, ?bus, ...)`, but people ask something else. Write their question above the bullet, with a
+question mark at the end, and the file has it as a heading:
+
+```markdown
+## Questions
+
+Why can't I take the 17:20 train?
+
+- whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
+```
+
+eyemind does not read that sentence, so whether it asks the same as the bullet is up to the writer.
+
+The second command needs the page and the file. Checker first checks the proof. Then the file is written once more from the
+page and the proof, and must come out the same. Change one answer, one word of an explanation or one fact of the page, and the check fails.
+
+Websites and datasets often describe questions with the words of [Schema.org](https://schema.org/Question): a `Question` has an
+`acceptedAnswer`, and an `Answer` has an [`answerExplanation`](https://schema.org/answerExplanation). `eyemind --qa --to json-ld` writes the
+same content that way, and `--check-proof` checks it as strictly. A collection of such files is a set of questions with answers and explanations that nobody has to take on trust: whoever has the pages can check it all. The facts are another matter. If the bus
+leaves earlier than the page says, the proof still checks, and you still miss the bus.
+
+The file holds the facts behind its answers, so don't publish it for a page with private facts. A page that
+contradicts itself has no answers to publish and ends with exit status 65. Use the same version of eyemind for writing and checking, as the wording of an explanation can change.
+
 ### 7.3 Dates and sums
 
 A value such as `2026-12-24` is a date, and `?due < 2026-12-24` finds what
@@ -4020,7 +4069,7 @@ a local file, so give only URLs you trust.
 | --- | --- |
 | `-p`, `--proof` | Print a proof of the conclusions. |
 | `-c`, `--prove-and-check` | Generate a proof, check it and print the answers and check report. |
-| `--check-proof FILE` | Check a saved text, JSON-LD or CBOR-LD proof against the program. Use `-` to read the proof from standard input. |
+| `--check-proof FILE` | Check a saved text, JSON-LD or CBOR-LD proof, or a document of `--qa`, against the program. Use `-` to read the proof from standard input. |
 | `--json` | Print a [JSON check report](#1511-json-check-reports) with either checking mode. |
 
 Choose only one of `--proof`, `--prove-and-check`, `--check-proof` and
@@ -4045,6 +4094,7 @@ error that explains how to check a proof instead.
 | `--remove-fact FACT` | Allow a stated ground fact to be removed for this question. |
 | `--unused` | List [unused clauses](#1513-unused-clauses) that make no difference to the conclusions. |
 | `--explain` | Use a checked proof to explain Logical English answers in the document's language, trace Logic Script answers to their source statements and premises or show the rules and facts behind Logic Markdown answers, and what fails for its questions without an answer. |
+| `--qa` | Write the questions of Logic Markdown inputs with their answers, explanations and proof [in one document](#answers-that-travel), or with `--to json-ld` as Schema.org data. Check the document with `--check-proof` and the same inputs and profiles. |
 | `--test-checks` | [Make mistakes](#testing-the-checks) in the rules of Logic Markdown inputs, and list those that no check or expectation notices. |
 | `--review-le` | [Review Logical English rules](#1510-reviewing-logical-english-rules) without running them. Warnings on standard error include file and line numbers. |
 | `--tabling` | Table recursive backward calls in Logical English, like `tabled(Name, Arity)` in Logic Script. A repeated call waits for the first call's answers. |
@@ -4463,6 +4513,8 @@ and any credentials as `[text, filename]` pairs.
 | Recognize a JSON-LD proof | `isLsJsonProof(text)` |
 | Write a Logic Markdown proof as Logic Markdown | `proofToMd(loaded, proof)` |
 | Read that proof back for `checkProof` | `mdToProof(loaded, text)` |
+| Write questions, answers and a checked proof as Logic Markdown | `writeQa(loaded, proof, inputs)`, with the inputs as `[text, name]` pairs; `{ format: 'json-ld' }` as last argument gives Schema.org data |
+| Read the LS proof from either form | `qaToProof(loaded, readQa(text))` |
 | Recover proof text from JSON-LD | `lsJsonToProof(text)` |
 | Write the check report as JSON-LD | `reportToLsJson(report, prefixes)` |
 

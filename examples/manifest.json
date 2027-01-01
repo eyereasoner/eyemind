@@ -1982,6 +1982,7 @@
   {
     "name": "pickup-md",
     "files": ["pickup-md.md"],
+    "qa": true,
     "description": "Find the latest train a parent can take and still reach after-school care by six"
   },
   {

@@ -266,6 +266,7 @@
                 <option value="--check-proof">--check-proof FILE · Check a saved proof</option>
                 <option value="--unused">--unused · Clauses that make no difference</option>
                 <option value="--explain">--explain · Explain LE, Logic Markdown or LS in JSON-LD answers</option>
+                <option value="--qa">--qa · Logic Markdown questions with answers, explanations and proof</option>
                 <option value="--test-checks">--test-checks · Mistakes that no Logic Markdown check notices</option>
                 <option value="--stream-messages">--stream-messages · Independent RDF Messages</option>
               </select>
@@ -598,7 +599,7 @@
       const stateKey = 'eyemind.playground.cli.v1';
       const logicFlags = ['odrl', 'owl2rl', 'qudt', 'skos', 'shacl', 'tabling'];
       const gistTokenKey = 'eyemind.playground.github.gistToken.v1';
-      const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--test-checks', '--stream-messages'];
+      const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--qa', '--test-checks', '--stream-messages'];
       let examples = [];
       let activeExample = '';
       let source = { name: '-', text: defaultProgram };
@@ -1047,7 +1048,7 @@
         const mode = byId('mode').value;
         const defaultOutput = (mode === '' || (mode === '--stream-messages' && isMarkdown(name))) && !byId('goal').value.trim();
         const answerFormat = defaultOutput ? (/\.(?:jsonld|yamlld|cborld|cbor)$/i.test(name) ? 'jsonld' : filePath(name).match(/\.(le|pl|dl|md)$/i)?.[1].toLowerCase()) : undefined;
-        const markdown = isMarkdown(name) && (defaultOutput || ['--explain', '--test-checks'].includes(mode) || writesMarkdownProof());
+        const markdown = isMarkdown(name) && (defaultOutput || ['--explain', '--qa', '--test-checks'].includes(mode) || writesMarkdownProof());
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
@@ -1069,6 +1070,7 @@
           if (defaultOutput && /\.rq$/i.test(name)) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
           if (mode === '--explain') outputName = isMarkdown(name) ? 'explanation.md' : 'explanation.txt';
+          if (mode === '--qa') outputName = 'qa.md';
           if (mode === '--test-checks') outputName = 'test.md';
           if (writesMarkdownProof()) outputName = mode === '--proof' ? 'proof.md' : 'check.md';
           // A page that signs or presents facts writes a JSON document.

@@ -3,7 +3,7 @@
 // the same for that condition. The page's own rules are tried, so
 // calculations, totals and negations give what they give in a run.
 import { Solver } from './engine.js';
-import { checkClaim, describe, describeTotal, escape, guardText, inCase, presenter, reasonText } from './md.js';
+import { checkClaim, describe, describeTotal, escape, guardText, inCase, presenter, reasonText, rulePlace } from './md.js';
 import { shortLinks } from './md-lines.js';
 import { isCollection, replaced, totalOf } from './md-totals.js';
 import { Env, Struct, Var, compareTerms, copyResolved, freshTerm, unify } from './terms.js';
@@ -169,7 +169,7 @@ class Inquiry {
       id++;
       if (source.kind !== 'forward' || source.line === null || this.loaded.compiled.items.has(source)) continue;
       if (!this.alternatives(source.head).some(({ name }) => name === goal.name)) continue;
-      found.push([source, id, ' (' + escape(String(source.file).replace(/[\r\n]+/g, ' ')) + ', line ' + source.line + ')']);
+      found.push([source, id, rulePlace(this.loaded, source)]);
     }
     return found;
   }

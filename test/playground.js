@@ -723,6 +723,22 @@ export const tests = [
     }
   }],
 
+  ['the questions and answers of a Logic Markdown page stand in one document, which is checked', async (page, base) => {
+    const p = driver(page), saved = readFileSync(new URL('../examples/qa/pickup-md.md', import.meta.url), 'utf8');
+    for (const width of [1280, 390]) {
+      await p.open(`${base}#example=pickup-md`, width, width === 390);
+      await p.select('mode', '--qa');
+      await p.run();
+      assert.equal(await p.output(), saved);
+      assert.ok(await page.evaluate("document.querySelectorAll('#output-preview h4').length > 3"));
+      assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --qa examples\/pickup-md\.md$/);
+      await p.select('mode', '--check-proof');
+      await p.type('proof-input', saved);
+      await p.run();
+      assert.match(await p.output(), /The proof is \*\*checked\*\*/);
+    }
+  }],
+
   ['Datalog examples show typed rules, save sorted facts and check proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-dl', 'routes-dl', 'restock-dl']) {

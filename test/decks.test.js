@@ -2,7 +2,7 @@
 // independently reproduce those artifacts and check their proofs.
 import { executeMemory } from '../ls-conformance/memory.js';
 import { readFileSync } from 'node:fs';
-import { basename, isAbsolute, join } from 'node:path';
+import { basename, isAbsolute, join, relative } from 'node:path';
 import { checkProof, lsJsonToProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { documentTerms } from '../src/ls-jsonld-proofs.js';
 import { main } from '../src/cli.js';
@@ -289,7 +289,7 @@ export const tests = {
     for (const entry of readManifest()) {
       const { name } = entry;
       const links = new Set([...deck(name).matchAll(/\[[^\]]*\]\(([^)]+)\)/g)].map((match) => match[1]));
-      for (const file of [...sourceFiles(entry), ...artifactKinds(entry).map((kind) => `${kind}/${basename(artifactPath(kind, entry))}`)]) {
+      for (const file of [...sourceFiles(entry), ...artifactKinds(entry).map((kind) => relative(join(ROOT, 'examples'), artifactPath(kind, entry)))]) {
         assert.ok(links.has(`https://github.com/eyereasoner/eyemind/blob/main/examples/${file}`), `${name}: ${file}`);
       }
       assert.ok(links.has(`https://eyereasoner.github.io/eyemind/playground/#example=${name}`), name);
@@ -580,6 +580,11 @@ for (const entry of MANIFEST) {
           compiled.add(target);
           continue;
         }
+        if (args.includes('--qa')) {
+          assert.equal(result.code, 0, result.stderr);
+          assert.equal(result.stdout, readFileSync(artifactPath(args.includes('json-ld') ? 'qa-json-ld' : 'qa', entry), 'utf8'), command);
+          continue;
+        }
         if (args.includes('--test-checks')) {
           assert.match(result.stdout, /^# Test of the checks\n\nThe page notices (\d+) of \1 mistakes/, command);
           continue;
@@ -634,7 +639,7 @@ for (const entry of MANIFEST) {
         } else assert.equal(result.stderr, '');
         if (check) {
           assert.equal(result.code, proveAndCheck ? entry.halt_code ?? 0 : 0);
-          assert.equal(result.stdout, report(name));
+          assert.equal(result.stdout, explicitFormat === 'md' ? readFileSync(artifactPath('check', entry), 'utf8') : report(name));
         } else {
           assert.equal(result.code, args.includes('--unused') ? 0 : entry.halt_code ?? 0, result.stderr);
           if (args.includes('--unused')) assert.equal(result.stdout, '');

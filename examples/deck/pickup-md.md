@@ -2,7 +2,7 @@
 
 *The train arrives at 17:30. The Express leaves at 17:35. Can I catch it?*
 
-[pickup-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pickup-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pickup-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pickup-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pickup-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md)
+[pickup-md.md](https://github.com/eyereasoner/eyemind/blob/main/examples/pickup-md.md) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pickup-md.md) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pickup-md.md) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pickup-md.md) · [questions and answers](https://github.com/eyereasoner/eyemind/blob/main/examples/qa/pickup-md.md) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pickup-md)
 
 ## The question
 
@@ -101,7 +101,12 @@ Of the journeys that work, keep those with the latest train.
 
 ## Questions
 
+Which is the last train I can take, and which bus do I catch?
+
 - take(?train, ?bus, ?atStop, ?busLeaves, ?atSchool)
+
+Why can't I take the 17:20 train?
+
 - whyNot(1720, ?bus, ?reason, ?arrival, ?deadline)
 
 ## Checks
@@ -169,11 +174,19 @@ that meets both deadlines. The Riverside bus is still there when I
 arrive, but it gets me to school three minutes late. The result assumes
 the times in the facts, including the walk.
 
+The [questions and answers](https://github.com/eyereasoner/eyemind/blob/main/examples/qa/pickup-md.md) can also
+travel in one file, where each answer has its explanation and the proof stands at the end. Anyone who has
+this page can check that file: an answer or explanation that was changed on the way makes the check fail.
+For websites and datasets there is the same content as
+[Schema.org data](https://github.com/eyereasoner/eyemind/blob/main/examples/qa/pickup-md.jsonld).
+
 ## Try it
 
 ```sh
 node bin/eyemind.js --explain examples/pickup-md.md
 node bin/eyemind.js --prove-and-check --to md examples/pickup-md.md
+node bin/eyemind.js --qa examples/pickup-md.md > pickup-answers.md
+node bin/eyemind.js --check-proof pickup-answers.md --to md examples/pickup-md.md
 ```
 
 In the playground, choose **Edit source**. Change the Express departure

@@ -33,6 +33,7 @@ and the [conformance suite](https://eyereasoner.github.io/eyemind/md-conformance
 - [6. Expectations](#6-expectations)
   - [6.1 Checks](#61-checks)
 - [7. Proofs](#7-proofs)
+  - [7.1 Questions and answers](#71-questions-and-answers)
 - [8. Private facts](#8-private-facts)
 
 ---
@@ -894,6 +895,87 @@ endings. Otherwise it is invalid. So each condition that a proof shows is one th
 program states, with the values that the checker uses.
 
 Sections with these headings contribute no clauses to a program.
+
+### 7.1 Questions and answers
+
+The questions of a program can be published with their answers, an explanation of each answer and the proof, in one
+Logic Markdown document.
+
+```markdown
+# Who pays less?
+
+## Questions and answers
+
+### Who gets a discount?
+
+Question: discount(?person)
+
+#### discount(Alice)
+
+- discount(Alice) follows from passenger(Alice, 16) and 16 \< 18 (fare.md, line 12).
+- passenger(Alice, 16) is a given fact.
+
+## Based on
+
+- fare.md, sha256 cb71e793b8088ced4a2a5fd31b840b595f46ee762fd3f67076ad800750e0994a
+
+# Proof in Logic Markdown
+```
+
+It has these parts, in this order.
+
+| Part | Contents |
+| --- | --- |
+| Level one heading | The first level one heading of the inputs, left out when there is none. |
+| `## Questions and answers` | The questions in the order of Section 5, each with a level three heading. |
+| `## Based on` | For each input its file name without folder, and the SHA-256 digest of its content in hexadecimal. |
+| `# Proof in Logic Markdown` | The document of Section 7. |
+
+A question has a name when the last paragraph before its bullet, in the same `## Questions` section, ends with a question mark. Its lines are
+joined with a space. This paragraph is prose: it has no effect on the answers. The name is the heading, and a line with `Question:`
+and the question follows. Without a name, the question is the heading. Questions are written as in the headings of Section 5.
+
+Each answer that Section 5 lists has a level four heading, in the same order, with its explanation as a list. Without variables the answer is `Yes.` or
+`No.`, and a question with variables but no answer has the one answer `No answers.` The wording of an
+explanation is up to the implementation. Links are written as references with their definitions at the end of the document. Inputs that
+contradict each other have no such document.
+
+The same content can be written in JSON-LD with the vocabulary of [Schema.org](https://schema.org/), as one object of type `WebPage` whose
+`@context` is `{ "@vocab": "https://schema.org/" }`.
+
+```json
+{
+  "@type": "Question",
+  "name": "Who gets a discount?",
+  "text": "discount(?person)",
+  "encodingFormat": "text/markdown",
+  "acceptedAnswer": [
+    {
+      "@type": "Answer",
+      "text": "discount(Alice)",
+      "encodingFormat": "text/markdown",
+      "answerExplanation": {
+        "@type": "WebContent",
+        "text": "- discount(Alice) follows from passenger(Alice, 16) and 16 \\< 18 (fare.md, line 12).\n- passenger(Alice, 16) is a given fact.",
+        "encodingFormat": "text/markdown",
+        "isBasedOn": { "@id": "#proof" }
+      }
+    }
+  ]
+}
+```
+
+| Property | Value |
+| --- | --- |
+| `name` | The level one heading, if any. |
+| `isBasedOn` | For each input a `MediaObject` with its file name, the `encodingFormat` when it is known, and its `sha256`. |
+| `mainEntity` | The questions, as above, with a `name` only when they have one. Links in these texts are whole. |
+| `hasPart` | The proof, a `MediaObject` with `@id` `#proof`, name `Proof` and the document of Section 7 as `text`. |
+
+To check a document of either form, check its proof, and then write the document again from the inputs and that proof. Both MUST be the
+same, except for line endings in Markdown, and for white space and the order of the members of an object in JSON. Otherwise it is invalid. So the check also fails for an answer,
+a question or an explanation that was changed, for a missing answer, and for inputs with another content. Because explanations
+are compared too, a document is checked with the implementation that wrote it; any other can check its proof.
 
 ## 8. Private facts
 
