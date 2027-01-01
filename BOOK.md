@@ -2897,6 +2897,25 @@ Amounts can be added, subtracted and multiplied by known numbers, but not by eac
 other. They can be fractions, so a rule cannot say that an amount is
 a whole number. This notation belongs to Logic Markdown.
 
+#### Old riddles on one page
+
+Reasoning by cases settles more than the colour of a car. Is there a
+[fair way to vote](https://eyereasoner.github.io/eyemind/examples/deck/fair-vote-md)? Ann and Bob rank three dishes, and the page names
+no voting rule. It only says that the group has some opinion about every two dishes, and what we ask of a fair
+rule. That leaves 531,441 voting rules to think of, and eyemind finds that every one that meets the demands has a dictator.
+It is certain that there is one, and not certain who.
+
+Or press the switch of a [lamp](https://eyereasoner.github.io/eyemind/examples/deck/endless-lamp-md) after one minute,
+after half a minute more, after a quarter, and so on. After two minutes you have pressed endlessly often and you
+are done. Is the lamp on? Then some press put it on, but another one came after it and put it off. Is it off? Then
+the same happens the other way round. So a task that is finished was never endless. Counting, which nobody
+claims to have finished, may go on for ever: there `open stops(?task)` shows the case. The page also says what it
+takes for granted, that a lamp is on because something put it on. Take that away, and nothing is certain any more.
+
+A third page gets by [without infinity](https://eyereasoner.github.io/eyemind/examples/deck/finite-numbers-md) altogether. It counts to five
+and calls the rest *many*. Here no cases are needed, and its checks go through the laws of addition and multiplication
+one by one. They hold, and only *many* differs from itself.
+
 #### What it cannot do
 
 Alternatives are about things with names. A rule cannot

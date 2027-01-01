@@ -748,7 +748,8 @@ gave this step its place in logic in the 1930s, in systems that follow the way p
 [Natural deduction](https://plato.stanford.edu/entries/natural-deduction/)
 
 **Next decks:** [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-md) ·
-[Five pigeons and four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md)
+[Five pigeons and four holes](https://eyereasoner.github.io/eyemind/examples/deck/pigeonhole-md) ·
+[Can you finish something that has no end?](https://eyereasoner.github.io/eyemind/examples/deck/endless-lamp-md)
 
 ## 8. Names that travel
 
